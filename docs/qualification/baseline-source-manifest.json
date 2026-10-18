@@ -1,0 +1,241 @@
+{
+  "schema": "wls.implementation-source-manifest.v1",
+  "files": [
+    {
+      "path": ".node-version",
+      "sha256": "7e8a2fa94951112b894a3dbe3d05efef5e9263741fa49125f0a70f40fedab4cc"
+    },
+    {
+      "path": ".python-version",
+      "sha256": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "9ccf33cd630c170024822babc233345c4f416d2849adca31af39890da492dda9"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "193adb1aea5ac23c0ba7dc0ca4df664d18568978922ccbc4bfa5c51803943b1e"
+    },
+    {
+      "path": "adapters/globe-compat/view.ts",
+      "sha256": "757f1ab1976de5f3ad178ce2b345eab30d900c0776d81269bfd79e10e0612011"
+    },
+    {
+      "path": "apps/bevy-dashboard/Cargo.toml",
+      "sha256": "c81e960d63bd0db3db875fd963fc2b1fab55abfb55b14aa826cdb8ec3b53beaf"
+    },
+    {
+      "path": "apps/bevy-dashboard/examples/ui_compare.rs",
+      "sha256": "0d4a2f9efecde99515314255e6f7799cfa60ffc7cf2b2416ae8b889094f38441"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/codec.rs",
+      "sha256": "aadf7f8f36a9e7241188cba4c4c6319cc539e5fc49f58afef498398757c4c840"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/lib.rs",
+      "sha256": "d06fe9fff6b9e5287d8444f8198d50dfe74cde837ee54efba0d23e7a33b0888f"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/main.rs",
+      "sha256": "420f8900a2a5d7070519aa84966487e3bcd33dd2e70f0115a5da8b6f2bba1407"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/view.rs",
+      "sha256": "c2837b21df7dfdbff78c364a4456ffc83d7409af2e177cf171877d5f505d651f"
+    },
+    {
+      "path": "contracts/codec.ts",
+      "sha256": "1d1cc2ba8ebdfa29165b415476e63500953620245f644733a9a19fef25902432"
+    },
+    {
+      "path": "contracts/examples/AnalysisExecution.json",
+      "sha256": "096f3deb638d2dfaf67ea478420cfb1da022f428b09dbf59275e8c5bcd3a22d6"
+    },
+    {
+      "path": "contracts/examples/Assertion.json",
+      "sha256": "3785fa3c6e637132085f518d03f1d250e97698bb14f3d3d470aed4f1c9a73fed"
+    },
+    {
+      "path": "contracts/examples/CaptureManifest.json",
+      "sha256": "048974740203e929018fa46e853952ad20db1ed26b544e0aa8ea49ba166d700a"
+    },
+    {
+      "path": "contracts/examples/Correction.json",
+      "sha256": "ea7db8c7c5296191922fd0490d91a53b5205daff67b5eff44c9e55a976f7ed1e"
+    },
+    {
+      "path": "contracts/examples/DecisionContext.json",
+      "sha256": "beab113345089dbb166b3ee25ff5f6a03226ecc16f27d60e5f6f37975edc0ad1"
+    },
+    {
+      "path": "contracts/examples/EntityRelationship.json",
+      "sha256": "488c107d65145bf415151f2e80cc5724330f2cfe309056a40179a635788a83dd"
+    },
+    {
+      "path": "contracts/examples/ErrorEnvelope.json",
+      "sha256": "fd50f5479c5533caeebfed358f3e1aff7e10b8bc48f8838e5e925cba1e31370a"
+    },
+    {
+      "path": "contracts/examples/ExecutionEnvelope.json",
+      "sha256": "27347ad6d67ae8ebb7890eb8c6d724b2ae3ae7dec145aa70998baca22144eecd"
+    },
+    {
+      "path": "contracts/examples/ProjectionEnvelope.json",
+      "sha256": "201a8192a497482f5cf40beb6c9d559783492d29bbab804735da8467422e4b1e"
+    },
+    {
+      "path": "contracts/examples/SourceProfile.json",
+      "sha256": "fe1a5dc137b0a0695e1c6fc0fb73b805ff72adfcafc8ff7f5d15814a58626b85"
+    },
+    {
+      "path": "contracts/examples/VerificationFinding.json",
+      "sha256": "a69066e743d0787fff3417fe41e0305e54699b902aea800ae17757249c3eb5fe"
+    },
+    {
+      "path": "contracts/golden-vectors/serialization.json",
+      "sha256": "658906da5dc56d092304ee70ca7cf95a9cc67a826c0fbb06f4e5530ee39225f4"
+    },
+    {
+      "path": "contracts/json-schema/AnalysisExecution.json",
+      "sha256": "4903205072aab6522a263276ff09538dba2d33cb35f1d7f61edcba3774c791e2"
+    },
+    {
+      "path": "contracts/json-schema/Assertion.json",
+      "sha256": "f3368dbbe37b1afe4c9aefadbca742a7669be68da76ce3f3f38b447f10cc8775"
+    },
+    {
+      "path": "contracts/json-schema/CaptureManifest.json",
+      "sha256": "59f3612df793b9ebdc8162fbd969cc47a347514bb1ae645ceb93b4494a72425b"
+    },
+    {
+      "path": "contracts/json-schema/Correction.json",
+      "sha256": "7e7824671cf67d08ad09141a1f1a430067cd2c1debcce311ebd706f9cd5dc52a"
+    },
+    {
+      "path": "contracts/json-schema/DecisionContext.json",
+      "sha256": "5d5159fe08b53573283fdb1e61a53ded3a33ade2d3a39245045f73662e8a08ad"
+    },
+    {
+      "path": "contracts/json-schema/EntityRelationship.json",
+      "sha256": "65928c008f818e249fb5125569e1a40c46538ae94543c83af768c8b6384f06fb"
+    },
+    {
+      "path": "contracts/json-schema/ErrorEnvelope.json",
+      "sha256": "6172d217937bf3c359e94954998d844b9f6c76d80c85a06d21e6b7967095af45"
+    },
+    {
+      "path": "contracts/json-schema/ExecutionEnvelope.json",
+      "sha256": "9a122c08a650fe79d22b85089eb160520f49920fdc3a4bc777ea65ccecfcfbfc"
+    },
+    {
+      "path": "contracts/json-schema/ProjectionEnvelope.json",
+      "sha256": "7b1e501273159eac792d30679fea9be157399670cf9c7891e6b135f545a595e1"
+    },
+    {
+      "path": "contracts/json-schema/SourceProfile.json",
+      "sha256": "344b011d5ecf5afe38c4c61fb027c3ac2bb8a59cce77a852c0075e14b91f42ad"
+    },
+    {
+      "path": "contracts/json-schema/VerificationFinding.json",
+      "sha256": "48f38dbe4507ff487ed0d2aab5c7a432f5ea6e2a0f022050545adf3e29cc9516"
+    },
+    {
+      "path": "fixtures/synthetic/investigations.json",
+      "sha256": "62d8daba5d40084b4d691d1b502c7af66b895f470d72c5041c6b6c4d7c3a1b56"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "6401f792c653ac849a93d00bc7b0e074455a3b615ce0cd96cd4b3b545c1ef4dd"
+    },
+    {
+      "path": "package.json",
+      "sha256": "275c0fd96a73038819535cca9a3c25067de54c3b852254cbfdf64e7dd3f01517"
+    },
+    {
+      "path": "python/wls/__init__.py",
+      "sha256": "68987d14d14c2eff47716454c40d5030931c9bce2e94599204f8ed1b558d124f"
+    },
+    {
+      "path": "python/wls/codec.py",
+      "sha256": "cfc73d4fb736625e2770eea84fc2cf6a82ccc30096eeca0c8c7233c263aaa4ea"
+    },
+    {
+      "path": "python/wls/rights.py",
+      "sha256": "800e31a238a6eeb32eb629a5e80b5b5ac28ec6c9f485c31ae14a0e5e2c89c17f"
+    },
+    {
+      "path": "python/wls/validate.py",
+      "sha256": "e9cd947f0dd33c96478b7922e4ccaa750cf8d4b75052ab784181af9c27056ea3"
+    },
+    {
+      "path": "requirements.lock",
+      "sha256": "b9227710c9fb91743f4f6d19bac4334b38c0d434934315e0067b0dd03cfb6d8f"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "sha256": "9cbde07377abdce69bc9580adb0315d52e2a09d6494a2005550a7e6733d9688b"
+    },
+    {
+      "path": "services/query-api/query.mjs",
+      "sha256": "38cfd2cd31844bff913cad65c487bd13b4ea17d83929fd1f5fed0e37404eb4f7"
+    },
+    {
+      "path": "services/query-api/server.mjs",
+      "sha256": "77e60c49e3c5f18ae520f352382c9a514ab5f3bc1512b7dcab2d4496b5d711ca"
+    },
+    {
+      "path": "source-registry/candidates.json",
+      "sha256": "c48e60c0e710ac8a67ebd963387c91a8013511782a4eaa2c93132a55ab6c5aac"
+    },
+    {
+      "path": "tests/query.test.mjs",
+      "sha256": "b57d563d016dcc3896f487083189f5a537170653f7980bfb0a2b9afecd10b43c"
+    },
+    {
+      "path": "tests/test_contracts.py",
+      "sha256": "21d5f2b64d79964f0bc244e93fc23ef5fc1eb7d19195b283758ba96fa7ba328a"
+    },
+    {
+      "path": "tests/test_rights.py",
+      "sha256": "1b11febe17fd4e936339be5309d76827b6477d89366cc905f7bf4a83a2b903fd"
+    },
+    {
+      "path": "tests/view.test.mjs",
+      "sha256": "a90308f27c6a6c374a00f290e6539468c68152b92ede2d76f6f5ef8fbbf46ba6"
+    },
+    {
+      "path": "tools/build_contracts.py",
+      "sha256": "49cecdeb894a84cb209d40076f71abf6d06a3dd979d07465bea986862389baf8"
+    },
+    {
+      "path": "tools/build_examples.py",
+      "sha256": "d47b1d895418e544a4a760b287fc9845836a6066057414a9bf146675b4143f85"
+    },
+    {
+      "path": "tools/build_fixture.py",
+      "sha256": "f87835eefba59559d7a557a5e9778c07d78e8f82558ea299af2db463285dd0a4"
+    },
+    {
+      "path": "tools/build_source_registry.py",
+      "sha256": "205d0c4e7fbcfd27ba2cb537b2c9c1b768868343d35ea39359b3abddc6e8225f"
+    },
+    {
+      "path": "tools/native_smoke.py",
+      "sha256": "834f7dba5097128024f033e7f6983015ee9163b5b000504e619b3f9df014f635"
+    },
+    {
+      "path": "tools/reference_regressions.py",
+      "sha256": "7eba68edf63b915deae98831dc420ecad98662782a9a6dffae80b4a4e0a13c30"
+    },
+    {
+      "path": "tools/verify_references.py",
+      "sha256": "c3c4c560c33aba9a52476c323bb891f1ba905a4628de242191fe761a29e8316a"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "5026c8d5cb95680885dc2d07c018a874b3c8d375516141b25a97ec057c6a35bb"
+    }
+  ]
+}

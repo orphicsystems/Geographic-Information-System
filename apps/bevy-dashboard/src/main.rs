@@ -8,6 +8,10 @@ struct Controls {
     hour: i32,
     saved: Option<wls_dashboard::view::SavedView>,
     high_contrast: bool,
+    globe: bool,
+    center_lon: f64,
+    center_lat: f64,
+    search: String,
 }
 impl Default for Controls {
     fn default() -> Self {
@@ -16,6 +20,10 @@ impl Default for Controls {
             hour: 17,
             saved: None,
             high_contrast: false,
+            globe: false,
+            center_lon: -81.0,
+            center_lat: 43.0,
+            search: String::new(),
         }
     }
 }
@@ -50,6 +58,8 @@ fn smoke(
     mut commands: Commands,
     mut frame: Local<u32>,
     mut stage: Local<usize>,
+    mut samples: Local<Vec<f64>>,
+    time: Res<Time<Real>>,
     mut waited: Local<u32>,
     bridge: Res<Bridge>,
     mut state: ResMut<Investigation>,
@@ -74,8 +84,21 @@ fn smoke(
         return;
     }
     *waited += 1;
-    let products = ["corridor", "materials", "procurement"];
+    if *waited > 2 {
+        samples.push(time.delta_secs_f64() * 1000.0);
+    }
+    let products = ["corridor", "materials", "procurement", "globe"];
     if *stage >= products.len() {
+        samples.sort_by(f64::total_cmp);
+        if !samples.is_empty() {
+            println!(
+                "SOFTWARE_FRAME_TIMING samples={} p50_ms={:.3} p95_ms={:.3} max_ms={:.3}",
+                samples.len(),
+                samples[samples.len() / 2],
+                samples[(samples.len() * 95 / 100).min(samples.len() - 1)],
+                samples[samples.len() - 1]
+            );
+        }
         println!(
             "SMOKE_PASSED: three synthetic products loaded through HTTP; graphics only, not source or decision qualification"
         );
@@ -97,8 +120,14 @@ fn smoke(
         *stage += 1;
         *waited = 0;
         if *stage < products.len() {
-            controls.product = products[*stage].into();
-            bridge.request(&mut state, products[*stage], "2026-10-18T17:00:00Z");
+            if products[*stage] == "globe" {
+                controls.globe = true;
+                controls.product = "corridor".into();
+                bridge.request(&mut state, "corridor", "2026-10-18T17:00:00Z");
+            } else {
+                controls.product = products[*stage].into();
+                bridge.request(&mut state, products[*stage], "2026-10-18T17:00:00Z");
+            }
         }
     }
 }
@@ -208,19 +237,61 @@ fn draw(
         let title=match shown_product{"materials"=>"MATERIALS / polypropylene investigation","procurement"=>"PROCUREMENT / requirement revision history",_=>"CORRIDOR / Detroit to Windsor to Brampton"};
         ui.heading(title);
         if let Some(p)=&projection {if let Some(warnings)=p["coverageWarnings"].as_array(){for w in warnings{ui.small(format!("COVERAGE GAP · {}",w.as_str().unwrap_or("unknown")));}}}
-        ui.separator();ui.label("Schematic EPSG:4326 map · author-created positions · not navigational geometry");
-        let (rect,_)=ui.allocate_exact_size(egui::vec2(ui.available_width(),240.0),egui::Sense::hover());
+        ui.separator();
+        ui.horizontal(|ui|{
+            ui.checkbox(&mut controls.globe,"3D globe projection");
+            ui.label("Find record");ui.text_edit_singleline(&mut controls.search);
+            if ui.button("Select match").clicked(){
+                if let Some(row)=rows.and_then(|rs|rs.iter().find(|r|text(r,"title").to_lowercase().contains(&controls.search.to_lowercase()))){state.selected_id=row["id"].as_str().map(str::to_owned);}
+            }
+        });
+        if controls.globe{ui.horizontal(|ui|{ui.add(egui::Slider::new(&mut controls.center_lon,-180.0..=180.0).text("Center longitude"));ui.add(egui::Slider::new(&mut controls.center_lat,-90.0..=90.0).text("Center latitude"));});}
+        ui.small("Author-created schematic coordinates · EPSG:4326 · not navigational geometry");
+        let (rect,_)=ui.allocate_exact_size(egui::vec2(ui.available_width(),220.0),egui::Sense::hover());
         ui.painter().rect_filled(rect,4.0,egui::Color32::from_rgb(12,18,25));
-        let point=|lon:f64,lat:f64|egui::pos2(rect.left()+((lon+84.0)/5.0) as f32*rect.width(),rect.bottom()-((lat-41.0)/4.0) as f32*rect.height());
-        for lat in [42.0,43.0,44.0]{ui.painter().line_segment([point(-84.0,lat),point(-79.0,lat)],egui::Stroke::new(1.0,egui::Color32::from_gray(40)));}
-        for lon in [-83.0,-82.0,-81.0,-80.0]{ui.painter().line_segment([point(lon,41.0),point(lon,45.0)],egui::Stroke::new(1.0,egui::Color32::from_gray(40)));}
+        let radius=rect.height().min(rect.width())*0.46;
+        let point=|lon:f64,lat:f64|{
+            if controls.globe{
+                wls_dashboard::geography::globe(lon,lat,controls.center_lon,controls.center_lat)
+                    .map(|p|egui::pos2(rect.center().x+p[0] as f32*radius,rect.center().y-p[1] as f32*radius))
+                    .unwrap_or(egui::pos2(-10000.0,-10000.0))
+            }else{egui::pos2(rect.left()+((lon+84.0)/5.0) as f32*rect.width(),rect.bottom()-((lat-41.0)/4.0) as f32*rect.height())}
+        };
+        if controls.globe{
+            ui.painter().circle_stroke(rect.center(),radius,egui::Stroke::new(1.0,egui::Color32::GRAY));
+            for latitude in (-60..=60).step_by(30){
+                let points:Vec<_>=(-180..=180).step_by(5).map(|lon|point(lon as f64,latitude as f64)).collect();
+                for pair in points.windows(2){if rect.contains(pair[0])&&rect.contains(pair[1]){ui.painter().line_segment([pair[0],pair[1]],egui::Stroke::new(1.0,egui::Color32::from_gray(40)));}}
+            }
+            for longitude in (-180..180).step_by(30){
+                let points:Vec<_>=(-90..=90).step_by(5).map(|lat|point(longitude as f64,lat as f64)).collect();
+                for pair in points.windows(2){if rect.contains(pair[0])&&rect.contains(pair[1]){ui.painter().line_segment([pair[0],pair[1]],egui::Stroke::new(1.0,egui::Color32::from_gray(40)));}}
+            }
+        }else{
+            for lat in [42.0,43.0,44.0]{ui.painter().line_segment([point(-84.0,lat),point(-79.0,lat)],egui::Stroke::new(1.0,egui::Color32::from_gray(40)));}
+            for lon in [-83.0,-82.0,-81.0,-80.0]{ui.painter().line_segment([point(lon,41.0),point(lon,45.0)],egui::Stroke::new(1.0,egui::Color32::from_gray(40)));}
+        }
         let path=[point(-83.05,42.33),point(-83.04,42.31),point(-81.22,42.95),point(-79.76,43.73)];
-        for p in path.windows(2){ui.painter().line_segment([p[0],p[1]],egui::Stroke::new(2.0,egui::Color32::from_rgb(47,100,111)));}
+        for p in path.windows(2){if rect.contains(p[0])&&rect.contains(p[1]){ui.painter().line_segment([p[0],p[1]],egui::Stroke::new(2.0,egui::Color32::from_rgb(47,100,111)));}}
         if let Some(rows)=rows {
             for (i,row) in rows.iter().enumerate(){let p=point(row["longitude"].as_f64().unwrap_or(0.0),row["latitude"].as_f64().unwrap_or(0.0));let selected=row["id"].as_str()==state.selected_id.as_deref();
+                if !rect.contains(p){continue;}
                 ui.painter().circle_filled(p,if selected{7.0}else{5.0},if selected{egui::Color32::WHITE}else{egui::Color32::from_rgb(85,183,185)});
                 if ui.interact(egui::Rect::from_center_size(p,egui::vec2(18.0,18.0)),egui::Id::new(("map",i)),egui::Sense::click()).clicked(){state.selected_id=row["id"].as_str().map(str::to_owned);}
             }
+            if let Some(selected)=rows.iter().find(|r|r["id"].as_str()==state.selected_id.as_deref()){
+                ui.collapsing("Selected claim to evidence lineage",|ui|{
+                    ui.strong(text(selected,"id"));
+                    if let Some(support)=selected["assertion"]["support"].as_array(){for artifact in support{ui.label(format!("Supported by {} · exact text in inspector",text(artifact,"artifactRef")));}}
+                    ui.label("Admission / execution / independent corroboration: not established by this synthetic view.");
+                });
+            }
+            ui.collapsing("Availability chart / structured alternative",|ui|{
+                ui.small("Count of shown records by usable UTC hour; denominator = shown records. This is not source coverage or physical activity.");
+                let mut hours=std::collections::BTreeMap::<String,usize>::new();
+                for row in rows{let hour=text(row,"availableAt").get(11..13).unwrap_or("unknown").to_owned();*hours.entry(hour).or_default()+=1;}
+                for (hour,count) in hours{ui.horizontal(|ui|{ui.label(format!("{hour}:00 UTC · {count} records"));ui.add(egui::ProgressBar::new(count as f32/rows.len().max(1) as f32).desired_width(150.0));});}
+            });
             ui.add_space(8.0);ui.strong(format!("{} available records · selection links map, table and evidence",rows.len()));
             egui::ScrollArea::vertical().max_height(300.0).show(ui,|ui|{
                 egui::Grid::new("results").striped(true).num_columns(3).show(ui,|ui|{

@@ -1,0 +1,31 @@
+{
+  "schema": "wls.validated-source.v1",
+  "sourceRevision": "sha256:64602e3ba5545df8f51ed71c93c77a29df3b25e45d6204758dbcaea09daf2929",
+  "cleanCheckoutPass": true,
+  "logs": [
+    {
+      "path": "docs/qualification/current/python.log",
+      "sha256": "ad82f79939eee282728fde0dc509012d8c3bb0d3b005ed6886d31092a5fbbb25"
+    },
+    {
+      "path": "docs/qualification/current/node.log",
+      "sha256": "0a22d6c69dcc320183571893bb5def6988856aff1f01563fba6699a502448c69"
+    },
+    {
+      "path": "docs/qualification/current/typecheck.log",
+      "sha256": "277f2071d6403a15dbb2b9340ff692fb030f7252657ea15fe3d972afb35e3839"
+    },
+    {
+      "path": "docs/qualification/current/rust.log",
+      "sha256": "5c5c4415757127b274a30533b3e5aafe430838a9ea5eda40b5c9ee6fec85e601"
+    },
+    {
+      "path": "docs/qualification/current/native-build.log",
+      "sha256": "f1d0e587f4eaf9c5f6803d3e9210c0e1b536942252f03191c763f7b78b97cc4a"
+    },
+    {
+      "path": "docs/qualification/current/checks.json",
+      "sha256": "25f2200a81073bf794bbb8c1d5974404e1438f19ca9760b46b6683abbe75a067"
+    }
+  ]
+}

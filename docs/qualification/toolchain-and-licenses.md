@@ -43,3 +43,19 @@ The synthetic text and schematic geometry were authored for this fixture.
 The Python lock currently pins versions, not a complete offline wheelhouse with
 artifact hashes. A reproducible offline distribution remains T43 work. No CI
 workflow was activated and no install-time scripts were enabled for npm.
+
+## Current continuation (supersedes earlier integration inventory)
+
+Selected native DAF/SCOUT/NCP/Bench/Recompiler/Ledger modules now have private local
+integration evidence. Exact unchanged source selections, notices and hashes are under
+adapters/vendor and docs/reference-inventory/vendored-runtime.json. RustGIS geometry
+and FrameMapper's industrial quality validator are also retained unchanged with notices.
+No full upstream desktop/web application was imported. Ledger and the pinned SCOUT
+tree have no reviewed root licence; distribution/deployment clearance remains open.
+
+Node dependencies now pin MCP SDK 1.32.1 and esbuild 0.28.2 after the audit fixes,
+plus PGlite 0.5.8, drizzle-orm 0.45.2 and zod 4.4.3. Python adds numpy 2.4.3 for the
+actual NCP contract runtime. requirements.hashed.lock and current/wheelhouse.json bind
+all 12 Linux/CPython3.12 wheel files. These bytes were installed offline in a source-only
+copy. This is one-platform reproduction with provisioned caches, not universal portability.
+Private manual CI is configured but no runner execution is claimed.

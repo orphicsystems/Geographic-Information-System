@@ -49,3 +49,26 @@ Only exact schema v1/version 1.0.0 is accepted. Unknown versions fail explicitly
 No old contract is silently rewritten. There is no deprecated-version migration
 yet because no earlier WLS version is supported. Provider namespaces remain
 unchanged; WLP is not used as a replacement for any existing ID.
+
+## Explicit exact-number transport and native migration
+
+`exact-numbers.json` adds shared Rust/Python/TypeScript rational and decimal vectors.
+Rationals preserve the received numerator/denominator representation, including
+unreduced forms; callers may compute with a reduced internal Fraction but may not
+replace or rehash the retained input. Numerators use canonical signed integer
+strings, denominators canonical positive integer strings. Negative integer zero,
+leading zeros, zero/negative denominators and floating/boolean fields refuse.
+Decimal strings have an explicit sign and optional fractional digits, no exponent
+or implicit float conversion. Units and applicability remain operation-specific.
+
+`native_loads` first enforces shared JSON limits, then preserves Python integer
+fields for native upstream validators. The outer codec's binary64 representation
+is a separate scope. The worker host retains exact output bytes, their independent
+SHA-256 and the parsed native receipt. Native Bench and Recompiler digest fields
+are never replaced by the outer digest. Reopening verifies retained seals/packet
+bytes; it does not select a current provider or execute the historical request.
+
+The pure historical projection now enforces transitive dependency availability
+and pins only eligible records at a cutoff. Appending future data cannot change
+a prior projection identity. This is tested separately from the current synthetic
+HTTP reader; it is not a claim that a genuine Ledger query service is connected.

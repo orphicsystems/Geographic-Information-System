@@ -1,0 +1,71 @@
+"""Record performed work without converting partial checks into milestone acceptance."""
+from pathlib import Path
+import hashlib,json,subprocess
+ROOT=Path(__file__).resolve().parents[1]
+# Code/input identity excludes reports and this manifest, preventing circular self-hashing.
+paths=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=ROOT).decode().split('\0')
+files=[]
+for name in sorted(set(paths)):
+ if not name or not (ROOT/name).is_file():continue
+ if name.startswith(('adapters/','apps/','contracts/','fixtures/','python/','services/','source-registry/','tests/','tools/','.github/')) or name in {'Cargo.toml','Cargo.lock','package.json','package-lock.json','requirements.lock','requirements.hashed.lock','rust-toolchain.toml','tsconfig.json','.node-version','.python-version'}:
+  files.append({'path':name,'sha256':hashlib.sha256((ROOT/name).read_bytes()).hexdigest()})
+revision='sha256:'+hashlib.sha256(json.dumps(files,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+manifest=ROOT/'docs/qualification/source-manifest.json'
+baseline=ROOT/'docs/qualification/baseline-source-manifest.json'
+if not baseline.exists():baseline.write_bytes(manifest.read_bytes())
+manifest.write_text(json.dumps({'schema':'wls.implementation-source-manifest.v1','scope':'code, tests, inputs and build configuration; reports excluded','revision':revision,'files':files},indent=2)+'\n')
+updates={
+'T04':('partial','Eleven schemas plus shared exact rational/decimal vectors and native-preserving JSON decoding implemented; full operation-specific contract acceptance remains open.','contracts.md','Finish exact-support span, operation reader and complete migration acceptance.'),
+'T05':('partial','Three-language serialization/exact-number vectors, native byte preservation, actual worker dispositions, pinned upstream subsets and no-rerun dossier reopening tested.','reference-inventory/vendored-runtime.json','Finish complete retained migration/semantic-port parity and dependency gates.'),
+'T06':('partial','Bounded fixture projections, snapshot pagination and retained synthetic dossier/analysis/findings reads work; prior acceptance gates remain open.','qualification/current/node.log','Connect qualified canonical projections after contract/authority acceptance.'),
+'T07':('partial','Native HTTP-linked views, map/globe projection, search, clock/evidence, counts and lineage; keyboard/failure isolation and software smoke pass.','qualification/native-smoke.log','Close prerequisites; finish all declared product and interaction requirements.'),
+'T08':('partial','Three source modes, narrow commands, frame refusal, stale generations and globe-coordinate semantics tested; full scene/industrial port and captures absent.','qualification/current/rust.log','Finish mapped scene/recheck parity; supply exact retained industrial captures.'),
+'T09':('partial','Six independent rights gates remain fail-closed; research candidates preserved and actual terms/access probes recorded.','qualification/source-access-attempts.json','Retain reviewed source-specific terms and qualify each action scope.'),
+'T10':('partial','Actual DAF/SCOUT acquisition, DurablePool.restore, checkpoint/revision/deduplication/timeout/rights tests pass.','qualification/current/python.log','Qualify cancellation/partial pagination/source-specific transports and actual source captures.'),
+'T11':('partial','Actual unchanged Ledger SQL admission and immutable-file adapter pass retry/refusal/conflict rollback/readback-corruption checks in isolated test DB.','qualification/current/node.log','Bind operational canonical storage/roles/rights and genuine captures; finish recovery qualification.'),
+'T12':('partial','Exact URL, public-address-pinned TLS/no-redirect/body limits and SSRF tests; CPU worker cancellation/time/memory/output policies enforced. Direct source DNS blocked.','qualification/current/python.log','Qualify source transport, rate/retry policies, hostile document/archive parsing and full boundary matrix.'),
+'T13':('partial','Transitive input/map/model availability, half-open dispatch intervals, correction history and stable pre-future-append projection identity tested.','qualification/current/python.log','Bind historical projections to actual retained Ledger records and all dependency families.'),
+'T14':('partial','Namespaced candidate groups/conflicts and historical revisions preserve alternatives; no first-provider canonical choice.','qualification/current/python.log','Implement full adjudication/classification/ownership version workflows against admitted evidence.'),
+'T15':('partial','Seven operations run through actual ciw registry/schema/runner with payload/evidence binding, pinned native process workers and distinct replay IDs.','qualification/current/python.log','Complete registered acquisition/spatial/imagery composition, persisted canonical result/failure recovery and operational role gates.'),
+'T16':('partial','Unchanged FrameMapper quality validator and headless candidate projection integrated; conflicts/source failures remain explicit and writes excluded.','qualification/current/node.log','Finish selected economy rule migration and Ledger/NCP product integration.'),
+'T17':('partial','Scoped findings, upstream dependency groups and exact packet lineage implemented; mirrors do not multiply underlying source count.','qualification/current/python.log','Bind independent verification occurrences and genuine evidence lineage in native workflows.'),
+'T18':('partial','Rights-aware packet builder, offline verification, immutable saved view objects and three retained synthetic NCP dossiers reopen without execution.','qualification/current/python.log','Finish canonical packet/result retrieval and persistent application-level reopening.'),
+'T22':('partial','Exact materials exposure/concentration operation and correction/suppression tests; retained synthetic NCP dossier available through API/MCP.','../fixtures/offline-dossiers/materials.json','Complete source pack, canonical chain and native material/entity/corridor drilldown.'),
+'T23':('partial','Direction/mode/dispatch intersection and direction-changing correction tests; retained synthetic NCP corridor dossier and native fixture view.','../fixtures/offline-dossiers/corridor.json','Complete genuine origin-to-destination source coverage, geometry and native correction comparison.'),
+'T24':('partial','Procedure/lot grouping, exact requirement/deadline/status diffs and cancellation non-actionability; retained synthetic NCP dossier.','../fixtures/offline-dossiers/procurement.json','Implement source normalizers and full native side-by-side original-language investigation.'),
+'T25':('partial','Bounded Rust worker uses unchanged RustGIS lower geometry crate; Point GeoJSON inspection/filtering and distance pass; raster/COG explicitly refuses.','qualification/current/rust.log','Implement/qualify lower data/tiles APIs and actual raster-window resolution/limits.'),
+'T26':('partial','Dateline/poles, spherical distance, coordinate bounds and unsupported CRS/vertical-grid refusal tested.','qualification/current/rust.log','Qualify route/polygon intersections, transforms, geometry degeneracy and declared tolerances.'),
+'T27':('partial','Native map/globe semantic picking and double-precision projection; selected inspector input isolation tested.','qualification/native-smoke.log','Integrate qualified product geometry, clustering/LOD and large-navigation acceptance.'),
+'T28':('partial','Imagery comparison checks bind cutoffs, sensor/processing/CRS/masks/resolution/model rights and pins. No licensed image pair selected.','qualification/current/python.log','Supply licensed paired imagery, masks and model/label manifests; freeze operation contracts.'),
+'T29':('partial','CPU process resource host qualified; GeoAI activation fails with exact missing-bundle/offline-constructor reason before importing model code.','../python/wls/imagery.py','Qualify pinned CPU model environment, offline weights loading and inference resource probes.'),
+'T31':('partial','Separate mask IoU/precision/recall evaluator, invalid-mask tests and site/time-group leakage refusal implemented.','qualification/current/python.log','Run genuine retained grouped evaluation and implement native imagery overlays/review dispositions.'),
+'T32':('partial','Actual Bench evaluate_samples and verify_replay_bundle allowlisted worker calls; declared metrics and unavailable truth tested; native bytes retained.','qualification/current/python.log','Complete registered replay-bundle integration and retained verification findings after prerequisite acceptance.'),
+'T33':('partial','Actual exact-affine process wrapper retains native accepted/held/refused receipts and original candidates.','qualification/current/python.log','Complete full wrapper adversarial/dimensional/covariance policy composition under admitted evidence.'),
+'T34':('partial','Bounded raw-bound periodogram feature refuses missing/future/irregular samples; shifted equal-power series retain distinct identities.','qualification/current/python.log','Finish physical-observation metadata contract and admitted operation composition.'),
+'T35':('partial','Native numerical policy/byte scopes and incompatible imagery/frame gates tested separately; full cross-instrument composition not executed.','qualification/current/python.log','Compose qualified FrameMapper/RustGIS/GeoAI/Bench/Recompiler outputs only after all dependencies pass.'),
+'T36':('partial','Linked record selection, availability counts with denominator/table alternative and selected claim/evidence lineage in Bevy.','qualification/native-smoke.log','Finish bounded entity graph, exposure charts, revision tracks and virtualized sortable results.'),
+'T37':('partial','Integrity-bound saved view/packet objects and retained dossiers reopen; evidence failure retains last valid native view.','qualification/current/python.log','Implement persistent native saved investigations, original-language/date/scenario comparisons and complete inspectors.'),
+'T38':('partial','Native keyboard, inspector pointer isolation, empty/loading/failure paint and high-contrast controls tested.','qualification/current/rust.log','Execute all three complete pointer/keyboard/failure walkthroughs; qualify actual assistive technology.'),
+'T39':('partial','Real stdio MCP and shared reads expose projection/evidence/dossier/analysis/findings; unregistered write/shell/SQL/URL tools refuse.','qualification/current/node.log','Bind genuine rights-aware canonical data, bounded search/comparisons and all read-role endpoint tests.'),
+'T40':('partial','Privileged controls disabled, read-role refusal and exact recipient/content-digest export preview implemented; no sender exists.','qualification/current/node.log','Finish retained attempt/outcome audit and command idempotency under explicit roles.'),
+'T41':('partial','Short 1440x900 software Vulkan smoke measured 112 intervals: p50 52.741ms/p95 209.002ms; no qualified hardware/browser performance claim.','qualification/native-smoke.log','Run approved named-hardware budgets and separate WASM/accessibility feasibility tests; preserve >=80C fail-closed gate.'),
+'T42':('partial','Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed.','qualification/current/checks.json','Finish every matrix disposition and genuine canonical crash/recovery/replay tests.'),
+'T43':('partial','Exact source pins, hashed Linux wheels and source-only offline reproduction pass; manual private CI configured but unrun.','qualification/current/clean-checkout.json','Qualify approved runner, portable packaging and remaining bills of materials.'),
+'T46':('partial','Disabled C++ subprocess/C ABI ADR specifies ownership, bounds, allocator, errors, cancellation and activation evidence.','adr/046-disabled-cpp.md','Keep disabled; prerequisite acceptance and later explicit activation remain required.'),
+'T47':('partial','Disabled Julia process ADR specifies pinned depot/manifests, framing, resource/startup limits and parity gates.','adr/047-disabled-julia.md','Keep disabled; prerequisite acceptance and later explicit activation remain required.'),
+'T48':('partial','Updated private source, runbook, manifests, qualification and explicit NO-GO handover; no full closeout claim.','qualification/report.md','Close all prior tasks, genuine dossiers and decision-value gates before final acceptance.')}
+ledger=json.loads((ROOT/'docs/task-ledger.json').read_text());ledger.update(revision=revision,releaseDecision='no-go')
+for task in ledger['tasks']:
+ task['revision']=revision
+ if task['task'] in updates:
+  status,work,evidence,next_action=updates[task['task']]
+  task.update(status=status,workPerformed=work,evidence='docs/'+evidence if not evidence.startswith('../') else evidence[3:],nextAction=next_action,commands='See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.')
+ if task['task'] in ['T19','T20','T21','T30','T44','T45']:
+  task['nextAction']='Implement remaining source/product path after its declared dependency gates and required source/model inputs pass. Do not count synthetic dossier success as acceptance.'
+(ROOT/'docs/task-ledger.json').write_text(json.dumps(ledger,indent=2)+'\n')
+lines=['# T01–T48 implementation and acceptance ledger','', 'All 48 tasks remain in scope. Individual checks do not close milestone gates. `partial` means implemented work exists but the complete task is not accepted; `not-run` names unperformed scope. Source and permission blockers do not disguise remaining engineering.', '', 'Source/input revision: `'+revision+'`. Release: **NO-GO**. The full work order remains incomplete.','','| Task | Status | Performed work / evidence | Next action |','|---|---|---|---|']
+for t in ledger['tasks']:
+ link=t['evidence'];target='../'+link if not link.startswith('docs/') else link[5:]
+ lines.append('| '+t['task']+' — '+t['title']+' | '+t['status']+' | '+t['workPerformed'].replace('|','/')+' ['+link+']('+target+') | '+t['nextAction'].replace('|','/')+' |')
+(ROOT/'docs/task-ledger.md').write_text('\n'.join(lines)+'\n')
+print(revision,len(files),'code/input files')

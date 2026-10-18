@@ -1,5 +1,5 @@
 [workspace]
-members = ["apps/bevy-dashboard"]
+members = ["apps/bevy-dashboard", "services/geospatial-worker", "adapters/rustgis-geom"]
 resolver = "2"
 
 [profile.dev]

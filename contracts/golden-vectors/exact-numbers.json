@@ -1,0 +1,13 @@
+[
+ {"id":"rational-large","value":{"kind":"rational","numerator":"9007199254740993","denominator":"3"},"accept":true},
+ {"id":"rational-unreduced-preserved","value":{"kind":"rational","numerator":"2","denominator":"4"},"accept":true},
+ {"id":"rational-negative","value":{"kind":"rational","numerator":"-3","denominator":"7"},"accept":true},
+ {"id":"zero-denominator","value":{"kind":"rational","numerator":"1","denominator":"0"},"accept":false},
+ {"id":"negative-denominator","value":{"kind":"rational","numerator":"1","denominator":"-1"},"accept":false},
+ {"id":"negative-zero-numerator","value":{"kind":"rational","numerator":"-0","denominator":"1"},"accept":false},
+ {"id":"noncanonical-integer","value":{"kind":"rational","numerator":"01","denominator":"1"},"accept":false},
+ {"id":"decimal-precise","value":{"kind":"decimal","value":"0.10000000000000000001"},"accept":true},
+ {"id":"decimal-money","value":{"kind":"decimal","value":"-1250.25"},"accept":true},
+ {"id":"decimal-exponent","value":{"kind":"decimal","value":"1e-4"},"accept":false},
+ {"id":"decimal-boolean","value":{"kind":"decimal","value":true},"accept":false}
+]

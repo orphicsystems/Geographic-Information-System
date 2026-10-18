@@ -1,40 +1,47 @@
 # World Logistics System
 
-Private implementation checkpoint for the **Materials and Logistics Data Intelligence System**.
-Repository identity: **1424870323**, currently `notationsystems/World-Logistics-System`.
+Private Materials and Logistics Data Intelligence System, repository ID **1424870323**
+(`notationsystems/World-Logistics-System`).
 
-**The full T01–T48 work order is not complete.** This checkpoint provides a built
-and tested offline Bevy investigation application, a bounded JavaScript fixture
-service, versioned contracts, cross-language conformance checks, source-reference
-verification and independent source-rights gates. All displayed data is explicitly
-synthetic. There is no production release, genuine-source integration or deployment.
+The implementation now includes native Data Intake capture/checkpoint bindings,
+Ledger retain/admit/readback integration tests, registered NCP process workers,
+materials/corridor/procurement analyses, retained offline dossiers, read-only API/MCP,
+a bounded RustGIS geometry worker and a native Bevy investigation application.
 
-The application links a schematic map, result table, cutoff control and exact
-fixture evidence inspector across materials, corridor and procurement views.
-Late usability, amendment history, stale responses, missing evidence, restricted
-display, unsupported knowledge queries and read/write separation have tests.
+**The complete T01–T48 acceptance chain remains open. Operational release is NO-GO.**
+Actual source acquisition and canonical service qualification, genuine-source dossiers,
+full raster/geometry operations, GeoAI inference and evaluation, complete native
+product workflows, hosted CI and decision usefulness are not established. Implemented
+parts and remaining engineering are separated in the task ledger; tests do not promote
+synthetic records into genuine evidence.
 
-The existing Data Intake, State Ledger and NCP remain the owners of acquisition,
-canonical admission and execution. Their runtime integration is unfinished;
-this repository does not replace them with a local journal or execution engine.
+The Bevy application provides a schematic map/globe projection, record search, linked
+selection, clock/evidence inspection, availability counts and lineage detail. Its HTTP
+projection remains explicitly synthetic. The three offline dossiers execute real NCP
+operations over author-owned test inputs and reopen without executing again. They are
+not canonical Ledger admissions or source-backed product qualification.
 
-- [Run and reproduce](docs/runbook.md)
-- [Executed checks and limits](docs/qualification/report.md)
-- [All 48 tasks and current dispositions](docs/task-ledger.md)
-- [Governing consolidated work order](docs/work-order.md)
-- [Architecture and authority boundaries](docs/architecture.md)
-- [Three product charters](docs/product-charters.md)
-- [Contract profile](docs/contracts.md)
-- [Integration gates](docs/integration-gates.md)
-- [Toolchains, dependencies and licenses](docs/qualification/toolchain-and-licenses.md)
+Data Intake (`daf`/SCOUT), Ledger and NCP (`ciw`) retain acquisition, admission and
+execution ownership. Selected unchanged upstream runtimes preserve their namespaces,
+source hashes and notices. No replacement canonical journal is introduced.
 
-Quick start after installing the pinned dependencies:
+- [Current qualification and release decision](docs/qualification/report.md)
+- [All 48 task dispositions](docs/task-ledger.md)
+- [Private operator and reproduction runbook](docs/operations.md)
+- [Governing work order](docs/work-order.md)
+- [Architecture](docs/architecture.md) · [Contracts](docs/contracts.md)
+- [Remaining integration gates](docs/integration-gates.md)
 
-```sh
+```
 npm run serve
-# In another terminal:
 cargo run --locked --offline -p wls-dashboard
+# Or connect a local client to the read-only stdio server:
+npm run mcp
 ```
 
-No custom C++ provider, Julia runtime, GeoAI model, source credential, paid feed,
-outbound notification, public CI workflow or external delivery is enabled.
+The MCP reads expose projection, evidence, retained dossier, analysis and scoped
+findings. They cannot collect sources, admit records, execute workers, bid or send.
+
+No public deployment, paid feed, new credential, outbound notification, physical GPU
+work, custom C++ provider or Julia runtime is enabled. GeoAI activation fails closed
+without qualified local imagery, model/weights, masks and grouped evaluation labels.

@@ -1,0 +1,11 @@
+{
+ "schema":"wls.source-access-observations.v1",
+ "observedOn":"2026-10-18",
+ "attempts":[
+  {"url":"https://www.statcan.gc.ca/en/terms-conditions/open-licence","transport":"environment HTTPS proxy via urllib","status":"response-received","httpStatus":200,"observedBytes":27005,"rightsQualified":false,"limitation":"No source-product scope or retained terms-byte receipt was established by this probe."},
+  {"url":"https://eccc-msc.github.io/open-data/licence/readme_en/","transport":"environment HTTPS proxy via urllib","status":"response-received","httpStatus":200,"observedBytes":17355,"rightsQualified":false},
+  {"url":"https://canadabuys.canada.ca/en/procurement-and-contracting-data","transport":"environment HTTPS proxy via urllib","status":"refused","httpStatus":403,"rightsQualified":false},
+  {"url":"https://eccc-msc.github.io/open-data/licence/readme_en/","transport":"address-pinned direct HTTPS fetcher","status":"blocked","diagnostic":"gaierror: Temporary failure in name resolution","rightsQualified":false}
+ ],
+ "conclusion":"These probes do not qualify acquisition or any of the three genuine-source investigations. No proxy fallback was silently activated in the hardened source collector."
+}

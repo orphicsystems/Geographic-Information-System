@@ -1,0 +1,32 @@
+name: Private CPU qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wls-private-qualification
+  cancel-in-progress: false
+jobs:
+  offline:
+    # Owner-provisioned, approved runner with exact toolchains and offline caches.
+    runs-on: [self-hosted, wls-private-qualified]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check approved toolchains
+        run: |
+          test "$(node --version)" = "v24.19.0"
+          python3 -c 'import sys; assert sys.version_info[:3] == (3,12,14)'
+          test "$(rustc --version | cut -d " " -f 2)" = "1.90.0"
+      - name: Prepare from owner-provisioned offline caches
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --no-index --find-links /opt/wls/wheelhouse --require-hashes -r requirements.hashed.lock
+          npm ci --offline --ignore-scripts
+      - name: Verify retained source identities
+        run: .venv/bin/python tools/check_runtime_pins.py
+      - name: CPU tests and locked offline builds
+        run: .venv/bin/python tools/qualify.py
+      # No upload-artifact, GPU task, source collection or outbound notification.

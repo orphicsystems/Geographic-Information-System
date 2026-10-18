@@ -1,0 +1,389 @@
+{
+  "schema": "wls.evidence-packet.v1",
+  "investigation": {
+    "schema": "wls.offline-investigation.v1",
+    "product": "corridor",
+    "dataMode": "synthetic-main",
+    "canonicalAdmission": false,
+    "run": {
+      "run_id": "wls-input:4bb870550e5b5dfafc247fe4f0f0af636896216014dbe2ce80c29c2b8bff90b6",
+      "instrument": "wls.domain-input.v1",
+      "metadata": {
+        "duration_s": 1,
+        "sample_count": 1,
+        "coordinate_frame": "wls-domain-index",
+        "provenance": {
+          "artifactRefs": [
+            "fixture-artifact:401-restriction"
+          ],
+          "mode": "synthetic-main",
+          "kind": "domain-input-binding"
+        },
+        "manifest": {
+          "instrument_id": "wls.domain-input.v1",
+          "version": "1",
+          "role": "backend",
+          "inputs": [],
+          "outputs": [
+            "run.v1"
+          ],
+          "units": {
+            "event": "1"
+          },
+          "frames": [
+            "wls-domain-index"
+          ],
+          "sampling": {},
+          "normalization": {},
+          "supported_operations": [],
+          "determinism": {},
+          "tolerance_policy": {},
+          "calibration_requirements": {},
+          "manifest_schema": "ciw.instrument-manifest.v1"
+        },
+        "wlsInputDigest": "sha256:4bb870550e5b5dfafc247fe4f0f0af636896216014dbe2ce80c29c2b8bff90b6"
+      },
+      "time_s": [
+        0
+      ],
+      "channels": {
+        "event": {
+          "unit": "1",
+          "values": [
+            0
+          ]
+        }
+      },
+      "evidence_id": "sha256:5592354543e3e98bdb790baa050363c64a189023f51e2ab9807f08ad421c78de"
+    },
+    "execution": {
+      "schema": "ciw.execution.v1",
+      "execution_id": "execution-88c7e5c0d3e743adbfc27b1b38e71e24",
+      "operation_id": "wls.corridor-evidence.v1",
+      "evidence_id": "sha256:5592354543e3e98bdb790baa050363c64a189023f51e2ab9807f08ad421c78de",
+      "run_id": "wls-input:4bb870550e5b5dfafc247fe4f0f0af636896216014dbe2ce80c29c2b8bff90b6",
+      "selection_revision": 0,
+      "channel": "event",
+      "interval_s": [
+        0,
+        1
+      ],
+      "parameters": {
+        "payload": {
+          "records": [
+            {
+              "id": "fixture-row:401-restriction",
+              "availableAt": "2026-10-18T12:05:00Z",
+              "support": [
+                "fixture-artifact:401-restriction"
+              ],
+              "routeNodes": [
+                "fixture:401"
+              ],
+              "direction": "east",
+              "modes": [
+                "road"
+              ],
+              "effectiveFrom": "2026-10-18T14:00:00Z",
+              "effectiveTo": "2026-10-18T16:00:00Z",
+              "eventStatus": "planned"
+            }
+          ],
+          "cutoff": "2026-10-18T17:00:00Z",
+          "route_nodes": [
+            "fixture:401"
+          ],
+          "direction": "east",
+          "mode": "road",
+          "dispatch_at": "2026-10-18T15:00:00Z"
+        }
+      },
+      "created_at": "2026-10-18T23:43:38.381869+00:00",
+      "runtime": {
+        "provider": "wls.process-worker.v1",
+        "codeDigest": "sha256:c7fdb01c0cbc9e4fe5db7400597ba0765fe1724e0ee452a3c7e33f5a234f38bd",
+        "operationId": "wls.corridor-evidence.v1",
+        "isolation": "cpu/subprocess/resource-limits"
+      },
+      "status": "completed",
+      "result_id": "result-1d033324f0124dd1adb7488d40e6d822",
+      "record_digest": "sha256:826dd3cabd695c5f80b7d82411377103ebf8c5211e41ba5602ebbdfa5c443a8a"
+    },
+    "result": {
+      "schema": "ciw.operation-result.v1",
+      "result_id": "result-1d033324f0124dd1adb7488d40e6d822",
+      "execution_id": "execution-88c7e5c0d3e743adbfc27b1b38e71e24",
+      "operation_id": "wls.corridor-evidence.v1",
+      "evidence_id": "sha256:5592354543e3e98bdb790baa050363c64a189023f51e2ab9807f08ad421c78de",
+      "run_id": "wls-input:4bb870550e5b5dfafc247fe4f0f0af636896216014dbe2ce80c29c2b8bff90b6",
+      "selection_revision": 0,
+      "channel": "event",
+      "interval_s": [
+        0,
+        1
+      ],
+      "created_at": "2026-10-18T23:43:38.381869+00:00",
+      "recording_file": "retained://caller-recording",
+      "verification_id": null,
+      "verification_status": "not_verified",
+      "role": "backend",
+      "runtime": {
+        "provider": "wls.process-worker.v1",
+        "codeDigest": "sha256:c7fdb01c0cbc9e4fe5db7400597ba0765fe1724e0ee452a3c7e33f5a234f38bd",
+        "operationId": "wls.corridor-evidence.v1",
+        "isolation": "cpu/subprocess/resource-limits"
+      },
+      "parameters": {
+        "payload": {
+          "records": [
+            {
+              "id": "fixture-row:401-restriction",
+              "availableAt": "2026-10-18T12:05:00Z",
+              "support": [
+                "fixture-artifact:401-restriction"
+              ],
+              "routeNodes": [
+                "fixture:401"
+              ],
+              "direction": "east",
+              "modes": [
+                "road"
+              ],
+              "effectiveFrom": "2026-10-18T14:00:00Z",
+              "effectiveTo": "2026-10-18T16:00:00Z",
+              "eventStatus": "planned"
+            }
+          ],
+          "cutoff": "2026-10-18T17:00:00Z",
+          "route_nodes": [
+            "fixture:401"
+          ],
+          "direction": "east",
+          "mode": "road",
+          "dispatch_at": "2026-10-18T15:00:00Z"
+        }
+      },
+      "data": {
+        "worker": {
+          "status": "completed",
+          "output": {
+            "schema": "wls.corridor-evidence.v1",
+            "cutoff": "2026-10-18T17:00:00Z",
+            "dispatchAt": "2026-10-18T15:00:00Z",
+            "direction": "east",
+            "mode": "road",
+            "events": [
+              {
+                "id": "fixture-row:401-restriction",
+                "availableAt": "2026-10-18T12:05:00Z",
+                "support": [
+                  "fixture-artifact:401-restriction"
+                ],
+                "routeNodes": [
+                  "fixture:401"
+                ],
+                "direction": "east",
+                "modes": [
+                  "road"
+                ],
+                "effectiveFrom": "2026-10-18T14:00:00Z",
+                "effectiveTo": "2026-10-18T16:00:00Z",
+                "eventStatus": "planned"
+              }
+            ],
+            "applicableRefs": [
+              "fixture-row:401-restriction"
+            ],
+            "limitations": [
+              "Route-node matching uses declared topology, not a geometric clearance assessment."
+            ]
+          },
+          "exitCode": 0,
+          "elapsedSeconds": 0.15161061900289496,
+          "codeDigest": "sha256:c7fdb01c0cbc9e4fe5db7400597ba0765fe1724e0ee452a3c7e33f5a234f38bd",
+          "inputDigest": "sha256:70c9771d1c4987d9d8e6a8ae5e8e5b9d60918d029e38b494465c9aba1a37c405",
+          "resourcePolicy": {
+            "input_bytes": 1048576,
+            "output_bytes": 1048576,
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 10,
+            "wall_seconds": 15
+          },
+          "nativeOutputBytesHex": "7b22736368656d61223a22776c732e636f727269646f722d65766964656e63652e7631222c226375746f6666223a22323032362d31302d31385431373a30303a30305a222c2264697370617463684174223a22323032362d31302d31385431353a30303a30305a222c22646972656374696f6e223a2265617374222c226d6f6465223a22726f6164222c226576656e7473223a5b7b226964223a22666978747572652d726f773a3430312d7265737472696374696f6e222c22617661696c61626c654174223a22323032362d31302d31385431323a30353a30305a222c22737570706f7274223a5b22666978747572652d61727469666163743a3430312d7265737472696374696f6e225d2c22726f7574654e6f646573223a5b22666978747572653a343031225d2c22646972656374696f6e223a2265617374222c226d6f646573223a5b22726f6164225d2c2265666665637469766546726f6d223a22323032362d31302d31385431343a30303a30305a222c22656666656374697665546f223a22323032362d31302d31385431363a30303a30305a222c226576656e74537461747573223a22706c616e6e6564227d5d2c226170706c696361626c6552656673223a5b22666978747572652d726f773a3430312d7265737472696374696f6e225d2c226c696d69746174696f6e73223a5b22526f7574652d6e6f6465206d61746368696e672075736573206465636c6172656420746f706f6c6f67792c206e6f7420612067656f6d657472696320636c656172616e6365206173736573736d656e742e225d7d",
+          "nativeOutputDigest": "sha256:74d055e3a0bf3b8852e3267b924d9990ccb7f5b92223a9797b9cf6691249e03a",
+          "isolation": "process/resource limits; trusted code only, not an OS network sandbox"
+        },
+        "nativeOutput": {
+          "schema": "wls.corridor-evidence.v1",
+          "cutoff": "2026-10-18T17:00:00Z",
+          "dispatchAt": "2026-10-18T15:00:00Z",
+          "direction": "east",
+          "mode": "road",
+          "events": [
+            {
+              "id": "fixture-row:401-restriction",
+              "availableAt": "2026-10-18T12:05:00Z",
+              "support": [
+                "fixture-artifact:401-restriction"
+              ],
+              "routeNodes": [
+                "fixture:401"
+              ],
+              "direction": "east",
+              "modes": [
+                "road"
+              ],
+              "effectiveFrom": "2026-10-18T14:00:00Z",
+              "effectiveTo": "2026-10-18T16:00:00Z",
+              "eventStatus": "planned"
+            }
+          ],
+          "applicableRefs": [
+            "fixture-row:401-restriction"
+          ],
+          "limitations": [
+            "Route-node matching uses declared topology, not a geometric clearance assessment."
+          ]
+        },
+        "inputEvidenceId": "sha256:5592354543e3e98bdb790baa050363c64a189023f51e2ab9807f08ad421c78de",
+        "provenanceStatus": "caller-bound; Ledger admission is separately required"
+      },
+      "record_digest": "sha256:212183dafa0be31f847799e6a07442fe4c5ab660ac267c079a5b791ee78b232f"
+    },
+    "inputDigest": "sha256:4bb870550e5b5dfafc247fe4f0f0af636896216014dbe2ce80c29c2b8bff90b6",
+    "inputs": {
+      "records": [
+        {
+          "id": "fixture-row:401-restriction",
+          "availableAt": "2026-10-18T12:05:00Z",
+          "support": [
+            "fixture-artifact:401-restriction"
+          ],
+          "routeNodes": [
+            "fixture:401"
+          ],
+          "direction": "east",
+          "modes": [
+            "road"
+          ],
+          "effectiveFrom": "2026-10-18T14:00:00Z",
+          "effectiveTo": "2026-10-18T16:00:00Z",
+          "eventStatus": "planned"
+        }
+      ],
+      "cutoff": "2026-10-18T17:00:00Z",
+      "route_nodes": [
+        "fixture:401"
+      ],
+      "direction": "east",
+      "mode": "road",
+      "dispatch_at": "2026-10-18T15:00:00Z"
+    },
+    "findings": [
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:401-restriction",
+        "dimension": "attribution",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:401-restriction",
+        "dimension": "corroboration",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:401-restriction",
+        "dimension": "decision",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:401-restriction",
+        "dimension": "integrity",
+        "outcome": "pass",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:401-restriction",
+        "dimension": "plausibility",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:401-restriction",
+        "dimension": "semantics",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:401-restriction",
+        "dimension": "time",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      }
+    ],
+    "limitations": [
+      "Synthetic fixture; no source capture, Ledger admission or NCP execution.",
+      "Coordinates are schematic. No route-clearance or supplier qualification.",
+      "Ontario 511 / CBSA / ECCC not connected.",
+      "Trade, entity and procurement sources not connected.",
+      "Industrial .industrial-data captures absent.",
+      "Offline NCP worker integration; no genuine-source or decision-value qualification."
+    ]
+  },
+  "manifest": [
+    {
+      "id": "fixture-artifact:401-restriction",
+      "digest": "sha256:43a41ec3995f0e77f9e6bce5c8a75233060cd7384ea7f1e342dc135611f6a4a9",
+      "sizeBytes": 94,
+      "rightsRef": "fixture:rights",
+      "included": true,
+      "disposition": "qualified-scope"
+    }
+  ],
+  "artifactsHex": {
+    "fixture-artifact:401-restriction": "53594e5448455449433a206879706f746865746963616c2065617374626f756e64207265737472696374696f6e2c206566666563746976652031343a3030e2809331363a3030205554433b206e6f742061207265616c206e6f746963652e"
+  },
+  "createdAt": "2026-10-18T17:00:00Z",
+  "externalDelivery": false,
+  "limitations": [
+    "A packet is an export view, not canonical admission or trusted time."
+  ],
+  "packetDigest": "sha256:70b1464e015383e96dedd68ea0303e7723a330939f6672837eb444f79afb4bb9"
+}

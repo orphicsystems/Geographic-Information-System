@@ -1,53 +1,66 @@
-# Concrete authority and source integration gates
+# Integration checks and remaining gates
 
-These findings preserve the 48-task scope. They do not authorize replacement
-authorities, additional accounts, source collection or external distribution.
+## Actual upstream paths exercised
 
-## Data Intake
-At b680efc23cf517ad1003d4d1a16d4d9f7c4cc7d9 the actual Python entry is
-`AcquisitionOrchestrator.run(AcquisitionRequest(source_id, parameters, requested_at))`.
-It resolves SourceRegistry and AdapterRegistry bindings and calls SCOUT's
-`run_scout`; it does not directly admit through a second WLS store.
-`AcquisitionResult` carries native acquired/duplicate/source_unavailable/
-adapter_failure/extraction_failure/persistence_failure outcomes. Failure can
-leave earlier objects retained. A restored DurablePool is needed for correct
-cross-process duplicate flags. The result itself has no execution identity.
+- **Data Intake:** native AcquisitionOrchestrator/execute_plan through SCOUT and
+  DurablePool.restore. Tests cover capture, duplicate restart, revision, timeout,
+  unchanged checkpoint on failure and unknown-rights refusal. DAF admission is not
+  canonical Ledger admission. Extraction failures may retain earlier objects.
+- **Ledger:** unchanged admitRecords and immutable-file helpers, compiled headlessly.
+  Actual embedded PostgreSQL transactions cover retained bytes, admission, duplicate
+  retry, refusal, conflict rollback and corrupted readback. This is an isolated
+  synthetic qualification database, not an existing operational Ledger deployment.
+- **NCP:** actual OperationRegistry, extension schema registry and runner. Seven
+  allowlisted operations bind payloads to retained recording evidence and use the
+  bounded worker host. Tests cover new replay occurrences, seal-checked reopening,
+  timeout/cancellation/output limits, native Bench metrics and Recompiler dispositions.
 
-T10 must bind the pinned runtime and its SCOUT dependency, attach distinct NCP
-occurrence identity, preserve partial retention, and exercise checkpoint/retry/
-cancellation/restart cases. Those runtime bindings are not implemented here.
+Selected runtime sources are committed verbatim with source/destination hashes.
+The remote source receipt also verifies pinned Git blobs. The retrieval-added trailing
+newline was removed only when the result exactly matched the expected blob identity.
+The SCOUT submodule commit belongs to repository ID 1340058242, now named
+Notations-Compute-Runtime. Its namespace and pinned commit remain unchanged.
 
-## Ledger
-The supplemental received Ledger ZIP has SHA-256
-4b8a93afd88f9b3c7451439e17d5b1aaac1cbc72f7347f88267b2afc130362e0
-and archive comment c6056da83a1841dfece43c51b60e99e894140d98. This updates the
-planning inventory's “not attached” fact without changing the planned pin.
-`src/domain/corpus.ts::queryAsOf` explicitly refuses WHAT_THE_SOURCE_KNEW.
-Local immutable-file helpers use trusted filesystem assumptions, not independent
-WORM. The repository includes admission/database machinery; none is duplicated
-in WLS. T11 still needs actual transactional/readback/rights/recovery integration
-and source licensing confirmation before reused code is distributed.
+## Source-backed product gates
 
-## NCP
-At 861e29fa8f78e3f953991ca7f5f62790a3088df7 documentation requires operator-supplied
-runtime bindings, admitted typed plans and separate execution attempts. Existing
-namespace `ciw` remains intact. Discovery is not execution qualification. No
-logistics worker registration or broad shell/MCP authority has been invented.
-T15 requires the actual pinned runtime and operation-specific integration tests.
+No source candidate is silently activated. Separate access/retention/transformation/
+display/redistribution/commercial-use gates still apply. See source-access-attempts.json.
 
-## Source and imagery gates
-The 21 source-reference entries retain the research's caveats. All six action
-gates are unknown until qualified evidence is recorded. Ontario 511 needs an
-authorized developer key; do not create an account or persistent grant here.
-CBSA historical/API limits, Comtrade redistribution, and Seaway/rail scope remain
-explicit. OpenSky is not activated. No paid source is purchased.
+The direct address-pinned collector cannot resolve external DNS here. Ordinary
+proxied probes received StatCan/ECCC terms pages, while CanadaBuys returned HTTP 403.
+Those probes do not establish qualified acquisition, source rights or historical data.
+No general proxy/redirect fallback was substituted into the hardened fetcher.
 
-The Globe .industrial-data captures are absent; synthetic inputs cannot close
-that replay gap. T28–T31 additionally need a licensed paired-image fixture,
-reviewed model/weights and independently labeled evaluation material. None is
-present. Full source investigations and decision-value measurement remain unrun.
+Ontario 511 needs an owner-provided authorized developer key. CBSA direction/history,
+Comtrade redistribution, source-specific terms, revision normalization and real source
+captures still require qualification. The original Globe .industrial-data captures are
+absent. Synthetic fixtures and new unrelated captures cannot close that exact replay gap.
 
-## Releases
-Publication, deployment, external reports, customer delivery and custom C++/Julia
-activation remain disabled. No outbound-notification mechanism is implemented.
-The private repository checkpoint is not a production release or T48 completion.
+## Remaining engineering
+
+The native authority modules have local integration evidence; an operational configured
+Data Intake → Ledger → NCP → real projection → Bevy chain remains unfinished. The
+current Bevy projection reader accepts synthetic v1 input, not arbitrary admitted data.
+Source-specific normalizers, full entity adjudication, persistent application-level
+saved investigations, linked product comparisons and comprehensive accessibility/
+failure walkthroughs still need implementation and qualification.
+
+RustGIS integration currently qualifies bounded inline Point GeoJSON and spherical
+distance through the selected lower geometry crate. Raster/COG windows, polygon/route
+intersections, datum grids and full spatial products remain unimplemented or refused.
+GeoAI comparability checks and independent mask IoU/precision/recall are implemented;
+model inference, image preparation and native overlays remain blocked/unimplemented.
+The upstream model constructor can instantiate a model before a pinned offline loading
+path is qualified. No model or inference runtime has been activated.
+
+## Release gates
+
+Owner-provisioned private CI is configured but unrun. Hashed Linux/Python3.12 wheels
+and a source-only offline reproduction check exist; portability and hosted runner
+qualification remain open. Software-rendered smoke timings are measured, not a physical
+GPU/performance pass. Browser/WASM and assistive-technology qualification remain open.
+
+Ledger and the pinned SCOUT tree have no reviewed root licence grant. Private integration
+work does not assert distribution/deployment clearance. All three genuine-source product
+walkthroughs and decision-usefulness measurements remain open. C++/Julia ADRs are
+specified and disabled; their dependency gates and operational handover remain unaccepted.

@@ -1,0 +1,85 @@
+"""Trusted process setup only. Saved payloads cannot choose code, paths or devices."""
+from dataclasses import dataclass
+import json
+import hashlib
+import os
+from pathlib import Path
+import resource
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from .codec import digest, native_loads
+
+@dataclass(frozen=True)
+class Limits:
+    input_bytes: int = 1048576
+    output_bytes: int = 1048576
+    memory_bytes: int = 1024*1024*1024
+    cpu_seconds: int = 10
+    wall_seconds: float = 15
+
+    def __post_init__(self):
+        if not (1 <= self.input_bytes <= 1048576 and 1 <= self.output_bytes <= 1048576
+                and 64*1024*1024 <= self.memory_bytes <= 2*1024**3
+                and 1 <= self.cpu_seconds <= 30 and 0 < self.wall_seconds <= 60):
+            raise ValueError('invalid-resource-policy')
+
+@dataclass(frozen=True)
+class Worker:
+    argv: tuple[str, ...]
+    code_digest: str
+    pythonpath: tuple[str, ...] = ()
+    code_files: tuple[tuple[str,str], ...] = ()
+
+class WorkerHost:
+    def __init__(self, workers, limits=Limits()):
+        self.workers = dict(workers)
+        self.limits = limits
+
+    def execute(self, operation, payload, cancelled=None):
+        if operation not in self.workers:
+            raise ValueError('unregistered-operation')
+        worker = self.workers[operation]
+        for path, expected in worker.code_files:
+            if "sha256:"+hashlib.sha256(Path(path).read_bytes()).hexdigest()!=expected:
+                raise ValueError("worker-code-pin-mismatch")
+        encoded = json.dumps(payload, allow_nan=False, ensure_ascii=False).encode()
+        if len(encoded) > self.limits.input_bytes:
+            raise ValueError('input-limit')
+        policy = self.limits
+        def constrain():
+            resource.setrlimit(resource.RLIMIT_AS, (policy.memory_bytes,policy.memory_bytes))
+            resource.setrlimit(resource.RLIMIT_CPU, (policy.cpu_seconds,policy.cpu_seconds))
+            resource.setrlimit(resource.RLIMIT_FSIZE, (policy.output_bytes,policy.output_bytes))
+            resource.setrlimit(resource.RLIMIT_CORE, (0,0))
+        env = {'PATH': os.defpath, 'LANG':'C.UTF-8', 'OPENBLAS_NUM_THREADS':'1',
+               'OMP_NUM_THREADS':'1', 'HF_HUB_OFFLINE':'1', 'TRANSFORMERS_OFFLINE':'1',
+               'PYTHONPATH': os.pathsep.join(worker.pythonpath)}
+        with tempfile.TemporaryDirectory(prefix='wls-worker-') as cwd:
+            inp=Path(cwd)/'input';inp.write_bytes(encoded)
+            with inp.open('rb') as stdin, (Path(cwd)/'stdout').open('w+b') as out, (Path(cwd)/'stderr').open('w+b') as err:
+                proc=subprocess.Popen(worker.argv,stdin=stdin,stdout=out,stderr=err,cwd=cwd,env=env,
+                                      preexec_fn=constrain,start_new_session=True)
+                start=time.monotonic();status=None
+                while proc.poll() is None:
+                    if cancelled is not None and cancelled.is_set():status='cancelled'
+                    elif time.monotonic()-start > policy.wall_seconds:status='time-limited'
+                    if status:
+                        os.killpg(proc.pid,signal.SIGKILL);proc.wait();break
+                    time.sleep(.01)
+                elapsed=time.monotonic()-start
+                out.seek(0);raw=out.read(policy.output_bytes+1)
+                if status is None:
+                    status='completed' if proc.returncode==0 and len(raw)<=policy.output_bytes else 'failed'
+                result=None
+                if status=='completed':
+                    try:result=native_loads(raw.decode('utf-8'))
+                    except (ValueError,UnicodeError):status='invalid-output'
+                return {'status':status,'output':result,'exitCode':proc.returncode,
+                        'elapsedSeconds':elapsed,'codeDigest':worker.code_digest,
+                        'inputDigest':digest(payload),'resourcePolicy':vars(policy),
+                        'nativeOutputBytesHex':raw.hex() if status=='completed' else None,
+                        'nativeOutputDigest':'sha256:'+hashlib.sha256(raw).hexdigest() if status=='completed' else None,
+                        'isolation':'process/resource limits; trusted code only, not an OS network sandbox'}

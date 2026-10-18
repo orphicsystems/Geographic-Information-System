@@ -3350,6 +3350,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "rustgis-geom"
+version = "0.3.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "rustix"
 version = "0.38.44"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4599,6 +4606,16 @@ version = "0.1.0"
 dependencies = [
  "bevy",
  "bevy_egui",
+ "serde",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
+name = "wls-geospatial-worker"
+version = "0.1.0"
+dependencies = [
+ "rustgis-geom",
  "serde",
  "serde_json",
  "sha2",

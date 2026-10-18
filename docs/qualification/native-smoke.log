@@ -2,4 +2,6 @@ Synthetic read-only fixture service: http://127.0.0.1:8173
 SMOKE_CAPTURE: corridor fixture-projection:8519b7424c92e400e19576b52e6b4a4846865a1b6671df72d164ecf396baabec
 SMOKE_CAPTURE: materials fixture-projection:8ca46560a61d07f1920da95c12fdf91b709658173c1da32d78c9e3506116e71f
 SMOKE_CAPTURE: procurement fixture-projection:f9d883a5689b015d0fb259d993924e742c5553e1d213fc2c5ac440f86bf1dbb8
+SMOKE_CAPTURE: globe fixture-projection:8519b7424c92e400e19576b52e6b4a4846865a1b6671df72d164ecf396baabec
+SOFTWARE_FRAME_TIMING samples=112 p50_ms=41.625 p95_ms=134.586 max_ms=487.434
 SMOKE_PASSED: three synthetic products loaded through HTTP; graphics only, not source or decision qualification

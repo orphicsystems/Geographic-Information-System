@@ -17,11 +17,16 @@ Recompiler ASCII-escaped JSON digests are distinct from the outer envelope diges
 Upstream licenses remain attached. No distribution clearance is inferred from a
 private build or from process isolation.
 
-The target was resolved by repository ID 1424870323. GitHub reports the current
+At initialization the target was resolved by repository ID 1424870323. GitHub reported the
 name `notationsystems/World-Logistics-System`, private, no branches, size zero,
-and pull/push/admin access. The product remains World Logistics Systems. This is
-the existing repository, not a newly created destination.
+and pull/push/admin access. The product remains World Logistics Systems. This was
+the existing repository, not a newly created destination. It now contains the private
+implementation commits; identity/privacy/access are rechecked before writes.
 
 Only narrow read views belong in Bevy. Workers, ingestion and external sharing
 are not reachable through those views. Missing source/authority integrations
 must remain blocked and visible; the fixture reader cannot impersonate them.
+
+The current native adapters exercise the actual selected authority modules in isolated
+local integration tests. They do not establish an operational configured canonical
+service or genuine-source collection. See integration-gates.md and qualification/report.md.

@@ -65,3 +65,9 @@ def canonical(value, depth=0):
 
 def digest(value):
     return 'sha256:' + hashlib.sha256(b'wls-canonical-v1\0' + canonical(value)).hexdigest()
+
+
+def native_loads(raw):
+    """Validate the shared envelope without coercing native JSON integer fields to floats."""
+    loads(raw)
+    return json.loads(raw, object_pairs_hook=unique)

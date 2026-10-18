@@ -1,0 +1,554 @@
+[
+  {
+    "path": "references/Notations-Control-Protocol-pinned/LICENSE",
+    "gitBlob": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+    "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/README.md",
+    "gitBlob": "4cfa59e827a32358a3f627647562cb209dc12458",
+    "sha256": "7b89f6c9de0500255f0e7dbf41abbd82b3c2de229575b0776c1e2de450b00246",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/docs/PROVIDER_INTEGRATION.md",
+    "gitBlob": "86f6d56e3c5dee39fc4ef31997cc0412ffc9ae29",
+    "sha256": "add8e8a38939d8783d95199e6227464f0a7e64ce07be1351bff6f3eba55ecc60",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/pyproject.toml",
+    "gitBlob": "8422416f133c1db7ffe828484ef886ff5b187d04",
+    "sha256": "3710c66cf0270a875b2a02a67e5c5518be74d2d1103fbc0031464db52b9aced4",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/__init__.py",
+    "gitBlob": "6801cd0fe18a8c1cfd384f107470c42546428561",
+    "sha256": "15173e8fbf8d1900cbd0ad936632f394a8bea0c8c1d364aa6f760983895aad39",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/adapters/__init__.py",
+    "gitBlob": "2400b269f4bab96b7f677003ecb63fba91169368",
+    "sha256": "6a3a54f5d80278f9209d48e8ab42c64479477c1ff87dcc09aa9c7ad3223dab80",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/adapters/oscillator.py",
+    "gitBlob": "a68b2dbf7e11c029c406047ffc2ae56dfbcfe8f8",
+    "sha256": "cfecc515dcc113b9981296e95153fd9b072ec4d6ee190354cb27956ed0317da1",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/adapters/protocol.py",
+    "gitBlob": "42bcb5d7fc2f228ad384584ba2fd48aebefecf0c",
+    "sha256": "b42237492057b2e19b8ded693c24cd780ff0620184e863ad5453397b13d7a303",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/adapters/registry.py",
+    "gitBlob": "b3fd98319ff60a04da59b674389c103095ecdf21",
+    "sha256": "00a40f54a76653d9b8955666d2e9db33d63cf01e1485d97eb3fa56b32d2617a7",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/agent_api.py",
+    "gitBlob": "127d23aae05bfb275daf0388dcdd206537295019",
+    "sha256": "0c5a0bef295254ebdbcae18a07de1e556cdd2640c8d57752a2e8a9566fd5e85c",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/control_plane.py",
+    "gitBlob": "d7c13493f78aea14efd00436eef4e55325259375",
+    "sha256": "694d245b8f3297091d89addce2d6a2e25f004509fa0395f5caebc73997ba3541",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/core/__init__.py",
+    "gitBlob": "80495f1e43558a1a79395fa71e4f8b5351575131",
+    "sha256": "0afdbf9fb7e52dbcc16988d90e2ce188bd9d398ffd2d3f578ad3b018e2730090",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/core/covariance.py",
+    "gitBlob": "787f521338578f57a12c6c786fa42955e50ad3b2",
+    "sha256": "12151b40d863ccce85d60d2a94169587094d2468cd032cdc405d3d19985e9730",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/core/identities.py",
+    "gitBlob": "e8f3f3ea30cf4a11a071b95f5ee6eb5a2b3f5344",
+    "sha256": "c746d6ecf24723ea9b3481895bb12094e98fff6bd821acd229eb0f5f13e9ead9",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/core/records.py",
+    "gitBlob": "b920cd9278b221613271e21ae6fe863bebddd738",
+    "sha256": "07147c30fca044ec8b488a8d63bbcb8c561cd763c976810dfd7ab3a68369e7e9",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/instruments.py",
+    "gitBlob": "1079f8175e857dc3ae77dabad17e4c9cacf7bf41",
+    "sha256": "7ad54cf9e253034764e9285e0f1bab647442a058ca4fc9a81c6c20428ef6dd68",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/numerical_contracts.py",
+    "gitBlob": "af495bbac02b3acf3f65e310523b86224eef7ff8",
+    "sha256": "641148081ae2a9a497352615dfadb707f08c8e11a7f1fb5e3a52b23d32778ba0",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/operations/__init__.py",
+    "gitBlob": "0c6da9883a40c97b8a8e2b1066bceea6f638adb7",
+    "sha256": "f0620989f4d979f683d4dace91fa62811a65d71c2ffcd823b5a766f0dcba2be2",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/operations/registry.py",
+    "gitBlob": "32836778f5ac06353e008735fc4528162d3c8235",
+    "sha256": "08d5d130d893ff9abb1acff5b02ee458f6e2f14e0cb088c720a8619f4c569c3a",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/operations/runner.py",
+    "gitBlob": "67bd7e058d9a0a4adad4a5f6fd5964357f1c2c56",
+    "sha256": "a8bf4367a21491484f9aa969933032101cdc8622b4fc2573b5b6d07dfda1f530",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/operations/schemas.py",
+    "gitBlob": "9ce27a65a3bf85162c8baffe0dc544e2bdb1556d",
+    "sha256": "b861547e3d68104bf72d857eacde7fb99983c1e811f765ea3c3a26ad18ea19ae",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Control-Protocol-pinned/src/ciw/session.py",
+    "gitBlob": "faf1f39c832086f75e1471951db1e96d22c1b83c",
+    "sha256": "7b464449e182b454178cd661a37c128b5411746c829805d70cdbe01ff4577cde",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/.gitmodules",
+    "gitBlob": "69f1ccd02cc2ad125effe41a8728fcc642d9cc13",
+    "sha256": "86020308557daf1d850306c886d36fe3d46b4170b6f1d08d40b98f82f0471f46",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/LICENSE",
+    "gitBlob": "b678792486d61680b0be7655b7ecfa82e1a45436",
+    "sha256": "44ee6937c3736ac3e355bf1d980d171d74ba49d3cda10bb1b7c1d5d2d7e6c885",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/__init__.py",
+    "gitBlob": "6f2f830e6fabb32b5155108bc9d0c3cdc89e256c",
+    "sha256": "d55124850c6d5fff548c7cbfa819c971c5e83322a82a65d1144fa65b970962c1",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/_vendor.py",
+    "gitBlob": "2af63f87d4fa0535d4393e245901d936ae8376d3",
+    "sha256": "130173e6d79b44b4aaab8bb3333d7355415da9ce597f79e12bb1e29a8e0e3e20",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/adapters/__init__.py",
+    "gitBlob": "e3e633c51bbee5f31b8d002733e1febc00197f5e",
+    "sha256": "329b3600dbc6d2660edaef22737dcbf05e25058c07e435f5617692a64b232b98",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/adapters/_provenance.py",
+    "gitBlob": "6149dd4cf27077ea647c5c765651a84c0b7ee480",
+    "sha256": "a79fbbb05a826fd3eaa7b53337271d7ab785f7c43673ad55078e9145983ff429",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/adapters/arxiv.py",
+    "gitBlob": "40af406d5915d78ed53d2ef5c695b7eefb8ef360",
+    "sha256": "15489c9e579656b2ac840a945eee1d0ac5decc8f7eae45840cd9fd14f5920782",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/adapters/edgar_daily_index.py",
+    "gitBlob": "6d4d5d1f8adabac699498577ae8556e88ab1b34a",
+    "sha256": "19ff98a8dabdb1752feac77004836cd96433e7b1a75e0cecc54f50ba08b4e055",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/adapters/gpc_report.py",
+    "gitBlob": "b4b36d0327592105482a04d1f6f3041e9ff21722",
+    "sha256": "5f10a904e2a6171c581c32a81d15cacb3f836b4953c658212f4f8657a74b159a",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/adapters/gpc_summary_export.py",
+    "gitBlob": "753f0c168896444250dc6c24bb2cabfa39dc6d2d",
+    "sha256": "b6da4941b03b086e765f701aff435148f82043e249e0077df7702db54f54726a",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/adapters/incremental_dataset.py",
+    "gitBlob": "b88c46058806b9d698ef861fcabf1d612a8718cb",
+    "sha256": "7a55ee4516f727f0823be439904e0bca4b39d5ea08b04d4b8f4f2be3c2d8bc29",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/adapters/local_dataset.py",
+    "gitBlob": "2d8e48da0c8a62f4c0acda21687264cc9ffe3da4",
+    "sha256": "0798ca710d6413e731d408027e9d07fe6b41a57154a5e79b81c94c3c485bfafe",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/adapters/noaa_water_level.py",
+    "gitBlob": "db222a00d0cc1ed9f98b7a126d17eda121663941",
+    "sha256": "cdbd07a32109491dfdb714a900ff64fb375fc0ce0ad0bf7082888c52732a8cad",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/adapters/usgs_earthquakes.py",
+    "gitBlob": "8e11e036fd1ef3e0dcbf6aa8d5c02efa0a894c24",
+    "sha256": "e5a7a3645f8567342920fe81237325e83fc16ab1ac6b095d3f579f709832fe7a",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/agents/__init__.py",
+    "gitBlob": "0d99da70edad5fb86257bd7a967a0aff2c0a9dd1",
+    "sha256": "3cb3a659927d5a45ed543e6411afca4790cce7906a1d4259b6560f7bd5cf89a4",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/agents/candidate_filing.py",
+    "gitBlob": "e63dbb785736da5848a736e1d2d938f738a70f49",
+    "sha256": "fa905489e7c4f323abf6ba9d429be85692488328469ceafb7d57090d9c2c57f7",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/catalog/__init__.py",
+    "gitBlob": "e706cc4cd57aad6458b7dbe93ed2aae3a8dfc7e7",
+    "sha256": "26a251d418e2634731ae480690a4d75c8b743cbdd681eb5461ef68c4f64c3f93",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/catalog/checkpoint.py",
+    "gitBlob": "d753cad5ec8fd30de77c87bb30ffd292d7b98844",
+    "sha256": "005bb8ac843695ee61a2bdc8d3c46eb677230bc3ffeb7a5ed82f97560e517867",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/catalog/cli.py",
+    "gitBlob": "1ddac0f44565a56e313d8bcff428a6d322a2c0e5",
+    "sha256": "48159a919b04057e24e57f7f3710675be40eebd316a2590556a0e992c7735d2f",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/catalog/history.py",
+    "gitBlob": "0c548a11dc6e5b6f05cc3dcd0d838ab009ae56b1",
+    "sha256": "e9e274727a0164e1fb0d4019526f306f265b1719cde14b1fcd29761f844f4055",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/catalog/plan.py",
+    "gitBlob": "aa0ac5da39f3472328b31bcbabf26d14bbb76f22",
+    "sha256": "f096706ec1c53fe0252e5eb819cbae85f9318e13b60bdd9bff90cd11a7286e43",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/catalog/plan_catalog.py",
+    "gitBlob": "28301873be4cef412960550157b9736570d9624e",
+    "sha256": "8c7d699a94212532b2c1a48389d09ed8b32f68b7293ee4353f19693737394e1e",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/catalog/source_catalog.py",
+    "gitBlob": "df3f22bd09801dba547614df79084635e750d768",
+    "sha256": "2e63b6fcc504834cd282af489110b8986cacdf6f2766e6b479024c6df1932ba2",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/execution/__init__.py",
+    "gitBlob": "b999e0399bc7621044bacc29129ba71ccffc98a9",
+    "sha256": "4602113766a377b979ee5f89ea46f461b28f5d93a2be0904a29681d45bfccae2",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/execution/identity.py",
+    "gitBlob": "9ff19bbe75b10ef4713a488f030fedbc419108d4",
+    "sha256": "c5d0bd386ac13084207bf79b8ace987057bd9d440d768342cea69ba901daad79",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/execution/metrics.py",
+    "gitBlob": "70dd6450603cde564cfbdd8eba9890bf8ad30178",
+    "sha256": "e16fddae1ac53559d43dd9bb9e7fe4d5c292cd65d6c51da9fef5646ef26efed1",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/execution/quarantine.py",
+    "gitBlob": "ac644555ba0ebfe7b2f3a6bd0279c5855b6e4bd4",
+    "sha256": "3d477c1f5ab709124815f52f2b8e651e84a1f2cbae360cc131de3766861f4035",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/execution/record.py",
+    "gitBlob": "8ac2291acf78fcff59265073bad5d12ef40f01d0",
+    "sha256": "0a2f34e0a11688b7e7e3409d288dea23ccc59b4b8f537a7f70b87d95ac223470",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/orchestration/__init__.py",
+    "gitBlob": "6d5b6aec92df9e3f3d8e32859633dff4f785585a",
+    "sha256": "5690456112fe55ecfd8362cb8bd7d00812fe54c9183b120792d9a7554e17dda1",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/orchestration/adapter_registry.py",
+    "gitBlob": "c7e1eac82db81dbf2091f3370b812cefa78b4a42",
+    "sha256": "0ae4e98f4e40cfd253b06d16933d16ada9a5906adfaf723acbfb88b6ebb62f00",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/orchestration/bindings.py",
+    "gitBlob": "ae0c3b3403c214dd3e28e9ebafc0afe8481cc31c",
+    "sha256": "0cce157e97fa6425cefe0f1b4dc5ec2990da2bdf2437b66fc2cb496385e3263b",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/orchestration/orchestrator.py",
+    "gitBlob": "8a47ccf3cb5d8b7ce3bd02710357a1d8ba1a0615",
+    "sha256": "e88d74234f021162702e4519bff3ad6a38fcfac0607f937d9735a0c5fa8057dc",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/orchestration/request.py",
+    "gitBlob": "38fe56d49079e6d3f68c0d2a56c9ca11e799e310",
+    "sha256": "0282bc8d42126dbb6daf40d05f32c9dd9ed03a56c8bc4471c7ba58c1672e55b9",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/orchestration/result.py",
+    "gitBlob": "b75032dd1f8b9a47ef24c5badb5f5ce3a547800e",
+    "sha256": "0081af4d7e8ba4eb03f1104b6873b686232bd2caa9fb320851547892c6cd3b13",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/orchestration/source_registry.py",
+    "gitBlob": "aa51158973646bf85a60c59aa52ff93d611484b9",
+    "sha256": "8bdc7d8a76ca81b3ba2a8de506d80f71a14c7fbcccb803bd13668b55f7ee6d5f",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/scheduling/__init__.py",
+    "gitBlob": "d1e371b6ad54748c287ef838734c81dfa73f8397",
+    "sha256": "78345f4a1fc913ed5471ed74df22c9d0b474bfed0361a3d9cd088a6f065368e0",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/scheduling/due.py",
+    "gitBlob": "adb6e9f348daf441e41a26c1df033e43d5c729ba",
+    "sha256": "0aeb16653b0c908bbc8dec12461a9057c814f97fc5689cf4167fe04ad45f7235",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/scheduling/runner.py",
+    "gitBlob": "e66850fc92f94d6b7cfad235db2005a0e3c3bcf9",
+    "sha256": "e6912a7ff4b5b4f695d7395db2691c7aef3f8077a02169d86ca353f399c5c277",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/__init__.py",
+    "gitBlob": "e6fc45fc39b9fdee5b79b700bb98ca1e24080e01",
+    "sha256": "c4327eea5b185c5249efbc46fbf6eac22fc9744889fac2349b9674be68090e86",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/artifact_store.py",
+    "gitBlob": "9c56a24f5ef5ac6f319711b6c30619f76783cd30",
+    "sha256": "6d8f6ab5bb44de285c05517a09056295eb8b789c39e6b411afe253419e5b19b7",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/blob_store.py",
+    "gitBlob": "42086c2d6fd92c2c9f1c9dfe77fff6dfe8c80c01",
+    "sha256": "fc58a4274dc093c9c7b20be0652802c14ed634232998d15989cafa4fd4f60f0c",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/class_store.py",
+    "gitBlob": "63360e726354bb89a58c9e537dc043f9ef63ab73",
+    "sha256": "88185e922fe1c4437799bb3d5e3cc04318bc72c6a1fa7caa9020bd2a534297e3",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/classified_pool.py",
+    "gitBlob": "e434f7f567fd60e0dc4d4bc5d22709ea3529aaad",
+    "sha256": "02423cf7764214792e98dc99d6f660fffa7081cd72726d12a65a4ea6f88200dc",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/demo.py",
+    "gitBlob": "860fea0ecd1f4bf8e9bda0c5af0e770329517d2b",
+    "sha256": "11e8271676d15b2cf96be187479583affe979647dfb4192340a27ad46d80a920",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/durable_pool.py",
+    "gitBlob": "99e7f5e2303165cd61ca97ab49236d6270627e5a",
+    "sha256": "6b5c33fd0958a0e23a019c31378ecba71e3d550bd39cbdb3ce8822a184e26b3a",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/evidence_store.py",
+    "gitBlob": "e9076a8618e32a13178e944a3a6cd2abce3b4078",
+    "sha256": "543df9a546ed9267c53d5ca81aa11d5945a13bb6a1d08beeed89b62e3f5c0e79",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/filesystem_store.py",
+    "gitBlob": "e99a3d70b74265e3dc50cfd426432d9783e95473",
+    "sha256": "57d7c6abdcc2080233bbacc795a5ab36a51812404ea9c2cabd1bb9752d892944",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/frozen_mapping.py",
+    "gitBlob": "868351a70191f8f3f58725ccaac46a43d6a7274d",
+    "sha256": "b10ea4a7815ee1353c7a4fefdc3328b43e464645023428ff005d7fb7618c8857",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/identity.py",
+    "gitBlob": "29de50e21d27f0a5c2b125aa308f5a59c3bb22f5",
+    "sha256": "cfd9d17b6d799d0ce419014c9b7eb1ffaa41825cd0f3c387741dec62de0fcb01",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/metadata_index.py",
+    "gitBlob": "8e66561716b0b05ef71ebb311fcfa9c3d2b8b17c",
+    "sha256": "8fbbfe72c98cbd374cca9c9d85dbcb1f0eae74abab991f5270d15329365de57e",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/daf/storage/serialization.py",
+    "gitBlob": "b43d1cb1fa45af6a4c1fe408496947309d78d1d4",
+    "sha256": "0f839df0162fc7309d9f9203b77c40c4b882792ea924d42dd2bab79ec3ededf4",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/pyproject.toml",
+    "gitBlob": "a5fe7c0916e0e7e3d4eeafa10013cc09726f2658",
+    "sha256": "466ebe0f0cc37d0ffd34281c5f667c13486c26d59b3bf7fdb38368cefd149cb6",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/tests/test_acquisition_orchestrator.py",
+    "gitBlob": "331116b6f9c175d927d5a6733b33fc9321bab849",
+    "sha256": "184bdf83c283186b4603e2e2b8925cadd18bc17e9cf95297fd3cbd93f54474e9",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/__init__.py",
+    "gitBlob": "2b00f691e0c34d1e81a2c5ec6277a836f9e24531",
+    "sha256": "50a17b0a60f939b43842e1d3ccdfc884ded0b904768c4bca6586475607a2798f",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/admission.py",
+    "gitBlob": "577550164a78bc70fa2dbeb8895177837752d885",
+    "sha256": "5b125c55c7100e0c515bbdb59bb080da9d901403d25022c5ab2358eee4300b30",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/classes.py",
+    "gitBlob": "7757c56846281fc1a60613d2854beaf199406830",
+    "sha256": "31abc1c189d8f0b7f2060d0ec9d80bf559c4c09defc4708ae47a9f939fb5de02",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/fep_interface.py",
+    "gitBlob": "b7ab5be2cef8832020fddf8fd457d0b29ddd98e4",
+    "sha256": "db2c2878982bc8752891f8770f827d963ca630f3b1c97f63dc8fefb6655f735a",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/identity.py",
+    "gitBlob": "14a402eb4f9a8e4c3f0ccde9edcaa65504f53022",
+    "sha256": "aaefc964c75f65cf910c00b22dd1fe228bbf9bbdc61cbddeb67528a231e16d35",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/metrics.py",
+    "gitBlob": "90ad98724f9e415914c8de06380a0cd85ed00aaf",
+    "sha256": "393f3ecbff5ea3d646696e2f13f5d25ad877e7229214fa9ab34968e02435bba4",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/pool.py",
+    "gitBlob": "dbffa70e2fbdb737c21db41ec85eba9962234a7b",
+    "sha256": "3341c85160427636dc377a33b1a820c57369fe8ff211dd3508e526b47a6dd57a",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/provenance.py",
+    "gitBlob": "c6e61b5cfa00689ad80fc719283fac73537f3010",
+    "sha256": "516cc88dfe3a10b5ec5e9465a0ffcdb389acddd483d6e843b2c02a2f6f16f773",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/quarantine.py",
+    "gitBlob": "6272e7808dd6bf8db2b3a58caa8e542b06c2296b",
+    "sha256": "3acea1f652741240733fcb84abb91247cfc085203425a5fcbe67037952736343",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/trust_graph.py",
+    "gitBlob": "be0e643df2723f4a88c89a3e2aec5fe04f3e8d0a",
+    "sha256": "dc48cfe5c8652d2b2dfd0496d6066d7c7cd8e234aa9fdd7d2afb093b4caba092",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/types.py",
+    "gitBlob": "f5bbba45442b36c7aea14770c8137937d6e9e099",
+    "sha256": "4c60db02e94db319dc170e07a8b2025256e4f29c4437b403ff8e5117134b94ee",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/__init__.py",
+    "gitBlob": "4acf553347ba0c802556afb7ad0e7e71b31ee587",
+    "sha256": "522326d2a4c8295531183d1abe313e197df8c7b61552305249f0aee1590b8fb4",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/adapters.py",
+    "gitBlob": "29fb90eb5ebd3ee229a8030769ddccd51eb0709a",
+    "sha256": "91567191dab5ddea955c4ee6c8e54ac0269d147ef9e4163ea416f09287e3de49",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/extraction.py",
+    "gitBlob": "e9daa30847af303822327c831b87a3184e99ac58",
+    "sha256": "948a770f5e3abc064b2131e73d34beea8106b5826811c9420e541c202527c6fb",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/fixtures.py",
+    "gitBlob": "97d0626df8b50ffd69dc00fd652f95cb47dd9102",
+    "sha256": "e047ec020027b4b1f77ae214a3a96d3761217cd095558a5419235eb8c7390544",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/interface.py",
+    "gitBlob": "e58d0a0d7d761157069644e730d28761a47b398e",
+    "sha256": "10cb4205c6fc3bfcddc65014e75e7b0b16530cd055c2e746cc5d12447ed77067",
+    "retrievalTrailingByteRemoved": true
+  },
+  {
+    "path": "references/Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/pipeline.py",
+    "gitBlob": "cef7bc0592ce97d37a0c13b5c5b295adb17be010",
+    "sha256": "25111ac5a3bfe5b8d7a9a9ed4a806554d8fafb61314f29a94d5050f1151f3b91",
+    "retrievalTrailingByteRemoved": true
+  }
+]

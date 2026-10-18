@@ -1,0 +1,549 @@
+{
+  "schema": "wls.evidence-packet.v1",
+  "investigation": {
+    "schema": "wls.offline-investigation.v1",
+    "product": "materials",
+    "dataMode": "synthetic-main",
+    "canonicalAdmission": false,
+    "run": {
+      "run_id": "wls-input:f58763a4a7b268186de1c70caa91dde36ad0155d598bec2474349b637684f4a8",
+      "instrument": "wls.domain-input.v1",
+      "metadata": {
+        "duration_s": 1,
+        "sample_count": 1,
+        "coordinate_frame": "wls-domain-index",
+        "provenance": {
+          "artifactRefs": [
+            "fixture-artifact:pp-ca",
+            "fixture-artifact:pp-us"
+          ],
+          "mode": "synthetic-main",
+          "kind": "domain-input-binding"
+        },
+        "manifest": {
+          "instrument_id": "wls.domain-input.v1",
+          "version": "1",
+          "role": "backend",
+          "inputs": [],
+          "outputs": [
+            "run.v1"
+          ],
+          "units": {
+            "event": "1"
+          },
+          "frames": [
+            "wls-domain-index"
+          ],
+          "sampling": {},
+          "normalization": {},
+          "supported_operations": [],
+          "determinism": {},
+          "tolerance_policy": {},
+          "calibration_requirements": {},
+          "manifest_schema": "ciw.instrument-manifest.v1"
+        },
+        "wlsInputDigest": "sha256:f58763a4a7b268186de1c70caa91dde36ad0155d598bec2474349b637684f4a8"
+      },
+      "time_s": [
+        0
+      ],
+      "channels": {
+        "event": {
+          "unit": "1",
+          "values": [
+            0
+          ]
+        }
+      },
+      "evidence_id": "sha256:29a390799840b5db036646f88e12bd3aee893169e8ac85ad29452375a3686a1b"
+    },
+    "execution": {
+      "schema": "ciw.execution.v1",
+      "execution_id": "execution-53996cf442bb40c6b15692423f55aa86",
+      "operation_id": "wls.material-exposure.v1",
+      "evidence_id": "sha256:29a390799840b5db036646f88e12bd3aee893169e8ac85ad29452375a3686a1b",
+      "run_id": "wls-input:f58763a4a7b268186de1c70caa91dde36ad0155d598bec2474349b637684f4a8",
+      "selection_revision": 0,
+      "channel": "event",
+      "interval_s": [
+        0,
+        1
+      ],
+      "parameters": {
+        "payload": {
+          "records": [
+            {
+              "id": "fixture-row:pp-us",
+              "availableAt": "2026-10-18T12:05:00Z",
+              "support": [
+                "fixture-artifact:pp-us"
+              ],
+              "material": "fixture:polypropylene",
+              "classification": "fixture:unresolved-HS-edition",
+              "period": "fixture:period",
+              "unit": "kg",
+              "region": "fixture:region-a",
+              "value": "60",
+              "suppressed": false
+            },
+            {
+              "id": "fixture-row:pp-ca",
+              "availableAt": "2026-10-18T12:05:00Z",
+              "support": [
+                "fixture-artifact:pp-ca"
+              ],
+              "material": "fixture:polypropylene",
+              "classification": "fixture:unresolved-HS-edition",
+              "period": "fixture:period",
+              "unit": "kg",
+              "region": "fixture:region-b",
+              "value": "30",
+              "suppressed": false
+            },
+            {
+              "id": "fixture-row:unmapped-material",
+              "availableAt": "2026-10-18T12:05:00Z",
+              "support": [
+                "fixture-artifact:pp-ca"
+              ],
+              "material": "fixture:polypropylene",
+              "classification": "fixture:unresolved-HS-edition",
+              "period": "fixture:period",
+              "unit": "kg",
+              "region": null,
+              "value": "10",
+              "suppressed": true
+            }
+          ],
+          "cutoff": "2026-10-18T17:00:00Z",
+          "material": "fixture:polypropylene",
+          "classification": "fixture:unresolved-HS-edition",
+          "period": "fixture:period",
+          "unit": "kg"
+        }
+      },
+      "created_at": "2026-10-18T23:43:38.150295+00:00",
+      "runtime": {
+        "provider": "wls.process-worker.v1",
+        "codeDigest": "sha256:c7fdb01c0cbc9e4fe5db7400597ba0765fe1724e0ee452a3c7e33f5a234f38bd",
+        "operationId": "wls.material-exposure.v1",
+        "isolation": "cpu/subprocess/resource-limits"
+      },
+      "status": "completed",
+      "result_id": "result-f8ce77b371cf4ff8a366323f95d2c5c4",
+      "record_digest": "sha256:11d5cbf33c55179501a1c2b52692d72b2ae36d233043be718214c6aa59fbfbd8"
+    },
+    "result": {
+      "schema": "ciw.operation-result.v1",
+      "result_id": "result-f8ce77b371cf4ff8a366323f95d2c5c4",
+      "execution_id": "execution-53996cf442bb40c6b15692423f55aa86",
+      "operation_id": "wls.material-exposure.v1",
+      "evidence_id": "sha256:29a390799840b5db036646f88e12bd3aee893169e8ac85ad29452375a3686a1b",
+      "run_id": "wls-input:f58763a4a7b268186de1c70caa91dde36ad0155d598bec2474349b637684f4a8",
+      "selection_revision": 0,
+      "channel": "event",
+      "interval_s": [
+        0,
+        1
+      ],
+      "created_at": "2026-10-18T23:43:38.150295+00:00",
+      "recording_file": "retained://caller-recording",
+      "verification_id": null,
+      "verification_status": "not_verified",
+      "role": "backend",
+      "runtime": {
+        "provider": "wls.process-worker.v1",
+        "codeDigest": "sha256:c7fdb01c0cbc9e4fe5db7400597ba0765fe1724e0ee452a3c7e33f5a234f38bd",
+        "operationId": "wls.material-exposure.v1",
+        "isolation": "cpu/subprocess/resource-limits"
+      },
+      "parameters": {
+        "payload": {
+          "records": [
+            {
+              "id": "fixture-row:pp-us",
+              "availableAt": "2026-10-18T12:05:00Z",
+              "support": [
+                "fixture-artifact:pp-us"
+              ],
+              "material": "fixture:polypropylene",
+              "classification": "fixture:unresolved-HS-edition",
+              "period": "fixture:period",
+              "unit": "kg",
+              "region": "fixture:region-a",
+              "value": "60",
+              "suppressed": false
+            },
+            {
+              "id": "fixture-row:pp-ca",
+              "availableAt": "2026-10-18T12:05:00Z",
+              "support": [
+                "fixture-artifact:pp-ca"
+              ],
+              "material": "fixture:polypropylene",
+              "classification": "fixture:unresolved-HS-edition",
+              "period": "fixture:period",
+              "unit": "kg",
+              "region": "fixture:region-b",
+              "value": "30",
+              "suppressed": false
+            },
+            {
+              "id": "fixture-row:unmapped-material",
+              "availableAt": "2026-10-18T12:05:00Z",
+              "support": [
+                "fixture-artifact:pp-ca"
+              ],
+              "material": "fixture:polypropylene",
+              "classification": "fixture:unresolved-HS-edition",
+              "period": "fixture:period",
+              "unit": "kg",
+              "region": null,
+              "value": "10",
+              "suppressed": true
+            }
+          ],
+          "cutoff": "2026-10-18T17:00:00Z",
+          "material": "fixture:polypropylene",
+          "classification": "fixture:unresolved-HS-edition",
+          "period": "fixture:period",
+          "unit": "kg"
+        }
+      },
+      "data": {
+        "worker": {
+          "status": "completed",
+          "output": {
+            "schema": "wls.material-exposure.v1",
+            "material": "fixture:polypropylene",
+            "classification": "fixture:unresolved-HS-edition",
+            "period": "fixture:period",
+            "unit": "kg",
+            "observedTotal": "90",
+            "denominator": "sum of unsuppressed selected regional values",
+            "regions": [
+              {
+                "region": "fixture:region-a",
+                "value": "60",
+                "share": "2/3"
+              },
+              {
+                "region": "fixture:region-b",
+                "value": "30",
+                "share": "1/3"
+              }
+            ],
+            "hhi": "5/9",
+            "unresolved": [
+              "fixture-row:unmapped-material"
+            ],
+            "inputRefs": [
+              "fixture-row:pp-ca",
+              "fixture-row:pp-us",
+              "fixture-row:unmapped-material"
+            ],
+            "limitations": [
+              "Aggregate regional trade is not shipment visibility or supplier qualification.",
+              "Suppressed or unresolved coverage is excluded from the observed denominator."
+            ]
+          },
+          "exitCode": 0,
+          "elapsedSeconds": 0.16242638200492365,
+          "codeDigest": "sha256:c7fdb01c0cbc9e4fe5db7400597ba0765fe1724e0ee452a3c7e33f5a234f38bd",
+          "inputDigest": "sha256:91d29b6d98e19dd9dfd5dbe9e0fd0c9c9654fd208e8ca3f115dab3179aafe587",
+          "resourcePolicy": {
+            "input_bytes": 1048576,
+            "output_bytes": 1048576,
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 10,
+            "wall_seconds": 15
+          },
+          "nativeOutputBytesHex": "7b22736368656d61223a22776c732e6d6174657269616c2d6578706f737572652e7631222c226d6174657269616c223a22666978747572653a706f6c7970726f70796c656e65222c22636c617373696669636174696f6e223a22666978747572653a756e7265736f6c7665642d48532d65646974696f6e222c22706572696f64223a22666978747572653a706572696f64222c22756e6974223a226b67222c226f62736572766564546f74616c223a223930222c2264656e6f6d696e61746f72223a2273756d206f6620756e737570707265737365642073656c656374656420726567696f6e616c2076616c756573222c22726567696f6e73223a5b7b22726567696f6e223a22666978747572653a726567696f6e2d61222c2276616c7565223a223630222c227368617265223a22322f33227d2c7b22726567696f6e223a22666978747572653a726567696f6e2d62222c2276616c7565223a223330222c227368617265223a22312f33227d5d2c22686869223a22352f39222c22756e7265736f6c766564223a5b22666978747572652d726f773a756e6d61707065642d6d6174657269616c225d2c22696e70757452656673223a5b22666978747572652d726f773a70702d6361222c22666978747572652d726f773a70702d7573222c22666978747572652d726f773a756e6d61707065642d6d6174657269616c225d2c226c696d69746174696f6e73223a5b2241676772656761746520726567696f6e616c207472616465206973206e6f7420736869706d656e74207669736962696c697479206f7220737570706c696572207175616c696669636174696f6e2e222c2253757070726573736564206f7220756e7265736f6c76656420636f766572616765206973206578636c756465642066726f6d20746865206f627365727665642064656e6f6d696e61746f722e225d7d",
+          "nativeOutputDigest": "sha256:9bf4958743f0f43bd07424d129faf817c1cabc0307729a8dab9ea788855d0d15",
+          "isolation": "process/resource limits; trusted code only, not an OS network sandbox"
+        },
+        "nativeOutput": {
+          "schema": "wls.material-exposure.v1",
+          "material": "fixture:polypropylene",
+          "classification": "fixture:unresolved-HS-edition",
+          "period": "fixture:period",
+          "unit": "kg",
+          "observedTotal": "90",
+          "denominator": "sum of unsuppressed selected regional values",
+          "regions": [
+            {
+              "region": "fixture:region-a",
+              "value": "60",
+              "share": "2/3"
+            },
+            {
+              "region": "fixture:region-b",
+              "value": "30",
+              "share": "1/3"
+            }
+          ],
+          "hhi": "5/9",
+          "unresolved": [
+            "fixture-row:unmapped-material"
+          ],
+          "inputRefs": [
+            "fixture-row:pp-ca",
+            "fixture-row:pp-us",
+            "fixture-row:unmapped-material"
+          ],
+          "limitations": [
+            "Aggregate regional trade is not shipment visibility or supplier qualification.",
+            "Suppressed or unresolved coverage is excluded from the observed denominator."
+          ]
+        },
+        "inputEvidenceId": "sha256:29a390799840b5db036646f88e12bd3aee893169e8ac85ad29452375a3686a1b",
+        "provenanceStatus": "caller-bound; Ledger admission is separately required"
+      },
+      "record_digest": "sha256:8867be816c98ffc3d94f0f421b3343c2961633c300ac858b35b05d1c5c990b18"
+    },
+    "inputDigest": "sha256:f58763a4a7b268186de1c70caa91dde36ad0155d598bec2474349b637684f4a8",
+    "inputs": {
+      "records": [
+        {
+          "id": "fixture-row:pp-us",
+          "availableAt": "2026-10-18T12:05:00Z",
+          "support": [
+            "fixture-artifact:pp-us"
+          ],
+          "material": "fixture:polypropylene",
+          "classification": "fixture:unresolved-HS-edition",
+          "period": "fixture:period",
+          "unit": "kg",
+          "region": "fixture:region-a",
+          "value": "60",
+          "suppressed": false
+        },
+        {
+          "id": "fixture-row:pp-ca",
+          "availableAt": "2026-10-18T12:05:00Z",
+          "support": [
+            "fixture-artifact:pp-ca"
+          ],
+          "material": "fixture:polypropylene",
+          "classification": "fixture:unresolved-HS-edition",
+          "period": "fixture:period",
+          "unit": "kg",
+          "region": "fixture:region-b",
+          "value": "30",
+          "suppressed": false
+        },
+        {
+          "id": "fixture-row:unmapped-material",
+          "availableAt": "2026-10-18T12:05:00Z",
+          "support": [
+            "fixture-artifact:pp-ca"
+          ],
+          "material": "fixture:polypropylene",
+          "classification": "fixture:unresolved-HS-edition",
+          "period": "fixture:period",
+          "unit": "kg",
+          "region": null,
+          "value": "10",
+          "suppressed": true
+        }
+      ],
+      "cutoff": "2026-10-18T17:00:00Z",
+      "material": "fixture:polypropylene",
+      "classification": "fixture:unresolved-HS-edition",
+      "period": "fixture:period",
+      "unit": "kg"
+    },
+    "findings": [
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-ca",
+        "dimension": "attribution",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-ca",
+        "dimension": "corroboration",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-ca",
+        "dimension": "decision",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-ca",
+        "dimension": "integrity",
+        "outcome": "pass",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-ca",
+        "dimension": "plausibility",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-ca",
+        "dimension": "semantics",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-ca",
+        "dimension": "time",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-us",
+        "dimension": "attribution",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-us",
+        "dimension": "corroboration",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-us",
+        "dimension": "decision",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-us",
+        "dimension": "integrity",
+        "outcome": "pass",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-us",
+        "dimension": "plausibility",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-us",
+        "dimension": "semantics",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:pp-us",
+        "dimension": "time",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      }
+    ],
+    "limitations": [
+      "Synthetic fixture; no source capture, Ledger admission or NCP execution.",
+      "Coordinates are schematic. No route-clearance or supplier qualification.",
+      "Ontario 511 / CBSA / ECCC not connected.",
+      "Trade, entity and procurement sources not connected.",
+      "Industrial .industrial-data captures absent.",
+      "Offline NCP worker integration; no genuine-source or decision-value qualification."
+    ]
+  },
+  "manifest": [
+    {
+      "id": "fixture-artifact:pp-ca",
+      "digest": "sha256:b2b50adb7aa75d4efabd1827fb2a70d94a691251022478819618c13d1b7b34a7",
+      "sizeBytes": 95,
+      "rightsRef": "fixture:rights",
+      "included": true,
+      "disposition": "qualified-scope"
+    },
+    {
+      "id": "fixture-artifact:pp-us",
+      "digest": "sha256:ae81851dfb1500fe7213730e10b819f6307a2e0a214a1678a04a41857b56cbc8",
+      "sizeBytes": 94,
+      "rightsRef": "fixture:rights",
+      "included": true,
+      "disposition": "qualified-scope"
+    }
+  ],
+  "artifactsHex": {
+    "fixture-artifact:pp-ca": "53594e5448455449433a203330206b67206174747269627574656420746f20726567696f6e20423b2072656d61696e696e67203130206b6720756e6d61707065642e204e6f20737570706c69657220696e76656e746f727920636c61696d2e",
+    "fixture-artifact:pp-us": "53594e5448455449433a203630206b67206f66206120313030206b67206578616d706c652064656e6f6d696e61746f72206174747269627574656420746f20726567696f6e20413b206e6f207472616465206f62736572766174696f6e2e"
+  },
+  "createdAt": "2026-10-18T17:00:00Z",
+  "externalDelivery": false,
+  "limitations": [
+    "A packet is an export view, not canonical admission or trusted time."
+  ],
+  "packetDigest": "sha256:2385d19a1696a2e4b9c938a165964786f446baf7d9072c2e5f5c64419a0c8951"
+}

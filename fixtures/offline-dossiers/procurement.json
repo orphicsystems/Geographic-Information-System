@@ -1,0 +1,635 @@
+{
+  "schema": "wls.evidence-packet.v1",
+  "investigation": {
+    "schema": "wls.offline-investigation.v1",
+    "product": "procurement",
+    "dataMode": "synthetic-main",
+    "canonicalAdmission": false,
+    "run": {
+      "run_id": "wls-input:2fc055de38bebaf52ee3d21d7235fe5c4c70db789529c18a3a69ed4dd9bf945b",
+      "instrument": "wls.domain-input.v1",
+      "metadata": {
+        "duration_s": 1,
+        "sample_count": 1,
+        "coordinate_frame": "wls-domain-index",
+        "provenance": {
+          "artifactRefs": [
+            "fixture-artifact:proc-v1",
+            "fixture-artifact:proc-v2"
+          ],
+          "mode": "synthetic-main",
+          "kind": "domain-input-binding"
+        },
+        "manifest": {
+          "instrument_id": "wls.domain-input.v1",
+          "version": "1",
+          "role": "backend",
+          "inputs": [],
+          "outputs": [
+            "run.v1"
+          ],
+          "units": {
+            "event": "1"
+          },
+          "frames": [
+            "wls-domain-index"
+          ],
+          "sampling": {},
+          "normalization": {},
+          "supported_operations": [],
+          "determinism": {},
+          "tolerance_policy": {},
+          "calibration_requirements": {},
+          "manifest_schema": "ciw.instrument-manifest.v1"
+        },
+        "wlsInputDigest": "sha256:2fc055de38bebaf52ee3d21d7235fe5c4c70db789529c18a3a69ed4dd9bf945b"
+      },
+      "time_s": [
+        0
+      ],
+      "channels": {
+        "event": {
+          "unit": "1",
+          "values": [
+            0
+          ]
+        }
+      },
+      "evidence_id": "sha256:db014cf15f37767a693204ee6f6af9b8f379e8b0f1e76fa6dd0c55bd597e99fa"
+    },
+    "execution": {
+      "schema": "ciw.execution.v1",
+      "execution_id": "execution-d7ccf3fe6f7f424baafb29ec9a88423c",
+      "operation_id": "wls.procurement-revisions.v1",
+      "evidence_id": "sha256:db014cf15f37767a693204ee6f6af9b8f379e8b0f1e76fa6dd0c55bd597e99fa",
+      "run_id": "wls-input:2fc055de38bebaf52ee3d21d7235fe5c4c70db789529c18a3a69ed4dd9bf945b",
+      "selection_revision": 0,
+      "channel": "event",
+      "interval_s": [
+        0,
+        1
+      ],
+      "parameters": {
+        "payload": {
+          "records": [
+            {
+              "id": "fixture-row:proc-v1",
+              "availableAt": "2026-10-18T12:05:00Z",
+              "support": [
+                "fixture-artifact:proc-v1"
+              ],
+              "providerId": "wls.authored-fixture.v1",
+              "procedureId": "fixture-procedure:polymer-001",
+              "lotId": "fixture-lot:1",
+              "status": "open",
+              "specification": "polypropylene; tensile report",
+              "deadline": "2026-11-02T17:00:00-05:00",
+              "capabilities": [
+                "polymer-moulding"
+              ]
+            },
+            {
+              "id": "fixture-row:proc-v2",
+              "availableAt": "2026-10-18T15:10:00Z",
+              "support": [
+                "fixture-artifact:proc-v2"
+              ],
+              "providerId": "wls.authored-fixture.v1",
+              "procedureId": "fixture-procedure:polymer-001",
+              "lotId": "fixture-lot:1",
+              "status": "amended",
+              "specification": "glass reinforced polypropylene; tensile and impact reports",
+              "deadline": "2026-11-05T17:00:00-05:00",
+              "capabilities": [
+                "polymer-moulding"
+              ],
+              "supersedes": "fixture-row:proc-v1"
+            }
+          ],
+          "cutoff": "2026-10-18T17:00:00Z",
+          "capabilities": [
+            "polymer-moulding"
+          ]
+        }
+      },
+      "created_at": "2026-10-18T23:43:38.589032+00:00",
+      "runtime": {
+        "provider": "wls.process-worker.v1",
+        "codeDigest": "sha256:c7fdb01c0cbc9e4fe5db7400597ba0765fe1724e0ee452a3c7e33f5a234f38bd",
+        "operationId": "wls.procurement-revisions.v1",
+        "isolation": "cpu/subprocess/resource-limits"
+      },
+      "status": "completed",
+      "result_id": "result-3be22fd17c2c453c9a7bc0b0eb8d7817",
+      "record_digest": "sha256:46091215c0927a8f8da203793aa68f480d0fef352987ab58657421f80ea8781e"
+    },
+    "result": {
+      "schema": "ciw.operation-result.v1",
+      "result_id": "result-3be22fd17c2c453c9a7bc0b0eb8d7817",
+      "execution_id": "execution-d7ccf3fe6f7f424baafb29ec9a88423c",
+      "operation_id": "wls.procurement-revisions.v1",
+      "evidence_id": "sha256:db014cf15f37767a693204ee6f6af9b8f379e8b0f1e76fa6dd0c55bd597e99fa",
+      "run_id": "wls-input:2fc055de38bebaf52ee3d21d7235fe5c4c70db789529c18a3a69ed4dd9bf945b",
+      "selection_revision": 0,
+      "channel": "event",
+      "interval_s": [
+        0,
+        1
+      ],
+      "created_at": "2026-10-18T23:43:38.589032+00:00",
+      "recording_file": "retained://caller-recording",
+      "verification_id": null,
+      "verification_status": "not_verified",
+      "role": "backend",
+      "runtime": {
+        "provider": "wls.process-worker.v1",
+        "codeDigest": "sha256:c7fdb01c0cbc9e4fe5db7400597ba0765fe1724e0ee452a3c7e33f5a234f38bd",
+        "operationId": "wls.procurement-revisions.v1",
+        "isolation": "cpu/subprocess/resource-limits"
+      },
+      "parameters": {
+        "payload": {
+          "records": [
+            {
+              "id": "fixture-row:proc-v1",
+              "availableAt": "2026-10-18T12:05:00Z",
+              "support": [
+                "fixture-artifact:proc-v1"
+              ],
+              "providerId": "wls.authored-fixture.v1",
+              "procedureId": "fixture-procedure:polymer-001",
+              "lotId": "fixture-lot:1",
+              "status": "open",
+              "specification": "polypropylene; tensile report",
+              "deadline": "2026-11-02T17:00:00-05:00",
+              "capabilities": [
+                "polymer-moulding"
+              ]
+            },
+            {
+              "id": "fixture-row:proc-v2",
+              "availableAt": "2026-10-18T15:10:00Z",
+              "support": [
+                "fixture-artifact:proc-v2"
+              ],
+              "providerId": "wls.authored-fixture.v1",
+              "procedureId": "fixture-procedure:polymer-001",
+              "lotId": "fixture-lot:1",
+              "status": "amended",
+              "specification": "glass reinforced polypropylene; tensile and impact reports",
+              "deadline": "2026-11-05T17:00:00-05:00",
+              "capabilities": [
+                "polymer-moulding"
+              ],
+              "supersedes": "fixture-row:proc-v1"
+            }
+          ],
+          "cutoff": "2026-10-18T17:00:00Z",
+          "capabilities": [
+            "polymer-moulding"
+          ]
+        }
+      },
+      "data": {
+        "worker": {
+          "status": "completed",
+          "output": {
+            "schema": "wls.procurement-revisions.v1",
+            "cutoff": "2026-10-18T17:00:00Z",
+            "opportunities": [
+              {
+                "identity": [
+                  "wls.authored-fixture.v1",
+                  "fixture-procedure:polymer-001",
+                  "fixture-lot:1"
+                ],
+                "status": "amended",
+                "versions": [
+                  {
+                    "id": "fixture-row:proc-v1",
+                    "availableAt": "2026-10-18T12:05:00Z",
+                    "support": [
+                      "fixture-artifact:proc-v1"
+                    ],
+                    "providerId": "wls.authored-fixture.v1",
+                    "procedureId": "fixture-procedure:polymer-001",
+                    "lotId": "fixture-lot:1",
+                    "status": "open",
+                    "specification": "polypropylene; tensile report",
+                    "deadline": "2026-11-02T17:00:00-05:00",
+                    "capabilities": [
+                      "polymer-moulding"
+                    ],
+                    "projectedStatus": "superseded"
+                  },
+                  {
+                    "id": "fixture-row:proc-v2",
+                    "availableAt": "2026-10-18T15:10:00Z",
+                    "support": [
+                      "fixture-artifact:proc-v2"
+                    ],
+                    "providerId": "wls.authored-fixture.v1",
+                    "procedureId": "fixture-procedure:polymer-001",
+                    "lotId": "fixture-lot:1",
+                    "status": "amended",
+                    "specification": "glass reinforced polypropylene; tensile and impact reports",
+                    "deadline": "2026-11-05T17:00:00-05:00",
+                    "capabilities": [
+                      "polymer-moulding"
+                    ],
+                    "supersedes": "fixture-row:proc-v1"
+                  }
+                ],
+                "actionable": true,
+                "matchedCapabilities": [
+                  "polymer-moulding"
+                ],
+                "diff": [
+                  {
+                    "field": "specification",
+                    "old": "polypropylene; tensile report",
+                    "new": "glass reinforced polypropylene; tensile and impact reports",
+                    "oldSupport": [
+                      "fixture-artifact:proc-v1"
+                    ],
+                    "newSupport": [
+                      "fixture-artifact:proc-v2"
+                    ]
+                  },
+                  {
+                    "field": "deadline",
+                    "old": "2026-11-02T17:00:00-05:00",
+                    "new": "2026-11-05T17:00:00-05:00",
+                    "oldSupport": [
+                      "fixture-artifact:proc-v1"
+                    ],
+                    "newSupport": [
+                      "fixture-artifact:proc-v2"
+                    ]
+                  },
+                  {
+                    "field": "status",
+                    "old": "open",
+                    "new": "amended",
+                    "oldSupport": [
+                      "fixture-artifact:proc-v1"
+                    ],
+                    "newSupport": [
+                      "fixture-artifact:proc-v2"
+                    ]
+                  }
+                ],
+                "limitations": [
+                  "Capability overlap is not win probability or a bid instruction."
+                ]
+              }
+            ]
+          },
+          "exitCode": 0,
+          "elapsedSeconds": 0.1826295119972201,
+          "codeDigest": "sha256:c7fdb01c0cbc9e4fe5db7400597ba0765fe1724e0ee452a3c7e33f5a234f38bd",
+          "inputDigest": "sha256:c0785cdc7c565e4699e5953a33ec00f48a84eff3d90f3826b2f4fc1c62f94bd2",
+          "resourcePolicy": {
+            "input_bytes": 1048576,
+            "output_bytes": 1048576,
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 10,
+            "wall_seconds": 15
+          },
+          "nativeOutputBytesHex": "7b22736368656d61223a22776c732e70726f637572656d656e742d7265766973696f6e732e7631222c226375746f6666223a22323032362d31302d31385431373a30303a30305a222c226f70706f7274756e6974696573223a5b7b226964656e74697479223a5b22776c732e617574686f7265642d666978747572652e7631222c22666978747572652d70726f6365647572653a706f6c796d65722d303031222c22666978747572652d6c6f743a31225d2c22737461747573223a22616d656e646564222c2276657273696f6e73223a5b7b226964223a22666978747572652d726f773a70726f632d7631222c22617661696c61626c654174223a22323032362d31302d31385431323a30353a30305a222c22737570706f7274223a5b22666978747572652d61727469666163743a70726f632d7631225d2c2270726f76696465724964223a22776c732e617574686f7265642d666978747572652e7631222c2270726f6365647572654964223a22666978747572652d70726f6365647572653a706f6c796d65722d303031222c226c6f744964223a22666978747572652d6c6f743a31222c22737461747573223a226f70656e222c2273706563696669636174696f6e223a22706f6c7970726f70796c656e653b2074656e73696c65207265706f7274222c22646561646c696e65223a22323032362d31312d30325431373a30303a30302d30353a3030222c226361706162696c6974696573223a5b22706f6c796d65722d6d6f756c64696e67225d2c2270726f6a6563746564537461747573223a2273757065727365646564227d2c7b226964223a22666978747572652d726f773a70726f632d7632222c22617661696c61626c654174223a22323032362d31302d31385431353a31303a30305a222c22737570706f7274223a5b22666978747572652d61727469666163743a70726f632d7632225d2c2270726f76696465724964223a22776c732e617574686f7265642d666978747572652e7631222c2270726f6365647572654964223a22666978747572652d70726f6365647572653a706f6c796d65722d303031222c226c6f744964223a22666978747572652d6c6f743a31222c22737461747573223a22616d656e646564222c2273706563696669636174696f6e223a22676c617373207265696e666f7263656420706f6c7970726f70796c656e653b2074656e73696c6520616e6420696d70616374207265706f727473222c22646561646c696e65223a22323032362d31312d30355431373a30303a30302d30353a3030222c226361706162696c6974696573223a5b22706f6c796d65722d6d6f756c64696e67225d2c2273757065727365646573223a22666978747572652d726f773a70726f632d7631227d5d2c22616374696f6e61626c65223a747275652c226d6174636865644361706162696c6974696573223a5b22706f6c796d65722d6d6f756c64696e67225d2c2264696666223a5b7b226669656c64223a2273706563696669636174696f6e222c226f6c64223a22706f6c7970726f70796c656e653b2074656e73696c65207265706f7274222c226e6577223a22676c617373207265696e666f7263656420706f6c7970726f70796c656e653b2074656e73696c6520616e6420696d70616374207265706f727473222c226f6c64537570706f7274223a5b22666978747572652d61727469666163743a70726f632d7631225d2c226e6577537570706f7274223a5b22666978747572652d61727469666163743a70726f632d7632225d7d2c7b226669656c64223a22646561646c696e65222c226f6c64223a22323032362d31312d30325431373a30303a30302d30353a3030222c226e6577223a22323032362d31312d30355431373a30303a30302d30353a3030222c226f6c64537570706f7274223a5b22666978747572652d61727469666163743a70726f632d7631225d2c226e6577537570706f7274223a5b22666978747572652d61727469666163743a70726f632d7632225d7d2c7b226669656c64223a22737461747573222c226f6c64223a226f70656e222c226e6577223a22616d656e646564222c226f6c64537570706f7274223a5b22666978747572652d61727469666163743a70726f632d7631225d2c226e6577537570706f7274223a5b22666978747572652d61727469666163743a70726f632d7632225d7d5d2c226c696d69746174696f6e73223a5b224361706162696c697479206f7665726c6170206973206e6f742077696e2070726f626162696c697479206f7220612062696420696e737472756374696f6e2e225d7d5d7d",
+          "nativeOutputDigest": "sha256:efbacadecb074a429a6d306f9829aaa4dc8107577c37ed9faa005bdbe83abce6",
+          "isolation": "process/resource limits; trusted code only, not an OS network sandbox"
+        },
+        "nativeOutput": {
+          "schema": "wls.procurement-revisions.v1",
+          "cutoff": "2026-10-18T17:00:00Z",
+          "opportunities": [
+            {
+              "identity": [
+                "wls.authored-fixture.v1",
+                "fixture-procedure:polymer-001",
+                "fixture-lot:1"
+              ],
+              "status": "amended",
+              "versions": [
+                {
+                  "id": "fixture-row:proc-v1",
+                  "availableAt": "2026-10-18T12:05:00Z",
+                  "support": [
+                    "fixture-artifact:proc-v1"
+                  ],
+                  "providerId": "wls.authored-fixture.v1",
+                  "procedureId": "fixture-procedure:polymer-001",
+                  "lotId": "fixture-lot:1",
+                  "status": "open",
+                  "specification": "polypropylene; tensile report",
+                  "deadline": "2026-11-02T17:00:00-05:00",
+                  "capabilities": [
+                    "polymer-moulding"
+                  ],
+                  "projectedStatus": "superseded"
+                },
+                {
+                  "id": "fixture-row:proc-v2",
+                  "availableAt": "2026-10-18T15:10:00Z",
+                  "support": [
+                    "fixture-artifact:proc-v2"
+                  ],
+                  "providerId": "wls.authored-fixture.v1",
+                  "procedureId": "fixture-procedure:polymer-001",
+                  "lotId": "fixture-lot:1",
+                  "status": "amended",
+                  "specification": "glass reinforced polypropylene; tensile and impact reports",
+                  "deadline": "2026-11-05T17:00:00-05:00",
+                  "capabilities": [
+                    "polymer-moulding"
+                  ],
+                  "supersedes": "fixture-row:proc-v1"
+                }
+              ],
+              "actionable": true,
+              "matchedCapabilities": [
+                "polymer-moulding"
+              ],
+              "diff": [
+                {
+                  "field": "specification",
+                  "old": "polypropylene; tensile report",
+                  "new": "glass reinforced polypropylene; tensile and impact reports",
+                  "oldSupport": [
+                    "fixture-artifact:proc-v1"
+                  ],
+                  "newSupport": [
+                    "fixture-artifact:proc-v2"
+                  ]
+                },
+                {
+                  "field": "deadline",
+                  "old": "2026-11-02T17:00:00-05:00",
+                  "new": "2026-11-05T17:00:00-05:00",
+                  "oldSupport": [
+                    "fixture-artifact:proc-v1"
+                  ],
+                  "newSupport": [
+                    "fixture-artifact:proc-v2"
+                  ]
+                },
+                {
+                  "field": "status",
+                  "old": "open",
+                  "new": "amended",
+                  "oldSupport": [
+                    "fixture-artifact:proc-v1"
+                  ],
+                  "newSupport": [
+                    "fixture-artifact:proc-v2"
+                  ]
+                }
+              ],
+              "limitations": [
+                "Capability overlap is not win probability or a bid instruction."
+              ]
+            }
+          ]
+        },
+        "inputEvidenceId": "sha256:db014cf15f37767a693204ee6f6af9b8f379e8b0f1e76fa6dd0c55bd597e99fa",
+        "provenanceStatus": "caller-bound; Ledger admission is separately required"
+      },
+      "record_digest": "sha256:06966d06fa35a87dd03566e0646f983f7c762badc546d59fbcb7e70d49d9a16c"
+    },
+    "inputDigest": "sha256:2fc055de38bebaf52ee3d21d7235fe5c4c70db789529c18a3a69ed4dd9bf945b",
+    "inputs": {
+      "records": [
+        {
+          "id": "fixture-row:proc-v1",
+          "availableAt": "2026-10-18T12:05:00Z",
+          "support": [
+            "fixture-artifact:proc-v1"
+          ],
+          "providerId": "wls.authored-fixture.v1",
+          "procedureId": "fixture-procedure:polymer-001",
+          "lotId": "fixture-lot:1",
+          "status": "open",
+          "specification": "polypropylene; tensile report",
+          "deadline": "2026-11-02T17:00:00-05:00",
+          "capabilities": [
+            "polymer-moulding"
+          ]
+        },
+        {
+          "id": "fixture-row:proc-v2",
+          "availableAt": "2026-10-18T15:10:00Z",
+          "support": [
+            "fixture-artifact:proc-v2"
+          ],
+          "providerId": "wls.authored-fixture.v1",
+          "procedureId": "fixture-procedure:polymer-001",
+          "lotId": "fixture-lot:1",
+          "status": "amended",
+          "specification": "glass reinforced polypropylene; tensile and impact reports",
+          "deadline": "2026-11-05T17:00:00-05:00",
+          "capabilities": [
+            "polymer-moulding"
+          ],
+          "supersedes": "fixture-row:proc-v1"
+        }
+      ],
+      "cutoff": "2026-10-18T17:00:00Z",
+      "capabilities": [
+        "polymer-moulding"
+      ]
+    },
+    "findings": [
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v1",
+        "dimension": "attribution",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v1",
+        "dimension": "corroboration",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v1",
+        "dimension": "decision",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v1",
+        "dimension": "integrity",
+        "outcome": "pass",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v1",
+        "dimension": "plausibility",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v1",
+        "dimension": "semantics",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v1",
+        "dimension": "time",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v2",
+        "dimension": "attribution",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v2",
+        "dimension": "corroboration",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v2",
+        "dimension": "decision",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v2",
+        "dimension": "integrity",
+        "outcome": "pass",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v2",
+        "dimension": "plausibility",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v2",
+        "dimension": "semantics",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      },
+      {
+        "schema": "wls.scoped-finding.v1",
+        "targetRef": "fixture-artifact:proc-v2",
+        "dimension": "time",
+        "outcome": "unknown",
+        "verifierId": "wls:offline-checker.v1",
+        "policyRef": "wls:scoped-checks.v1",
+        "limitations": [
+          "Integrity is not source truth; collector identity is not publisher identity."
+        ]
+      }
+    ],
+    "limitations": [
+      "Synthetic fixture; no source capture, Ledger admission or NCP execution.",
+      "Coordinates are schematic. No route-clearance or supplier qualification.",
+      "Ontario 511 / CBSA / ECCC not connected.",
+      "Trade, entity and procurement sources not connected.",
+      "Industrial .industrial-data captures absent.",
+      "Offline NCP worker integration; no genuine-source or decision-value qualification."
+    ]
+  },
+  "manifest": [
+    {
+      "id": "fixture-artifact:proc-v1",
+      "digest": "sha256:b4dfc3ba8f7b75433da9c221bf2a983ee5ac73e5e52b154c2c538ae0c1a6ec15",
+      "sizeBytes": 110,
+      "rightsRef": "fixture:rights",
+      "included": true,
+      "disposition": "qualified-scope"
+    },
+    {
+      "id": "fixture-artifact:proc-v2",
+      "digest": "sha256:ef04f43fad6a648338d24b86a9545bb4520bdb167b574d92eebc899a7da311c7",
+      "sizeBytes": 125,
+      "rightsRef": "fixture:rights",
+      "included": true,
+      "disposition": "qualified-scope"
+    }
+  ],
+  "artifactsHex": {
+    "fixture-artifact:proc-v1": "53594e544845544943204f524947494e414c3a20706f6c7970726f70796c656e6520636f6d706f6e656e743b2074656e73696c652074657374207265706f72742072657175697265643b20646561646c696e6520323032362d31312d30325431373a30303a30302d30353a30302e",
+    "fixture-artifact:proc-v2": "53594e54484554494320414d454e444d454e543a20676c6173732d7265696e666f7263656420706f6c7970726f70796c656e653b2074656e73696c6520616e6420696d70616374207265706f7274732072657175697265643b20646561646c696e6520323032362d31312d30355431373a30303a30302d30353a30302e"
+  },
+  "createdAt": "2026-10-18T17:00:00Z",
+  "externalDelivery": false,
+  "limitations": [
+    "A packet is an export view, not canonical admission or trusted time."
+  ],
+  "packetDigest": "sha256:78e599b1ac06ef2d31eda84be0ce2fdc50a557d3b9cd9b51e322b7415c20c564"
+}
