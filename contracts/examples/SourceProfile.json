@@ -1,0 +1,15 @@
+{
+  "schemaId": "wls.SourceProfile.v1",
+  "schemaVersion": "1.0.0",
+  "id": "fixture:record-id",
+  "providerId": "fixture:record-providerId",
+  "family": "fixture:record-family",
+  "url": "https://example.invalid/synthetic-source",
+  "collectionMethod": "fixture:record-collectionMethod",
+  "coverage": "fixture:record-coverage",
+  "cadence": "fixture:record-cadence",
+  "rightsRef": "fixture:record-rightsRef",
+  "upstreamDependencies": [],
+  "language": "fixture:record-language",
+  "missingnessRules": []
+}

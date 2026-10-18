@@ -1,0 +1,13 @@
+{
+  "name": "world-logistics-systems",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.19.0" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node services/query-api/server.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": { "typescript": "5.9.3", "@types/node": "24.10.0" }
+}

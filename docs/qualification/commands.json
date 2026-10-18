@@ -1,0 +1,77 @@
+{
+  "sourceRevision": "sha256:cd67b404e83ddc73c8af7161e2a0faf9aa0f73a629d303d0121b45804b9fdeb6",
+  "commands": [
+    {
+      "command": "python3 tools/verify_references.py ../project_sources",
+      "scope": "Received references",
+      "outcome": "pass",
+      "evidence": "reference-inventory/received-verification.json"
+    },
+    {
+      "command": ".venv/bin/python tools/build_examples.py",
+      "scope": "Eleven synthetic schema examples",
+      "outcome": "pass",
+      "evidence": "../contracts/examples/"
+    },
+    {
+      "command": "npm test",
+      "scope": "Local Node suite",
+      "outcome": "41 passed",
+      "evidence": "node-tests.log"
+    },
+    {
+      "command": "npm run typecheck",
+      "scope": "TypeScript",
+      "outcome": "pass",
+      "evidence": "typecheck.log"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests -q",
+      "scope": "Local Python suite",
+      "outcome": "39 passed",
+      "evidence": "python-tests.log"
+    },
+    {
+      "command": "cargo test --locked --offline -j 2",
+      "scope": "Local Rust suite",
+      "outcome": "9 passed",
+      "evidence": "rust-tests.log"
+    },
+    {
+      "command": "cargo build --locked --offline -j 2",
+      "scope": "Native executable",
+      "outcome": "pass",
+      "evidence": "native-build.log"
+    },
+    {
+      "command": "cargo run --locked --offline --example ui_compare",
+      "scope": "CPU UI composition comparison",
+      "outcome": "pass, limited scope",
+      "evidence": "ui-comparison.log"
+    },
+    {
+      "command": "python3 tools/native_smoke.py --xvfb <qualified-Xvfb> --software-icd <lavapipe-ICD> --library-path <qualified-libraries>",
+      "scope": "Bounded software rendering, three synthetic views",
+      "outcome": "pass",
+      "evidence": "native-smoke.log"
+    },
+    {
+      "command": "PYTHONPATH=. <venv-python> -m pytest -q tests",
+      "scope": "Original Bench snapshot",
+      "outcome": "164 passed, 2 skipped",
+      "evidence": "bench-upstream.log"
+    },
+    {
+      "command": "PYTHONPATH=src <venv-python> -m pytest -q tests/test_affine.py",
+      "scope": "Original Recompiler snapshot",
+      "outcome": "70 passed",
+      "evidence": "recompiler-upstream.log"
+    },
+    {
+      "command": "node --test tests/view-tools.test.mjs tests/industrial-recheck.test.mjs tests/scene-geometry.test.mjs",
+      "scope": "Original Globe snapshot",
+      "outcome": "87 passed",
+      "evidence": "globe-upstream.log"
+    }
+  ]
+}

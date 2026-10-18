@@ -1,0 +1,359 @@
+use crate::codec;
+use bevy::prelude::Resource;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use sha2::{Digest, Sha256};
+use std::{
+    io::{Read, Write},
+    net::{SocketAddr, TcpStream},
+    sync::{
+        Arc, Mutex,
+        atomic::{AtomicU64, Ordering},
+        mpsc::{SyncSender, sync_channel},
+    },
+    time::Duration,
+};
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SavedView {
+    pub schema: String,
+    pub projection_id: String,
+    pub release_ref: String,
+    pub cutoff: String,
+    pub product: String,
+    pub selected_id: Option<String>,
+}
+#[derive(Resource, Default)]
+pub struct Investigation {
+    pub projection: Option<Value>,
+    pub selected_id: Option<String>,
+    pub generation: u64,
+    pub loading: bool,
+    pub error: Option<String>,
+}
+impl Investigation {
+    pub fn accept(&mut self, generation: u64, response: Result<Value, String>) {
+        if generation != self.generation {
+            return;
+        }
+        self.loading = false;
+        match response {
+            Ok(v) => {
+                let rows = v["rows"].as_array();
+                if !rows.is_some_and(|r| {
+                    r.iter()
+                        .any(|x| x["id"].as_str() == self.selected_id.as_deref())
+                }) {
+                    self.selected_id = rows
+                        .and_then(|r| r.first())
+                        .and_then(|r| r["id"].as_str())
+                        .map(str::to_owned);
+                }
+                self.projection = Some(v);
+                self.error = None;
+            }
+            Err(e) => {
+                self.error = Some(e);
+            } // Preserve last valid pinned view with visible failure.
+        }
+    }
+    pub fn select(&mut self, id: &str) -> Result<(), String> {
+        if self
+            .projection
+            .as_ref()
+            .and_then(|p| p["rows"].as_array())
+            .is_some_and(|rows| rows.iter().any(|r| r["id"] == id))
+        {
+            self.selected_id = Some(id.to_owned());
+            Ok(())
+        } else {
+            Err("unknown_domain_id".into())
+        }
+    }
+    pub fn saved(&self) -> Result<SavedView, String> {
+        let p = self.projection.as_ref().ok_or("no_projection")?;
+        Ok(SavedView {
+            schema: "wls.view.v1".into(),
+            projection_id: text(p, "id").into(),
+            release_ref: text(p, "releaseRef").into(),
+            cutoff: text(p, "cutoff").into(),
+            product: p["parameters"][0]["value"].as_str().unwrap_or("").into(),
+            selected_id: self.selected_id.clone(),
+        })
+    }
+    pub fn restore(&mut self, saved: SavedView) -> Result<(), String> {
+        let current = self.saved()?;
+        if saved.schema != "wls.view.v1"
+            || saved.projection_id != current.projection_id
+            || saved.release_ref != current.release_ref
+            || saved.cutoff != current.cutoff
+            || saved.product != current.product
+        {
+            return Err("pinned_view_mismatch".into());
+        }
+        if let Some(id) = saved.selected_id {
+            self.select(&id)?;
+        } else {
+            self.selected_id = None;
+        }
+        Ok(())
+    }
+}
+pub fn text<'a>(v: &'a Value, key: &str) -> &'a str {
+    v[key].as_str().unwrap_or("unknown")
+}
+pub fn validate_projection(v: Value) -> Result<Value, String> {
+    if v["schemaId"] != "wls.ProjectionEnvelope.v1"
+        || v["schemaVersion"] != "1.0.0"
+        || v["dataMode"] != "synthetic-main"
+        || v["canonicalAdmission"] != false
+        || !v["admissionRef"].is_null()
+    {
+        return Err("unsupported_fixture_contract".into());
+    }
+    let rows = v["rows"].as_array().ok_or("missing_rows")?;
+    if rows.len() > 100 {
+        return Err("row_limit".into());
+    }
+    let mut ids = std::collections::HashSet::new();
+    for row in rows {
+        let id = row["id"].as_str().ok_or("missing_id")?;
+        if !ids.insert(id) {
+            return Err("duplicate_id".into());
+        }
+        let lat = row["latitude"].as_f64().ok_or("missing_latitude")?;
+        let lon = row["longitude"].as_f64().ok_or("missing_longitude")?;
+        if !(-90.0..=90.0).contains(&lat) || !(-180.0..=180.0).contains(&lon) {
+            return Err("invalid_coordinate".into());
+        }
+        if row["summary"] != row["assertion"]["value"]
+            || row["availableAt"] != row["assertion"]["availableAt"]
+            || row["availableAt"] != row["assertion"]["clocks"]["usable"]["value"]
+        {
+            return Err("binding_mismatch".into());
+        }
+        let supports = row["assertion"]["support"]
+            .as_array()
+            .ok_or("missing_support")?;
+        if supports.is_empty() {
+            return Err("missing_support".into());
+        }
+        for support in supports {
+            let raw = support["exactText"].as_str().ok_or("missing_exact_text")?;
+            if support["digest"] != format!("sha256:{:x}", Sha256::digest(raw.as_bytes()))
+                || row["summary"] != raw
+            {
+                return Err("evidence_integrity_failed".into());
+            }
+        }
+    }
+    if v["nextCursor"] != Value::Null {
+        return Err("pagination_required_not_silently_truncated".into());
+    }
+    Ok(v)
+}
+pub fn require_same_vertical_frame(a: &str, b: &str) -> Result<(), String> {
+    if a != b || !matches!(a, "WGS84-ellipsoid" | "NAVD88") {
+        Err("unqualified_vertical_transform".into())
+    } else {
+        Ok(())
+    }
+}
+pub fn fetch(product: &str, cutoff: &str) -> Result<Value, String> {
+    if !matches!(product, "corridor" | "materials" | "procurement")
+        || cutoff.len() != 20
+        || !cutoff
+            .bytes()
+            .all(|b| b.is_ascii_digit() || b"-:TZ".contains(&b))
+    {
+        return Err("invalid_view_request".into());
+    }
+    let address = SocketAddr::from(([127, 0, 0, 1], 8173));
+    let timeout = Duration::from_secs(2);
+    let deadline = std::time::Instant::now() + timeout;
+    let mut stream = TcpStream::connect_timeout(&address, timeout)
+        .map_err(|_| "disconnected_fixture_service")?;
+    stream
+        .set_read_timeout(Some(timeout))
+        .map_err(|_| "read_timeout_setup")?;
+    stream
+        .set_write_timeout(Some(timeout))
+        .map_err(|_| "write_timeout_setup")?;
+    let request = format!(
+        "GET /v1/projection?product={product}&cutoff={cutoff}&limit=100 HTTP/1.0\r\nHost: 127.0.0.1:8173\r\nConnection: close\r\n\r\n"
+    );
+    stream
+        .write_all(request.as_bytes())
+        .map_err(|_| "fixture_write_failed")?;
+    let mut raw = Vec::new();
+    let mut chunk = [0u8; 16384];
+    loop {
+        let remaining = deadline
+            .checked_duration_since(std::time::Instant::now())
+            .ok_or("fixture_total_timeout")?;
+        stream
+            .set_read_timeout(Some(remaining))
+            .map_err(|_| "read_timeout_setup")?;
+        let count = stream.read(&mut chunk).map_err(|_| "fixture_read_failed")?;
+        if count == 0 {
+            break;
+        }
+        if raw.len() + count > 1_056_768 {
+            return Err("response_size_limit".into());
+        }
+        raw.extend_from_slice(&chunk[..count]);
+    }
+    let split = raw
+        .windows(4)
+        .position(|w| w == b"\r\n\r\n")
+        .ok_or("invalid_http")?;
+    if split > 8192 {
+        return Err("header_size_limit".into());
+    }
+    let head = std::str::from_utf8(&raw[..split]).map_err(|_| "invalid_http")?;
+    if !head.starts_with("HTTP/1.1 200 ") && !head.starts_with("HTTP/1.0 200 ") {
+        return Err("fixture_query_refused".into());
+    }
+    if head.to_lowercase().contains("transfer-encoding:") {
+        return Err("unsupported_http_framing".into());
+    }
+    let body = std::str::from_utf8(&raw[split + 4..]).map_err(|_| "invalid_utf8")?;
+    validate_projection(codec::parse(body)?)
+}
+struct Request {
+    generation: u64,
+    product: String,
+    cutoff: String,
+}
+type Response = (u64, Result<Value, String>);
+#[derive(Resource)]
+pub struct Bridge {
+    tx: SyncSender<Request>,
+    latest: Arc<Mutex<Option<Response>>>,
+    generation: Arc<AtomicU64>,
+}
+impl Default for Bridge {
+    fn default() -> Self {
+        let (tx, rx) = sync_channel::<Request>(1);
+        let latest = Arc::new(Mutex::new(None));
+        let generation = Arc::new(AtomicU64::new(0));
+        let output = latest.clone();
+        let active = generation.clone();
+        std::thread::spawn(move || {
+            while let Ok(r) = rx.recv() {
+                if active.load(Ordering::Acquire) != r.generation {
+                    continue;
+                }
+                let response = fetch(&r.product, &r.cutoff);
+                if active.load(Ordering::Acquire) == r.generation {
+                    if let Ok(mut slot) = output.lock() {
+                        *slot = Some((r.generation, response));
+                    }
+                }
+            }
+        });
+        Self {
+            tx,
+            latest,
+            generation,
+        }
+    }
+}
+impl Bridge {
+    pub fn request(&self, state: &mut Investigation, product: &str, cutoff: &str) {
+        let generation = state.generation + 1;
+        // Invalidate the old response before dispatch; a full queue gives explicit retry.
+        self.generation.store(generation, Ordering::Release);
+        state.generation = generation;
+        match self.tx.try_send(Request {
+            generation,
+            product: product.into(),
+            cutoff: cutoff.into(),
+        }) {
+            Ok(()) => {
+                state.loading = true;
+                state.error = None;
+            }
+            Err(_) => {
+                state.loading = false;
+                state.error = Some("request_queue_full_retry".into());
+            }
+        }
+    }
+    pub fn poll(&self, state: &mut Investigation) {
+        if let Ok(mut slot) = self.latest.lock() {
+            if let Some((g, r)) = slot.take() {
+                state.accept(g, r);
+            }
+        }
+    }
+    pub fn cancel(&self, state: &mut Investigation) {
+        state.generation += 1;
+        self.generation.store(state.generation, Ordering::Release);
+        state.loading = false;
+        state.error = Some("cancelled".into());
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn fixture() -> Value {
+        let b = codec::parse(include_str!(
+            "../../../fixtures/synthetic/investigations.json"
+        ))
+        .unwrap();
+        b["projection"].clone()
+    }
+    #[test]
+    fn obsolete_response_cannot_swap_panels() {
+        let mut s = Investigation {
+            generation: 2,
+            ..Default::default()
+        };
+        s.accept(1, Ok(fixture()));
+        assert!(s.projection.is_none());
+        s.accept(2, Ok(fixture()));
+        let id = s.saved().unwrap().projection_id;
+        s.accept(1, Err("late".into()));
+        assert_eq!(id, s.saved().unwrap().projection_id);
+        assert!(s.error.is_none());
+    }
+    #[test]
+    fn selection_and_saved_view_use_domain_ids() {
+        let mut s = Investigation::default();
+        s.accept(0, Ok(fixture()));
+        s.select("fixture-row:401-restriction").unwrap();
+        let v = s.saved().unwrap();
+        s.select("fixture-row:weather").unwrap();
+        s.restore(v).unwrap();
+        assert_eq!(
+            s.selected_id.as_deref(),
+            Some("fixture-row:401-restriction")
+        );
+        assert!(s.select("ecs:2").is_err());
+    }
+    #[test]
+    fn failed_refresh_retains_view_and_reason() {
+        let mut s = Investigation::default();
+        s.accept(0, Ok(fixture()));
+        s.accept(0, Err("disconnected".into()));
+        assert!(s.projection.is_some());
+        assert_eq!(s.error.as_deref(), Some("disconnected"));
+    }
+    #[test]
+    fn modified_support_or_admission_fails() {
+        let mut v = fixture();
+        assert!(validate_projection(v.clone()).is_ok());
+        v["rows"][0]["assertion"]["support"][0]["exactText"] = Value::String("forged".into());
+        assert!(validate_projection(v).is_err());
+        let mut v = fixture();
+        v["canonicalAdmission"] = Value::Bool(true);
+        assert!(validate_projection(v).is_err());
+    }
+    #[test]
+    fn unsupported_frames_refuse() {
+        assert!(require_same_vertical_frame("WGS84-ellipsoid", "NAVD88").is_err());
+        assert!(require_same_vertical_frame("NAVD88", "NAVD88").is_ok());
+    }
+}

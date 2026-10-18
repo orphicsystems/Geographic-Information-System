@@ -1,0 +1,72 @@
+{
+  "schemaId": "wls.CaptureManifest.v1",
+  "schemaVersion": "1.0.0",
+  "id": "fixture:record-id",
+  "artifactRef": "fixture:record-artifactRef",
+  "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "sourceVersion": "fixture:record-sourceVersion",
+  "selectors": [],
+  "responseMetadata": [],
+  "collectorId": "fixture:record-collectorId",
+  "clocks": {
+    "event": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-event-basis"
+    },
+    "publication": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-publication-basis"
+    },
+    "received": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-received-basis"
+    },
+    "usable": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-usable-basis"
+    },
+    "effectiveStart": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-effectiveStart-basis"
+    },
+    "effectiveEnd": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-effectiveEnd-basis"
+    },
+    "correctionLearned": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-correctionLearned-basis"
+    },
+    "trustedTimestamp": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-trustedTimestamp-basis"
+    }
+  },
+  "outcome": "success",
+  "rightsRef": "fixture:record-rightsRef",
+  "gaps": []
+}

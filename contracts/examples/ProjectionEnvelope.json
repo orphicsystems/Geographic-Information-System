@@ -1,0 +1,815 @@
+{
+  "schemaId": "wls.ProjectionEnvelope.v1",
+  "schemaVersion": "1.0.0",
+  "id": "fixture-projection:001",
+  "releaseRef": "fixture-release:001",
+  "providerId": "wls.fixture-reader.v1",
+  "operationId": "wls.fixture-query.v1",
+  "executionId": "fixture-execution:authored-001",
+  "inputRefs": [
+    "fixture-artifact:border-inbound",
+    "fixture-artifact:401-restriction",
+    "fixture-artifact:weather",
+    "fixture-artifact:pp-us",
+    "fixture-artifact:pp-ca",
+    "fixture-artifact:proc-v1",
+    "fixture-artifact:proc-v2"
+  ],
+  "nativePayloadIdentity": null,
+  "parameters": [],
+  "availableAt": "2026-10-18T17:00:00Z",
+  "cutoff": "2026-10-18T17:00:00Z",
+  "queryMode": "system-available-as-of",
+  "coordinates": {
+    "horizontalCrs": "EPSG:4326",
+    "verticalDatum": null,
+    "axisOrder": "longitude,latitude",
+    "units": "degree",
+    "transformRef": null,
+    "errorBound": null,
+    "actualResolution": null
+  },
+  "rightsRef": "fixture-rights:internal-v1",
+  "resourcePolicy": {
+    "maxInputBytes": 1048576,
+    "timeoutMs": 2000,
+    "maxOutputBytes": 1048576,
+    "device": "cpu"
+  },
+  "outputRefs": [
+    "fixture-row:border-inbound",
+    "fixture-row:401-restriction",
+    "fixture-row:weather",
+    "fixture-row:pp-us",
+    "fixture-row:pp-ca",
+    "fixture-row:proc-v1",
+    "fixture-row:proc-v2"
+  ],
+  "limitations": [
+    "Synthetic fixture; no source capture, Ledger admission or NCP execution.",
+    "Coordinates are schematic. No route-clearance or supplier qualification."
+  ],
+  "dataMode": "synthetic-main",
+  "canonicalAdmission": false,
+  "admissionRef": null,
+  "completeness": "partial",
+  "rows": [
+    {
+      "id": "fixture-row:border-inbound",
+      "product": "corridor",
+      "title": "Windsor • inbound Canada",
+      "summary": "SYNTHETIC: inbound-Canada wait is unavailable. Do not infer normal traffic.",
+      "status": "unavailable",
+      "availableAt": "2026-10-18T13:10:00Z",
+      "effectiveAt": null,
+      "latitude": 42.31,
+      "longitude": -83.04,
+      "assertion": {
+        "schemaId": "wls.Assertion.v1",
+        "schemaVersion": "1.0.0",
+        "id": "fixture-assertion:border-inbound",
+        "entityId": "fixture-entity:border-inbound",
+        "kind": "corridor",
+        "value": "SYNTHETIC: inbound-Canada wait is unavailable. Do not infer normal traffic.",
+        "unit": null,
+        "eventStatus": "unknown",
+        "clocks": {
+          "event": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "publication": {
+            "value": "2026-10-18T12:04:00Z",
+            "original": "2026-10-18T12:04:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "received": {
+            "value": "2026-10-18T12:04:00Z",
+            "original": "2026-10-18T12:04:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "usable": {
+            "value": "2026-10-18T13:10:00Z",
+            "original": "2026-10-18T13:10:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "effectiveStart": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "effectiveEnd": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "correctionLearned": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "trustedTimestamp": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          }
+        },
+        "availableAt": "2026-10-18T13:10:00Z",
+        "support": [
+          {
+            "artifactRef": "fixture-artifact:border-inbound",
+            "digest": "sha256:1e3ee23829d49545f57e29d7b3ddfd1290c2635691f36198bbdd3169c13376e0",
+            "locator": "UTF-8 entire fixture text",
+            "exactText": "SYNTHETIC: inbound-Canada wait is unavailable. Do not infer normal traffic."
+          }
+        ],
+        "extractionMethod": "author-created test fixture; no source extraction",
+        "uncertainty": "No real-world claim",
+        "rightsRef": "fixture-rights:internal-v1"
+      },
+      "details": [
+        {
+          "name": "Direction",
+          "value": "Into Canada"
+        },
+        {
+          "name": "Source candidate",
+          "value": "CBSA; not collected"
+        },
+        {
+          "name": "Route",
+          "value": "Detroit to Windsor to Brampton"
+        }
+      ]
+    },
+    {
+      "id": "fixture-row:401-restriction",
+      "product": "corridor",
+      "title": "Highway 401 • restriction scenario",
+      "summary": "SYNTHETIC: hypothetical eastbound restriction, effective 14:00–16:00 UTC; not a real notice.",
+      "status": "planned",
+      "availableAt": "2026-10-18T12:05:00Z",
+      "effectiveAt": "2026-10-18T14:00:00Z",
+      "latitude": 42.95,
+      "longitude": -81.22,
+      "assertion": {
+        "schemaId": "wls.Assertion.v1",
+        "schemaVersion": "1.0.0",
+        "id": "fixture-assertion:401-restriction",
+        "entityId": "fixture-entity:401-restriction",
+        "kind": "corridor",
+        "value": "SYNTHETIC: hypothetical eastbound restriction, effective 14:00–16:00 UTC; not a real notice.",
+        "unit": null,
+        "eventStatus": "planned",
+        "clocks": {
+          "event": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "publication": {
+            "value": "2026-10-18T12:00:00Z",
+            "original": "2026-10-18T12:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "received": {
+            "value": "2026-10-18T12:00:00Z",
+            "original": "2026-10-18T12:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "usable": {
+            "value": "2026-10-18T12:05:00Z",
+            "original": "2026-10-18T12:05:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "effectiveStart": {
+            "value": "2026-10-18T14:00:00Z",
+            "original": "2026-10-18T14:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "effectiveEnd": {
+            "value": "2026-10-18T16:00:00Z",
+            "original": "2026-10-18T16:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "correctionLearned": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "trustedTimestamp": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          }
+        },
+        "availableAt": "2026-10-18T12:05:00Z",
+        "support": [
+          {
+            "artifactRef": "fixture-artifact:401-restriction",
+            "digest": "sha256:43a41ec3995f0e77f9e6bce5c8a75233060cd7384ea7f1e342dc135611f6a4a9",
+            "locator": "UTF-8 entire fixture text",
+            "exactText": "SYNTHETIC: hypothetical eastbound restriction, effective 14:00–16:00 UTC; not a real notice."
+          }
+        ],
+        "extractionMethod": "author-created test fixture; no source extraction",
+        "uncertainty": "No real-world claim",
+        "rightsRef": "fixture-rights:internal-v1"
+      },
+      "details": [
+        {
+          "name": "Direction",
+          "value": "Eastbound"
+        },
+        {
+          "name": "Mode",
+          "value": "Road"
+        },
+        {
+          "name": "Source candidate",
+          "value": "Ontario 511; access unqualified"
+        }
+      ]
+    },
+    {
+      "id": "fixture-row:weather",
+      "product": "corridor",
+      "title": "Great Lakes • weather gap",
+      "summary": "SYNTHETIC: weather context missing; no forecast or observation is supplied.",
+      "status": "gap",
+      "availableAt": "2026-10-18T12:01:00Z",
+      "effectiveAt": null,
+      "latitude": 43.1,
+      "longitude": -80.5,
+      "assertion": {
+        "schemaId": "wls.Assertion.v1",
+        "schemaVersion": "1.0.0",
+        "id": "fixture-assertion:weather",
+        "entityId": "fixture-entity:weather",
+        "kind": "corridor",
+        "value": "SYNTHETIC: weather context missing; no forecast or observation is supplied.",
+        "unit": null,
+        "eventStatus": "unknown",
+        "clocks": {
+          "event": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "publication": {
+            "value": "2026-10-18T12:00:00Z",
+            "original": "2026-10-18T12:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "received": {
+            "value": "2026-10-18T12:00:00Z",
+            "original": "2026-10-18T12:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "usable": {
+            "value": "2026-10-18T12:01:00Z",
+            "original": "2026-10-18T12:01:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "effectiveStart": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "effectiveEnd": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "correctionLearned": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "trustedTimestamp": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          }
+        },
+        "availableAt": "2026-10-18T12:01:00Z",
+        "support": [
+          {
+            "artifactRef": "fixture-artifact:weather",
+            "digest": "sha256:48b276c53409c6e8f74b39543bb0fccf04d62fb2ca1a26430150bca80ed49b44",
+            "locator": "UTF-8 entire fixture text",
+            "exactText": "SYNTHETIC: weather context missing; no forecast or observation is supplied."
+          }
+        ],
+        "extractionMethod": "author-created test fixture; no source extraction",
+        "uncertainty": "No real-world claim",
+        "rightsRef": "fixture-rights:internal-v1"
+      },
+      "details": [
+        {
+          "name": "Source candidate",
+          "value": "ECCC GeoMet; not collected"
+        },
+        {
+          "name": "Rail / Seaway",
+          "value": "Context only for this road charter"
+        }
+      ]
+    },
+    {
+      "id": "fixture-row:pp-us",
+      "product": "materials",
+      "title": "Polypropylene • example region A",
+      "summary": "SYNTHETIC: 60 kg of a 100 kg example denominator attributed to region A; no trade observation.",
+      "status": "candidate",
+      "availableAt": "2026-10-18T12:05:00Z",
+      "effectiveAt": null,
+      "latitude": 42.33,
+      "longitude": -83.05,
+      "assertion": {
+        "schemaId": "wls.Assertion.v1",
+        "schemaVersion": "1.0.0",
+        "id": "fixture-assertion:pp-us",
+        "entityId": "fixture-entity:pp-us",
+        "kind": "materials",
+        "value": "SYNTHETIC: 60 kg of a 100 kg example denominator attributed to region A; no trade observation.",
+        "unit": null,
+        "eventStatus": "unknown",
+        "clocks": {
+          "event": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "publication": {
+            "value": "2026-10-18T12:00:00Z",
+            "original": "2026-10-18T12:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "received": {
+            "value": "2026-10-18T12:00:00Z",
+            "original": "2026-10-18T12:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "usable": {
+            "value": "2026-10-18T12:05:00Z",
+            "original": "2026-10-18T12:05:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "effectiveStart": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "effectiveEnd": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "correctionLearned": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "trustedTimestamp": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          }
+        },
+        "availableAt": "2026-10-18T12:05:00Z",
+        "support": [
+          {
+            "artifactRef": "fixture-artifact:pp-us",
+            "digest": "sha256:ae81851dfb1500fe7213730e10b819f6307a2e0a214a1678a04a41857b56cbc8",
+            "locator": "UTF-8 entire fixture text",
+            "exactText": "SYNTHETIC: 60 kg of a 100 kg example denominator attributed to region A; no trade observation."
+          }
+        ],
+        "extractionMethod": "author-created test fixture; no source extraction",
+        "uncertainty": "No real-world claim",
+        "rightsRef": "fixture-rights:internal-v1"
+      },
+      "details": [
+        {
+          "name": "Material",
+          "value": "Polypropylene family"
+        },
+        {
+          "name": "Amount",
+          "value": "60 kg"
+        },
+        {
+          "name": "Denominator",
+          "value": "100 kg, synthetic period"
+        },
+        {
+          "name": "HS mapping",
+          "value": "Unresolved; edition and compound composition require review"
+        }
+      ]
+    },
+    {
+      "id": "fixture-row:pp-ca",
+      "product": "materials",
+      "title": "Polypropylene • example region B",
+      "summary": "SYNTHETIC: 30 kg attributed to region B; remaining 10 kg unmapped. No supplier inventory claim.",
+      "status": "candidate",
+      "availableAt": "2026-10-18T12:05:00Z",
+      "effectiveAt": null,
+      "latitude": 43.73,
+      "longitude": -79.76,
+      "assertion": {
+        "schemaId": "wls.Assertion.v1",
+        "schemaVersion": "1.0.0",
+        "id": "fixture-assertion:pp-ca",
+        "entityId": "fixture-entity:pp-ca",
+        "kind": "materials",
+        "value": "SYNTHETIC: 30 kg attributed to region B; remaining 10 kg unmapped. No supplier inventory claim.",
+        "unit": null,
+        "eventStatus": "unknown",
+        "clocks": {
+          "event": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "publication": {
+            "value": "2026-10-18T12:00:00Z",
+            "original": "2026-10-18T12:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "received": {
+            "value": "2026-10-18T12:00:00Z",
+            "original": "2026-10-18T12:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "usable": {
+            "value": "2026-10-18T12:05:00Z",
+            "original": "2026-10-18T12:05:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "effectiveStart": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "effectiveEnd": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "correctionLearned": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "trustedTimestamp": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          }
+        },
+        "availableAt": "2026-10-18T12:05:00Z",
+        "support": [
+          {
+            "artifactRef": "fixture-artifact:pp-ca",
+            "digest": "sha256:b2b50adb7aa75d4efabd1827fb2a70d94a691251022478819618c13d1b7b34a7",
+            "locator": "UTF-8 entire fixture text",
+            "exactText": "SYNTHETIC: 30 kg attributed to region B; remaining 10 kg unmapped. No supplier inventory claim."
+          }
+        ],
+        "extractionMethod": "author-created test fixture; no source extraction",
+        "uncertainty": "No real-world claim",
+        "rightsRef": "fixture-rights:internal-v1"
+      },
+      "details": [
+        {
+          "name": "Amount",
+          "value": "30 kg"
+        },
+        {
+          "name": "Unmapped",
+          "value": "10 kg"
+        },
+        {
+          "name": "Facility relationship",
+          "value": "Unqualified candidate only"
+        }
+      ]
+    },
+    {
+      "id": "fixture-row:proc-v1",
+      "product": "procurement",
+      "title": "Example procedure / lot 1 • original",
+      "summary": "SYNTHETIC ORIGINAL: polypropylene component; tensile test report required; deadline 2026-11-02T17:00:00-05:00.",
+      "status": "original",
+      "availableAt": "2026-10-18T12:05:00Z",
+      "effectiveAt": null,
+      "latitude": 43.73,
+      "longitude": -79.76,
+      "assertion": {
+        "schemaId": "wls.Assertion.v1",
+        "schemaVersion": "1.0.0",
+        "id": "fixture-assertion:proc-v1",
+        "entityId": "fixture-entity:proc-v1",
+        "kind": "procurement",
+        "value": "SYNTHETIC ORIGINAL: polypropylene component; tensile test report required; deadline 2026-11-02T17:00:00-05:00.",
+        "unit": null,
+        "eventStatus": "planned",
+        "clocks": {
+          "event": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "publication": {
+            "value": "2026-10-18T12:00:00Z",
+            "original": "2026-10-18T12:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "received": {
+            "value": "2026-10-18T12:00:00Z",
+            "original": "2026-10-18T12:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "usable": {
+            "value": "2026-10-18T12:05:00Z",
+            "original": "2026-10-18T12:05:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "effectiveStart": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "effectiveEnd": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "correctionLearned": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "trustedTimestamp": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          }
+        },
+        "availableAt": "2026-10-18T12:05:00Z",
+        "support": [
+          {
+            "artifactRef": "fixture-artifact:proc-v1",
+            "digest": "sha256:b4dfc3ba8f7b75433da9c221bf2a983ee5ac73e5e52b154c2c538ae0c1a6ec15",
+            "locator": "UTF-8 entire fixture text",
+            "exactText": "SYNTHETIC ORIGINAL: polypropylene component; tensile test report required; deadline 2026-11-02T17:00:00-05:00."
+          }
+        ],
+        "extractionMethod": "author-created test fixture; no source extraction",
+        "uncertainty": "No real-world claim",
+        "rightsRef": "fixture-rights:internal-v1"
+      },
+      "details": [
+        {
+          "name": "Procedure",
+          "value": "fixture-procedure:polymer-001"
+        },
+        {
+          "name": "Lot",
+          "value": "fixture-lot:1"
+        },
+        {
+          "name": "Version",
+          "value": "1"
+        },
+        {
+          "name": "Relevance",
+          "value": "Hypothetical capability fit, not win probability"
+        }
+      ]
+    },
+    {
+      "id": "fixture-row:proc-v2",
+      "product": "procurement",
+      "title": "Example procedure / lot 1 • amendment",
+      "summary": "SYNTHETIC AMENDMENT: glass-reinforced polypropylene; tensile and impact reports required; deadline 2026-11-05T17:00:00-05:00.",
+      "status": "amended",
+      "availableAt": "2026-10-18T15:10:00Z",
+      "effectiveAt": null,
+      "latitude": 43.73,
+      "longitude": -79.76,
+      "assertion": {
+        "schemaId": "wls.Assertion.v1",
+        "schemaVersion": "1.0.0",
+        "id": "fixture-assertion:proc-v2",
+        "entityId": "fixture-entity:proc-v2",
+        "kind": "procurement",
+        "value": "SYNTHETIC AMENDMENT: glass-reinforced polypropylene; tensile and impact reports required; deadline 2026-11-05T17:00:00-05:00.",
+        "unit": null,
+        "eventStatus": "planned",
+        "clocks": {
+          "event": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "publication": {
+            "value": "2026-10-18T15:00:00Z",
+            "original": "2026-10-18T15:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "received": {
+            "value": "2026-10-18T15:00:00Z",
+            "original": "2026-10-18T15:00:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "usable": {
+            "value": "2026-10-18T15:10:00Z",
+            "original": "2026-10-18T15:10:00Z",
+            "precision": "second",
+            "uncertaintySeconds": null,
+            "basis": "synthetic authored fixture"
+          },
+          "effectiveStart": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "effectiveEnd": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "correctionLearned": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          },
+          "trustedTimestamp": {
+            "value": null,
+            "original": null,
+            "precision": "unknown",
+            "uncertaintySeconds": null,
+            "basis": "not supplied"
+          }
+        },
+        "availableAt": "2026-10-18T15:10:00Z",
+        "support": [
+          {
+            "artifactRef": "fixture-artifact:proc-v2",
+            "digest": "sha256:ef04f43fad6a648338d24b86a9545bb4520bdb167b574d92eebc899a7da311c7",
+            "locator": "UTF-8 entire fixture text",
+            "exactText": "SYNTHETIC AMENDMENT: glass-reinforced polypropylene; tensile and impact reports required; deadline 2026-11-05T17:00:00-05:00."
+          }
+        ],
+        "extractionMethod": "author-created test fixture; no source extraction",
+        "uncertainty": "No real-world claim",
+        "rightsRef": "fixture-rights:internal-v1"
+      },
+      "details": [
+        {
+          "name": "Procedure",
+          "value": "fixture-procedure:polymer-001"
+        },
+        {
+          "name": "Lot",
+          "value": "fixture-lot:1"
+        },
+        {
+          "name": "Version",
+          "value": "2"
+        },
+        {
+          "name": "Previous",
+          "value": "fixture-row:proc-v1"
+        },
+        {
+          "name": "Changed requirement",
+          "value": "Glass reinforcement and impact report added"
+        },
+        {
+          "name": "Deadline change",
+          "value": "2 November to 5 November; -05:00 offset retained"
+        }
+      ]
+    }
+  ],
+  "coverageWarnings": [
+    "Ontario 511 / CBSA / ECCC not connected.",
+    "Trade, entity and procurement sources not connected.",
+    "Industrial .industrial-data captures absent."
+  ],
+  "nextCursor": null
+}

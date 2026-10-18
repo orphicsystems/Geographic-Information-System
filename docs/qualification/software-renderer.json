@@ -1,0 +1,57 @@
+{
+  "platform": "Ubuntu 24.04 x86_64",
+  "renderer": "Mesa lavapipe software Vulkan, no physical GPU",
+  "viewport": [
+    1440,
+    900
+  ],
+  "packageSource": "https://snapshot.ubuntu.com/ubuntu/20260828T000000Z/",
+  "packages": [
+    {
+      "Package": "libllvm17t64",
+      "Version": "1:17.0.6-9ubuntu1",
+      "Filename": "pool/main/l/llvm-toolchain-17/libllvm17t64_17.0.6-9ubuntu1_amd64.deb",
+      "SHA256": "1863b5459ca4a6691f5e039e76157f074ee08b48176267642ee4dfea065f5db4"
+    },
+    {
+      "Package": "libxfont2",
+      "Version": "1:2.0.6-1build1",
+      "Filename": "pool/main/libx/libxfont/libxfont2_2.0.6-1build1_amd64.deb",
+      "SHA256": "1d5653c395f17f48473fce56cdab30eed16aac017359e6d2c34bc402d85197a0"
+    },
+    {
+      "Package": "mesa-vulkan-drivers",
+      "Version": "24.0.5-1ubuntu1",
+      "Filename": "pool/main/m/mesa/mesa-vulkan-drivers_24.0.5-1ubuntu1_amd64.deb",
+      "SHA256": "46cb5118b2d767ce30e9bddba1602265317e097c9668e5cbfa4102c061d3f126"
+    },
+    {
+      "Package": "xserver-common",
+      "Version": "2:21.1.12-1ubuntu1",
+      "Filename": "pool/main/x/xorg-server/xserver-common_21.1.12-1ubuntu1_all.deb",
+      "SHA256": "49ecce1ca14f5785c4459aa7902b357047c066ad70b595fb52de10308a29e93b"
+    },
+    {
+      "Package": "xvfb",
+      "Version": "2:21.1.12-1ubuntu1",
+      "Filename": "pool/universe/x/xorg-server/xvfb_21.1.12-1ubuntu1_amd64.deb",
+      "SHA256": "75e28c68d6eb71ae35fafac4b7a7d3690677702087953ff960d8519aa9ab496e"
+    },
+    {
+      "Package": "x11-xkb-utils",
+      "Version": "7.7+8build2",
+      "Filename": "pool/main/x/x11-xkb-utils/x11-xkb-utils_7.7+8build2_amd64.deb",
+      "SHA256": "69df4191e165f8b89d067f6234fcce89a4923d27d1e66dd92e6d63d6da93cdb0"
+    },
+    {
+      "Package": "libxkbfile1",
+      "Version": "1:1.1.0-1build4",
+      "Filename": "pool/main/libx/libxkbfile/libxkbfile1_1.1.0-1build4_amd64.deb",
+      "SHA256": "22ac5b7dca740e606261cebdfaf1a07738e92ad3d123570694374ddb4d5afea2"
+    }
+  ],
+  "limitations": [
+    "Metadata hashes checked; this is not an independent signed-release verification.",
+    "Bounded smoke only; no endurance/performance or assistive-technology qualification."
+  ]
+}

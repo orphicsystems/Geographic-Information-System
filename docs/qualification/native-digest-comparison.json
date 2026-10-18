@@ -1,0 +1,12 @@
+{
+  "input": {
+    "material": "r\u00e9sine",
+    "zero": -0.0
+  },
+  "benchNativeDigest": "sha256:78e0e396885c0fc286ec290faa4355688502eb71f8ea13a337afe144ffc0d381",
+  "recompilerNativeDigest": "9be6a1f77860440202d233f10ac8df681b2ecac900be8dfa482d45d6a6ee46a0",
+  "benchNativeBytesUtf8": "{\"material\":\"r\u00e9sine\",\"zero\":-0.0}",
+  "recompilerNativeBytesUtf8": "{\"material\":\"r\\u00e9sine\",\"zero\":-0.0}",
+  "status": "pass",
+  "scope": "Native serializers differ and are retained unchanged; no execution or provenance claim"
+}

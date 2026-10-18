@@ -1,0 +1,4 @@
+   Compiling wls-dashboard v0.1.0 (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/apps/bevy-dashboard)
+    Finished `dev` profile [unoptimized] target(s) in 3.45s
+     Running `target/debug/examples/ui_compare`
+Native UI ECS text/node creation and egui evidence-grid CPU layout passed; rendering/focus/accessibility not established.

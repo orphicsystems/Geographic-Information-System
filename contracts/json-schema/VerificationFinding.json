@@ -1,0 +1,98 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaId": {
+      "const": "wls.VerificationFinding.v1"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,255}$"
+    },
+    "targetRef": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,255}$"
+    },
+    "checkId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,255}$"
+    },
+    "policyRef": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,255}$"
+    },
+    "verifierId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,255}$"
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,255}$"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "outcome": {
+      "enum": [
+        "pass",
+        "fail",
+        "unknown",
+        "not-applicable"
+      ]
+    },
+    "dimension": {
+      "enum": [
+        "integrity",
+        "attribution",
+        "time",
+        "semantics",
+        "plausibility",
+        "corroboration",
+        "decision"
+      ]
+    },
+    "uncertainty": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "schemaId",
+    "schemaVersion",
+    "id",
+    "targetRef",
+    "checkId",
+    "policyRef",
+    "verifierId",
+    "evidenceRefs",
+    "outcome",
+    "dimension",
+    "uncertainty",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wls:VerificationFinding:1"
+}

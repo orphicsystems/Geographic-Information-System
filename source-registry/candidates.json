@@ -1,0 +1,1584 @@
+{
+  "schema": "wls.candidate-source-registry.v1",
+  "researchDigest": "sha256:e3768e4e67a56ee7131044aea52f25d0f6e70d611317eba8e67137da76115224",
+  "sourceFile": "02-Public_Logistics_and_Industrial_Data_Research_2026-10-18.md",
+  "limitations": [
+    "Imported research is not fresh access/license qualification.",
+    "Ontario 511 needs an authorized key and a ten-per-sixty-second budget.",
+    "OpenSky commercial/operational integration disabled pending written license.",
+    "Transport Canada weekly rail remains unqualified.",
+    "Source permission and third-party communication approval are independent."
+  ],
+  "candidates": [
+    {
+      "id": "candidate-source:01",
+      "name": "IMF PortWatch",
+      "documentation": [
+        {
+          "title": "IMF PortWatch",
+          "url": "https://portwatch.imf.org/"
+        },
+        {
+          "title": "IMF methodology (2025/05)",
+          "url": "https://www.elibrary.imf.org/view/journals/001/2025/093/article-A001-en.xml"
+        }
+      ],
+      "researchColumns": [
+        "Port calls and estimated maritime shipment/transit volumes",
+        "Daily-resolution indicators for monitored ports/chokepoints worldwide; release schedules vary by product; source and method revisions occur",
+        "Public derived indicators; dataset-specific redistribution rights need confirmation. These are not underlying open global shipment records",
+        "Port/chokepoint exposure and activity baselines"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:02",
+      "name": "NOAA MarineCadastre AIS FAQ (2026/05)",
+      "documentation": [
+        {
+          "title": "NOAA MarineCadastre AIS FAQ (2026/05)",
+          "url": "https://coast.noaa.gov/data/marinecadastre/ais/faq.pdf"
+        }
+      ],
+      "researchColumns": [
+        "Historical vessel positions and derived tracks",
+        "U.S. coastal/inland terrestrial reception; minute-downsampled points; no live/near-real-time feed",
+        "Public historical data with stated disclosure conditions; the platform does not distribute satellite AIS because underlying licences restrict it. Confirm intended commercial output against applicable terms",
+        "Historical movement patterns and coverage-aware validation"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:03",
+      "name": "CBSA border waits",
+      "documentation": [
+        {
+          "title": "CBSA border waits",
+          "url": "https://www.cbsa-asfc.gc.ca/bwt-taf/menu-eng.html"
+        }
+      ],
+      "researchColumns": [
+        "Estimated traveller and commercial waits",
+        "Thirty busiest inbound-Canada land crossings; individual update times",
+        "Public page; no production API or complete historical archive established here",
+        "Canadian border-condition snapshots; approach-road delays need separate evidence"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:04",
+      "name": "Ontario 511 API",
+      "documentation": [
+        {
+          "title": "Ontario 511 API",
+          "url": "https://511on.ca/developers/doc"
+        }
+      ],
+      "researchColumns": [
+        "Events, construction, road conditions, seasonal loads, alerts, and supporting transport locations",
+        "Ontario; resource-specific updates",
+        "Registration/developer key; documented throttle of ten calls per sixty seconds; retain applicable terms",
+        "Road restriction and incident adapter"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:05",
+      "name": "STB reports and data",
+      "documentation": [
+        {
+          "title": "STB reports and data",
+          "url": "https://www.stb.gov/reports-data/"
+        }
+      ],
+      "researchColumns": [
+        "Railway service/performance reporting",
+        "Weekly U.S. railway system/commodity and gateway reports",
+        "Public reporting and open-data portal; [terminal-dwell definitions differ across railroads](https://opendata.stb.gov/pages/average-terminal-dwell-time-visualization-multi-series-new/)",
+        "Chemical/material rail exposure and service deterioration"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:06",
+      "name": "BTS border crossing/entry data",
+      "documentation": [
+        {
+          "title": "BTS border crossing/entry data",
+          "url": "https://www.bts.gov/explore-topics-and-geography/geography/border-crossingentry-data"
+        }
+      ],
+      "researchColumns": [
+        "Vehicles, trains, containers, and other border-entry counts",
+        "Monthly/annual inbound U.S. series; data obtained periodically from CBP",
+        "Public statistics; crossing counts represent movements rather than unique vehicles",
+        "Seasonal route demand and infrastructure baselines"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:07",
+      "name": "BTS T-100 database",
+      "documentation": [
+        {
+          "title": "BTS T-100 database",
+          "url": "https://transtats.bts.gov/DatabaseInfo.asp?DB_URL=&QO_VQ=EED"
+        }
+      ],
+      "researchColumns": [
+        "Airline route/segment traffic, freight/mail, and capacity fields",
+        "Monthly U.S. domestic and U.S.-linked international series; carrier/table-specific coverage and delayed publication",
+        "Public aggregate downloads; not airway bills or cargo-ownership records",
+        "Air-cargo capacity and route exposure studies"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:08",
+      "name": "Great Lakes–St. Lawrence Seaway notices",
+      "documentation": [
+        {
+          "title": "Great Lakes–St. Lawrence Seaway notices",
+          "url": "https://greatlakes-seaway.com/en/news-and-information/notices/seaway-notices/"
+        }
+      ],
+      "researchColumns": [
+        "Operating notices and revisions",
+        "Event-driven; Seaway routes",
+        "Public notices; broad redistribution permission not independently established",
+        "Effective-dated navigation restrictions and operating changes"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:09",
+      "name": "ECCC MSC GeoMet",
+      "documentation": [
+        {
+          "title": "ECCC MSC GeoMet",
+          "url": "https://eccc-msc.github.io/open-data/msc-geomet/readme_en/"
+        },
+        {
+          "title": "end-use licence",
+          "url": "https://eccc-msc.github.io/open-data/licence/readme_en/"
+        }
+      ],
+      "researchColumns": [
+        "Weather, climate, and water products",
+        "Real-time and historical products; product-specific cadence",
+        "Anonymous/free services; licence permits use subject to attribution and stated conditions",
+        "Weather/water context for routes and industrial sites"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:10",
+      "name": "Copernicus Sentinel terms",
+      "documentation": [
+        {
+          "title": "Copernicus Sentinel terms",
+          "url": "https://dataspace.copernicus.eu/terms-and-conditions"
+        }
+      ],
+      "researchColumns": [
+        "Earth-observation imagery and related data",
+        "Acquisition-specific; global mission coverage",
+        "Sentinel data are free/full/open under their data notice; registration/services/quotas have separate conditions; portal content has different rights",
+        "Flood, surface change, and facility/terminal observation studies"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:11",
+      "name": "ERA5 hourly reanalysis",
+      "documentation": [
+        {
+          "title": "ERA5 hourly reanalysis",
+          "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview"
+        }
+      ],
+      "researchColumns": [
+        "Model-assimilated historical weather fields",
+        "Global hourly series from 1940; early and final products must be distinguished",
+        "Public catalogue and associated access/licence conditions",
+        "Historical exposure modeling; keep reanalysis distinct from a forecast available at the time"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:12",
+      "name": "ENTSO-E Transparency Platform",
+      "documentation": [
+        {
+          "title": "ENTSO-E Transparency Platform",
+          "url": "https://www.entsoe.eu/data/transparency-platform/"
+        }
+      ],
+      "researchColumns": [
+        "European electricity-system and market information",
+        "Dataset-specific geographic and temporal resolution",
+        "Public platform; API access and reuse conditions vary by dataset",
+        "Regional power-system exposure for supplier locations"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:13",
+      "name": "UN Comtrade access policy",
+      "documentation": [
+        {
+          "title": "UN Comtrade access policy",
+          "url": "https://uncomtrade.org/docs/policy-on-comtrade-data-use/"
+        },
+        {
+          "title": "redistribution policy",
+          "url": "https://uncomtrade.org/docs/re-dissemination-of-data/"
+        }
+      ],
+      "researchColumns": [
+        "International merchandise trade by reporting country, partner, commodity, and period",
+        "Monthly/annual, depending on reporter",
+        "Public/free and premium access; original-data redistribution has conditions. Current policy text contains inconsistent premium-subscription language, so do not assume blanket resale rights",
+        "Material-country trade and dependence graph"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:14",
+      "name": "Statistics Canada CIMT guide (2025)",
+      "documentation": [
+        {
+          "title": "Statistics Canada CIMT guide (2025)",
+          "url": "https://www150.statcan.gc.ca/n1/pub/13-605-x/2025001/article/00003-eng.htm"
+        }
+      ],
+      "researchColumns": [
+        "Detailed Canadian merchandise trade",
+        "Monthly; generally about 35 days after reference month; 8-digit export and 10-digit import detail in the application",
+        "Public statistics; revisions are part of the data lifecycle",
+        "Canadian resin, additive, filler, tooling, and component exposure"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:15",
+      "name": "Canadian Importers Database FAQ",
+      "documentation": [
+        {
+          "title": "Canadian Importers Database FAQ",
+          "url": "https://ised-isde.canada.ca/site/ised/en/canadian-importers-database/frequently-asked-questions"
+        }
+      ],
+      "researchColumns": [
+        "Lists of major importers by product/city/origin",
+        "Reference-year company lists",
+        "Public; individual company quantities/values are withheld and confidentiality suppressions apply",
+        "Candidate business/entity discovery, followed by separate capability checks"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:16",
+      "name": "TED Search API",
+      "documentation": [
+        {
+          "title": "TED Search API",
+          "url": "https://docs.ted.europa.eu/api/latest/search.html"
+        }
+      ],
+      "researchColumns": [
+        "Published EU procurement notices",
+        "Notice/procedure/category/location records",
+        "Unauthenticated search and bulk XML; official documentation includes commercial reuse services as a use case",
+        "Technical opportunity and amendment intelligence"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:17",
+      "name": "CanadaBuys procurement data",
+      "documentation": [
+        {
+          "title": "CanadaBuys procurement data",
+          "url": "https://canadabuys.canada.ca/en/procurement-and-contracting-data"
+        }
+      ],
+      "researchColumns": [
+        "Procurement and contract publications",
+        "Canadian public procurement collections",
+        "Public data routes; choose appropriate notice/award/history collection",
+        "Canadian opportunity and specification history"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:18",
+      "name": "USGS Mineral Commodity Summaries data release (2026/09)",
+      "documentation": [
+        {
+          "title": "USGS Mineral Commodity Summaries data release (2026/09)",
+          "url": "https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release"
+        }
+      ],
+      "researchColumns": [
+        "Production, trade, consumption, and related statistics for over ninety nonfuel mineral commodities",
+        "Annual U.S./world context; release dated 18 September 2026",
+        "CSV with metadata; expressly CC0",
+        "Mineral fillers, pigments, critical inputs, and production concentration"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:19",
+      "name": "Canada NPRI data",
+      "documentation": [
+        {
+          "title": "Canada NPRI data",
+          "url": "https://www.canada.ca/en/environment-climate-change/services/national-pollutant-release-inventory/tools-resources-data/exploredata.html"
+        }
+      ],
+      "researchColumns": [
+        "Facility and pollutant-release/disposal/transfer reporting",
+        "Annual; preliminary 2025 data identified separately from reviewed records",
+        "Public search/download products",
+        "Industrial facility context and reported chemical activity"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:20",
+      "name": "U.S. EPA ECHO downloads",
+      "documentation": [
+        {
+          "title": "U.S. EPA ECHO downloads",
+          "url": "https://echo.epa.gov/tools/data-downloads"
+        }
+      ],
+      "researchColumns": [
+        "Facility, permit, compliance, and environmental reporting data",
+        "U.S.; dataset-specific reporting/refresh periods",
+        "Public bulk downloads and services",
+        "Facility corroboration and environmental-context links"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "id": "candidate-source:21",
+      "name": "GLEIF access documentation",
+      "documentation": [
+        {
+          "title": "GLEIF access documentation",
+          "url": "https://www.gleif.org/en/lei-data/access-and-use-lei-data"
+        },
+        {
+          "title": "terms",
+          "url": "https://www.gleif.org/en/meta/lei-data-terms-of-use/"
+        }
+      ],
+      "researchColumns": [
+        "Legal-entity identifiers, reference data, and reported relationships",
+        "Historical/current records; Golden Copy and delta releases three times daily",
+        "Free access; CC0 data",
+        "Versioned entity linkage and counterparty disambiguation"
+      ],
+      "qualification": "not-qualified",
+      "allowedProducts": [],
+      "gates": {
+        "access": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "retention": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "transformation": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "internal-display": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "redistribution": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        },
+        "commercial-use": {
+          "state": "unknown",
+          "reviewedTermsRef": null,
+          "reviewer": null,
+          "rightsVersion": null,
+          "reviewedAt": null,
+          "effectiveFrom": null,
+          "expiresAt": null
+        }
+      }
+    }
+  ]
+}

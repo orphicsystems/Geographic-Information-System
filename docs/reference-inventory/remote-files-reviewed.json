@@ -1,0 +1,44 @@
+[
+  {
+    "repository": "Notations-Data-Intake-pinned",
+    "path": "LICENSE",
+    "sha256": "959a6db5fef141c024be381f1a6151c75183888bfbbdac0fb68da9539656fbea",
+    "retrieval": "GitHub connector at work-order pin",
+    "status": "source inspected; no installed runtime claim"
+  },
+  {
+    "repository": "Notations-Data-Intake-pinned",
+    "path": "pyproject.toml",
+    "sha256": "3f7d09a411830758f97c8cade314a44782f43c82cd9c49b4a305587fb8ac2ed1",
+    "retrieval": "GitHub connector at work-order pin",
+    "status": "source inspected; no installed runtime claim"
+  },
+  {
+    "repository": "Notations-Data-Intake-pinned",
+    "path": "daf/orchestration/result.py",
+    "sha256": "276c2cc2dceb5505e72305f957081258d202f02d9b81adfba139cda34e21405b",
+    "retrieval": "GitHub connector at work-order pin",
+    "status": "source inspected; no installed runtime claim"
+  },
+  {
+    "repository": "Notations-Data-Intake-pinned",
+    "path": "daf/orchestration/request.py",
+    "sha256": "8317d27ab078953d50b287db8d42530c179280d528a22434c14ee22582f2f16e",
+    "retrieval": "GitHub connector at work-order pin",
+    "status": "source inspected; no installed runtime claim"
+  },
+  {
+    "repository": "Notations-Data-Intake-pinned",
+    "path": "daf/orchestration/orchestrator.py",
+    "sha256": "15947ce2edc80d17efe8d30e77627a10f69ff4f4807800af94cbdf808c8cff7e",
+    "retrieval": "GitHub connector at work-order pin",
+    "status": "source inspected; no installed runtime claim"
+  },
+  {
+    "repository": "Notations-Control-Protocol-pinned",
+    "path": "README.md",
+    "sha256": "fbdfb16f64a2614b40b1a610b106e464918c95ba841cd0a37cf7301feb6232fa",
+    "retrieval": "GitHub connector at work-order pin",
+    "status": "source inspected; no installed runtime claim"
+  }
+]

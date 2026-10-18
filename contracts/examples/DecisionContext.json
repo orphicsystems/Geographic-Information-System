@@ -1,0 +1,12 @@
+{
+  "schemaId": "wls.DecisionContext.v1",
+  "schemaVersion": "1.0.0",
+  "id": "fixture:record-id",
+  "product": "materials",
+  "materialRef": null,
+  "routeRef": null,
+  "objective": "fixture:record-objective",
+  "constraints": [],
+  "assumptionStatus": "hypothetical",
+  "supportRefs": []
+}

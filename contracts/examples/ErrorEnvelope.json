@@ -1,0 +1,8 @@
+{
+  "schemaId": "wls.ErrorEnvelope.v1",
+  "schemaVersion": "1.0.0",
+  "id": "fixture:record-id",
+  "code": "malformed",
+  "message": "fixture:record-message",
+  "retryable": false
+}

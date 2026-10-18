@@ -1,0 +1,26 @@
+{
+  "schemaId": "wls.AnalysisExecution.v1",
+  "schemaVersion": "1.0.0",
+  "id": "fixture:record-id",
+  "operationId": "fixture:record-operationId",
+  "providerId": "fixture:record-providerId",
+  "inputRefs": [],
+  "cutoff": "2026-10-18T17:00:00Z",
+  "parameterDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "codeRef": "fixture:record-codeRef",
+  "modelRef": null,
+  "configurationRef": "fixture:record-configurationRef",
+  "startedAt": "2026-10-18T17:00:00Z",
+  "endedAt": null,
+  "availableAt": null,
+  "status": "success",
+  "assumptions": [],
+  "outputRefs": [],
+  "determinism": "deterministic",
+  "resourcePolicy": {
+    "maxInputBytes": 1,
+    "timeoutMs": 1,
+    "maxOutputBytes": 1,
+    "device": "cpu"
+  }
+}

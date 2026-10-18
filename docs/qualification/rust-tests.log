@@ -1,0 +1,29 @@
+   Compiling wls-dashboard v0.1.0 (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/apps/bevy-dashboard)
+    Finished `test` profile [unoptimized] target(s) in 4.16s
+     Running unittests src/lib.rs (target/debug/deps/wls_dashboard-19a88cdfc26cd739)
+
+running 6 tests
+test view::tests::unsupported_frames_refuse ... ok
+test codec::tests::shared_golden_vectors ... ok
+test view::tests::failed_refresh_retains_view_and_reason ... ok
+test view::tests::selection_and_saved_view_use_domain_ids ... ok
+test view::tests::obsolete_response_cannot_swap_panels ... ok
+test view::tests::modified_support_or_admission_fails ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/wls_dashboard-008501b03b9811a6)
+
+running 3 tests
+test tests::empty_loading_and_failed_views_render_without_inventing_data ... ok
+test tests::inspector_click_does_not_select_map ... ok
+test tests::keyboard_selection_changes_all_panel_identity ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests wls_dashboard
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

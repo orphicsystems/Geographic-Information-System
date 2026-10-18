@@ -1,0 +1,18 @@
+{
+  "schemaId": "wls.Correction.v1",
+  "schemaVersion": "1.0.0",
+  "id": "fixture:record-id",
+  "previousRef": "fixture:record-previousRef",
+  "replacementRef": null,
+  "kind": "supersedes",
+  "learnedAt": "2026-10-18T17:00:00Z",
+  "availableAt": "2026-10-18T17:00:00Z",
+  "support": [
+    {
+      "artifactRef": "fixture:record-support-item-artifactRef",
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "locator": "fixture:record-support-item-locator",
+      "exactText": null
+    }
+  ]
+}

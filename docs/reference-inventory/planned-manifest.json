@@ -1,0 +1,199 @@
+{
+  "schema": "wls.reference-manifest.v1",
+  "prepared": "2026-10-18",
+  "target": {
+    "url": "https://github.com/notationsystems/World-Logistics-Systems",
+    "github_repository_id": 1424870323,
+    "reviewed_state": "private, empty; renamed from World-Logistics-Protocol; recheck before writes"
+  },
+  "archives": [
+    {
+      "id": "REF-01",
+      "project": "Notations Estimator Bench",
+      "archive": "Notations-Estimator-Bench-main(1).zip",
+      "repo": "https://github.com/notationsystems/Notations-Estimator-Bench",
+      "license": "Apache-2.0",
+      "paths": [
+        "README.md",
+        "pyproject.toml",
+        "LICENSE",
+        "state_estimation_testbed/contracts.py",
+        "state_estimation_testbed/evaluation.py",
+        "state_estimation_testbed/replay.py",
+        "tests/test_contracts.py",
+        "tests/test_evaluation.py",
+        "tests/test_replay.py"
+      ],
+      "sha256": "a9932fe2b08e8dbeba5204f759baa78c16623a5cebff3835529185f1e6dc832b",
+      "archive_comment_commit": "a50f5eabd808f9672dd411cca4f3d7f1218d63d9",
+      "archive_root": "Notations-Estimator-Bench-main",
+      "commit_evidence": "Archive comment metadata only; not independently verified Git provenance.",
+      "attachment_status": "attached archive, read-only source review"
+    },
+    {
+      "id": "REF-02",
+      "project": "Notations Real-Time Globe",
+      "archive": "Notations-Real-Time-Globe-main(1).zip",
+      "repo": "https://github.com/notationsystems/Notations-Real-Time-Globe",
+      "license": "GPL-3.0; review assets separately",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "src/data/contracts.ts",
+        "src/data/store.ts",
+        "src/data/validation.ts",
+        "src/core/time.ts",
+        "src/interaction/selection.ts",
+        "src/app/toolSurface.ts",
+        "src/industrialReview/contract.ts",
+        "src/industrialReview/session.ts",
+        "src/sceneWorkspace/model.ts",
+        "src/sceneWorkspace/draftGeometry.ts",
+        "docs/INDUSTRIAL_SOURCE_REVIEW.md",
+        "docs/PROVIDER_BOUNDARY.md",
+        "tests/view-tools.test.mjs",
+        "tests/industrial-recheck.test.mjs",
+        "tests/scene-geometry.test.mjs"
+      ],
+      "sha256": "0fded4dbbd88fbe4e15b91ba6ddfe39abd3c2e33372d3c7a07f401d6aad2caab",
+      "archive_comment_commit": "ab637329c8052e2879ddf563f4d09422e8aa5bfb",
+      "archive_root": "Notations-Real-Time-Globe-main",
+      "commit_evidence": "Archive comment metadata only; not independently verified Git provenance.",
+      "attachment_status": "attached archive, read-only source review"
+    },
+    {
+      "id": "REF-03",
+      "project": "Notations FrameMapper RunTime",
+      "archive": "Notations-FrameMapper-RunTime-claude-osiris-physical-economy-7o9g2w(1).zip",
+      "repo": "https://github.com/notationsystems/Notations-FrameMapper-RunTime",
+      "license": "GPL-3.0 plus upstream MIT attribution where applicable",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "src/lib/economy/types.ts",
+        "src/lib/economy/adapters.ts",
+        "src/lib/economy/store.ts",
+        "src/lib/economy/store.test.ts",
+        "src/lib/economy/ledgerGuards.ts",
+        "src/lib/economy/authorization.ts",
+        "src/lib/economy/industrialObservationQuality.ts",
+        "src/lib/remoteSensing/stacScenes.ts",
+        "src/engine/matrix_compiler.ts",
+        "src/mcp/server.ts",
+        "src/app/api/"
+      ],
+      "sha256": "0451f076215083eaade9718f9981a49ebab5915006786ab8f1d779f0e78707d4",
+      "archive_comment_commit": "203fd3b9d9aedfd749ead789f4b3871bc861a968",
+      "archive_root": "Notations-FrameMapper-RunTime-claude-osiris-physical-economy-7o9g2w",
+      "commit_evidence": "Archive comment metadata only; not independently verified Git provenance.",
+      "attachment_status": "attached archive, read-only source review"
+    },
+    {
+      "id": "REF-04",
+      "project": "Notations State Recompiler",
+      "archive": "Notations-State-Recompiler-main(1).zip",
+      "repo": "https://github.com/notationsystems/Notations-State-Recompiler",
+      "license": "AGPL-3.0",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "src/cbsr/affine.py",
+        "src/cbsr/__main__.py",
+        "docs/AFFINE_EXACT.md",
+        "docs/STACK_ROLE.md",
+        "tests/test_affine.py",
+        "tests/test_cross_instrument.py",
+        "validation/cross-instrument-pins.json"
+      ],
+      "sha256": "283e6aa4e68d6169618b50e02eb2bb8672a1a94bf9b8a5b30c3004a8ea3df37a",
+      "archive_comment_commit": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3",
+      "archive_root": "Notations-State-Recompiler-main",
+      "commit_evidence": "Archive comment metadata only; not independently verified Git provenance.",
+      "attachment_status": "attached archive, read-only source review"
+    },
+    {
+      "id": "REF-05",
+      "project": "RustGIS (opengeos)",
+      "archive": "RustGIS-main.zip",
+      "repo": "https://github.com/opengeos/RustGIS",
+      "license": "Apache-2.0; dependencies/assets/external tools separately reviewed",
+      "paths": [
+        "README.md",
+        "Cargo.toml",
+        "Cargo.lock",
+        "LICENSE",
+        "ATTRIBUTION.md",
+        "crates/geom/src/lib.rs",
+        "crates/data/src/io.rs",
+        "crates/data/src/query.rs",
+        "crates/analysis/src/geodesic.rs",
+        "crates/analysis/src/tools.rs",
+        "crates/tiles/src/cog.rs",
+        "crates/tiles/src/source.rs",
+        "crates/assistant/src/tools.rs",
+        "crates/render/build.rs"
+      ],
+      "sha256": "ba416b79c9ec62428d0a08bdab5a04fc2ed222a194bdd3bae5973999ad63782e",
+      "archive_comment_commit": "90b9f43bba1e5a17d0156a4f452eda8b3e56043c",
+      "archive_root": "RustGIS-main",
+      "commit_evidence": "Archive comment metadata only; not independently verified Git provenance.",
+      "attachment_status": "attached archive, read-only source review"
+    },
+    {
+      "id": "REF-06",
+      "project": "GeoAI (opengeos; distribution geoai-py)",
+      "archive": "geoai-main.zip",
+      "repo": "https://github.com/opengeos/geoai",
+      "license": "MIT; each model, dataset and dependency separately reviewed",
+      "paths": [
+        "README.md",
+        "pyproject.toml",
+        "requirements.txt",
+        "LICENSE",
+        "Dockerfile",
+        "geoai/extract.py",
+        "geoai/inference.py",
+        "geoai/change_detection.py",
+        "geoai/utils/raster.py",
+        "geoai/download.py",
+        "geoai-mcp-server/README.md",
+        "geoai-mcp-server/tests/test_schemas.py"
+      ],
+      "sha256": "f0fc989ceb3ce17ecac70df944784211459e2c1c939b3752908ec3582b116adf",
+      "archive_comment_commit": "37f5bcaa401ace230636f3bebbac1990d88c3465",
+      "archive_root": "geoai-main",
+      "commit_evidence": "Archive comment metadata only; not independently verified Git provenance.",
+      "attachment_status": "attached archive, read-only source review"
+    }
+  ],
+  "remote_dependencies": [
+    {
+      "project": "Notations State Ledger",
+      "repository": "https://github.com/notationsystems/Notations-State-Ledger",
+      "commit": "c6056da83a1841dfece43c51b60e99e894140d98",
+      "attachment_status": "not attached; prior pinned review reference"
+    },
+    {
+      "project": "Notations Control Protocol (NCP)",
+      "repository": "https://github.com/notationsystems/Notations-Control-Protocol",
+      "commit": "861e29fa8f78e3f953991ca7f5f62790a3088df7",
+      "attachment_status": "not attached; pinned reference, requalification required"
+    },
+    {
+      "project": "Notations Data Intake",
+      "attachment_status": "not attached; repository/default revision verified; documentation review only, runtime qualification required",
+      "commit": "b680efc23cf517ad1003d4d1a16d4d9f7c4cc7d9",
+      "repository": "https://github.com/notationsystems/Notations-Data-Intake",
+      "default_branch": "claude/daf-state-space-architecture-v8peqd",
+      "paths": [
+        "README.md"
+      ]
+    }
+  ],
+  "research": {
+    "filename": "Public_Logistics_and_Industrial_Data_Research_2026-10-18(1).md",
+    "library_file_id": "libfile_23738b4509388191bd78d5118f260f1b",
+    "sha256": null,
+    "status": "separate research attachment; source/rights findings incorporated through reviewed base; no checksum asserted"
+  }
+}

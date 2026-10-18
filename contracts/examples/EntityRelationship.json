@@ -1,0 +1,78 @@
+{
+  "schemaId": "wls.EntityRelationship.v1",
+  "schemaVersion": "1.0.0",
+  "id": "fixture:record-id",
+  "fromId": "fixture:record-fromId",
+  "toId": "fixture:record-toId",
+  "relationshipType": "fixture:record-relationshipType",
+  "status": "candidate",
+  "alternatives": [],
+  "rationale": "fixture:record-rationale",
+  "clocks": {
+    "event": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-event-basis"
+    },
+    "publication": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-publication-basis"
+    },
+    "received": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-received-basis"
+    },
+    "usable": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-usable-basis"
+    },
+    "effectiveStart": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-effectiveStart-basis"
+    },
+    "effectiveEnd": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-effectiveEnd-basis"
+    },
+    "correctionLearned": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-correctionLearned-basis"
+    },
+    "trustedTimestamp": {
+      "value": null,
+      "original": null,
+      "precision": "second",
+      "uncertaintySeconds": null,
+      "basis": "fixture:record-clocks-trustedTimestamp-basis"
+    }
+  },
+  "availableAt": "2026-10-18T17:00:00Z",
+  "support": [
+    {
+      "artifactRef": "fixture:record-support-item-artifactRef",
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "locator": "fixture:record-support-item-locator",
+      "exactText": null
+    }
+  ]
+}

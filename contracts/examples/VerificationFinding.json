@@ -1,0 +1,14 @@
+{
+  "schemaId": "wls.VerificationFinding.v1",
+  "schemaVersion": "1.0.0",
+  "id": "fixture:record-id",
+  "targetRef": "fixture:record-targetRef",
+  "checkId": "fixture:record-checkId",
+  "policyRef": "fixture:record-policyRef",
+  "verifierId": "fixture:record-verifierId",
+  "evidenceRefs": [],
+  "outcome": "pass",
+  "dimension": "integrity",
+  "uncertainty": null,
+  "limitations": []
+}

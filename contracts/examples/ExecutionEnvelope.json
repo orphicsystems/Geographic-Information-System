@@ -1,0 +1,26 @@
+{
+  "schemaId": "wls.ExecutionEnvelope.v1",
+  "schemaVersion": "1.0.0",
+  "providerId": "fixture:record-providerId",
+  "operationId": "fixture:record-operationId",
+  "executionId": "fixture:record-executionId",
+  "inputRefs": [],
+  "nativePayloadIdentity": null,
+  "parameters": [],
+  "availableAt": "2026-10-18T17:00:00Z",
+  "cutoff": "2026-10-18T17:00:00Z",
+  "queryMode": "current-retained",
+  "coordinates": null,
+  "rightsRef": "fixture:record-rightsRef",
+  "resourcePolicy": {
+    "maxInputBytes": 1,
+    "timeoutMs": 1,
+    "maxOutputBytes": 1,
+    "device": "cpu"
+  },
+  "outputRefs": [],
+  "limitations": [],
+  "id": "fixture:record-id",
+  "status": "success",
+  "payload": {}
+}
