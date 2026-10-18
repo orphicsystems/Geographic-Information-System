@@ -1,4 +1,4 @@
-# World Logistics Systems
+# World Logistics System
 
 Private implementation checkpoint for the **Materials and Logistics Data Intelligence System**.
 Repository identity: **1424870323**, currently `notationsystems/World-Logistics-System`.
