@@ -73,6 +73,7 @@ fn exchange(path: &str, body: Option<&Value>, capability: &str) -> Result<Value,
         return Err("map_link_header_limit".into());
     }
     let header = std::str::from_utf8(&raw[..split]).map_err(|_| "map_link_http")?;
+    if header.starts_with("HTTP/1.1 403 ")||header.starts_with("HTTP/1.0 403 "){return Err("map_link_access_revoked".into());}
     if !header.starts_with("HTTP/1.1 200 ")
         || header.to_ascii_lowercase().contains("transfer-encoding:")
     {

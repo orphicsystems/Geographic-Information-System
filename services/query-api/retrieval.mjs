@@ -1,0 +1,79 @@
+/** D1 read projections over the existing recorded reader and native Ledger.
+ * Cache entries are rebuildable immutable projections, never canonical evidence.
+ * No collection, model upload, analytical execution or admission route exists.
+ */
+import {randomUUID} from 'node:crypto';
+import {performance} from 'node:perf_hooks';
+import {digest,parseStrict} from '../../contracts/codec.ts';
+import {request as readRequest,result as readResult} from '../../contracts/retrieval/validate.ts';
+import {manifest,semanticIdentity} from '../../contracts/retrieval/manifests.ts';
+import {QueryError} from './query.mjs';
+export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegistryRef}){
+ if(!principalRef||!ontologyRef||!roleRegistryRef||typeof reader.frozenRetrieval!=='function')throw Error('EXPLICIT_RETRIEVAL_BINDINGS_REQUIRED');
+ const baseAuthorize=reader.authorizeDelivery.bind(reader),requests=new Map(),artifacts=new Map(),guards=new WeakMap();let pending=0,tail=Promise.resolve();
+ const id=kind=>kind+':'+randomUUID();
+ const artifact=(kind,value,guard,owned)=>{const ref=id(kind);if(Buffer.byteLength(JSON.stringify(value))>1048576)throw Error('artifact-budget');artifacts.set(ref,{value:structuredClone(value),guard});owned.push(ref);return ref;};
+ const check=async guard=>{if(guard!==null)await baseAuthorize(guard);};
+ const attestation=(guard,snapshot,scope,owned)=>artifact('current-access-attestation',{schema:'wls.current-access-attestation.v1',semantic_snapshot_ref:snapshot,principal_ref:principalRef,authorization_epoch:guard.currentAccessEpoch,scope,checked_at:new Date().toISOString(),verdict:'allow'},guard,owned);
+ function profile(r){
+  if(r.contract_profile_ref!=='wls:retrieval-cpu.v1'||r.budget_profile_ref!=='wls:interactive.v1'||r.branch_policy_ref!=='wls:baseline.v1')throw Error('profile-unavailable');
+  if(r.data_mode!=='admitted'||r.requested_scope.action!=='internal-display'||r.intent.type!=='text'||r.temporal_scope.mode!=='system-available-as-of'||r.spatial_scope||r.page_request||r.model_profile_ref||r.analytical_operation_refs.length||r.relation_type_refs.length||r.output_kind!=='structured_result')throw Error('feature-unavailable');
+ }
+ const service={
+  async retrieval(raw,{signal}={}){
+   const started=performance.now(),r=readRequest(raw),requestDigest=digest(r),previous=requests.get(r.request_id);
+   if(previous){if(previous.digest!==requestDigest)throw new QueryError('malformed','Request ID conflicts with prior parameters');const result=await previous.promise;await service.authorizeDelivery(result);if(!guards.has(result))return result;const guard=guards.get(result),fresh={...structuredClone(result),result_id:id('retrieval-result'),current_access_attestation_ref:attestation(guard,result.semantic_snapshot_ref,r.requested_scope,previous.owned)};guards.set(fresh,guard);return fresh;}
+   if(pending>=8)throw new QueryError('unavailable','Retrieval queue is full');
+   const entry={digest:requestDigest,owned:[],promise:null};
+   const operation=async()=>{
+    const owned=entry.owned;
+    const base={schema:'wls.retrieval-result.v1',contract_profile_ref:r.contract_profile_ref,request_id:r.request_id,result_id:id('retrieval-result'),attempt_id:id('retrieval-attempt'),normalized_request_ref:id('normalized-request'),operation_status:'unavailable',answer_disposition:'unavailable',branch_results:[],coverage:{state:'unavailable',reason_codes:['request-not-executed']},budget_usage:{budget_profile_ref:r.budget_profile_ref,stages:[]},outputs:[],limitations:[],errors:[],page:{ordinal:0,total:null,terminal:true}};
+    base.normalized_request_ref=artifact('normalized-request',r,null,owned);
+    let frozen;
+    try{
+     profile(r);if(signal?.aborted)throw Error('cancelled');if(performance.now()-started>=10000)throw Error('deadline');
+     frozen=await reader.frozenRetrieval(r.requested_scope.product,r.temporal_scope.system_cutoff,[ontologyRef,roleRegistryRef]);
+     const ontology=frozen.records.find(x=>x.record.id===ontologyRef),roles=frozen.records.find(x=>x.record.id===roleRegistryRef);
+     if(ontology?.kind!=='wls:retrieval-ontology'||ontology.value?.schema!=='wls.document-retrieval-ontology.v1'||roles?.kind!=='wls:dependency-role-registry'||roles.value?.schema!=='wls.dependency-role-registry.v1'||JSON.stringify(Object.keys(roles.value.roles).sort())!==JSON.stringify(['derived-from','execution-input','extracted-from','model-input']))throw Error('registry-unavailable');
+     if(Object.values(roles.value.roles).some(v=>!v||Object.keys(v).join(',')!=='world_valid_required'||typeof v.world_valid_required!=='boolean')||frozen.prerequisites.some(e=>!Object.hasOwn(roles.value.roles,e.role)))throw Error('registry-unavailable');
+     if(Object.keys(ontology.value).sort().join(',')!=='relation_types,revision,schema'||!Array.isArray(ontology.value.relation_types)||ontology.value.relation_types.length>32)throw Error('registry-unavailable');
+     const blocks={};const build=(kind,entries,order,key)=>{const m=manifest(kind,entries,order,key);Object.assign(blocks,m.blocks);return m.rootDigest;};
+     const recordRoot=build('eligible-records',frozen.records.map(x=>x.record),'wls.record-id-revision-order.v1',r=>[r.id,r.revision]);
+     const dependencyRoot=build('prerequisite-edges',frozen.prerequisites,'wls.prerequisite-order.v1',e=>[e.source.id,e.source.revision,e.role,e.target.id,e.target.revision]);
+     const ontologyRoot=build('ontology-revisions',[ontology.record],'wls.record-id-revision-order.v1',r=>[r.id,r.revision]);
+     const policyRoot=build('historical-policy-revisions',frozen.records.filter(x=>['wls:rights-qualification','wls:source-terms'].includes(x.kind)).map(x=>x.record),'wls.record-id-revision-order.v1',r=>[r.id,r.revision]);
+     const identityRoot=build('identity-adjudications',[],'wls.record-id-revision-order.v1',r=>[r.id,r.revision]);
+     const coverageRoot=build('semantic-coverage',[{scope:r.requested_scope.product,state:frozen.coverage.state,reason:frozen.coverage.reason??'declared-scope'}],'wls.coverage-scope-order.v1',r=>[r.scope]);
+     const semantic={schema:'wls.semantic-projection.v1',contractProfile:r.contract_profile_ref,adapterVersions:{kernel:kernel.semanticAdapterVersion,tokenizer:'wls.nfkc-casefold-alnum.v1'},ontologyManifestRoot:ontologyRoot,dependencyRoleRegistryRevision:roles.record.revision,knowledgeMode:r.temporal_scope.mode,cutoff:r.temporal_scope.system_cutoff,effectiveScope:null,canonicalSelectionPredicate:{pinnedProjectionRef:frozen.guardProjectionRef,dataMode:r.data_mode},product:r.requested_scope.product,purpose:r.requested_scope.purpose,historicalPolicyManifestRoot:policyRoot,identityAdjudicationManifestRoot:identityRoot,recordManifestRoot:recordRoot,dependencyManifestRoot:dependencyRoot,coverageManifestRoot:coverageRoot};
+     const semanticDigest=semanticIdentity(semantic),snapshotRef='semantic-snapshot:'+semanticDigest.slice(7);
+     if(r.snapshot_requirement.type==='exact'&&r.snapshot_requirement.semantic_snapshot_ref!==snapshotRef)throw Error('snapshot-unavailable');
+     if(r.snapshot_requirement.index_generation_ref)throw Error('index-generation-unavailable');
+     const accessRef=attestation(frozen,snapshotRef,r.requested_scope,owned);
+     const seeds=r.entity_refs.map(ref=>{const d=frozen.documents.find(d=>d.record.id===ref);if(!d)throw Error('exact-evidence-unavailable');return d.record;});
+     const timeoutMs=Math.floor(10000-(performance.now()-started));await check(frozen);
+     const output=await kernel.execute({schema:'wls.retrieval-kernel.v1',snapshot_ref:snapshotRef,access_attestation_ref:accessRef,snapshot_digest:digest({documents:frozen.documents,relations:frozen.relations}),documents:frozen.documents,relations:frozen.relations,query:r.intent.text,query_vector:null,seeds,transitions:[],accepting:[]},{signal,timeoutMs});
+     await check(frozen);
+     const candidateRef=artifact('retrieval-candidates',output,frozen,owned),buildRef=artifact('retrieval-build-manifest',{schema:'wls.snapshot-manifest.v1',semantic,semantic_digest:semanticDigest,blocks,input_record_refs:frozen.records.map(x=>x.record),kernel_code_digest:kernel.codeDigest,normalized_request:r,built_at:new Date().toISOString()},frozen,owned);
+     const exposureRef=artifact('retrieval-exposure',{schema:'wls.retrieval-exposure.v1',retrieved:output.rerank_candidates,model_exposed:[],cited:[],delivered:output.generation_candidates},frozen,owned);
+     const coverage=frozen.coverage.state==='complete'?'complete':'partial';
+     Object.assign(base,{operation_status:coverage==='complete'?'complete':'partial',answer_disposition:coverage==='complete'?(output.generation_candidates.length?'complete':'insufficient_evidence'):'partial',semantic_snapshot_ref:snapshotRef,build_manifest_ref:buildRef,current_access_attestation_ref:attestation(frozen,snapshotRef,r.requested_scope,owned),candidate_manifest_ref:candidateRef,evidence_paths_ref:candidateRef,exposure_manifest_ref:exposureRef,
+      branch_results:[{branch_id:'lexical',requirement:'required',operation_status:'complete',coverage:'complete',budget_usage:[]},{branch_id:'semantic',requirement:'optional',operation_status:'unavailable',coverage:'unavailable',budget_usage:[],reason:{code:'model-profile-unavailable',stage:'semantic',message:'No registered embedding model is enabled.'}},{branch_id:'graph',requirement:'optional',operation_status:'unavailable',coverage:'unavailable',budget_usage:[],reason:{code:'graph-relations-unavailable',stage:'graph',message:'No qualified domain relation projection is registered.'}}],coverage:{state:coverage,reason_codes:coverage==='partial'?['source-pack-incomplete']:[]},outputs:[{kind:r.output_kind==='graph_view'?'graph_view':'evidence_candidates',ref:candidateRef,provenance_refs:output.generation_candidates.map(x=>x.id),operation_refs:[]}],limitations:[{code:'document-scope',stage:'projection',message:'Admitted documented captures and derivations; physical truth and full source coverage are not established.'}]});
+     guards.set(base,frozen);
+    }catch(error){
+     const cancelled=signal?.aborted||error.message==='cancelled'||error.message==='RETRIEVAL_CANCELLED';base.operation_status=cancelled?'cancelled':error.code==='rights-blocked'?'refused':'unavailable';base.answer_disposition=base.operation_status;
+     base.errors=[{code:cancelled?'cancelled':'retrieval-unavailable',stage:'retrieval',message:'The requested scope or a required dependency is unavailable.'}];
+     // Artifacts produced before failed authorization are never exposed.
+     for(const ref of owned)if(ref!==base.normalized_request_ref)artifacts.delete(ref);owned.splice(0,owned.length,base.normalized_request_ref);
+    }
+    base.budget_usage.stages=[{stage:'total-including-queue',elapsed_ms:performance.now()-started,examined_count:null}];readResult(JSON.stringify(base));
+    return base;
+   };
+   pending++;entry.promise=tail.then(operation);tail=entry.promise.catch(()=>{}).finally(()=>{pending--;});requests.set(r.request_id,entry);
+   while(requests.size>32){const [key,old]=requests.entries().next().value;for(const ref of old.owned)artifacts.delete(ref);requests.delete(key);}
+   return entry.promise;
+  },
+  async retrievalArtifact(ref){const entry=artifacts.get(ref);if(!entry)throw new QueryError('unavailable','Pinned retrieval artifact is unavailable');await check(entry.guard);const value={schema:'wls.retrieval-artifact.v1',id:ref,content_digest:digest(entry.value),value:structuredClone(entry.value)};guards.set(value,entry.guard);return value;},
+  async authorizeDelivery(value){if(guards.has(value))return check(guards.get(value));if(value?.schema==='wls.retrieval-result.v1'&&value.outputs.length===0)return;return baseAuthorize(value);}
+ };
+ return Object.assign(reader,service);
+}

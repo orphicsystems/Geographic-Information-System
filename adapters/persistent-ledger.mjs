@@ -5,11 +5,12 @@
 import {PGlite} from '@electric-sql/pglite';
 import {drizzle} from 'drizzle-orm/pglite';
 import {eq} from 'drizzle-orm';
-import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
+import {mkdir} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {withLedgerDatabase} from './ledger-context.mjs';
 import {ledgerAdapter} from './ledger.mjs';
+import {acquireOwner} from './ledger-owner.mjs';
 import {parseTime} from '../services/query-api/query.mjs';
 import {admitRecords,schema,readImmutableFile,publishImmutableFile} from '../local-results/ledger-runtime.mjs';
 export const sha=bytes=>'sha256:'+createHash('sha256').update(bytes).digest('hex');
@@ -18,21 +19,8 @@ CREATE TABLE IF NOT EXISTS releases(release_id text PRIMARY KEY,corpus_id text N
 CREATE TABLE IF NOT EXISTS records(record_id text PRIMARY KEY,corpus_id text NOT NULL REFERENCES corpora(corpus_id),subject_id text NOT NULL,predicate text NOT NULL,valid_from timestamptz NOT NULL,valid_to timestamptz,known_at timestamptz NOT NULL,source_time timestamptz NOT NULL,acquisition_time timestamptz NOT NULL,provenance text NOT NULL,subject_canonical_id text,conditions jsonb NOT NULL DEFAULT '[]',data jsonb NOT NULL);
 CREATE TABLE IF NOT EXISTS admission_ruling(ruling_id text PRIMARY KEY,candidate_id text NOT NULL,record_id text NOT NULL,outcome text NOT NULL,authority text NOT NULL,ruled_at timestamptz NOT NULL,data jsonb NOT NULL);
 CREATE TABLE IF NOT EXISTS record_ancestry(record_id text PRIMARY KEY,release_id text NOT NULL,candidate_id text NOT NULL,build_id text,ruled_at timestamptz NOT NULL,authority text NOT NULL);`;
-async function lock(root){
- const path=join(root,'owner.lock');
- try{await mkdir(path);}catch(e){
-  if(e.code!=='EEXIST')throw e;
-  let owner;try{owner=JSON.parse(await readFile(join(path,'owner.json'),'utf8'));}catch{throw Error('LEDGER_LOCK_INCOMPLETE_REQUIRES_RECOVERY');}
-  try{process.kill(owner.pid,0);throw Error('LEDGER_ALREADY_OPEN');}catch(e){if(e.code!=='ESRCH')throw e;}
-  // Never race another recovering owner by automatically deleting its lock.
-  // A dead/incomplete owner requires explicit offline recovery of this root.
-  throw Error('LEDGER_OWNER_DIED_OFFLINE_RECOVERY_REQUIRED');
- }
- await writeFile(join(path,'owner.json'),JSON.stringify({pid:process.pid}));
- return ()=>rm(path,{recursive:true});
-}
-export async function openLedger(directory){
- const root=resolve(directory);await mkdir(root,{recursive:true,mode:0o700});const unlock=await lock(root);
+export async function openLedger(directory,{recovery=null}={}){
+ const root=resolve(directory);await mkdir(root,{recursive:true,mode:0o700});const owner=await acquireOwner(root,{recovery});
  let client;
  try{
   client=new PGlite(join(root,'postgres'));await client.waitReady;await client.exec(ddl);
@@ -41,8 +29,13 @@ export async function openLedger(directory){
   const adapter=ledgerAdapter({admitRecords:input=>withLedgerDatabase(database,()=>admitRecords(input)),readRow,
    retainBytes:(d,b)=>publishImmutableFile(join(root,'artifacts'),[d.slice(7)],b,1048576),
    readBytes:d=>readImmutableFile(join(root,'artifacts'),[d.slice(7)],1048576)});
+  // Recovery publishes no new assertion. Every native row must bind retained
+  // bytes before ownership is replaced and any read/admit interface is exposed.
+  let verified=0;
+  if(owner.previous){const rows=await database.select().from(schema.records).limit(10001);if(rows.length>10000)throw Error('LEDGER_RECOVERY_RECORD_LIMIT');for(const row of rows){await adapter.read(row.recordId);verified++;}}
+  await owner.commitRecovery(verified);
   let tail=Promise.resolve(),closed=false;
-  const serial=fn=>{if(closed)return Promise.reject(Error('LEDGER_CLOSED'));const result=tail.then(fn);tail=result.catch(()=>{});return result;};
+  const serial=fn=>{if(closed)return Promise.reject(Error('LEDGER_CLOSED'));const result=tail.then(()=>{owner.assertHeld();return fn();});tail=result.catch(()=>{});return result;};
   return Object.freeze({
    root,
    read:id=>serial(()=>adapter.read(id)),
@@ -56,9 +49,9 @@ export async function openLedger(directory){
     await database.insert(schema.releases).values({releaseId,corpusId,status:'CURRENT',knownAt:ruledAt,data:{certification:{status:'CANDIDATE'}}}).onConflictDoNothing();
     return adapter.retainAndAdmit({...request,bytes:Buffer.from(bytes),candidate:structuredClone(candidate)});
    }),
-   close:async()=>{if(closed)return;closed=true;await tail;await client.close();await unlock();}
+   close:async()=>{if(closed)return;closed=true;await tail;await client.close();await owner.release();}
   });
- }catch(error){await client?.close();await unlock();throw error;}
+ }catch(error){await client?.close();await owner.release();throw error;}
 }
 
 /** A document can be admitted as a documented publication, never as its physical truth.

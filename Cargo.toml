@@ -1,6 +1,5 @@
 [workspace]
-members = ["apps/bevy-dashboard", "services/geospatial-worker", "adapters/rustgis-geom"]
-exclude = ["services/retrieval-engine"]
+members = ["apps/bevy-dashboard", "services/geospatial-worker", "adapters/rustgis-geom", "services/retrieval-engine"]
 resolver = "2"
 
 [profile.dev]

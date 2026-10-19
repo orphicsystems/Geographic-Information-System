@@ -1,0 +1,267 @@
+[
+  {
+    "name": "valid-request",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": true
+  },
+  {
+    "name": "preexecution-unavailable-omits-snapshot",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"unavailable\",\"answer_disposition\":\"unavailable\",\"branch_results\":[],\"coverage\":{\"state\":\"unavailable\",\"reason_codes\":[\"inputs-unavailable\"]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": true
+  },
+  {
+    "name": "missing-request-schema",
+    "raw": "{\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-contract_profile_ref",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-request_id",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-intent",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-entity_refs",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-relation_type_refs",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-temporal_scope",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-requested_scope",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-snapshot_requirement",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-data_mode",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-output_kind",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-budget_profile_ref",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-analytical_operation_refs",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "missing-request-branch_policy_ref",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[]}",
+    "accept": false
+  },
+  {
+    "name": "principal-spoof",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\",\"principal_ref\":\"admin\"}",
+    "accept": false
+  },
+  {
+    "name": "sql-command",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\",\"sql\":\"DELETE FROM records\"}",
+    "accept": false
+  },
+  {
+    "name": "shell-command",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\",\"shell\":\"sh\"}",
+    "accept": false
+  },
+  {
+    "name": "arbitrary-url",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\",\"url\":\"http://localhost/admin\"}",
+    "accept": false
+  },
+  {
+    "name": "schema-upgrade",
+    "raw": "{\"schema\":\"wls.retrieval-request.v9\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "unknown-data-mode",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"recorded\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "profile-null",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\",\"model_profile_ref\":null}",
+    "accept": false
+  },
+  {
+    "name": "effective-at-required",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"valid-at-system-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "unexpected-effective-at",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\",\"effective_at\":\"2026-10-19T11:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "unsupported-source-knowledge",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"WHAT_THE_SOURCE_KNEW\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "invalid-calendar-date",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-02-30T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "timezone-not-in-profile",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00+00:00\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "duplicate-reference",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[\"record:x\",\"record:x\"],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "too-many-seeds",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[\"record:0\",\"record:1\",\"record:2\",\"record:3\",\"record:4\",\"record:5\",\"record:6\",\"record:7\",\"record:8\",\"record:9\",\"record:10\",\"record:11\",\"record:12\",\"record:13\",\"record:14\",\"record:15\",\"record:16\",\"record:17\",\"record:18\",\"record:19\",\"record:20\",\"record:21\",\"record:22\",\"record:23\",\"record:24\",\"record:25\",\"record:26\",\"record:27\",\"record:28\",\"record:29\",\"record:30\",\"record:31\",\"record:32\"],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "utf8-byte-query-budget",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "exact-snapshot-ref-missing",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"exact\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "unknown-ast-tag",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"typed_plan\",\"ast_profile_ref\":\"ast:v1\",\"nodes\":[{\"node_id\":\"node:1\",\"kind\":\"ExecuteShell\",\"input_refs\":[],\"arguments_ref\":\"args:1\"}]},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "semantic-model-profile-required",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"typed_plan\",\"ast_profile_ref\":\"ast:v1\",\"nodes\":[{\"node_id\":\"node:1\",\"kind\":\"Semantic\",\"input_refs\":[],\"arguments_ref\":\"args:1\"}]},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "cyclic-plan",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"typed_plan\",\"ast_profile_ref\":\"ast:v1\",\"nodes\":[{\"node_id\":\"node:1\",\"kind\":\"Filter\",\"input_refs\":[\"node:1\"],\"arguments_ref\":\"args:1\"}]},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": false
+  },
+  {
+    "name": "valid-effective-mode",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"valid-at-system-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\",\"effective_at\":\"2026-10-18T11:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": true
+  },
+  {
+    "name": "complete-zero-matches-insufficient-support",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"complete\",\"answer_disposition\":\"insufficient_evidence\",\"branch_results\":[],\"coverage\":{\"state\":\"complete\",\"reason_codes\":[]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": true
+  },
+  {
+    "name": "failed-required-branch-cannot-complete",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"complete\",\"answer_disposition\":\"insufficient_evidence\",\"branch_results\":[{\"branch_id\":\"branch:lexical\",\"requirement\":\"required\",\"operation_status\":\"failed\",\"coverage\":\"unavailable\",\"budget_usage\":[]}],\"coverage\":{\"state\":\"complete\",\"reason_codes\":[]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": false
+  },
+  {
+    "name": "incomplete-required-coverage-cannot-complete",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"complete\",\"answer_disposition\":\"insufficient_evidence\",\"branch_results\":[],\"coverage\":{\"state\":\"partial\",\"reason_codes\":[]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": false
+  },
+  {
+    "name": "optional-spectral-omission-preserves-complete-baseline",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"complete\",\"answer_disposition\":\"insufficient_evidence\",\"branch_results\":[{\"branch_id\":\"branch:spectral\",\"requirement\":\"optional\",\"operation_status\":\"unavailable\",\"coverage\":\"unavailable\",\"budget_usage\":[]}],\"coverage\":{\"state\":\"complete\",\"reason_codes\":[]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": true
+  },
+  {
+    "name": "cancelled-operation-cannot-complete-answer",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"cancelled\",\"answer_disposition\":\"complete\",\"branch_results\":[],\"coverage\":{\"state\":\"unavailable\",\"reason_codes\":[\"inputs-unavailable\"]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": false
+  },
+  {
+    "name": "delivery-requires-bindings",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"complete\",\"answer_disposition\":\"insufficient_evidence\",\"branch_results\":[],\"coverage\":{\"state\":\"complete\",\"reason_codes\":[]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[{\"kind\":\"evidence_candidates\",\"ref\":\"artifact:x\",\"provenance_refs\":[],\"operation_refs\":[]}],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": false
+  },
+  {
+    "name": "null-conditional-ref-is-not-omission",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"unavailable\",\"answer_disposition\":\"unavailable\",\"branch_results\":[],\"coverage\":{\"state\":\"unavailable\",\"reason_codes\":[\"inputs-unavailable\"]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true},\"semantic_snapshot_ref\":null}",
+    "accept": false
+  },
+  {
+    "name": "terminal-page-cannot-have-token",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"unavailable\",\"answer_disposition\":\"unavailable\",\"branch_results\":[],\"coverage\":{\"state\":\"unavailable\",\"reason_codes\":[\"inputs-unavailable\"]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true,\"next_token\":\"token:x\"}}",
+    "accept": false
+  },
+  {
+    "name": "nonterminal-page-requires-token",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"unavailable\",\"answer_disposition\":\"unavailable\",\"branch_results\":[],\"coverage\":{\"state\":\"unavailable\",\"reason_codes\":[\"inputs-unavailable\"]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":false}}",
+    "accept": false
+  },
+  {
+    "name": "integer-page-not-boolean",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"unavailable\",\"answer_disposition\":\"unavailable\",\"branch_results\":[],\"coverage\":{\"state\":\"unavailable\",\"reason_codes\":[\"inputs-unavailable\"]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":true,\"total\":null,\"terminal\":true}}",
+    "accept": false
+  },
+  {
+    "name": "hidden-count-field-refused",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"unavailable\",\"answer_disposition\":\"unavailable\",\"branch_results\":[],\"coverage\":{\"state\":\"unavailable\",\"reason_codes\":[\"inputs-unavailable\"],\"hidden_record_count\":3},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": false
+  },
+  {
+    "name": "unknown-operation-status",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"successful\",\"answer_disposition\":\"unavailable\",\"branch_results\":[],\"coverage\":{\"state\":\"unavailable\",\"reason_codes\":[\"inputs-unavailable\"]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": false
+  },
+  {
+    "name": "negative-budget-consumption",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"unavailable\",\"answer_disposition\":\"unavailable\",\"branch_results\":[],\"coverage\":{\"state\":\"unavailable\",\"reason_codes\":[\"inputs-unavailable\"]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[{\"stage\":\"lexical\",\"elapsed_ms\":-1,\"examined_count\":null}]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": false
+  },
+  {
+    "name": "small-year-utc-profile",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"0001-01-01T00:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"synthetic\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": true
+  },
+  {
+    "name": "execution-result-id-collision",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"attempt:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"unavailable\",\"answer_disposition\":\"unavailable\",\"branch_results\":[],\"coverage\":{\"state\":\"unavailable\",\"reason_codes\":[\"inputs-unavailable\"]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": false
+  },
+  {
+    "name": "cancelled-result-cannot-complete-coverage",
+    "raw": "{\"schema\":\"wls.retrieval-result.v1\",\"contract_profile_ref\":\"wls:retrieval-cpu.v1\",\"request_id\":\"request:fixture\",\"result_id\":\"result:fixture\",\"attempt_id\":\"attempt:fixture\",\"normalized_request_ref\":\"request-normalized:fixture\",\"operation_status\":\"cancelled\",\"answer_disposition\":\"cancelled\",\"branch_results\":[],\"coverage\":{\"state\":\"complete\",\"reason_codes\":[]},\"budget_usage\":{\"budget_profile_ref\":\"wls:interactive.v1\",\"stages\":[]},\"outputs\":[],\"limitations\":[],\"errors\":[],\"page\":{\"ordinal\":0,\"total\":null,\"terminal\":true}}",
+    "accept": false
+  },
+  {
+    "name": "duplicate-wire-key",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"schema\":\"wls.retrieval-result.v1\"}",
+    "accept": false
+  }
+]

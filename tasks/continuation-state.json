@@ -1,0 +1,15 @@
+{
+  "schema": "wls.work-order-continuation.v1",
+  "scope": [
+    "T01-T48",
+    "F01-F24",
+    "M01-M32",
+    "D1"
+  ],
+  "active_run": null,
+  "lease_until": null,
+  "release_decision": "no-go",
+  "next_step": "Continue T14-T18 integration, then source/product/spatial/UI/retrieval/release criteria in governing sequence.",
+  "evidence": "docs/qualification/current/checks.json",
+  "automatic_task_id": null
+}

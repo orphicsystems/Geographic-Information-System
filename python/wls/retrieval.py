@@ -7,6 +7,14 @@ from collections import Counter
 import math
 import re
 import unicodedata
+import json
+from pathlib import Path
+from bisect import bisect_right
+_PROFILE=json.loads((Path(__file__).resolve().parents[2]/'contracts/retrieval/unicode-profile.json').read_text())
+_ASSIGNED=_PROFILE['assigned_ranges'];_ALNUM=_PROFILE['alnum_ranges']
+def _contains(ranges,c):
+    n=ord(c);i=bisect_right(ranges,[n,0x110000])-1
+    return i>=0 and n<=ranges[i][1]
 from .validate import instant
 from .codec import digest
 
@@ -16,7 +24,14 @@ TOKENIZER = 'wls.nfkc-casefold-alnum.v1'
 
 def tokens(text):
     if type(text) is not str or len(text.encode('utf-8')) > 262144: raise ValueError('lexical-text-budget')
-    return re.findall(r'[^\W_]+', unicodedata.normalize('NFKC', text).casefold(), flags=re.UNICODE)
+    if any(not _contains(_ASSIGNED,c) for c in text):raise ValueError('unprofiled-codepoint')
+    folded=''.join(_PROFILE['casefold'].get(str(ord(c)),c) for c in unicodedata.normalize('NFKC',text))
+    words=[];word=[]
+    for c in folded:
+        if _contains(_ALNUM,c):word.append(c)
+        elif word:words.append(''.join(word));word=[]
+    if word:words.append(''.join(word))
+    return words
 
 
 def eligible_snapshot(records, roots, *, cutoff, access, current_epoch, expected_epoch,

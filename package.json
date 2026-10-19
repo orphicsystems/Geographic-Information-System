@@ -7,7 +7,7 @@
     "node": "24.19.0"
   },
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs",
     "serve": "node services/query-api/server.mjs",
     "build:map": "node tools/build_map_workbench.mjs",
     "serve:map": "node services/map-browser-bff/server.mjs",

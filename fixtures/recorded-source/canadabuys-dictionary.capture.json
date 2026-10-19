@@ -1,0 +1,22 @@
+{
+  "schema": "wls.source-capture.v1",
+  "sourceId": "canadabuys-dictionary",
+  "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/achatscanada-canadabuys-dd.xml",
+  "collector": "wls.fixed-managed-https.v1",
+  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+  "requestStartedAt": "2026-10-19T12:23:11.455Z",
+  "receivedAt": null,
+  "publishedAt": null,
+  "status": "source-unavailable",
+  "request": {
+    "method": "GET",
+    "bodyDigest": null,
+    "redirects": "refused",
+    "maximumBytes": 1048576,
+    "timeoutSeconds": 12
+  },
+  "canonicalAdmission": false,
+  "httpStatus": 502,
+  "diagnostic": "http-status:502",
+  "finishedAt": "2026-10-19T12:23:14.195Z"
+}

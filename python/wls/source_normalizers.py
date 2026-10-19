@@ -86,7 +86,7 @@ def comtrade(raw,capture):
     document=_json(raw);rows=[]
     if len(document['data'])>100:raise ValueError('trade-row-limit')
     for i,p in enumerate(document['data']):
-        if p['flowCode']!='M' or str(p['reporterCode'])!='124':raise ValueError('unreviewed-trade-scope')
+        if p['flowCode']!='M' or str(p['reporterCode'])!='124' or str(p['cmdCode'])!='390210' or p['classificationCode']!='H6':raise ValueError('unreviewed-trade-scope')
         value=p.get('primaryValue')
         row=base(raw,capture,i)
         row.update(product='materials',kind='trade-aggregate',material='polypropylene-base-polymer',classification=p['classificationCode']+':'+p['cmdCode'],
@@ -181,3 +181,88 @@ def normalize(raw,capture):
     try:normalizer=NORMALIZERS[capture['sourceId']]
     except KeyError:raise ValueError('source-normalizer-unqualified')
     return normalizer(raw,capture)
+
+
+def eccc_weather(raw,capture):
+    document=_json(raw)
+    if document.get('type')!='FeatureCollection' or len(document['features'])>100:raise ValueError('eccc-weather-shape')
+    rows=[]
+    for i,feature in enumerate(document['features']):
+        p=feature['properties'];at=p['date_tm-value'];instant(at)
+        point=feature.get('geometry');coords=point['coordinates'] if point and point['type']=='Point' else None
+        if coords is not None and (len(coords) not in (2,3) or not -180<=coords[0]<=180 or not -90<=coords[1]<=90):raise ValueError('weather-coordinate')
+        row=base(raw,capture,i,event_at=at)
+        fields=('air_temp','rel_hum','avg_wnd_spd_10m_pst1mt','avg_wnd_dir_10m_pst1mt','rnfl_amt_pst1mt','snw_dpth')
+        row.update(product='corridor',kind='surface-weather-observation',identity={'namespace':'eccc:msc-station','providerKey':str(p['msc_id-value']),'resolution':'provider-identified'},
+            station=p['stn_nam-value'],sourceProcessedAt=p.get('processed_date_tm'),forecast=False,
+            measurements={name:{'value':str(p[name]) if p.get(name) is not None else None,'unit':p.get(name+'-uom'),
+                               'missing':p.get(name) is None,'sourceQualityCode':str(p[name+'-qa']) if p.get(name+'-qa') is not None else None} for name in fields},
+            latitude=float(coords[1]) if coords else None,longitude=float(coords[0]) if coords else None,
+            sourceThirdOrdinate=str(coords[2]) if coords and len(coords)==3 else None,verticalDatum=None,horizontalCrs='OGC:CRS84',
+            routeNodes=[],direction='both',modes=['context'],effectiveFrom=at,effectiveTo=None,effectiveEndKind='unknown',
+            summary=p['stn_nam-value']+': observed air temperature '+(str(p['air_temp'])+' '+p['air_temp-uom'] if p.get('air_temp') is not None else 'unavailable'),
+            support=[support(raw,pointer='/features/'+str(i))],limitations=['Returned observations may be old; receipt is not observation time.','Quality codes are source flags, not calibrated uncertainty.','Station weather is not a route restriction or a forecast.','Vertical datum is unknown; third ordinate is retained without a height claim.'])
+        rows.append(row)
+    return rows
+
+
+def ontario511_events(raw,capture):
+    from datetime import datetime,timezone
+    document=_json(raw)
+    if type(document) is not list or len(document)>100:raise ValueError('ontario511-event-budget')
+    def clock(v):
+        if v is None:return None
+        if type(v) not in (int,Decimal) or v!=int(v) or not 0<=v<=4102444800:raise ValueError('ontario511-unix-clock')
+        return datetime.fromtimestamp(int(v),timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
+    rows=[];seen=set()
+    for i,p in enumerate(document):
+        if type(p['ID']) not in (int,Decimal) or p['ID']!=int(p['ID']) or p['ID']<0 or p['ID'] in seen:raise ValueError('ontario511-event-id')
+        seen.add(p['ID']);direction=p['DirectionOfTravel']
+        if direction not in ('Unknown','All Directions','Northbound','Eastbound','Southbound','Westbound','Inbound','Outbound','Both Directions'):raise ValueError('ontario511-direction')
+        x,y=p.get('Longitude'),p.get('Latitude')
+        if (x is None)!=(y is None) or x is not None and (type(x) not in (int,Decimal) or type(y) not in (int,Decimal) or not -180<=x<=180 or not -90<=y<=90):raise ValueError('ontario511-coordinate')
+        reported,updated,start,end=map(clock,[p.get(k) for k in ('Reported','LastUpdated','StartDate','PlannedEndDate')])
+        if start and end and instant(end)<=instant(start):raise ValueError('ontario511-planned-interval')
+        if type(p['IsFullClosure']) is not bool:raise ValueError('ontario511-closure-flag')
+        restrictions=p.get('Restrictions')
+        if restrictions is not None and (type(restrictions) is not dict or set(restrictions)-{'Width','Height','Length','Weight','Speed'}):raise ValueError('ontario511-restrictions')
+        units={'Width':'ft','Height':'ft','Length':None,'Weight':'source:Tons-unspecified','Speed':'mph'}
+        row=base(raw,capture,i,event_at=reported)
+        row.update(product='corridor',kind='reported-road-event',identity={'namespace':'ontario511:event','providerKey':str(p['ID']),'resolution':'provider-identified'},
+            roadway=p['RoadwayName'],sourceOrganization=p.get('Organization'),sourceEventId=p.get('SourceId'),sourceDirection=direction,
+            direction=direction.lower(),routeNodes=[],modes=['truck','car'],effectiveFrom=start,effectiveTo=None,effectiveEndKind='unknown',
+            plannedEndAt=end,sourceUpdatedAt=updated,reportedFullClosure=p['IsFullClosure'],recurrence=p.get('Recurrence'),recurrenceSchedules=p.get('RecurrenceSchedules'),
+            restrictions={k:{'value':str(v) if v is not None else None,'unit':units[k]} for k,v in (restrictions or {}).items()},
+            longitude=float(x) if x is not None else None,latitude=float(y) if y is not None else None,horizontalCrs='OGC:CRS84',verticalDatum=None,
+            summary=p['Description'],support=[support(raw,pointer='/'+str(i))],limitations=['Planned end is not an observed end.','Roadway and compass direction require a retained route mapping before route applicability.','Recurrence is retained but not expanded; restriction weight ton basis and length units require qualification.'])
+        rows.append(row)
+    return rows
+
+
+NORMALIZERS.update({'eccc-weather':eccc_weather,'ontario511-events':ontario511_events})
+
+
+def statcan_series(raw,capture):
+    document=_json(raw);rows=[]
+    if type(document) is not list or len(document)>10:raise ValueError('statcan-series-budget')
+    for series_index,result in enumerate(document):
+        p=result.get('object',{})
+        if result['status']!='SUCCESS' or p.get('responseStatusCode')!=0:raise ValueError('statcan-series-unavailable')
+        if str(p['productId'])!='12100175' or p['coordinate']!='7.1.6.1.0.0.0.0.0.0' or len(p['vectorDataPoint'])>100:raise ValueError('statcan-unreviewed-coordinate')
+        for j,point in enumerate(p['vectorDataPoint']):
+            value=point.get('value');row=base(raw,capture,len(rows))
+            row.update(product='materials',kind='trade-aggregate',material='unmapped-chemical-plastic-rubber-aggregate',classification='NAPCS:edition-unqualified:aggregate6',
+                period=point['refPerRaw'],frequencyCode=str(point['frequencyCode']),unit='unqualified-source-unit',unitQualified=False,
+                value=str(value) if value is not None else None,region=None,sourceGeography='Ontario',sourcePartner='All countries',
+                tableId=str(p['productId']),coordinate=p['coordinate'],vectorId=str(p['vectorId']),scalarFactorCode=str(point['scalarFactorCode']),decimals=str(point['decimals']),
+                sourceSymbolCode=str(point['symbolCode']),sourceStatusCode=str(point['statusCode']),securityLevelCode=str(point['securityLevelCode']),
+                suppressed=value is None or point['securityLevelCode']!=0,sourceReleaseRepresentation=point['releaseTime'],
+                summary='StatCan '+str(p['vectorId'])+' '+point['refPerRaw']+': '+(str(value) if value is not None else 'unavailable')+' (source scalar/unit require qualification)',
+                support=[support(raw,pointer='/'+str(series_index)+'/object/vectorDataPoint/'+str(j))],
+                analysisEligibility='blocked-unqualified-unit-classification-and-partner-breakdown',
+                limitations=['Broad chemical/plastic/rubber aggregate is not polypropylene or a grade.','Release time has no offset in the response; it is not converted into a publication instant.','Scalar code and decimal precision are retained separately, not applied without a qualified unit profile.','All-country total cannot be a partner concentration denominator.'])
+            rows.append(row)
+    return rows
+
+
+NORMALIZERS.update({'statcan-series':statcan_series})

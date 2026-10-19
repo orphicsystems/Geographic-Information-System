@@ -1,0 +1,35 @@
+{
+  "schema": "wls.documentation-sample.v1",
+  "sourceUrl": "https://511on.ca/help/endpoint/event",
+  "sourcePageDigest": "sha256:dc1116960075688e5eeb7763d89b3a133925f9bdb74778e361432d3a13fd4d07",
+  "derivedBy": "HTML pre block -> entity decode -> JSON parse -> fixture JSON; not source API response bytes",
+  "sourceCapture": {
+    "schema": "wls.source-capture.v1",
+    "sourceId": "ontario511-event-doc",
+    "url": "https://511on.ca/help/endpoint/event",
+    "collector": "wls.fixed-managed-https.v1",
+    "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+    "requestStartedAt": "2026-10-19T12:22:53.991Z",
+    "receivedAt": "2026-10-19T12:23:05.107Z",
+    "publishedAt": null,
+    "status": "captured",
+    "request": {
+      "method": "GET",
+      "bodyDigest": null,
+      "redirects": "refused",
+      "maximumBytes": 1048576,
+      "timeoutSeconds": 12
+    },
+    "canonicalAdmission": false,
+    "byteLength": 102029,
+    "artifactDigest": "sha256:dc1116960075688e5eeb7763d89b3a133925f9bdb74778e361432d3a13fd4d07",
+    "response": {
+      "status": 200,
+      "mediaType": "text/html",
+      "etag": null,
+      "lastModified": null
+    }
+  },
+  "dataMode": "synthetic",
+  "canonicalAdmission": false
+}

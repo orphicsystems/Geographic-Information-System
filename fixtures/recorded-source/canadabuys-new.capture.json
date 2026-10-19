@@ -1,0 +1,21 @@
+{
+  "schema": "wls.source-capture.v1",
+  "sourceId": "canadabuys-new",
+  "url": "https://canadabuys.canada.ca/opendata/pub/newTenderNotice-nouvelAvisAppelOffres.csv",
+  "collector": "wls.fixed-managed-https.v1",
+  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+  "requestStartedAt": "2026-10-19T12:23:08.687Z",
+  "receivedAt": null,
+  "publishedAt": null,
+  "status": "failed",
+  "request": {
+    "method": "GET",
+    "bodyDigest": null,
+    "redirects": "refused",
+    "maximumBytes": 1048576,
+    "timeoutSeconds": 12
+  },
+  "canonicalAdmission": false,
+  "diagnostic": "unexpected-media-type:application/octet-stream",
+  "finishedAt": "2026-10-19T12:23:11.453Z"
+}

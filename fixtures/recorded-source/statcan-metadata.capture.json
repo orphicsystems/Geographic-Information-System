@@ -1,0 +1,27 @@
+{
+  "schema": "wls.source-capture.v1",
+  "sourceId": "statcan-metadata",
+  "url": "https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata",
+  "collector": "wls.fixed-managed-https.v1",
+  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+  "requestStartedAt": "2026-10-19T12:23:14.195Z",
+  "receivedAt": "2026-10-19T12:23:17.304Z",
+  "publishedAt": null,
+  "status": "captured",
+  "request": {
+    "method": "POST",
+    "bodyDigest": "sha256:5342ac09830fe5ecdb372bd814abdb50dc41b75667faa007d84db68935d4ecd8",
+    "redirects": "refused",
+    "maximumBytes": 1048576,
+    "timeoutSeconds": 12
+  },
+  "canonicalAdmission": false,
+  "byteLength": 19522,
+  "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+  "response": {
+    "status": 200,
+    "mediaType": "application/json",
+    "etag": null,
+    "lastModified": null
+  }
+}

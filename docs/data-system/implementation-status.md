@@ -1,34 +1,54 @@
-# D1 implementation evidence
+# D1 implementation evidence — 19 October 2026
 
-D1 inputs in `design-inputs/` remain the governing design; they are not acceptance evidence.
+The three design inputs in `design-inputs/` remain governing scope. This document
+records implemented paths and open qualification; it is not blanket D1 acceptance.
 
-Implemented and locally tested: existing-canonical-codec manifest construction,
-empty leaves, typed ordering, duplicate refusal, 512-entry and dual 512-KiB limits,
-fanout 128 and height limit; exact semantic projection field whitelist; prerequisite
-closure with explicit admission/receipt/availability clocks, current access and
-epoch fence; deterministic NFKC/casefold/alphanumeric BM25 (1.2/.75), normalized
-cosine and RRF (60; 1/1/.5), exact-ID reserve before 40/20 candidate limits.
+Implemented: deterministic manifest builders in Python and TypeScript, exact WLS
+semantic hash fields, independent current-access fence, typed prerequisite closure,
+BM25 (1.2/.75), exact normalized cosine, RRF (60; 1/1/.5), exact-ID reserve and
+bounded candidate lists. Tested TypeScript/Python roots and deterministic wire bytes
+agree, including numeric-looking object keys and literal Unicode. Manifest sizes,
+empty leaves, duplicate ordering keys, fanout and height remain bounded.
 
-SciPy 1.16.3 CPU reference has dense component solves up to 256 and seeded sparse
-SA solves above, up to 16 nonconstant modes, connected components, isolate handling,
-parallel-edge existence semantics, retained self-loop lineage, independent finite,
-symmetry, orthogonality and residual checks, and boundary-degeneracy refusal.
-Registered through the existing NCP operation registry as
-`wls.spectral-reference.v1`; it is not enabled as a retrieval branch. Linux CPython
-3.12 wheel is hash pinned. There is no benefit claim or adjudicated benchmark.
+The Petgraph 0.8.3 engine is now compiled and included in the locked workspace.
+It owns private StableDiGraph indices, sorted incoming/outgoing CSR, explicit
+parallel support references, typed forward/reverse transitions and bounded simple
+witnesses. Rust and Python ranking use frozen Unicode 15 assigned/alphanumeric and
+casefold data; Rust NFKC is pinned to unicode-normalization 0.1.24. Code points
+outside the frozen profile refuse. Binary and source receipts are independently
+verified by the trusted CPU process adapter, which applies memory, CPU, wall and
+I/O bounds. No request chooses executable paths or resource increases.
 
-`services/retrieval-engine` contains the Petgraph 0.8.3 StableDiGraph implementation,
-private index maps, deterministic incoming/outgoing CSR, parallel edge references
-and bounded typed directed/reverse expansion. Dependency download failed at the
-managed proxy; this crate is explicitly outside the qualified workspace until its
-pinned dependencies and tests can run. Its source is unqualified, not a release
-artifact. It does not accept raw unfiltered Ledger rows.
+Request/result schemas have 53 shared Python, TypeScript and Rust conformance
+cases. They cover unknown fields and capabilities, null/omitted references, AST
+ordering, explicit model profile, temporal validity, UTF-8 budgets, required branch
+failure, cancellation, identity collisions and guarded page semantics. These are
+protocol/adversarial fixtures, not adjudicated retrieval usefulness questions.
 
-Still open: production retrieval request/result contract and service wiring,
-registered ontology/role/profile resolution, strict cross-language manifest vectors,
-time-state automata, full Ledger-backed eligibility and current-policy attestation,
-model/embedding profiles, lexical/semantic index persistence, delivery/reopen/page
-fences, exact evidence packet/token budgeting, complete contradiction and source
-independence semantics, PostgreSQL/PostGIS migration qualification, 120 genuinely
-adjudicated questions and 40 adversarial retrieval fixtures. Large benchmarks
-remain gated on resource review. No new graph database or alternate journal exists.
+The recorded reader can freeze its actual native Ledger record/dependency closure.
+The optional D1 read service requires explicit host principal, admitted ontology and
+dependency-role registry references. It performs lexical/exact document retrieval
+through the Rust kernel, returns pinned artifacts and preserves source-pack gaps as
+partial coverage. A transport retry reuses the computed result and attempt but
+creates a fresh delivery envelope/access attestation; it creates no analytical NCP
+occurrence. Cache loss means unavailable, never an implicit rerun. Retained/source
+and access identities remain separate. Current policy is rechecked for delivery,
+artifacts and retries. This is a local read profile, not production authentication.
+
+The qualified service subset is `admitted` documented-capture scope, text intent,
+system-available-as-of, internal-display and structured results. Unsupported typed
+plans, model profiles, spatial/temporal joins, analytical execution and page/index
+requests refuse or remain unavailable. The kernel has graph primitives; the service
+has no qualified domain-relation projection and does not present one as complete.
+
+SciPy 1.16.3 remains a bounded optional CPU reference under native NCP. Dense and
+seeded sparse component solves, residual/orthogonality checks, isolates, parallel
+existence and repeated-mode boundary refusal have tests. Spectral retrieval remains
+disabled pending benefit evidence; native sealed reopening performs no solve.
+
+Still open: complete typed AST execution and time-state automata, qualified ontology
+and role registry deployment, production PostgreSQL/PostGIS and authentication,
+durable retrieval result/index publication, full evidence-packet/token budgeting,
+contradiction/source independence treatment, embeddings/model permissions, genuine
+120-question adjudication and benefit benchmark, and large-graph resource review.
+No other graph database, alternate execution journal or public endpoint was added.

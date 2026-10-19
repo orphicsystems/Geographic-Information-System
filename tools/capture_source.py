@@ -18,6 +18,7 @@ from daf.orchestration.source_registry import SourceDefinition
 
 def collect(source_id,profile,root):
     if source_id not in NORMALIZERS or profile.get('sourceId')!=source_id:raise ValueError('qualified-source-profile-binding-required')
+    if source_id not in ENDPOINTS:raise ValueError('source-credentials-or-transport-unqualified')
     endpoint=ENDPOINTS[source_id];at=datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z')
     for action in ('access','retention','transformation'):
         if not evaluate(profile,action,endpoint.product,at)['allowed']:raise ValueError('rights-blocked:'+action)

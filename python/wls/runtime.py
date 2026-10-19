@@ -27,7 +27,7 @@ def host(limits=Limits()):
     worker=Worker((sys.executable,'-m','wls.instrument_worker'),identity,paths,tuple(pins))
     return WorkerHost({op:worker for op in OPERATIONS},limits)
 
-def bind_ncp():
+def bind_ncp(*, cancelled=None):
     sys.path.insert(0,str(ROOT/'adapters/vendor/ncp/src'))
     from .ncp import register
-    return register(host())
+    return register(host(), cancelled=cancelled)

@@ -48,3 +48,35 @@ def test_genuine_ted_original_language_award_is_not_open_opportunity():
     assert row['deadline'] is None and row['capabilities']==['polymers']
     with pytest.raises(ValueError,match='xml-entities'):
         normalize(b'<!DOCTYPE a [<!ENTITY b SYSTEM "file:///etc/passwd">]>'+raw,receipt(raw,'ted-notice'))
+
+
+def test_weather_receipt_is_not_vintage_and_qa_is_not_uncertainty():
+    raw=(ROOT/'fixtures/recorded-source/eccc-weather.raw').read_bytes();rows=normalize(raw,receipt(raw,'eccc-weather'))
+    assert len(rows)==3
+    assert rows[0]['eventAt']=='2026-09-20T04:47:00.000Z' and rows[0]['forecast'] is False
+    assert rows[0]['measurements']['air_temp']['value']=='14.8'
+    assert rows[0]['sourceThirdOrdinate']=='181.912' and rows[0]['verticalDatum'] is None
+    assert rows[0]['measurements']['air_temp']['sourceQualityCode']=='100'
+    assert rows[0]['routeNodes']==[] and rows[0]['modes']==['context']
+
+
+def test_ontario_documentation_sample_preserves_directions_recurrence_and_planned_end():
+    raw=(ROOT/'fixtures/source-schema/ontario511-events.documentation-sample.json').read_bytes()
+    rows=normalize(raw,receipt(raw,'ontario511-events'));assert len(rows)==2
+    r=rows[0];assert r['roadway']=='HWY 401' and r['sourceDirection']=='Eastbound'
+    assert r['plannedEndAt'] is not None and r['effectiveTo'] is None and r['effectiveEndKind']=='unknown'
+    assert r['routeNodes']==[] and r['reportedFullClosure'] is False
+    assert r['restrictions']['Weight']['value'] is None
+    assert not r['canonicalAdmission']
+    bad=json.loads(raw);bad[0]['DirectionOfTravel']='inbound-canada';changed=json.dumps(bad).encode()
+    with pytest.raises(ValueError,match='direction'):normalize(changed,receipt(changed,'ontario511-events'))
+
+
+def test_statcan_exact_value_keeps_scalar_and_unqualified_classification_separate():
+    raw=(ROOT/'fixtures/recorded-source/statcan-series.raw').read_bytes();rows=normalize(raw,receipt(raw,'statcan-series'))
+    assert len(rows)==2 and rows[1]['value']=='2709119.0'
+    assert rows[1]['scalarFactorCode']=='3' and rows[1]['decimals']=='0'
+    assert not rows[1]['unitQualified'] and rows[1]['publisherPublishedAt'] is None
+    assert rows[1]['region'] is None and 'polypropylene' not in rows[1]['material']
+    bad=json.loads(raw);bad[0]['object']['coordinate']='1.1.1';changed=json.dumps(bad).encode()
+    with pytest.raises(ValueError):normalize(changed,receipt(changed,'statcan-series'))

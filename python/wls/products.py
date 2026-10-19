@@ -7,21 +7,21 @@ from .codec import digest
 from .validate import instant
 
 def exposure(records, cutoff, *, material, classification, period, unit):
-    rows = [r for r in as_of(records, cutoff)['rows'] if r['material'] == material
-            and r['classification'] == classification and r['period'] == period and r.get('projectedStatus') != 'superseded']
+    rows = [r for r in as_of(records, cutoff)['rows'] if r.get('material') == material
+            and r.get('classification') == classification and r.get('period') == period and r.get('projectedStatus') != 'superseded']
     totals, unresolved = {}, []
     for row in rows:
         if row['unit'] != unit:
             raise ValueError('incompatible-unit')
+        if row.get('suppressed') or row.get('region') is None:
+            unresolved.append(row['id'])
+            continue
         value = row['value']
         if type(value) is not str:
             raise ValueError('exact-decimal-string-required')
         amount = Fraction(value)
         if amount < 0:
             raise ValueError('negative-trade-value')
-        if row.get('suppressed') or row.get('region') is None:
-            unresolved.append(row['id'])
-            continue
         totals[row['region']] = totals.get(row['region'], Fraction(0)) + amount
     total = sum(totals.values(), Fraction(0))
     return {'schema': 'wls.material-exposure.v1', 'material': material,

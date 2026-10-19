@@ -28,8 +28,8 @@ from the WLS TypeScript typecheck; the entire upstream Ledger application was no
 
 ## Measured rendering limit
 
-The short 1440×900 Linux software-Vulkan walkthrough recorded 112 frame intervals:
-p50 **41.625 ms**, p95 **134.586 ms**, maximum **487.434 ms**. These include transitions
+The short 1440×900 Linux software-Vulkan walkthrough recorded 224 frame intervals:
+p50 **79.702 ms**, p95 **283.970 ms**, maximum **1118.452 ms**. These include transitions
 in a short smoke run, not a steady-state or endurance benchmark. They do not satisfy or
 qualify the proposed native performance targets. No physical GPU, diagnostic laptop,
 thermal test, Windows/macOS, browser/WASM or screen-reader qualification was performed.
@@ -95,3 +95,30 @@ Genuine captures are technical fixtures, not owner rights decisions. Imagery mod
 weights, genuine image pairs and adjudicated labels are still missing; the source
 family integrations, product dossiers, retrieval service and full release matrix
 remain unfinished. Nothing was deployed publicly.
+
+## 19 October continuation
+
+OS flock ownership and explicit recovery now have actual process-death, live-owner
+refusal and corrupt readback tests. DAF acquisition retains page/attempt outcomes,
+partial progress and cancellation. NCP cancellation has a cooperative startup
+handshake and sealed refusal; refused-result reopening checks the native seal.
+Current access fences cover projection, evidence, analysis, cached artifacts and
+retrieval retries; cached client evidence is cleared on observed denial. This does
+not claim secure erasure of previously delivered bytes.
+
+Genuine ECCC surface-weather and StatCan metadata/series captures supplement the
+existing fixtures. Ontario 511 uses a clearly marked documentation sample; live
+key/access and route qualification remain absent. CanadaBuys failures remain gaps.
+
+Petgraph now downloads/builds/tests under the locked workspace; the earlier proxy
+blocker is resolved. The D1 read service executes lexical/exact document retrieval
+through the resource-bounded Rust kernel over a verified native Ledger closure. It
+requires admitted registries and explicit host identity. The negotiated wire has
+53 shared Rust/Python/TypeScript cases. This is not full domain graph/AST/model
+retrieval, durable result publication or a genuine adjudicated benefit benchmark.
+See `docs/data-system/implementation-status.md` for the exact supported profile.
+
+The current run records 243 Python tests, 137 Node tests, workspace Rust tests,
+TypeScript checks and all worker/map/native builds. Source-only reproduction and
+CPU native smoke are separate receipts. All release limitations above remain;
+no public deployment or outbound business action occurred.

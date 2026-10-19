@@ -5,11 +5,14 @@ import {openLedger} from '../adapters/persistent-ledger.mjs';
 import {parseStrict} from '../contracts/codec.ts';
 import {recordedReader} from '../services/query-api/recorded.mjs';
 import {createServer} from '../services/query-api/server.mjs';
+import {attachRetrieval} from '../services/query-api/retrieval.mjs';
+import {kernelBinding} from '../services/query-api/retrieval-kernel.mjs';
 import {createMapServer} from '../services/map-browser-bff/server.mjs';
-if(process.argv.length!==4)throw Error('Usage: node tools/run_recorded.mjs LEDGER_ROOT PINNED_PROJECTION_REFS_JSON');
+if(![4,5].includes(process.argv.length))throw Error('Usage: node tools/run_recorded.mjs LEDGER_ROOT PINNED_PROJECTION_REFS_JSON [RETRIEVAL_BINDINGS_JSON]');
 const manifestBytes=await readFile(process.argv[3]);if(manifestBytes.length>16384)throw Error('projection-manifest-limit');
 const projectionRefs=parseStrict(manifestBytes.toString('utf8'));
 const ledger=await openLedger(process.argv[2]),reader=recordedReader(ledger,{projectionRefs});
+if(process.argv[4]){const bytes=await readFile(process.argv[4]);if(bytes.length>4096)throw Error('retrieval-binding-budget');const bindings=parseStrict(bytes.toString('utf8'));if(Object.keys(bindings).sort().join(',')!=='ontologyRef,principalRef,roleRegistryRef')throw Error('retrieval-binding-fields');attachRetrieval(reader,{...bindings,kernel:kernelBinding()});}
 const native=createServer(reader),web=createMapServer(reader,{storageRoot:resolve(process.argv[2],'ui-state'),initialCutoff:new Date().toISOString().replace(/\.\d{3}Z$/,'Z')});
 try{
  await new Promise((r,j)=>{native.once('error',j);native.listen(8173,'127.0.0.1',r);});

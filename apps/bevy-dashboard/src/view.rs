@@ -54,6 +54,10 @@ impl Investigation {
                 self.error = None;
             }
             Err(e) => {
+                if e == "rights_blocked" {
+                    self.projection = None;
+                    self.selected_id = None;
+                }
                 self.error = Some(e);
             } // Preserve last valid pinned view with visible failure.
         }
@@ -101,7 +105,7 @@ impl Investigation {
     }
 }
 pub fn text<'a>(v: &'a Value, key: &str) -> &'a str {
-    v[key].as_str().unwrap_or("unknown")
+    v[key].as_str().or_else(||if key=="title"{v["summary"].as_str()}else{None}).unwrap_or("unknown")
 }
 pub fn validate_projection(v: Value) -> Result<Value, String> {
     let recorded = v["schemaId"] == "wls.ProjectionEnvelope.v2"
@@ -234,6 +238,9 @@ pub fn fetch(product: &str, cutoff: &str) -> Result<Value, String> {
         return Err("header_size_limit".into());
     }
     let head = std::str::from_utf8(&raw[..split]).map_err(|_| "invalid_http")?;
+    if head.starts_with("HTTP/1.1 403 ") || head.starts_with("HTTP/1.0 403 ") {
+        return Err("rights_blocked".into());
+    }
     if !head.starts_with("HTTP/1.1 200 ") && !head.starts_with("HTTP/1.0 200 ") {
         return Err("fixture_query_refused".into());
     }
@@ -328,6 +335,16 @@ mod tests {
         b["projection"].clone()
     }
     #[test]
+    fn rights_denial_removes_previously_visible_evidence() {
+        let mut s = Investigation {
+            projection: Some(fixture()),
+            selected_id: Some("restricted".into()),
+            ..Default::default()
+        };
+        s.accept(0, Err("rights_blocked".into()));
+        assert!(s.projection.is_none() && s.selected_id.is_none());
+    }
+    #[test]
     fn obsolete_response_cannot_swap_panels() {
         let mut s = Investigation {
             generation: 2,
@@ -379,16 +396,29 @@ mod tests {
         assert!(require_same_vertical_frame("NAVD88", "NAVD88").is_ok());
     }
     #[test]
-    fn recorded_support_uses_byte_spans_and_missing_coordinates_stay_missing(){
-        let mut v=fixture();
-        v["schemaId"]=serde_json::json!("wls.ProjectionEnvelope.v2");v["schemaVersion"]=serde_json::json!("2.0.0");
-        v["dataMode"]=serde_json::json!("recorded");v["canonicalAdmission"]=serde_json::json!(true);
-        v["admissionRef"]=serde_json::json!("fixture:admitted-document");v["executionRef"]=serde_json::json!("fixture:ncp-occurrence");v["inputCutoff"]=v["cutoff"].clone();
-        for row in v["rows"].as_array_mut().unwrap(){
-            row["latitude"]=Value::Null;row["longitude"]=Value::Null;row["admissionRef"]=serde_json::json!("fixture:row-document");row["qualificationRef"]=serde_json::json!("fixture:review");
-            for support in row["assertion"]["support"].as_array_mut().unwrap(){let n=support["exactText"].as_str().unwrap().len();support["byteStart"]=serde_json::json!(12);support["byteEnd"]=serde_json::json!(12+n);support["artifactDigest"]=support["digest"].clone();}
+    fn recorded_support_uses_byte_spans_and_missing_coordinates_stay_missing() {
+        let mut v = fixture();
+        v["schemaId"] = serde_json::json!("wls.ProjectionEnvelope.v2");
+        v["schemaVersion"] = serde_json::json!("2.0.0");
+        v["dataMode"] = serde_json::json!("recorded");
+        v["canonicalAdmission"] = serde_json::json!(true);
+        v["admissionRef"] = serde_json::json!("fixture:admitted-document");
+        v["executionRef"] = serde_json::json!("fixture:ncp-occurrence");
+        v["inputCutoff"] = v["cutoff"].clone();
+        for row in v["rows"].as_array_mut().unwrap() {
+            row["latitude"] = Value::Null;
+            row["longitude"] = Value::Null;
+            row["admissionRef"] = serde_json::json!("fixture:row-document");
+            row["qualificationRef"] = serde_json::json!("fixture:review");
+            for support in row["assertion"]["support"].as_array_mut().unwrap() {
+                let n = support["exactText"].as_str().unwrap().len();
+                support["byteStart"] = serde_json::json!(12);
+                support["byteEnd"] = serde_json::json!(12 + n);
+                support["artifactDigest"] = support["digest"].clone();
+            }
         }
         assert!(validate_projection(v.clone()).is_ok());
-        v["rows"][0]["assertion"]["support"][0]["byteEnd"]=serde_json::json!(0);assert!(validate_projection(v).is_err());
+        v["rows"][0]["assertion"]["support"][0]["byteEnd"] = serde_json::json!(0);
+        assert!(validate_projection(v).is_err());
     }
 }

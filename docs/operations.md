@@ -97,3 +97,24 @@ is environment-dependent; recent package/source calls have timed out at the prox
 The optional D1 SciPy reference runs only through its registered NCP operation.
 It has no retrieval activation grant or demonstrated benefit. The Petgraph crate
 is outside the qualified Cargo workspace until dependencies and tests qualify.
+
+## Verified crash recovery and D1 read profile
+
+Linux ownership now uses util-linux flock as actual exclusion, with diagnostic
+owner metadata. Explicit offline recovery uses
+`node tools/recover_ledger.mjs LEDGER_ROOT RECOVERY_DECISION_JSON`; the decision
+contains exactly `actor` and `reason`. It refuses live owners and verifies every
+native row/artifact before replacing a dead owner. A recovery receipt is apparatus
+audit, not an assertion or a source-rights grant. Corrupt evidence leaves the old
+owner intact and refuses reopen. Tests kill a real owner process, not just a mock.
+
+Run `PATH="$HOME/.cargo/bin:$PATH" .venv/bin/python tools/build_retrieval.py` before
+using the retrieval integration tests or launching its read profile. The optional
+fourth launcher argument is a JSON object with `principalRef`, `ontologyRef` and
+`roleRegistryRef`; the latter references must already be admitted native documents.
+Without explicit bindings the retrieval service remains unavailable. The existing
+8173 Host/Origin guard remains effective. `POST /v1/retrieval` is a bounded read
+operation, not a collection, analysis execution or admission capability.
+`GET /v1/retrieval-artifact?id=...` rechecks current access. D1 result artifacts are
+bounded process-local projections; restart makes them unavailable. Saving a durable
+retrieval result remains separate unfinished work, not a silent recomputation.

@@ -9,7 +9,7 @@ OPERATIONS=('wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procureme
             'wls.temporal-features.v1','bench.evaluate.v1','bench.verify-replay.v1','cbsr.affine-exact.v1',
             'wls.geo.inspect-source.v1','wls.geo.read-features.v1','wls.geo.distance.v1','wls.geo.read-raster-window.v1','wls.spectral-reference.v1')
 
-def register(host):
+def register(host, *, cancelled=None):
     from ciw.operations.registry import Operation, OperationRegistry
     from ciw.operations.schemas import register_payload_validator
     from ciw.adapters.protocol import AdapterRefusal
@@ -18,7 +18,7 @@ def register(host):
         def execute(run, parameters, op=name):
             if set(parameters)-{'payload','channel','interval_s'}:raise AdapterRefusal('invalid_parameters','Unknown worker parameters')
             if run['metadata'].get('wlsInputDigest')!=digest(parameters['payload']):raise AdapterRefusal('input_binding','Operation payload differs from retained recording input')
-            result=host.execute(op,{'operation':op,'payload':parameters['payload']})
+            result=host.execute(op,{'operation':op,'payload':parameters['payload']},cancelled)
             if result['status']!='completed':
                 raise AdapterRefusal('worker_'+result['status'],'Bounded worker did not complete')
             return {'worker':result,'nativeOutput':result['output'],'inputEvidenceId':run['evidence_id'],
@@ -44,7 +44,11 @@ def execute(registry,run,selection,operation,payload):
 
 def reopen(execution,result):
     from ciw.operations.runner import check_seal
-    check_seal(execution);check_seal(result)
+    check_seal(execution)
+    if result is None:
+        if execution.get('status')!='refused' or execution.get('result_id') is not None:raise ValueError('execution-result-binding')
+        return None
+    check_seal(result)
     if execution['result_id']!=result['result_id'] or execution['execution_id']!=result['execution_id']:
         raise ValueError('execution-result-binding')
     return deepcopy(result)

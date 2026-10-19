@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wls.retrieval-request.v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "wls.retrieval-request.v1"
+    },
+    "contract_profile_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "intent": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "typed_plan"
+            },
+            "ast_profile_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "node_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "kind": {
+                    "enum": [
+                      "ResolveEntity",
+                      "Filter",
+                      "Lexical",
+                      "Semantic",
+                      "Expand",
+                      "TemporalJoin",
+                      "SpatialFilter",
+                      "Aggregate",
+                      "Fuse",
+                      "SelectEvidence",
+                      "AssemblePacket"
+                    ]
+                  },
+                  "input_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "maxItems": 16
+                  },
+                  "arguments_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "required": [
+                  "node_id",
+                  "kind",
+                  "input_refs",
+                  "arguments_ref"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 16
+            }
+          },
+          "required": [
+            "type",
+            "ast_profile_ref",
+            "nodes"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "entity_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "maxItems": 32
+    },
+    "relation_type_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "maxItems": 32
+    },
+    "temporal_scope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "system-available-as-of",
+                "current-retained"
+              ]
+            },
+            "system_cutoff": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 20
+            }
+          },
+          "required": [
+            "mode",
+            "system_cutoff"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "valid-at-system-as-of"
+            },
+            "system_cutoff": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 20
+            },
+            "effective_at": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 20
+            }
+          },
+          "required": [
+            "mode",
+            "system_cutoff",
+            "effective_at"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "spatial_scope": {
+      "type": "object",
+      "properties": {
+        "predicate_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "geometry_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "crs_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "datum_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "axis_order_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "units_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "transformation_profile_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "predicate_ref",
+        "geometry_ref",
+        "crs_ref",
+        "datum_ref",
+        "axis_order_ref",
+        "units_ref",
+        "transformation_profile_ref"
+      ],
+      "additionalProperties": false
+    },
+    "requested_scope": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "enum": [
+            "materials",
+            "corridor",
+            "procurement"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "action": {
+          "enum": [
+            "access",
+            "retention",
+            "transformation",
+            "internal-display",
+            "redistribution",
+            "commercial-use"
+          ]
+        }
+      },
+      "required": [
+        "product",
+        "purpose",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot_requirement": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "exact"
+            },
+            "semantic_snapshot_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "index_generation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "type",
+            "semantic_snapshot_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "resolve"
+            },
+            "index_generation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "data_mode": {
+      "enum": [
+        "admitted",
+        "synthetic",
+        "preview"
+      ]
+    },
+    "output_kind": {
+      "enum": [
+        "evidence_packet",
+        "structured_result",
+        "graph_view",
+        "explanation"
+      ]
+    },
+    "budget_profile_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "analytical_operation_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "maxItems": 16
+    },
+    "branch_policy_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "model_profile_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "page_request": {
+      "type": "object",
+      "properties": {
+        "continuation_token": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "continuation_token"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "contract_profile_ref",
+    "request_id",
+    "intent",
+    "entity_refs",
+    "relation_type_refs",
+    "temporal_scope",
+    "requested_scope",
+    "snapshot_requirement",
+    "data_mode",
+    "output_kind",
+    "budget_profile_ref",
+    "analytical_operation_refs",
+    "branch_policy_ref"
+  ],
+  "additionalProperties": false
+}

@@ -13,16 +13,25 @@ export function pipelineCall(request,{signal,timeoutMs=20000}={}){
  if(!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>60000)throw Error('PIPELINE_TIME_LIMIT');
  return new Promise((resolve,reject)=>{
   const child=spawn(root+'/.venv/bin/python',['-m','wls.pipeline_worker'],{cwd:root,env:{PATH:process.env.PATH,PYTHONPATH:root+'/python',PYTHONHASHSEED:'0'},stdio:['pipe','pipe','pipe'],detached:true});
-  let output=[],size=0,diagnostic=0,failure=null;
+  let output=[],size=0,diagnostic=0,failure=null,requestedStop=null,grace=null,ready=false,stopSent=false,handshake='';
   const stop=reason=>{failure??=reason;try{process.kill(-child.pid,'SIGKILL');}catch{}};
-  const abort=()=>stop('PIPELINE_CANCELLED');
-  const timer=setTimeout(()=>stop('PIPELINE_TIME_LIMIT'),timeoutMs);
+  const sendStop=()=>{if(ready&&requestedStop&&!stopSent){stopSent=true;try{child.kill('SIGTERM');}catch{}}};
+  const cooperative=reason=>{
+   if(requestedStop)return;requestedStop=reason;
+   if(request.action!=='analyze')return stop(reason);
+   // Keep the native runner alive long enough to seal the cancelled outcome.
+   // SIGTERM is handled by its process; its bounded host kills the worker group.
+   sendStop();
+   grace=setTimeout(()=>stop(reason+'_UNSEALED'),3000);
+  };
+  const abort=()=>cooperative('PIPELINE_CANCELLED');
+  const timer=setTimeout(()=>cooperative('PIPELINE_TIME_LIMIT'),timeoutMs);
   signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
   child.stdout.on('data',b=>{size+=b.length;if(size>1048576)stop('PIPELINE_OUTPUT_LIMIT');else output.push(b);});
-  child.stderr.on('data',b=>{diagnostic+=b.length;if(diagnostic>65536)stop('PIPELINE_DIAGNOSTIC_LIMIT');});
+  child.stderr.on('data',b=>{if(!ready){handshake=(handshake+b.toString('utf8')).slice(0,256);if(handshake.includes('WLS_PIPELINE_READY\n')){ready=true;sendStop();}}diagnostic+=b.length;if(diagnostic>65536)stop('PIPELINE_DIAGNOSTIC_LIMIT');});
   child.on('error',()=>{failure='PIPELINE_START_FAILED';});
-  child.on('close',code=>{clearTimeout(timer);signal?.removeEventListener('abort',abort);
-   if(failure||code!==0)return reject(Error(failure??'PIPELINE_FAILED'));
+  child.on('close',code=>{clearTimeout(timer);clearTimeout(grace);signal?.removeEventListener('abort',abort);
+   if(failure||code!==0)return reject(Error(failure??(requestedStop?requestedStop+'_UNSEALED':'PIPELINE_FAILED')));
    try{resolve(parseStrict(Buffer.concat(output).toString('utf8')));}catch{reject(Error('PIPELINE_INVALID_OUTPUT'));}
   });
   child.stdin.on('error',()=>{});child.stdin.end(raw);
@@ -90,13 +99,13 @@ export async function analyzeRetained(ledger,{inputRefs,product,operation,parame
  const at=now(),bytes=Buffer.from(JSON.stringify(occurrence)),id='wls:ncp:'+occurrence.execution.execution_id;
  const saved=await retainDocument(ledger,{id,kind:'wls:ncp-occurrence',bytes,metadata:{inputRefs,cutoff,product,operation,nativeExecutionId:occurrence.execution.execution_id,nativeResultId:occurrence.result?.result_id??null},
   publishedAt:at,capturedAt:at,availableAt:at,authority,rightsDecision:'PERMITTED',conditions});
- return {...saved,status:occurrence.execution.status,occurrence};
+ return {...saved,status:occurrence.execution.status,disposition:occurrence.disposition??occurrence.execution.status,occurrence};
 }
 export async function reopenRetained(ledger,id){
  const retained=await ledger.read(id);
  if(retained.row.predicate!=='wls:ncp-occurrence')throw Error('NOT_NCP_OCCURRENCE');
  const occurrence=parseStrict(retained.bytes.toString('utf8'));
- if(!occurrence.result)return {status:'refused',execution:occurrence.execution,result:null};
+ if(!occurrence.result){await pipelineCall({action:'reopen',execution:occurrence.execution,result:null});return {status:occurrence.execution.status,execution:occurrence.execution,result:null};}
  const result=await pipelineCall({action:'reopen',execution:occurrence.execution,result:occurrence.result});
  return {status:occurrence.execution.status,execution:occurrence.execution,result};
 }

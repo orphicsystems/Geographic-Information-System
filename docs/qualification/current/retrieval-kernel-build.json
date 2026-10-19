@@ -1,0 +1,51 @@
+{
+  "schema": "wls.retrieval-kernel-build.v1",
+  "binarySha256": "a7150bc2e494deae858754e976d11190fd64f42ee20e340fc9633fc418adaef2",
+  "files": [
+    {
+      "path": "services/retrieval-engine/src/lib.rs",
+      "sha256": "6be6d6b27d958b3dd0a31626070f82cfb47dec6afaf0de13c23ab2d493087b85"
+    },
+    {
+      "path": "services/retrieval-engine/src/main.rs",
+      "sha256": "ee04ead65fc5bbc70b9765f7f58e2b80021974b6b663171270be4ec0b1285757"
+    },
+    {
+      "path": "services/retrieval-engine/src/ranking.rs",
+      "sha256": "d9147a35449e9064cd90165ea8238f92eabac9fe8dec1abfc424746405c0025c"
+    },
+    {
+      "path": "services/retrieval-engine/src/wire.rs",
+      "sha256": "b112746d9d4834d9fe970e8b0b2f5a9f3793f2940b2977c45824ea99bf9ac851"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/codec.rs",
+      "sha256": "aadf7f8f36a9e7241188cba4c4c6319cc539e5fc49f58afef498398757c4c840"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/map_contract.rs",
+      "sha256": "784c1c281d78218fa6fea47dc942d8fa7c5fc34b67ddd192f14781822d72f255"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "9d2ecd4c9a77f2924f42192eb55d1ade92eee7acf138311c2ed66217fd5d637f"
+    },
+    {
+      "path": "contracts/retrieval/conformance.json",
+      "sha256": "3b9d3bb71ffc842f223a837e2f25d0e960e30a873d4731595f0dddcc4f2099fe"
+    },
+    {
+      "path": "contracts/retrieval/unicode-profile.json",
+      "sha256": "8234c22fb88f530257dd64b0c069fa84806334feb3017c46c5722e59bab5ea2b"
+    },
+    {
+      "path": "contracts/retrieval/wls.retrieval-request.v1.json",
+      "sha256": "16412e71a4b07a4e495e3e076e4d2e7cc4996ed4bbc1e84e2a71e5af0a2cad75"
+    },
+    {
+      "path": "contracts/retrieval/wls.retrieval-result.v1.json",
+      "sha256": "5be2ae6fe8d23c10dfc340f1a28f47e9f220365a2d512280191c3df161a108b6"
+    }
+  ],
+  "scope": "CPU kernel; immutable authorized snapshot required; no source/admission authority"
+}

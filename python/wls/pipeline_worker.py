@@ -4,6 +4,10 @@ No credentials, arbitrary commands, import paths or fetch URLs are accepted.
 Canonical admission belongs to the caller's native Ledger integration.
 """
 import json
+import signal
+from threading import Event
+CANCELLED=Event()
+signal.signal(signal.SIGTERM,lambda *_:CANCELLED.set())
 from pathlib import Path
 import sys
 from .codec import native_loads
@@ -21,10 +25,11 @@ def invoke(request):
         if operation not in ('wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1','wls.temporal-features.v1'):raise ValueError('unsupported-domain-operation')
         payload=request['payload']
         if not request['inputRefs']:raise ValueError('admitted-input-refs-required')
-        registry=bind_ncp()
+        registry=bind_ncp(cancelled=CANCELLED)
         run=domain_recording(payload,request['inputRefs'],mode='recorded')
         execution,result=execute(registry,run,{'revision':0,'channel':'event','interval_s':[0,1]},operation,payload)
-        return {'schema':'wls.ncp-domain-occurrence.v1','recording':run,'execution':execution,'result':result}
+        return {'schema':'wls.ncp-domain-occurrence.v1','recording':run,'execution':execution,'result':result,
+                'disposition':{'worker_cancelled':'cancelled','worker_time-limited':'time-limited','worker_failed':'failed'}.get(execution.get('refusal',{}).get('code'),execution['status'])}
     if action=='reopen':
         from .runtime import bind_ncp
         bind_ncp() # Install native schema validators, without running an operation.
@@ -33,6 +38,7 @@ def invoke(request):
     raise ValueError('unsupported-pipeline-action')
 
 if __name__=='__main__':
+    sys.stderr.write('WLS_PIPELINE_READY\n');sys.stderr.flush()
     raw=sys.stdin.buffer.read(1048577)
     if len(raw)>1048576:raise ValueError('pipeline-input-limit')
     result=invoke(native_loads(raw.decode('utf-8')))

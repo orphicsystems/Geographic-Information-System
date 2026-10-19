@@ -85,3 +85,10 @@ def test_material_revision_does_not_double_count_and_direction_correction_retire
     original=base(routeNodes=['bridge'],direction='east',modes=['road'],effectiveFrom=T0)
     changed={**original,'id':'corrected','availableAt':T2,'supersedes':'r1','direction':'west'}
     assert corridor([original,changed],T2,route_nodes=['bridge'],direction='east',mode='road',dispatch_at=T2)['applicableRefs']==[]
+
+
+def test_suppressed_missing_value_is_unknown_not_parse_failure_or_zero():
+    common=dict(material='PE',classification='HS2022:3901',period='2025',unit='CAD')
+    rows=[base('available',value='10',region='CA',**common),base('suppressed',value=None,suppressed=True,region='US',**common)]
+    result=exposure(rows,T1,**common)
+    assert result['coverage']=='partial' and result['observedTotal']=='10' and result['unresolved']==['suppressed']

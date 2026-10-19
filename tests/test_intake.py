@@ -34,3 +34,33 @@ def test_unknown_rights_never_calls_source(tmp_path):
     profile=rights();profile['gates']['access']={ 'state':'unknown' }
     with pytest.raises(ValueError,match='rights-blocked'):
         acquire(tmp_path,source(),source_binding('fixture:source',forbidden),profile,product='corridor',requested_at=T,plan_id='fixture:plan')
+
+
+def test_partial_pagination_restart_and_cancellation_are_durable(tmp_path):
+    import json,threading
+    from wls.intake import acquire_pages
+    from daf.catalog.checkpoint import CheckpointStore
+    calls=[]
+    def initial(since):
+        calls.append(since);yield ('page:1','first page')
+        raise TimeoutError('https://source.invalid/?secret=never-retain-in-diagnostics')
+    a=acquire_pages(tmp_path,source(),initial,rights(),product='corridor',requested_at=T,plan_id='fixture:paged')
+    assert a['disposition']=='partial' and a['pages'][0]['nativeOutcome']=='acquired'
+    assert CheckpointStore(tmp_path/'checkpoints').get('fixture:paged').position=='page:1'
+    def resume(since):
+        calls.append(since);yield ('page:2','second page')
+    b=acquire_pages(tmp_path,source(),resume,rights(),product='corridor',requested_at=T,plan_id='fixture:paged')
+    assert b['disposition']=='complete' and calls==[None,'page:1']
+    cancelled=threading.Event();cancelled.set()
+    c=acquire_pages(tmp_path,source(),lambda _:(_ for _ in ()).throw(AssertionError('must not fetch')),rights(),product='corridor',requested_at=T,plan_id='fixture:paged',cancelled=cancelled)
+    assert c['disposition']=='cancelled'
+    assert CheckpointStore(tmp_path/'checkpoints').get('fixture:paged').position=='page:2'
+    receipts=[json.loads(p.read_text()) for p in (tmp_path/'attempts').glob('*.json')]
+    assert len({r['attempt_ref'] for r in receipts if r['phase']=='started'})==5
+    assert all('never-retain' not in json.dumps(r) for r in receipts)
+    assert a['acquisitionAttemptRef']!=b['acquisitionAttemptRef']
+
+
+def test_plan_id_cannot_escape_checkpoint_root(tmp_path):
+    with pytest.raises(ValueError,match='plan-id'):
+        acquire(tmp_path,source(),source_binding('fixture:source',lambda _:[]),rights(),product='corridor',requested_at=T,plan_id='../escape')

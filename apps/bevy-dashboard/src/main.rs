@@ -16,6 +16,7 @@ struct Controls {
     science_selected: usize,
     explicit_cutoff: String,
     pending_restore: bool,
+    map_status:String,
 }
 impl Default for Controls {
     fn default() -> Self {
@@ -32,6 +33,7 @@ impl Default for Controls {
             science_selected: 0,
             explicit_cutoff: std::env::var("WLS_VIEW_CUTOFF").unwrap_or_default(),
             pending_restore: false,
+            map_status:"disabled".into(),
         }
     }
 }
@@ -84,7 +86,9 @@ fn poll_map(
             selected_id: state.selected_id.clone(),
         });
     }
-    if let Some(Ok(response)) = link.poll() {
+    if !link.enabled(){controls.map_status="disabled".into();return;}
+    let response=match link.poll(){Some(Ok(v))=>{controls.map_status="connected".into();v},Some(Err(e))=>{controls.map_status=e.clone();if e=="map_link_access_revoked"{state.projection=None;state.selected_id=None;state.error=Some("rights_blocked".into());}return},None=>return};
+    {
         let remote = &response["state"];
         let incoming = remote["generation"].as_u64().unwrap_or(0);
         if incoming <= *generation {
@@ -213,7 +217,7 @@ fn ui(
     egui::TopBottomPanel::top("persistent_investigation").show(ctx,|ui|{ui.horizontal(|ui|{
         if ui.button("Save investigation to file").clicked(){match state.saved(){Ok(view)=>{if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Save(view)){state.error=Some(error);}},Err(error)=>state.error=Some(error)}}
         if ui.button("Open saved investigation").clicked(){if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Load){state.error=Some(error);}}
-        ui.small("Saved references reopen through the retained projection service; no analysis rerun.");
+        ui.small("Saved references reopen through the retained projection service; no analysis rerun.");ui.small(format!("Map link: {}",controls.map_status));
     });});
     draw(ctx, &mut state, &mut controls, &bridge);
     Ok(())
@@ -294,7 +298,7 @@ fn draw(
         ui.label("A source received before a cutoff can still be excluded if it was not usable. This slider never claims what the world knew.");
         ui.horizontal(|ui|{ui.label("Explicit UTC view cutoff");ui.text_edit_singleline(&mut controls.explicit_cutoff);if ui.button("Load cutoff").clicked(){request=true;}});
         if state.loading {ui.horizontal(|ui|{ui.spinner();ui.label("Loading requested revision; panels retain the previous pinned revision.");});}
-        if let Some(error)=&state.error {ui.colored_label(egui::Color32::LIGHT_RED,format!("UNAVAILABLE / {error} · Last valid view retained; explicit refresh required."));}
+        if let Some(error)=&state.error {ui.colored_label(egui::Color32::LIGHT_RED,format!("UNAVAILABLE / {error} · {}",if state.projection.is_some(){"Last valid view retained; explicit refresh required."}else{"Evidence unavailable."}));}
         if let Some(p)=&state.projection {ui.small(format!("Shown cutoff: {}  |  {}  |  {}",text(p,"cutoff"),text(p,"releaseRef"),text(p,"id")));}
     });
     let projection = state.projection.clone();

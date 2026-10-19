@@ -5,7 +5,7 @@ fn keys<'a>(v:&'a Value,names:&[&str])->Result<&'a serde_json::Map<String,Value>
  let o=v.as_object().ok_or("map object")?;if o.len()!=names.len()||names.iter().any(|n|!o.contains_key(*n)){return Err("map fields".into());}Ok(o)
 }
 fn text(v:&Value)->Result<&str,String>{let s=v.as_str().ok_or("map text")?;if s.trim().is_empty()||s.len()>256{return Err("map text limit".into());}Ok(s)}
-fn valid_time(t:&str)->bool{
+pub fn valid_time(t:&str)->bool{
  if t.len()!=20{return false;}let b=t.as_bytes();
  if b[4]!=b'-'||b[7]!=b'-'||b[10]!=b'T'||b[13]!=b':'||b[16]!=b':'||b[19]!=b'Z'{return false;}
  for (i,c) in b.iter().enumerate(){if ![4,7,10,13,16,19].contains(&i)&&!c.is_ascii_digit(){return false;}}

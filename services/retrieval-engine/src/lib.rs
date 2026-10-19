@@ -204,11 +204,11 @@ impl SnapshotGraph {
                 };
                 let mut matches = vec![];
                 for e in self.graph.edges_directed(self.indices[current], direction) {
-                    scanned += 1;
-                    if scanned > 25000 {
+                    if scanned >= 25000 {
                         status = "partial";
                         break 'work;
                     }
+                    scanned += 1;
                     if e.weight().relation_type == rule.relation_type {
                         let target = if rule.reverse { e.source() } else { e.target() };
                         matches.push((
@@ -231,11 +231,12 @@ impl SnapshotGraph {
                 if path.records.contains(&r) {
                     continue;
                 } // simple witnesses; domain cycles remain valid graph data
-                let fresh = visited.insert((r.clone(), state));
-                if visited.len() > 5000 {
+                let key = (r.clone(), state);
+                if !visited.contains(&key) && visited.len() >= 5000 {
                     status = "partial";
                     break 'work;
                 }
+                let fresh = visited.insert(key);
                 // Preserve up to three alternate simple witnesses at each state.
                 let key = (r.clone(), state);
                 let queued = queued_counts.entry(key).or_insert(0);
@@ -358,3 +359,11 @@ mod tests {
         assert_eq!(result.witnesses.len(), 50);
     }
 }
+
+#[path = "../../../apps/bevy-dashboard/src/codec.rs"]
+pub mod codec;
+pub mod ranking;
+
+#[path = "../../../apps/bevy-dashboard/src/map_contract.rs"]
+pub mod map_contract;
+pub mod wire;

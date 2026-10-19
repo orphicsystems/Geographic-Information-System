@@ -91,3 +91,17 @@ def test_recompiler_native_nonacceptance_survives_wrapper(case,expected):
     result=host().execute('cbsr.affine-exact.v1',{'operation':'cbsr.affine-exact.v1','payload':p})
     assert result['status']=='completed' and result['output']['status']==expected
     assert result['output']['candidate']['estimate']==[62.,41.]
+
+
+def test_cancelled_native_occurrence_is_sealed_and_distinct():
+    from wls.runtime import host
+    from wls.ncp import register,domain_recording,execute
+    from ciw.operations.runner import check_seal
+    cancelled=threading.Event();cancelled.set()
+    registry=register(host(),cancelled=cancelled)
+    p={'records':[],'cutoff':'2026-10-18T12:00:00Z'}
+    run=domain_recording(p,['fixture:input'],mode='synthetic-main')
+    a,none=execute(registry,run,{'revision':0,'channel':'event','interval_s':[0,1]},'wls.procurement-revisions.v1',p)
+    check_seal(a);assert none is None and a['refusal']['code']=='worker_cancelled'
+    b,none=execute(registry,run,{'revision':0,'channel':'event','interval_s':[0,1]},'wls.procurement-revisions.v1',p)
+    assert a['execution_id']!=b['execution_id']

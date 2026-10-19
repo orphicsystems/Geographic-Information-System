@@ -19,7 +19,7 @@ with (ROOT/'docs/qualification/current/clean-checkout.log').open('w') as log:
   rows.append({'command':command,'exitCode':result.returncode,'elapsedSeconds':time.monotonic()-started})
   print(command[-1],result.returncode,flush=True)
   if result.returncode:break
-receipt={'schema':'wls.clean-checkout-check.v1','sourceRevision':json.loads((ROOT/'docs/qualification/source-manifest.json').read_text())['revision'],'checks':rows,'passed':len(rows)==len(commands) and all(r['exitCode']==0 for r in rows),
+receipt={'schema':'wls.clean-checkout-check.v1','sourceRevision':json.loads((DEST/'docs/qualification/source-manifest.json').read_text())['revision'],'checks':rows,'passed':len(rows)==len(commands) and all(r['exitCode']==0 for r in rows),
  'cacheAssumptions':['Preprovisioned hashed Linux/Python3.12 wheelhouse','npm package cache','Cargo source/build cache'],
  'scope':'Source-only offline checkout on this Linux host; not a portable package or hosted runner qualification.'}
 (ROOT/'docs/qualification/current/clean-checkout.json').write_text(json.dumps(receipt,indent=2)+'\n')

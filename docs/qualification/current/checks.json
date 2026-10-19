@@ -11,7 +11,17 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.21466692600370152
+      "elapsedSeconds": 0.4223599310062127
+    },
+    {
+      "check": "retrieval-build",
+      "command": [
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/.venv/bin/python",
+        "tools/build_retrieval.py"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 2.397189281997271
     },
     {
       "check": "map-build",
@@ -21,7 +31,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.36511128400161397
+      "elapsedSeconds": 0.5703359320032177
     },
     {
       "check": "python",
@@ -34,7 +44,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 11.77925371099991
+      "elapsedSeconds": 26.94866806200298
     },
     {
       "check": "node",
@@ -44,7 +54,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 11.37946608299535
+      "elapsedSeconds": 31.079338626004755
     },
     {
       "check": "typecheck",
@@ -55,7 +65,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 1.9443838439983665
+      "elapsedSeconds": 3.672585626001819
     },
     {
       "check": "rust",
@@ -68,7 +78,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 3.5059424709979794
+      "elapsedSeconds": 12.74250735300302
     },
     {
       "check": "native-build",
@@ -84,7 +94,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.36731882100139046
+      "elapsedSeconds": 0.4705252909916453
     }
   ],
   "scope": "CPU offline tests and build; no genuine-source, inference, hosted CI or physical GPU qualification"

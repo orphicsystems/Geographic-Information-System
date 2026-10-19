@@ -1,0 +1,19 @@
+/** Current policy fence, deliberately separate from historical content identity. */
+import {digest,parseStrict} from '../../contracts/codec.ts';
+import {parseTime} from '../query-api/query.mjs';
+const actions=['retention','transformation','internal-display'];
+export async function policyEpoch(ledger){
+ const policies=(await ledger.list()).filter(r=>['wls:rights-qualification','wls:rights-revocation','wls:source-terms'].includes(r.kind));
+ return digest(policies.sort((a,b)=>a.id.localeCompare(b.id)).map(r=>({id:r.id,kind:r.kind,admittedAt:r.admittedAt})));
+}
+export async function checkServing(ledger,epoch,rows,product){
+ if(await policyEpoch(ledger)!==epoch)throw Error('CURRENT_ACCESS_FENCE');
+ const bindings=new Map();for(const row of rows)bindings.set(row.qualificationRef+'\0'+row.sourceId,{ref:row.qualificationRef,source:row.sourceId});
+ for(const {ref,source} of bindings.values()){
+  const q=parseStrict((await ledger.read(ref)).bytes.toString('utf8'));
+  if(q.sourceId!==source||!q.allowedProducts?.includes(product))throw Error('CURRENT_ACCESS_FENCE');
+  const now=Date.now();
+  for(const action of actions){const g=q.gates?.[action];if(g?.state!=='allowed'||!g.reviewedTermsRef||!g.reviewer||!g.rightsVersion||parseTime(g.reviewedAt)>now||parseTime(g.effectiveFrom)>now||parseTime(g.expiresAt)<=now)throw Error('CURRENT_ACCESS_FENCE');}
+ }
+ if(await policyEpoch(ledger)!==epoch)throw Error('CURRENT_ACCESS_FENCE');
+}

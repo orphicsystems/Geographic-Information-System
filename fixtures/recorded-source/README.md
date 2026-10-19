@@ -20,3 +20,18 @@ Normalizers preserve exact source-byte spans. Tests use isolated databases and
 fixture reviewer identities. Only an explicit digest-bound owner decision and
 current source qualification can activate a captured document through the native
 Ledger gate. No source rights or business truth are asserted by these tests.
+
+19 October extension: `eccc-weather` retains three genuine surface observations
+returned for September 20; its October receipt does not make them current weather.
+Station QA flags and the unqualified third coordinate are preserved separately.
+`statcan-metadata` and `statcan-series` retain genuine table 12-10-0175 metadata and
+two returned Ontario/import/chemical-plastic-rubber aggregate observations. Source
+scalar/precision/release representations remain explicit; unit/classification
+qualification and partner breakdowns are required before materials exposure use.
+CanadaBuys failure receipts retain the actual unavailable requests, without rows.
+
+The Ontario 511 files under `../source-schema/` are an extracted **documentation
+sample**, not a live API capture. The exact source documentation page, receipt,
+digest and derivation record are retained. Developer-key acquisition and live
+rights qualification remain blocked. A planned end does not become an observed
+end, and roadway names do not create automatic route mappings.
