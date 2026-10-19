@@ -6,13 +6,13 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": null,
-  "lease_until": null,
+  "active_run": "codex-ab55aa0861cc-closeout",
+  "lease_until": "2026-10-19T19:04:48.609Z",
   "release_decision": "no-go",
   "next_step": "Continue genuine T14-T24 entity/facility/route/source/product criteria, remaining adapter/engine workflows, native/web graph/charts/comparisons, geometry/imagery, full D1 and release acceptance. Preserve explicit purpose and historical/current rights fences; all independently buildable work remains in scope.",
   "evidence": "docs/qualification/current/validated-source.json",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
-  "automatic_schedule": "Hourly; America/Toronto; enabled",
+  "automatic_schedule": "Hourly; America/Toronto; observed disabled at recovery",
   "last_implementation_checkpoint": "b72dd8c0ce4c622180bab6559442f6b4c1ecdc5b",
   "last_verification": {
     "stages_passed": 9,
