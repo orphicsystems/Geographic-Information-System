@@ -1,0 +1,60 @@
+{
+  "schema": "wls.followup-walkthrough.v1",
+  "dataMode": "synthetic-author-owned",
+  "canonicalProductionAdmission": false,
+  "inputCutoff": "2026-10-19T00:00:00Z",
+  "cutoff": "2026-10-19T00:29:18.318554+00:00",
+  "queryVersion": "wls.dependencies-as-of.v2",
+  "oldDossiers": {
+    "materials": "sha256:2385d19a1696a2e4b9c938a165964786f446baf7d9072c2e5f5c64419a0c8951",
+    "corridor": "sha256:70b1464e015383e96dedd68ea0303e7723a330939f6672837eb444f79afb4bb9",
+    "procurement": "sha256:78e599b1ac06ef2d31eda84be0ce2fdc50a557d3b9cd9b51e322b7415c20c564"
+  },
+  "sourceAuthentication": "not-performed",
+  "decisionUsefulness": "not-qualified",
+  "rights": "Author-owned fixture bytes only; no third-party source rights inferred",
+  "authority": "Ledger owns admitted fixture documents; NCP owns execution/result occurrences; projections are read-only",
+  "canonicalization": "wls-canonical-v1; native exact bytes SHA-256 retained separately; no cross-platform byte-identity claim",
+  "id": "fixture:followup-walkthrough:geoai",
+  "narrative": "A supplied synthetic detector score remains a model score. Missing inference bundle/imagery/labels prevents source inference qualification.",
+  "occurrences": {},
+  "refusals": {},
+  "findings": [
+    {
+      "check": "score-preservation",
+      "status": "pass",
+      "scope": "0.91 stays model-score; no sigma 0.09"
+    },
+    {
+      "check": "real-inference",
+      "status": "blocked",
+      "reason": "No authenticated model bundle, imagery rights and labeled evaluation set"
+    },
+    {
+      "check": "physical-calibration",
+      "status": "not-applicable"
+    }
+  ],
+  "context": {
+    "uncertainty": {
+      "schema": "wls.uncertainty.v2",
+      "kind": "model-score",
+      "value": 0.91,
+      "unit": "1",
+      "method": "uncalibrated detector output",
+      "evidenceRefs": [
+        "fixture:geoai-output"
+      ],
+      "covariance": null
+    },
+    "quality": {
+      "acquisition": "synthetic-output-only",
+      "timing": "unknown",
+      "calibration": "not-applicable",
+      "inference": "not_run"
+    },
+    "corroboration": "not-established",
+    "verificationScope": "schema/type preservation; inference is excluded"
+  },
+  "packetDigest": "sha256:c8dff17bb62ea4be16988afd64fc46bc3d1969d3c85403c6d77cc7259b9719a9"
+}

@@ -1,0 +1,1247 @@
+{
+  "schema": "wls.measurement-time-reference-verification.v1",
+  "references": [
+    {
+      "id": "FREF-01",
+      "archive": "Notations-ClockSync-main.zip",
+      "archiveSha256": "48ef22fa3830a2401519fb51e416ba1e6316c77df370af6333ec8e05b72bbce9",
+      "sizeBytes": 67668,
+      "archiveMetadataOnly": "e0c69d3b4b756ad1597e1cd7921caa05066e4871",
+      "files": [
+        {
+          "path": "Notations-ClockSync-main/.github/workflows/publish.yml",
+          "sizeBytes": 2826,
+          "sha256": "ef95561e5086706b3f64f76f32ca6caa9dcf5e8dd45d3a11d0e15896ebac3c2a"
+        },
+        {
+          "path": "Notations-ClockSync-main/.github/workflows/tests.yml",
+          "sizeBytes": 3529,
+          "sha256": "121edbec26c681fcc38051fd863c90d63601afc973ebd5c9680c18d04552838a"
+        },
+        {
+          "path": "Notations-ClockSync-main/.gitignore",
+          "sizeBytes": 119,
+          "sha256": "c210b2a5267cbc0e483105b4847c513c23d29fdf7da3cd770cec1cef82c4fff2"
+        },
+        {
+          "path": "Notations-ClockSync-main/CHANGELOG.md",
+          "sizeBytes": 1730,
+          "sha256": "ba4f3793d31a54abe4f239482b3f1266d4fe5e456a30b503b319c3ba36f34f13"
+        },
+        {
+          "path": "Notations-ClockSync-main/CITATION.cff",
+          "sizeBytes": 585,
+          "sha256": "9e76aa8672cf085d33f306e994a683c42774e5b75bd902a37538dc5cc2c3ff79"
+        },
+        {
+          "path": "Notations-ClockSync-main/LICENSE",
+          "sizeBytes": 16726,
+          "sha256": "393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd"
+        },
+        {
+          "path": "Notations-ClockSync-main/MANIFEST.in",
+          "sizeBytes": 368,
+          "sha256": "69a7a64d3717f39fcbe958c0a4ff2201bde6a0a7084043e2ff0a339a483508b6"
+        },
+        {
+          "path": "Notations-ClockSync-main/NOTICE.md",
+          "sizeBytes": 337,
+          "sha256": "4cd8b88ec7ebbdd4ca37127073b0a087848b130786ae324663632bcf4f1d3813"
+        },
+        {
+          "path": "Notations-ClockSync-main/README.md",
+          "sizeBytes": 12664,
+          "sha256": "e8d6a14aa756852ab62dd36c07c5da4cca787ff165d79904adbead1e4fe45645"
+        },
+        {
+          "path": "Notations-ClockSync-main/benchmarks/benchmark.py",
+          "sizeBytes": 1192,
+          "sha256": "966b8806c189b6dc30acc59c9266404d9d3fad4bee70ca8fa731362021d53973"
+        },
+        {
+          "path": "Notations-ClockSync-main/docs/CLI.md",
+          "sizeBytes": 4387,
+          "sha256": "0439bbbc10f165ef9fd079e30bd2e53d56174b570105bc6702d6d47fb12559dc"
+        },
+        {
+          "path": "Notations-ClockSync-main/docs/CONTRACT.md",
+          "sizeBytes": 5396,
+          "sha256": "fb544c8cc52ad9ce955b7703a6388bc4d7ca0343e2075cfc105d646299a20655"
+        },
+        {
+          "path": "Notations-ClockSync-main/docs/NUMERICS.md",
+          "sizeBytes": 4648,
+          "sha256": "312d11e5c3697fa6ebab66658fab42b74e56841349a155bee347e1244aee03c4"
+        },
+        {
+          "path": "Notations-ClockSync-main/docs/PUBLISHING.md",
+          "sizeBytes": 5937,
+          "sha256": "92c470d1e349cd49d2b006d1975eca695056055b8aba417e38357dfd5b7b4fd5"
+        },
+        {
+          "path": "Notations-ClockSync-main/docs/STACK.md",
+          "sizeBytes": 5438,
+          "sha256": "63282978d9d18f535c77f7adb86687b70ed6772e9f8727fedff95e090aba89b2"
+        },
+        {
+          "path": "Notations-ClockSync-main/docs/STACK_ROLE.md",
+          "sizeBytes": 2157,
+          "sha256": "049d69697764f68afa06e774dafb646392e54a7f75fe44303d8d4a8f32628fc2"
+        },
+        {
+          "path": "Notations-ClockSync-main/examples/clocksync.json",
+          "sizeBytes": 749,
+          "sha256": "d20f4d53654d567eb82530c5c443843ce6d04fe92e7b300836a2dd4915aebbae"
+        },
+        {
+          "path": "Notations-ClockSync-main/examples/exchange.py",
+          "sizeBytes": 2388,
+          "sha256": "a532eedba6c02ef9a18e70ffd4248ebe47e98e578c7aea838f1264a47b44d736"
+        },
+        {
+          "path": "Notations-ClockSync-main/examples/replay.py",
+          "sizeBytes": 1401,
+          "sha256": "649f4ca1d4d44c7f821bab50f0d6960d60d7c541f71e034ad1b07388829c83d4"
+        },
+        {
+          "path": "Notations-ClockSync-main/instrument.json",
+          "sizeBytes": 3019,
+          "sha256": "8f504f87a06f9d051c4cc2dffab29f507120fac298fd6107dfb0f44578356071"
+        },
+        {
+          "path": "Notations-ClockSync-main/notebooks/clocksync_demo.ipynb",
+          "sizeBytes": 1101,
+          "sha256": "19a3561435983c2e3743462e05b67cf94d2c94e834c3ff37e629feec8819924c"
+        },
+        {
+          "path": "Notations-ClockSync-main/portfolio/model.md",
+          "sizeBytes": 730,
+          "sha256": "12fbc7ef287707c53dc32dea608fa313eccf69fb792794ee70f260af0910e6ab"
+        },
+        {
+          "path": "Notations-ClockSync-main/portfolio/problem.md",
+          "sizeBytes": 876,
+          "sha256": "6cb16bb2ea6eaa1fb1bd3c88ca9ac645f672ee5bab2cd57ddc744e3a276e9b45"
+        },
+        {
+          "path": "Notations-ClockSync-main/portfolio/verification.md",
+          "sizeBytes": 929,
+          "sha256": "054530e159515274b9a752e660426dce259addf34a54e80356de827b5079be3a"
+        },
+        {
+          "path": "Notations-ClockSync-main/pyproject.toml",
+          "sizeBytes": 1602,
+          "sha256": "72454ecf2925878cc9a2a46237529fc0b9f917797eab82ef6f591882b6691285"
+        },
+        {
+          "path": "Notations-ClockSync-main/requirements-exchange.txt",
+          "sizeBytes": 246,
+          "sha256": "e7586f965bb968455dba6b6555a99460a00de4337322027be26bb3557ad10ab3"
+        },
+        {
+          "path": "Notations-ClockSync-main/scripts/build_instrument_surface.py",
+          "sizeBytes": 11301,
+          "sha256": "de6b048e823e5866ef16ad16038a3d407f6faa8f7285105d538e1459526e7188"
+        },
+        {
+          "path": "Notations-ClockSync-main/scripts/check_release.py",
+          "sizeBytes": 5668,
+          "sha256": "909fcdd63feb6d90db16490712faafccb126d72992a6d6e5e1c9bb8182b24ec1"
+        },
+        {
+          "path": "Notations-ClockSync-main/scripts/release_guard.py",
+          "sizeBytes": 2825,
+          "sha256": "fb7e99e26b09bea66f61bfc1640bc1a289767aa4ad1b1449cbe953f35a281c7a"
+        },
+        {
+          "path": "Notations-ClockSync-main/scripts/verify_built_bundle.py",
+          "sizeBytes": 579,
+          "sha256": "7fcce0e90c903854db344c34eaceecdef9cc565ccdd370ca27f9d6a1f6845c00"
+        },
+        {
+          "path": "Notations-ClockSync-main/src/tbrt/__init__.py",
+          "sizeBytes": 440,
+          "sha256": "6b063f66698ef559d7fce39aa4723ee5c3d62048c7d565124bad2621d8e07e8f"
+        },
+        {
+          "path": "Notations-ClockSync-main/src/tbrt/__main__.py",
+          "sizeBytes": 156,
+          "sha256": "8a974a6862ee3f678b1e08ca2922f9c9ff30eb10e7ba995b0955b8bd69ac074f"
+        },
+        {
+          "path": "Notations-ClockSync-main/src/tbrt/cli.py",
+          "sizeBytes": 7245,
+          "sha256": "bdda56a0aaa52328b3040eef219b8fc6cd6fed8031d81d7f038746bf9aeb0627"
+        },
+        {
+          "path": "Notations-ClockSync-main/src/tbrt/clock.py",
+          "sizeBytes": 11924,
+          "sha256": "d022bc237239b2cc6f15f93698ed272cc389712a4d32efcd88a6a87376ff0493"
+        },
+        {
+          "path": "Notations-ClockSync-main/src/tbrt/examples.json",
+          "sizeBytes": 2336,
+          "sha256": "2dd13090fe8b2f5acf948ae5a376a4a781a5c8f6ec698cd630a442453254f860"
+        },
+        {
+          "path": "Notations-ClockSync-main/src/tbrt/exchange.py",
+          "sizeBytes": 5153,
+          "sha256": "a2e2d98781e49e3c3b4179fe1121e94e2cb89bb96b7f14f0bed8dfe5138dd9df"
+        },
+        {
+          "path": "Notations-ClockSync-main/tests/test_cli.py",
+          "sizeBytes": 2038,
+          "sha256": "6326a7d089fb14432eb256d7c34994aff88038eb2c304f30b93613a130fbedca"
+        },
+        {
+          "path": "Notations-ClockSync-main/tests/test_cli_hardening.py",
+          "sizeBytes": 5738,
+          "sha256": "0831f96a41d225a44d20636c648ad0a5e56bd766b9f8e5bf1a9097c287b9fa24"
+        },
+        {
+          "path": "Notations-ClockSync-main/tests/test_clock.py",
+          "sizeBytes": 8973,
+          "sha256": "80045a8dfc1a4605eaa80aa5f979245b6c6743cefb5bcf792609277b10e7bfa4"
+        },
+        {
+          "path": "Notations-ClockSync-main/tests/test_exchange.py",
+          "sizeBytes": 2563,
+          "sha256": "4cc793fbcb9cb210d8fa445c798f05c689202fecfc6613bb3bcb0879c7f13770"
+        },
+        {
+          "path": "Notations-ClockSync-main/tests/test_export_boundaries.py",
+          "sizeBytes": 1473,
+          "sha256": "168adbe4302aca84485c32df27aac9d0269f333463014b338f646e34612625e7"
+        },
+        {
+          "path": "Notations-ClockSync-main/tests/test_instrument_surface.py",
+          "sizeBytes": 3935,
+          "sha256": "9a0d2339b109a3ec2670f12d14545ffc4febeaf306aaf735bca7c6cf67409d48"
+        },
+        {
+          "path": "Notations-ClockSync-main/tests/test_release_guard.py",
+          "sizeBytes": 2843,
+          "sha256": "03ab86b1fca3a0ec98732ad39505636d466b5aff9ea33388bc10001563a49f07"
+        }
+      ]
+    },
+    {
+      "id": "FREF-02",
+      "archive": "Notations-Surface-RunTime-main.zip",
+      "archiveSha256": "36141c1a2cd11b0002d3d3ce946f70d496a05ae59833d20a7e7ec771fdd4c782",
+      "sizeBytes": 1762130,
+      "archiveMetadataOnly": "22aec8665cf6c183d1e3722fef4c4d7f68750dfe",
+      "files": [
+        {
+          "path": "Notations-Surface-RunTime-main/.github/workflows/README.md",
+          "sizeBytes": 1785,
+          "sha256": "cf2212c18d560a20a6f956f0e33f1a7224f48ba0a89f0667a3884ee525bc0f99"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/.github/workflows/ci.yml",
+          "sizeBytes": 7380,
+          "sha256": "d3dc79c219216a09b475c89e854229fdf25fa9c7095518676bac1b7e6fddf732"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/.github/workflows/godot-microtools.yml",
+          "sizeBytes": 2773,
+          "sha256": "ceb52cbe187510f3ca537dc93247aab83cb373ec7744dbe3ba8064738d4afb6e"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/.github/workflows/microtools-native.yml",
+          "sizeBytes": 4490,
+          "sha256": "99a8e552843514678fd0ca36b8061670b21da1d76583d4da21008d6d306305b2"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/.github/workflows/microtools.yml",
+          "sizeBytes": 2724,
+          "sha256": "5e58efef9fc7c1f1537db60b7c246b33b661ffd71b8a0a7258640b1a87965343"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/.gitignore",
+          "sizeBytes": 225,
+          "sha256": "cdb881ee8bf4f43460db7b5f56cc0f4d06a812e449eb929adcff016cff3dc943"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/CONTRIBUTING.md",
+          "sizeBytes": 28548,
+          "sha256": "d21a86a7292a9c398e59f731b28b664d728064991663194889618d120de2c2e8"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/LICENSE",
+          "sizeBytes": 16726,
+          "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/NUMERICAL_REFERENCE.md",
+          "sizeBytes": 33893,
+          "sha256": "d438a0ba42c35061fe1a02cb8425c9e4858d94a1710f21d45ab711c966903f91"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/README.md",
+          "sizeBytes": 7466,
+          "sha256": "7fff2b9dbf025e26e7d18cddec8710871ab9b707e54397800f171b71725a2620"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/TECHNICAL_REFERENCE.md",
+          "sizeBytes": 34266,
+          "sha256": "ae02655339b1fb3f564f1c94853be2985670fdd8ced99adedf5f569493c718a6"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/BOUNDARY.md",
+          "sizeBytes": 26718,
+          "sha256": "eb8cc0283d5d9db79e287fa44f49287842a564c6e40b9f66a4cf001938ee45e2"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/EXPERIMENT.md",
+          "sizeBytes": 10522,
+          "sha256": "f24558786cf2b5b7fc1e3cce2611697d3fe9e9a7e9b20898932733f0c3ed63d6"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/GATE.md",
+          "sizeBytes": 648,
+          "sha256": "906d61b7832742918ef20982a85c7e79fa942841c80487b552c215d938a52be0"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/GODOT_MICROTOOLS.md",
+          "sizeBytes": 6236,
+          "sha256": "6a4c997727c8767d74c7a223f09deabc981de58f5fd376ee879d555e0c8f05d3"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/INSPECTION_EXCHANGE.md",
+          "sizeBytes": 4716,
+          "sha256": "0c19016034a98fb237784238253e17b08f5b3493bbb2f15fa7b255c9581142c3"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/INSTRUMENT.md",
+          "sizeBytes": 6565,
+          "sha256": "a1347951bbd628c68c4bb3a23040b458d8309020c5a50c979fa5ed732c736e4a"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/JULIA_PYTHON_RUST_CPP.md",
+          "sizeBytes": 3143,
+          "sha256": "753f0615e45345cd83c78085b1c1c8d66d33a51096ed8058df6740486e78544f"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/MEASUREMENT.md",
+          "sizeBytes": 12055,
+          "sha256": "70663eab918282626f84b63d1b53e2a1a4049ca103102c45bd8251cf694cc432"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/METHODS.md",
+          "sizeBytes": 10834,
+          "sha256": "3b39e923e5443c05c381d4e59b44e3c416e22827d127e12ea821ab3988323600"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/MICROTOOLS.md",
+          "sizeBytes": 5389,
+          "sha256": "d5e3cb9445c41bc71c44c72d89301dd1bd464af5ab3ae627a47ca1d52c58b650"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/MICROTOOLS_QUALIFICATION.md",
+          "sizeBytes": 5111,
+          "sha256": "04c1b6c28544b8d4a973a1063537fc771489e05972fb09df295a41e00e6e8c73"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/NUMPY_MICROTOOLS.md",
+          "sizeBytes": 6329,
+          "sha256": "8afa303857ad8ae60f077fbc012141c3f3aa1357aa3b42c01212e75cbbe5ddd3"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/POLYGLOT_UNCERTAINTY.md",
+          "sizeBytes": 2369,
+          "sha256": "690618c335d143e04c911e32be71bc204d1ecceee03bde83df4cf31b813d8dc8"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/STACK_ROLE.md",
+          "sizeBytes": 6782,
+          "sha256": "a7359fb1570749ab191f6f818ee0c063a1b682864d5ef9842f41a936406b9f46"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/SURFACES.md",
+          "sizeBytes": 15828,
+          "sha256": "4b8579d75ebb1984cc6d44d2bedb4372e2d2c990c196879b550f55c6a4882221"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/docs/invariant-corpus-cite-v1.md",
+          "sizeBytes": 203,
+          "sha256": "d3bb49c826508b6b928460d11b39d1937d3cb9769158d510be82938572b9ad13"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/examples/emit_boundary_record.py",
+          "sizeBytes": 5527,
+          "sha256": "1942545009a3aabfa8ef5be534b71f09419bfe0d8158542a6be6cf80bf5311a7"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/examples/engines/CsrPolylineView.gd",
+          "sizeBytes": 5225,
+          "sha256": "01e498b207c601e5a398c5d8d0942a91d01ca9b404ffb377a071b128e1434c0d"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/examples/engines/bevy_polyline.rs",
+          "sizeBytes": 2132,
+          "sha256": "6c4ccffb5f251ebd076e8b7a90008dcd4a385c0555bd0a3bdf7158df38ff5ee0"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/examples/engines/blender_smoke.py",
+          "sizeBytes": 1042,
+          "sha256": "95f3a19b02ea01f714bc550babddcbc2f395148b1b0ad4ee8db5a840c1db40ef"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/examples/engines/compose_heading_uncertainty.py",
+          "sizeBytes": 3153,
+          "sha256": "4c594ce5a488141b64e692b00adf92f6cdf1f2c0fdd9a7079054c7db06ebf4cd"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/examples/engines/export_reference.py",
+          "sizeBytes": 873,
+          "sha256": "f85999411eddb7bd4d9a2b03f0d1ee26a0fa7097048e8a8c30f187da5824ca5a"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/examples/engines/godot/project.godot",
+          "sizeBytes": 248,
+          "sha256": "f2706cf3366a1dfb2449842db9cd5d5495540b5e59d0a75a1f20a6c496abb3f4"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/examples/engines/godot/smoke.gd",
+          "sizeBytes": 6796,
+          "sha256": "6978d7e42615ee3b2028f3c3db34e5f4fc587695bc2296ca9b50cae355729e99"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/examples/replay_path_artefact.py",
+          "sizeBytes": 3447,
+          "sha256": "b734c6b560287b983b3205a214462ceeace7f9b3e90134567d121d0b2d32a56a"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/examples/run_experiment.py",
+          "sizeBytes": 552,
+          "sha256": "884bf0c07623d1b8c957602e5b60ca078c54de8c9ca8287ac95c4f21d8a07cf5"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/examples/write_reference_report.py",
+          "sizeBytes": 1102,
+          "sha256": "1a582f1dcecf4c080cc18c3f8a01cf488809a859a254e3c4e54ddb62b4358c80"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/figures/jacobi-testbed-v1.png",
+          "sizeBytes": 588313,
+          "sha256": "ddf7667bcf0f67d0d96371c6a0afcbec1e607eaa91e75a86460ef68bb0a5729c"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/figures/surfaces-testbed-v1.png",
+          "sizeBytes": 543302,
+          "sha256": "0d099e8c05b114ea4fc00960fecbc20571cc9733a1a4adaf0035034c6fddbeb2"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/pyproject.toml",
+          "sizeBytes": 2463,
+          "sha256": "db4fd3f5d527672255fc865addaef0006bf968fba1be06b7d4e8f5c6dada3273"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/results/reference-report.json",
+          "sizeBytes": 4084,
+          "sha256": "cbd6db20e8a2ae91fb3fe56dfef25ace6a6ba4f124b24192462d6ee2b9a7d323"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/results/reference-report.md",
+          "sizeBytes": 1295,
+          "sha256": "06f1668ba965b47423bcdc6dbe4a6adc59966dd10fda4d1ebb1db9db52fd9e3f"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/csr_polyline_view.py",
+          "sizeBytes": 6176,
+          "sha256": "9f737cf8de4b2b08aba0884677d43875903c6c1e55ae5bc8a0d45e385c8cb04e"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/__init__.py",
+          "sizeBytes": 6459,
+          "sha256": "76db248a054f457b50aed789a4aff7c660ec5b1c8d6c7db0568884bed00cf29b"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/applications.py",
+          "sizeBytes": 7077,
+          "sha256": "79f714fc0959e219680d405e4bbab95fd8fd65449c6b022d4773d3467e0684cc"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/blender_view.py",
+          "sizeBytes": 371,
+          "sha256": "c52189794eaaee970950df9426bfaa2e1edfb76f116b1a17c61e26a8c8acf323"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/boundary.py",
+          "sizeBytes": 10465,
+          "sha256": "f74acfbe2599ce34cd65faccc1beeb65b854a68610544237dafffd6830b024d7"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/__init__.py",
+          "sizeBytes": 566,
+          "sha256": "66add66d49f503fcd1362e7704fc3658b9564e4e40f78a797f33ac5de34c0edf"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/analysis.py",
+          "sizeBytes": 4260,
+          "sha256": "cabcea2b9b488faab7e9774d3d94dd22e355606387cf9a9844e774027cbc85a0"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/campaign.py",
+          "sizeBytes": 56471,
+          "sha256": "6eab7bb63618d867246f0c9cffad9396a0245b0f2c676cd26e0be787d19b42cf"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/canonical.py",
+          "sizeBytes": 4463,
+          "sha256": "843dccb95db5f52a212b0650d2e3848ab12f49536e43aeedbe1d232690850564"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/cli.py",
+          "sizeBytes": 4391,
+          "sha256": "72ab613e37235d550232bc18190daea18a05e595379db6c066cbf986a1373840"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/contract.py",
+          "sizeBytes": 43314,
+          "sha256": "5d35cf0e76ce0b30ccf0fe93101c81af912754a60660dd2e0a0ce635916fed04"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/envelope.py",
+          "sizeBytes": 50380,
+          "sha256": "168780092a997bdf46fcd61e2f84ef299dd0ae23b30947146fdfc3747c2014b9"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/experiment.py",
+          "sizeBytes": 59454,
+          "sha256": "cabe41b5b52bd8cd733b413a326ec09adff51123dcf9880a7767eb0fd2f4d112"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/experiment_surfaces.py",
+          "sizeBytes": 127655,
+          "sha256": "74529d494f0faed1c43bcf8e6289c8d4139d4fd8041d01d4836389bba9a28353"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/figure.py",
+          "sizeBytes": 14813,
+          "sha256": "4a7720309c40413ca4a3bb73bca746af55f31d039497a8fb000fb7d7a4850533"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/figure_surfaces.py",
+          "sizeBytes": 13834,
+          "sha256": "a39dd6c9043683397363c31f3ffbd87bcd42d41cc58686a4fff5123d8381fff9"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/flows.py",
+          "sizeBytes": 4638,
+          "sha256": "6f85f775937c4365fe35323a95f90da0dddc8e959e39b61c7af1ab6dc29126c0"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/imported_path.py",
+          "sizeBytes": 10922,
+          "sha256": "cecca3b807b1986a06e25a4f5bdf803aa0645fc8640cece5dd7284542dd137c3"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/integrators.py",
+          "sizeBytes": 8104,
+          "sha256": "1b2a9a775102d01ae1fa1e59f24f27070fb83567f7d99fd0c2676cf036466494"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/measurement.py",
+          "sizeBytes": 25321,
+          "sha256": "8a9916b3207ebbed86489001051eb689720a15d60691ea8f49456991859c0ddb"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/observation.py",
+          "sizeBytes": 10752,
+          "sha256": "f7d2b4d844db12a2795f10d6ad62b61c794a5eaeec7e045715dfd9bf4a22131a"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/observation_model.py",
+          "sizeBytes": 18567,
+          "sha256": "06b70f399bb18f148c89b7c34f6b6768c6813bb86be916929a91fd3f21ad8758"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/output_covariance.py",
+          "sizeBytes": 37759,
+          "sha256": "cdcb374a48f23d29c338abeaefddaaaf045382da0ef3c76b94a95785427b6c6d"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/path_artefact.py",
+          "sizeBytes": 29929,
+          "sha256": "8f090d20258777069fe3fd0634bdc5795e9a6359e3885a51436e4df37a7b2eac"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/planning.py",
+          "sizeBytes": 33659,
+          "sha256": "33730a1ad93a41ebed8776ce02ba759e215382c7b62aeb72313997de4aa367df"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/prediction.py",
+          "sizeBytes": 31412,
+          "sha256": "7548fde1c1debcced576abcc32fc1767aa257b0c6ecccd29bde632023f6d6fd8"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/record.py",
+          "sizeBytes": 37678,
+          "sha256": "cb6758bbc20cb5d103f9d0070e3515b8a5a9c5c9c00213acac7f1db6d411361e"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/routing.py",
+          "sizeBytes": 16754,
+          "sha256": "4f10a870a892fd7c3229355fa5fd2bd9a34a82823afce50c396935f79b863d44"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/spaceforms.py",
+          "sizeBytes": 12038,
+          "sha256": "43b5c6d8c8e96efbcbb65501a22b5705dbb9a94e4f2a5ed3f515ff46371d7bbc"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/surfaces.py",
+          "sizeBytes": 33036,
+          "sha256": "59217618173a9d3b1113243aa06cd925f412f0cac4bee562b945ba0e6cbd7bbd"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/tracking.py",
+          "sizeBytes": 16798,
+          "sha256": "106651fda81b05914577cd39afe9093305ade22627fbecb2a0f3852cec887a8e"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/transfer.py",
+          "sizeBytes": 17122,
+          "sha256": "262bb2d4ece1659f13f49f4cf6e56c8ae8e9e2370e1cb0e0c4abd3fc8c7668f5"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/uncertainty.py",
+          "sizeBytes": 23019,
+          "sha256": "2a4e944bb3139fd33c15f0fe63007f079e4a237519f43410e9f2a8f71d3b3c40"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/inspection.py",
+          "sizeBytes": 13764,
+          "sha256": "a30bdd4d1b5ad662d645ffd08865c2d7f063e407a4d437fb5d76f3c9c0ae83e1"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/jacobi.py",
+          "sizeBytes": 13880,
+          "sha256": "d476b35545f5510fc35a9f2862934ce6f0f91538efc43ae716b40d07daac698f"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/microtools.py",
+          "sizeBytes": 9844,
+          "sha256": "76c33534d0a10989b2073b034f12d86f33c9692f3bedb4f4948b691ee88f57ab"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/numpy_api.py",
+          "sizeBytes": 3833,
+          "sha256": "4239494c83dc03fba4e4124febb5f5f5f791f7f24651b0591fff9612b3c37577"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/polyglot.py",
+          "sizeBytes": 3492,
+          "sha256": "a3602de1e8b1d5230d38514c307c14c568ac9c598d20f21511b26301da72b8dd"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/polyglot_uncertainty.py",
+          "sizeBytes": 1732,
+          "sha256": "708245959666686caba4180e2d70b686cc628b90a3612ddc84d402b22817a1c1"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/polyline_view.py",
+          "sizeBytes": 1523,
+          "sha256": "b065375cfe1dab6eb0e36e54d7d8776d67cd6b3e0f2b8829104ccca1c458954f"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/reports.py",
+          "sizeBytes": 6236,
+          "sha256": "f5df39ac9e95f91511086686f23a33928289bcec20c11f07c0ea8182144b43a2"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/src/geodesic_testbed/tolerances.py",
+          "sizeBytes": 2624,
+          "sha256": "7906885d400382133d9ccaddf5f3188a209564299fa95ce9bbff18b50d6d9091"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/conftest.py",
+          "sizeBytes": 1317,
+          "sha256": "dc97053bb30a9cf586f08753149e0602843e6f6fe363b85b5eee115536906791"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_analysis.py",
+          "sizeBytes": 2404,
+          "sha256": "97770d64ec11f8c3a965aa04b29ec63a159c68c48c586a601770aefce02f5eff"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_applications.py",
+          "sizeBytes": 2346,
+          "sha256": "ce1b55b20a110070eb35fa12f33627f7af5211370ab082da8b7253b069def267"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_boundary.py",
+          "sizeBytes": 20254,
+          "sha256": "c0d99f966db7a1993e7340681ab29f420fe96274330f4908590c729a563d4bf1"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_campaign.py",
+          "sizeBytes": 40303,
+          "sha256": "44e326c0772cc4a9cacd4d22c295b6da09a610a9b7fdaaef56dc11d3b8b49f5a"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_committed_report.py",
+          "sizeBytes": 10117,
+          "sha256": "7ac11f9598a0af9f0f2e612d3df22a244a62222eee753e8253c09669e9e2f210"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_corpus_cite.py",
+          "sizeBytes": 586,
+          "sha256": "b92f5db8dff284e9c0809259a789b017333f9f209d9bc6c1560da8007fbeb20c"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_covariance_validation.py",
+          "sizeBytes": 10851,
+          "sha256": "4665cf266702ec37e004d467334d3c1d28158e63d0ce6a8b022e8253cbc8ab3f"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_documentation_claims.py",
+          "sizeBytes": 9541,
+          "sha256": "fca388ad4d99bcbfdb48dffcf1c2db443cbbd56ed3174c371416756240f7f828"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_engine_flows.py",
+          "sizeBytes": 3289,
+          "sha256": "76df40b0aa2a7cdee88883080a43c40a0c1a26b4ebb7550082afe5a25d6bb224"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_envelope.py",
+          "sizeBytes": 6791,
+          "sha256": "8670ae6dea869da1345e08889e704ee407900c32a33c77eeb240662a82604a7e"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_experiment.py",
+          "sizeBytes": 5323,
+          "sha256": "7aeb267206960a9ac84895adf4d2c34b734729b811e92d3e70acf77d23a73c8d"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_experiment_surfaces.py",
+          "sizeBytes": 7223,
+          "sha256": "7e70414eb3b3bb978cad4b82652f9a9ff92da7082cef41f3fbf305ca68b377f0"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_godot_microtools.py",
+          "sizeBytes": 7509,
+          "sha256": "227a630bfa1f89906d5b8da6fcf1507b51246f6fe1b7a0aa6130f47dff39dcc0"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_inspection_exchange.py",
+          "sizeBytes": 10688,
+          "sha256": "7405d309aabd3904646ce3ff825938a2684986c4cfae9635da84cb2c541ce312"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_integrators.py",
+          "sizeBytes": 2243,
+          "sha256": "693591e247f2a3b5e74807267c99663115fa0bee1994f11c31debb6609280599"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_jacobi.py",
+          "sizeBytes": 1945,
+          "sha256": "b016f2173c5de620daa6abca8f35bbcccdf7f61203def2383a604d89c83338ff"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_licensing.py",
+          "sizeBytes": 6078,
+          "sha256": "08c1e44c16335d17d541c24698ca92f1e68e0eb137c5ba372f1988ac259edfde"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_measurement.py",
+          "sizeBytes": 18167,
+          "sha256": "c942593ae50fdc2928e737d9ea90ac412b1fab221488baa142f2293c53069d16"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_microtool_boundaries.py",
+          "sizeBytes": 2075,
+          "sha256": "e4494b18ef46365e6048a7237b93b5d0f83edb465c2db8f4d62e914126318222"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_microtools.py",
+          "sizeBytes": 7187,
+          "sha256": "86b3b873f07548a87b412e97e6216ac9669698f6bacca56b92c67823cba7cc9d"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_numpy_microtools.py",
+          "sizeBytes": 6592,
+          "sha256": "b9ef13749e44eb44d414abf821c7ff3628fa1a0c7e612628f22e5f9e9e4cb1a9"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_observation.py",
+          "sizeBytes": 4156,
+          "sha256": "7143d7ef5d7a9d5e897fc6dfa3c0cc6bb40520aab36359576739d86f4b75078e"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_observation_model.py",
+          "sizeBytes": 5284,
+          "sha256": "26ea50fc195d15aa43f1e8beeee45083c09ec66d022d1904b9f0aba5424e0be3"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_output_covariance.py",
+          "sizeBytes": 23435,
+          "sha256": "e85378e3b2831e927bf214012658a3c2d2f351c07094fb59ea362abc73ebdc7f"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_path_artefact.py",
+          "sizeBytes": 27659,
+          "sha256": "0f2c09d2ed5698337a54372f510a56bc6e23a00de8718463cd816c1888d86040"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_planning.py",
+          "sizeBytes": 25165,
+          "sha256": "bb63fc663d71bff335567f20091f36bcc357ef8780d5254109e1f6b87cc75099"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_polyglot.py",
+          "sizeBytes": 3215,
+          "sha256": "ad47e66c6a9061e3e0b364a850910739abace1530a210765c1eb57a315e23f2d"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_polyglot_uncertainty.py",
+          "sizeBytes": 1493,
+          "sha256": "345a190e3510fa0fe0282b592addbec7c88fb9b1fed125f337f0e4537c3e40a5"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_portable_polyline.py",
+          "sizeBytes": 5186,
+          "sha256": "ec0660e0d7a25c465e412a285ca2afddd364ead67245fa70cb05e1b9a3118cd9"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_prediction.py",
+          "sizeBytes": 14591,
+          "sha256": "b7b0fb1edcab3e3cf9809742b3e7d9448ada4d202181a764e7e70305c680985b"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_record.py",
+          "sizeBytes": 6117,
+          "sha256": "5a04a8d112ee44aa84638a1e3ca37367e9b1bbf66c0a82121b795ab2a80494b3"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_report.py",
+          "sizeBytes": 972,
+          "sha256": "5843ecc35ec97c2bf9713114c133a54a8d5c03c6496c5e477812aa97bbfd0a82"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_routing.py",
+          "sizeBytes": 7911,
+          "sha256": "ea4c3315ed16b1bb03e16bc61c63baa5b2800695a354051941d4f57dd6db3917"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_safety.py",
+          "sizeBytes": 13209,
+          "sha256": "b19b93c76bb4ff78995a81a93d8afbea0cd8ae8ec2b9fd01375b927ba2111370"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_spaceforms.py",
+          "sizeBytes": 5169,
+          "sha256": "6d63248cddd254a2ee50a918b8352693f81d65c6443574b39f5afb5f10427a49"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_surfaces.py",
+          "sizeBytes": 6505,
+          "sha256": "c34c4a243226fd3c657c8013c07c0bedb6b5a6dc3206626d3d3c37b231b5bddf"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_tracking.py",
+          "sizeBytes": 4898,
+          "sha256": "109fb421e8e97a1d28751bdc123c85678eed615c87e499d457669329bc0ea9a1"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_transfer.py",
+          "sizeBytes": 5452,
+          "sha256": "427c3ec7862d5d36c3a90d6747e83e2f080198c26a53c36aeda53c5663522807"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_uncertainty.py",
+          "sizeBytes": 11964,
+          "sha256": "9cfe8b3c8fffae27fb0f517ea963e249031f5058ce4154e60c62c73f4523c887"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tests/test_validity_envelope.py",
+          "sizeBytes": 17917,
+          "sha256": "ecda060c3740c1222925329d60859c391672d1e2232422b5a4d19f4f37ce2a66"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tools/check_blender_microtools.py",
+          "sizeBytes": 6320,
+          "sha256": "62bb0f6474246a93d838ac3cf17d17b15864bb3a740f9396355b7b04f8a05abd"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tools/e2e.py",
+          "sizeBytes": 22085,
+          "sha256": "9201bb053909da53555a6fe8752a520881896706ef942c73d8227da0c9bf749d"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tools/export_blender_fixtures.py",
+          "sizeBytes": 1774,
+          "sha256": "59a012e45c00819f0ca55265e5d58796e22b24096975d60269e6708a0accda0b"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/tools/godot_microtools.py",
+          "sizeBytes": 10853,
+          "sha256": "1bcdad559a8ce7501dbeafabdbce509b66f0d4568162b200277635f039aab368"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/uv.lock",
+          "sizeBytes": 205573,
+          "sha256": "d552b3f5719f40d1abe6d7aebc6af4d7103dcea2744f2dba18a023e70e451b99"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/validation/invariant-corpus-v1.json",
+          "sizeBytes": 451,
+          "sha256": "4bbe4626d05a4d356ed286943d126333a1a9e78c479169bf498de4081c8ecc45"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/validation/report-v1.json",
+          "sizeBytes": 352024,
+          "sha256": "9b54344e6926d593ce6e2542c383938f3010f6b2639cf0f3d0400ad5f8eebeac"
+        },
+        {
+          "path": "Notations-Surface-RunTime-main/validation/report-v2-surfaces.json",
+          "sizeBytes": 562038,
+          "sha256": "fc2bea512a3d2a8a7def360faa3ade759cf058ee6c124e0de9e37773a3fa1298"
+        }
+      ]
+    },
+    {
+      "id": "FREF-03",
+      "archive": "Notations-Calibration-Runtime-main.zip",
+      "archiveSha256": "bb24b6232b84a0f429b8e8038166869d186509e135136d1ac698980e4feddc42",
+      "sizeBytes": 45223,
+      "archiveMetadataOnly": "8e2d8364a930eec8236a3e1699d1b9a9e8cb868e",
+      "files": [
+        {
+          "path": "Notations-Calibration-Runtime-main/.github/workflows/instrument-surface.yml",
+          "sizeBytes": 2382,
+          "sha256": "a311d3faa57947f6b121ab8f644eea7705b4035451d7af69590f462e3dc0ad67"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/.github/workflows/test.yml",
+          "sizeBytes": 499,
+          "sha256": "cfbaca25c06b50c0532c425343a26e57593d61b5ae0af57a97716ffd8d49a138"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/.gitignore",
+          "sizeBytes": 80,
+          "sha256": "27276bd38cedc4d62f558e9e36880110e1d1bb0e07ec2206ac494d1fd36168fb"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/CITATION.cff",
+          "sizeBytes": 560,
+          "sha256": "86b6c2837ee69949e26bc4a7c7addbda08bbeef921b154ac16f22f63117452ce"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/LICENSE",
+          "sizeBytes": 16726,
+          "sha256": "393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/NOTICE.md",
+          "sizeBytes": 337,
+          "sha256": "4cd8b88ec7ebbdd4ca37127073b0a087848b130786ae324663632bcf4f1d3813"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/README.md",
+          "sizeBytes": 10254,
+          "sha256": "cf361ed66faa08319ece17f3359f044077a24938648f8bcd20e36c882538c231"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/docs/CONTRACT.md",
+          "sizeBytes": 5626,
+          "sha256": "1aed670c3584451c7f151c27a131b579a6c4929588774e4c859783bcc9937af4"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/docs/INSTRUMENT_SURFACE.md",
+          "sizeBytes": 1567,
+          "sha256": "ca8bdafe22297ad79aa629d6faf79a602ef6735dc52fdbf705e1c7f399646088"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/docs/NUMERICS.md",
+          "sizeBytes": 5091,
+          "sha256": "44d166d1bf968e76e8c4d1ed89469007df9cb790c357c09cab582edf47bf36b9"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/docs/STACK.md",
+          "sizeBytes": 5438,
+          "sha256": "63282978d9d18f535c77f7adb86687b70ed6772e9f8727fedff95e090aba89b2"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/docs/STACK_ROLE.md",
+          "sizeBytes": 2282,
+          "sha256": "91ef265d6c4b308e3f799f3e275217457f4f3784ddda4a6886159c8558b60a9e"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/examples/exchange.py",
+          "sizeBytes": 3057,
+          "sha256": "8d9f01b0b9527a981783c5507abdc758a0d759a299d230e83e22f9ab4788c7dc"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/examples/replay.py",
+          "sizeBytes": 1759,
+          "sha256": "1f2e416beb6c71bcff03207a3af8d284a9426bd5b097c7c29cd47f1d7a899658"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/instrument.json",
+          "sizeBytes": 2916,
+          "sha256": "bfb9ef9d58a8a654f1fa018d0ec186aa0541fb80810b2b8fd567f8601abe2421"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/pyproject.toml",
+          "sizeBytes": 718,
+          "sha256": "e2483c0449154ef377fb32711a6778472a1a0a01567498ecdedd5b036cdb5528"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/scripts/build_instrument_surface.py",
+          "sizeBytes": 6416,
+          "sha256": "c9539cf29c6b00cc32c490f2f576bda4125e89aba8a141e7452cae767223b0c3"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/src/mcur/__init__.py",
+          "sizeBytes": 796,
+          "sha256": "41764456639393946be88619142c01406c51ab3cac1374023d3d1cae6cef3619"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/src/mcur/core.py",
+          "sizeBytes": 19655,
+          "sha256": "26662a383bf9da21280be40157c4106919930a50cc5c034540f3eb7059e011a0"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/src/mcur/exchange.py",
+          "sizeBytes": 5153,
+          "sha256": "a2e2d98781e49e3c3b4179fe1121e94e2cb89bb96b7f14f0bed8dfe5138dd9df"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/tests/test_calibration.py",
+          "sizeBytes": 13983,
+          "sha256": "4facea85593554586025d169e19631e4ed75b810c9c97654f41badb3226fcbf1"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/tests/test_exchange.py",
+          "sizeBytes": 3918,
+          "sha256": "2eb48b56b877fae8e66c4849d0833cb4742dbc9128d8aebbe78730b1c13f264f"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/tests/test_export_boundaries.py",
+          "sizeBytes": 1473,
+          "sha256": "9fbfb75c34a73ffe252e335a7b0db6b635bb9df5111c7839f213b843cd9ad97a"
+        },
+        {
+          "path": "Notations-Calibration-Runtime-main/tests/test_instrument_surface.py",
+          "sizeBytes": 2731,
+          "sha256": "d2f3329029e33bd286372a7788a1f63389e8680394724fb490cf19640d021124"
+        }
+      ]
+    },
+    {
+      "id": "FREF-04",
+      "archive": "Notations-Metrology-Adapter-main.zip",
+      "archiveSha256": "e780eef9ceb1b0d819fea4cfa303062415a3e8d85e7d1e5b29890e10bd8d9855",
+      "sizeBytes": 75163,
+      "archiveMetadataOnly": "7dab919776acdd2ceb54bf490469d3f6617d7a02",
+      "files": [
+        {
+          "path": "Notations-Metrology-Adapter-main/.github/workflows/fsrt-retained-view.yml",
+          "sizeBytes": 4071,
+          "sha256": "5004acfab9ce13deac3c12d3c84089a8a224949e92ac7647c697f1b33b137924"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/.github/workflows/net-integrated-view.yml",
+          "sizeBytes": 4075,
+          "sha256": "e06805691114d2818ea10d962769a4c75d31f0c166e05447dec53fb8f6485993"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/.github/workflows/synthetic-view-composition.yml",
+          "sizeBytes": 9352,
+          "sha256": "047e0b79c807ec25f6f1ba56c5687c471d2456dd006905527473e0c086d53dfa"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/.github/workflows/test.yml",
+          "sizeBytes": 295,
+          "sha256": "a81c39cdfa15e45da971ca664ebf16511fc33bf5ce7a20e9646f828460b0856e"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/.gitignore",
+          "sizeBytes": 198,
+          "sha256": "b0cb8ddf5af3e9920e6d09810bed7598bdfb475e3449e9c75506239d893e2c79"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/LICENSE",
+          "sizeBytes": 1073,
+          "sha256": "cebe058b14391005f86f2ad1083315e4da1e90626a2e26d827bfce7b62637400"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/README.md",
+          "sizeBytes": 9079,
+          "sha256": "9438c86dfbb185d6f461bafc4bc46a2b99862bb1413fb96f52563bfc495663f5"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/declarations/assembly_v1.toml",
+          "sizeBytes": 2056,
+          "sha256": "6bb62585f79da4d9b07bf78d0966a181d26efb1beef78f3ecb72ce452ad222f4"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/docs/KERNEL.md",
+          "sizeBytes": 6248,
+          "sha256": "7a0215b19621c25536fc71f805c6509b6cd3a8066490a17ba1931f7fa6da202e"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/docs/MAP.md",
+          "sizeBytes": 563,
+          "sha256": "610964f11a5dee0e7e40e07cde243bd8ae99783b204c2a336fdc22440e70f1b3"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/docs/STACK_ROLE.md",
+          "sizeBytes": 2558,
+          "sha256": "6dd276bf5b2e40a7798a7edc9e52a56dfa008e4e2412928781d42631a4f7fe3c"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/docs/ciw-adapter-v1.md",
+          "sizeBytes": 8475,
+          "sha256": "a1f7b2336fd129f2dbc2d4c54b86d9086a08551ce01b53dc821a5c45f6b679b4"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/docs/ciw-adapter-v2.md",
+          "sizeBytes": 9950,
+          "sha256": "4c263d8ee248a2e8a96a2120c2e6befcf97f7ba8877c7c273dfb622a2f9df683"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/docs/invariant-corpus-cite-v1.md",
+          "sizeBytes": 630,
+          "sha256": "2aa930e1aa9a53f34961af66e6dbafd7a40da6d957d117f8fbe2f0dbec5baf03"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/examples/ciw_calibration.py",
+          "sizeBytes": 4107,
+          "sha256": "5a2dfda17192bc045b37cf5209812a8e3170b9fbfa91bc13bec83b03fbf43d5f"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/examples/ciw_calibration_v2.py",
+          "sizeBytes": 3615,
+          "sha256": "87fd149cf1046569a4f9a2b29b8fd0e797c3ebd5fd4c912cca6a35858f75e885"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/examples/displacement_bench.py",
+          "sizeBytes": 1708,
+          "sha256": "706880f55e6a8572bc5b57b727f0c755763d5cd8f8e3072e1fca10c7f7d65171"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/examples/displacement_budget.py",
+          "sizeBytes": 1229,
+          "sha256": "dfa85942a6ebec693f41d561a0d05e5e789b836cfdb8feda3e268614e4431364"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/pyproject.toml",
+          "sizeBytes": 501,
+          "sha256": "e772ce71f73afeaba4a70625c2818c9b80b9b9aa37c31153ee522e94b95f9e41"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/src/instrument_chain/__init__.py",
+          "sizeBytes": 1151,
+          "sha256": "17f3864fcc11438d4c282983930ddc0d630215ccd7bd4fd5e335deaf0f33b947"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/src/instrument_chain/bench.py",
+          "sizeBytes": 1889,
+          "sha256": "da7223bc3b8d28c3801104f28693f80a605ddcf4ff41b5127b3572bf2ca95a96"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/src/instrument_chain/calibration.py",
+          "sizeBytes": 906,
+          "sha256": "cd2c80f2f81be91f0715e2129cf5f502ad50a86300327e097b71b85e319dbe60"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/src/instrument_chain/ciw_adapter.py",
+          "sizeBytes": 15425,
+          "sha256": "a8b3514b9093b0384301a2c04d80fae7bb8a7f8c10e50c68152fb59a43de404d"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/src/instrument_chain/ciw_adapter_v2.py",
+          "sizeBytes": 13487,
+          "sha256": "467adfb49bb5164169f6e69b47225014a17326dcfff041a47f92012ca18c3c2a"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/src/instrument_chain/digest.py",
+          "sizeBytes": 2075,
+          "sha256": "0303ec9407082535d723ad2a83209d38cfd090a2a1d21fa2a0dd3ebfab8718bd"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/src/instrument_chain/manifest.py",
+          "sizeBytes": 8114,
+          "sha256": "e1cc4c5840cb4ab0eaefcf7a0b13b7d1af942232f992af5aa14baa2b21769971"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/src/instrument_chain/observation.py",
+          "sizeBytes": 5322,
+          "sha256": "1f6b837155bb5a339de638258fedd51bf8a6af38adca21ea22f8e027685dee40"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/src/instrument_chain/receiver.py",
+          "sizeBytes": 2025,
+          "sha256": "047ab0079414319f613f308a2f5b55b614b477baa2e6b2f71681a4286ea44651"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/src/instrument_chain/transport.py",
+          "sizeBytes": 1569,
+          "sha256": "0acc306b9f4c65249cc989d6074dc0249d10d660b00b87379453dde71e583f68"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/src/instrument_chain/uncertainty_budget.py",
+          "sizeBytes": 22071,
+          "sha256": "03ebc7db1bb788500a1551a5a8486aec7edf2033cd65573512c698e4c06fbe13"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/tests/test_ciw_adapter.py",
+          "sizeBytes": 9278,
+          "sha256": "3e42dca0316dd6d7ff5f915823761f5a9ec93fd0df9fdb4a722de50cd593294a"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/tests/test_ciw_adapter_v2.py",
+          "sizeBytes": 12246,
+          "sha256": "f4ee368b711bcfbb3efacd91929dfc6f09f0eaa3a3340076b1e3329f10d5663f"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/tests/test_conformance.py",
+          "sizeBytes": 5758,
+          "sha256": "fc5e5b8a1b2ac26ac0e141cc6a98a401efbae35cbe1e5c438ddc6873dfc5edda"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/tests/test_corpus_cite.py",
+          "sizeBytes": 664,
+          "sha256": "143f79f0c510fd5151039fc338fa637639ae1b5f5763668bf86ae744e208dfd4"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/tests/test_digest.py",
+          "sizeBytes": 1211,
+          "sha256": "ae08eb2022ae0e16101e26356e0f004e72df5c14295ad81e268c94caa52860e6"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/tests/test_uncertainty_budget.py",
+          "sizeBytes": 7110,
+          "sha256": "2623da7b741ef4212bd5bdcf5a05514593e7e8297b57dd52ebb1bce93178960d"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/tests/test_uncertainty_domains.py",
+          "sizeBytes": 12071,
+          "sha256": "a57e7562b22939b19ee5e2e0880a607e86b071b74c4d2f4d61c9686e642d24d8"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/validation/STATUS.md",
+          "sizeBytes": 399,
+          "sha256": "e786d61a44ca30b45e7ddc2bde66d7297e192761970030c5dd61f35a051f99f7"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/validation/invariant-corpus-v1.json",
+          "sizeBytes": 504,
+          "sha256": "b1e33d9e1b689cfa6dc5731e9d2678a5e5f7e4ae92cb8ede95ae85cec01b2b12"
+        },
+        {
+          "path": "Notations-Metrology-Adapter-main/validation/rci-displacement-digests-v1.json",
+          "sizeBytes": 1049,
+          "sha256": "69133b250b955ee587a74e5e951ddba9ad41c08e311edead743e66259aa62674"
+        }
+      ]
+    }
+  ],
+  "allFourMatch": true
+}

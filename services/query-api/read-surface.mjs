@@ -6,6 +6,7 @@ const TOOLS=Object.freeze({
  'wls_analysis':{description:'Read the retained NCP result, cutoff, source mode and limitations.',allowed:['product']},
  'wls_findings':{description:'Read scoped retained findings without promoting unknown checks.',allowed:['product']},
  'wls_evidence':{description:'Inspect exact retained evidence under its display rights.',allowed:['id']}
+ ,'wls_measurement_context':{description:'Read scoped clocks, quality, quantity basis and uncertainty for an exact selection or a retained scientific fixture.',allowed:['product','cutoff','id','walkthrough']}
 });
 export function descriptors(){return Object.entries(TOOLS).map(([name,t])=>({name,description:t.description,
  inputSchema:{type:'object',properties:Object.fromEntries(t.allowed.map(k=>[k,{type:'string',maxLength:k==='cursor'?1024:256}])),additionalProperties:false}}));}
@@ -21,6 +22,10 @@ export function read(reader,name,args){
  if(name==='wls_evidence'){
   if(Object.keys(args).join(',')!=='id')throw new QueryError('malformed','Evidence identity required');
   return reader.evidence(args.id);
+ }
+ if(name==='wls_measurement_context'){
+  if(typeof reader.measurement!=='function')throw new QueryError('unavailable','Measurement read model unbound');
+  return reader.measurement(args);
  }
  return reader.query(new URLSearchParams(args));
 }

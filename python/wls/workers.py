@@ -71,6 +71,7 @@ class WorkerHost:
                     time.sleep(.01)
                 elapsed=time.monotonic()-start
                 out.seek(0);raw=out.read(policy.output_bytes+1)
+                err.seek(0);diagnostic=err.read(min(policy.output_bytes,4096))
                 if status is None:
                     status='completed' if proc.returncode==0 and len(raw)<=policy.output_bytes else 'failed'
                 result=None
@@ -82,4 +83,5 @@ class WorkerHost:
                         'inputDigest':digest(payload),'resourcePolicy':vars(policy),
                         'nativeOutputBytesHex':raw.hex() if status=='completed' else None,
                         'nativeOutputDigest':'sha256:'+hashlib.sha256(raw).hexdigest() if status=='completed' else None,
+                        'diagnostic':diagnostic.decode('utf-8',errors='replace') if status!='completed' else None,
                         'isolation':'process/resource limits; trusted code only, not an OS network sandbox'}

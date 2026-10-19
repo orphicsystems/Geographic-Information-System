@@ -1,0 +1,54 @@
+{
+  "schema": "wls.followup-qualification.v1",
+  "sourceRevision": "sha256:c7a9abc00720229cfe73ac4eb14a63af70d8f25826cd9b088a24117d55099e63",
+  "sourceOnlyOfflineReproduction": true,
+  "localTests": {
+    "python": 167,
+    "node": 75,
+    "rust": 29,
+    "total": 271
+  },
+  "selectedUpstreamTests": 558,
+  "typecheck": "pass",
+  "lockedNativeBuild": "pass",
+  "identityPins": 151,
+  "completedScientificOccurrences": 8,
+  "refusedScientificOccurrences": 3,
+  "walkthroughPackets": 4,
+  "genuineSourceQualification": "blocked",
+  "physicalGpuQualification": "not-run",
+  "hostedCI": "not-run",
+  "publicDeployment": false,
+  "rendering": {
+    "renderer": "Mesa lavapipe software Vulkan",
+    "physicalGpuUsed": false,
+    "viewport": [
+      1440,
+      900
+    ],
+    "samples": 224,
+    "p50FrameMs": 46.141,
+    "p95FrameMs": 168.555,
+    "maxFrameMs": 738.609,
+    "screenshots": [
+      {
+        "path": "docs/followup/qualification/public.png",
+        "sha256": "32b0dc3eba5a38ce92787e24740005ef1f11b84ea6be0ba002f8bbb094c85a1d"
+      },
+      {
+        "path": "docs/followup/qualification/supplier.png",
+        "sha256": "67d64cef1f25d011434250ba0833feb67c463096ff303369da5d7c2b71b0cbd2"
+      },
+      {
+        "path": "docs/followup/qualification/geoai.png",
+        "sha256": "c74714722fef75f925628b77d6ded02b4bc3c47545e90e3614d55ef27fff2f9a"
+      },
+      {
+        "path": "docs/followup/qualification/geometry.png",
+        "sha256": "ebfe482c9f19077fd1bc3b3de2546f8f5ac5e0276210e075c6c0ad8a4edcbb46"
+      }
+    ],
+    "scope": "Short synthetic native UI/rendering smoke; does not qualify hardware target, genuine-source products or screen-reader support"
+  },
+  "logs": "docs/followup/qualification/source-only-* and upstream-unit.log"
+}

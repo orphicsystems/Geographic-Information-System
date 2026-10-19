@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wls.scientific-request.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "wls.scientific-request.v1"
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "operational": {
+      "type": "boolean"
+    },
+    "bindings": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 8,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      }
+    },
+    "dependencyRefs": {
+      "type": "array",
+      "maxItems": 520,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      }
+    },
+    "correctionId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lineage": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "correctionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "correctionId"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "operation",
+    "purpose",
+    "cutoff",
+    "operational",
+    "bindings",
+    "dependencyRefs",
+    "correctionId",
+    "lineage"
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "name": "maplibre-gl-components",
+  "version": "0.31.2",
+  "description": "Legend, colorbar, and HTML control components for MapLibre GL JS maps",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/types/react.d.ts",
+        "default": "./dist/react.mjs"
+      },
+      "require": {
+        "types": "./dist/types/react.d.ts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./style.css": "./dist/maplibre-gl-components.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.build.json && vite build",
+    "build:examples": "vite build --config vite.examples.config.ts",
+    "preview": "vite preview",
+    "test": "vitest --run",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "maplibre",
+    "maplibre-gl",
+    "legend",
+    "colorbar",
+    "colormap",
+    "visualization",
+    "map",
+    "plugin",
+    "control",
+    "react",
+    "typescript"
+  ],
+  "author": "Qiusheng Wu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opengeos/maplibre-gl-components.git"
+  },
+  "homepage": "https://github.com/opengeos/maplibre-gl-components",
+  "bugs": {
+    "url": "https://github.com/opengeos/maplibre-gl-components/issues"
+  },
+  "peerDependencies": {
+    "@carbonplan/zarr-layer": ">=0.5.0",
+    "@deck.gl/core": ">=9.3.2",
+    "@deck.gl/geo-layers": ">=9.3.2",
+    "@deck.gl/mapbox": ">=9.3.2",
+    "@deck.gl/mesh-layers": ">=9.3.2",
+    "@developmentseed/deck.gl-geotiff": ">=0.7.0",
+    "@dvt3d/maplibre-three-plugin": ">=1.6.0",
+    "@geoman-io/maplibre-geoman-free": ">=0.5.0",
+    "jspdf": ">=4.2.1",
+    "maplibre-gl": ">=5.24.0",
+    "react": ">=19.2.6",
+    "react-dom": ">=19.2.6",
+    "three": ">=0.178.0"
+  },
+  "peerDependenciesMeta": {
+    "@carbonplan/zarr-layer": {
+      "optional": true
+    },
+    "@deck.gl/core": {
+      "optional": true
+    },
+    "@deck.gl/geo-layers": {
+      "optional": true
+    },
+    "@deck.gl/mapbox": {
+      "optional": true
+    },
+    "@deck.gl/mesh-layers": {
+      "optional": true
+    },
+    "@developmentseed/deck.gl-geotiff": {
+      "optional": true
+    },
+    "@dvt3d/maplibre-three-plugin": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "jspdf": {
+      "optional": true
+    },
+    "three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@carbonplan/zarr-layer": ">=0.5.0",
+    "@deck.gl/core": ">=9.3.2",
+    "@deck.gl/geo-layers": ">=9.3.2",
+    "@deck.gl/mapbox": ">=9.3.2",
+    "@deck.gl/mesh-layers": ">=9.3.2",
+    "@developmentseed/deck.gl-geotiff": ">=0.7.0",
+    "@duckdb/duckdb-wasm": ">=1.33.1-dev45.0",
+    "@dvt3d/maplibre-three-plugin": ">=1.6.0",
+    "@geoman-io/maplibre-geoman-free": ">=0.7.1",
+    "@testing-library/react": ">=16.3.2",
+    "@testing-library/user-event": ">=14.6.1",
+    "@types/node": ">=25.9.1",
+    "@types/react": ">=19.2.15",
+    "@types/react-dom": ">=19.2.3",
+    "@typescript-eslint/eslint-plugin": ">=8.60.0",
+    "@typescript-eslint/parser": ">=8.60.0",
+    "@vitejs/plugin-react": ">=6.0.2",
+    "@vitest/ui": ">=4.1.7",
+    "esbuild": ">=0.28.0",
+    "eslint": ">=10.4.0",
+    "jsdom": ">=29.1.1",
+    "jspdf": ">=4.2.1",
+    "maplibre-gl": ">=5.24.0",
+    "prettier": ">=3.8.3",
+    "react": ">=19.2.6",
+    "react-dom": ">=19.2.6",
+    "shpjs": ">=6.2.0",
+    "three": ">=0.178.0",
+    "typescript": ">=6.0.3",
+    "vite": ">=8.0.14",
+    "vite-plugin-dts": ">=5.0.1",
+    "vite-plugin-node-polyfills": ">=0.28.0",
+    "vitest": ">=4.1.7"
+  },
+  "dependencies": {
+    "@developmentseed/deck.gl-raster": ">=0.7.0",
+    "@developmentseed/geotiff": ">=0.7.0",
+    "flatgeobuf": ">=4.4.0",
+    "geotiff": ">=3.0.5",
+    "geotiff-geokeys-to-proj4": ">=2024.4.13",
+    "maplibre-gl-geo-editor": ">=0.7.3",
+    "maplibre-gl-layer-control": ">=0.14.1",
+    "maplibre-gl-lidar": ">=0.16.0",
+    "maplibre-gl-planetary-computer": ">=0.2.2",
+    "maplibre-gl-splat": ">=0.2.9",
+    "maplibre-gl-streetview": ">=0.4.0",
+    "maplibre-gl-swipe": ">=0.7.1",
+    "maplibre-gl-usgs-lidar": ">=0.7.3",
+    "pmtiles": ">=4.4.1"
+  }
+}

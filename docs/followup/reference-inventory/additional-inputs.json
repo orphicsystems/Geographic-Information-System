@@ -1,0 +1,14 @@
+[
+  {
+    "filename": "RustGIS-main.zip",
+    "sizeBytes": 3540774,
+    "sha256": "ba416b79c9ec62428d0a08bdab5a04fc2ed222a194bdd3bae5973999ad63782e",
+    "decision": "RustGIS matches base reference; no replacement"
+  },
+  {
+    "filename": "geolibre-rust-main.zip",
+    "sizeBytes": 2758068,
+    "sha256": "7711a6e9435adfa99e60164a082f60fe3aced0f813633f10534c795b1464a650",
+    "decision": "Outside four-reference supplemental manifest; no import/provider activation"
+  }
+]

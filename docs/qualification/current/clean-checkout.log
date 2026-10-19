@@ -16,7 +16,7 @@ Successfully installed Pygments-2.21.0 attrs-26.1.0 iniconfig-2.3.1 jsonschema-4
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
 
 added 102 packages in 3s
-PASS: 73 verbatim upstream file identities
+PASS: 151 verbatim upstream file identities
 python pass
 node pass
 typecheck pass

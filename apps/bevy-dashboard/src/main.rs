@@ -12,6 +12,8 @@ struct Controls {
     center_lon: f64,
     center_lat: f64,
     search: String,
+    science: bool,
+    science_selected: usize,
 }
 impl Default for Controls {
     fn default() -> Self {
@@ -24,6 +26,8 @@ impl Default for Controls {
             center_lon: -81.0,
             center_lat: 43.0,
             search: String::new(),
+            science: false,
+            science_selected: 0,
         }
     }
 }
@@ -87,7 +91,16 @@ fn smoke(
     if *waited > 2 {
         samples.push(time.delta_secs_f64() * 1000.0);
     }
-    let products = ["corridor", "materials", "procurement", "globe"];
+    let products = [
+        "corridor",
+        "materials",
+        "procurement",
+        "globe",
+        "public",
+        "supplier",
+        "geoai",
+        "geometry",
+    ];
     if *stage >= products.len() {
         samples.sort_by(f64::total_cmp);
         if !samples.is_empty() {
@@ -120,7 +133,10 @@ fn smoke(
         *stage += 1;
         *waited = 0;
         if *stage < products.len() {
-            if products[*stage] == "globe" {
+            if *stage >= 4 {
+                controls.science = true;
+                controls.science_selected = *stage - 4;
+            } else if products[*stage] == "globe" {
                 controls.globe = true;
                 controls.product = "corridor".into();
                 bridge.request(&mut state, "corridor", "2026-10-18T17:00:00Z");
@@ -182,9 +198,23 @@ fn draw(
                 bridge.cancel(&mut state);
             }
             ui.checkbox(&mut controls.high_contrast, "High contrast");
+            ui.checkbox(&mut controls.science, "Measurement fixtures");
         });
         ui.add_space(4.0);
     });
+    if controls.science {
+        match wls_dashboard::scientific::retained() {
+            Ok(store) => {
+                wls_dashboard::scientific::draw(ctx, store, &mut controls.science_selected)
+            }
+            Err(error) => {
+                egui::CentralPanel::default().show(ctx, |ui| {
+                    ui.label(format!("Scientific fixtures unavailable: {error}"));
+                });
+            }
+        }
+        return;
+    }
     egui::TopBottomPanel::bottom("timeline").min_height(108.0).show(ctx,|ui|{
         ui.horizontal(|ui|{ui.strong("SYSTEM AVAILABLE AS OF");if ui.add(egui::Slider::new(&mut controls.hour,1..=17).text("UTC hour · 18 Oct 2026")).changed(){request=true;}
             if ui.button("Pin view").clicked(){match state.saved(){Ok(v)=>controls.saved=Some(v),Err(e)=>state.error=Some(e)}}
@@ -229,6 +259,13 @@ fn draw(
                 ui.separator();ui.strong("Exact synthetic evidence");
                 if let Some(supports)=row["assertion"]["support"].as_array(){for s in supports{ui.small(text(s,"artifactRef"));ui.label(text(s,"exactText"));ui.small(text(s,"digest"));ui.small(text(s,"locator"));}}
                 ui.separator();ui.label("Integrity: byte binding checked. Attribution / trusted time / corroboration / decision acceptance: unverified. No source collection or numerical execution is implied.");
+                ui.collapsing("Measurement context v2 / legacy migration",|ui|{
+                    ui.label(format!("Selection {} | View cutoff {}",text(row,"id"),projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("unknown")));
+                    ui.label("Reported value: retained source text. Derived physical value: unavailable.");
+                    ui.label("Quantity basis: insufficient legacy data. Acquisition quality: unknown. Timing: publisher-declared. Physical calibration: not applicable. Inference: not run.");
+                    ui.label("Uncertainty: unknown; no covariance or sampling design declared. Missing correlation does not mean independence.");
+                    ui.label("A separate v2 assertion can enrich this record. The original v1 evidence and saved cutoff remain unchanged.");
+                });
             }else{ui.label("Select a row or map marker. Tab navigates controls; arrow keys select results when no text control has focus.");}
         });
     });

@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wls.quantity-basis.v2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "wls.quantity-basis.v2"
+    },
+    "kind": {
+      "enum": [
+        "public-statistic",
+        "supplier-measurement",
+        "model"
+      ]
+    },
+    "dimensions": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "quantity": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "classification": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "classificationEdition": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reporter": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "partner": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "period": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "flow": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "massBasis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "valuation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "boundaryVersion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "quantity",
+            "unit",
+            "classification",
+            "classificationEdition",
+            "reporter",
+            "partner",
+            "period",
+            "flow",
+            "massBasis",
+            "currency",
+            "valuation",
+            "boundaryVersion"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "quantity": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "classification": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "classificationEdition": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reporter": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "partner": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "period": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "flow": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "massBasis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "valuation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "boundaryVersion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "method": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "equipment": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "installation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "material": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "batch": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "quantity",
+            "unit",
+            "classification",
+            "classificationEdition",
+            "reporter",
+            "partner",
+            "period",
+            "flow",
+            "massBasis",
+            "currency",
+            "valuation",
+            "boundaryVersion",
+            "method",
+            "equipment",
+            "installation",
+            "material",
+            "batch"
+          ]
+        }
+      ]
+    },
+    "transformationEvidence": {
+      "type": "array",
+      "maxItems": 520,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "kind",
+    "dimensions",
+    "transformationEvidence"
+  ]
+}

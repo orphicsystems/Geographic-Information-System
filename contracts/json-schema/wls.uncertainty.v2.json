@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wls.uncertainty.v2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "wls.uncertainty.v2"
+    },
+    "kind": {
+      "enum": [
+        "standard-deviation",
+        "standard-error",
+        "expanded-uncertainty",
+        "confidence-interval",
+        "credible-interval",
+        "deterministic-bound",
+        "model-score",
+        "unknown"
+      ]
+    },
+    "value": {
+      "type": [
+        "number",
+        "array",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "maxItems": 520,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      }
+    },
+    "covariance": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "coverage": {
+      "type": [
+        "number",
+        "object"
+      ]
+    },
+    "samplingDesign": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "kind",
+    "value",
+    "unit",
+    "method",
+    "evidenceRefs",
+    "covariance"
+  ]
+}

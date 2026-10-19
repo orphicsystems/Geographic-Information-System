@@ -1,0 +1,2352 @@
+{
+  "schema": "wls.followup-fixture-declarations.v1",
+  "mode": "synthetic-author-owned",
+  "availableAt": "2026-10-18T09:10:00Z",
+  "artifacts": {
+    "fixture:followup:clock-synchronization": {
+      "kind": "synthetic-affine-assumption",
+      "evidence": "Declared independent fixture, not a real synchronization certificate"
+    },
+    "fixture:followup:clock-request": {
+      "source_frame": {
+        "clock_id": "synthetic:device",
+        "time_scale": "device-monotonic",
+        "unit": "s"
+      },
+      "reference_frame": {
+        "clock_id": "synthetic:reference",
+        "time_scale": "reference-monotonic",
+        "unit": "s"
+      },
+      "observation": {
+        "device_time": 1003,
+        "evidence_id": "synthetic:offset-observation"
+      },
+      "model": {
+        "model_id": "synthetic:offset-model",
+        "device_origin": 1000,
+        "reference_origin": 1000000000000000,
+        "skew": 2,
+        "offset": 0.5,
+        "valid_device_interval": [
+          1000,
+          1010
+        ],
+        "synchronization_evidence_ids": [
+          "fixture:followup:clock-synchronization"
+        ]
+      },
+      "joint_covariance": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0
+        ],
+        [
+          0,
+          0,
+          1.25
+        ]
+      ],
+      "require_synchronization_evidence": true,
+      "expected_reference": {
+        "clock_id": "synthetic:reference",
+        "time_scale": "reference-monotonic",
+        "unit": "s"
+      }
+    },
+    "fixture:followup:clock-model": {
+      "model_id": "synthetic:offset-model",
+      "device_origin": 1000,
+      "reference_origin": 1000000000000000,
+      "skew": 2,
+      "offset": 0.5,
+      "valid_device_interval": [
+        1000,
+        1010
+      ],
+      "synchronization_evidence_ids": [
+        "fixture:followup:clock-synchronization"
+      ]
+    },
+    "fixture:followup:clock-observation": {
+      "device_time": 1003,
+      "evidence_id": "synthetic:offset-observation"
+    },
+    "fixture:followup:clock-policy": {
+      "sourceFrame": {
+        "clock_id": "synthetic:device",
+        "time_scale": "device-monotonic",
+        "unit": "s"
+      },
+      "expectedReference": {
+        "clock_id": "synthetic:reference",
+        "time_scale": "reference-monotonic",
+        "unit": "s"
+      },
+      "modelRebootDomain": "boot-1",
+      "observationRebootDomain": "boot-1"
+    },
+    "fixture:followup:calibration-evidence": {
+      "kind": "synthetic-fixture",
+      "statement": "Declared coefficient and joint covariance; no physical traceability"
+    },
+    "fixture:followup:scalar-request": {
+      "observation": {
+        "observation_id": "fixture:supplier-reading",
+        "artifact_id": "fixture:raw-reading",
+        "sensor_id": "fixture:sensor",
+        "quantity_id": "pressure",
+        "unit": "Pa",
+        "acquired_at": "2026-01-15T12:00:00Z",
+        "indicated_value": 3,
+        "raw_value": 3,
+        "environment": [
+          {
+            "quantity_id": "temperature",
+            "unit": "K",
+            "value": 293
+          }
+        ]
+      },
+      "profile": {
+        "profile_id": "fixture:profile",
+        "artifact_id": "fixture:profile-artifact",
+        "sensor_id": "fixture:sensor",
+        "quantity_id": "pressure",
+        "input_unit": "Pa",
+        "output_unit": "Pa",
+        "gain": 2,
+        "offset": 1,
+        "coefficient_covariance": [
+          [
+            0.25,
+            0.05
+          ],
+          [
+            0.05,
+            1
+          ]
+        ],
+        "valid_from": "2026-01-01T00:00:00Z",
+        "valid_until": "2026-02-01T00:00:00Z",
+        "reference_ids": [
+          "fixture:followup:calibration-evidence"
+        ],
+        "input_range": {
+          "minimum": 0,
+          "maximum": 10
+        },
+        "environment_requirements": [
+          {
+            "quantity_id": "temperature",
+            "unit": "K",
+            "interval": {
+              "minimum": 290,
+              "maximum": 300
+            }
+          }
+        ]
+      },
+      "joint": {
+        "values": [
+          [
+            4,
+            0.2,
+            0.1
+          ],
+          [
+            0.2,
+            0.25,
+            0.05
+          ],
+          [
+            0.1,
+            0.05,
+            1
+          ]
+        ],
+        "order": [
+          "x",
+          "g",
+          "b"
+        ],
+        "cross_covariance_policy": "declared",
+        "evidence_ids": [
+          "fixture:followup:calibration-evidence"
+        ]
+      },
+      "serving": {
+        "record_id": "fixture:serving",
+        "profile_id": "fixture:profile",
+        "reported_at": "2026-01-01T00:00:00Z",
+        "state": "active"
+      }
+    },
+    "fixture:followup:scalar-profile": {
+      "profile_id": "fixture:profile",
+      "artifact_id": "fixture:profile-artifact",
+      "sensor_id": "fixture:sensor",
+      "quantity_id": "pressure",
+      "input_unit": "Pa",
+      "output_unit": "Pa",
+      "gain": 2,
+      "offset": 1,
+      "coefficient_covariance": [
+        [
+          0.25,
+          0.05
+        ],
+        [
+          0.05,
+          1
+        ]
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2026-02-01T00:00:00Z",
+      "reference_ids": [
+        "fixture:followup:calibration-evidence"
+      ],
+      "input_range": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "environment_requirements": [
+        {
+          "quantity_id": "temperature",
+          "unit": "K",
+          "interval": {
+            "minimum": 290,
+            "maximum": 300
+          }
+        }
+      ]
+    },
+    "fixture:followup:scalar-observation": {
+      "observation_id": "fixture:supplier-reading",
+      "artifact_id": "fixture:raw-reading",
+      "sensor_id": "fixture:sensor",
+      "quantity_id": "pressure",
+      "unit": "Pa",
+      "acquired_at": "2026-01-15T12:00:00Z",
+      "indicated_value": 3,
+      "raw_value": 3,
+      "environment": [
+        {
+          "quantity_id": "temperature",
+          "unit": "K",
+          "value": 293
+        }
+      ]
+    },
+    "fixture:followup:scalar-serving": {
+      "record_id": "fixture:serving",
+      "profile_id": "fixture:profile",
+      "reported_at": "2026-01-01T00:00:00Z",
+      "state": "active"
+    },
+    "fixture:followup:batch-v1-request": {
+      "schema": "ciw.adapter-request.v1",
+      "operation_id": "rci.calibrate.v1",
+      "inputs": {
+        "assembly_toml": "schema = \"rci-assembly-v1\"\nassembly_id = \"bench-displacement-01\"\nversion = \"1\"\ntitle = \"First increment: T-Display-S3 node, documented displacement chain, bench mount\"\n\n[board]\nid = \"lilygo-t-display-s3\"\nmodel = \"LILYGO T-Display-S3\"\nrevision = \"ESP32-S3R8 16MB flash 8MB OPI PSRAM\"\nmcu = \"ESP32-S3\"\ncitation = \"https://wiki.lilygo.cc/products/t-display-series/t-display-s3/\"\nnotes = \"GPIO15 must be driven high before the panel and some peripherals are powered. Board replacement must not invent a new instrument identity.\"\n\n[interface]\nid = \"sim-bridge-counts\"\nkind = \"bridge-adc-counts\"\nelectrical = \"declared-simulated; a real LVDT or load-cell chain requires matched excitation and conditioning hardware, not a GPIO alias\"\ncitation = \"Prototype host stand-in. Physical front end is not electrically established by this file.\"\nnotes = \"Software abstraction does not make an unknown probe safe to connect.\"\n\n[instrument]\nid = \"displacement-head-01\"\nquantity = \"displacement\"\nunit = \"mm\"\nprinciple = \"linear-displacement-indication\"\nrange_min = 0.0\nrange_max = 25.0\ncitation = \"Prototype range declared for the assembled bench, not a certificate for an unidentified surplus head.\"\nnotes = \"Stage graduations are a comparison source, not automatic ground truth.\"\n\n[installation]\nid = \"bench-stand-01\"\nasset = \"hand-operated measuring stand\"\nmount = \"fixed fixture, visible mechanism, laptop receiver on wired transport\"\nnotes = \"Moving the head requires a new installation binding and requalification.\"\n\n[calibration]\nid = \"linear-v1\"\nmethod = \"linear\"\nraw_unit = \"count\"\noutput_unit = \"mm\"\ntheta = [0.01, 0.0]\nrange_min = 0.0\nrange_max = 2500.0\nsigma = 0.02\nsigma_unit = \"mm\"\nsigma_reason = \"Source is silent. Consumer-declared placeholder for the assembled bench; not a certificate and not a repeatability result.\"\ncitation = \"Declared prototype conversion y = 0.01 * (raw - 0). Not a NIST traceable certificate.\"\nnotes = \"A corrected reading is not automatically exact. Hysteresis is not absorbed into theta. Unknown uncertainty must not become zero.\"\n",
+        "calibration": {
+          "schema": "rci-calibration-binding.v1",
+          "calibration_id": "linear-v1",
+          "assembly_id": "bench-displacement-01",
+          "assembly_version": "1",
+          "installation_id": "bench-stand-01",
+          "assembly_digest": "6bb62585f79da4d9b07bf78d0966a181d26efb1beef78f3ecb72ce452ad222f4",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2026-02-01T00:00:00Z",
+          "parameter_order": [
+            "scale",
+            "zero_raw"
+          ],
+          "parameter_covariance": [
+            [
+              1e-10,
+              1e-7
+            ],
+            [
+              1e-7,
+              0.04
+            ]
+          ],
+          "residual_correlation": "independent",
+          "raw_parameter_independent": true
+        },
+        "records": [
+          {
+            "raw_record_b64": "ewogICJvYnNlcnZhdGlvbl9pZCI6ICJ3bHMtZXhwbGljaXRseS1zeW50aGV0aWM6MCIsCiAgInNlc3Npb25faWQiOiAid2xzLWV4cGxpY2l0bHktc3ludGhldGljIiwKICAic2VxdWVuY2UiOiAwLAogICJkZXZpY2VfdGlja3MiOiAwLAogICJ0aW1lc3RhbXBfbWVhbmluZyI6ICJkZXZpY2VfY2xvY2tfYXRfcmVhZG91dCIsCiAgImFzc2VtYmx5X2lkIjogImJlbmNoLWRpc3BsYWNlbWVudC0wMSIsCiAgImFzc2VtYmx5X3ZlcnNpb24iOiAiMSIsCiAgImNhbGlicmF0aW9uX2lkIjogImxpbmVhci12MSIsCiAgInJhdyI6IDEwMC4wLAogICJyYXdfdW5pdCI6ICJjb3VudCIsCiAgImluZGljYXRlZCI6IDEuMCwKICAiaW5kaWNhdGVkX3VuaXQiOiAibW0iLAogICJzaWdtYSI6IDAuMDIsCiAgInNpZ21hX3VuaXQiOiAibW0iLAogICJzaWdtYV9yZWFzb24iOiAiU291cmNlIGlzIHNpbGVudC4gQ29uc3VtZXItZGVjbGFyZWQgcGxhY2Vob2xkZXIgZm9yIHRoZSBhc3NlbWJsZWQgYmVuY2g7IG5vdCBhIGNlcnRpZmljYXRlIGFuZCBub3QgYSByZXBlYXRhYmlsaXR5IHJlc3VsdC4iLAogICJxdWFsaXR5IjogewogICAgImFjcXVpc2l0aW9uIjogInJlY2VpdmVkIiwKICAgICJ0aW1pbmciOiAiZGV2aWNlX2Nsb2NrIiwKICAgICJjYWxpYnJhdGlvbiI6ICJhcHBsaWNhYmxlIiwKICAgICJpbmZlcmVuY2UiOiAibm90X3J1biIKICB9Cn0K",
+            "observed_at": "2026-01-15T12:00:00Z"
+          },
+          {
+            "raw_record_b64": "ewogICJvYnNlcnZhdGlvbl9pZCI6ICJ3bHMtZXhwbGljaXRseS1zeW50aGV0aWM6MSIsCiAgInNlc3Npb25faWQiOiAid2xzLWV4cGxpY2l0bHktc3ludGhldGljIiwKICAic2VxdWVuY2UiOiAxLAogICJkZXZpY2VfdGlja3MiOiAxLAogICJ0aW1lc3RhbXBfbWVhbmluZyI6ICJkZXZpY2VfY2xvY2tfYXRfcmVhZG91dCIsCiAgImFzc2VtYmx5X2lkIjogImJlbmNoLWRpc3BsYWNlbWVudC0wMSIsCiAgImFzc2VtYmx5X3ZlcnNpb24iOiAiMSIsCiAgImNhbGlicmF0aW9uX2lkIjogImxpbmVhci12MSIsCiAgInJhdyI6IDIwMC4wLAogICJyYXdfdW5pdCI6ICJjb3VudCIsCiAgImluZGljYXRlZCI6IDIuMCwKICAiaW5kaWNhdGVkX3VuaXQiOiAibW0iLAogICJzaWdtYSI6IDAuMDIsCiAgInNpZ21hX3VuaXQiOiAibW0iLAogICJzaWdtYV9yZWFzb24iOiAiU291cmNlIGlzIHNpbGVudC4gQ29uc3VtZXItZGVjbGFyZWQgcGxhY2Vob2xkZXIgZm9yIHRoZSBhc3NlbWJsZWQgYmVuY2g7IG5vdCBhIGNlcnRpZmljYXRlIGFuZCBub3QgYSByZXBlYXRhYmlsaXR5IHJlc3VsdC4iLAogICJxdWFsaXR5IjogewogICAgImFjcXVpc2l0aW9uIjogInJlY2VpdmVkIiwKICAgICJ0aW1pbmciOiAiZGV2aWNlX2Nsb2NrIiwKICAgICJjYWxpYnJhdGlvbiI6ICJhcHBsaWNhYmxlIiwKICAgICJpbmZlcmVuY2UiOiAibm90X3J1biIKICB9Cn0K",
+            "observed_at": "2026-01-15T12:00:00Z"
+          }
+        ],
+        "raw_covariance": [
+          [
+            0.25,
+            0
+          ],
+          [
+            0,
+            0.25
+          ]
+        ]
+      }
+    },
+    "fixture:followup:batch-v1-profile": {
+      "schema": "rci-calibration-binding.v1",
+      "calibration_id": "linear-v1",
+      "assembly_id": "bench-displacement-01",
+      "assembly_version": "1",
+      "installation_id": "bench-stand-01",
+      "assembly_digest": "6bb62585f79da4d9b07bf78d0966a181d26efb1beef78f3ecb72ce452ad222f4",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2026-02-01T00:00:00Z",
+      "parameter_order": [
+        "scale",
+        "zero_raw"
+      ],
+      "parameter_covariance": [
+        [
+          1e-10,
+          1e-7
+        ],
+        [
+          1e-7,
+          0.04
+        ]
+      ],
+      "residual_correlation": "independent",
+      "raw_parameter_independent": true
+    },
+    "fixture:followup:batch-v1-assembly": {
+      "toml": "schema = \"rci-assembly-v1\"\nassembly_id = \"bench-displacement-01\"\nversion = \"1\"\ntitle = \"First increment: T-Display-S3 node, documented displacement chain, bench mount\"\n\n[board]\nid = \"lilygo-t-display-s3\"\nmodel = \"LILYGO T-Display-S3\"\nrevision = \"ESP32-S3R8 16MB flash 8MB OPI PSRAM\"\nmcu = \"ESP32-S3\"\ncitation = \"https://wiki.lilygo.cc/products/t-display-series/t-display-s3/\"\nnotes = \"GPIO15 must be driven high before the panel and some peripherals are powered. Board replacement must not invent a new instrument identity.\"\n\n[interface]\nid = \"sim-bridge-counts\"\nkind = \"bridge-adc-counts\"\nelectrical = \"declared-simulated; a real LVDT or load-cell chain requires matched excitation and conditioning hardware, not a GPIO alias\"\ncitation = \"Prototype host stand-in. Physical front end is not electrically established by this file.\"\nnotes = \"Software abstraction does not make an unknown probe safe to connect.\"\n\n[instrument]\nid = \"displacement-head-01\"\nquantity = \"displacement\"\nunit = \"mm\"\nprinciple = \"linear-displacement-indication\"\nrange_min = 0.0\nrange_max = 25.0\ncitation = \"Prototype range declared for the assembled bench, not a certificate for an unidentified surplus head.\"\nnotes = \"Stage graduations are a comparison source, not automatic ground truth.\"\n\n[installation]\nid = \"bench-stand-01\"\nasset = \"hand-operated measuring stand\"\nmount = \"fixed fixture, visible mechanism, laptop receiver on wired transport\"\nnotes = \"Moving the head requires a new installation binding and requalification.\"\n\n[calibration]\nid = \"linear-v1\"\nmethod = \"linear\"\nraw_unit = \"count\"\noutput_unit = \"mm\"\ntheta = [0.01, 0.0]\nrange_min = 0.0\nrange_max = 2500.0\nsigma = 0.02\nsigma_unit = \"mm\"\nsigma_reason = \"Source is silent. Consumer-declared placeholder for the assembled bench; not a certificate and not a repeatability result.\"\ncitation = \"Declared prototype conversion y = 0.01 * (raw - 0). Not a NIST traceable certificate.\"\nnotes = \"A corrected reading is not automatically exact. Hysteresis is not absorbed into theta. Unknown uncertainty must not become zero.\"\n"
+    },
+    "fixture:followup:batch-v1-rawBatch": [
+      {
+        "raw_record_b64": "ewogICJvYnNlcnZhdGlvbl9pZCI6ICJ3bHMtZXhwbGljaXRseS1zeW50aGV0aWM6MCIsCiAgInNlc3Npb25faWQiOiAid2xzLWV4cGxpY2l0bHktc3ludGhldGljIiwKICAic2VxdWVuY2UiOiAwLAogICJkZXZpY2VfdGlja3MiOiAwLAogICJ0aW1lc3RhbXBfbWVhbmluZyI6ICJkZXZpY2VfY2xvY2tfYXRfcmVhZG91dCIsCiAgImFzc2VtYmx5X2lkIjogImJlbmNoLWRpc3BsYWNlbWVudC0wMSIsCiAgImFzc2VtYmx5X3ZlcnNpb24iOiAiMSIsCiAgImNhbGlicmF0aW9uX2lkIjogImxpbmVhci12MSIsCiAgInJhdyI6IDEwMC4wLAogICJyYXdfdW5pdCI6ICJjb3VudCIsCiAgImluZGljYXRlZCI6IDEuMCwKICAiaW5kaWNhdGVkX3VuaXQiOiAibW0iLAogICJzaWdtYSI6IDAuMDIsCiAgInNpZ21hX3VuaXQiOiAibW0iLAogICJzaWdtYV9yZWFzb24iOiAiU291cmNlIGlzIHNpbGVudC4gQ29uc3VtZXItZGVjbGFyZWQgcGxhY2Vob2xkZXIgZm9yIHRoZSBhc3NlbWJsZWQgYmVuY2g7IG5vdCBhIGNlcnRpZmljYXRlIGFuZCBub3QgYSByZXBlYXRhYmlsaXR5IHJlc3VsdC4iLAogICJxdWFsaXR5IjogewogICAgImFjcXVpc2l0aW9uIjogInJlY2VpdmVkIiwKICAgICJ0aW1pbmciOiAiZGV2aWNlX2Nsb2NrIiwKICAgICJjYWxpYnJhdGlvbiI6ICJhcHBsaWNhYmxlIiwKICAgICJpbmZlcmVuY2UiOiAibm90X3J1biIKICB9Cn0K",
+        "observed_at": "2026-01-15T12:00:00Z"
+      },
+      {
+        "raw_record_b64": "ewogICJvYnNlcnZhdGlvbl9pZCI6ICJ3bHMtZXhwbGljaXRseS1zeW50aGV0aWM6MSIsCiAgInNlc3Npb25faWQiOiAid2xzLWV4cGxpY2l0bHktc3ludGhldGljIiwKICAic2VxdWVuY2UiOiAxLAogICJkZXZpY2VfdGlja3MiOiAxLAogICJ0aW1lc3RhbXBfbWVhbmluZyI6ICJkZXZpY2VfY2xvY2tfYXRfcmVhZG91dCIsCiAgImFzc2VtYmx5X2lkIjogImJlbmNoLWRpc3BsYWNlbWVudC0wMSIsCiAgImFzc2VtYmx5X3ZlcnNpb24iOiAiMSIsCiAgImNhbGlicmF0aW9uX2lkIjogImxpbmVhci12MSIsCiAgInJhdyI6IDIwMC4wLAogICJyYXdfdW5pdCI6ICJjb3VudCIsCiAgImluZGljYXRlZCI6IDIuMCwKICAiaW5kaWNhdGVkX3VuaXQiOiAibW0iLAogICJzaWdtYSI6IDAuMDIsCiAgInNpZ21hX3VuaXQiOiAibW0iLAogICJzaWdtYV9yZWFzb24iOiAiU291cmNlIGlzIHNpbGVudC4gQ29uc3VtZXItZGVjbGFyZWQgcGxhY2Vob2xkZXIgZm9yIHRoZSBhc3NlbWJsZWQgYmVuY2g7IG5vdCBhIGNlcnRpZmljYXRlIGFuZCBub3QgYSByZXBlYXRhYmlsaXR5IHJlc3VsdC4iLAogICJxdWFsaXR5IjogewogICAgImFjcXVpc2l0aW9uIjogInJlY2VpdmVkIiwKICAgICJ0aW1pbmciOiAiZGV2aWNlX2Nsb2NrIiwKICAgICJjYWxpYnJhdGlvbiI6ICJhcHBsaWNhYmxlIiwKICAgICJpbmZlcmVuY2UiOiAibm90X3J1biIKICB9Cn0K",
+        "observed_at": "2026-01-15T12:00:00Z"
+      }
+    ],
+    "synthetic-fixture:bench-displacement-01:covariance-basis-v2": {
+      "kind": "author-owned-synthetic-covariance-assumption",
+      "scope": "no physical calibration or completeness claim"
+    },
+    "fixture:followup:batch-v2-request": {
+      "schema": "ciw.adapter-request.v1",
+      "operation_id": "rci.calibrate.v2",
+      "inputs": {
+        "assembly_toml": "schema = \"rci-assembly-v1\"\nassembly_id = \"bench-displacement-01\"\nversion = \"1\"\ntitle = \"First increment: T-Display-S3 node, documented displacement chain, bench mount\"\n\n[board]\nid = \"lilygo-t-display-s3\"\nmodel = \"LILYGO T-Display-S3\"\nrevision = \"ESP32-S3R8 16MB flash 8MB OPI PSRAM\"\nmcu = \"ESP32-S3\"\ncitation = \"https://wiki.lilygo.cc/products/t-display-series/t-display-s3/\"\nnotes = \"GPIO15 must be driven high before the panel and some peripherals are powered. Board replacement must not invent a new instrument identity.\"\n\n[interface]\nid = \"sim-bridge-counts\"\nkind = \"bridge-adc-counts\"\nelectrical = \"declared-simulated; a real LVDT or load-cell chain requires matched excitation and conditioning hardware, not a GPIO alias\"\ncitation = \"Prototype host stand-in. Physical front end is not electrically established by this file.\"\nnotes = \"Software abstraction does not make an unknown probe safe to connect.\"\n\n[instrument]\nid = \"displacement-head-01\"\nquantity = \"displacement\"\nunit = \"mm\"\nprinciple = \"linear-displacement-indication\"\nrange_min = 0.0\nrange_max = 25.0\ncitation = \"Prototype range declared for the assembled bench, not a certificate for an unidentified surplus head.\"\nnotes = \"Stage graduations are a comparison source, not automatic ground truth.\"\n\n[installation]\nid = \"bench-stand-01\"\nasset = \"hand-operated measuring stand\"\nmount = \"fixed fixture, visible mechanism, laptop receiver on wired transport\"\nnotes = \"Moving the head requires a new installation binding and requalification.\"\n\n[calibration]\nid = \"linear-v1\"\nmethod = \"linear\"\nraw_unit = \"count\"\noutput_unit = \"mm\"\ntheta = [0.01, 0.0]\nrange_min = 0.0\nrange_max = 2500.0\nsigma = 0.02\nsigma_unit = \"mm\"\nsigma_reason = \"Source is silent. Consumer-declared placeholder for the assembled bench; not a certificate and not a repeatability result.\"\ncitation = \"Declared prototype conversion y = 0.01 * (raw - 0). Not a NIST traceable certificate.\"\nnotes = \"A corrected reading is not automatically exact. Hysteresis is not absorbed into theta. Unknown uncertainty must not become zero.\"\n",
+        "calibration": {
+          "schema": "rci-calibration-binding.v2",
+          "calibration_id": "linear-v1",
+          "assembly_id": "bench-displacement-01",
+          "assembly_version": "1",
+          "installation_id": "bench-stand-01",
+          "assembly_digest": "6bb62585f79da4d9b07bf78d0966a181d26efb1beef78f3ecb72ce452ad222f4",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2026-02-01T00:00:00Z",
+          "parameter_order": [
+            "scale",
+            "zero_raw"
+          ],
+          "parameter_covariance": [
+            [
+              1e-10,
+              1e-7
+            ],
+            [
+              1e-7,
+              0.04
+            ]
+          ],
+          "residual_correlation": "independent",
+          "raw_parameter_independent": true,
+          "covariance_basis": {
+            "schema": "rci-covariance-basis.v1",
+            "parameter_components": [
+              {
+                "component_id": "fit",
+                "kind": "fitting",
+                "status": "included",
+                "covariance": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0.02
+                  ]
+                ],
+                "represented_by": null,
+                "reason": "Synthetic fit contributes zero-parameter variance 0.02 count^2; independent of declared reference contribution",
+                "evidence_ids": [
+                  "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+                ],
+                "dependency_ids": [
+                  "synthetic-fit:bench-displacement-01"
+                ],
+                "shared_source_ids": []
+              },
+              {
+                "component_id": "reference",
+                "kind": "reference_standard",
+                "status": "included",
+                "covariance": [
+                  [
+                    1e-10,
+                    1e-7
+                  ],
+                  [
+                    1e-7,
+                    0.02
+                  ]
+                ],
+                "represented_by": null,
+                "reason": "Synthetic reference contribution is already expressed in native [scale,zero_raw] parameter coordinates and is added exactly once",
+                "evidence_ids": [
+                  "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+                ],
+                "dependency_ids": [
+                  "synthetic-reference:bench-displacement-01"
+                ],
+                "shared_source_ids": [
+                  "synthetic-reference:bench-displacement-01"
+                ]
+              },
+              {
+                "component_id": "other-systematics",
+                "kind": "shared_systematic",
+                "status": "excluded",
+                "covariance": null,
+                "represented_by": null,
+                "reason": "Synthetic fixture models no additional shared environmental/systematic effects; this exclusion is a scope limitation, not a physical completeness claim",
+                "evidence_ids": [
+                  "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+                ],
+                "dependency_ids": [],
+                "shared_source_ids": []
+              }
+            ],
+            "raw": {
+              "reason": "Independent synthetic acquisition noise; matrix order matches records",
+              "evidence_ids": [
+                "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+              ],
+              "dependency_ids": [
+                "synthetic-acquisition:bench-displacement-01"
+              ],
+              "shared_source_ids": []
+            },
+            "residual": {
+              "scope": "additional_independent_output_residual",
+              "reason": "Synthetic residual excludes all parameter/reference/raw contributions and is independent across records and of the other components",
+              "evidence_ids": [
+                "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+              ],
+              "dependency_ids": [
+                "synthetic-residual:bench-displacement-01"
+              ],
+              "shared_source_ids": []
+            },
+            "independence": {
+              "parameter_components": true,
+              "raw_parameter": true,
+              "residual_other": true,
+              "reason": "The synthetic generative construction specifies independent fit, reference, raw-noise, and residual latent variables; identifiers alone do not establish this",
+              "evidence_ids": [
+                "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+              ]
+            }
+          }
+        },
+        "records": [
+          {
+            "raw_record_b64": "ewogICJvYnNlcnZhdGlvbl9pZCI6ICJ3bHMtZXhwbGljaXRseS1zeW50aGV0aWM6MCIsCiAgInNlc3Npb25faWQiOiAid2xzLWV4cGxpY2l0bHktc3ludGhldGljIiwKICAic2VxdWVuY2UiOiAwLAogICJkZXZpY2VfdGlja3MiOiAwLAogICJ0aW1lc3RhbXBfbWVhbmluZyI6ICJkZXZpY2VfY2xvY2tfYXRfcmVhZG91dCIsCiAgImFzc2VtYmx5X2lkIjogImJlbmNoLWRpc3BsYWNlbWVudC0wMSIsCiAgImFzc2VtYmx5X3ZlcnNpb24iOiAiMSIsCiAgImNhbGlicmF0aW9uX2lkIjogImxpbmVhci12MSIsCiAgInJhdyI6IDEwMC4wLAogICJyYXdfdW5pdCI6ICJjb3VudCIsCiAgImluZGljYXRlZCI6IDEuMCwKICAiaW5kaWNhdGVkX3VuaXQiOiAibW0iLAogICJzaWdtYSI6IDAuMDIsCiAgInNpZ21hX3VuaXQiOiAibW0iLAogICJzaWdtYV9yZWFzb24iOiAiU291cmNlIGlzIHNpbGVudC4gQ29uc3VtZXItZGVjbGFyZWQgcGxhY2Vob2xkZXIgZm9yIHRoZSBhc3NlbWJsZWQgYmVuY2g7IG5vdCBhIGNlcnRpZmljYXRlIGFuZCBub3QgYSByZXBlYXRhYmlsaXR5IHJlc3VsdC4iLAogICJxdWFsaXR5IjogewogICAgImFjcXVpc2l0aW9uIjogInJlY2VpdmVkIiwKICAgICJ0aW1pbmciOiAiZGV2aWNlX2Nsb2NrIiwKICAgICJjYWxpYnJhdGlvbiI6ICJhcHBsaWNhYmxlIiwKICAgICJpbmZlcmVuY2UiOiAibm90X3J1biIKICB9Cn0K",
+            "observed_at": "2026-01-15T12:00:00Z"
+          },
+          {
+            "raw_record_b64": "ewogICJvYnNlcnZhdGlvbl9pZCI6ICJ3bHMtZXhwbGljaXRseS1zeW50aGV0aWM6MSIsCiAgInNlc3Npb25faWQiOiAid2xzLWV4cGxpY2l0bHktc3ludGhldGljIiwKICAic2VxdWVuY2UiOiAxLAogICJkZXZpY2VfdGlja3MiOiAxLAogICJ0aW1lc3RhbXBfbWVhbmluZyI6ICJkZXZpY2VfY2xvY2tfYXRfcmVhZG91dCIsCiAgImFzc2VtYmx5X2lkIjogImJlbmNoLWRpc3BsYWNlbWVudC0wMSIsCiAgImFzc2VtYmx5X3ZlcnNpb24iOiAiMSIsCiAgImNhbGlicmF0aW9uX2lkIjogImxpbmVhci12MSIsCiAgInJhdyI6IDIwMC4wLAogICJyYXdfdW5pdCI6ICJjb3VudCIsCiAgImluZGljYXRlZCI6IDIuMCwKICAiaW5kaWNhdGVkX3VuaXQiOiAibW0iLAogICJzaWdtYSI6IDAuMDIsCiAgInNpZ21hX3VuaXQiOiAibW0iLAogICJzaWdtYV9yZWFzb24iOiAiU291cmNlIGlzIHNpbGVudC4gQ29uc3VtZXItZGVjbGFyZWQgcGxhY2Vob2xkZXIgZm9yIHRoZSBhc3NlbWJsZWQgYmVuY2g7IG5vdCBhIGNlcnRpZmljYXRlIGFuZCBub3QgYSByZXBlYXRhYmlsaXR5IHJlc3VsdC4iLAogICJxdWFsaXR5IjogewogICAgImFjcXVpc2l0aW9uIjogInJlY2VpdmVkIiwKICAgICJ0aW1pbmciOiAiZGV2aWNlX2Nsb2NrIiwKICAgICJjYWxpYnJhdGlvbiI6ICJhcHBsaWNhYmxlIiwKICAgICJpbmZlcmVuY2UiOiAibm90X3J1biIKICB9Cn0K",
+            "observed_at": "2026-01-15T12:00:00Z"
+          }
+        ],
+        "raw_covariance": [
+          [
+            0.25,
+            0
+          ],
+          [
+            0,
+            0.25
+          ]
+        ]
+      }
+    },
+    "fixture:followup:batch-v2-profile": {
+      "schema": "rci-calibration-binding.v2",
+      "calibration_id": "linear-v1",
+      "assembly_id": "bench-displacement-01",
+      "assembly_version": "1",
+      "installation_id": "bench-stand-01",
+      "assembly_digest": "6bb62585f79da4d9b07bf78d0966a181d26efb1beef78f3ecb72ce452ad222f4",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2026-02-01T00:00:00Z",
+      "parameter_order": [
+        "scale",
+        "zero_raw"
+      ],
+      "parameter_covariance": [
+        [
+          1e-10,
+          1e-7
+        ],
+        [
+          1e-7,
+          0.04
+        ]
+      ],
+      "residual_correlation": "independent",
+      "raw_parameter_independent": true,
+      "covariance_basis": {
+        "schema": "rci-covariance-basis.v1",
+        "parameter_components": [
+          {
+            "component_id": "fit",
+            "kind": "fitting",
+            "status": "included",
+            "covariance": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0.02
+              ]
+            ],
+            "represented_by": null,
+            "reason": "Synthetic fit contributes zero-parameter variance 0.02 count^2; independent of declared reference contribution",
+            "evidence_ids": [
+              "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+            ],
+            "dependency_ids": [
+              "synthetic-fit:bench-displacement-01"
+            ],
+            "shared_source_ids": []
+          },
+          {
+            "component_id": "reference",
+            "kind": "reference_standard",
+            "status": "included",
+            "covariance": [
+              [
+                1e-10,
+                1e-7
+              ],
+              [
+                1e-7,
+                0.02
+              ]
+            ],
+            "represented_by": null,
+            "reason": "Synthetic reference contribution is already expressed in native [scale,zero_raw] parameter coordinates and is added exactly once",
+            "evidence_ids": [
+              "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+            ],
+            "dependency_ids": [
+              "synthetic-reference:bench-displacement-01"
+            ],
+            "shared_source_ids": [
+              "synthetic-reference:bench-displacement-01"
+            ]
+          },
+          {
+            "component_id": "other-systematics",
+            "kind": "shared_systematic",
+            "status": "excluded",
+            "covariance": null,
+            "represented_by": null,
+            "reason": "Synthetic fixture models no additional shared environmental/systematic effects; this exclusion is a scope limitation, not a physical completeness claim",
+            "evidence_ids": [
+              "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+            ],
+            "dependency_ids": [],
+            "shared_source_ids": []
+          }
+        ],
+        "raw": {
+          "reason": "Independent synthetic acquisition noise; matrix order matches records",
+          "evidence_ids": [
+            "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+          ],
+          "dependency_ids": [
+            "synthetic-acquisition:bench-displacement-01"
+          ],
+          "shared_source_ids": []
+        },
+        "residual": {
+          "scope": "additional_independent_output_residual",
+          "reason": "Synthetic residual excludes all parameter/reference/raw contributions and is independent across records and of the other components",
+          "evidence_ids": [
+            "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+          ],
+          "dependency_ids": [
+            "synthetic-residual:bench-displacement-01"
+          ],
+          "shared_source_ids": []
+        },
+        "independence": {
+          "parameter_components": true,
+          "raw_parameter": true,
+          "residual_other": true,
+          "reason": "The synthetic generative construction specifies independent fit, reference, raw-noise, and residual latent variables; identifiers alone do not establish this",
+          "evidence_ids": [
+            "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+          ]
+        }
+      }
+    },
+    "fixture:followup:batch-v2-assembly": {
+      "toml": "schema = \"rci-assembly-v1\"\nassembly_id = \"bench-displacement-01\"\nversion = \"1\"\ntitle = \"First increment: T-Display-S3 node, documented displacement chain, bench mount\"\n\n[board]\nid = \"lilygo-t-display-s3\"\nmodel = \"LILYGO T-Display-S3\"\nrevision = \"ESP32-S3R8 16MB flash 8MB OPI PSRAM\"\nmcu = \"ESP32-S3\"\ncitation = \"https://wiki.lilygo.cc/products/t-display-series/t-display-s3/\"\nnotes = \"GPIO15 must be driven high before the panel and some peripherals are powered. Board replacement must not invent a new instrument identity.\"\n\n[interface]\nid = \"sim-bridge-counts\"\nkind = \"bridge-adc-counts\"\nelectrical = \"declared-simulated; a real LVDT or load-cell chain requires matched excitation and conditioning hardware, not a GPIO alias\"\ncitation = \"Prototype host stand-in. Physical front end is not electrically established by this file.\"\nnotes = \"Software abstraction does not make an unknown probe safe to connect.\"\n\n[instrument]\nid = \"displacement-head-01\"\nquantity = \"displacement\"\nunit = \"mm\"\nprinciple = \"linear-displacement-indication\"\nrange_min = 0.0\nrange_max = 25.0\ncitation = \"Prototype range declared for the assembled bench, not a certificate for an unidentified surplus head.\"\nnotes = \"Stage graduations are a comparison source, not automatic ground truth.\"\n\n[installation]\nid = \"bench-stand-01\"\nasset = \"hand-operated measuring stand\"\nmount = \"fixed fixture, visible mechanism, laptop receiver on wired transport\"\nnotes = \"Moving the head requires a new installation binding and requalification.\"\n\n[calibration]\nid = \"linear-v1\"\nmethod = \"linear\"\nraw_unit = \"count\"\noutput_unit = \"mm\"\ntheta = [0.01, 0.0]\nrange_min = 0.0\nrange_max = 2500.0\nsigma = 0.02\nsigma_unit = \"mm\"\nsigma_reason = \"Source is silent. Consumer-declared placeholder for the assembled bench; not a certificate and not a repeatability result.\"\ncitation = \"Declared prototype conversion y = 0.01 * (raw - 0). Not a NIST traceable certificate.\"\nnotes = \"A corrected reading is not automatically exact. Hysteresis is not absorbed into theta. Unknown uncertainty must not become zero.\"\n"
+    },
+    "fixture:followup:batch-v2-rawBatch": [
+      {
+        "raw_record_b64": "ewogICJvYnNlcnZhdGlvbl9pZCI6ICJ3bHMtZXhwbGljaXRseS1zeW50aGV0aWM6MCIsCiAgInNlc3Npb25faWQiOiAid2xzLWV4cGxpY2l0bHktc3ludGhldGljIiwKICAic2VxdWVuY2UiOiAwLAogICJkZXZpY2VfdGlja3MiOiAwLAogICJ0aW1lc3RhbXBfbWVhbmluZyI6ICJkZXZpY2VfY2xvY2tfYXRfcmVhZG91dCIsCiAgImFzc2VtYmx5X2lkIjogImJlbmNoLWRpc3BsYWNlbWVudC0wMSIsCiAgImFzc2VtYmx5X3ZlcnNpb24iOiAiMSIsCiAgImNhbGlicmF0aW9uX2lkIjogImxpbmVhci12MSIsCiAgInJhdyI6IDEwMC4wLAogICJyYXdfdW5pdCI6ICJjb3VudCIsCiAgImluZGljYXRlZCI6IDEuMCwKICAiaW5kaWNhdGVkX3VuaXQiOiAibW0iLAogICJzaWdtYSI6IDAuMDIsCiAgInNpZ21hX3VuaXQiOiAibW0iLAogICJzaWdtYV9yZWFzb24iOiAiU291cmNlIGlzIHNpbGVudC4gQ29uc3VtZXItZGVjbGFyZWQgcGxhY2Vob2xkZXIgZm9yIHRoZSBhc3NlbWJsZWQgYmVuY2g7IG5vdCBhIGNlcnRpZmljYXRlIGFuZCBub3QgYSByZXBlYXRhYmlsaXR5IHJlc3VsdC4iLAogICJxdWFsaXR5IjogewogICAgImFjcXVpc2l0aW9uIjogInJlY2VpdmVkIiwKICAgICJ0aW1pbmciOiAiZGV2aWNlX2Nsb2NrIiwKICAgICJjYWxpYnJhdGlvbiI6ICJhcHBsaWNhYmxlIiwKICAgICJpbmZlcmVuY2UiOiAibm90X3J1biIKICB9Cn0K",
+        "observed_at": "2026-01-15T12:00:00Z"
+      },
+      {
+        "raw_record_b64": "ewogICJvYnNlcnZhdGlvbl9pZCI6ICJ3bHMtZXhwbGljaXRseS1zeW50aGV0aWM6MSIsCiAgInNlc3Npb25faWQiOiAid2xzLWV4cGxpY2l0bHktc3ludGhldGljIiwKICAic2VxdWVuY2UiOiAxLAogICJkZXZpY2VfdGlja3MiOiAxLAogICJ0aW1lc3RhbXBfbWVhbmluZyI6ICJkZXZpY2VfY2xvY2tfYXRfcmVhZG91dCIsCiAgImFzc2VtYmx5X2lkIjogImJlbmNoLWRpc3BsYWNlbWVudC0wMSIsCiAgImFzc2VtYmx5X3ZlcnNpb24iOiAiMSIsCiAgImNhbGlicmF0aW9uX2lkIjogImxpbmVhci12MSIsCiAgInJhdyI6IDIwMC4wLAogICJyYXdfdW5pdCI6ICJjb3VudCIsCiAgImluZGljYXRlZCI6IDIuMCwKICAiaW5kaWNhdGVkX3VuaXQiOiAibW0iLAogICJzaWdtYSI6IDAuMDIsCiAgInNpZ21hX3VuaXQiOiAibW0iLAogICJzaWdtYV9yZWFzb24iOiAiU291cmNlIGlzIHNpbGVudC4gQ29uc3VtZXItZGVjbGFyZWQgcGxhY2Vob2xkZXIgZm9yIHRoZSBhc3NlbWJsZWQgYmVuY2g7IG5vdCBhIGNlcnRpZmljYXRlIGFuZCBub3QgYSByZXBlYXRhYmlsaXR5IHJlc3VsdC4iLAogICJxdWFsaXR5IjogewogICAgImFjcXVpc2l0aW9uIjogInJlY2VpdmVkIiwKICAgICJ0aW1pbmciOiAiZGV2aWNlX2Nsb2NrIiwKICAgICJjYWxpYnJhdGlvbiI6ICJhcHBsaWNhYmxlIiwKICAgICJpbmZlcmVuY2UiOiAibm90X3J1biIKICB9Cn0K",
+        "observed_at": "2026-01-15T12:00:00Z"
+      }
+    ],
+    "fixture:followup:surface-request": {
+      "surface": "plane",
+      "chart": {
+        "u": [
+          -2,
+          2
+        ],
+        "v": [
+          -2,
+          2
+        ]
+      },
+      "start": {
+        "u0": 0,
+        "v0": 0,
+        "heading": 0.2
+      },
+      "length": 1,
+      "steps": 8,
+      "method": "rk4",
+      "units": {
+        "length": "m",
+        "angle": "radian"
+      },
+      "frame": "local-model-ambient",
+      "refinementTolerance": 1e-8,
+      "perturbation": {
+        "lateral": 0.001,
+        "heading": 0.001
+      },
+      "initialCovariance": [
+        [
+          0.000001,
+          0
+        ],
+        [
+          0,
+          0.000001
+        ]
+      ],
+      "constraints": {
+        "max_cross_track_error": 0.01,
+        "max_heading_error": 0.01,
+        "max_path_length": 2
+      },
+      "boundaryClearance": null
+    },
+    "fixture:followup:surface-expected-inspection": {
+      "schema": "surface-inspection-request-v1",
+      "scope": "sampled-first-order-planning-only",
+      "context": {
+        "world_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "ifc_class": "IfcOpeningElement",
+        "global_id": "explicit-synthetic-element",
+        "quantity": "Width",
+        "spatial_frame_id": "local-model-ambient",
+        "mapping_digest": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "units": {
+        "length": "m",
+        "angle": "radian"
+      },
+      "tolerance": {
+        "lateral_m": 0.001,
+        "heading_rad": 0.001
+      },
+      "limits": {
+        "cross_track_m": 0.01,
+        "heading_rad": 0.01,
+        "path_length_m": 2,
+        "wronskian_drift": 1e-8
+      },
+      "candidates": {
+        "local-plane": "b7f779323331ac1a2b7b9e944d47e6b8d1f0e9383b71458cddeb9bf94c604ace"
+      },
+      "request_digest": "9eee31595b870a4c5aee63f8271882a9cc8de5cb9eac0633d504bcb7c9f7e459"
+    },
+    "fixture:followup:surface-transfer-records": {
+      "local-plane": {
+        "schema": "path-transfer-record-v2",
+        "contract": "path-sensitivity-boundary-v1",
+        "frame": "transverse-to-gamma, parallel-transported",
+        "units": {
+          "length": "m",
+          "angle": "radian"
+        },
+        "source_digest": "sha256:6e0f2343f02df7527986fe53e271e535",
+        "resolution": {
+          "method": "rk4",
+          "samples": 17,
+          "max_step": 0.0625,
+          "uniform": true,
+          "convergence": {
+            "basis": "not-established: no step-doubling comparison was run for this path; call estimate_convergence(envelope) to pay for one",
+            "order": null,
+            "refinement": null,
+            "position": null,
+            "transfer": null,
+            "curvature": null,
+            "focus": null,
+            "covariance": null,
+            "note": "no step-doubling comparison was run for this path; call estimate_convergence(envelope) to pay for one",
+            "established": false,
+            "worst": null
+          }
+        },
+        "validity": {
+          "basis": "not-established: no closed form for the eps^2 coefficient on a varying-curvature surface",
+          "established": false,
+          "observation_mode": "intrinsic-surface-distance",
+          "relative_tolerance": null,
+          "tolerance_basis": "not-declared",
+          "max_lateral": null,
+          "max_heading": null,
+          "directions": [],
+          "probe_magnitudes": [],
+          "pointwise_error": null,
+          "route_error": null,
+          "probe_limited": false,
+          "probe_limited_directions": [],
+          "fits": [],
+          "reference": "none",
+          "reference_method": "",
+          "reference_samples": null,
+          "reference_digest": "",
+          "convergence": {
+            "basis": "not-established: no step-doubling comparison was run on the validity probe",
+            "order": null,
+            "refinement": null,
+            "position": null,
+            "transfer": null,
+            "curvature": null,
+            "focus": null,
+            "covariance": null,
+            "note": "no step-doubling comparison was run on the validity probe",
+            "established": false,
+            "worst": null
+          },
+          "note": ""
+        },
+        "observation_mode": "ambient-euclidean-chord",
+        "domain": "parametric-surface",
+        "samples": 17,
+        "grid": {
+          "start": 0,
+          "end": 1,
+          "samples": 17,
+          "min_step": 0.0625,
+          "max_step": 0.0625,
+          "uniform": true
+        },
+        "covariance": {
+          "declared": false,
+          "matrix": null,
+          "frame": "transverse-to-gamma, parallel-transported",
+          "units": {
+            "length": "declared length unit",
+            "angle": "radian"
+          },
+          "basis": "not-declared",
+          "coverage_factor": null,
+          "note": "computed from an analytic surface; no starting pose distribution exists here"
+        },
+        "provenance": {
+          "producer": "curved-surface-geodesic-sensitivity-runtime",
+          "producer_version": "0.3.0",
+          "upstream": [],
+          "note": "geodesic envelope on plane",
+          "extra": {}
+        },
+        "calibration": {
+          "bound": false,
+          "calibration_ids": [],
+          "registration_id": "",
+          "reconstruction_version": "",
+          "instrument_id": "",
+          "note": "no instrument took part in this computation"
+        },
+        "path_type": "geodesic",
+        "path_type_basis": "by construction: the geodesic equation was integrated, and the unit-speed and det Phi = 1 invariants are never re-imposed",
+        "chart": {
+          "samples": 17,
+          "requested_samples": 17,
+          "complete": true,
+          "truncated": false,
+          "reason": "",
+          "truncated_at": null,
+          "requested_length": 1,
+          "min_conditioning": 1,
+          "declared_domain": {
+            "u": [
+              -2,
+              2
+            ],
+            "v": [
+              -2,
+              2
+            ],
+            "u_period": null,
+            "v_period": null,
+            "u_scale": 1,
+            "v_scale": 1,
+            "reference_length": 1,
+            "note": "global: the identity chart covers the plane"
+          }
+        },
+        "geometry": {
+          "samples": 17,
+          "coordinate_frame": "local-model-ambient",
+          "datum_frame": "not-declared",
+          "uncertainty": {
+            "declared": true,
+            "position": 0,
+            "normal": 0,
+            "curvature": 0,
+            "basis": "analytic",
+            "note": "plane is given in closed form; its geometry carries no reconstruction error"
+          },
+          "orientation_residual": 0,
+          "has_geodesic_curvature": false,
+          "position": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.061254161115077595,
+              0.012416833174691326,
+              0
+            ],
+            [
+              0.12250832223015519,
+              0.024833666349382652,
+              0
+            ],
+            [
+              0.1837624833452328,
+              0.03725049952407398,
+              0
+            ],
+            [
+              0.24501664446031038,
+              0.049667332698765304,
+              0
+            ],
+            [
+              0.306270805575388,
+              0.06208416587345663,
+              0
+            ],
+            [
+              0.3675249666904656,
+              0.07450099904814796,
+              0
+            ],
+            [
+              0.42877912780554317,
+              0.08691783222283928,
+              0
+            ],
+            [
+              0.49003328892062076,
+              0.09933466539753061,
+              0
+            ],
+            [
+              0.5512874500356983,
+              0.11175149857222194,
+              0
+            ],
+            [
+              0.612541611150776,
+              0.12416833174691327,
+              0
+            ],
+            [
+              0.6737957722658536,
+              0.1365851649216046,
+              0
+            ],
+            [
+              0.7350499333809313,
+              0.14900199809629594,
+              0
+            ],
+            [
+              0.7963040944960089,
+              0.16141883127098727,
+              0
+            ],
+            [
+              0.8575582556110866,
+              0.1738356644456786,
+              0
+            ],
+            [
+              0.9188124167261642,
+              0.18625249762036994,
+              0
+            ],
+            [
+              0.9800665778412418,
+              0.19866933079506127,
+              0
+            ]
+          ],
+          "tangent": [
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ],
+            [
+              0.9800665778412416,
+              0.19866933079506122,
+              0
+            ]
+          ],
+          "transverse": [
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ],
+            [
+              -0.19866933079506122,
+              0.9800665778412416,
+              0
+            ]
+          ],
+          "surface_normal": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "normal_curvature_along": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "normal_curvature_transverse": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "geodesic_curvature": null
+        },
+        "arclength": [
+          0,
+          0.0625,
+          0.125,
+          0.1875,
+          0.25,
+          0.3125,
+          0.375,
+          0.4375,
+          0.5,
+          0.5625,
+          0.625,
+          0.6875,
+          0.75,
+          0.8125,
+          0.875,
+          0.9375,
+          1
+        ],
+        "gaussian_curvature": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "a_rate": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "b": [
+          0,
+          0.0625,
+          0.125,
+          0.1875,
+          0.25,
+          0.3125,
+          0.375,
+          0.4375,
+          0.5,
+          0.5625,
+          0.625,
+          0.6875,
+          0.75,
+          0.8125,
+          0.875,
+          0.9375,
+          1
+        ],
+        "b_rate": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "fixture:followup:surface-inspection-report": {
+      "schema": "surface-inspection-study-v1",
+      "scope": "sampled-first-order-planning-only",
+      "request": {
+        "candidates": {
+          "local-plane": "b7f779323331ac1a2b7b9e944d47e6b8d1f0e9383b71458cddeb9bf94c604ace"
+        },
+        "context": {
+          "global_id": "explicit-synthetic-element",
+          "ifc_class": "IfcOpeningElement",
+          "mapping_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+          "quantity": "Width",
+          "spatial_frame_id": "local-model-ambient",
+          "world_digest": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "limits": {
+          "cross_track_m": 0.01,
+          "heading_rad": 0.01,
+          "path_length_m": 2,
+          "wronskian_drift": 1e-8
+        },
+        "request_digest": "9eee31595b870a4c5aee63f8271882a9cc8de5cb9eac0633d504bcb7c9f7e459",
+        "schema": "surface-inspection-request-v1",
+        "scope": "sampled-first-order-planning-only",
+        "tolerance": {
+          "heading_rad": 0.001,
+          "lateral_m": 0.001
+        },
+        "units": {
+          "angle": "radian",
+          "length": "m"
+        }
+      },
+      "records": {
+        "local-plane": {
+          "a": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "a_rate": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arclength": [
+            0,
+            0.0625,
+            0.125,
+            0.1875,
+            0.25,
+            0.3125,
+            0.375,
+            0.4375,
+            0.5,
+            0.5625,
+            0.625,
+            0.6875,
+            0.75,
+            0.8125,
+            0.875,
+            0.9375,
+            1
+          ],
+          "b": [
+            0,
+            0.0625,
+            0.125,
+            0.1875,
+            0.25,
+            0.3125,
+            0.375,
+            0.4375,
+            0.5,
+            0.5625,
+            0.625,
+            0.6875,
+            0.75,
+            0.8125,
+            0.875,
+            0.9375,
+            1
+          ],
+          "b_rate": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "calibration": {
+            "bound": false,
+            "calibration_ids": [],
+            "instrument_id": "",
+            "note": "no instrument took part in this computation",
+            "reconstruction_version": "",
+            "registration_id": ""
+          },
+          "chart": {
+            "complete": true,
+            "declared_domain": {
+              "note": "global: the identity chart covers the plane",
+              "reference_length": 1,
+              "u": [
+                -2,
+                2
+              ],
+              "u_period": null,
+              "u_scale": 1,
+              "v": [
+                -2,
+                2
+              ],
+              "v_period": null,
+              "v_scale": 1
+            },
+            "min_conditioning": 1,
+            "reason": "",
+            "requested_length": 1,
+            "requested_samples": 17,
+            "samples": 17,
+            "truncated": false,
+            "truncated_at": null
+          },
+          "contract": "path-sensitivity-boundary-v1",
+          "covariance": {
+            "basis": "not-declared",
+            "coverage_factor": null,
+            "declared": false,
+            "frame": "transverse-to-gamma, parallel-transported",
+            "matrix": null,
+            "note": "computed from an analytic surface; no starting pose distribution exists here",
+            "units": {
+              "angle": "radian",
+              "length": "declared length unit"
+            }
+          },
+          "domain": "parametric-surface",
+          "frame": "transverse-to-gamma, parallel-transported",
+          "gaussian_curvature": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "geometry": {
+            "coordinate_frame": "local-model-ambient",
+            "datum_frame": "not-declared",
+            "geodesic_curvature": null,
+            "has_geodesic_curvature": false,
+            "normal_curvature_along": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "normal_curvature_transverse": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "orientation_residual": 0,
+            "position": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0.061254161115077595,
+                0.012416833174691326,
+                0
+              ],
+              [
+                0.12250832223015519,
+                0.024833666349382652,
+                0
+              ],
+              [
+                0.1837624833452328,
+                0.03725049952407398,
+                0
+              ],
+              [
+                0.24501664446031038,
+                0.049667332698765304,
+                0
+              ],
+              [
+                0.306270805575388,
+                0.06208416587345663,
+                0
+              ],
+              [
+                0.3675249666904656,
+                0.07450099904814796,
+                0
+              ],
+              [
+                0.42877912780554317,
+                0.08691783222283928,
+                0
+              ],
+              [
+                0.49003328892062076,
+                0.09933466539753061,
+                0
+              ],
+              [
+                0.5512874500356983,
+                0.11175149857222194,
+                0
+              ],
+              [
+                0.612541611150776,
+                0.12416833174691327,
+                0
+              ],
+              [
+                0.6737957722658536,
+                0.1365851649216046,
+                0
+              ],
+              [
+                0.7350499333809313,
+                0.14900199809629594,
+                0
+              ],
+              [
+                0.7963040944960089,
+                0.16141883127098727,
+                0
+              ],
+              [
+                0.8575582556110866,
+                0.1738356644456786,
+                0
+              ],
+              [
+                0.9188124167261642,
+                0.18625249762036994,
+                0
+              ],
+              [
+                0.9800665778412418,
+                0.19866933079506127,
+                0
+              ]
+            ],
+            "samples": 17,
+            "surface_normal": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "tangent": [
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ],
+              [
+                0.9800665778412416,
+                0.19866933079506122,
+                0
+              ]
+            ],
+            "transverse": [
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ],
+              [
+                -0.19866933079506122,
+                0.9800665778412416,
+                0
+              ]
+            ],
+            "uncertainty": {
+              "basis": "analytic",
+              "curvature": 0,
+              "declared": true,
+              "normal": 0,
+              "note": "plane is given in closed form; its geometry carries no reconstruction error",
+              "position": 0
+            }
+          },
+          "grid": {
+            "end": 1,
+            "max_step": 0.0625,
+            "min_step": 0.0625,
+            "samples": 17,
+            "start": 0,
+            "uniform": true
+          },
+          "observation_mode": "ambient-euclidean-chord",
+          "path_type": "geodesic",
+          "path_type_basis": "by construction: the geodesic equation was integrated, and the unit-speed and det Phi = 1 invariants are never re-imposed",
+          "provenance": {
+            "extra": {},
+            "note": "geodesic envelope on plane",
+            "producer": "curved-surface-geodesic-sensitivity-runtime",
+            "producer_version": "0.3.0",
+            "upstream": []
+          },
+          "resolution": {
+            "convergence": {
+              "basis": "not-established: no step-doubling comparison was run for this path; call estimate_convergence(envelope) to pay for one",
+              "covariance": null,
+              "curvature": null,
+              "established": false,
+              "focus": null,
+              "note": "no step-doubling comparison was run for this path; call estimate_convergence(envelope) to pay for one",
+              "order": null,
+              "position": null,
+              "refinement": null,
+              "transfer": null,
+              "worst": null
+            },
+            "max_step": 0.0625,
+            "method": "rk4",
+            "samples": 17,
+            "uniform": true
+          },
+          "samples": 17,
+          "schema": "path-transfer-record-v2",
+          "source_digest": "sha256:6e0f2343f02df7527986fe53e271e535",
+          "units": {
+            "angle": "radian",
+            "length": "m"
+          },
+          "validity": {
+            "basis": "not-established: no closed form for the eps^2 coefficient on a varying-curvature surface",
+            "convergence": {
+              "basis": "not-established: no step-doubling comparison was run on the validity probe",
+              "covariance": null,
+              "curvature": null,
+              "established": false,
+              "focus": null,
+              "note": "no step-doubling comparison was run on the validity probe",
+              "order": null,
+              "position": null,
+              "refinement": null,
+              "transfer": null,
+              "worst": null
+            },
+            "directions": [],
+            "established": false,
+            "fits": [],
+            "max_heading": null,
+            "max_lateral": null,
+            "note": "",
+            "observation_mode": "intrinsic-surface-distance",
+            "pointwise_error": null,
+            "probe_limited": false,
+            "probe_limited_directions": [],
+            "probe_magnitudes": [],
+            "reference": "none",
+            "reference_digest": "",
+            "reference_method": "",
+            "reference_samples": null,
+            "relative_tolerance": null,
+            "route_error": null,
+            "tolerance_basis": "not-declared"
+          }
+        }
+      },
+      "results": [
+        {
+          "candidate_id": "local-plane",
+          "record_digest": "b7f779323331ac1a2b7b9e944d47e6b8d1f0e9383b71458cddeb9bf94c604ace",
+          "native_source_id": "sha256:6e0f2343f02df7527986fe53e271e535",
+          "values": {
+            "cross_track_m": 0.002,
+            "heading_rad": 0.001,
+            "path_length_m": 1,
+            "wronskian_drift": 0
+          },
+          "utilization": {
+            "cross_track_m": 0.2,
+            "heading_rad": 0.1,
+            "path_length_m": 0.5,
+            "wronskian_drift": 0
+          },
+          "amplification_score": 1.618033988749895,
+          "within_sampled_limits": true,
+          "failed_limits": [],
+          "validity_admits_tolerance": false,
+          "validity_reference": "none"
+        }
+      ],
+      "ranking": [
+        "local-plane"
+      ],
+      "runtime_version": "0.3.0",
+      "numpy_version": "2.4.3",
+      "may_authorize": false,
+      "physical_validation": "not_performed",
+      "cryptographic_verification": "not_performed",
+      "report_digest": "bc9c6914c5d1b4dddf006205c42ee041b8e08fef75e6ac04f2c72db6dbe70d61"
+    },
+    "fixture:followup:uncertainty-budget": {
+      "record": {
+        "schema": "uncertainty-budget-v2",
+        "measurand": "fixture pressure",
+        "unit": "Pa",
+        "components": [
+          {
+            "type": "B",
+            "source": "fixture:a",
+            "dist": "normal",
+            "std": 2,
+            "k": 1,
+            "c": 1,
+            "unit": "Pa",
+            "dof": null
+          },
+          {
+            "type": "B",
+            "source": "fixture:b",
+            "dist": "rectangular",
+            "half_width": 1,
+            "k": 1,
+            "c": 1,
+            "unit": "Pa",
+            "dof": null
+          }
+        ],
+        "correlations": [
+          {
+            "a": "fixture:a",
+            "b": "fixture:b",
+            "r": 0
+          }
+        ],
+        "traceability": "none_claimed"
+      },
+      "monteCarloDraws": 256
+    }
+  },
+  "artifactBytesHex": {
+    "fixture:followup:clock-synchronization": "7b226b696e64223a2273796e7468657469632d616666696e652d617373756d7074696f6e222c2265766964656e6365223a224465636c6172656420696e646570656e64656e7420666978747572652c206e6f742061207265616c2073796e6368726f6e697a6174696f6e206365727469666963617465227d",
+    "fixture:followup:clock-request": "7b22736f757263655f6672616d65223a7b22636c6f636b5f6964223a2273796e7468657469633a646576696365222c2274696d655f7363616c65223a226465766963652d6d6f6e6f746f6e6963222c22756e6974223a2273227d2c227265666572656e63655f6672616d65223a7b22636c6f636b5f6964223a2273796e7468657469633a7265666572656e6365222c2274696d655f7363616c65223a227265666572656e63652d6d6f6e6f746f6e6963222c22756e6974223a2273227d2c226f62736572766174696f6e223a7b226465766963655f74696d65223a313030332e302c2265766964656e63655f6964223a2273796e7468657469633a6f66667365742d6f62736572766174696f6e227d2c226d6f64656c223a7b226d6f64656c5f6964223a2273796e7468657469633a6f66667365742d6d6f64656c222c226465766963655f6f726967696e223a313030302e302c227265666572656e63655f6f726967696e223a313030303030303030303030303030302e302c22736b6577223a322e302c226f6666736574223a302e352c2276616c69645f6465766963655f696e74657276616c223a5b313030302e302c313031302e305d2c2273796e6368726f6e697a6174696f6e5f65766964656e63655f696473223a5b22666978747572653a666f6c6c6f7775703a636c6f636b2d73796e6368726f6e697a6174696f6e225d7d2c226a6f696e745f636f76617269616e6365223a5b5b342e302c302e302c302e305d2c5b302e302c302e352c302e305d2c5b302e302c302e302c312e32355d5d2c22726571756972655f73796e6368726f6e697a6174696f6e5f65766964656e6365223a747275652c2265787065637465645f7265666572656e6365223a7b22636c6f636b5f6964223a2273796e7468657469633a7265666572656e6365222c2274696d655f7363616c65223a227265666572656e63652d6d6f6e6f746f6e6963222c22756e6974223a2273227d7d",
+    "fixture:followup:clock-model": "7b226d6f64656c5f6964223a2273796e7468657469633a6f66667365742d6d6f64656c222c226465766963655f6f726967696e223a313030302e302c227265666572656e63655f6f726967696e223a313030303030303030303030303030302e302c22736b6577223a322e302c226f6666736574223a302e352c2276616c69645f6465766963655f696e74657276616c223a5b313030302e302c313031302e305d2c2273796e6368726f6e697a6174696f6e5f65766964656e63655f696473223a5b22666978747572653a666f6c6c6f7775703a636c6f636b2d73796e6368726f6e697a6174696f6e225d7d",
+    "fixture:followup:clock-observation": "7b226465766963655f74696d65223a313030332e302c2265766964656e63655f6964223a2273796e7468657469633a6f66667365742d6f62736572766174696f6e227d",
+    "fixture:followup:clock-policy": "7b22736f757263654672616d65223a7b22636c6f636b5f6964223a2273796e7468657469633a646576696365222c2274696d655f7363616c65223a226465766963652d6d6f6e6f746f6e6963222c22756e6974223a2273227d2c2265787065637465645265666572656e6365223a7b22636c6f636b5f6964223a2273796e7468657469633a7265666572656e6365222c2274696d655f7363616c65223a227265666572656e63652d6d6f6e6f746f6e6963222c22756e6974223a2273227d2c226d6f64656c5265626f6f74446f6d61696e223a22626f6f742d31222c226f62736572766174696f6e5265626f6f74446f6d61696e223a22626f6f742d31227d",
+    "fixture:followup:calibration-evidence": "7b226b696e64223a2273796e7468657469632d66697874757265222c2273746174656d656e74223a224465636c6172656420636f656666696369656e7420616e64206a6f696e7420636f76617269616e63653b206e6f20706879736963616c2074726163656162696c697479227d",
+    "fixture:followup:scalar-request": "7b226f62736572766174696f6e223a7b226f62736572766174696f6e5f6964223a22666978747572653a737570706c6965722d72656164696e67222c2261727469666163745f6964223a22666978747572653a7261772d72656164696e67222c2273656e736f725f6964223a22666978747572653a73656e736f72222c227175616e746974795f6964223a227072657373757265222c22756e6974223a225061222c2261637175697265645f6174223a22323032362d30312d31355431323a30303a30305a222c22696e646963617465645f76616c7565223a332e302c227261775f76616c7565223a332e302c22656e7669726f6e6d656e74223a5b7b227175616e746974795f6964223a2274656d7065726174757265222c22756e6974223a224b222c2276616c7565223a3239332e307d5d7d2c2270726f66696c65223a7b2270726f66696c655f6964223a22666978747572653a70726f66696c65222c2261727469666163745f6964223a22666978747572653a70726f66696c652d6172746966616374222c2273656e736f725f6964223a22666978747572653a73656e736f72222c227175616e746974795f6964223a227072657373757265222c22696e7075745f756e6974223a225061222c226f75747075745f756e6974223a225061222c226761696e223a322e302c226f6666736574223a312e302c22636f656666696369656e745f636f76617269616e6365223a5b5b302e32352c302e30355d2c5b302e30352c312e305d5d2c2276616c69645f66726f6d223a22323032362d30312d30315430303a30303a30305a222c2276616c69645f756e74696c223a22323032362d30322d30315430303a30303a30305a222c227265666572656e63655f696473223a5b22666978747572653a666f6c6c6f7775703a63616c6962726174696f6e2d65766964656e6365225d2c22696e7075745f72616e6765223a7b226d696e696d756d223a302e302c226d6178696d756d223a31302e307d2c22656e7669726f6e6d656e745f726571756972656d656e7473223a5b7b227175616e746974795f6964223a2274656d7065726174757265222c22756e6974223a224b222c22696e74657276616c223a7b226d696e696d756d223a3239302e302c226d6178696d756d223a3330302e307d7d5d7d2c226a6f696e74223a7b2276616c756573223a5b5b342e302c302e322c302e315d2c5b302e322c302e32352c302e30355d2c5b302e312c302e30352c312e305d5d2c226f72646572223a5b2278222c2267222c2262225d2c2263726f73735f636f76617269616e63655f706f6c696379223a226465636c61726564222c2265766964656e63655f696473223a5b22666978747572653a666f6c6c6f7775703a63616c6962726174696f6e2d65766964656e6365225d7d2c2273657276696e67223a7b227265636f72645f6964223a22666978747572653a73657276696e67222c2270726f66696c655f6964223a22666978747572653a70726f66696c65222c227265706f727465645f6174223a22323032362d30312d30315430303a30303a30305a222c227374617465223a22616374697665227d7d",
+    "fixture:followup:scalar-profile": "7b2270726f66696c655f6964223a22666978747572653a70726f66696c65222c2261727469666163745f6964223a22666978747572653a70726f66696c652d6172746966616374222c2273656e736f725f6964223a22666978747572653a73656e736f72222c227175616e746974795f6964223a227072657373757265222c22696e7075745f756e6974223a225061222c226f75747075745f756e6974223a225061222c226761696e223a322e302c226f6666736574223a312e302c22636f656666696369656e745f636f76617269616e6365223a5b5b302e32352c302e30355d2c5b302e30352c312e305d5d2c2276616c69645f66726f6d223a22323032362d30312d30315430303a30303a30305a222c2276616c69645f756e74696c223a22323032362d30322d30315430303a30303a30305a222c227265666572656e63655f696473223a5b22666978747572653a666f6c6c6f7775703a63616c6962726174696f6e2d65766964656e6365225d2c22696e7075745f72616e6765223a7b226d696e696d756d223a302e302c226d6178696d756d223a31302e307d2c22656e7669726f6e6d656e745f726571756972656d656e7473223a5b7b227175616e746974795f6964223a2274656d7065726174757265222c22756e6974223a224b222c22696e74657276616c223a7b226d696e696d756d223a3239302e302c226d6178696d756d223a3330302e307d7d5d7d",
+    "fixture:followup:scalar-observation": "7b226f62736572766174696f6e5f6964223a22666978747572653a737570706c6965722d72656164696e67222c2261727469666163745f6964223a22666978747572653a7261772d72656164696e67222c2273656e736f725f6964223a22666978747572653a73656e736f72222c227175616e746974795f6964223a227072657373757265222c22756e6974223a225061222c2261637175697265645f6174223a22323032362d30312d31355431323a30303a30305a222c22696e646963617465645f76616c7565223a332e302c227261775f76616c7565223a332e302c22656e7669726f6e6d656e74223a5b7b227175616e746974795f6964223a2274656d7065726174757265222c22756e6974223a224b222c2276616c7565223a3239332e307d5d7d",
+    "fixture:followup:scalar-serving": "7b227265636f72645f6964223a22666978747572653a73657276696e67222c2270726f66696c655f6964223a22666978747572653a70726f66696c65222c227265706f727465645f6174223a22323032362d30312d30315430303a30303a30305a222c227374617465223a22616374697665227d",
+    "fixture:followup:batch-v1-request": "7b22736368656d61223a226369772e616461707465722d726571756573742e7631222c226f7065726174696f6e5f6964223a227263692e63616c6962726174652e7631222c22696e70757473223a7b22617373656d626c795f746f6d6c223a22736368656d61203d205c227263692d617373656d626c792d76315c225c6e617373656d626c795f6964203d205c2262656e63682d646973706c6163656d656e742d30315c225c6e76657273696f6e203d205c22315c225c6e7469746c65203d205c22466972737420696e6372656d656e743a20542d446973706c61792d5333206e6f64652c20646f63756d656e74656420646973706c6163656d656e7420636861696e2c2062656e6368206d6f756e745c225c6e5c6e5b626f6172645d5c6e6964203d205c226c696c79676f2d742d646973706c61792d73335c225c6e6d6f64656c203d205c224c494c59474f20542d446973706c61792d53335c225c6e7265766973696f6e203d205c2245535033322d533352382031364d4220666c61736820384d42204f504920505352414d5c225c6e6d6375203d205c2245535033322d53335c225c6e6369746174696f6e203d205c2268747470733a2f2f77696b692e6c696c79676f2e63632f70726f64756374732f742d646973706c61792d7365726965732f742d646973706c61792d73332f5c225c6e6e6f746573203d205c224750494f3135206d7573742062652064726976656e2068696768206265666f7265207468652070616e656c20616e6420736f6d65207065726970686572616c732061726520706f77657265642e20426f617264207265706c6163656d656e74206d757374206e6f7420696e76656e742061206e657720696e737472756d656e74206964656e746974792e5c225c6e5c6e5b696e746572666163655d5c6e6964203d205c2273696d2d6272696467652d636f756e74735c225c6e6b696e64203d205c226272696467652d6164632d636f756e74735c225c6e656c656374726963616c203d205c226465636c617265642d73696d756c617465643b2061207265616c204c564454206f72206c6f61642d63656c6c20636861696e207265717569726573206d6174636865642065786369746174696f6e20616e6420636f6e646974696f6e696e672068617264776172652c206e6f742061204750494f20616c6961735c225c6e6369746174696f6e203d205c2250726f746f7479706520686f7374207374616e642d696e2e20506879736963616c2066726f6e7420656e64206973206e6f7420656c656374726963616c6c792065737461626c697368656420627920746869732066696c652e5c225c6e6e6f746573203d205c22536f667477617265206162737472616374696f6e20646f6573206e6f74206d616b6520616e20756e6b6e6f776e2070726f6265207361666520746f20636f6e6e6563742e5c225c6e5c6e5b696e737472756d656e745d5c6e6964203d205c22646973706c6163656d656e742d686561642d30315c225c6e7175616e74697479203d205c22646973706c6163656d656e745c225c6e756e6974203d205c226d6d5c225c6e7072696e6369706c65203d205c226c696e6561722d646973706c6163656d656e742d696e6469636174696f6e5c225c6e72616e67655f6d696e203d20302e305c6e72616e67655f6d6178203d2032352e305c6e6369746174696f6e203d205c2250726f746f747970652072616e6765206465636c6172656420666f722074686520617373656d626c65642062656e63682c206e6f74206120636572746966696361746520666f7220616e20756e6964656e74696669656420737572706c757320686561642e5c225c6e6e6f746573203d205c2253746167652067726164756174696f6e7320617265206120636f6d70617269736f6e20736f757263652c206e6f74206175746f6d617469632067726f756e642074727574682e5c225c6e5c6e5b696e7374616c6c6174696f6e5d5c6e6964203d205c2262656e63682d7374616e642d30315c225c6e6173736574203d205c2268616e642d6f70657261746564206d6561737572696e67207374616e645c225c6e6d6f756e74203d205c22666978656420666978747572652c2076697369626c65206d656368616e69736d2c206c6170746f70207265636569766572206f6e207769726564207472616e73706f72745c225c6e6e6f746573203d205c224d6f76696e672074686520686561642072657175697265732061206e657720696e7374616c6c6174696f6e2062696e64696e6720616e642072657175616c696669636174696f6e2e5c225c6e5c6e5b63616c6962726174696f6e5d5c6e6964203d205c226c696e6561722d76315c225c6e6d6574686f64203d205c226c696e6561725c225c6e7261775f756e6974203d205c22636f756e745c225c6e6f75747075745f756e6974203d205c226d6d5c225c6e7468657461203d205b302e30312c20302e305d5c6e72616e67655f6d696e203d20302e305c6e72616e67655f6d6178203d20323530302e305c6e7369676d61203d20302e30325c6e7369676d615f756e6974203d205c226d6d5c225c6e7369676d615f726561736f6e203d205c22536f757263652069732073696c656e742e20436f6e73756d65722d6465636c6172656420706c616365686f6c64657220666f722074686520617373656d626c65642062656e63683b206e6f74206120636572746966696361746520616e64206e6f742061207265706561746162696c69747920726573756c742e5c225c6e6369746174696f6e203d205c224465636c617265642070726f746f7479706520636f6e76657273696f6e2079203d20302e3031202a2028726177202d2030292e204e6f742061204e49535420747261636561626c652063657274696669636174652e5c225c6e6e6f746573203d205c224120636f727265637465642072656164696e67206973206e6f74206175746f6d61746963616c6c792065786163742e2048797374657265736973206973206e6f74206162736f7262656420696e746f2074686574612e20556e6b6e6f776e20756e6365727461696e7479206d757374206e6f74206265636f6d65207a65726f2e5c225c6e222c2263616c6962726174696f6e223a7b22736368656d61223a227263692d63616c6962726174696f6e2d62696e64696e672e7631222c2263616c6962726174696f6e5f6964223a226c696e6561722d7631222c22617373656d626c795f6964223a2262656e63682d646973706c6163656d656e742d3031222c22617373656d626c795f76657273696f6e223a2231222c22696e7374616c6c6174696f6e5f6964223a2262656e63682d7374616e642d3031222c22617373656d626c795f646967657374223a2236626236323538356637396461346439623037626637386430393636613138316432366566623162656566373866336563623732636534353261643232326634222c2276616c69645f66726f6d223a22323032362d30312d30315430303a30303a30305a222c2276616c69645f756e74696c223a22323032362d30322d30315430303a30303a30305a222c22706172616d657465725f6f72646572223a5b227363616c65222c227a65726f5f726177225d2c22706172616d657465725f636f76617269616e6365223a5b5b31652d31302c31652d30375d2c5b31652d30372c302e30345d5d2c22726573696475616c5f636f7272656c6174696f6e223a22696e646570656e64656e74222c227261775f706172616d657465725f696e646570656e64656e74223a747275657d2c227265636f726473223a5b7b227261775f7265636f72645f623634223a2265776f6749434a76596e4e6c636e5a6864476c76626c39705a43493649434a3362484d745a58687762476c6a615852736553317a655735306147563061574d364d43497343694167496e4e6c63334e7062323566615751694f6941696432787a4c5756346347787059326c3062486b7463336c756447686c64476c6a4969774b494341696332567864575675593255694f6941774c416f6749434a6b5a585a705932566664476c6a61334d694f6941774c416f6749434a306157316c633352686258426662575668626d6c755a79493649434a6b5a585a7059325666593278765932746659585266636d56685a4739316443497343694167496d467a63325674596d783558326c6b496a6f67496d4a6c626d4e6f4c5752706333427359574e6c62575675644330774d53497343694167496d467a63325674596d783558335a6c636e4e70623234694f6941694d53497343694167496d4e6862476c69636d46306157397558326c6b496a6f67496d7870626d5668636931324d53497343694167496e4a6864794936494445774d4334774c416f6749434a7959586466645735706443493649434a6a623356756443497343694167496d6c755a476c6a5958526c5a434936494445754d43774b494341696157356b61574e686447566b58335675615851694f694169625730694c416f6749434a7a6157647459534936494441754d44497343694167496e4e705a32316858335675615851694f694169625730694c416f6749434a7a61576474595639795a57467a623234694f69416955323931636d4e6c49476c7a49484e70624756756443346751323975633356745a5849745a47566a624746795a575167634778685932566f6232786b5a5849675a6d39794948526f5a53426863334e6c62574a735a575167596d567559326737494735766443426849474e6c636e52705a6d6c6a5958526c494746755a43427562335167595342795a58426c59585268596d6c736158523549484a6c63335673644334694c416f6749434a786457467361585235496a6f6765776f6749434167496d466a6358567063326c3061573975496a6f67496e4a6c59325670646d566b4969774b4943416749434a3061573170626d63694f6941695a47563261574e6c58324e7362324e724969774b4943416749434a6a59577870596e4a6864476c766269493649434a686348427361574e68596d786c4969774b4943416749434a70626d5a6c636d5675593255694f694169626d393058334a316269494b49434239436e304b222c226f627365727665645f6174223a22323032362d30312d31355431323a30303a30305a227d2c7b227261775f7265636f72645f623634223a2265776f6749434a76596e4e6c636e5a6864476c76626c39705a43493649434a3362484d745a58687762476c6a615852736553317a655735306147563061574d364d53497343694167496e4e6c63334e7062323566615751694f6941696432787a4c5756346347787059326c3062486b7463336c756447686c64476c6a4969774b494341696332567864575675593255694f6941784c416f6749434a6b5a585a705932566664476c6a61334d694f6941784c416f6749434a306157316c633352686258426662575668626d6c755a79493649434a6b5a585a7059325666593278765932746659585266636d56685a4739316443497343694167496d467a63325674596d783558326c6b496a6f67496d4a6c626d4e6f4c5752706333427359574e6c62575675644330774d53497343694167496d467a63325674596d783558335a6c636e4e70623234694f6941694d53497343694167496d4e6862476c69636d46306157397558326c6b496a6f67496d7870626d5668636931324d53497343694167496e4a6864794936494449774d4334774c416f6749434a7959586466645735706443493649434a6a623356756443497343694167496d6c755a476c6a5958526c5a434936494449754d43774b494341696157356b61574e686447566b58335675615851694f694169625730694c416f6749434a7a6157647459534936494441754d44497343694167496e4e705a32316858335675615851694f694169625730694c416f6749434a7a61576474595639795a57467a623234694f69416955323931636d4e6c49476c7a49484e70624756756443346751323975633356745a5849745a47566a624746795a575167634778685932566f6232786b5a5849675a6d39794948526f5a53426863334e6c62574a735a575167596d567559326737494735766443426849474e6c636e52705a6d6c6a5958526c494746755a43427562335167595342795a58426c59585268596d6c736158523549484a6c63335673644334694c416f6749434a786457467361585235496a6f6765776f6749434167496d466a6358567063326c3061573975496a6f67496e4a6c59325670646d566b4969774b4943416749434a3061573170626d63694f6941695a47563261574e6c58324e7362324e724969774b4943416749434a6a59577870596e4a6864476c766269493649434a686348427361574e68596d786c4969774b4943416749434a70626d5a6c636d5675593255694f694169626d393058334a316269494b49434239436e304b222c226f627365727665645f6174223a22323032362d30312d31355431323a30303a30305a227d5d2c227261775f636f76617269616e6365223a5b5b302e32352c302e305d2c5b302e302c302e32355d5d7d7d",
+    "fixture:followup:batch-v1-profile": "7b22736368656d61223a227263692d63616c6962726174696f6e2d62696e64696e672e7631222c2263616c6962726174696f6e5f6964223a226c696e6561722d7631222c22617373656d626c795f6964223a2262656e63682d646973706c6163656d656e742d3031222c22617373656d626c795f76657273696f6e223a2231222c22696e7374616c6c6174696f6e5f6964223a2262656e63682d7374616e642d3031222c22617373656d626c795f646967657374223a2236626236323538356637396461346439623037626637386430393636613138316432366566623162656566373866336563623732636534353261643232326634222c2276616c69645f66726f6d223a22323032362d30312d30315430303a30303a30305a222c2276616c69645f756e74696c223a22323032362d30322d30315430303a30303a30305a222c22706172616d657465725f6f72646572223a5b227363616c65222c227a65726f5f726177225d2c22706172616d657465725f636f76617269616e6365223a5b5b31652d31302c31652d30375d2c5b31652d30372c302e30345d5d2c22726573696475616c5f636f7272656c6174696f6e223a22696e646570656e64656e74222c227261775f706172616d657465725f696e646570656e64656e74223a747275657d",
+    "fixture:followup:batch-v1-assembly": "7b22746f6d6c223a22736368656d61203d205c227263692d617373656d626c792d76315c225c6e617373656d626c795f6964203d205c2262656e63682d646973706c6163656d656e742d30315c225c6e76657273696f6e203d205c22315c225c6e7469746c65203d205c22466972737420696e6372656d656e743a20542d446973706c61792d5333206e6f64652c20646f63756d656e74656420646973706c6163656d656e7420636861696e2c2062656e6368206d6f756e745c225c6e5c6e5b626f6172645d5c6e6964203d205c226c696c79676f2d742d646973706c61792d73335c225c6e6d6f64656c203d205c224c494c59474f20542d446973706c61792d53335c225c6e7265766973696f6e203d205c2245535033322d533352382031364d4220666c61736820384d42204f504920505352414d5c225c6e6d6375203d205c2245535033322d53335c225c6e6369746174696f6e203d205c2268747470733a2f2f77696b692e6c696c79676f2e63632f70726f64756374732f742d646973706c61792d7365726965732f742d646973706c61792d73332f5c225c6e6e6f746573203d205c224750494f3135206d7573742062652064726976656e2068696768206265666f7265207468652070616e656c20616e6420736f6d65207065726970686572616c732061726520706f77657265642e20426f617264207265706c6163656d656e74206d757374206e6f7420696e76656e742061206e657720696e737472756d656e74206964656e746974792e5c225c6e5c6e5b696e746572666163655d5c6e6964203d205c2273696d2d6272696467652d636f756e74735c225c6e6b696e64203d205c226272696467652d6164632d636f756e74735c225c6e656c656374726963616c203d205c226465636c617265642d73696d756c617465643b2061207265616c204c564454206f72206c6f61642d63656c6c20636861696e207265717569726573206d6174636865642065786369746174696f6e20616e6420636f6e646974696f6e696e672068617264776172652c206e6f742061204750494f20616c6961735c225c6e6369746174696f6e203d205c2250726f746f7479706520686f7374207374616e642d696e2e20506879736963616c2066726f6e7420656e64206973206e6f7420656c656374726963616c6c792065737461626c697368656420627920746869732066696c652e5c225c6e6e6f746573203d205c22536f667477617265206162737472616374696f6e20646f6573206e6f74206d616b6520616e20756e6b6e6f776e2070726f6265207361666520746f20636f6e6e6563742e5c225c6e5c6e5b696e737472756d656e745d5c6e6964203d205c22646973706c6163656d656e742d686561642d30315c225c6e7175616e74697479203d205c22646973706c6163656d656e745c225c6e756e6974203d205c226d6d5c225c6e7072696e6369706c65203d205c226c696e6561722d646973706c6163656d656e742d696e6469636174696f6e5c225c6e72616e67655f6d696e203d20302e305c6e72616e67655f6d6178203d2032352e305c6e6369746174696f6e203d205c2250726f746f747970652072616e6765206465636c6172656420666f722074686520617373656d626c65642062656e63682c206e6f74206120636572746966696361746520666f7220616e20756e6964656e74696669656420737572706c757320686561642e5c225c6e6e6f746573203d205c2253746167652067726164756174696f6e7320617265206120636f6d70617269736f6e20736f757263652c206e6f74206175746f6d617469632067726f756e642074727574682e5c225c6e5c6e5b696e7374616c6c6174696f6e5d5c6e6964203d205c2262656e63682d7374616e642d30315c225c6e6173736574203d205c2268616e642d6f70657261746564206d6561737572696e67207374616e645c225c6e6d6f756e74203d205c22666978656420666978747572652c2076697369626c65206d656368616e69736d2c206c6170746f70207265636569766572206f6e207769726564207472616e73706f72745c225c6e6e6f746573203d205c224d6f76696e672074686520686561642072657175697265732061206e657720696e7374616c6c6174696f6e2062696e64696e6720616e642072657175616c696669636174696f6e2e5c225c6e5c6e5b63616c6962726174696f6e5d5c6e6964203d205c226c696e6561722d76315c225c6e6d6574686f64203d205c226c696e6561725c225c6e7261775f756e6974203d205c22636f756e745c225c6e6f75747075745f756e6974203d205c226d6d5c225c6e7468657461203d205b302e30312c20302e305d5c6e72616e67655f6d696e203d20302e305c6e72616e67655f6d6178203d20323530302e305c6e7369676d61203d20302e30325c6e7369676d615f756e6974203d205c226d6d5c225c6e7369676d615f726561736f6e203d205c22536f757263652069732073696c656e742e20436f6e73756d65722d6465636c6172656420706c616365686f6c64657220666f722074686520617373656d626c65642062656e63683b206e6f74206120636572746966696361746520616e64206e6f742061207265706561746162696c69747920726573756c742e5c225c6e6369746174696f6e203d205c224465636c617265642070726f746f7479706520636f6e76657273696f6e2079203d20302e3031202a2028726177202d2030292e204e6f742061204e49535420747261636561626c652063657274696669636174652e5c225c6e6e6f746573203d205c224120636f727265637465642072656164696e67206973206e6f74206175746f6d61746963616c6c792065786163742e2048797374657265736973206973206e6f74206162736f7262656420696e746f2074686574612e20556e6b6e6f776e20756e6365727461696e7479206d757374206e6f74206265636f6d65207a65726f2e5c225c6e227d",
+    "fixture:followup:batch-v1-rawBatch": "5b7b227261775f7265636f72645f623634223a2265776f6749434a76596e4e6c636e5a6864476c76626c39705a43493649434a3362484d745a58687762476c6a615852736553317a655735306147563061574d364d43497343694167496e4e6c63334e7062323566615751694f6941696432787a4c5756346347787059326c3062486b7463336c756447686c64476c6a4969774b494341696332567864575675593255694f6941774c416f6749434a6b5a585a705932566664476c6a61334d694f6941774c416f6749434a306157316c633352686258426662575668626d6c755a79493649434a6b5a585a7059325666593278765932746659585266636d56685a4739316443497343694167496d467a63325674596d783558326c6b496a6f67496d4a6c626d4e6f4c5752706333427359574e6c62575675644330774d53497343694167496d467a63325674596d783558335a6c636e4e70623234694f6941694d53497343694167496d4e6862476c69636d46306157397558326c6b496a6f67496d7870626d5668636931324d53497343694167496e4a6864794936494445774d4334774c416f6749434a7959586466645735706443493649434a6a623356756443497343694167496d6c755a476c6a5958526c5a434936494445754d43774b494341696157356b61574e686447566b58335675615851694f694169625730694c416f6749434a7a6157647459534936494441754d44497343694167496e4e705a32316858335675615851694f694169625730694c416f6749434a7a61576474595639795a57467a623234694f69416955323931636d4e6c49476c7a49484e70624756756443346751323975633356745a5849745a47566a624746795a575167634778685932566f6232786b5a5849675a6d39794948526f5a53426863334e6c62574a735a575167596d567559326737494735766443426849474e6c636e52705a6d6c6a5958526c494746755a43427562335167595342795a58426c59585268596d6c736158523549484a6c63335673644334694c416f6749434a786457467361585235496a6f6765776f6749434167496d466a6358567063326c3061573975496a6f67496e4a6c59325670646d566b4969774b4943416749434a3061573170626d63694f6941695a47563261574e6c58324e7362324e724969774b4943416749434a6a59577870596e4a6864476c766269493649434a686348427361574e68596d786c4969774b4943416749434a70626d5a6c636d5675593255694f694169626d393058334a316269494b49434239436e304b222c226f627365727665645f6174223a22323032362d30312d31355431323a30303a30305a227d2c7b227261775f7265636f72645f623634223a2265776f6749434a76596e4e6c636e5a6864476c76626c39705a43493649434a3362484d745a58687762476c6a615852736553317a655735306147563061574d364d53497343694167496e4e6c63334e7062323566615751694f6941696432787a4c5756346347787059326c3062486b7463336c756447686c64476c6a4969774b494341696332567864575675593255694f6941784c416f6749434a6b5a585a705932566664476c6a61334d694f6941784c416f6749434a306157316c633352686258426662575668626d6c755a79493649434a6b5a585a7059325666593278765932746659585266636d56685a4739316443497343694167496d467a63325674596d783558326c6b496a6f67496d4a6c626d4e6f4c5752706333427359574e6c62575675644330774d53497343694167496d467a63325674596d783558335a6c636e4e70623234694f6941694d53497343694167496d4e6862476c69636d46306157397558326c6b496a6f67496d7870626d5668636931324d53497343694167496e4a6864794936494449774d4334774c416f6749434a7959586466645735706443493649434a6a623356756443497343694167496d6c755a476c6a5958526c5a434936494449754d43774b494341696157356b61574e686447566b58335675615851694f694169625730694c416f6749434a7a6157647459534936494441754d44497343694167496e4e705a32316858335675615851694f694169625730694c416f6749434a7a61576474595639795a57467a623234694f69416955323931636d4e6c49476c7a49484e70624756756443346751323975633356745a5849745a47566a624746795a575167634778685932566f6232786b5a5849675a6d39794948526f5a53426863334e6c62574a735a575167596d567559326737494735766443426849474e6c636e52705a6d6c6a5958526c494746755a43427562335167595342795a58426c59585268596d6c736158523549484a6c63335673644334694c416f6749434a786457467361585235496a6f6765776f6749434167496d466a6358567063326c3061573975496a6f67496e4a6c59325670646d566b4969774b4943416749434a3061573170626d63694f6941695a47563261574e6c58324e7362324e724969774b4943416749434a6a59577870596e4a6864476c766269493649434a686348427361574e68596d786c4969774b4943416749434a70626d5a6c636d5675593255694f694169626d393058334a316269494b49434239436e304b222c226f627365727665645f6174223a22323032362d30312d31355431323a30303a30305a227d5d",
+    "synthetic-fixture:bench-displacement-01:covariance-basis-v2": "7b226b696e64223a22617574686f722d6f776e65642d73796e7468657469632d636f76617269616e63652d617373756d7074696f6e222c2273636f7065223a226e6f20706879736963616c2063616c6962726174696f6e206f7220636f6d706c6574656e65737320636c61696d227d",
+    "fixture:followup:batch-v2-request": "7b22736368656d61223a226369772e616461707465722d726571756573742e7631222c226f7065726174696f6e5f6964223a227263692e63616c6962726174652e7632222c22696e70757473223a7b22617373656d626c795f746f6d6c223a22736368656d61203d205c227263692d617373656d626c792d76315c225c6e617373656d626c795f6964203d205c2262656e63682d646973706c6163656d656e742d30315c225c6e76657273696f6e203d205c22315c225c6e7469746c65203d205c22466972737420696e6372656d656e743a20542d446973706c61792d5333206e6f64652c20646f63756d656e74656420646973706c6163656d656e7420636861696e2c2062656e6368206d6f756e745c225c6e5c6e5b626f6172645d5c6e6964203d205c226c696c79676f2d742d646973706c61792d73335c225c6e6d6f64656c203d205c224c494c59474f20542d446973706c61792d53335c225c6e7265766973696f6e203d205c2245535033322d533352382031364d4220666c61736820384d42204f504920505352414d5c225c6e6d6375203d205c2245535033322d53335c225c6e6369746174696f6e203d205c2268747470733a2f2f77696b692e6c696c79676f2e63632f70726f64756374732f742d646973706c61792d7365726965732f742d646973706c61792d73332f5c225c6e6e6f746573203d205c224750494f3135206d7573742062652064726976656e2068696768206265666f7265207468652070616e656c20616e6420736f6d65207065726970686572616c732061726520706f77657265642e20426f617264207265706c6163656d656e74206d757374206e6f7420696e76656e742061206e657720696e737472756d656e74206964656e746974792e5c225c6e5c6e5b696e746572666163655d5c6e6964203d205c2273696d2d6272696467652d636f756e74735c225c6e6b696e64203d205c226272696467652d6164632d636f756e74735c225c6e656c656374726963616c203d205c226465636c617265642d73696d756c617465643b2061207265616c204c564454206f72206c6f61642d63656c6c20636861696e207265717569726573206d6174636865642065786369746174696f6e20616e6420636f6e646974696f6e696e672068617264776172652c206e6f742061204750494f20616c6961735c225c6e6369746174696f6e203d205c2250726f746f7479706520686f7374207374616e642d696e2e20506879736963616c2066726f6e7420656e64206973206e6f7420656c656374726963616c6c792065737461626c697368656420627920746869732066696c652e5c225c6e6e6f746573203d205c22536f667477617265206162737472616374696f6e20646f6573206e6f74206d616b6520616e20756e6b6e6f776e2070726f6265207361666520746f20636f6e6e6563742e5c225c6e5c6e5b696e737472756d656e745d5c6e6964203d205c22646973706c6163656d656e742d686561642d30315c225c6e7175616e74697479203d205c22646973706c6163656d656e745c225c6e756e6974203d205c226d6d5c225c6e7072696e6369706c65203d205c226c696e6561722d646973706c6163656d656e742d696e6469636174696f6e5c225c6e72616e67655f6d696e203d20302e305c6e72616e67655f6d6178203d2032352e305c6e6369746174696f6e203d205c2250726f746f747970652072616e6765206465636c6172656420666f722074686520617373656d626c65642062656e63682c206e6f74206120636572746966696361746520666f7220616e20756e6964656e74696669656420737572706c757320686561642e5c225c6e6e6f746573203d205c2253746167652067726164756174696f6e7320617265206120636f6d70617269736f6e20736f757263652c206e6f74206175746f6d617469632067726f756e642074727574682e5c225c6e5c6e5b696e7374616c6c6174696f6e5d5c6e6964203d205c2262656e63682d7374616e642d30315c225c6e6173736574203d205c2268616e642d6f70657261746564206d6561737572696e67207374616e645c225c6e6d6f756e74203d205c22666978656420666978747572652c2076697369626c65206d656368616e69736d2c206c6170746f70207265636569766572206f6e207769726564207472616e73706f72745c225c6e6e6f746573203d205c224d6f76696e672074686520686561642072657175697265732061206e657720696e7374616c6c6174696f6e2062696e64696e6720616e642072657175616c696669636174696f6e2e5c225c6e5c6e5b63616c6962726174696f6e5d5c6e6964203d205c226c696e6561722d76315c225c6e6d6574686f64203d205c226c696e6561725c225c6e7261775f756e6974203d205c22636f756e745c225c6e6f75747075745f756e6974203d205c226d6d5c225c6e7468657461203d205b302e30312c20302e305d5c6e72616e67655f6d696e203d20302e305c6e72616e67655f6d6178203d20323530302e305c6e7369676d61203d20302e30325c6e7369676d615f756e6974203d205c226d6d5c225c6e7369676d615f726561736f6e203d205c22536f757263652069732073696c656e742e20436f6e73756d65722d6465636c6172656420706c616365686f6c64657220666f722074686520617373656d626c65642062656e63683b206e6f74206120636572746966696361746520616e64206e6f742061207265706561746162696c69747920726573756c742e5c225c6e6369746174696f6e203d205c224465636c617265642070726f746f7479706520636f6e76657273696f6e2079203d20302e3031202a2028726177202d2030292e204e6f742061204e49535420747261636561626c652063657274696669636174652e5c225c6e6e6f746573203d205c224120636f727265637465642072656164696e67206973206e6f74206175746f6d61746963616c6c792065786163742e2048797374657265736973206973206e6f74206162736f7262656420696e746f2074686574612e20556e6b6e6f776e20756e6365727461696e7479206d757374206e6f74206265636f6d65207a65726f2e5c225c6e222c2263616c6962726174696f6e223a7b22736368656d61223a227263692d63616c6962726174696f6e2d62696e64696e672e7632222c2263616c6962726174696f6e5f6964223a226c696e6561722d7631222c22617373656d626c795f6964223a2262656e63682d646973706c6163656d656e742d3031222c22617373656d626c795f76657273696f6e223a2231222c22696e7374616c6c6174696f6e5f6964223a2262656e63682d7374616e642d3031222c22617373656d626c795f646967657374223a2236626236323538356637396461346439623037626637386430393636613138316432366566623162656566373866336563623732636534353261643232326634222c2276616c69645f66726f6d223a22323032362d30312d30315430303a30303a30305a222c2276616c69645f756e74696c223a22323032362d30322d30315430303a30303a30305a222c22706172616d657465725f6f72646572223a5b227363616c65222c227a65726f5f726177225d2c22706172616d657465725f636f76617269616e6365223a5b5b31652d31302c31652d30375d2c5b31652d30372c302e30345d5d2c22726573696475616c5f636f7272656c6174696f6e223a22696e646570656e64656e74222c227261775f706172616d657465725f696e646570656e64656e74223a747275652c22636f76617269616e63655f6261736973223a7b22736368656d61223a227263692d636f76617269616e63652d62617369732e7631222c22706172616d657465725f636f6d706f6e656e7473223a5b7b22636f6d706f6e656e745f6964223a22666974222c226b696e64223a2266697474696e67222c22737461747573223a22696e636c75646564222c22636f76617269616e6365223a5b5b302e302c302e305d2c5b302e302c302e30325d5d2c22726570726573656e7465645f6279223a6e756c6c2c22726561736f6e223a2253796e7468657469632066697420636f6e7472696275746573207a65726f2d706172616d657465722076617269616e636520302e303220636f756e745e323b20696e646570656e64656e74206f66206465636c61726564207265666572656e636520636f6e747269627574696f6e222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d2c22646570656e64656e63795f696473223a5b2273796e7468657469632d6669743a62656e63682d646973706c6163656d656e742d3031225d2c227368617265645f736f757263655f696473223a5b5d7d2c7b22636f6d706f6e656e745f6964223a227265666572656e6365222c226b696e64223a227265666572656e63655f7374616e64617264222c22737461747573223a22696e636c75646564222c22636f76617269616e6365223a5b5b31652d31302c31652d30375d2c5b31652d30372c302e30325d5d2c22726570726573656e7465645f6279223a6e756c6c2c22726561736f6e223a2253796e746865746963207265666572656e636520636f6e747269627574696f6e20697320616c72656164792065787072657373656420696e206e6174697665205b7363616c652c7a65726f5f7261775d20706172616d6574657220636f6f7264696e6174657320616e642069732061646465642065786163746c79206f6e6365222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d2c22646570656e64656e63795f696473223a5b2273796e7468657469632d7265666572656e63653a62656e63682d646973706c6163656d656e742d3031225d2c227368617265645f736f757263655f696473223a5b2273796e7468657469632d7265666572656e63653a62656e63682d646973706c6163656d656e742d3031225d7d2c7b22636f6d706f6e656e745f6964223a226f746865722d73797374656d6174696373222c226b696e64223a227368617265645f73797374656d61746963222c22737461747573223a226578636c75646564222c22636f76617269616e6365223a6e756c6c2c22726570726573656e7465645f6279223a6e756c6c2c22726561736f6e223a2253796e7468657469632066697874757265206d6f64656c73206e6f206164646974696f6e616c2073686172656420656e7669726f6e6d656e74616c2f73797374656d6174696320656666656374733b2074686973206578636c7573696f6e20697320612073636f7065206c696d69746174696f6e2c206e6f74206120706879736963616c20636f6d706c6574656e65737320636c61696d222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d2c22646570656e64656e63795f696473223a5b5d2c227368617265645f736f757263655f696473223a5b5d7d5d2c22726177223a7b22726561736f6e223a22496e646570656e64656e742073796e746865746963206163717569736974696f6e206e6f6973653b206d6174726978206f72646572206d617463686573207265636f726473222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d2c22646570656e64656e63795f696473223a5b2273796e7468657469632d6163717569736974696f6e3a62656e63682d646973706c6163656d656e742d3031225d2c227368617265645f736f757263655f696473223a5b5d7d2c22726573696475616c223a7b2273636f7065223a226164646974696f6e616c5f696e646570656e64656e745f6f75747075745f726573696475616c222c22726561736f6e223a2253796e74686574696320726573696475616c206578636c7564657320616c6c20706172616d657465722f7265666572656e63652f72617720636f6e747269627574696f6e7320616e6420697320696e646570656e64656e74206163726f7373207265636f72647320616e64206f6620746865206f7468657220636f6d706f6e656e7473222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d2c22646570656e64656e63795f696473223a5b2273796e7468657469632d726573696475616c3a62656e63682d646973706c6163656d656e742d3031225d2c227368617265645f736f757263655f696473223a5b5d7d2c22696e646570656e64656e6365223a7b22706172616d657465725f636f6d706f6e656e7473223a747275652c227261775f706172616d65746572223a747275652c22726573696475616c5f6f74686572223a747275652c22726561736f6e223a225468652073796e7468657469632067656e6572617469766520636f6e737472756374696f6e2073706563696669657320696e646570656e64656e74206669742c207265666572656e63652c207261772d6e6f6973652c20616e6420726573696475616c206c6174656e74207661726961626c65733b206964656e7469666965727320616c6f6e6520646f206e6f742065737461626c6973682074686973222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d7d7d7d2c227265636f726473223a5b7b227261775f7265636f72645f623634223a2265776f6749434a76596e4e6c636e5a6864476c76626c39705a43493649434a3362484d745a58687762476c6a615852736553317a655735306147563061574d364d43497343694167496e4e6c63334e7062323566615751694f6941696432787a4c5756346347787059326c3062486b7463336c756447686c64476c6a4969774b494341696332567864575675593255694f6941774c416f6749434a6b5a585a705932566664476c6a61334d694f6941774c416f6749434a306157316c633352686258426662575668626d6c755a79493649434a6b5a585a7059325666593278765932746659585266636d56685a4739316443497343694167496d467a63325674596d783558326c6b496a6f67496d4a6c626d4e6f4c5752706333427359574e6c62575675644330774d53497343694167496d467a63325674596d783558335a6c636e4e70623234694f6941694d53497343694167496d4e6862476c69636d46306157397558326c6b496a6f67496d7870626d5668636931324d53497343694167496e4a6864794936494445774d4334774c416f6749434a7959586466645735706443493649434a6a623356756443497343694167496d6c755a476c6a5958526c5a434936494445754d43774b494341696157356b61574e686447566b58335675615851694f694169625730694c416f6749434a7a6157647459534936494441754d44497343694167496e4e705a32316858335675615851694f694169625730694c416f6749434a7a61576474595639795a57467a623234694f69416955323931636d4e6c49476c7a49484e70624756756443346751323975633356745a5849745a47566a624746795a575167634778685932566f6232786b5a5849675a6d39794948526f5a53426863334e6c62574a735a575167596d567559326737494735766443426849474e6c636e52705a6d6c6a5958526c494746755a43427562335167595342795a58426c59585268596d6c736158523549484a6c63335673644334694c416f6749434a786457467361585235496a6f6765776f6749434167496d466a6358567063326c3061573975496a6f67496e4a6c59325670646d566b4969774b4943416749434a3061573170626d63694f6941695a47563261574e6c58324e7362324e724969774b4943416749434a6a59577870596e4a6864476c766269493649434a686348427361574e68596d786c4969774b4943416749434a70626d5a6c636d5675593255694f694169626d393058334a316269494b49434239436e304b222c226f627365727665645f6174223a22323032362d30312d31355431323a30303a30305a227d2c7b227261775f7265636f72645f623634223a2265776f6749434a76596e4e6c636e5a6864476c76626c39705a43493649434a3362484d745a58687762476c6a615852736553317a655735306147563061574d364d53497343694167496e4e6c63334e7062323566615751694f6941696432787a4c5756346347787059326c3062486b7463336c756447686c64476c6a4969774b494341696332567864575675593255694f6941784c416f6749434a6b5a585a705932566664476c6a61334d694f6941784c416f6749434a306157316c633352686258426662575668626d6c755a79493649434a6b5a585a7059325666593278765932746659585266636d56685a4739316443497343694167496d467a63325674596d783558326c6b496a6f67496d4a6c626d4e6f4c5752706333427359574e6c62575675644330774d53497343694167496d467a63325674596d783558335a6c636e4e70623234694f6941694d53497343694167496d4e6862476c69636d46306157397558326c6b496a6f67496d7870626d5668636931324d53497343694167496e4a6864794936494449774d4334774c416f6749434a7959586466645735706443493649434a6a623356756443497343694167496d6c755a476c6a5958526c5a434936494449754d43774b494341696157356b61574e686447566b58335675615851694f694169625730694c416f6749434a7a6157647459534936494441754d44497343694167496e4e705a32316858335675615851694f694169625730694c416f6749434a7a61576474595639795a57467a623234694f69416955323931636d4e6c49476c7a49484e70624756756443346751323975633356745a5849745a47566a624746795a575167634778685932566f6232786b5a5849675a6d39794948526f5a53426863334e6c62574a735a575167596d567559326737494735766443426849474e6c636e52705a6d6c6a5958526c494746755a43427562335167595342795a58426c59585268596d6c736158523549484a6c63335673644334694c416f6749434a786457467361585235496a6f6765776f6749434167496d466a6358567063326c3061573975496a6f67496e4a6c59325670646d566b4969774b4943416749434a3061573170626d63694f6941695a47563261574e6c58324e7362324e724969774b4943416749434a6a59577870596e4a6864476c766269493649434a686348427361574e68596d786c4969774b4943416749434a70626d5a6c636d5675593255694f694169626d393058334a316269494b49434239436e304b222c226f627365727665645f6174223a22323032362d30312d31355431323a30303a30305a227d5d2c227261775f636f76617269616e6365223a5b5b302e32352c302e305d2c5b302e302c302e32355d5d7d7d",
+    "fixture:followup:batch-v2-profile": "7b22736368656d61223a227263692d63616c6962726174696f6e2d62696e64696e672e7632222c2263616c6962726174696f6e5f6964223a226c696e6561722d7631222c22617373656d626c795f6964223a2262656e63682d646973706c6163656d656e742d3031222c22617373656d626c795f76657273696f6e223a2231222c22696e7374616c6c6174696f6e5f6964223a2262656e63682d7374616e642d3031222c22617373656d626c795f646967657374223a2236626236323538356637396461346439623037626637386430393636613138316432366566623162656566373866336563623732636534353261643232326634222c2276616c69645f66726f6d223a22323032362d30312d30315430303a30303a30305a222c2276616c69645f756e74696c223a22323032362d30322d30315430303a30303a30305a222c22706172616d657465725f6f72646572223a5b227363616c65222c227a65726f5f726177225d2c22706172616d657465725f636f76617269616e6365223a5b5b31652d31302c31652d30375d2c5b31652d30372c302e30345d5d2c22726573696475616c5f636f7272656c6174696f6e223a22696e646570656e64656e74222c227261775f706172616d657465725f696e646570656e64656e74223a747275652c22636f76617269616e63655f6261736973223a7b22736368656d61223a227263692d636f76617269616e63652d62617369732e7631222c22706172616d657465725f636f6d706f6e656e7473223a5b7b22636f6d706f6e656e745f6964223a22666974222c226b696e64223a2266697474696e67222c22737461747573223a22696e636c75646564222c22636f76617269616e6365223a5b5b302e302c302e305d2c5b302e302c302e30325d5d2c22726570726573656e7465645f6279223a6e756c6c2c22726561736f6e223a2253796e7468657469632066697420636f6e7472696275746573207a65726f2d706172616d657465722076617269616e636520302e303220636f756e745e323b20696e646570656e64656e74206f66206465636c61726564207265666572656e636520636f6e747269627574696f6e222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d2c22646570656e64656e63795f696473223a5b2273796e7468657469632d6669743a62656e63682d646973706c6163656d656e742d3031225d2c227368617265645f736f757263655f696473223a5b5d7d2c7b22636f6d706f6e656e745f6964223a227265666572656e6365222c226b696e64223a227265666572656e63655f7374616e64617264222c22737461747573223a22696e636c75646564222c22636f76617269616e6365223a5b5b31652d31302c31652d30375d2c5b31652d30372c302e30325d5d2c22726570726573656e7465645f6279223a6e756c6c2c22726561736f6e223a2253796e746865746963207265666572656e636520636f6e747269627574696f6e20697320616c72656164792065787072657373656420696e206e6174697665205b7363616c652c7a65726f5f7261775d20706172616d6574657220636f6f7264696e6174657320616e642069732061646465642065786163746c79206f6e6365222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d2c22646570656e64656e63795f696473223a5b2273796e7468657469632d7265666572656e63653a62656e63682d646973706c6163656d656e742d3031225d2c227368617265645f736f757263655f696473223a5b2273796e7468657469632d7265666572656e63653a62656e63682d646973706c6163656d656e742d3031225d7d2c7b22636f6d706f6e656e745f6964223a226f746865722d73797374656d6174696373222c226b696e64223a227368617265645f73797374656d61746963222c22737461747573223a226578636c75646564222c22636f76617269616e6365223a6e756c6c2c22726570726573656e7465645f6279223a6e756c6c2c22726561736f6e223a2253796e7468657469632066697874757265206d6f64656c73206e6f206164646974696f6e616c2073686172656420656e7669726f6e6d656e74616c2f73797374656d6174696320656666656374733b2074686973206578636c7573696f6e20697320612073636f7065206c696d69746174696f6e2c206e6f74206120706879736963616c20636f6d706c6574656e65737320636c61696d222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d2c22646570656e64656e63795f696473223a5b5d2c227368617265645f736f757263655f696473223a5b5d7d5d2c22726177223a7b22726561736f6e223a22496e646570656e64656e742073796e746865746963206163717569736974696f6e206e6f6973653b206d6174726978206f72646572206d617463686573207265636f726473222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d2c22646570656e64656e63795f696473223a5b2273796e7468657469632d6163717569736974696f6e3a62656e63682d646973706c6163656d656e742d3031225d2c227368617265645f736f757263655f696473223a5b5d7d2c22726573696475616c223a7b2273636f7065223a226164646974696f6e616c5f696e646570656e64656e745f6f75747075745f726573696475616c222c22726561736f6e223a2253796e74686574696320726573696475616c206578636c7564657320616c6c20706172616d657465722f7265666572656e63652f72617720636f6e747269627574696f6e7320616e6420697320696e646570656e64656e74206163726f7373207265636f72647320616e64206f6620746865206f7468657220636f6d706f6e656e7473222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d2c22646570656e64656e63795f696473223a5b2273796e7468657469632d726573696475616c3a62656e63682d646973706c6163656d656e742d3031225d2c227368617265645f736f757263655f696473223a5b5d7d2c22696e646570656e64656e6365223a7b22706172616d657465725f636f6d706f6e656e7473223a747275652c227261775f706172616d65746572223a747275652c22726573696475616c5f6f74686572223a747275652c22726561736f6e223a225468652073796e7468657469632067656e6572617469766520636f6e737472756374696f6e2073706563696669657320696e646570656e64656e74206669742c207265666572656e63652c207261772d6e6f6973652c20616e6420726573696475616c206c6174656e74207661726961626c65733b206964656e7469666965727320616c6f6e6520646f206e6f742065737461626c6973682074686973222c2265766964656e63655f696473223a5b2273796e7468657469632d666978747572653a62656e63682d646973706c6163656d656e742d30313a636f76617269616e63652d62617369732d7632225d7d7d7d",
+    "fixture:followup:batch-v2-assembly": "7b22746f6d6c223a22736368656d61203d205c227263692d617373656d626c792d76315c225c6e617373656d626c795f6964203d205c2262656e63682d646973706c6163656d656e742d30315c225c6e76657273696f6e203d205c22315c225c6e7469746c65203d205c22466972737420696e6372656d656e743a20542d446973706c61792d5333206e6f64652c20646f63756d656e74656420646973706c6163656d656e7420636861696e2c2062656e6368206d6f756e745c225c6e5c6e5b626f6172645d5c6e6964203d205c226c696c79676f2d742d646973706c61792d73335c225c6e6d6f64656c203d205c224c494c59474f20542d446973706c61792d53335c225c6e7265766973696f6e203d205c2245535033322d533352382031364d4220666c61736820384d42204f504920505352414d5c225c6e6d6375203d205c2245535033322d53335c225c6e6369746174696f6e203d205c2268747470733a2f2f77696b692e6c696c79676f2e63632f70726f64756374732f742d646973706c61792d7365726965732f742d646973706c61792d73332f5c225c6e6e6f746573203d205c224750494f3135206d7573742062652064726976656e2068696768206265666f7265207468652070616e656c20616e6420736f6d65207065726970686572616c732061726520706f77657265642e20426f617264207265706c6163656d656e74206d757374206e6f7420696e76656e742061206e657720696e737472756d656e74206964656e746974792e5c225c6e5c6e5b696e746572666163655d5c6e6964203d205c2273696d2d6272696467652d636f756e74735c225c6e6b696e64203d205c226272696467652d6164632d636f756e74735c225c6e656c656374726963616c203d205c226465636c617265642d73696d756c617465643b2061207265616c204c564454206f72206c6f61642d63656c6c20636861696e207265717569726573206d6174636865642065786369746174696f6e20616e6420636f6e646974696f6e696e672068617264776172652c206e6f742061204750494f20616c6961735c225c6e6369746174696f6e203d205c2250726f746f7479706520686f7374207374616e642d696e2e20506879736963616c2066726f6e7420656e64206973206e6f7420656c656374726963616c6c792065737461626c697368656420627920746869732066696c652e5c225c6e6e6f746573203d205c22536f667477617265206162737472616374696f6e20646f6573206e6f74206d616b6520616e20756e6b6e6f776e2070726f6265207361666520746f20636f6e6e6563742e5c225c6e5c6e5b696e737472756d656e745d5c6e6964203d205c22646973706c6163656d656e742d686561642d30315c225c6e7175616e74697479203d205c22646973706c6163656d656e745c225c6e756e6974203d205c226d6d5c225c6e7072696e6369706c65203d205c226c696e6561722d646973706c6163656d656e742d696e6469636174696f6e5c225c6e72616e67655f6d696e203d20302e305c6e72616e67655f6d6178203d2032352e305c6e6369746174696f6e203d205c2250726f746f747970652072616e6765206465636c6172656420666f722074686520617373656d626c65642062656e63682c206e6f74206120636572746966696361746520666f7220616e20756e6964656e74696669656420737572706c757320686561642e5c225c6e6e6f746573203d205c2253746167652067726164756174696f6e7320617265206120636f6d70617269736f6e20736f757263652c206e6f74206175746f6d617469632067726f756e642074727574682e5c225c6e5c6e5b696e7374616c6c6174696f6e5d5c6e6964203d205c2262656e63682d7374616e642d30315c225c6e6173736574203d205c2268616e642d6f70657261746564206d6561737572696e67207374616e645c225c6e6d6f756e74203d205c22666978656420666978747572652c2076697369626c65206d656368616e69736d2c206c6170746f70207265636569766572206f6e207769726564207472616e73706f72745c225c6e6e6f746573203d205c224d6f76696e672074686520686561642072657175697265732061206e657720696e7374616c6c6174696f6e2062696e64696e6720616e642072657175616c696669636174696f6e2e5c225c6e5c6e5b63616c6962726174696f6e5d5c6e6964203d205c226c696e6561722d76315c225c6e6d6574686f64203d205c226c696e6561725c225c6e7261775f756e6974203d205c22636f756e745c225c6e6f75747075745f756e6974203d205c226d6d5c225c6e7468657461203d205b302e30312c20302e305d5c6e72616e67655f6d696e203d20302e305c6e72616e67655f6d6178203d20323530302e305c6e7369676d61203d20302e30325c6e7369676d615f756e6974203d205c226d6d5c225c6e7369676d615f726561736f6e203d205c22536f757263652069732073696c656e742e20436f6e73756d65722d6465636c6172656420706c616365686f6c64657220666f722074686520617373656d626c65642062656e63683b206e6f74206120636572746966696361746520616e64206e6f742061207265706561746162696c69747920726573756c742e5c225c6e6369746174696f6e203d205c224465636c617265642070726f746f7479706520636f6e76657273696f6e2079203d20302e3031202a2028726177202d2030292e204e6f742061204e49535420747261636561626c652063657274696669636174652e5c225c6e6e6f746573203d205c224120636f727265637465642072656164696e67206973206e6f74206175746f6d61746963616c6c792065786163742e2048797374657265736973206973206e6f74206162736f7262656420696e746f2074686574612e20556e6b6e6f776e20756e6365727461696e7479206d757374206e6f74206265636f6d65207a65726f2e5c225c6e227d",
+    "fixture:followup:batch-v2-rawBatch": "5b7b227261775f7265636f72645f623634223a2265776f6749434a76596e4e6c636e5a6864476c76626c39705a43493649434a3362484d745a58687762476c6a615852736553317a655735306147563061574d364d43497343694167496e4e6c63334e7062323566615751694f6941696432787a4c5756346347787059326c3062486b7463336c756447686c64476c6a4969774b494341696332567864575675593255694f6941774c416f6749434a6b5a585a705932566664476c6a61334d694f6941774c416f6749434a306157316c633352686258426662575668626d6c755a79493649434a6b5a585a7059325666593278765932746659585266636d56685a4739316443497343694167496d467a63325674596d783558326c6b496a6f67496d4a6c626d4e6f4c5752706333427359574e6c62575675644330774d53497343694167496d467a63325674596d783558335a6c636e4e70623234694f6941694d53497343694167496d4e6862476c69636d46306157397558326c6b496a6f67496d7870626d5668636931324d53497343694167496e4a6864794936494445774d4334774c416f6749434a7959586466645735706443493649434a6a623356756443497343694167496d6c755a476c6a5958526c5a434936494445754d43774b494341696157356b61574e686447566b58335675615851694f694169625730694c416f6749434a7a6157647459534936494441754d44497343694167496e4e705a32316858335675615851694f694169625730694c416f6749434a7a61576474595639795a57467a623234694f69416955323931636d4e6c49476c7a49484e70624756756443346751323975633356745a5849745a47566a624746795a575167634778685932566f6232786b5a5849675a6d39794948526f5a53426863334e6c62574a735a575167596d567559326737494735766443426849474e6c636e52705a6d6c6a5958526c494746755a43427562335167595342795a58426c59585268596d6c736158523549484a6c63335673644334694c416f6749434a786457467361585235496a6f6765776f6749434167496d466a6358567063326c3061573975496a6f67496e4a6c59325670646d566b4969774b4943416749434a3061573170626d63694f6941695a47563261574e6c58324e7362324e724969774b4943416749434a6a59577870596e4a6864476c766269493649434a686348427361574e68596d786c4969774b4943416749434a70626d5a6c636d5675593255694f694169626d393058334a316269494b49434239436e304b222c226f627365727665645f6174223a22323032362d30312d31355431323a30303a30305a227d2c7b227261775f7265636f72645f623634223a2265776f6749434a76596e4e6c636e5a6864476c76626c39705a43493649434a3362484d745a58687762476c6a615852736553317a655735306147563061574d364d53497343694167496e4e6c63334e7062323566615751694f6941696432787a4c5756346347787059326c3062486b7463336c756447686c64476c6a4969774b494341696332567864575675593255694f6941784c416f6749434a6b5a585a705932566664476c6a61334d694f6941784c416f6749434a306157316c633352686258426662575668626d6c755a79493649434a6b5a585a7059325666593278765932746659585266636d56685a4739316443497343694167496d467a63325674596d783558326c6b496a6f67496d4a6c626d4e6f4c5752706333427359574e6c62575675644330774d53497343694167496d467a63325674596d783558335a6c636e4e70623234694f6941694d53497343694167496d4e6862476c69636d46306157397558326c6b496a6f67496d7870626d5668636931324d53497343694167496e4a6864794936494449774d4334774c416f6749434a7959586466645735706443493649434a6a623356756443497343694167496d6c755a476c6a5958526c5a434936494449754d43774b494341696157356b61574e686447566b58335675615851694f694169625730694c416f6749434a7a6157647459534936494441754d44497343694167496e4e705a32316858335675615851694f694169625730694c416f6749434a7a61576474595639795a57467a623234694f69416955323931636d4e6c49476c7a49484e70624756756443346751323975633356745a5849745a47566a624746795a575167634778685932566f6232786b5a5849675a6d39794948526f5a53426863334e6c62574a735a575167596d567559326737494735766443426849474e6c636e52705a6d6c6a5958526c494746755a43427562335167595342795a58426c59585268596d6c736158523549484a6c63335673644334694c416f6749434a786457467361585235496a6f6765776f6749434167496d466a6358567063326c3061573975496a6f67496e4a6c59325670646d566b4969774b4943416749434a3061573170626d63694f6941695a47563261574e6c58324e7362324e724969774b4943416749434a6a59577870596e4a6864476c766269493649434a686348427361574e68596d786c4969774b4943416749434a70626d5a6c636d5675593255694f694169626d393058334a316269494b49434239436e304b222c226f627365727665645f6174223a22323032362d30312d31355431323a30303a30305a227d5d",
+    "fixture:followup:surface-request": "7b2273757266616365223a22706c616e65222c226368617274223a7b2275223a5b2d322e302c322e305d2c2276223a5b2d322e302c322e305d7d2c227374617274223a7b227530223a302e302c227630223a302e302c2268656164696e67223a302e327d2c226c656e677468223a312e302c227374657073223a382c226d6574686f64223a22726b34222c22756e697473223a7b226c656e677468223a226d222c22616e676c65223a2272616469616e227d2c226672616d65223a226c6f63616c2d6d6f64656c2d616d6269656e74222c22726566696e656d656e74546f6c6572616e6365223a31652d30382c22706572747572626174696f6e223a7b226c61746572616c223a302e3030312c2268656164696e67223a302e3030317d2c22696e697469616c436f76617269616e6365223a5b5b31652d30362c302e305d2c5b302e302c31652d30365d5d2c22636f6e73747261696e7473223a7b226d61785f63726f73735f747261636b5f6572726f72223a302e30312c226d61785f68656164696e675f6572726f72223a302e30312c226d61785f706174685f6c656e677468223a322e307d2c22626f756e64617279436c656172616e6365223a6e756c6c7d",
+    "fixture:followup:surface-expected-inspection": "7b22736368656d61223a22737572666163652d696e7370656374696f6e2d726571756573742d7631222c2273636f7065223a2273616d706c65642d66697273742d6f726465722d706c616e6e696e672d6f6e6c79222c22636f6e74657874223a7b22776f726c645f646967657374223a2231313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131222c226966635f636c617373223a224966634f70656e696e67456c656d656e74222c22676c6f62616c5f6964223a226578706c696369742d73796e7468657469632d656c656d656e74222c227175616e74697479223a225769647468222c227370617469616c5f6672616d655f6964223a226c6f63616c2d6d6f64656c2d616d6269656e74222c226d617070696e675f646967657374223a2232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232227d2c22756e697473223a7b226c656e677468223a226d222c22616e676c65223a2272616469616e227d2c22746f6c6572616e6365223a7b226c61746572616c5f6d223a302e3030312c2268656164696e675f726164223a302e3030317d2c226c696d697473223a7b2263726f73735f747261636b5f6d223a302e30312c2268656164696e675f726164223a302e30312c22706174685f6c656e6774685f6d223a322e302c2277726f6e736b69616e5f6472696674223a31652d30387d2c2263616e64696461746573223a7b226c6f63616c2d706c616e65223a2262376637373933323333333161633161326237623965393434643437653662386431663065393338336237313435386364646562396266393463363034616365227d2c22726571756573745f646967657374223a2239656565333135393562383730613463356165653633663832373138383261396363386465356362396561633036333364353034626362376339663765343539227d",
+    "fixture:followup:surface-transfer-records": "7b226c6f63616c2d706c616e65223a7b22736368656d61223a22706174682d7472616e736665722d7265636f72642d7632222c22636f6e7472616374223a22706174682d73656e73697469766974792d626f756e646172792d7631222c226672616d65223a227472616e7376657273652d746f2d67616d6d612c20706172616c6c656c2d7472616e73706f72746564222c22756e697473223a7b226c656e677468223a226d222c22616e676c65223a2272616469616e227d2c22736f757263655f646967657374223a227368613235363a3665306632333433663032646637353237393836666535336532373165353335222c227265736f6c7574696f6e223a7b226d6574686f64223a22726b34222c2273616d706c6573223a31372c226d61785f73746570223a302e303632352c22756e69666f726d223a747275652c22636f6e76657267656e6365223a7b226261736973223a226e6f742d65737461626c69736865643a206e6f20737465702d646f75626c696e6720636f6d70617269736f6e207761732072756e20666f72207468697320706174683b2063616c6c20657374696d6174655f636f6e76657267656e636528656e76656c6f70652920746f2070617920666f72206f6e65222c226f72646572223a6e756c6c2c22726566696e656d656e74223a6e756c6c2c22706f736974696f6e223a6e756c6c2c227472616e73666572223a6e756c6c2c22637572766174757265223a6e756c6c2c22666f637573223a6e756c6c2c22636f76617269616e6365223a6e756c6c2c226e6f7465223a226e6f20737465702d646f75626c696e6720636f6d70617269736f6e207761732072756e20666f72207468697320706174683b2063616c6c20657374696d6174655f636f6e76657267656e636528656e76656c6f70652920746f2070617920666f72206f6e65222c2265737461626c6973686564223a66616c73652c22776f727374223a6e756c6c7d7d2c2276616c6964697479223a7b226261736973223a226e6f742d65737461626c69736865643a206e6f20636c6f73656420666f726d20666f7220746865206570735e3220636f656666696369656e74206f6e20612076617279696e672d6375727661747572652073757266616365222c2265737461626c6973686564223a66616c73652c226f62736572766174696f6e5f6d6f6465223a22696e7472696e7369632d737572666163652d64697374616e6365222c2272656c61746976655f746f6c6572616e6365223a6e756c6c2c22746f6c6572616e63655f6261736973223a226e6f742d6465636c61726564222c226d61785f6c61746572616c223a6e756c6c2c226d61785f68656164696e67223a6e756c6c2c22646972656374696f6e73223a5b5d2c2270726f62655f6d61676e697475646573223a5b5d2c22706f696e74776973655f6572726f72223a6e756c6c2c22726f7574655f6572726f72223a6e756c6c2c2270726f62655f6c696d69746564223a66616c73652c2270726f62655f6c696d697465645f646972656374696f6e73223a5b5d2c2266697473223a5b5d2c227265666572656e6365223a226e6f6e65222c227265666572656e63655f6d6574686f64223a22222c227265666572656e63655f73616d706c6573223a6e756c6c2c227265666572656e63655f646967657374223a22222c22636f6e76657267656e6365223a7b226261736973223a226e6f742d65737461626c69736865643a206e6f20737465702d646f75626c696e6720636f6d70617269736f6e207761732072756e206f6e207468652076616c69646974792070726f6265222c226f72646572223a6e756c6c2c22726566696e656d656e74223a6e756c6c2c22706f736974696f6e223a6e756c6c2c227472616e73666572223a6e756c6c2c22637572766174757265223a6e756c6c2c22666f637573223a6e756c6c2c22636f76617269616e6365223a6e756c6c2c226e6f7465223a226e6f20737465702d646f75626c696e6720636f6d70617269736f6e207761732072756e206f6e207468652076616c69646974792070726f6265222c2265737461626c6973686564223a66616c73652c22776f727374223a6e756c6c7d2c226e6f7465223a22227d2c226f62736572766174696f6e5f6d6f6465223a22616d6269656e742d6575636c696465616e2d63686f7264222c22646f6d61696e223a22706172616d65747269632d73757266616365222c2273616d706c6573223a31372c2267726964223a7b227374617274223a302e302c22656e64223a312e302c2273616d706c6573223a31372c226d696e5f73746570223a302e303632352c226d61785f73746570223a302e303632352c22756e69666f726d223a747275657d2c22636f76617269616e6365223a7b226465636c61726564223a66616c73652c226d6174726978223a6e756c6c2c226672616d65223a227472616e7376657273652d746f2d67616d6d612c20706172616c6c656c2d7472616e73706f72746564222c22756e697473223a7b226c656e677468223a226465636c61726564206c656e67746820756e6974222c22616e676c65223a2272616469616e227d2c226261736973223a226e6f742d6465636c61726564222c22636f7665726167655f666163746f72223a6e756c6c2c226e6f7465223a22636f6d70757465642066726f6d20616e20616e616c7974696320737572666163653b206e6f207374617274696e6720706f736520646973747269627574696f6e206578697374732068657265227d2c2270726f76656e616e6365223a7b2270726f6475636572223a226375727665642d737572666163652d67656f64657369632d73656e73697469766974792d72756e74696d65222c2270726f64756365725f76657273696f6e223a22302e332e30222c22757073747265616d223a5b5d2c226e6f7465223a2267656f646573696320656e76656c6f7065206f6e20706c616e65222c226578747261223a7b7d7d2c2263616c6962726174696f6e223a7b22626f756e64223a66616c73652c2263616c6962726174696f6e5f696473223a5b5d2c22726567697374726174696f6e5f6964223a22222c227265636f6e737472756374696f6e5f76657273696f6e223a22222c22696e737472756d656e745f6964223a22222c226e6f7465223a226e6f20696e737472756d656e7420746f6f6b207061727420696e207468697320636f6d7075746174696f6e227d2c22706174685f74797065223a2267656f6465736963222c22706174685f747970655f6261736973223a22627920636f6e737472756374696f6e3a207468652067656f6465736963206571756174696f6e2077617320696e74656772617465642c20616e642074686520756e69742d737065656420616e642064657420506869203d203120696e76617269616e747320617265206e657665722072652d696d706f736564222c226368617274223a7b2273616d706c6573223a31372c227265717565737465645f73616d706c6573223a31372c22636f6d706c657465223a747275652c227472756e6361746564223a66616c73652c22726561736f6e223a22222c227472756e63617465645f6174223a6e756c6c2c227265717565737465645f6c656e677468223a312e302c226d696e5f636f6e646974696f6e696e67223a312e302c226465636c617265645f646f6d61696e223a7b2275223a5b2d322e302c322e305d2c2276223a5b2d322e302c322e305d2c22755f706572696f64223a6e756c6c2c22765f706572696f64223a6e756c6c2c22755f7363616c65223a312e302c22765f7363616c65223a312e302c227265666572656e63655f6c656e677468223a312e302c226e6f7465223a22676c6f62616c3a20746865206964656e7469747920636861727420636f766572732074686520706c616e65227d7d2c2267656f6d65747279223a7b2273616d706c6573223a31372c22636f6f7264696e6174655f6672616d65223a226c6f63616c2d6d6f64656c2d616d6269656e74222c22646174756d5f6672616d65223a226e6f742d6465636c61726564222c22756e6365727461696e7479223a7b226465636c61726564223a747275652c22706f736974696f6e223a302e302c226e6f726d616c223a302e302c22637572766174757265223a302e302c226261736973223a22616e616c79746963222c226e6f7465223a22706c616e6520697320676976656e20696e20636c6f73656420666f726d3b206974732067656f6d657472792063617272696573206e6f207265636f6e737472756374696f6e206572726f72227d2c226f7269656e746174696f6e5f726573696475616c223a302e302c226861735f67656f64657369635f637572766174757265223a66616c73652c22706f736974696f6e223a5b5b302e302c302e302c302e305d2c5b302e3036313235343136313131353037373539352c302e3031323431363833333137343639313332362c302e305d2c5b302e31323235303833323232333031353531392c302e3032343833333636363334393338323635322c302e305d2c5b302e313833373632343833333435323332382c302e30333732353034393935323430373339382c302e305d2c5b302e32343530313636343434363033313033382c302e3034393636373333323639383736353330342c302e305d2c5b302e3330363237303830353537353338382c302e30363230383431363538373334353636332c302e305d2c5b302e333637353234393636363930343635362c302e30373435303039393930343831343739362c302e305d2c5b302e34323837373931323738303535343331372c302e30383639313738333232323238333932382c302e305d2c5b302e34393030333332383839323036323037362c302e30393933333436363533393735333036312c302e305d2c5b302e353531323837343530303335363938332c302e31313137353134393835373232323139342c302e305d2c5b302e3631323534313631313135303737362c302e31323431363833333137343639313332372c302e305d2c5b302e363733373935373732323635383533362c302e313336353835313634393231363034362c302e305d2c5b302e373335303439393333333830393331332c302e31343930303139393830393632393539342c302e305d2c5b302e373936333034303934343936303038392c302e31363134313838333132373039383732372c302e305d2c5b302e383537353538323535363131303836362c302e313733383335363634343435363738362c302e305d2c5b302e393138383132343136373236313634322c302e31383632353234393736323033363939342c302e305d2c5b302e393830303636353737383431323431382c302e31393836363933333037393530363132372c302e305d5d2c2274616e67656e74223a5b5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d5d2c227472616e737665727365223a5b5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d5d2c22737572666163655f6e6f726d616c223a5b5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d5d2c226e6f726d616c5f6375727661747572655f616c6f6e67223a5b302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e305d2c226e6f726d616c5f6375727661747572655f7472616e737665727365223a5b302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e305d2c2267656f64657369635f637572766174757265223a6e756c6c7d2c226172636c656e677468223a5b302e302c302e303632352c302e3132352c302e313837352c302e32352c302e333132352c302e3337352c302e343337352c302e352c302e353632352c302e3632352c302e363837352c302e37352c302e383132352c302e3837352c302e393337352c312e305d2c22676175737369616e5f637572766174757265223a5b302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e305d2c2261223a5b312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e305d2c22615f72617465223a5b302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e305d2c2262223a5b302e302c302e303632352c302e3132352c302e313837352c302e32352c302e333132352c302e3337352c302e343337352c302e352c302e353632352c302e3632352c302e363837352c302e37352c302e383132352c302e3837352c302e393337352c312e305d2c22625f72617465223a5b312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e305d7d7d",
+    "fixture:followup:surface-inspection-report": "7b22736368656d61223a22737572666163652d696e7370656374696f6e2d73747564792d7631222c2273636f7065223a2273616d706c65642d66697273742d6f726465722d706c616e6e696e672d6f6e6c79222c2272657175657374223a7b2263616e64696461746573223a7b226c6f63616c2d706c616e65223a2262376637373933323333333161633161326237623965393434643437653662386431663065393338336237313435386364646562396266393463363034616365227d2c22636f6e74657874223a7b22676c6f62616c5f6964223a226578706c696369742d73796e7468657469632d656c656d656e74222c226966635f636c617373223a224966634f70656e696e67456c656d656e74222c226d617070696e675f646967657374223a2232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232222c227175616e74697479223a225769647468222c227370617469616c5f6672616d655f6964223a226c6f63616c2d6d6f64656c2d616d6269656e74222c22776f726c645f646967657374223a2231313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131227d2c226c696d697473223a7b2263726f73735f747261636b5f6d223a302e30312c2268656164696e675f726164223a302e30312c22706174685f6c656e6774685f6d223a322e302c2277726f6e736b69616e5f6472696674223a31652d30387d2c22726571756573745f646967657374223a2239656565333135393562383730613463356165653633663832373138383261396363386465356362396561633036333364353034626362376339663765343539222c22736368656d61223a22737572666163652d696e7370656374696f6e2d726571756573742d7631222c2273636f7065223a2273616d706c65642d66697273742d6f726465722d706c616e6e696e672d6f6e6c79222c22746f6c6572616e6365223a7b2268656164696e675f726164223a302e3030312c226c61746572616c5f6d223a302e3030317d2c22756e697473223a7b22616e676c65223a2272616469616e222c226c656e677468223a226d227d7d2c227265636f726473223a7b226c6f63616c2d706c616e65223a7b2261223a5b312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e305d2c22615f72617465223a5b302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e305d2c226172636c656e677468223a5b302e302c302e303632352c302e3132352c302e313837352c302e32352c302e333132352c302e3337352c302e343337352c302e352c302e353632352c302e3632352c302e363837352c302e37352c302e383132352c302e3837352c302e393337352c312e305d2c2262223a5b302e302c302e303632352c302e3132352c302e313837352c302e32352c302e333132352c302e3337352c302e343337352c302e352c302e353632352c302e3632352c302e363837352c302e37352c302e383132352c302e3837352c302e393337352c312e305d2c22625f72617465223a5b312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e302c312e305d2c2263616c6962726174696f6e223a7b22626f756e64223a66616c73652c2263616c6962726174696f6e5f696473223a5b5d2c22696e737472756d656e745f6964223a22222c226e6f7465223a226e6f20696e737472756d656e7420746f6f6b207061727420696e207468697320636f6d7075746174696f6e222c227265636f6e737472756374696f6e5f76657273696f6e223a22222c22726567697374726174696f6e5f6964223a22227d2c226368617274223a7b22636f6d706c657465223a747275652c226465636c617265645f646f6d61696e223a7b226e6f7465223a22676c6f62616c3a20746865206964656e7469747920636861727420636f766572732074686520706c616e65222c227265666572656e63655f6c656e677468223a312e302c2275223a5b2d322e302c322e305d2c22755f706572696f64223a6e756c6c2c22755f7363616c65223a312e302c2276223a5b2d322e302c322e305d2c22765f706572696f64223a6e756c6c2c22765f7363616c65223a312e307d2c226d696e5f636f6e646974696f6e696e67223a312e302c22726561736f6e223a22222c227265717565737465645f6c656e677468223a312e302c227265717565737465645f73616d706c6573223a31372c2273616d706c6573223a31372c227472756e6361746564223a66616c73652c227472756e63617465645f6174223a6e756c6c7d2c22636f6e7472616374223a22706174682d73656e73697469766974792d626f756e646172792d7631222c22636f76617269616e6365223a7b226261736973223a226e6f742d6465636c61726564222c22636f7665726167655f666163746f72223a6e756c6c2c226465636c61726564223a66616c73652c226672616d65223a227472616e7376657273652d746f2d67616d6d612c20706172616c6c656c2d7472616e73706f72746564222c226d6174726978223a6e756c6c2c226e6f7465223a22636f6d70757465642066726f6d20616e20616e616c7974696320737572666163653b206e6f207374617274696e6720706f736520646973747269627574696f6e206578697374732068657265222c22756e697473223a7b22616e676c65223a2272616469616e222c226c656e677468223a226465636c61726564206c656e67746820756e6974227d7d2c22646f6d61696e223a22706172616d65747269632d73757266616365222c226672616d65223a227472616e7376657273652d746f2d67616d6d612c20706172616c6c656c2d7472616e73706f72746564222c22676175737369616e5f637572766174757265223a5b302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e305d2c2267656f6d65747279223a7b22636f6f7264696e6174655f6672616d65223a226c6f63616c2d6d6f64656c2d616d6269656e74222c22646174756d5f6672616d65223a226e6f742d6465636c61726564222c2267656f64657369635f637572766174757265223a6e756c6c2c226861735f67656f64657369635f637572766174757265223a66616c73652c226e6f726d616c5f6375727661747572655f616c6f6e67223a5b302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e305d2c226e6f726d616c5f6375727661747572655f7472616e737665727365223a5b302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e302c302e305d2c226f7269656e746174696f6e5f726573696475616c223a302e302c22706f736974696f6e223a5b5b302e302c302e302c302e305d2c5b302e3036313235343136313131353037373539352c302e3031323431363833333137343639313332362c302e305d2c5b302e31323235303833323232333031353531392c302e3032343833333636363334393338323635322c302e305d2c5b302e313833373632343833333435323332382c302e30333732353034393935323430373339382c302e305d2c5b302e32343530313636343434363033313033382c302e3034393636373333323639383736353330342c302e305d2c5b302e3330363237303830353537353338382c302e30363230383431363538373334353636332c302e305d2c5b302e333637353234393636363930343635362c302e30373435303039393930343831343739362c302e305d2c5b302e34323837373931323738303535343331372c302e30383639313738333232323238333932382c302e305d2c5b302e34393030333332383839323036323037362c302e30393933333436363533393735333036312c302e305d2c5b302e353531323837343530303335363938332c302e31313137353134393835373232323139342c302e305d2c5b302e3631323534313631313135303737362c302e31323431363833333137343639313332372c302e305d2c5b302e363733373935373732323635383533362c302e313336353835313634393231363034362c302e305d2c5b302e373335303439393333333830393331332c302e31343930303139393830393632393539342c302e305d2c5b302e373936333034303934343936303038392c302e31363134313838333132373039383732372c302e305d2c5b302e383537353538323535363131303836362c302e313733383335363634343435363738362c302e305d2c5b302e393138383132343136373236313634322c302e31383632353234393736323033363939342c302e305d2c5b302e393830303636353737383431323431382c302e31393836363933333037393530363132372c302e305d5d2c2273616d706c6573223a31372c22737572666163655f6e6f726d616c223a5b5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d2c5b302e302c302e302c312e305d5d2c2274616e67656e74223a5b5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d2c5b302e393830303636353737383431323431362c302e31393836363933333037393530363132322c302e305d5d2c227472616e737665727365223a5b5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d2c5b2d302e31393836363933333037393530363132322c302e393830303636353737383431323431362c302e305d5d2c22756e6365727461696e7479223a7b226261736973223a22616e616c79746963222c22637572766174757265223a302e302c226465636c61726564223a747275652c226e6f726d616c223a302e302c226e6f7465223a22706c616e6520697320676976656e20696e20636c6f73656420666f726d3b206974732067656f6d657472792063617272696573206e6f207265636f6e737472756374696f6e206572726f72222c22706f736974696f6e223a302e307d7d2c2267726964223a7b22656e64223a312e302c226d61785f73746570223a302e303632352c226d696e5f73746570223a302e303632352c2273616d706c6573223a31372c227374617274223a302e302c22756e69666f726d223a747275657d2c226f62736572766174696f6e5f6d6f6465223a22616d6269656e742d6575636c696465616e2d63686f7264222c22706174685f74797065223a2267656f6465736963222c22706174685f747970655f6261736973223a22627920636f6e737472756374696f6e3a207468652067656f6465736963206571756174696f6e2077617320696e74656772617465642c20616e642074686520756e69742d737065656420616e642064657420506869203d203120696e76617269616e747320617265206e657665722072652d696d706f736564222c2270726f76656e616e6365223a7b226578747261223a7b7d2c226e6f7465223a2267656f646573696320656e76656c6f7065206f6e20706c616e65222c2270726f6475636572223a226375727665642d737572666163652d67656f64657369632d73656e73697469766974792d72756e74696d65222c2270726f64756365725f76657273696f6e223a22302e332e30222c22757073747265616d223a5b5d7d2c227265736f6c7574696f6e223a7b22636f6e76657267656e6365223a7b226261736973223a226e6f742d65737461626c69736865643a206e6f20737465702d646f75626c696e6720636f6d70617269736f6e207761732072756e20666f72207468697320706174683b2063616c6c20657374696d6174655f636f6e76657267656e636528656e76656c6f70652920746f2070617920666f72206f6e65222c22636f76617269616e6365223a6e756c6c2c22637572766174757265223a6e756c6c2c2265737461626c6973686564223a66616c73652c22666f637573223a6e756c6c2c226e6f7465223a226e6f20737465702d646f75626c696e6720636f6d70617269736f6e207761732072756e20666f72207468697320706174683b2063616c6c20657374696d6174655f636f6e76657267656e636528656e76656c6f70652920746f2070617920666f72206f6e65222c226f72646572223a6e756c6c2c22706f736974696f6e223a6e756c6c2c22726566696e656d656e74223a6e756c6c2c227472616e73666572223a6e756c6c2c22776f727374223a6e756c6c7d2c226d61785f73746570223a302e303632352c226d6574686f64223a22726b34222c2273616d706c6573223a31372c22756e69666f726d223a747275657d2c2273616d706c6573223a31372c22736368656d61223a22706174682d7472616e736665722d7265636f72642d7632222c22736f757263655f646967657374223a227368613235363a3665306632333433663032646637353237393836666535336532373165353335222c22756e697473223a7b22616e676c65223a2272616469616e222c226c656e677468223a226d227d2c2276616c6964697479223a7b226261736973223a226e6f742d65737461626c69736865643a206e6f20636c6f73656420666f726d20666f7220746865206570735e3220636f656666696369656e74206f6e20612076617279696e672d6375727661747572652073757266616365222c22636f6e76657267656e6365223a7b226261736973223a226e6f742d65737461626c69736865643a206e6f20737465702d646f75626c696e6720636f6d70617269736f6e207761732072756e206f6e207468652076616c69646974792070726f6265222c22636f76617269616e6365223a6e756c6c2c22637572766174757265223a6e756c6c2c2265737461626c6973686564223a66616c73652c22666f637573223a6e756c6c2c226e6f7465223a226e6f20737465702d646f75626c696e6720636f6d70617269736f6e207761732072756e206f6e207468652076616c69646974792070726f6265222c226f72646572223a6e756c6c2c22706f736974696f6e223a6e756c6c2c22726566696e656d656e74223a6e756c6c2c227472616e73666572223a6e756c6c2c22776f727374223a6e756c6c7d2c22646972656374696f6e73223a5b5d2c2265737461626c6973686564223a66616c73652c2266697473223a5b5d2c226d61785f68656164696e67223a6e756c6c2c226d61785f6c61746572616c223a6e756c6c2c226e6f7465223a22222c226f62736572766174696f6e5f6d6f6465223a22696e7472696e7369632d737572666163652d64697374616e6365222c22706f696e74776973655f6572726f72223a6e756c6c2c2270726f62655f6c696d69746564223a66616c73652c2270726f62655f6c696d697465645f646972656374696f6e73223a5b5d2c2270726f62655f6d61676e697475646573223a5b5d2c227265666572656e6365223a226e6f6e65222c227265666572656e63655f646967657374223a22222c227265666572656e63655f6d6574686f64223a22222c227265666572656e63655f73616d706c6573223a6e756c6c2c2272656c61746976655f746f6c6572616e6365223a6e756c6c2c22726f7574655f6572726f72223a6e756c6c2c22746f6c6572616e63655f6261736973223a226e6f742d6465636c61726564227d7d7d2c22726573756c7473223a5b7b2263616e6469646174655f6964223a226c6f63616c2d706c616e65222c227265636f72645f646967657374223a2262376637373933323333333161633161326237623965393434643437653662386431663065393338336237313435386364646562396266393463363034616365222c226e61746976655f736f757263655f6964223a227368613235363a3665306632333433663032646637353237393836666535336532373165353335222c2276616c756573223a7b2263726f73735f747261636b5f6d223a302e3030322c2268656164696e675f726164223a302e3030312c22706174685f6c656e6774685f6d223a312e302c2277726f6e736b69616e5f6472696674223a302e307d2c227574696c697a6174696f6e223a7b2263726f73735f747261636b5f6d223a302e322c2268656164696e675f726164223a302e312c22706174685f6c656e6774685f6d223a302e352c2277726f6e736b69616e5f6472696674223a302e307d2c22616d706c696669636174696f6e5f73636f7265223a312e3631383033333938383734393839352c2277697468696e5f73616d706c65645f6c696d697473223a747275652c226661696c65645f6c696d697473223a5b5d2c2276616c69646974795f61646d6974735f746f6c6572616e6365223a66616c73652c2276616c69646974795f7265666572656e6365223a226e6f6e65227d5d2c2272616e6b696e67223a5b226c6f63616c2d706c616e65225d2c2272756e74696d655f76657273696f6e223a22302e332e30222c226e756d70795f76657273696f6e223a22322e342e33222c226d61795f617574686f72697a65223a66616c73652c22706879736963616c5f76616c69646174696f6e223a226e6f745f706572666f726d6564222c2263727970746f677261706869635f766572696669636174696f6e223a226e6f745f706572666f726d6564222c227265706f72745f646967657374223a2262633963363931346335643162346464646630303632303563343265653034316238653038666566373565366163303466326337326462366462653730643631227d",
+    "fixture:followup:uncertainty-budget": "7b227265636f7264223a7b22736368656d61223a22756e6365727461696e74792d6275646765742d7632222c226d6561737572616e64223a2266697874757265207072657373757265222c22756e6974223a225061222c22636f6d706f6e656e7473223a5b7b2274797065223a2242222c22736f75726365223a22666978747572653a61222c2264697374223a226e6f726d616c222c22737464223a322e302c226b223a312e302c2263223a312e302c22756e6974223a225061222c22646f66223a6e756c6c7d2c7b2274797065223a2242222c22736f75726365223a22666978747572653a62222c2264697374223a2272656374616e67756c6172222c2268616c665f7769647468223a312e302c226b223a312e302c2263223a312e302c22756e6974223a225061222c22646f66223a6e756c6c7d5d2c22636f7272656c6174696f6e73223a5b7b2261223a22666978747572653a61222c2262223a22666978747572653a62222c2272223a302e307d5d2c2274726163656162696c697479223a226e6f6e655f636c61696d6564227d2c226d6f6e74654361726c6f4472617773223a3235367d"
+  },
+  "requests": {
+    "clock": {
+      "schema": "wls.scientific-request.v1",
+      "operation": "tbrt.affine-clock-reconcile.v1",
+      "purpose": "Author-owned CPU acceptance fixture; no operational authorization",
+      "cutoff": "2026-10-19T00:00:00Z",
+      "operational": false,
+      "bindings": {
+        "request": "fixture:followup:clock-request",
+        "model": "fixture:followup:clock-model",
+        "observation": "fixture:followup:clock-observation",
+        "policy": "fixture:followup:clock-policy"
+      },
+      "dependencyRefs": [
+        "fixture:followup:clock-synchronization"
+      ],
+      "correctionId": null,
+      "lineage": []
+    },
+    "scalar": {
+      "schema": "wls.scientific-request.v1",
+      "operation": "mcur.affine-first-order.v1",
+      "purpose": "Author-owned CPU acceptance fixture; no operational authorization",
+      "cutoff": "2026-10-19T00:00:00Z",
+      "operational": false,
+      "bindings": {
+        "request": "fixture:followup:scalar-request",
+        "profile": "fixture:followup:scalar-profile",
+        "observation": "fixture:followup:scalar-observation",
+        "serving": "fixture:followup:scalar-serving"
+      },
+      "dependencyRefs": [
+        "fixture:followup:calibration-evidence"
+      ],
+      "correctionId": "fixture:profile",
+      "lineage": []
+    },
+    "batch-v1": {
+      "schema": "wls.scientific-request.v1",
+      "operation": "rci.calibrate.v1",
+      "purpose": "Author-owned CPU acceptance fixture; no operational authorization",
+      "cutoff": "2026-10-19T00:00:00Z",
+      "operational": false,
+      "bindings": {
+        "request": "fixture:followup:batch-v1-request",
+        "profile": "fixture:followup:batch-v1-profile",
+        "assembly": "fixture:followup:batch-v1-assembly",
+        "rawBatch": "fixture:followup:batch-v1-rawBatch"
+      },
+      "dependencyRefs": [],
+      "correctionId": "linear-v1",
+      "lineage": []
+    },
+    "batch-v2": {
+      "schema": "wls.scientific-request.v1",
+      "operation": "rci.calibrate.v2",
+      "purpose": "Author-owned CPU acceptance fixture; no operational authorization",
+      "cutoff": "2026-10-19T00:00:00Z",
+      "operational": false,
+      "bindings": {
+        "request": "fixture:followup:batch-v2-request",
+        "profile": "fixture:followup:batch-v2-profile",
+        "assembly": "fixture:followup:batch-v2-assembly",
+        "rawBatch": "fixture:followup:batch-v2-rawBatch"
+      },
+      "dependencyRefs": [
+        "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+      ],
+      "correctionId": "linear-v1",
+      "lineage": []
+    },
+    "surface": {
+      "schema": "wls.scientific-request.v1",
+      "operation": "wls.surface-integrate.v1",
+      "purpose": "Author-owned CPU acceptance fixture; no operational authorization",
+      "cutoff": "2026-10-19T00:00:00Z",
+      "operational": false,
+      "bindings": {
+        "request": "fixture:followup:surface-request"
+      },
+      "dependencyRefs": [],
+      "correctionId": null,
+      "lineage": []
+    },
+    "inspection": {
+      "schema": "wls.scientific-request.v1",
+      "operation": "wls.surface-inspect.v1",
+      "purpose": "Author-owned CPU acceptance fixture; no operational authorization",
+      "cutoff": "2026-10-19T00:00:00Z",
+      "operational": false,
+      "bindings": {
+        "request": "fixture:followup:surface-expected-inspection",
+        "records": "fixture:followup:surface-transfer-records"
+      },
+      "dependencyRefs": [],
+      "correctionId": null,
+      "lineage": []
+    },
+    "verification": {
+      "schema": "wls.scientific-request.v1",
+      "operation": "wls.surface-verify.v1",
+      "purpose": "Author-owned CPU acceptance fixture; no operational authorization",
+      "cutoff": "2026-10-19T00:00:00Z",
+      "operational": false,
+      "bindings": {
+        "report": "fixture:followup:surface-inspection-report",
+        "expectedRequest": "fixture:followup:surface-expected-inspection"
+      },
+      "dependencyRefs": [],
+      "correctionId": null,
+      "lineage": []
+    },
+    "budget": {
+      "schema": "wls.scientific-request.v1",
+      "operation": "wls.uncertainty-budget.v1",
+      "purpose": "Author-owned CPU acceptance fixture; no operational authorization",
+      "cutoff": "2026-10-19T00:00:00Z",
+      "operational": false,
+      "bindings": {
+        "request": "fixture:followup:uncertainty-budget"
+      },
+      "dependencyRefs": [],
+      "correctionId": null,
+      "lineage": []
+    }
+  },
+  "contexts": {
+    "publicTemporal": {
+      "schema": "wls.temporal.v2",
+      "sourceFrame": {
+        "clockId": "source-statistics",
+        "timeScale": "UTC-publisher-declared",
+        "unit": "s",
+        "rebootDomain": "not-applicable-publication"
+      },
+      "raw": {
+        "text": "2026-10-18 07:00",
+        "ticks": null,
+        "timezone": "UTC",
+        "precision": "minute"
+      },
+      "eventAt": "2026-10-18T07:00:00Z",
+      "publishedAt": "2026-10-18T08:00:00Z",
+      "receivedAt": "2026-10-18T08:04:00Z",
+      "availableAt": "2026-10-18T09:10:00Z",
+      "effectiveFrom": null,
+      "effectiveUntil": null,
+      "correctionLearnedAt": null,
+      "knownAt": "2026-10-18T08:04:00Z",
+      "provenance": [
+        "fixture:public-statistics"
+      ]
+    },
+    "quantityBasis": {
+      "schema": "wls.quantity-basis.v2",
+      "kind": "public-statistic",
+      "dimensions": {
+        "quantity": "mass",
+        "unit": "kg",
+        "classification": "HS",
+        "classificationEdition": "2022",
+        "reporter": "Canada",
+        "partner": "World",
+        "period": "2026-09",
+        "flow": "imports",
+        "massBasis": "net-dry",
+        "currency": "not-applicable",
+        "valuation": "not-applicable",
+        "boundaryVersion": "2026"
+      },
+      "transformationEvidence": [
+        "fixture:declared-unit-normalization"
+      ]
+    },
+    "supplierBasis": {
+      "schema": "wls.quantity-basis.v2",
+      "kind": "supplier-measurement",
+      "dimensions": {
+        "quantity": "pressure",
+        "unit": "Pa",
+        "classification": "not-applicable",
+        "classificationEdition": "not-applicable",
+        "reporter": "not-applicable",
+        "partner": "not-applicable",
+        "period": "2026-01-15T12:00:00Z",
+        "flow": "not-applicable",
+        "massBasis": "not-applicable",
+        "currency": "not-applicable",
+        "valuation": "not-applicable",
+        "boundaryVersion": "not-applicable",
+        "method": "declared affine fixture",
+        "equipment": "fixture:sensor",
+        "installation": "fixture:installation",
+        "material": "synthetic calibration medium",
+        "batch": "fixture:batch"
+      },
+      "transformationEvidence": [
+        "fixture:followup:calibration-evidence"
+      ]
+    },
+    "geoaiUncertainty": {
+      "schema": "wls.uncertainty.v2",
+      "kind": "model-score",
+      "value": 0.91,
+      "unit": "1",
+      "method": "uncalibrated detector output",
+      "evidenceRefs": [
+        "fixture:geoai-output"
+      ],
+      "covariance": null
+    }
+  }
+}

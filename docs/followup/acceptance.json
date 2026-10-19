@@ -1,0 +1,429 @@
+{
+  "schema": "wls.followup-acceptance.v1",
+  "baseline": "602b3ea912b298a6e2216b7c1592d4c1ff5755ea",
+  "owner": "Codex implementation session; owner acceptance separate",
+  "scope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+  "releaseDecision": "no-go",
+  "baseOrderComplete": false,
+  "mapOrderComplete": false,
+  "tasks": [
+    {
+      "task": "F01",
+      "affectedBaseTasks": [
+        "T01",
+        "T02"
+      ],
+      "status": "pass",
+      "observed": "Four ZIP sizes/SHA-256/comments matched; extraction inventory and 78 unchanged supplemental runtime/license files",
+      "evidence": "docs/followup/reference-inventory/received-verification.json",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F02",
+      "affectedBaseTasks": [
+        "T03",
+        "T04",
+        "T05",
+        "T15"
+      ],
+      "status": "pass",
+      "observed": "Mandatory common records separated from optional kernels; public providers work with scientific workers absent",
+      "evidence": "docs/followup/decisions.md",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F03",
+      "affectedBaseTasks": [
+        "T04",
+        "T10",
+        "T13",
+        "T37"
+      ],
+      "status": "pass",
+      "observed": "Versioned raw clock/text/tick/timezone/precision records and separate event/publication/receipt/usability; 09:00 exclusion tested",
+      "evidence": "python/wls/measurement.py",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F04",
+      "affectedBaseTasks": [
+        "T04",
+        "T14",
+        "T20",
+        "T22"
+      ],
+      "status": "pass",
+      "observed": "Explicit quantity/commodity/flow/period/mass/currency/boundary and supplier method/installation/batch basis; mismatches refuse comparison",
+      "evidence": "contracts/json-schema/wls.quantity-basis.v2.json",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F05",
+      "affectedBaseTasks": [
+        "T04",
+        "T05",
+        "T31",
+        "T36"
+      ],
+      "status": "pass",
+      "observed": "Typed uncertainty knowledge; score .91 remains score; unknown covariance never becomes zero",
+      "evidence": "python/wls/measurement.py",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F06",
+      "affectedBaseTasks": [
+        "T04",
+        "T05",
+        "T17",
+        "T22"
+      ],
+      "status": "pass",
+      "observed": "Included/excluded/represented coverage, shared sources and separate numerical dependence; identical numbers with different basis have different IDs",
+      "evidence": "python/wls/measurement.py",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F07",
+      "affectedBaseTasks": [
+        "T05",
+        "T35",
+        "T42"
+      ],
+      "status": "pass",
+      "observed": "Native policy matrix and singular/asymmetric/zero-diagonal/mixed-scale fixtures, without repair",
+      "evidence": "docs/followup/qualification/upstream-unit.log",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F08",
+      "affectedBaseTasks": [
+        "T05",
+        "T11",
+        "T18"
+      ],
+      "status": "pass",
+      "observed": "Native bytes vs WLS/input/execution/result/verification identities; both export compatibility probes; separate SET pin remains not enabled",
+      "evidence": "docs/followup/decisions.md",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F09",
+      "affectedBaseTasks": [
+        "T10",
+        "T11",
+        "T12",
+        "T17"
+      ],
+      "status": "pass",
+      "observed": "Actual Ledger isolated SQL fixture admission/readback; retransmission adds zero samples; conflicting bytes retained under separate admitted conflict ID",
+      "evidence": "fixtures/followup/ledger-snapshot.json",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F10",
+      "affectedBaseTasks": [
+        "T12",
+        "T15",
+        "T17"
+      ],
+      "status": "pass",
+      "observed": "Strict 1MiB/depth32 ingress; process CPU/memory/wall/output/cancel controls; no partial batch success",
+      "evidence": "python/wls/scientific_worker.py",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F11",
+      "affectedBaseTasks": [
+        "T13",
+        "T17",
+        "T34"
+      ],
+      "status": "pass",
+      "observed": "Transitive resolved dependencies, cycle/late refusal, separate serving status, half-open MCUR vs inclusive ClockSync, post-execution availability",
+      "evidence": "python/wls/scientific.py",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F12",
+      "affectedBaseTasks": [
+        "T15",
+        "T17",
+        "T34",
+        "T37"
+      ],
+      "status": "pass",
+      "observed": "Actual native clock reconciliation/replay via NCP, independent reference/reboot/evidence bindings, delta6.5 variance21.75",
+      "evidence": "fixtures/followup/supplier.json",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F13",
+      "affectedBaseTasks": [
+        "T15",
+        "T20",
+        "T34",
+        "T35"
+      ],
+      "status": "pass",
+      "observed": "Actual scalar MCUR profile/observation/serving resolution, range/environment/covariance refusal and six budget terms",
+      "evidence": "fixtures/followup/supplier.json",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F14",
+      "affectedBaseTasks": [
+        "T15",
+        "T20",
+        "T22",
+        "T35"
+      ],
+      "status": "pass",
+      "observed": "Actual v1/v2 native batch with original raw bytes, full shared covariance and completeness false; 100-repeat shared-zero test",
+      "evidence": "fixtures/followup/supplier.json",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F15",
+      "affectedBaseTasks": [
+        "T04",
+        "T05",
+        "T15",
+        "T35"
+      ],
+      "status": "pass",
+      "observed": "Correction lineage refuses repeat application; qualified H transform gives14, cov-.12, var1.36 and parameter variance2.96; lossy collapse refused",
+      "evidence": "tests/test_measurement_followup.py",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F16",
+      "affectedBaseTasks": [
+        "T20",
+        "T22",
+        "T34",
+        "T35"
+      ],
+      "status": "pass",
+      "observed": "Native mean compatibility and Budget reconstruction; missing off-diagonal, missing rate denominators, correlated expanded U and TypeA Monte Carlo gated",
+      "evidence": "python/wls/measurement.py",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F17",
+      "affectedBaseTasks": [
+        "T25",
+        "T26",
+        "T34",
+        "T35"
+      ],
+      "status": "pass",
+      "observed": "All six native built-ins use declared finite local charts, guarded integration and RK4 two-grid refinement",
+      "evidence": "python/wls/scientific_worker.py",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F18",
+      "affectedBaseTasks": [
+        "T05",
+        "T26",
+        "T35"
+      ],
+      "status": "pass",
+      "observed": "Native propagate/box bound/covariance/Wronskian/sampled-route operations; missing clearance refuses; no continuous safety claim",
+      "evidence": "fixtures/followup/geometry.json",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F19",
+      "affectedBaseTasks": [
+        "T15",
+        "T17",
+        "T18",
+        "T35"
+      ],
+      "status": "pass",
+      "observed": "Native v2 transfer record and strict inspection evaluate/verify with independent Ledger-resolved expected request; rehashed forgery refuses",
+      "evidence": "fixtures/followup/geometry.json",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F20",
+      "affectedBaseTasks": [
+        "T07",
+        "T27",
+        "T36",
+        "T38"
+      ],
+      "status": "pass",
+      "observed": "Actual Bevy local preview, original coordinate match to retained actual Ledger result readback, bounded ingress and coordinate-table alternative",
+      "evidence": "apps/bevy-dashboard/src/scientific.rs",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F21",
+      "affectedBaseTasks": [
+        "T35",
+        "T36",
+        "T37",
+        "T38"
+      ],
+      "status": "pass",
+      "observed": "Linked selection/cutoff measurement read assertions and four native inspectors; reported/derived/basis/quality/uncertainty/coverage/scope separated; reopening does not execute",
+      "evidence": "services/query-api/measurement.mjs",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F22",
+      "affectedBaseTasks": [
+        "T22",
+        "T23",
+        "T24",
+        "T31",
+        "T35",
+        "T36",
+        "T37",
+        "T38"
+      ],
+      "status": "pass",
+      "observed": "Four retained author-owned walkthroughs exercise native functions and old dossiers; supplier/imagery genuine-source limitations explicit",
+      "evidence": "fixtures/followup/inspector.json",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F23",
+      "affectedBaseTasks": [
+        "T42",
+        "T43",
+        "T44",
+        "T45"
+      ],
+      "status": "pass",
+      "observed": "CPU-first local/selected upstream adversarial tests, native exports/batchv2/Surface verification, Ledger conflict and worker cancellation/crash; no cross-platform/authentication claim",
+      "evidence": "docs/qualification/current/checks.json",
+      "qualification": "docs/qualification/current/checks.json"
+    },
+    {
+      "task": "F24",
+      "affectedBaseTasks": [
+        "T43",
+        "T45",
+        "T48"
+      ],
+      "status": "pass",
+      "observed": "Merged technical handover, source/license/optional registry, packets and bounded NO-GO; does not close incomplete base T or new M tasks",
+      "evidence": "docs/followup/handover.md",
+      "qualification": "docs/qualification/current/checks.json"
+    }
+  ],
+  "blockedClaims": [
+    {
+      "status": "blocked",
+      "claim": "Genuine-source three-product canonical operational chain and source rights",
+      "owner": "Source owners and Data Intake/Ledger service operators"
+    },
+    {
+      "status": "blocked",
+      "claim": "Live supplier/physical calibration and empirical uncertainty adequacy",
+      "owner": "Supplier and calibration-domain reviewer"
+    },
+    {
+      "status": "blocked",
+      "claim": "GeoAI actual imagery/model/label inference and scientific validation",
+      "owner": "Imagery rights owner and ML reviewer"
+    },
+    {
+      "status": "blocked",
+      "claim": "Exact optional SET bd261 dependency activation",
+      "owner": "Runtime maintainer; current local compatibility probe is narrower"
+    },
+    {
+      "status": "blocked",
+      "claim": "Assistive technology qualification, named hardware performance, hosted CI and decision usefulness",
+      "owner": "Product/release owner"
+    },
+    {
+      "status": "blocked",
+      "claim": "M01 NET/four-Link schedule and M02 full plugin source/API qualification",
+      "owner": "Programme owner and reference intake maintainer"
+    }
+  ],
+  "notApplicableClaims": [
+    "Public statistics require no physical calibration",
+    "Geometry fixture is not a freight route or clearance certificate"
+  ],
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
+    "requirementsLock": "requirements.hashed.lock",
+    "workerLimits": "1MiB/depth32,1GiB,10CPU seconds,15wall seconds",
+    "gpu": "not used"
+  },
+  "checks": [
+    {
+      "check": "python",
+      "command": [
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 5.7451899539955775
+    },
+    {
+      "check": "node",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 5.237955994998629
+    },
+    {
+      "check": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 3.024434414001007
+    },
+    {
+      "check": "rust",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--workspace"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 3.0741470729990397
+    },
+    {
+      "check": "native-build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-p",
+        "wls-dashboard",
+        "-p",
+        "wls-geospatial-worker"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 4.0265085179999005
+    }
+  ],
+  "finalQualification": "docs/followup/qualification/report.json",
+  "sourceOnlyChecks": "docs/followup/qualification/source-only-checks.json"
+}

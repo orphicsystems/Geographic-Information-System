@@ -1,0 +1,25 @@
+# MapLibre order intake and scheduling
+
+The new M01–M32 order supplements T01–T48 and F01–F24. It does not replace their unfinished work. GitHub plugin reads verified the private repository ID 1424870323 and main at 602b3ea912b298a6e2216b7c1592d4c1ff5755ea. The locally implemented measurement follow-up is the active slice; all changes are retained without overwriting the existing README correction.
+
+The received M order and manifest are retained verbatim. All 18 exact repository URLs were inspected through GitHub. `github-review-pins.json` binds exact branch revision snapshots, received manifest/license bytes, SHA-256, package versions, peer constraints, scripts and reuse/exclusion decisions. These are **read-only GitHub review inputs**, not user-attached archives or complete source/API/runtime qualification. No archive name or archive hash is invented. Storymaps has no package.json at the repository root at the reviewed revision; its layout remains a source-inspection gate.
+
+A concrete compatibility conflict prevents blanket installation: the reviewed geo-editor declares MapLibre >=6 <7, while HTML-widget and layer-manager declare ^5. Current components also introduce numerous optional renderer/UI peers. The primary layer-controller candidate is layer-control; layer-manager cannot become a second state/UI owner. HTML script composition is excluded in favor of structured display. Template and TypeScript examples are development references only. Earth Engine, STAC/Planetary Computer, lidar/NOAA/USGS, splats, street view and Storymaps stay not enabled. They perform no imports, requests, credential discovery or GPU allocation in this build.
+
+Common independent preparation is implemented in `contracts/map-workbench/state.ts`, `python/wls/map_contract.py` and `apps/bevy-dashboard/src/map_contract.rs`. Shared event vectors use the existing WLS canonicalization, not JCS. They cover view-only capabilities, integer generations, session identities, selection IDs, camera bounds, unsupported commands/versions, null selection and negative zero. The host reducer retains missing selected IDs as stale, rejects old sessions/generations/projections, suppresses repeated event IDs and keeps camera state separate. One UI layer registry and immutable draft annotation revisions have conflict tests. Unknown/mixed vertical frames refuse transforms. These are protocol tests, **not a mounted browser/Bevy IPC integration**. The initial prepared cutoff subset is exact UTC seconds; broader temporal policy remains an explicit migration gate.
+
+The scheduling instruction remains NET, then four Link repositories. Their names, order within that group and current completion state are not present in this repository or the supplied M files. No names or completion claims are inferred. The M order explicitly permits common contract/reference preparation while selected dependencies remain unavailable. No renderer/framework replacement, browser session, new credential, source acquisition, deployment or plugin activation is scheduled ahead of that queue.
+
+| M tasks | Current disposition | Evidence / next gate |
+| --- | --- | --- |
+| M01 | partial | Current repository and dirty-tree baseline verified; NET/four-Link queue status needs the actual programme record |
+| M02 | partial | 18 pinned GitHub review snapshots and explicit missing archive status; complete immutable source/API intake remains open |
+| M03 | partial | 35 manifest/license files retained and hashed; peer conflict documented; no plugin toolchain lock or build claimed |
+| M04 | partial | Rust/TS/Python view-event vectors pass; complete envelope/session/layer/asset schema and browser codec bundling remain open |
+| M05–M07 | partial preparation | Reducer/layer/draft/identity-transform boundaries tested; full protocol and host/spatial qualification remain open |
+| M08–M10 | not-run | No BFF, session issuance, browser renderer or linked host is activated; preserve existing 8173 Origin guard |
+| M11–M24 | not-enabled / not-run | Source/API/lifecycle/discovery/asset and genuine-source enablement tests remain open |
+| M25–M27 | not-enabled | Account/project/rights/hardware and optional narrative gates remain explicit; no publishing path |
+| M28–M32 | blocked for acceptance | Requires underlying genuine-source products, approved host, accessibility/performance and queue prerequisites; technical preparation does not close release |
+
+The three existing product dossiers and four scientific fixtures remain usable independently of every MapLibre provider. No M task is labeled complete from these preparation tests. Public release remains NO-GO. C++/Julia are disabled; R is absent.

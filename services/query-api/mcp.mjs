@@ -4,6 +4,7 @@ import {ListToolsRequestSchema,CallToolRequestSchema}from'@modelcontextprotocol/
 import{readFileSync}from'node:fs';
 import{fileURLToPath}from'node:url';
 import{retainedDossiers}from'./dossiers.mjs';
+import{measurementReader}from'./measurement.mjs';
 import{fixtureReader}from'./query.mjs';import{descriptors,read}from'./read-surface.mjs';
 export function createMcp(reader){
  const server=new Server({name:'world-logistics-systems-read',version:'0.1.0'},{capabilities:{tools:{}}});
@@ -16,5 +17,6 @@ export function createMcp(reader){
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const reader=fixtureReader(readFileSync(new URL('../../fixtures/synthetic/investigations.json',import.meta.url),'utf8'));
  Object.assign(reader,retainedDossiers(Object.fromEntries(['materials','corridor','procurement'].map(product=>[product,JSON.parse(readFileSync(new URL(`../../fixtures/offline-dossiers/${product}.json`,import.meta.url),'utf8'))]))));
+ Object.assign(reader,measurementReader(reader,JSON.parse(readFileSync(new URL('../../fixtures/followup/inspector.json',import.meta.url),'utf8'))));
  await createMcp(reader).connect(new StdioServerTransport());
 }

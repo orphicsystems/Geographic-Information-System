@@ -1,0 +1,88 @@
+{
+  "schema": "wls.supplemental-reference-manifest.v1",
+  "prepared_date": "2026-10-18",
+  "target_repository": "https://github.com/notationsystems/World-Logistics-Systems",
+  "status": "planning only; no execution or publication authorization",
+  "companion_work_order": "World-Logistics-Systems-Measurement-Time-Followup.md",
+  "complements_manifest": "World-Logistics-Systems-Reference-Manifest.json",
+  "replaces_base_references": false,
+  "integrity_scope": "SHA-256 identifies received archive bytes, not publisher authenticity or scientific qualification.",
+  "references": [
+    {
+      "reference_id": "FREF-01",
+      "archive_filename": "Notations-ClockSync-main.zip",
+      "archive_root": "Notations-ClockSync-main/",
+      "size_bytes": 67668,
+      "sha256": "48ef22fa3830a2401519fb51e416ba1e6316c77df370af6333ec8e05b72bbce9",
+      "embedded_commit_metadata": "e0c69d3b4b756ad1597e1cd7921caa05066e4871",
+      "embedded_commit_provenance": "ZIP archive comment; not independently authenticated Git proof",
+      "review_mode": "static source/documentation/test inspection; no uploaded code execution, installation, or test run",
+      "declared_license": "MPL-2.0",
+      "declared_python": ">=3.11",
+      "declared_numpy": ">=1.24",
+      "reviewed_entry_points": [
+        "src/tbrt/clock.py",
+        "src/tbrt/cli.py",
+        "src/tbrt/exchange.py"
+      ]
+    },
+    {
+      "reference_id": "FREF-02",
+      "archive_filename": "Notations-Surface-RunTime-main.zip",
+      "archive_root": "Notations-Surface-RunTime-main/",
+      "size_bytes": 1762130,
+      "sha256": "36141c1a2cd11b0002d3d3ce946f70d496a05ae59833d20a7e7ec771fdd4c782",
+      "embedded_commit_metadata": "22aec8665cf6c183d1e3722fef4c4d7f68750dfe",
+      "embedded_commit_provenance": "ZIP archive comment; not independently authenticated Git proof",
+      "review_mode": "static source/documentation/test inspection; no uploaded code execution, installation, or test run",
+      "declared_license": "MPL-2.0",
+      "declared_python": ">=3.11",
+      "declared_numpy": ">=2.0",
+      "reviewed_entry_points": [
+        "src/geodesic_testbed/engine/surfaces.py",
+        "src/geodesic_testbed/engine/integrators.py",
+        "src/geodesic_testbed/engine/transfer.py",
+        "src/geodesic_testbed/inspection.py",
+        "src/csr_polyline_view.py",
+        "examples/engines/bevy_polyline.rs"
+      ]
+    },
+    {
+      "reference_id": "FREF-03",
+      "archive_filename": "Notations-Calibration-Runtime-main.zip",
+      "archive_root": "Notations-Calibration-Runtime-main/",
+      "size_bytes": 45223,
+      "sha256": "bb24b6232b84a0f429b8e8038166869d186509e135136d1ac698980e4feddc42",
+      "embedded_commit_metadata": "8e2d8364a930eec8236a3e1699d1b9a9e8cb868e",
+      "embedded_commit_provenance": "ZIP archive comment; not independently authenticated Git proof",
+      "review_mode": "static source/documentation/test inspection; no uploaded code execution, installation, or test run",
+      "declared_license": "MPL-2.0",
+      "declared_python": ">=3.11",
+      "declared_numpy": ">=1.24",
+      "reviewed_entry_points": [
+        "src/mcur/core.py",
+        "src/mcur/exchange.py"
+      ]
+    },
+    {
+      "reference_id": "FREF-04",
+      "archive_filename": "Notations-Metrology-Adapter-main.zip",
+      "archive_root": "Notations-Metrology-Adapter-main/",
+      "size_bytes": 75163,
+      "sha256": "e780eef9ceb1b0d819fea4cfa303062415a3e8d85e7d1e5b29890e10bd8d9855",
+      "embedded_commit_metadata": "7dab919776acdd2ceb54bf490469d3f6617d7a02",
+      "embedded_commit_provenance": "ZIP archive comment; not independently authenticated Git proof",
+      "review_mode": "static source/documentation/test inspection; no uploaded code execution, installation, or test run",
+      "declared_license": "MIT",
+      "declared_python": ">=3.12",
+      "declared_numpy": ">=2.0",
+      "reviewed_entry_points": [
+        "src/instrument_chain/observation.py",
+        "src/instrument_chain/receiver.py",
+        "src/instrument_chain/ciw_adapter.py",
+        "src/instrument_chain/ciw_adapter_v2.py",
+        "src/instrument_chain/uncertainty_budget.py"
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import http from 'node:http';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {retainedDossiers} from './dossiers.mjs';
+import {measurementReader} from './measurement.mjs';
 import {fixtureReader,QueryError} from './query.mjs';
 export function createServer(reader){
  return http.createServer({maxHeaderSize:8192,requestTimeout:3000,headersTimeout:3000},(req,res)=>{
@@ -15,6 +16,11 @@ export function createServer(reader){
    const url=new URL(req.url,'http://127.0.0.1');
    if(url.pathname==='/v1/projection') return send(200,reader.query(url.searchParams));
    if(url.pathname==='/v1/evidence'&&[...url.searchParams.keys()].join(',')==='id') return send(200,reader.evidence(url.searchParams.get('id')));
+   if(url.pathname==='/v2/measurement-context'){
+    if(typeof reader.measurement!=='function')throw new QueryError('unavailable','Measurement reader unbound');
+    const args={};for(const[k,v]of url.searchParams){if(Object.hasOwn(args,k)||!['product','cutoff','id','walkthrough'].includes(k)||v.length>256)throw new QueryError('malformed','Bounded unique measurement arguments required');args[k]=v;}
+    return send(200,reader.measurement(args));
+   }
    if(['/v1/dossier','/v1/analysis','/v1/findings'].includes(url.pathname)&&[...url.searchParams.keys()].join(',')==='product'){
     const method=url.pathname.slice(4);if(typeof reader[method]!=='function')throw new QueryError('unavailable','Dossier reader unbound');
     return send(200,reader[method](url.searchParams.get('product')));
@@ -29,5 +35,6 @@ export function createServer(reader){
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const reader=fixtureReader(readFileSync(new URL('../../fixtures/synthetic/investigations.json',import.meta.url),'utf8'));
  Object.assign(reader,retainedDossiers(Object.fromEntries(['materials','corridor','procurement'].map(product=>[product,JSON.parse(readFileSync(new URL(`../../fixtures/offline-dossiers/${product}.json`,import.meta.url),'utf8'))]))));
+ Object.assign(reader,measurementReader(reader,JSON.parse(readFileSync(new URL('../../fixtures/followup/inspector.json',import.meta.url),'utf8'))));
  createServer(reader).listen(8173,'127.0.0.1',()=>process.stdout.write('Synthetic read-only fixture service: http://127.0.0.1:8173\n'));
 }

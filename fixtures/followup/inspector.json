@@ -1,0 +1,562 @@
+{
+  "schema": "wls.scientific-inspector.v1",
+  "dataMode": "synthetic-author-owned",
+  "walkthroughs": [
+    {
+      "id": "fixture:followup-walkthrough:public",
+      "packetDigest": "sha256:190c80994d75b652ac164ab7d64095d142bf50be1f7e8e73553db38c8b6b7eae",
+      "label": "public",
+      "cutoff": "2026-10-19T00:29:18.318554+00:00",
+      "inputCutoff": "2026-10-19T00:00:00Z",
+      "context": {
+        "temporal": {
+          "schema": "wls.temporal.v2",
+          "sourceFrame": {
+            "clockId": "source-statistics",
+            "timeScale": "UTC-publisher-declared",
+            "unit": "s",
+            "rebootDomain": "not-applicable-publication"
+          },
+          "raw": {
+            "text": "2026-10-18 07:00",
+            "ticks": null,
+            "timezone": "UTC",
+            "precision": "minute"
+          },
+          "eventAt": "2026-10-18T07:00:00Z",
+          "publishedAt": "2026-10-18T08:00:00Z",
+          "receivedAt": "2026-10-18T08:04:00Z",
+          "availableAt": "2026-10-18T09:10:00Z",
+          "effectiveFrom": null,
+          "effectiveUntil": null,
+          "correctionLearnedAt": null,
+          "knownAt": "2026-10-18T08:04:00Z",
+          "provenance": [
+            "fixture:public-statistics"
+          ]
+        },
+        "quantityBasis": {
+          "schema": "wls.quantity-basis.v2",
+          "kind": "public-statistic",
+          "dimensions": {
+            "quantity": "mass",
+            "unit": "kg",
+            "classification": "HS",
+            "classificationEdition": "2022",
+            "reporter": "Canada",
+            "partner": "World",
+            "period": "2026-09",
+            "flow": "imports",
+            "massBasis": "net-dry",
+            "currency": "not-applicable",
+            "valuation": "not-applicable",
+            "boundaryVersion": "2026"
+          },
+          "transformationEvidence": [
+            "fixture:declared-unit-normalization"
+          ]
+        },
+        "quality": {
+          "acquisition": "authored-statistical-fixture",
+          "timing": "publisher-declared",
+          "calibration": "not-applicable",
+          "inference": "not-run"
+        },
+        "uncertainty": {
+          "kind": "unknown",
+          "reason": "No sampling design or uncertainty declared"
+        },
+        "verificationScope": "byte integrity only; source accuracy and decision validity unknown"
+      },
+      "findings": [
+        {
+          "check": "as-of-09:00",
+          "status": "refused",
+          "reason": "usable only at 09:10; knownAt cannot substitute"
+        },
+        {
+          "check": "as-of-09:10",
+          "status": "pass",
+          "scope": "declared fixture availability"
+        },
+        {
+          "check": "sensor-calibration",
+          "status": "not-applicable"
+        },
+        {
+          "check": "late-procurement-amendment",
+          "status": "pass",
+          "scope": "original procurement dossier retained, later amendment excluded before its usable cutoff"
+        },
+        {
+          "check": "corridor-unknown-event",
+          "status": "pass",
+          "scope": "unknown event stays unknown; availability remains independently selectable"
+        }
+      ],
+      "availableAt": "2026-10-18T09:10:00Z",
+      "executionRefs": [],
+      "resultRefs": []
+    },
+    {
+      "id": "fixture:followup-walkthrough:supplier",
+      "packetDigest": "sha256:47c74d8f139583cb691d9d1b184e3181d15a3fadc10134498217be0ef50c657e",
+      "label": "supplier",
+      "cutoff": "2026-10-19T00:29:18.318554+00:00",
+      "inputCutoff": "2026-10-19T00:00:00Z",
+      "context": {
+        "reportedValue": 3.0,
+        "derivedValue": 7.0,
+        "quantityBasis": {
+          "schema": "wls.quantity-basis.v2",
+          "kind": "supplier-measurement",
+          "dimensions": {
+            "quantity": "pressure",
+            "unit": "Pa",
+            "classification": "not-applicable",
+            "classificationEdition": "not-applicable",
+            "reporter": "not-applicable",
+            "partner": "not-applicable",
+            "period": "2026-01-15T12:00:00Z",
+            "flow": "not-applicable",
+            "massBasis": "not-applicable",
+            "currency": "not-applicable",
+            "valuation": "not-applicable",
+            "boundaryVersion": "not-applicable",
+            "method": "declared affine fixture",
+            "equipment": "fixture:sensor",
+            "installation": "fixture:installation",
+            "material": "synthetic calibration medium",
+            "batch": "fixture:batch"
+          },
+          "transformationEvidence": [
+            "fixture:followup:calibration-evidence"
+          ]
+        },
+        "clock": {
+          "observation": {
+            "device_time": 1003.0,
+            "frame": {
+              "clock_id": "synthetic:device",
+              "time_scale": "device-monotonic",
+              "unit": "s"
+            },
+            "evidence_id": "synthetic:offset-observation",
+            "received_at": null,
+            "known_at": null
+          },
+          "model": {
+            "model_id": "synthetic:offset-model",
+            "source_frame": {
+              "clock_id": "synthetic:device",
+              "time_scale": "device-monotonic",
+              "unit": "s"
+            },
+            "reference_frame": {
+              "clock_id": "synthetic:reference",
+              "time_scale": "reference-monotonic",
+              "unit": "s"
+            },
+            "device_origin": 1000.0,
+            "reference_origin": 1000000000000000.0,
+            "skew": 2.0,
+            "offset": 0.5,
+            "valid_device_interval": [
+              1000.0,
+              1010.0
+            ],
+            "synchronization_evidence_ids": [
+              "fixture:followup:clock-synchronization"
+            ]
+          },
+          "event_time_delta": 6.5,
+          "variance": 21.75,
+          "jacobian": [
+            2.0,
+            3.0,
+            1.0
+          ],
+          "joint_covariance": [
+            [
+              4.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.5,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.25
+            ]
+          ],
+          "propagation": "first-order.v1",
+          "operation_id": "tbrt.affine-clock-reconcile.v1",
+          "reference_origin": 1000000000000000.0,
+          "event_time": 1000000000000006.5,
+          "standard_uncertainty": 4.663689526544408,
+          "request_options": {
+            "expected_reference": {
+              "clock_id": "synthetic:reference",
+              "time_scale": "reference-monotonic",
+              "unit": "s"
+            },
+            "require_synchronization_evidence": true
+          }
+        },
+        "quality": {
+          "acquisition": "received",
+          "timing": "device_clock",
+          "calibration": "applicable-fixture",
+          "inference": "not_run"
+        },
+        "transformLineage": [
+          {
+            "correctionId": "fixture:profile"
+          }
+        ],
+        "uncertaintyBudget": [
+          {
+            "name": "x",
+            "variance_contribution": 16.0
+          },
+          {
+            "name": "g",
+            "variance_contribution": 2.25
+          },
+          {
+            "name": "b",
+            "variance_contribution": 1.0
+          },
+          {
+            "name": "x:g",
+            "variance_contribution": 2.4000000000000004
+          },
+          {
+            "name": "x:b",
+            "variance_contribution": 0.4
+          },
+          {
+            "name": "g:b",
+            "variance_contribution": 0.30000000000000004
+          }
+        ],
+        "sharedBatchCovariance": [
+          [
+            0.00042980000000000004,
+            5.7e-06
+          ],
+          [
+            5.7000000000000005e-06,
+            0.0004326
+          ]
+        ],
+        "coverage": {
+          "scope": "declared_components_only",
+          "completeness_claimed": false,
+          "excluded_component_ids": [
+            "other-systematics"
+          ],
+          "represented_component_ids": [],
+          "evidence_ids": [
+            "synthetic-fixture:bench-displacement-01:covariance-basis-v2"
+          ],
+          "dependency_ids": [
+            "synthetic-acquisition:bench-displacement-01",
+            "synthetic-fit:bench-displacement-01",
+            "synthetic-reference:bench-displacement-01",
+            "synthetic-residual:bench-displacement-01"
+          ],
+          "shared_source_ids": [
+            "synthetic-reference:bench-displacement-01"
+          ]
+        },
+        "modelVersions": [
+          "mcur.affine-first-order.v1",
+          "rci.calibrate.v2"
+        ],
+        "applicability": "Half-open acquisition validity; source bindings resolved from isolated Ledger fixture snapshot",
+        "verificationScope": "same-environment native numeric replay; no physical plausibility, traceability or decision approval"
+      },
+      "findings": [
+        {
+          "check": "clock-delta-variance",
+          "status": "pass",
+          "scope": "delta 6.5; first-order variance 21.75"
+        },
+        {
+          "check": "scalar-correction",
+          "status": "pass",
+          "scope": "value 7; variance 22.35; six signed budget terms"
+        },
+        {
+          "check": "covariance-coverage",
+          "status": "pass",
+          "scope": "declared components only; completeness_claimed remains false"
+        },
+        {
+          "check": "supplier-qualification",
+          "status": "blocked",
+          "reason": "No genuine authorized supplier evidence"
+        }
+      ],
+      "availableAt": "2026-10-19T00:29:18.318554+00:00",
+      "executionRefs": [
+        "execution-801e08f636ed4df3bf5a7cbd5b9082c3",
+        "execution-5b4d23079a1048d2b1ee1c2f963c2828",
+        "execution-31f94c9658864e6190cfdf1e2f103a4f",
+        "execution-34000852bfba48cd80d061653bcfdd2a",
+        "execution-c4452b8960dc40d2b5de82609123075e"
+      ],
+      "resultRefs": [
+        "result-d59d5c900e634910bcafa597feb29906",
+        "result-863f853bde37448e933a61c073c7fd02",
+        "result-9384c78b607748e4b4277305cf1dc013",
+        "result-7b36303c57494573a84cee7c5aa87265",
+        "result-fba94b1707724520a41bd36d9663cb74"
+      ]
+    },
+    {
+      "id": "fixture:followup-walkthrough:geoai",
+      "packetDigest": "sha256:c8dff17bb62ea4be16988afd64fc46bc3d1969d3c85403c6d77cc7259b9719a9",
+      "label": "geoai",
+      "cutoff": "2026-10-19T00:29:18.318554+00:00",
+      "inputCutoff": "2026-10-19T00:00:00Z",
+      "context": {
+        "uncertainty": {
+          "schema": "wls.uncertainty.v2",
+          "kind": "model-score",
+          "value": 0.91,
+          "unit": "1",
+          "method": "uncalibrated detector output",
+          "evidenceRefs": [
+            "fixture:geoai-output"
+          ],
+          "covariance": null
+        },
+        "quality": {
+          "acquisition": "synthetic-output-only",
+          "timing": "unknown",
+          "calibration": "not-applicable",
+          "inference": "not_run"
+        },
+        "corroboration": "not-established",
+        "verificationScope": "schema/type preservation; inference is excluded"
+      },
+      "findings": [
+        {
+          "check": "score-preservation",
+          "status": "pass",
+          "scope": "0.91 stays model-score; no sigma 0.09"
+        },
+        {
+          "check": "real-inference",
+          "status": "blocked",
+          "reason": "No authenticated model bundle, imagery rights and labeled evaluation set"
+        },
+        {
+          "check": "physical-calibration",
+          "status": "not-applicable"
+        }
+      ],
+      "availableAt": "2026-10-18T09:10:00Z",
+      "executionRefs": [],
+      "resultRefs": []
+    },
+    {
+      "id": "fixture:followup-walkthrough:geometry",
+      "packetDigest": "sha256:feb0ec4a845a01d2ecf3271a7f6c598fab95a485a50583dcd8a4f6e870fbb7e3",
+      "label": "geometry",
+      "cutoff": "2026-10-19T00:29:18.318554+00:00",
+      "inputCutoff": "2026-10-19T00:00:00Z",
+      "context": {
+        "preview": {
+          "format": "csr-polyline-view.v1",
+          "role": "visualization-only",
+          "coordinates": "csr-ambient-x0-x1-x2",
+          "units": "model-unit",
+          "geometry": "euclidean-plane",
+          "curvature": 0,
+          "source_result_id": "result-9b343214d0be48c790b371ee1865a886",
+          "arc_lengths": [
+            0.0,
+            0.0625,
+            0.125,
+            0.1875,
+            0.25,
+            0.3125,
+            0.375,
+            0.4375,
+            0.5,
+            0.5625,
+            0.625,
+            0.6875,
+            0.75,
+            0.8125,
+            0.875,
+            0.9375,
+            1.0
+          ],
+          "positions": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.061254161115077595,
+              0.012416833174691326,
+              0.0
+            ],
+            [
+              0.12250832223015519,
+              0.024833666349382652,
+              0.0
+            ],
+            [
+              0.1837624833452328,
+              0.03725049952407398,
+              0.0
+            ],
+            [
+              0.24501664446031038,
+              0.049667332698765304,
+              0.0
+            ],
+            [
+              0.306270805575388,
+              0.06208416587345663,
+              0.0
+            ],
+            [
+              0.3675249666904656,
+              0.07450099904814796,
+              0.0
+            ],
+            [
+              0.42877912780554317,
+              0.08691783222283928,
+              0.0
+            ],
+            [
+              0.49003328892062076,
+              0.09933466539753061,
+              0.0
+            ],
+            [
+              0.5512874500356983,
+              0.11175149857222194,
+              0.0
+            ],
+            [
+              0.612541611150776,
+              0.12416833174691327,
+              0.0
+            ],
+            [
+              0.6737957722658536,
+              0.1365851649216046,
+              0.0
+            ],
+            [
+              0.7350499333809313,
+              0.14900199809629594,
+              0.0
+            ],
+            [
+              0.7963040944960089,
+              0.16141883127098727,
+              0.0
+            ],
+            [
+              0.8575582556110866,
+              0.1738356644456786,
+              0.0
+            ],
+            [
+              0.9188124167261642,
+              0.18625249762036994,
+              0.0
+            ],
+            [
+              0.9800665778412418,
+              0.19866933079506127,
+              0.0
+            ]
+          ]
+        },
+        "chart": {
+          "valid": true,
+          "valid_until": 1.0,
+          "first_invalid_index": null,
+          "reason": null,
+          "truncated": false,
+          "min_conditioning": 1.0,
+          "min_domain_margin": 1.0199334221587582,
+          "declared_domain": {
+            "u": [
+              -2.0,
+              2.0
+            ],
+            "v": [
+              -2.0,
+              2.0
+            ],
+            "u_period": null,
+            "v_period": null,
+            "u_scale": 1.0,
+            "v_scale": 1.0,
+            "reference_length": 1.0,
+            "note": "global: the identity chart covers the plane"
+          }
+        },
+        "frame": "local-model-ambient",
+        "applicability": "Declared finite chart; RK4 step refinement",
+        "verificationScope": "first-order sampled model; no source authentication or continuous safety claim"
+      },
+      "findings": [
+        {
+          "check": "guarded-integration-refinement",
+          "status": "pass",
+          "scope": {
+            "coarseSteps": 8,
+            "fineSteps": 16,
+            "geometryMaxAbsolute": 3.3306690738754696e-16,
+            "operatorMaxAbsolute": 0.0,
+            "tolerance": 1e-08,
+            "status": "met"
+          }
+        },
+        {
+          "check": "postprocessing-replay",
+          "status": "pass",
+          "scope": "inspection.verify only; integration correctness has separate refinement evidence"
+        },
+        {
+          "check": "logistics-route",
+          "status": "not-applicable"
+        },
+        {
+          "check": "continuous-clearance",
+          "status": "refused",
+          "reason": "Only sampled model evidence exists"
+        }
+      ],
+      "availableAt": "2026-10-19T00:29:18.005005+00:00",
+      "executionRefs": [
+        "execution-4163b83f5c4a4cb88897a8cc3d70ac57",
+        "execution-d792ae3eb1b3438ab1670593c05e2d35",
+        "execution-f199ac7d13d84ce1a44a97d4c1cbfebc"
+      ],
+      "resultRefs": [
+        "result-9b343214d0be48c790b371ee1865a886",
+        "result-76b7933a426a4593a19f97ee1100baae",
+        "result-8d78697d1be84c50a98ef63629868741"
+      ]
+    }
+  ],
+  "contentDigest": "sha256:b896758fc861f97823571065992cd6f8c222a2001a14932dd8ebd2edf058cc24"
+}

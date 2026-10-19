@@ -37,11 +37,11 @@ def run():
                         break
                     except OSError:time.sleep(.1)
                 else:raise RuntimeError('Local smoke service failed to start')
-            result=subprocess.run([str(root/'target/debug/wls-dashboard'),'--smoke'],cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=35)
+            result=subprocess.run([str(root/'target/debug/wls-dashboard'),'--smoke'],cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
             if result.returncode:raise RuntimeError(f'Native smoke failed: exit {result.returncode}')
-        for product in ['corridor','materials','procurement']:
+        for product in ['corridor','materials','procurement','public','supplier','geoai','geometry']:
             if not (output/f'{product}.png').is_file():raise RuntimeError('Screenshot capture incomplete')
-        print('PASS: three native synthetic views; no hardware-performance/source/decision qualification')
+        print('PASS: three native synthetic products and four scientific fixture views; no hardware-performance/source/decision qualification')
     finally:
         for process in processes:process.terminate()
         for process in processes:

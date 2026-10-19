@@ -1,0 +1,109 @@
+{
+  "schema": "wls.followup-walkthrough.v1",
+  "dataMode": "synthetic-author-owned",
+  "canonicalProductionAdmission": false,
+  "inputCutoff": "2026-10-19T00:00:00Z",
+  "cutoff": "2026-10-19T00:29:18.318554+00:00",
+  "queryVersion": "wls.dependencies-as-of.v2",
+  "oldDossiers": {
+    "materials": "sha256:2385d19a1696a2e4b9c938a165964786f446baf7d9072c2e5f5c64419a0c8951",
+    "corridor": "sha256:70b1464e015383e96dedd68ea0303e7723a330939f6672837eb444f79afb4bb9",
+    "procurement": "sha256:78e599b1ac06ef2d31eda84be0ce2fdc50a557d3b9cd9b51e322b7415c20c564"
+  },
+  "sourceAuthentication": "not-performed",
+  "decisionUsefulness": "not-qualified",
+  "rights": "Author-owned fixture bytes only; no third-party source rights inferred",
+  "authority": "Ledger owns admitted fixture documents; NCP owns execution/result occurrences; projections are read-only",
+  "canonicalization": "wls-canonical-v1; native exact bytes SHA-256 retained separately; no cross-platform byte-identity claim",
+  "id": "fixture:followup-walkthrough:public",
+  "narrative": "Public-statistics normalization preserves event/publication/receipt/usability. Optional scientific providers are not called by this read.",
+  "occurrences": {},
+  "refusals": {},
+  "findings": [
+    {
+      "check": "as-of-09:00",
+      "status": "refused",
+      "reason": "usable only at 09:10; knownAt cannot substitute"
+    },
+    {
+      "check": "as-of-09:10",
+      "status": "pass",
+      "scope": "declared fixture availability"
+    },
+    {
+      "check": "sensor-calibration",
+      "status": "not-applicable"
+    },
+    {
+      "check": "late-procurement-amendment",
+      "status": "pass",
+      "scope": "original procurement dossier retained, later amendment excluded before its usable cutoff"
+    },
+    {
+      "check": "corridor-unknown-event",
+      "status": "pass",
+      "scope": "unknown event stays unknown; availability remains independently selectable"
+    }
+  ],
+  "context": {
+    "temporal": {
+      "schema": "wls.temporal.v2",
+      "sourceFrame": {
+        "clockId": "source-statistics",
+        "timeScale": "UTC-publisher-declared",
+        "unit": "s",
+        "rebootDomain": "not-applicable-publication"
+      },
+      "raw": {
+        "text": "2026-10-18 07:00",
+        "ticks": null,
+        "timezone": "UTC",
+        "precision": "minute"
+      },
+      "eventAt": "2026-10-18T07:00:00Z",
+      "publishedAt": "2026-10-18T08:00:00Z",
+      "receivedAt": "2026-10-18T08:04:00Z",
+      "availableAt": "2026-10-18T09:10:00Z",
+      "effectiveFrom": null,
+      "effectiveUntil": null,
+      "correctionLearnedAt": null,
+      "knownAt": "2026-10-18T08:04:00Z",
+      "provenance": [
+        "fixture:public-statistics"
+      ]
+    },
+    "quantityBasis": {
+      "schema": "wls.quantity-basis.v2",
+      "kind": "public-statistic",
+      "dimensions": {
+        "quantity": "mass",
+        "unit": "kg",
+        "classification": "HS",
+        "classificationEdition": "2022",
+        "reporter": "Canada",
+        "partner": "World",
+        "period": "2026-09",
+        "flow": "imports",
+        "massBasis": "net-dry",
+        "currency": "not-applicable",
+        "valuation": "not-applicable",
+        "boundaryVersion": "2026"
+      },
+      "transformationEvidence": [
+        "fixture:declared-unit-normalization"
+      ]
+    },
+    "quality": {
+      "acquisition": "authored-statistical-fixture",
+      "timing": "publisher-declared",
+      "calibration": "not-applicable",
+      "inference": "not-run"
+    },
+    "uncertainty": {
+      "kind": "unknown",
+      "reason": "No sampling design or uncertainty declared"
+    },
+    "verificationScope": "byte integrity only; source accuracy and decision validity unknown"
+  },
+  "packetDigest": "sha256:190c80994d75b652ac164ab7d64095d142bf50be1f7e8e73553db38c8b6b7eae"
+}

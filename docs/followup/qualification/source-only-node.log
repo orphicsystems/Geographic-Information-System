@@ -1,0 +1,93 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> world-logistics-systems@0.1.0 pretest
+> node tools/build_ledger_harness.mjs
+
+Built actual Ledger admission and retention harness; database binding required.
+
+> world-logistics-systems@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ retained dossiers, analyses and findings share bounded read surface without replay (30.953809ms)
+✔ mutated retained result is refused; no regenerated fixture fallback (4.532449ms)
+✔ headless FrameMapper projection preserves both provider candidates and failed source coverage (3.356333ms)
+✔ actual upstream industrial validator refuses unregistered evidence and invented confidence (2.520454ms)
+✔ actual Ledger transaction, immutable retention, duplicate retry, conflict rollback and readback corruption (3222.268491ms)
+✔ semantic selection is idempotent, namespaced, snapshot-bound and preserves missing selections (9.225085ms)
+✔ one layer registry preserves rights and source refs; annotations conflict and spatial transforms refuse (2.652988ms)
+✔ all 18 optional plugin imports remain disabled; review data is not runtime code (1.143104ms)
+✔ shared map event selection (1.677377ms)
+✔ shared map event execution (1.441333ms)
+✔ shared map event future-version (0.298866ms)
+✔ shared map event boolean-generation (0.516201ms)
+✔ shared map event fraction-generation (0.28786ms)
+✔ shared map event floating-integer (2.716702ms)
+✔ shared map event null-selection (1.055038ms)
+✔ shared map event camera-negative-zero (0.689091ms)
+✔ actual MCP initialize/list/call over bounded stdio; read-only capability (624.224395ms)
+✔ three public products keep original projections and get separately identified scoped v2 inspectors with no worker (57.703955ms)
+✔ four retained scientific contexts reopen read-only and reject execution arguments or digest substitution (13.46165ms)
+✔ exact rational/decimal strings never pass through binary64 (2.637369ms)
+✔ shared exact numeric: rational-large (0.218529ms)
+✔ shared exact numeric: rational-unreduced-preserved (0.146573ms)
+✔ shared exact numeric: rational-negative (0.169683ms)
+✔ shared exact numeric: zero-denominator (0.187576ms)
+✔ shared exact numeric: negative-denominator (0.104635ms)
+✔ shared exact numeric: negative-zero-numerator (0.085317ms)
+✔ shared exact numeric: noncanonical-integer (0.075933ms)
+✔ shared exact numeric: decimal-precise (0.194912ms)
+✔ shared exact numeric: decimal-money (0.275434ms)
+✔ shared exact numeric: decimal-exponent (0.210385ms)
+✔ shared exact numeric: decimal-boolean (0.109985ms)
+✔ canonical Ledger observation retries do not add samples; conflicting bytes have their own retained admission (3015.137457ms)
+✔ codec: unicode (2.135453ms)
+✔ codec: large-integer-string (0.313641ms)
+✔ codec: binary64 (0.583978ms)
+✔ codec: null (0.266575ms)
+✔ codec: omitted (0.262973ms)
+✔ codec: matrix (0.338736ms)
+✔ codec: timestamp (0.392308ms)
+✔ codec: rational (0.252354ms)
+✔ codec: duplicate (0.552169ms)
+✔ codec: nested-duplicate (0.40897ms)
+✔ codec: unsafe-integer (0.223473ms)
+✔ codec: overflow (0.169614ms)
+✔ codec: underflow (0.118387ms)
+✔ codec: nan (0.139197ms)
+✔ codec: surrogate (0.120601ms)
+✔ codec: trailing (0.085827ms)
+✔ codec: leading-zero (0.178831ms)
+✔ codec: trailing-comma (0.117726ms)
+✔ received 12:04 but usable 13:10 excluded at 13:00 (2.173641ms)
+✔ amendment does not leak historical status (4.122399ms)
+✔ snapshot-bound pagination rejects cutoff and limit changes (2.217514ms)
+✔ empty and unknown knowledge modes remain explicit (0.856891ms)
+✔ duplicate/malformed filters and calendar dates fail (0.729488ms)
+✔ cancelled request produces no successful projection (0.325592ms)
+✔ effective interval is half-open and unknown start is not silently included (1.254393ms)
+✔ corrupt bytes fail without fallback; namespace is not admission (5.576403ms)
+✔ restricted fixture evidence refuses bytes and affected projections (6.044548ms)
+✔ HTTP interface permits only bounded reads (109.851711ms)
+✔ read MCP dispatch shares projection semantics and refuses authority escalation (9.320915ms)
+✔ read role and external sharing fail closed (1.594749ms)
+✔ view commands retain false, semantic identity and time generation (7.94116ms)
+✔ refuse view command execute{} (1.315657ms)
+✔ refuse view command set_time{"fraction":null} (0.793678ms)
+✔ refuse view command set_time{"fraction":"0.5"} (0.262507ms)
+✔ refuse view command set_time{"fraction":1.1} (0.220269ms)
+✔ refuse view command set_playing{"playing":0} (0.349842ms)
+✔ refuse view command set_layer{"layer":"unknown","visible":true} (0.131405ms)
+✔ refuse view command select_entity{"id":"ecs:1"} (0.201155ms)
+✔ refuse view command get_state{"code":"run"} (0.401234ms)
+✔ refuse view command get_statenull (0.187013ms)
+✔ arguments cannot execute getters or inherit authority (0.503109ms)
+✔ three data modes remain distinct and none grants admission (1.077715ms)
+✔ ellipsoid and NAVD88 cannot mix; NAD27 unavailable (0.184344ms)
+ℹ tests 75
+ℹ suites 0
+ℹ pass 75
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5292.227247

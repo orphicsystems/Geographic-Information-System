@@ -1,0 +1,470 @@
+[
+  {
+    "reference": "clocksync",
+    "source": "Notations-ClockSync-main/src/tbrt/cli.py",
+    "destination": "adapters/vendor/clocksync/src/tbrt/cli.py",
+    "sha256": "bdda56a0aaa52328b3040eef219b8fc6cd6fed8031d81d7f038746bf9aeb0627"
+  },
+  {
+    "reference": "clocksync",
+    "source": "Notations-ClockSync-main/src/tbrt/__main__.py",
+    "destination": "adapters/vendor/clocksync/src/tbrt/__main__.py",
+    "sha256": "8a974a6862ee3f678b1e08ca2922f9c9ff30eb10e7ba995b0955b8bd69ac074f"
+  },
+  {
+    "reference": "clocksync",
+    "source": "Notations-ClockSync-main/src/tbrt/examples.json",
+    "destination": "adapters/vendor/clocksync/src/tbrt/examples.json",
+    "sha256": "2dd13090fe8b2f5acf948ae5a376a4a781a5c8f6ec698cd630a442453254f860"
+  },
+  {
+    "reference": "clocksync",
+    "source": "Notations-ClockSync-main/src/tbrt/__init__.py",
+    "destination": "adapters/vendor/clocksync/src/tbrt/__init__.py",
+    "sha256": "6b063f66698ef559d7fce39aa4723ee5c3d62048c7d565124bad2621d8e07e8f"
+  },
+  {
+    "reference": "clocksync",
+    "source": "Notations-ClockSync-main/src/tbrt/exchange.py",
+    "destination": "adapters/vendor/clocksync/src/tbrt/exchange.py",
+    "sha256": "a2e2d98781e49e3c3b4179fe1121e94e2cb89bb96b7f14f0bed8dfe5138dd9df"
+  },
+  {
+    "reference": "clocksync",
+    "source": "Notations-ClockSync-main/src/tbrt/clock.py",
+    "destination": "adapters/vendor/clocksync/src/tbrt/clock.py",
+    "sha256": "d022bc237239b2cc6f15f93698ed272cc389712a4d32efcd88a6a87376ff0493"
+  },
+  {
+    "reference": "clocksync",
+    "source": "Notations-ClockSync-main/requirements-exchange.txt",
+    "destination": "adapters/vendor/clocksync/requirements-exchange.txt",
+    "sha256": "e7586f965bb968455dba6b6555a99460a00de4337322027be26bb3557ad10ab3"
+  },
+  {
+    "reference": "clocksync",
+    "source": "Notations-ClockSync-main/NOTICE.md",
+    "destination": "adapters/vendor/clocksync/NOTICE.md",
+    "sha256": "4cd8b88ec7ebbdd4ca37127073b0a087848b130786ae324663632bcf4f1d3813"
+  },
+  {
+    "reference": "clocksync",
+    "source": "Notations-ClockSync-main/LICENSE",
+    "destination": "adapters/vendor/clocksync/LICENSE",
+    "sha256": "393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd"
+  },
+  {
+    "reference": "clocksync",
+    "source": "Notations-ClockSync-main/instrument.json",
+    "destination": "adapters/vendor/clocksync/instrument.json",
+    "sha256": "8f504f87a06f9d051c4cc2dffab29f507120fac298fd6107dfb0f44578356071"
+  },
+  {
+    "reference": "clocksync",
+    "source": "Notations-ClockSync-main/pyproject.toml",
+    "destination": "adapters/vendor/clocksync/pyproject.toml",
+    "sha256": "72454ecf2925878cc9a2a46237529fc0b9f917797eab82ef6f591882b6691285"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/csr_polyline_view.py",
+    "destination": "adapters/vendor/surface/src/csr_polyline_view.py",
+    "sha256": "9f737cf8de4b2b08aba0884677d43875903c6c1e55ae5bc8a0d45e385c8cb04e"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/blender_view.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/blender_view.py",
+    "sha256": "c52189794eaaee970950df9426bfaa2e1edfb76f116b1a17c61e26a8c8acf323"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/polyline_view.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/polyline_view.py",
+    "sha256": "b065375cfe1dab6eb0e36e54d7d8776d67cd6b3e0f2b8829104ccca1c458954f"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/jacobi.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/jacobi.py",
+    "sha256": "d476b35545f5510fc35a9f2862934ce6f0f91538efc43ae716b40d07daac698f"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/polyglot.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/polyglot.py",
+    "sha256": "a3602de1e8b1d5230d38514c307c14c568ac9c598d20f21511b26301da72b8dd"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/numpy_api.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/numpy_api.py",
+    "sha256": "4239494c83dc03fba4e4124febb5f5f5f791f7f24651b0591fff9612b3c37577"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/reports.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/reports.py",
+    "sha256": "f5df39ac9e95f91511086686f23a33928289bcec20c11f07c0ea8182144b43a2"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/polyglot_uncertainty.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/polyglot_uncertainty.py",
+    "sha256": "708245959666686caba4180e2d70b686cc628b90a3612ddc84d402b22817a1c1"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/microtools.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/microtools.py",
+    "sha256": "76c33534d0a10989b2073b034f12d86f33c9692f3bedb4f4948b691ee88f57ab"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/tolerances.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/tolerances.py",
+    "sha256": "7906885d400382133d9ccaddf5f3188a209564299fa95ce9bbff18b50d6d9091"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/applications.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/applications.py",
+    "sha256": "79f714fc0959e219680d405e4bbab95fd8fd65449c6b022d4773d3467e0684cc"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/__init__.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/__init__.py",
+    "sha256": "76db248a054f457b50aed789a4aff7c660ec5b1c8d6c7db0568884bed00cf29b"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/inspection.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/inspection.py",
+    "sha256": "a30bdd4d1b5ad662d645ffd08865c2d7f063e407a4d437fb5d76f3c9c0ae83e1"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/boundary.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/boundary.py",
+    "sha256": "f74acfbe2599ce34cd65faccc1beeb65b854a68610544237dafffd6830b024d7"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/figure.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/figure.py",
+    "sha256": "4a7720309c40413ca4a3bb73bca746af55f31d039497a8fb000fb7d7a4850533"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/observation.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/observation.py",
+    "sha256": "f7d2b4d844db12a2795f10d6ad62b61c794a5eaeec7e045715dfd9bf4a22131a"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/uncertainty.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/uncertainty.py",
+    "sha256": "2a4e944bb3139fd33c15f0fe63007f079e4a237519f43410e9f2a8f71d3b3c40"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/cli.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/cli.py",
+    "sha256": "72ab613e37235d550232bc18190daea18a05e595379db6c066cbf986a1373840"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/flows.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/flows.py",
+    "sha256": "6f85f775937c4365fe35323a95f90da0dddc8e959e39b61c7af1ab6dc29126c0"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/figure_surfaces.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/figure_surfaces.py",
+    "sha256": "a39dd6c9043683397363c31f3ffbd87bcd42d41cc58686a4fff5123d8381fff9"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/spaceforms.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/spaceforms.py",
+    "sha256": "43b5c6d8c8e96efbcbb65501a22b5705dbb9a94e4f2a5ed3f515ff46371d7bbc"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/output_covariance.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/output_covariance.py",
+    "sha256": "cdcb374a48f23d29c338abeaefddaaaf045382da0ef3c76b94a95785427b6c6d"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/surfaces.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/surfaces.py",
+    "sha256": "59217618173a9d3b1113243aa06cd925f412f0cac4bee562b945ba0e6cbd7bbd"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/tracking.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/tracking.py",
+    "sha256": "106651fda81b05914577cd39afe9093305ade22627fbecb2a0f3852cec887a8e"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/imported_path.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/imported_path.py",
+    "sha256": "cecca3b807b1986a06e25a4f5bdf803aa0645fc8640cece5dd7284542dd137c3"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/observation_model.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/observation_model.py",
+    "sha256": "06b70f399bb18f148c89b7c34f6b6768c6813bb86be916929a91fd3f21ad8758"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/prediction.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/prediction.py",
+    "sha256": "7548fde1c1debcced576abcc32fc1767aa257b0c6ecccd29bde632023f6d6fd8"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/envelope.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/envelope.py",
+    "sha256": "168780092a997bdf46fcd61e2f84ef299dd0ae23b30947146fdfc3747c2014b9"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/campaign.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/campaign.py",
+    "sha256": "6eab7bb63618d867246f0c9cffad9396a0245b0f2c676cd26e0be787d19b42cf"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/transfer.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/transfer.py",
+    "sha256": "262bb2d4ece1659f13f49f4cf6e56c8ae8e9e2370e1cb0e0c4abd3fc8c7668f5"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/analysis.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/analysis.py",
+    "sha256": "cabcea2b9b488faab7e9774d3d94dd22e355606387cf9a9844e774027cbc85a0"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/experiment_surfaces.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/experiment_surfaces.py",
+    "sha256": "74529d494f0faed1c43bcf8e6289c8d4139d4fd8041d01d4836389bba9a28353"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/canonical.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/canonical.py",
+    "sha256": "843dccb95db5f52a212b0650d2e3848ab12f49536e43aeedbe1d232690850564"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/routing.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/routing.py",
+    "sha256": "4f10a870a892fd7c3229355fa5fd2bd9a34a82823afce50c396935f79b863d44"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/experiment.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/experiment.py",
+    "sha256": "cabe41b5b52bd8cd733b413a326ec09adff51123dcf9880a7767eb0fd2f4d112"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/planning.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/planning.py",
+    "sha256": "33730a1ad93a41ebed8776ce02ba759e215382c7b62aeb72313997de4aa367df"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/measurement.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/measurement.py",
+    "sha256": "8a9916b3207ebbed86489001051eb689720a15d60691ea8f49456991859c0ddb"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/record.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/record.py",
+    "sha256": "cb6758bbc20cb5d103f9d0070e3515b8a5a9c5c9c00213acac7f1db6d411361e"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/__init__.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/__init__.py",
+    "sha256": "66add66d49f503fcd1362e7704fc3658b9564e4e40f78a797f33ac5de34c0edf"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/path_artefact.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/path_artefact.py",
+    "sha256": "8f090d20258777069fe3fd0634bdc5795e9a6359e3885a51436e4df37a7b2eac"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/integrators.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/integrators.py",
+    "sha256": "1b2a9a775102d01ae1fa1e59f24f27070fb83567f7d99fd0c2676cf036466494"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/src/geodesic_testbed/engine/contract.py",
+    "destination": "adapters/vendor/surface/src/geodesic_testbed/engine/contract.py",
+    "sha256": "5d35cf0e76ce0b30ccf0fe93101c81af912754a60660dd2e0a0ce635916fed04"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/LICENSE",
+    "destination": "adapters/vendor/surface/LICENSE",
+    "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+  },
+  {
+    "reference": "surface",
+    "source": "Notations-Surface-RunTime-main/pyproject.toml",
+    "destination": "adapters/vendor/surface/pyproject.toml",
+    "sha256": "db4fd3f5d527672255fc865addaef0006bf968fba1be06b7d4e8f5c6dada3273"
+  },
+  {
+    "reference": "calibration",
+    "source": "Notations-Calibration-Runtime-main/src/mcur/core.py",
+    "destination": "adapters/vendor/calibration/src/mcur/core.py",
+    "sha256": "26662a383bf9da21280be40157c4106919930a50cc5c034540f3eb7059e011a0"
+  },
+  {
+    "reference": "calibration",
+    "source": "Notations-Calibration-Runtime-main/src/mcur/__init__.py",
+    "destination": "adapters/vendor/calibration/src/mcur/__init__.py",
+    "sha256": "41764456639393946be88619142c01406c51ab3cac1374023d3d1cae6cef3619"
+  },
+  {
+    "reference": "calibration",
+    "source": "Notations-Calibration-Runtime-main/src/mcur/exchange.py",
+    "destination": "adapters/vendor/calibration/src/mcur/exchange.py",
+    "sha256": "a2e2d98781e49e3c3b4179fe1121e94e2cb89bb96b7f14f0bed8dfe5138dd9df"
+  },
+  {
+    "reference": "calibration",
+    "source": "Notations-Calibration-Runtime-main/NOTICE.md",
+    "destination": "adapters/vendor/calibration/NOTICE.md",
+    "sha256": "4cd8b88ec7ebbdd4ca37127073b0a087848b130786ae324663632bcf4f1d3813"
+  },
+  {
+    "reference": "calibration",
+    "source": "Notations-Calibration-Runtime-main/LICENSE",
+    "destination": "adapters/vendor/calibration/LICENSE",
+    "sha256": "393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd"
+  },
+  {
+    "reference": "calibration",
+    "source": "Notations-Calibration-Runtime-main/instrument.json",
+    "destination": "adapters/vendor/calibration/instrument.json",
+    "sha256": "bfb9ef9d58a8a654f1fa018d0ec186aa0541fb80810b2b8fd567f8601abe2421"
+  },
+  {
+    "reference": "calibration",
+    "source": "Notations-Calibration-Runtime-main/pyproject.toml",
+    "destination": "adapters/vendor/calibration/pyproject.toml",
+    "sha256": "e2483c0449154ef377fb32711a6778472a1a0a01567498ecdedd5b036cdb5528"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/src/instrument_chain/observation.py",
+    "destination": "adapters/vendor/metrology/src/instrument_chain/observation.py",
+    "sha256": "1f6b837155bb5a339de638258fedd51bf8a6af38adca21ea22f8e027685dee40"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/src/instrument_chain/ciw_adapter_v2.py",
+    "destination": "adapters/vendor/metrology/src/instrument_chain/ciw_adapter_v2.py",
+    "sha256": "467adfb49bb5164169f6e69b47225014a17326dcfff041a47f92012ca18c3c2a"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/src/instrument_chain/bench.py",
+    "destination": "adapters/vendor/metrology/src/instrument_chain/bench.py",
+    "sha256": "da7223bc3b8d28c3801104f28693f80a605ddcf4ff41b5127b3572bf2ca95a96"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/src/instrument_chain/digest.py",
+    "destination": "adapters/vendor/metrology/src/instrument_chain/digest.py",
+    "sha256": "0303ec9407082535d723ad2a83209d38cfd090a2a1d21fa2a0dd3ebfab8718bd"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/src/instrument_chain/manifest.py",
+    "destination": "adapters/vendor/metrology/src/instrument_chain/manifest.py",
+    "sha256": "e1cc4c5840cb4ab0eaefcf7a0b13b7d1af942232f992af5aa14baa2b21769971"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/src/instrument_chain/receiver.py",
+    "destination": "adapters/vendor/metrology/src/instrument_chain/receiver.py",
+    "sha256": "047ab0079414319f613f308a2f5b55b614b477baa2e6b2f71681a4286ea44651"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/src/instrument_chain/ciw_adapter.py",
+    "destination": "adapters/vendor/metrology/src/instrument_chain/ciw_adapter.py",
+    "sha256": "a8b3514b9093b0384301a2c04d80fae7bb8a7f8c10e50c68152fb59a43de404d"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/src/instrument_chain/transport.py",
+    "destination": "adapters/vendor/metrology/src/instrument_chain/transport.py",
+    "sha256": "0acc306b9f4c65249cc989d6074dc0249d10d660b00b87379453dde71e583f68"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/src/instrument_chain/uncertainty_budget.py",
+    "destination": "adapters/vendor/metrology/src/instrument_chain/uncertainty_budget.py",
+    "sha256": "03ebc7db1bb788500a1551a5a8486aec7edf2033cd65573512c698e4c06fbe13"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/src/instrument_chain/__init__.py",
+    "destination": "adapters/vendor/metrology/src/instrument_chain/__init__.py",
+    "sha256": "17f3864fcc11438d4c282983930ddc0d630215ccd7bd4fd5e335deaf0f33b947"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/src/instrument_chain/calibration.py",
+    "destination": "adapters/vendor/metrology/src/instrument_chain/calibration.py",
+    "sha256": "cd2c80f2f81be91f0715e2129cf5f502ad50a86300327e097b71b85e319dbe60"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/LICENSE",
+    "destination": "adapters/vendor/metrology/LICENSE",
+    "sha256": "cebe058b14391005f86f2ad1083315e4da1e90626a2e26d827bfce7b62637400"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/pyproject.toml",
+    "destination": "adapters/vendor/metrology/pyproject.toml",
+    "sha256": "e772ce71f73afeaba4a70625c2818c9b80b9b9aa37c31153ee522e94b95f9e41"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/examples/ciw_calibration_v2.py",
+    "destination": "adapters/vendor/metrology/examples/ciw_calibration_v2.py",
+    "sha256": "87fd149cf1046569a4f9a2b29b8fd0e797c3ebd5fd4c912cca6a35858f75e885"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/examples/ciw_calibration.py",
+    "destination": "adapters/vendor/metrology/examples/ciw_calibration.py",
+    "sha256": "5a2dfda17192bc045b37cf5209812a8e3170b9fbfa91bc13bec83b03fbf43d5f"
+  },
+  {
+    "reference": "metrology",
+    "source": "Notations-Metrology-Adapter-main/declarations/assembly_v1.toml",
+    "destination": "adapters/vendor/metrology/declarations/assembly_v1.toml",
+    "sha256": "6bb62585f79da4d9b07bf78d0966a181d26efb1beef78f3ecb72ce452ad222f4"
+  }
+]

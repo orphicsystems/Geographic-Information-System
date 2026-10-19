@@ -6,7 +6,7 @@
     {
       "check": "python",
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792367431049756591/.venv/bin/python",
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/.venv/bin/python",
         "-m",
         "pytest",
         "-q",
@@ -14,7 +14,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 1.9752175789981266
+      "elapsedSeconds": 5.7451899539955775
     },
     {
       "check": "node",
@@ -24,7 +24,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 5.1437993939980515
+      "elapsedSeconds": 5.237955994998629
     },
     {
       "check": "typecheck",
@@ -35,7 +35,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 1.4690302529998007
+      "elapsedSeconds": 3.024434414001007
     },
     {
       "check": "rust",
@@ -48,7 +48,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 3.326308647003316
+      "elapsedSeconds": 3.0741470729990397
     },
     {
       "check": "native-build",
@@ -64,7 +64,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.36574636900331825
+      "elapsedSeconds": 4.0265085179999005
     }
   ],
   "scope": "CPU offline tests and build; no genuine-source, inference, hosted CI or physical GPU qualification"

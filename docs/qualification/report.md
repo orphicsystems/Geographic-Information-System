@@ -70,3 +70,6 @@ typechecking and locked offline native builds. A source-only copy installed the 
 Python wheel set and npm packages offline and passed the same checks. The current
 software-rendered walkthrough also passed all three products and the globe view.
 These counts exclude the separately retained upstream reference suites.
+
+
+The measurement/time follow-up and MapLibre contract preparation are retained in [the F handover](../followup/handover.md). Final source-only qualification records 271 local tests and 558 separately selected upstream tests, exact runtime pins and a short software-rendering smoke. See [the scoped report](../followup/qualification/report.json). These checks do not close the remaining base or MapLibre release gates.

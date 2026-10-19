@@ -45,3 +45,5 @@ findings. They cannot collect sources, admit records, execute workers, bid or se
 No public deployment, paid feed, new credential, outbound notification, physical GPU
 work, custom C++ provider or Julia runtime is enabled. GeoAI activation fails closed
 without qualified local imagery, model/weights, masks and grouped evaluation labels.
+
+Measurement/time/scientific follow-up: [bounded implementation handover](docs/followup/handover.md), [F acceptance](docs/followup/acceptance.md), and [MapLibre reference/contract preparation](docs/map-workbench/status.md). The full T/F/M release remains NO-GO; retained synthetic views do not establish genuine-source or operational authority qualification.

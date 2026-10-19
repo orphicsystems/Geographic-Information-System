@@ -1,0 +1,46 @@
+[
+  {
+    "name": "selection",
+    "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"select\",\"payload\":{\"domainId\":\"domain:one\",\"projectionId\":\"projection:one\"}}",
+    "valid": true,
+    "digest": "sha256:43d90de1cf57f20dfce376d1fbea99f778ca4f6254ceacede89c94fb3138f9cf"
+  },
+  {
+    "name": "execution",
+    "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"execute\",\"origin\":\"web\",\"action\":\"select\",\"payload\":{\"domainId\":\"domain:one\",\"projectionId\":\"projection:one\"}}",
+    "valid": false
+  },
+  {
+    "name": "future-version",
+    "raw": "{\"schema\":\"wls.map-event.v99\",\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"select\",\"payload\":{\"domainId\":\"domain:one\",\"projectionId\":\"projection:one\"}}",
+    "valid": false
+  },
+  {
+    "name": "boolean-generation",
+    "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":true,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"select\",\"payload\":{\"domainId\":\"domain:one\",\"projectionId\":\"projection:one\"}}",
+    "valid": false
+  },
+  {
+    "name": "fraction-generation",
+    "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1.5,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"select\",\"payload\":{\"domainId\":\"domain:one\",\"projectionId\":\"projection:one\"}}",
+    "valid": false
+  },
+  {
+    "name": "floating-integer",
+    "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1.0,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"select\",\"payload\":{\"domainId\":\"domain:one\",\"projectionId\":\"projection:one\"}}",
+    "valid": true,
+    "digest": "sha256:43d90de1cf57f20dfce376d1fbea99f778ca4f6254ceacede89c94fb3138f9cf"
+  },
+  {
+    "name": "null-selection",
+    "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"select\",\"payload\":{\"domainId\":null,\"projectionId\":\"projection:one\"}}",
+    "valid": true,
+    "digest": "sha256:2f470592cfe4e8e6ad57097d508c39bc7653c6370f01e3a3ea0eade75832d25a"
+  },
+  {
+    "name": "camera-negative-zero",
+    "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"camera\",\"payload\":{\"longitude\":-0.0,\"latitude\":43.0,\"zoom\":4}}",
+    "valid": true,
+    "digest": "sha256:3b7d7ccf01e2336d95fe3073cb3d28c0b4b60cf9459c13b122c0c0fdb00e0330"
+  }
+]
