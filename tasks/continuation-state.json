@@ -6,8 +6,8 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": null,
-  "lease_until": null,
+  "active_run": "manual-20261019T1431Z-sequential",
+  "lease_until": "2026-10-19T16:31:32.000Z",
   "release_decision": "no-go",
   "next_step": "Continue remaining FrameMapper/verifier and genuine source/product criteria, then native/web spatial investigations, imagery, full D1 and release qualification in the governing sequence.",
   "evidence": "docs/qualification/current/checks.json",
