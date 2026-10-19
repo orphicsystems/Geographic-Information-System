@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:9504d81a75770f8c098ab964091e880b304aa5df996eed3a3cf0132e1ad596b0",
+  "sourceRevision": "sha256:9f939674029d1fbb9e8047c80f6d45a1444c48d74ca667e80c37f8dd608daba5",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -36,7 +36,7 @@
     {
       "requirement": "T06",
       "status": "open",
-      "reason": "Finish qualified index generations, native packet profiles and production roles."
+      "reason": "Complete native packet adapters, production authentication/roles and all remaining query requirements."
     },
     {
       "requirement": "T07",
@@ -81,7 +81,7 @@
     {
       "requirement": "T15",
       "status": "open",
-      "reason": "Complete selected trained GeoAI and remaining operation families, production roles and unsealed termination handling."
+      "reason": "Complete trained GeoAI, remaining dependency families, production execution roles and unsealed termination handling."
     },
     {
       "requirement": "T16",
@@ -176,7 +176,7 @@
     {
       "requirement": "T34",
       "status": "open",
-      "reason": "Finish registered scientific/spatial/temporal AST composition, learned model/index qualification and adjudicated benefit/resource benchmarks."
+      "reason": "Finish AssemblePacket/native mapping, broader temporal/spatial composition, qualified model generation and adjudicated retrieval/benefit/resource benchmarks."
     },
     {
       "requirement": "T35",
@@ -201,7 +201,7 @@
     {
       "requirement": "T39",
       "status": "open",
-      "reason": "Finish remaining five AST operators, model/index/packet profiles, complete temporal/spatial semantics, production authentication and the 120-question benchmark."
+      "reason": "Complete native packet/sidecar profiles, production authentication, full model lifecycle and the grouped 120-question benchmark; general temporal/spatial profiles remain gated."
     },
     {
       "requirement": "T40",
@@ -246,7 +246,7 @@
     {
       "requirement": "T48",
       "status": "open",
-      "reason": "Continue outstanding T/F/M/D1 engineering and source/model/label/hardware/production acceptance; no whole-order completion or public release is asserted."
+      "reason": "Continue all outstanding source/product/UI/imagery, packet, model/evaluation, production and release criteria. These technical fixtures do not accept the entire order."
     },
     {
       "requirement": "F01-F24-membership",
@@ -381,7 +381,7 @@
     {
       "requirement": "D1",
       "status": "open",
-      "reason": "Remaining registered scientific AST operators, exact index/packet profiles, model rights, production roles and the adjudicated 120-question benchmark remain open."
+      "reason": "Native packet/sidecar assembly, broader registered temporal/spatial composition, qualified model generation/rights, production roles and the adjudicated 120-question benchmark remain open. Ten bounded retained-read operators and exact-scan generations do not close D1."
     },
     {
       "requirement": "genuine-materials",

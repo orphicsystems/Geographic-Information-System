@@ -11,29 +11,33 @@ import {manifest,semanticIdentity} from '../../contracts/retrieval/manifests.ts'
 import {QueryError} from './query.mjs';
 import {compilePlan,validateDomain,ontologyProfile} from './retrieval-plan.mjs';
 import {PAGED_PROFILE,preparePages,selectPage} from './retrieval-pages.mjs';
-const hostRecipe=['./retrieval.mjs','./recorded.mjs','./query.mjs','./retrieval-plan.mjs','./retrieval-pages.mjs','../pipeline/procurement.mjs','../pipeline/decisions.mjs','../pipeline/access.mjs','../pipeline/runtime.mjs','../../contracts/retrieval/validate.ts','../../contracts/retrieval/manifests.ts'].map(path=>({path,sha256:createHash('sha256').update(readFileSync(new URL(path,import.meta.url))).digest('hex')}));
+const hostRecipe=['./retrieval.mjs','./recorded.mjs','./query.mjs','./retrieval-plan.mjs','./retrieval-pages.mjs','./retrieval-index.mjs','./retrieval-analysis.mjs','./retrieval-semantic.mjs','../pipeline/read-analysis.mjs','../pipeline/lineage.mjs','../../contracts/codec.ts','../../contracts/json-wire.ts','../../contracts/measurement.ts','../../contracts/json-schema/wls.quantity-basis.v2.json','../pipeline/procurement.mjs','../pipeline/decisions.mjs','../pipeline/access.mjs','../pipeline/runtime.mjs','../../contracts/retrieval/validate.ts','../../contracts/retrieval/manifests.ts'].map(path=>({path,sha256:createHash('sha256').update(readFileSync(new URL(path,import.meta.url))).digest('hex')}));
 const hostRecipeDigest=digest(hostRecipe);
-export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegistryRef,cache=null}){
+export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegistryRef,cache=null,index=null}){
  if(!principalRef||!ontologyRef||!roleRegistryRef||typeof reader.frozenRetrieval!=='function')throw Error('EXPLICIT_RETRIEVAL_BINDINGS_REQUIRED');
- const baseAuthorize=reader.authorizeDelivery.bind(reader),requests=new Map(),artifacts=new Map(),guards=new WeakMap();let pending=0,tail=Promise.resolve();
+ const baseAuthorize=reader.authorizeDelivery.bind(reader),requests=new Map(),artifacts=new Map(),guards=new WeakMap(),indexGuards=new WeakMap();let pending=0,tail=Promise.resolve();
  const id=kind=>kind+':'+randomUUID();
  const artifact=(kind,value,guard,owned)=>{const ref=id(kind);if(Buffer.byteLength(JSON.stringify(value))>1048576)throw Error('artifact-budget');artifacts.set(ref,{value:structuredClone(value),guard});owned.push(ref);return ref;};
- const check=async guard=>{if(guard!==null)await baseAuthorize(guard);};
+ const check=async guard=>{if(guard!==null){await baseAuthorize(guard);const binding=indexGuards.get(guard);if(binding){try{await index.resolve(binding.context,indexCorpus(guard),{exact:binding.generationRef});}catch{throw new QueryError('unavailable','Pinned index generation is unavailable');}await baseAuthorize(guard);}}};
  const cacheBindings={principalRef,ontologyRef,roleRegistryRef};
  // Access epochs are current serving facts, not historical content identity.
  const closure=f=>digest({documents:f.documents,relations:f.relations,domainNodes:f.domainNodes??[],records:f.records,prerequisites:f.prerequisites,coverage:f.coverage,projectionRef:f.guardProjectionRef});
- const freeze=r=>reader.frozenRetrieval(r.requested_scope.product,r.temporal_scope.system_cutoff,[ontologyRef,roleRegistryRef],r.requested_scope,{argumentRefs:r.intent.type==='typed_plan'?[...new Set(r.intent.nodes.map(n=>n.arguments_ref))]:[],temporalScope:r.temporal_scope});
+ const indexCorpus=f=>({documents:f.documents,relations:f.relations,domainNodes:f.domainNodes??[]});
+ const indexContext=(f,r,snapshotRef)=>({principalRef,product:r.requested_scope.product,purpose:r.requested_scope.purpose,policyEpoch:f.currentAccessEpoch,snapshotRef,recipeDigest:hostRecipeDigest});
+ const checkIndex=async(f,r,snapshotRef,exact)=>{if(!index)throw Error('index-generation-unavailable');await baseAuthorize(f);const context=indexContext(f,r,snapshotRef),result=await index.resolve(context,indexCorpus(f),{...(exact?{exact}:{})});await baseAuthorize(f);indexGuards.set(f,{context,generationRef:result.generationRef});return result;};
+ const freeze=(r,options)=>reader.frozenRetrieval(r.requested_scope.product,r.temporal_scope.system_cutoff,[ontologyRef,roleRegistryRef],r.requested_scope,{argumentRefs:r.intent.type==='typed_plan'?[...new Set(r.intent.nodes.map(n=>n.arguments_ref))]:[],temporalScope:r.temporal_scope,...options});
  const attestation=(guard,snapshot,scope,owned)=>artifact('current-access-attestation',{schema:'wls.current-access-attestation.v1',semantic_snapshot_ref:snapshot,principal_ref:principalRef,authorization_epoch:guard.currentAccessEpoch,scope,checked_at:new Date().toISOString(),verdict:'allow'},guard,owned);
  function profile(r){
   if(r.contract_profile_ref!=='wls:retrieval-cpu.v1'||!['wls:interactive.v1',PAGED_PROFILE].includes(r.budget_profile_ref)||r.branch_policy_ref!=='wls:baseline.v1')throw Error('profile-unavailable');
-  if(r.data_mode!=='admitted'||r.requested_scope.action!=='internal-display'||!['system-available-as-of','valid-at-system-as-of'].includes(r.temporal_scope.mode)||r.spatial_scope||r.page_request||r.model_profile_ref||r.analytical_operation_refs.length||!['structured_result','graph_view'].includes(r.output_kind))throw Error('feature-unavailable');
-  if(r.intent.type==='text'&&r.relation_type_refs.length)throw Error('text-relation-scope-unavailable');
+  if(r.data_mode!=='admitted'||r.requested_scope.action!=='internal-display'||!['system-available-as-of','valid-at-system-as-of'].includes(r.temporal_scope.mode)||r.spatial_scope||r.page_request||r.analytical_operation_refs.some(op=>!['wls.read.aggregate.v1','wls.read.temporal-join.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1'].includes(op))||!['structured_result','graph_view'].includes(r.output_kind))throw Error('feature-unavailable');
+  if(r.intent.type==='text'&&(r.relation_type_refs.length||r.analytical_operation_refs.length||r.model_profile_ref))throw Error('text-relation-scope-unavailable');
   if(r.intent.type==='typed_plan'&&r.entity_refs.length)throw Error('typed-plan-requires-explicit-resolve-node');
  }
  async function delivery(result,entry,r,requestDigest,token){
   await service.authorizeDelivery(result);
   if(!guards.has(result))return result;
-  const guard=guards.get(result),fresh={...structuredClone(result),result_id:id('retrieval-result'),current_access_attestation_ref:attestation(guard,result.semantic_snapshot_ref,r.requested_scope,entry.owned)};
+  const guard=guards.get(result);
+  const fresh={...structuredClone(result),result_id:id('retrieval-result'),current_access_attestation_ref:attestation(guard,result.semantic_snapshot_ref,r.requested_scope,entry.owned)};
   if(r.budget_profile_ref===PAGED_PROFILE){
    const candidate=artifacts.get(result.candidate_manifest_ref);if(!candidate)throw new QueryError('unavailable','Retained page is unavailable');
    let selected,page;try{({selected,page}=selectPage(candidate.value.paging,{request:r,requestDigest,snapshotRef:result.semantic_snapshot_ref,principalRef,token}));}catch{throw new QueryError('stale','Page token is outside the pinned result scope');}
@@ -73,18 +77,20 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
        if(!saved.result)throw Error('retained-publication-unavailable');
        const stored=saved.result;readResult(JSON.stringify(stored.result));
        if(stored.result.outputs.length){
-        frozen=await freeze(r);
+        frozen=await freeze(r,{signal,deadline:started+10000});
         if(closure(frozen)!==stored.closureDigest)throw Error('retained-snapshot-unavailable');await check(frozen);
        }
        const transient=owned.shift();artifacts.delete(transient);
        for(const a of stored.artifacts){if(typeof a.ref!=='string'||artifacts.has(a.ref)||digest(a.value)!==a.digest)throw Error('retained-artifact-binding');artifacts.set(a.ref,{value:a.value,guard:frozen??null});owned.push(a.ref);}
        for(const ref of [stored.result.normalized_request_ref,stored.result.candidate_manifest_ref,stored.result.build_manifest_ref,stored.result.exposure_manifest_ref].filter(Boolean))if(!owned.includes(ref))throw Error('retained-artifact-missing');
        Object.assign(base,structuredClone(stored.result),{result_id:id('retrieval-result')});
+       const indexRef=artifacts.get(base.build_manifest_ref)?.value.index_generation_ref;
+       if(indexRef)await checkIndex(frozen,r,base.semantic_snapshot_ref,indexRef);
        if(frozen){base.current_access_attestation_ref=attestation(frozen,base.semantic_snapshot_ref,r.requested_scope,owned);guards.set(base,frozen);}
        readResult(JSON.stringify(base));return base;
       }
      }
-     frozen=await freeze(r);
+     frozen=await freeze(r,{signal,deadline:started+10000});
      const ontology=frozen.records.find(x=>x.record.id===ontologyRef),roles=frozen.records.find(x=>x.record.id===roleRegistryRef);
      if(ontology?.kind!=='wls:retrieval-ontology'||roles?.kind!=='wls:dependency-role-registry'||roles.value?.schema!=='wls.dependency-role-registry.v1'||JSON.stringify(Object.keys(roles.value.roles).sort())!==JSON.stringify(['derived-from','execution-input','extracted-from','model-input']))throw Error('registry-unavailable');
      if(Object.values(roles.value.roles).some(v=>!v||Object.keys(v).join(',')!=='world_valid_required'||typeof v.world_valid_required!=='boolean')||frozen.prerequisites.some(e=>!Object.hasOwn(roles.value.roles,e.role)))throw Error('registry-unavailable');
@@ -102,19 +108,21 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
      const semantic={schema:'wls.semantic-projection.v1',contractProfile:r.contract_profile_ref,adapterVersions:{kernel:kernel.semanticAdapterVersion,readProjection:hostRecipeDigest,tokenizer:'wls.nfkc-casefold-alnum.v1'},ontologyManifestRoot:ontologyRoot,dependencyRoleRegistryRevision:roles.record.revision,knowledgeMode:r.temporal_scope.mode,cutoff:r.temporal_scope.system_cutoff,effectiveScope:r.temporal_scope.effective_at??null,canonicalSelectionPredicate:{pinnedProjectionRef:frozen.guardProjectionRef,dataMode:r.data_mode},product:r.requested_scope.product,purpose:r.requested_scope.purpose,historicalPolicyManifestRoot:policyRoot,identityAdjudicationManifestRoot:identityRoot,recordManifestRoot:recordRoot,dependencyManifestRoot:dependencyRoot,coverageManifestRoot:coverageRoot};
      const semanticDigest=semanticIdentity(semantic),snapshotRef='semantic-snapshot:'+semanticDigest.slice(7);
      if(r.snapshot_requirement.type==='exact'&&r.snapshot_requirement.semantic_snapshot_ref!==snapshotRef)throw Error('snapshot-unavailable');
-     if(r.snapshot_requirement.index_generation_ref)throw Error('index-generation-unavailable');
+     const indexed=index||r.snapshot_requirement.index_generation_ref?await checkIndex(frozen,r,snapshotRef,r.snapshot_requirement.index_generation_ref):null;
      const accessRef=attestation(frozen,snapshotRef,r.requested_scope,owned);
      const seeds=r.entity_refs.map(ref=>{const d=frozen.documents.find(d=>d.record.id===ref);if(!d)throw Error('exact-evidence-unavailable');return d.record;});
      const timeoutMs=Math.floor(10000-(performance.now()-started));await check(frozen);
-     const kernelScope={documents:frozen.documents,relations:frozen.relations,...(plan?{plan}:{})};
+     const corpus=indexed?.manifest.corpus??frozen;
+     const kernelScope={documents:corpus.documents,relations:corpus.relations,...(plan?{plan}:{})};
      const output=await kernel.execute({schema:'wls.retrieval-kernel.v1',snapshot_ref:snapshotRef,access_attestation_ref:accessRef,snapshot_digest:digest(kernelScope),...kernelScope,query:plan?'':r.intent.text,query_vector:null,seeds:plan?[]:seeds,transitions:[],accepting:[]},{signal,timeoutMs});
      await check(frozen);
      if(r.budget_profile_ref===PAGED_PROFILE)output.paging=preparePages(output,{request:r,requestDigest,snapshotRef,principalRef,artifact:(kind,value)=>artifact(kind,value,frozen,owned)});
-     const candidateRef=artifact('retrieval-candidates',output,frozen,owned),buildRef=artifact('retrieval-build-manifest',{schema:'wls.snapshot-manifest.v1',semantic,semantic_digest:semanticDigest,blocks,input_record_refs:frozen.records.map(x=>x.record),kernel_code_digest:kernel.codeDigest,host_recipe:hostRecipe,normalized_request:r,built_at:new Date().toISOString()},frozen,owned);
+     const candidateRef=artifact('retrieval-candidates',output,frozen,owned),buildRef=artifact('retrieval-build-manifest',{schema:'wls.snapshot-manifest.v1',semantic,semantic_digest:semanticDigest,blocks,input_record_refs:frozen.records.map(x=>x.record),kernel_code_digest:kernel.codeDigest,host_recipe:hostRecipe,normalized_request:r,...(indexed?{index_generation_ref:indexed.generationRef,index_profile:indexed.manifest.profile,index_corpus_digest:indexed.manifest.corpus_digest}:{}),built_at:new Date().toISOString()},frozen,owned);
      const exposureRef=artifact('retrieval-exposure',{schema:'wls.retrieval-exposure.v1',retrieved:output.rerank_candidates,model_exposed:[],cited:[],delivered:output.generation_candidates},frozen,owned);
      const coverage=frozen.coverage.state==='complete'&&(!plan||output.plan.status==='complete')?'complete':'partial';
      Object.assign(base,{operation_status:coverage==='complete'?'complete':'partial',answer_disposition:coverage==='complete'?(output.generation_candidates.length?'complete':'insufficient_evidence'):'partial',semantic_snapshot_ref:snapshotRef,build_manifest_ref:buildRef,current_access_attestation_ref:attestation(frozen,snapshotRef,r.requested_scope,owned),candidate_manifest_ref:candidateRef,evidence_paths_ref:candidateRef,exposure_manifest_ref:exposureRef,
-      branch_results:plan?output.plan.stages.map(s=>({branch_id:s.node_id,requirement:'required',operation_status:s.status,coverage:s.status==='complete'?'complete':'partial',budget_usage:[]})):[{branch_id:'lexical',requirement:'required',operation_status:'complete',coverage:'complete',budget_usage:[]},{branch_id:'semantic',requirement:'optional',operation_status:'unavailable',coverage:'unavailable',budget_usage:[],reason:{code:'model-profile-unavailable',stage:'semantic',message:'No registered embedding model is enabled.'}},{branch_id:'graph',requirement:'optional',operation_status:'unavailable',coverage:'unavailable',budget_usage:[],reason:{code:'graph-plan-unrequested',stage:'graph',message:'Graph expansion requires an explicit typed plan.'}}],coverage:{state:coverage,reason_codes:coverage==='partial'?[...(frozen.coverage.state==='complete'?[]:['source-pack-incomplete']),...(plan&&output.plan.status!=='complete'?['graph-frontier-truncated']:[])]:[]},outputs:[{kind:r.output_kind==='graph_view'?'graph_view':'evidence_candidates',ref:candidateRef,provenance_refs:output.generation_candidates.map(x=>x.id),operation_refs:[]}],limitations:[{code:'document-scope',stage:'projection',message:'Admitted documented captures and derivations; physical truth and full source coverage are not established.'}]});
+      branch_results:plan?output.plan.stages.map(s=>({branch_id:s.node_id,requirement:'required',operation_status:s.status,coverage:s.status==='complete'?'complete':'partial',budget_usage:[]})):[{branch_id:'lexical',requirement:'required',operation_status:'complete',coverage:'complete',budget_usage:[]},{branch_id:'semantic',requirement:'optional',operation_status:'unavailable',coverage:'unavailable',budget_usage:[],reason:{code:'model-profile-unavailable',stage:'semantic',message:'No registered embedding model is enabled.'}},{branch_id:'graph',requirement:'optional',operation_status:'unavailable',coverage:'unavailable',budget_usage:[],reason:{code:'graph-plan-unrequested',stage:'graph',message:'Graph expansion requires an explicit typed plan.'}}],coverage:{state:coverage,reason_codes:coverage==='partial'?[...(frozen.coverage.state==='complete'?[]:['source-pack-incomplete']),...(plan&&output.plan.status!=='complete'?['required-operator-incomplete']:[])]:[]},outputs:[{kind:r.output_kind==='graph_view'?'graph_view':'evidence_candidates',ref:candidateRef,provenance_refs:output.generation_candidates.map(x=>x.id),operation_refs:plan?[...new Set(output.plan.stages.flatMap(s=>(s.operation_refs??[]).map(r=>r.id)))]:[]}],limitations:[{code:'document-scope',stage:'projection',message:'Admitted documented captures and derivations; physical truth and full source coverage are not established.'}]});
+     if(plan?.some(n=>n.kind==='Semantic'))base.limitations.push({code:'retained-embedding-provenance',stage:'semantic',message:'Exact cosine over qualified retained vectors. Declared model provenance does not independently verify embedding generation or retrieval quality.'});
      guards.set(base,frozen);
      if(cache){
       await check(frozen);

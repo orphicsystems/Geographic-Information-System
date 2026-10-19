@@ -29,7 +29,7 @@ test('native AST refuses unknown parameters, disconnected/forward nodes and wide
  const altered=input([node('out','Lexical',{text:'steel'})]);altered.plan[0].arguments.text='polymer';await assert.rejects(kernelBinding().execute(altered),/REFUSED/);
 });
 test('argument records and relation allowlists are resolved before native execution',()=>{
- const r={intent:{type:'typed_plan',ast_profile_ref:'wls:retrieval-read-ast.v1',nodes:[{node_id:'seed',kind:'ResolveEntity',input_refs:[],arguments_ref:'args:seed'}]},relation_type_refs:[]};
+ const r={intent:{type:'typed_plan',ast_profile_ref:'wls:retrieval-read-ast.v1',nodes:[{node_id:'seed',kind:'ResolveEntity',input_refs:[],arguments_ref:'args:seed'}]},relation_type_refs:[],analytical_operation_refs:[]};
  const f={documents,records:[{record:ref('args:seed'),kind:'wls:retrieval-arguments',value:{schema:'wls.retrieval-plan-arguments.v1',kind:'ResolveEntity',parameters:{record_ids:['a']}}}]};
  const ontology={schema:'wls.document-retrieval-ontology.v1',revision:'r:1',relation_types:[]};
  assert.deepEqual(compilePlan(r,f,ontology),[node('seed','ResolveEntity',{record_ids:['a']})]);
@@ -41,4 +41,23 @@ test('a pruned alternate simple-path history cannot produce a complete negative'
  const plan=[node('seeds','ResolveEntity',{record_ids:['D','E']}),node('paths','Expand',{transitions:[{from:0,to:1,relation_type:'supports',reverse:false},{from:1,to:2,relation_type:'owns',reverse:false}],accepting:[2]},['seeds'])];
  const p=input(plan);p.documents=docs;p.relations=edges;p.snapshot_digest=digest({documents:docs,relations:edges,plan});
  const result=await kernelBinding().execute(p);assert.equal(result.plan.status,'partial');assert.deepEqual(result.generation_candidates,[]);
+});
+test('native arithmetic reads bind an explicit complete set and cannot total ranked or truncated evidence',async()=>{
+ const output={schema:'wls.read-aggregate-result.v1',coverage:'complete',input_record_refs:[ref('a'),ref('b')],record_refs:[ref('a'),ref('b')],method:'count-records',count:2};
+ const proof={input_records:output.input_record_refs,record_refs:output.record_refs,coverage:'complete',occurrence_refs:[ref('occurrence:fixture')],result_refs:['result:fixture'],output_digest:digest(output),output};
+ const plan=[node('seed','ResolveEntity',{record_ids:['a','b']}),node('count','Aggregate',proof,['seed'])];
+ const result=await kernelBinding().execute(input(plan));assert.equal(result.plan.stages[1].analysis.output.count,2);
+ const ranked=[node('ranked','Lexical',{text:'steel'}),node('count','Aggregate',proof,['ranked'])];
+ await assert.rejects(kernelBinding().execute(input(ranked)),/REFUSED/,'Ranked matches cannot become an exact whole-scope total');
+ for(const change of [a=>a.input_records.pop(),a=>a.output.count=999,a=>a.coverage='partial']){
+  const malformed=structuredClone(plan);change(malformed[1].arguments);await assert.rejects(kernelBinding().execute(input(malformed)),/REFUSED/);
+ }
+});
+test('native semantic reads require complete normalized vectors and retain relevance separately',async()=>{
+ const args={model_ref:'fixture:model',query_vector:[1,0],embeddings:[{record:ref('a'),vector:[1,0]},{record:ref('b'),vector:[0,1]}]};
+ const plan=[node('seed','ResolveEntity',{record_ids:['a','b']}),node('semantic','Semantic',args,['seed'])];
+ const result=await kernelBinding().execute(input(plan));assert.deepEqual(result.generation_candidates.map(r=>r.id),['a','b']);assert.equal(result.plan.stages[1].relevance_scores[0].score,1);
+ for(const change of [a=>a.embeddings.pop(),a=>a.embeddings[0].vector=[0,0],a=>a.embeddings.push(a.embeddings[0]),a=>a.query_vector=[1]]){
+  const malformed=structuredClone(plan);change(malformed[1].arguments);await assert.rejects(kernelBinding().execute(input(malformed)),/REFUSED/);
+ }
 });

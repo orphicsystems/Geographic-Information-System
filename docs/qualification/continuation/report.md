@@ -1,79 +1,39 @@
-# Sequential implementation continuation — 19 October 2026
+# Retained-science and exact-scan continuation — 19 October 2026
 
-Release remains **NO-GO**. The full T01–T48 / F01–F24 / M01–M32 / D1 order remains
-in scope. The current exact code/input identity is `../source-manifest.json`.
+Release remains **NO-GO**. The entire T01–T48, F01–F24, M01–M32 and D1 order remains in scope. No genuine dossier, trained imagery, production or whole-order acceptance is asserted. The previous read-plan/procurement checkpoint is preserved in `history/2026-10-19-read-plan-procurement-report.md`.
 
-Implemented through existing authorities:
+## Implemented behavior
 
-- Six bounded Rust read AST operators, Ledger-resolved immutable arguments,
-  domain assertion/relation scopes, typed endpoint signatures and valid-at
-  eligibility before lexical statistics and traversal. No name-based identity
-  merge or new analytical execution path is introduced.
-- Retained candidate pages bind request, principal, purpose, output and semantic
-  snapshot. Restart and retries preserve the attempt and do not rerank. Native,
-  browser and MCP readers use the same service. Browser view/query/rights changes
-  clear page capabilities; native responses distinguish the selected page.
-- MCP adds only bounded retrieval/artifact reads. Optional stdio runs inside the
-  existing recorded host with the same Ledger owner and purpose configuration.
-- Explicit procurement review scopes now enter NCP input dependencies. v3
-  projections retain exact review membership and reopen it at the original cutoff.
-  Original normalized bytes remain unchanged; cancelled/gapped/forked/cyclic
-  revision groups cannot become actionable opportunities.
-- TED eForms 1.13 retains declared changes, source-version references and original
-  language. Both clients preserve source field names and status-only comparisons.
-  Parser design references are recorded in `../../procurement-revisions.md`.
-- Deterministic create-only private source ZIPs verify source/entry identities,
-  byte membership and notices. Traversal, symlinks, changed source and altered
-  archives refuse. This is source packaging, not portable binary qualification.
-- Qualification checks source identity before and after execution and refuses a
-  second qualifier sharing its build target. Offline caches remain explicit.
+- Immutable **exact-scan index generations** bind principal, purpose, current policy epoch, semantic snapshot, recipe and the full sorted eligible corpus. Generation bytes are synced and read back before an atomic create-only publication pointer appears. A failed/orphan build is not an exact published generation. Published files are immutable; current source authorization is checked before and after use and every cached delivery. Exact requests refuse absent, corrupt, changed, cross-principal or uncommitted generations without fallback or ranking. This is a bounded exact-scan index, not an inverted, ANN or performance qualification.
+- Two fixed owner-only NCP operations, `wls.read.aggregate.v1` and `wls.read.temporal-join.v1`, independently resolve retained observation/domain/basis records. Complete declared-set count and exact rational sum retain basis identity; unknown/incompatible bases, malformed numbers and partial input totals refuse. Half-open interval joins keep endpoint exclusions and explicit unknown intervals, with partial coverage. They do not implement chronological reachability or trusted/source-known time.
+- The explicit `wls:retrieval-retained-science-ast.v1` profile adds **Aggregate, TemporalJoin, SpatialFilter and Semantic** to the six existing tags. Aggregate and time/spatial predicates read already completed qualified NCP occurrences; API/BFF/MCP reads cannot prepare or run analyses. A new owner command performs explicit preparation through the existing NCP registry and Ledger retention. Native occurrence/result identities remain distinct from the retrieval attempt, delivery and sidecar hashes.
+- Native Rust checks the retained result's digest, exact input/output record revisions, operator schema, coverage and budget again. Exact aggregation accepts only a complete explicitly enumerated root set; it cannot total a ranked/truncated search. At most twenty mandatory aggregate records fit this profile. Spatial reads consume at most sixteen existing local E7 intersection outcomes, retain all operation references and native byte digests, and preserve unsupported CRS/vertical/geometry refusals. Current and historical access, purpose and receipt cutoffs apply before ranking.
+- Semantic reads compute exact cosine over **individually retained normalized vectors**. Each vector binds the selected model, source text digest and document identity; query vectors bind exact query text. The model binds retained offline bundle bytes and preprocessing. This bounded profile permits declared frozen-external manifests, refuses WLS-trained models and hidden corpus context, and performs no inference/download. Authored vector fixtures do not qualify a trained model, establish embedding-generation authenticity or demonstrate retrieval benefit. Relevance scores stay separate from source quality and verification.
+- Retrieval closure byte limits, cancellation and the shared deadline now also cover the new retained readers and their native seal checks. The strict existing v1 result schema is preserved: generation identity belongs in the build manifest rather than an invented result field. Existing page/cache and read-role behavior remains intact.
 
-Audit findings retained and fixed:
+## Observed audit corrections
 
-1. A permitted argument could reference an unqualified copied source and reach
-   ranking. The closure now requires independent raw-source qualification and
-   direct scope bindings for other noninternal dependency families. The failing
-   regression is retained in `history/unqualified-source-before.log`.
-2. Three retained paths to a state could prevent a fourth simple-path history
-   from reaching a valid continuation, while reporting a complete negative. The
-   native reproduction is `history/witness-cap-before.json`; witness pruning now
-   propagates partial coverage, including through the AST.
-3. Source projection/plan/policy recipe hashes now participate in semantic
-   identity alongside the Rust kernel. Build manifests retain the exact recipe
-   file hashes separately from runtime/delivery identities.
+The service integration first rejected an added result field; the generation binding was moved into the existing build sidecar instead of widening the closed native contract. A native negative test then reproduced a lexical result set being accepted as an exact aggregate scope even though host validation refused that composition. Rust now independently requires a direct, complete ResolveEntity/Filter root. Both negative regressions are retained in tests. A follow-up audit also observed a direct artifact read surviving removal of its required index publication. Result, artifact, cached and page deliveries now share the same generation fence; the original observation is retained in history/missing-index-artifact-before.json. These observations do not constitute an independent scientific or source-truth verification.
 
-The browser paging walkthrough uses explicit immutable read doubles and the actual
-Rust kernel. It verifies ten plus seven candidates under one attempt/snapshot,
-query invalidation and access-denial clearing. It is **not** a genuine product or
-native Ledger/rights qualification; those paths have separate persistent SQL/NCP
-tests. CPU browser receipts distinguish expected rights-denial diagnostics from
-unexpected console errors. The first incomplete harness receipt remains in history.
+Retained-science tests use authored quantities/intervals/geometries/vectors and a separately retained genuine ECCC source response under a technical fixture declaration. They exercise actual native Ledger SQL/file storage, NCP, native seal reopening and the Rust kernel. Their fixture authority is not a production source adjudication.
 
-The package receipt, nine-stage qualification, source-only reconstruction, browser
-receipts, native software smoke and retrieval audit logs are the evidence sources.
-Prior source revisions and earlier receipts remain historical. Exact final counts
-and dispositions are appended after the final checks, not inferred from them.
+## Remaining full-order scope
 
-Remaining independent engineering includes the other five AST operators and their
-registered science composition, exact index/packet profiles, remaining source and
-attachment adapters, qualified product geometry, complete linked graph/chart/imagery
-workflows, production storage/authentication and the complete release matrix.
+All original task statuses remain in the task/evidence ledgers, not reduced to this continuation. Independently buildable engineering still includes:
 
-Unavailable acceptance inputs still include authorized Ontario 511 access and
-source-specific review/admission decisions; the original Globe industrial captures;
-the selected licensed image pair, preparation/mask provenance, offline trained
-weights/environment and independent grouped labels; genuine decision/retrieval
-adjudication; and named supported hardware, assistive-technology and hosted-runner
-evidence. These block only their own criteria and do not close remaining engineering.
+1. **AssemblePacket** and its exact negotiated native packet/source-anchor mapping and delivery sidecar; richer model/index publication/invalidation, model generation lifecycle, the full registered temporal/spatial/operator matrix and the grouped 120-question retrieval benchmark. Ten bounded tags are not full D1 acceptance. Spectral candidate activation remains disabled pending its own benefit gates.
+2. Remaining rail/Seaway, importer/facility/mineral and procurement attachment/revision adapters; genuine entity/facility/route/ownership adjudication and full source-to-product geometry/dossier paths.
+3. Complete native/browser graph, concentration/revision chart, imagery overlay, comparison, plugin/lifecycle, saved narrative and failure/accessibility workflows. Unchanged renderer fixtures are not genuine product or supported-hardware acceptance.
+4. Production canonical PostgreSQL/PostGIS/storage/recovery and authentication/entitlement roles; the full security, cancellation/termination, backup/restore and distribution matrix; approved hosted runner and portable installed-binary qualification.
 
-The separately named difference baseline remains separate from trained GeoAI.
-No public deployment, outbound business message, new account, paid feed, C++/Julia
-activation or physical GPU workload was performed.
+Concrete unavailable acceptance inputs remain: authorized Ontario 511 key and source-specific reviewed rights/admission decisions; original Globe industrial captures; selected licensed comparable image pair, preparation/mask provenance, exact offline trained GeoAI constructor/weights/environment and independent grouped labels; genuine entity/decision/retrieval adjudication; named supported hardware, assistive-technology and approved hosted-runner evidence. These block their own criteria, not the independent engineering above. The CPU imagery difference baseline remains separate from selected trained GeoAI.
 
-## Final performed checks
+No public deployment, outbound business message, account/credential creation, paid service, C++/Julia activation or physical GPU workload occurred. The >=80°C or missing-telemetry refusal is unchanged.
 
-Exact source/input revision: `sha256:9504d81a75770f8c098ab964091e880b304aa5df996eed3a3cf0132e1ad596b0` (464 files). All nine local stages and all nine clean offline stages pass: **284 Python tests, 246 Node tests**, typechecking, Rust tests and locked native builds. After refreshing local pinned binaries, 9 actual retrieval/SQL/NCP/spatial checks pass. All 154 imported upstream file pins remain unchanged. The private source package has 467 entries before its package manifest and passes byte verification.
+## Verification
 
-CPU Chromium paging passes with one native ranking, no external requests or unexpected console errors, and a separately recorded expected 403 during the deliberate rights-denial test. The three-product browser walkthrough also passes. Seven native CPU/lavapipe fixture captures pass; the 22 native/fixture inputs are unchanged at the final source, with the original render execution revision preserved. The initial relocated-renderer failure is retained in history; the corrected local loader binding preserves the original declared API version. No hardware performance or trained-inference qualification is inferred.
+Fresh final source identity, performed checks, exact counts and offline reconstruction are recorded below after execution. Earlier receipts remain historical and do not qualify the current source automatically.
 
-The current machine reconciliation records NO-GO and retains every open criterion. This verifies the implemented continuation; it does not accept the entire order.
+Final source/input revision: `sha256:9f939674029d1fbb9e8047c80f6d45a1444c48d74ca667e80c37f8dd608daba5` (474 files). All nine local stages and all nine clean offline stages passed: **297 Python tests, 264 Node tests**, TypeScript checks, Rust workspace tests and locked native builds. All **154** imported upstream file pins remain unchanged. After restoring the local source's pinned binaries, **26** actual native/SQL/NCP/index/semantic contract/runtime checks passed (`../current/retained-science.log`). The create-only source package passes exact byte verification (`../current/private-package.json`).
+
+The original pre-artifact-fence reconstruction remains separately retained in history; it does not qualify the final source. No new browser screenshots, named physical hardware, trained inference, assistive-technology or hosted-runner acceptance is claimed for this continuation. The current reconciliation retains **NO-GO**, including every open original criterion.

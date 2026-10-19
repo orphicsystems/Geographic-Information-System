@@ -87,3 +87,24 @@ projection/plan/policy recipe identities are now bound beside the Rust code prof
 Current delivery attestations remain separate. All other AST/scientific/model/index/
 packet and production/benchmark requirements remain open as detailed in the current
 continuation report. Protocol tests are still not adjudicated retrieval questions.
+
+## Retained-science and exact-scan generation continuation
+
+The current implementation supports ten AST tags under declared profiles:
+ResolveEntity, Filter, Lexical, Expand, Fuse, SelectEvidence, plus Aggregate,
+TemporalJoin, SpatialFilter and Semantic. The additive retained-science profile,
+owner-only preparation command, exact immutable input shapes, caps and refusal
+policies are specified in [retained-science.md](retained-science.md). Retained
+NCP outcomes and normalized vectors are consumed without read-side analysis
+execution or model downloads. The remaining AssemblePacket/native source-anchor
+adapter, broader temporal/spatial semantics, actual model generation/qualification,
+production roles and the adjudicated 120-question benchmark remain open.
+
+Atomic exact-scan generations are activated by the local recorded launcher. Their
+identity appears in the build manifest through the existing request contract.
+Result, candidate-artifact and cache/page delivery share the generation and
+current-rights fences. Their immutable corpus/profile checks are exact-scan
+qualification only; no optimized index or named-host capacity claim follows.
+
+The full T/F/M source/product/UI/imagery and release work is retained in the task
+ledger and [current continuation evidence](../qualification/continuation/report.md).

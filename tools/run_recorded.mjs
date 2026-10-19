@@ -8,6 +8,7 @@ import {createServer} from '../services/query-api/server.mjs';
 import {attachRecordedPackets} from '../services/query-api/recorded-packets.mjs';
 import {attachRetrieval} from '../services/query-api/retrieval.mjs';
 import {kernelBinding} from '../services/query-api/retrieval-kernel.mjs';
+import {retrievalIndex} from '../services/query-api/retrieval-index.mjs';
 import {retrievalCache} from '../services/query-api/retrieval-cache.mjs';
 import {createMapServer} from '../services/map-browser-bff/server.mjs';
 import {createMcp} from '../services/query-api/mcp.mjs';
@@ -23,7 +24,7 @@ if(projectionManifest?.schema!==undefined){
 }else readerBindings={projectionRefs:projectionManifest}; // retained legacy manifest
 const ledger=await openLedger(process.argv[2]),reader=recordedReader(ledger,readerBindings);
 if(process.argv[5]){const bytes=await readFile(process.argv[5]);if(bytes.length>4096)throw Error('packet-binding-budget');attachRecordedPackets(reader,ledger,{packetRefs:parseStrict(bytes.toString('utf8'))});}
-if(process.argv[4]&&process.argv[4]!=='-'){const bytes=await readFile(process.argv[4]);if(bytes.length>4096)throw Error('retrieval-binding-budget');const bindings=parseStrict(bytes.toString('utf8'));if(Object.keys(bindings).sort().join(',')!=='ontologyRef,principalRef,roleRegistryRef')throw Error('retrieval-binding-fields');attachRetrieval(reader,{...bindings,kernel:kernelBinding(),cache:retrievalCache(resolve(process.argv[2],'retrieval-cache'))});}
+if(process.argv[4]&&process.argv[4]!=='-'){const bytes=await readFile(process.argv[4]);if(bytes.length>4096)throw Error('retrieval-binding-budget');const bindings=parseStrict(bytes.toString('utf8'));if(Object.keys(bindings).sort().join(',')!=='ontologyRef,principalRef,roleRegistryRef')throw Error('retrieval-binding-fields');attachRetrieval(reader,{...bindings,kernel:kernelBinding(),cache:retrievalCache(resolve(process.argv[2],'retrieval-cache')),index:retrievalIndex(resolve(process.argv[2],'retrieval-index'))});}
 const native=createServer(reader),web=createMapServer(reader,{storageRoot:resolve(process.argv[2],'ui-state'),initialCutoff:new Date().toISOString().replace(/\.\d{3}Z$/,'Z'),retrievalPurpose:readerBindings.purpose??null});
 let mcp=null;const log=process.env.WLS_MCP_STDIO==='1'?console.error:console.log;
 try{

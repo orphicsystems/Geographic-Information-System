@@ -126,10 +126,10 @@ export async function analyzeRetained(ledger,{inputRefs,product,operation,parame
   publishedAt:at,capturedAt:at,availableAt:at,authority,rightsDecision:'PERMITTED',conditions});
  return {...saved,status:occurrence.execution.status,disposition:occurrence.disposition??occurrence.execution.status,occurrence};
 }
-export async function reopenRetained(ledger,id){
+export async function reopenRetained(ledger,id,options={}){
  const retained=await ledger.read(id);
  if(retained.row.predicate!=='wls:ncp-occurrence')throw Error('NOT_NCP_OCCURRENCE');
  const occurrence=parseStrict(retained.bytes.toString('utf8'));
- const result=await pipelineCall({action:'reopen-retained'},{retainedOccurrence:retained.bytes});
+ const result=await pipelineCall({action:'reopen-retained'},{...options,retainedOccurrence:retained.bytes});
  return {status:occurrence.execution.status,execution:occurrence.execution,result};
 }

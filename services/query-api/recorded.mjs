@@ -1,7 +1,9 @@
 /** Rights-aware projections read from native Ledger, never a second canonical store. */
+import {performance} from 'node:perf_hooks';
 import {parseStrict,digest} from '../../contracts/codec.ts';
 import {parseTime,QueryError} from './query.mjs';
 import {resolveSourceRows,reopenRetained,retainDocument,eligible} from '../pipeline/runtime.mjs';
+import {resolveRetainedAnalysis} from './retrieval-analysis.mjs';
 import {policyEpoch,checkServing} from '../pipeline/access.mjs';
 const fail=(code,message)=>{throw new QueryError(code,message);};
 export async function retainProjection(ledger,{id,occurrenceRef,inputRefs,product,inputCutoff,authority,conditions}){
@@ -55,15 +57,18 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[]}){
   const guard={epoch,rows:accessRows,product,purpose:requestedPurpose};await fence(guard);return {retained,document,rows,guard};
  }
  return {
-  async frozenRetrieval(product,cutoff,registryRefs,scope,{argumentRefs=[],temporalScope=null}={}){
+  async frozenRetrieval(product,cutoff,registryRefs,scope,{argumentRefs=[],temporalScope=null,signal,deadline}={}){
    if(!scope||scope.product!==product||scope.action!=='internal-display'||typeof scope.purpose!=='string'||!scope.purpose.trim()||scope.purpose.length>256||scope.purpose.includes('\0'))fail('rights-blocked','Explicit retrieval purpose is required');
+   const checkBudget=()=>{if(signal?.aborted)throw Error('cancelled');if(deadline!==undefined&&performance.now()>=deadline)throw Error('deadline');};checkBudget();
+   let inputBytes=0;
    const loaded=await load(product,cutoff,scope.purpose),{document,rows,guard}=loaded;
    if(!Array.isArray(argumentRefs)||argumentRefs.length>16||new Set(argumentRefs).size!==argumentRefs.length)throw Error('RETRIEVAL_ARGUMENT_REFS');
    const records=new Map(),edges=[],visiting=new Set(),unboundSources=new Set(),qualifiedSources=new Set();
    const internalKinds=new Set(['wls:rights-qualification','wls:source-terms','wls:ncp-occurrence','wls:review-decision','wls:recorded-projection','wls:retrieval-ontology','wls:dependency-role-registry','wls:normalized-source-rows','wls:collector-document']);
    async function visit(id){
+    checkBudget();
     if(records.has(id))return;if(visiting.has(id))throw Error('COMPUTATIONAL_DEPENDENCY_CYCLE');if(records.size+visiting.size>=5000)throw Error('RETRIEVAL_CLOSURE_BUDGET');visiting.add(id);
-    const item=await ledger.read(id),candidate=item.row.data.candidate;
+    const item=await ledger.read(id),candidate=item.row.data.candidate;inputBytes+=item.bytes.length;if(inputBytes>67108864)throw Error('RETRIEVAL_CLOSURE_BYTE_LIMIT');checkBudget();
     if(Math.max(parseTime(candidate.knownAt),parseTime(item.row.data.ruling.ruledAt))>parseTime(cutoff))throw Error('RETRIEVAL_DEPENDENCY_AFTER_CUTOFF');
     const record={id,revision:candidate.provenance.artifactDigest},metadata=candidate.assertion.metadata??{},dependencies=[];
     const binding=metadata.accessBinding;
@@ -94,12 +99,13 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[]}){
      for(const action of ['access','retention','transformation','internal-display'])if(!eligible(q,binding.sourceId,product,action,parseTime(cutoff)))fail('rights-blocked','Dependency historical permission is unavailable');
      guard.rows.push({qualificationRef:binding.qualificationRef,sourceId:binding.sourceId,requiredActions:['access'],requiredPurposes:[scope.purpose]});
     }
-    visiting.delete(id);records.set(id,{record,kind:item.row.predicate,value:['wls:retrieval-ontology','wls:dependency-role-registry','wls:retrieval-arguments','wls:retrieval-node','wls:retrieval-relation'].includes(item.row.predicate)?parseStrict(item.bytes.toString('utf8')):null,inputRefs:metadata.inputRefs??[]});
+    visiting.delete(id);records.set(id,{record,kind:item.row.predicate,value:['wls:retrieval-ontology','wls:dependency-role-registry','wls:retrieval-arguments','wls:retrieval-node','wls:retrieval-relation','wls:scientific-artifact'].includes(item.row.predicate)?parseStrict(item.bytes.toString('utf8')):null,inputRefs:metadata.inputRefs??[]});
    }
    // Original source documents can be non-JSON. Their bytes are verified by
    // native readback; only typed registry/metadata documents need parsing.
    await visit(projectionRefs[product]);for(const ref of [...registryRefs,...domainRefs,...argumentRefs])await visit(ref);
    if([...unboundSources].some(id=>!qualifiedSources.has(id)))fail('rights-blocked','Source dependency has no independently qualified binding');
+   for(const ref of argumentRefs){const record=records.get(ref);if(record?.kind==='wls:retrieval-arguments'&&['Aggregate','TemporalJoin','SpatialFilter'].includes(record.value?.kind))record.analysis=await resolveRetainedAnalysis(ledger,record,{kind:record.value.kind,product,purpose:scope.purpose,closureRecords:records,options:{signal,deadline}});}
    const effective=temporalScope?.mode==='valid-at-system-as-of'?parseTime(temporalScope.effective_at):null;
    const valid=(from,to)=>{if(from===null||from===undefined)return false;const a=parseTime(from),b=to===null?Infinity:parseTime(to);if(b<=a)throw Error('DOMAIN_VALID_INTERVAL');return effective===null||a<=effective&&effective<b;};
    let temporalUnknown=false;

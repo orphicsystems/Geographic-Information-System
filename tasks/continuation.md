@@ -103,3 +103,18 @@ release/recovery/production/CI/packaging criteria. Source/model/label/hardware i
 block only their corresponding acceptance, not this remaining engineering. Preserve
 all existing rights/purpose/availability gates. Do not replace the selected trained
 GeoAI requirement or genuine dossiers with the separately named baseline/fixtures.
+
+## Retained-science and index extension
+
+The current continuation implements atomic exact-scan index publication and ten
+bounded Rust AST tags. Read `docs/qualification/continuation/report.md` and
+`docs/data-system/retained-science.md` for exact profiles. Aggregate, TemporalJoin
+and SpatialFilter consume already completed retained NCP outcomes; reads must
+never call the owner preparation command. Semantic consumes independently bound
+retained vectors and never performs inference or downloads. It does not qualify
+a trained model or search quality. WLS-trained and hidden-corpus-context profiles
+remain refused. The remaining AST tag is AssemblePacket; exact native mapping,
+model generation, broader temporal/spatial operators, adjudication and production
+acceptance remain engineering/qualification work. Exact-scan generations are
+disposable projections, never a canonical or execution journal. Preserve all
+source/product/UI/imagery/release obligations listed above and their ledgers.

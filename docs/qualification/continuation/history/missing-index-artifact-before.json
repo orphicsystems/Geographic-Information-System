@@ -1,0 +1,11 @@
+{
+  "schema": "wls.observed-audit.v1",
+  "sourceRevision": "sha256:496f21aa544f731ac7274a0e365b776da3e041968ec908f2b85be17469e30cc3",
+  "observation": "After an index publication file was removed, result delivery refused but a direct candidate-artifact read still returned the bound artifact.",
+  "toolOutput": {
+    "audit": "missing-index-publication",
+    "observed": "candidate-artifact-still-delivered"
+  },
+  "fixture": "In-memory authorized read double and exact-scan publication; no genuine-source or policy authenticity claim.",
+  "disposition": "reproduced; regression and consistent artifact fence required"
+}
