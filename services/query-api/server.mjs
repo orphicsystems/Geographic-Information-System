@@ -9,18 +9,19 @@ export function createServer(reader){
  return http.createServer({maxHeaderSize:8192,requestTimeout:3000,headersTimeout:3000},async(req,res)=>{
   const send=async(status,value)=>{if(status===200)await reader.authorizeDelivery?.(value);const bytes=jsonWire(value);if(Buffer.byteLength(bytes)>1048576)throw new QueryError('limit-exceeded','Response exceeds the bounded read profile');res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Connection':'close'});res.end(bytes);};
   try{
-   if(req.method!=='GET'&&!(req.method==='POST'&&req.url==='/v1/retrieval')) throw new QueryError('unauthorized','Fixture service is read-only');
+   if(req.method!=='GET'&&!(req.method==='POST'&&['/v1/retrieval','/v1/retrieval/reopen'].includes(req.url))) throw new QueryError('unauthorized','Fixture service is read-only');
    if(![`127.0.0.1:${req.socket.localPort}`,`localhost:${req.socket.localPort}`].includes(req.headers.host)) throw new QueryError('unauthorized','Host not allowed');
    if(!req.url?.startsWith('/')||req.url.startsWith('//')) throw new QueryError('malformed','Relative read route required');
    if(req.headers.origin || req.headers['sec-fetch-site']==='cross-site') throw new QueryError('unauthorized','Browser cross-origin access refused');
    if((req.url?.length??0)>4096) throw new QueryError('limit-exceeded','Request too long');
    const url=new URL(req.url,'http://127.0.0.1');
-   if(req.method==='POST'&&url.pathname==='/v1/retrieval'&&!url.search){
-    if(typeof reader.retrieval!=='function')throw new QueryError('unavailable','Retrieval reader is unbound');
+   if(req.method==='POST'&&['/v1/retrieval','/v1/retrieval/reopen'].includes(url.pathname)&&!url.search){
+    const method=url.pathname.endsWith('/reopen')?'reopenRetrieval':'retrieval';
+    if(typeof reader[method]!=='function')throw new QueryError('unavailable','Retrieval reader is unbound');
     if(req.headers['content-type']!=='application/json')throw new QueryError('malformed','JSON required');
     const abort=new AbortController();req.once('aborted',()=>abort.abort());res.once('close',()=>{if(!res.writableEnded)abort.abort();});
     let size=0,chunks=[];for await(const chunk of req){size+=chunk.length;if(size>1048576)throw new QueryError('limit-exceeded','Request exceeds the bounded read profile');chunks.push(chunk);}
-    return await send(200,await reader.retrieval(Buffer.concat(chunks).toString('utf8'),{signal:abort.signal}));
+    return await send(200,await reader[method](Buffer.concat(chunks).toString('utf8'),{signal:abort.signal}));
    }
    if(url.pathname==='/v1/retrieval-artifact'&&[...url.searchParams.keys()].join(',')==='id'){
     if(typeof reader.retrievalArtifact!=='function')throw new QueryError('unavailable','Retrieval reader is unbound');

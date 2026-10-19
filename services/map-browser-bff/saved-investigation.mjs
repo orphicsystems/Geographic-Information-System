@@ -1,0 +1,46 @@
+/** Private UI notes and immutable read references. Never evidence or authority. */
+import {randomUUID} from 'node:crypto';
+import {mkdir,open,rename,unlink} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {jsonWire} from '../../contracts/json-wire.ts';
+import {request as validateRead} from '../../contracts/retrieval/validate.ts';
+import {validateEvent} from '../../contracts/map-workbench/state.ts';
+const fields=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===[...keys].sort().join(',');
+const text=(v,max=256)=>typeof v==='string'&&v.length>0&&Buffer.byteLength(v)<=max&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v);
+export function narrative(value){
+ if(!fields(value,['title','note'])||!text(value.title,160)||typeof value.note!=='string'||Buffer.byteLength(value.note)>2048||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value.note))throw Error('saved-narrative-fields');
+ return structuredClone(value);
+}
+export function savedInvestigation(value){
+ // v1 remains readable, but its session/receipt history is never restored.
+ if(value?.schema==='wls.map-saved-view.v1'){
+  if(!fields(value,['schema','state','projectionRef','dataMode','readOnly']))throw Error('saved-view-fields');
+  const s=value.state;
+  value={schema:'wls.map-saved-view.v2',state:{product:s.product,cutoff:s.cutoff,projectionId:s.projectionId,selectedId:s.selectedId,camera:s.camera},projectionRef:value.projectionRef,dataMode:value.dataMode,readOnly:value.readOnly,narrative:{title:'Saved investigation',note:''},read:null};
+ }
+ if(!fields(value,['schema','state','projectionRef','dataMode','readOnly','narrative','read'])||value.schema!=='wls.map-saved-view.v2'||value.readOnly!==true)throw Error('saved-view-fields');
+ const s=value.state;
+ if(!fields(s,['product','cutoff','projectionId','selectedId','camera'])||!['materials','corridor','procurement'].includes(s.product)||!text(s.projectionId)||s.selectedId!==null&&!text(s.selectedId)||!['recorded','synthetic-main'].includes(value.dataMode)||(value.dataMode==='recorded'?!text(value.projectionRef):value.projectionRef!==null))throw Error('saved-view-scope');
+ const event={schema:'wls.map-event.v1',requestId:'saved:validate',session:'saved:inert',generation:0,capability:'view',origin:'restore'};
+ validateEvent({...event,action:'set-cutoff',payload:{cutoff:s.cutoff,mode:'system-available-as-of'}});validateEvent({...event,action:'camera',payload:s.camera});
+ narrative(value.narrative);
+ if(value.read!==null){
+  const r=value.read;
+  if(value.dataMode!=='recorded'||!fields(r,['request','selection','attemptId','semanticSnapshot'])||!text(r.attemptId)||!text(r.semanticSnapshot))throw Error('saved-read-fields');
+  validateRead(jsonWire(r.request));const request=r.request;
+  if(request.page_request||request.data_mode!=='admitted'||request.requested_scope.action!=='internal-display'||request.requested_scope.product!==s.product||request.temporal_scope.mode!=='system-available-as-of'||request.temporal_scope.system_cutoff!==s.cutoff)throw Error('saved-read-scope');
+  if(fields(r.selection,['text'])){if(!text(r.selection.text,4096)||request.intent.type!=='text'||request.intent.text!==r.selection.text)throw Error('saved-read-selection');}
+  else if(!fields(r.selection,['recipeId'])||!text(r.selection.recipeId)||request.intent.type!=='typed_plan')throw Error('saved-read-selection');
+ }
+ if(Buffer.byteLength(jsonWire(value))>16384)throw Error('saved-view-budget');
+ return structuredClone(value);
+}
+export function publicSaved(value){
+ const v=structuredClone(value);if(v.read)delete v.read.request;return v;
+}
+export async function writeSaved(root,value){
+ savedInvestigation(value);await mkdir(root,{recursive:true,mode:0o700});
+ const temporary=resolve(root,'saved-view-'+randomUUID()+'.tmp'),destination=resolve(root,'saved-view.json');
+ let file;try{file=await open(temporary,'wx',0o600);await file.writeFile(jsonWire(value));await file.sync();await file.close();file=null;await rename(temporary,destination);const directory=await open(root,'r');try{await directory.sync();}finally{await directory.close();}}
+ finally{if(file)await file.close();await unlink(temporary).catch(e=>{if(e.code!=='ENOENT')throw e;});}
+}

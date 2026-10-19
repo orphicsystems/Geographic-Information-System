@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:7ad9ba9e9622c4a26747dbd9fceba726d6ac59f8a21582150788475022c27206",
+  "sourceRevision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -191,17 +191,17 @@
     {
       "requirement": "T37",
       "status": "open",
-      "reason": "Finish genuine product/scenario/imagery comparisons, saved typed-read/narrative workflows and complete supported-host qualification."
+      "reason": "Finish native saved-read graphics/interaction qualification, ordered narrative revisions, genuine product/scenario/imagery comparisons and supported-host qualification."
     },
     {
       "requirement": "T38",
       "status": "open",
-      "reason": "Complete native end-to-end graphics/keyboard/failure matrices, genuine products, named assistive technology and supported-host performance qualification."
+      "reason": "Complete full native graphics/keyboard/failure and AT matrices, genuine products and supported-host performance."
     },
     {
       "requirement": "T39",
       "status": "open",
-      "reason": "Complete production authentication/entitlements, model/index lifecycle, broader profiles and the genuine independently adjudicated retrieval benchmark."
+      "reason": "Complete production principal/entitlements, broader model/index/spatial profiles, native saved-query host qualification and genuine retrieval benchmark."
     },
     {
       "requirement": "T40",
@@ -246,7 +246,7 @@
     {
       "requirement": "T48",
       "status": "open",
-      "reason": "Continue every outstanding source/product/UI/imagery/model/evaluation/production/release requirement; bounded client tests do not accept the whole order."
+      "reason": "Continue all unfinished tasks; task membership and file presence do not imply implementation or acceptance. No external input or release decision is fabricated."
     },
     {
       "requirement": "F01-F24-membership",
@@ -374,9 +374,169 @@
       "reason": "Merged technical handover, source/license/optional registry, packets and bounded NO-GO; does not close incomplete base T or new M tasks"
     },
     {
-      "requirement": "M01-M32",
+      "requirement": "complete-order-inventory",
+      "status": "pass",
+      "reason": "All 104 named tasks and normative D1 sections are retained; reference existence is not acceptance."
+    },
+    {
+      "requirement": "M01",
       "status": "open",
-      "reason": "Complete individual MapLibre acceptance remains open; see docs/map-workbench/status.md and its governing order."
+      "reason": "External NET/four-Link programme completion is not retained here."
+    },
+    {
+      "requirement": "M02",
+      "status": "open",
+      "reason": "Complete source/API intake for selected additional plugins; reviewed metadata is not an archive."
+    },
+    {
+      "requirement": "M03",
+      "status": "open",
+      "reason": "Full selected-export, asset and distribution license qualification."
+    },
+    {
+      "requirement": "M04",
+      "status": "open",
+      "reason": "Complete all asset, session and geometry contract families and their migration vectors."
+    },
+    {
+      "requirement": "M05",
+      "status": "open",
+      "reason": "Effective interval, complete playback/cancellation and linked panels across all workflows."
+    },
+    {
+      "requirement": "M06",
+      "status": "open",
+      "reason": "Bind actual plugin visibility/order/opacity to the single registry; full editing and rollback."
+    },
+    {
+      "requirement": "M07",
+      "status": "open",
+      "reason": "Opaque rights-aware raster/point-cloud/splat asset contracts and all frame cases."
+    },
+    {
+      "requirement": "M08",
+      "status": "open",
+      "reason": "Production principal/entitlements, full threat matrix and supported-host audit."
+    },
+    {
+      "requirement": "M09",
+      "status": "open",
+      "reason": "Full recovery, production authorization and genuine-source delivery matrix."
+    },
+    {
+      "requirement": "M10",
+      "status": "open",
+      "reason": "Complete three genuine linked product paths and all interaction variants."
+    },
+    {
+      "requirement": "M11",
+      "status": "open",
+      "reason": "Dedicated lifecycle harness: repeated attach/detach, style reload, pending requests and resource accounting."
+    },
+    {
+      "requirement": "M12",
+      "status": "open",
+      "reason": "Full selected-control keyboard/focus/escape and lifecycle matrix."
+    },
+    {
+      "requirement": "M13",
+      "status": "open",
+      "reason": "Wire mounted control intents to authoritative layer registry; style reload/order/opacity persistence."
+    },
+    {
+      "requirement": "M14",
+      "status": "open",
+      "reason": "Separate effective interval, bounded playback and full cancellation/gap/precision behavior."
+    },
+    {
+      "requirement": "M15",
+      "status": "open",
+      "reason": "Independent state/camera locks, imagery comparability/masks and complete resource teardown."
+    },
+    {
+      "requirement": "M16",
+      "status": "open",
+      "reason": "Edit/cancel/revert, bounded polygon/line geometry and complete history UI."
+    },
+    {
+      "requirement": "M17",
+      "status": "open",
+      "reason": "Full authorized job status/progress/cancellation interface and race matrix; browser execution remains disabled."
+    },
+    {
+      "requirement": "M18",
+      "status": "open",
+      "reason": "Remaining feature/point-cloud/range operations and corresponding cancellation/backpressure evidence."
+    },
+    {
+      "requirement": "M19",
+      "status": "open",
+      "reason": "General media/raster/point range delivery, quotas/eviction and decompression policy."
+    },
+    {
+      "requirement": "M20",
+      "status": "open",
+      "reason": "Qualified bounded provider discovery/preview and asset resolver; source rights required."
+    },
+    {
+      "requirement": "M21",
+      "status": "open",
+      "reason": "Complete selected genuine STAC discovery-to-capture/admission/derivation flow."
+    },
+    {
+      "requirement": "M22",
+      "status": "open",
+      "reason": "Bounded format/decoder/LOD/metadata pipeline, genuine usable asset and resource/frame tests."
+    },
+    {
+      "requirement": "M23",
+      "status": "open",
+      "reason": "NOAA normalization and representative source-qualified lidar fixture using shared loader."
+    },
+    {
+      "requirement": "M24",
+      "status": "open",
+      "reason": "USGS points versus elevation normalization, qualified genuine fixture and datum comparison."
+    },
+    {
+      "requirement": "M25",
+      "status": "open",
+      "reason": "Full exclusion tests and documented service profile; enabled qualification needs explicit project/access scope."
+    },
+    {
+      "requirement": "M26",
+      "status": "open",
+      "reason": "Separate explicit feature/exclusion profiles, qualified assets and hardware if enabling."
+    },
+    {
+      "requirement": "M27",
+      "status": "open",
+      "reason": "Ordered revisioned narratives, rights-aware media/annotation steps, native graphics/interaction qualification and optional Storymaps qualification."
+    },
+    {
+      "requirement": "M28",
+      "status": "open",
+      "reason": "Three genuine source-to-product acceptance walkthroughs plus all selected discovery/job flows."
+    },
+    {
+      "requirement": "M29",
+      "status": "open",
+      "reason": "Named assistive technology, native focus/shortcut/touch matrix and every non-drag alternative."
+    },
+    {
+      "requirement": "M30",
+      "status": "open",
+      "reason": "Complete underlying full matrix including genuine inputs, lifecycle and supported hosts."
+    },
+    {
+      "requirement": "M31",
+      "status": "open",
+      "reason": "Measured end-to-end UI/asset load, crash/restart and approved physical-host matrix."
+    },
+    {
+      "requirement": "M32",
+      "status": "open",
+      "reason": "Close prerequisite acceptance and approved portable/private release matrix."
     },
     {
       "requirement": "D1",

@@ -1,0 +1,112 @@
+{
+  "schema": "wls.local-qualification.v1",
+  "sourceRevision": "sha256:875d908f4c1004dfe8493e91060ae4d234bf8931fbffccbc5b5bbc662b28bcd9",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "checks": [
+    {
+      "check": "framemapper-build",
+      "command": [
+        "node",
+        "tools/build_framemapper_runtime.mjs"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.31538946100044996
+    },
+    {
+      "check": "spatial-build",
+      "command": [
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/.venv/bin/python",
+        "tools/build_spatial.py"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.2147068680023949
+    },
+    {
+      "check": "retrieval-build",
+      "command": [
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/.venv/bin/python",
+        "tools/build_retrieval.py"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.16481120199750876
+    },
+    {
+      "check": "map-build",
+      "command": [
+        "node",
+        "tools/build_map_workbench.mjs"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.26485206900179037
+    },
+    {
+      "check": "python",
+      "command": [
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 20.135614151997288
+    },
+    {
+      "check": "node",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 80.65447330400275
+    },
+    {
+      "check": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 1.4256340749998344
+    },
+    {
+      "check": "rust",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--workspace"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 6.247778295000899
+    },
+    {
+      "check": "native-build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-p",
+        "wls-dashboard",
+        "-p",
+        "wls-geospatial-worker"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 2.8320816609993926
+    }
+  ],
+  "scope": "CPU offline tests and build; no genuine-source, inference, hosted CI or physical GPU qualification"
+}

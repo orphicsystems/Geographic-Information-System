@@ -1,0 +1,55 @@
+✔ browser and native capabilities stay separate; drafts and saved views cannot admit evidence (95.542602ms)
+✔ draft revisions survive restart and corrupt history refuses without partial recovery (24.398591ms)
+✖ saved views reauthorize their own projection after restart before disclosing identifiers (18.26812ms)
+✔ atomic retrieval publication survives restart without ranking and reattests delivery (38.897025ms)
+✔ interrupted, missing, corrupted or changed publications never silently rerank (51.631731ms)
+✔ cache preserves signed zero, refuses mutation, and claims once across writers (5.862999ms)
+✔ index-bound retrieval honors exact generations, restart, missing publication and rights before ranking (64.847543ms)
+✖ retained-only reopen cannot create a ranking or claim when the saved result is absent (1.910247ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 838.536958
+
+✖ failing tests:
+
+test at tests/map-bff.test.mjs:65:1
+✖ saved views reauthorize their own projection after restart before disclosing identifiers (18.26812ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ab55aa0861cc/World-Logistics-Systems/tests/map-bff.test.mjs:74:127)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/retrieval-cache.test.mjs:67:1
+✖ retained-only reopen cannot create a ranking or claim when the saved result is absent (1.910247ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ab55aa0861cc/World-Logistics-Systems/tests/retrieval-cache.test.mjs:69:49)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

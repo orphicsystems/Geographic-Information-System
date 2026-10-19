@@ -1,6 +1,6 @@
 {
   "schema": "wls.local-qualification.v1",
-  "sourceRevision": "sha256:7ad9ba9e9622c4a26747dbd9fceba726d6ac59f8a21582150788475022c27206",
+  "sourceRevision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
   "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
   "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
   "checks": [
@@ -12,7 +12,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.31515646200205083
+      "elapsedSeconds": 0.36571389399978216
     },
     {
       "check": "spatial-build",
@@ -22,7 +22,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.21482565300175338
+      "elapsedSeconds": 0.21485686999949394
     },
     {
       "check": "retrieval-build",
@@ -32,7 +32,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.21468938299949514
+      "elapsedSeconds": 0.26659414900132106
     },
     {
       "check": "map-build",
@@ -42,7 +42,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.26478821500131744
+      "elapsedSeconds": 0.3156664570014982
     },
     {
       "check": "python",
@@ -55,7 +55,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 20.03330243399978
+      "elapsedSeconds": 20.29857511999944
     },
     {
       "check": "node",
@@ -65,7 +65,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 78.47478124599729
+      "elapsedSeconds": 80.47578596599851
     },
     {
       "check": "typecheck",
@@ -76,7 +76,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 1.6238471450014913
+      "elapsedSeconds": 1.4179380200002925
     },
     {
       "check": "rust",
@@ -89,7 +89,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 6.395310542000516
+      "elapsedSeconds": 2.524881760000426
     },
     {
       "check": "native-build",
@@ -105,7 +105,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 3.2864468039988424
+      "elapsedSeconds": 0.21461509299842874
     }
   ],
   "scope": "CPU offline tests and build; no genuine-source, inference, hosted CI or physical GPU qualification"

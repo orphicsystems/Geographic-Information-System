@@ -186,3 +186,33 @@ Rust-to-BFF test. Neither qualifies genuine products or full native graphics/AT.
 Saved typed-read narratives, full graph/charts/imagery/plugin workflows, broader
 model/index/temporal/spatial profiles, remaining source packs, actual adjudication,
 production security/storage/recovery and complete release acceptance remain active.
+
+## Full-order audit and saved-read continuation
+
+Start with `docs/order-audit.md` and `.json`, then each governing order. The audit
+accounts for 104 named tasks and 32 normative D1 sections; the M tasks now have an
+individual ledger in `docs/map-workbench/acceptance.json`. Do not collapse their
+remaining work into an aggregate badge or promote reference-file existence into
+qualification. Base reported statuses remain 3 pass / 42 partial / 3 not-run;
+24 follow-up passes are explicitly bounded CPU evidence; MapLibre remains open.
+
+The current implementation adds current-access-fenced browser saved views/private
+notes, a retained-only retrieval route, and native v2 exact text/typed bookmarks.
+Reopen and native background refresh/page delivery may not create a request claim,
+ranking or NCP occurrence if the original cached result is absent. Preserve exact
+attempt/snapshot/native packet identity, fresh access attestations, purpose checks,
+server-only argument references, private file permissions and old v1 compatibility.
+The reproduced post-persistence revocation race is fixed by the final read guard.
+Do not restore old session tokens, transient UI handles or obsolete search results.
+
+Continue independently buildable work, selecting the next unmet original acceptance
+criteria in dependency order: remaining source/attachment normalizers and qualified
+source/rights review workflows; native saved-read interaction qualification and
+ordered revisioned narratives; actual layer registry/style-reload/plugin lifecycle;
+full graph/chart/imagery/product workflows; broader temporal/spatial/model/index and
+production storage/authentication/recovery/distribution. Obtain independently
+available public source terms/evidence rather than treating all absent inputs as
+owner-only blockers. The actual 511 credential, missing industrial captures, licensed
+model/image/label bundle, independent genuine adjudications, runner and supported
+hardware/AT observations remain specific gates where their evidence is unavailable.
+The full scope is still active. No public release or external communication.

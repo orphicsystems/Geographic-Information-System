@@ -1,0 +1,327 @@
+{
+  "schema": "wls.map-acceptance.v1",
+  "scope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+  "releaseDecision": "no-go",
+  "tasks": [
+    {
+      "task": "M01",
+      "title": "Reconcile the nonempty baseline and programme schedule",
+      "status": "partial",
+      "observed": "Repository identity, private visibility and sequential lease checked.",
+      "nextAction": "External NET/four-Link programme completion is not retained here.",
+      "evidence": "tasks/continuation-state.json",
+      "dependencies": "approved implementation scope; T01; current task ledger; NET/four-Links scheduling constraint.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M02",
+      "title": "Receive and freeze all reference inputs",
+      "status": "partial",
+      "observed": "All eighteen GitHub reference revisions inventoried.",
+      "nextAction": "Complete source/API intake for selected additional plugins; reviewed metadata is not an archive.",
+      "evidence": "docs/map-workbench/github-review-pins.json",
+      "dependencies": "M01; user-supplied attachments or separately authorized source acquisition.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M03",
+      "title": "Qualify licenses and lock compatibility",
+      "status": "partial",
+      "observed": "Pinned locally bundled MapLibre 6.15 and three compatible controls; peer conflicts retained.",
+      "nextAction": "Full selected-export, asset and distribution license qualification.",
+      "evidence": "docs/map-workbench/runtime-selection.json",
+      "dependencies": "M02; T02/T05/T09.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M04",
+      "title": "Extend shared envelopes and identity contracts",
+      "status": "partial",
+      "observed": "Rust/TS/Python map event and retrieval wire profiles exist.",
+      "nextAction": "Complete all asset, session and geometry contract families and their migration vectors.",
+      "evidence": "contracts/map-workbench/state.ts",
+      "dependencies": "M01; T04/T05; F03\u2013F08. M02/M03 are required before any reference-code reuse, not before independent shared-contract design.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M05",
+      "title": "Define temporal selection and atomic view state",
+      "status": "partial",
+      "observed": "Atomic view generations, stale response refusal and camera transactions tested.",
+      "nextAction": "Effective interval, complete playback/cancellation and linked panels across all workflows.",
+      "evidence": "tests/map-contract.test.mjs",
+      "dependencies": "M04; T08/T13/T36; F09/F11/F21.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M06",
+      "title": "Define layer and annotation ownership",
+      "status": "partial",
+      "observed": "Layer intent reducer and persistent point draft revisions exist.",
+      "nextAction": "Bind actual plugin visibility/order/opacity to the single registry; full editing and rollback.",
+      "evidence": "contracts/map-workbench/state.ts",
+      "dependencies": "M05; T14/T17/T37/T40.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M07",
+      "title": "Specify spatial and asset contracts",
+      "status": "partial",
+      "observed": "Explicit frame refusals and bounded geometry/window profiles exist.",
+      "nextAction": "Opaque rights-aware raster/point-cloud/splat asset contracts and all frame cases.",
+      "evidence": "services/geospatial-worker/src/main.rs",
+      "dependencies": "M06; T25/T26/T28; F04/F17\u2013F20 where applicable.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M08",
+      "title": "Design and threat-model the browser boundary",
+      "status": "partial",
+      "observed": "Separate native/browser capabilities, Host/Origin/CSP and expiring local session tested.",
+      "nextAction": "Production principal/entitlements, full threat matrix and supported-host audit.",
+      "evidence": "tests/map-bff.test.mjs",
+      "dependencies": "M07; T12/T15/T39/T40.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M09",
+      "title": "Build the same-origin browser adapter",
+      "status": "partial",
+      "observed": "Loopback BFF mounts retained projection/read/packet and saved-view routes.",
+      "nextAction": "Full recovery, production authorization and genuine-source delivery matrix.",
+      "evidence": "services/map-browser-bff/server.mjs",
+      "dependencies": "Gate A; M08; authorized code changes.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M10",
+      "title": "Mount the first linked map slice",
+      "status": "partial",
+      "observed": "Map/results/evidence, temporal selection and native bridge integrated.",
+      "nextAction": "Complete three genuine linked product paths and all interaction variants.",
+      "evidence": "apps/map-workbench/app.ts",
+      "dependencies": "M09; T06\u2013T08; M04/M05.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M11",
+      "title": "Implement lifecycle and plugin adapter harness",
+      "status": "partial",
+      "observed": "Controls mount locally and pagehide removes the map.",
+      "nextAction": "Dedicated lifecycle harness: repeated attach/detach, style reload, pending requests and resource accounting.",
+      "evidence": "apps/map-workbench/app.ts",
+      "dependencies": "M10; qualified portions of MREF-11/MREF-17.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M12",
+      "title": "Select shared controls without overlapping shells",
+      "status": "partial",
+      "observed": "One existing structured shell; no imported rich HTML scripts.",
+      "nextAction": "Full selected-control keyboard/focus/escape and lifecycle matrix.",
+      "evidence": "apps/map-workbench/index.html",
+      "dependencies": "M11; MREF-01/MREF-03/MREF-05 source/license qualification.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M13",
+      "title": "Choose one primary layer user interface",
+      "status": "partial",
+      "observed": "Layer-control selected; competing layer-manager excluded.",
+      "nextAction": "Wire mounted control intents to authoritative layer registry; style reload/order/opacity persistence.",
+      "evidence": "docs/map-workbench/runtime-selection.json",
+      "dependencies": "M12; MREF-06/MREF-07.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M14",
+      "title": "Integrate availability-safe time controls",
+      "status": "partial",
+      "observed": "Availability cutoff input and time-slider with revision reload implemented.",
+      "nextAction": "Separate effective interval, bounded playback and full cancellation/gap/precision behavior.",
+      "evidence": "apps/map-workbench/app.ts",
+      "dependencies": "M13; MREF-16; M05.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M15",
+      "title": "Integrate explicit two-state comparison",
+      "status": "partial",
+      "observed": "Two pinned source projections have exact-support difference and swipe views.",
+      "nextAction": "Independent state/camera locks, imagery comparability/masks and complete resource teardown.",
+      "evidence": "apps/map-workbench/investigation.ts",
+      "dependencies": "M14; MREF-15; T31/T37.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M16",
+      "title": "Integrate revisioned geometry annotations",
+      "status": "partial",
+      "observed": "Draft point revisions survive restart and conflict/corruption refusal tests.",
+      "nextAction": "Edit/cancel/revert, bounded polygon/line geometry and complete history UI.",
+      "evidence": "tests/map-bff.test.mjs",
+      "dependencies": "M15; MREF-04; M06/M07.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M17",
+      "title": "Bind NCP jobs and retained results",
+      "status": "partial",
+      "observed": "Existing retained NCP paths and typed read packets expose immutable original identities.",
+      "nextAction": "Full authorized job status/progress/cancellation interface and race matrix; browser execution remains disabled.",
+      "evidence": "tests/retrieval-packet.test.mjs",
+      "dependencies": "Gate B; M16; T15/T17/T18; F10.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M18",
+      "title": "Reuse the bounded RustGIS/GeoLibre worker route",
+      "status": "partial",
+      "observed": "Existing bounded RustGIS/geometry worker and NCP routes retained.",
+      "nextAction": "Remaining feature/point-cloud/range operations and corresponding cancellation/backpressure evidence.",
+      "evidence": "services/geospatial-worker/src/main.rs",
+      "dependencies": "M17; existing RustGIS adapter inspection; T25/T26.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M19",
+      "title": "Build bounded asset delivery and retention boundaries",
+      "status": "partial",
+      "observed": "Issued read-artifact handles are session/view/current-access bound.",
+      "nextAction": "General media/raster/point range delivery, quotas/eviction and decompression policy.",
+      "evidence": "services/map-browser-bff/server.mjs",
+      "dependencies": "M18; T09\u2013T12/T18; M07.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M20",
+      "title": "Add Planetary Computer/STAC discovery and preview",
+      "status": "partial",
+      "observed": "Retained STAC metadata inspector exists; provider plugin disabled.",
+      "nextAction": "Qualified bounded provider discovery/preview and asset resolver; source rights required.",
+      "evidence": "docs/framemapper-runtime.md",
+      "dependencies": "M19; MREF-10; source rights/access qualification.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M21",
+      "title": "Join discovery to the existing evidence chain",
+      "status": "partial",
+      "observed": "Generic actual Intake/Ledger/NCP projection path exists.",
+      "nextAction": "Complete selected genuine STAC discovery-to-capture/admission/derivation flow.",
+      "evidence": "tests/persistent-pipeline.test.mjs",
+      "dependencies": "M20; actual T10/T11/T15 integration and authorization.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M22",
+      "title": "Qualify the base lidar path",
+      "status": "not-enabled",
+      "observed": "Lidar plugin excluded from activated runtime.",
+      "nextAction": "Bounded format/decoder/LOD/metadata pipeline, genuine usable asset and resource/frame tests.",
+      "evidence": "docs/map-workbench/runtime-selection.json",
+      "dependencies": "MREF-08; M07/M18/M19; M21 when source admission is exercised. Isolated bounded display tests may precede admission but cannot claim admitted evidence.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M23",
+      "title": "Add NOAA discovery as an adapter",
+      "status": "not-enabled",
+      "observed": "NOAA plugin excluded; missing original industrial captures remain explicit.",
+      "nextAction": "NOAA normalization and representative source-qualified lidar fixture using shared loader.",
+      "evidence": "docs/map-workbench/status.md",
+      "dependencies": "M22; MREF-09; NOAA source qualification.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M24",
+      "title": "Add USGS discovery as an adapter",
+      "status": "not-enabled",
+      "observed": "USGS plugin excluded.",
+      "nextAction": "USGS points versus elevation normalization, qualified genuine fixture and datum comparison.",
+      "evidence": "docs/map-workbench/status.md",
+      "dependencies": "M22; MREF-18; USGS source qualification. NOAA M23 is not a prerequisite for independent USGS qualification.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M25",
+      "title": "Specify and optionally qualify Earth Engine access",
+      "status": "not-enabled",
+      "observed": "Earth Engine disabled; no account, project or token access activated.",
+      "nextAction": "Full exclusion tests and documented service profile; enabled qualification needs explicit project/access scope.",
+      "evidence": "docs/map-workbench/runtime-selection.json",
+      "dependencies": "M17/M19; MREF-02; explicit service/project/authentication authorization if enabling. NOAA/USGS success is not a prerequisite.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M26",
+      "title": "Gate splat and street-view context",
+      "status": "not-enabled",
+      "observed": "Splat and street-view imports/providers disabled.",
+      "nextAction": "Separate explicit feature/exclusion profiles, qualified assets and hardware if enabling.",
+      "evidence": "docs/map-workbench/runtime-selection.json",
+      "dependencies": "M11/M19; MREF-12/MREF-14; approved assets/rights and hardware scope for enabling. Earth Engine success is not a prerequisite.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M27",
+      "title": "Build private narrative and saved investigations",
+      "status": "partial",
+      "observed": "Saved browser view, inert private note and pinned typed read now restore with current access and no ranking. Native v2 typed-read bookmarks preserve original request/attempt/snapshot under current host purpose.",
+      "nextAction": "Ordered revisioned narratives, rights-aware media/annotation steps, native graphics/interaction qualification and optional Storymaps qualification.",
+      "evidence": "tests/retrieval-packet.test.mjs",
+      "dependencies": "M16/M19; MREF-13 for the optional Storymaps adapter; T18/T37; M05/M06. Splat/street-view activation is not a prerequisite for saved investigations.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M28",
+      "title": "Complete three hands-on investigation flows",
+      "status": "partial",
+      "observed": "CPU browser walkthroughs cover three synthetic products, reads/packets and private save/restore.",
+      "nextAction": "Three genuine source-to-product acceptance walkthroughs plus all selected discovery/job flows.",
+      "evidence": "docs/qualification/continuation/browser-retrieval.json",
+      "dependencies": "M27; T22\u2013T24/T31/T35\u2013T37; F21/F22; enabled-feature gates. M22\u2013M26 may remain explicitly blocked/not-enabled when a core product does not depend on them; this cannot close their outstanding enablement tasks.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M29",
+      "title": "Qualify accessibility and host interaction",
+      "status": "partial",
+      "observed": "Structured tables, keyboard disclosure/input and reduced-motion CPU browser tested.",
+      "nextAction": "Named assistive technology, native focus/shortcut/touch matrix and every non-drag alternative.",
+      "evidence": "docs/qualification/closeout/browser-walkthrough.json",
+      "dependencies": "M28; T38; actual chosen host mode(s).",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M30",
+      "title": "Run contract, security and integration qualification",
+      "status": "partial",
+      "observed": "Local contract/security/native/read integration checks exist; source-bound reports retained.",
+      "nextAction": "Complete underlying full matrix including genuine inputs, lifecycle and supported hosts.",
+      "evidence": "docs/qualification/current/checks.json",
+      "dependencies": "M29; T42\u2013T44; F23; enabled feature/reference gates.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M31",
+      "title": "Measure bounded performance and recovery",
+      "status": "partial",
+      "observed": "Bounded kernel/resource and local recovery tests retained.",
+      "nextAction": "Measured end-to-end UI/asset load, crash/restart and approved physical-host matrix.",
+      "evidence": "docs/qualification/report.md",
+      "dependencies": "M30; T41/T45; authorized hardware/testing scope.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    },
+    {
+      "task": "M32",
+      "title": "Deliver private release and rollback handover",
+      "status": "partial",
+      "observed": "Private checkpoints, source package and rollback/NO-GO handovers retained.",
+      "nextAction": "Close prerequisite acceptance and approved portable/private release matrix.",
+      "evidence": "docs/qualification/continuation/report.md",
+      "dependencies": "M31; T43/T45\u2013T48; F24; unresolved-gate register.",
+      "governingOrder": "docs/map-workbench/work-order.md"
+    }
+  ]
+}

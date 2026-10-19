@@ -47,7 +47,7 @@ test('AssemblePacket binds native bytes, source revisions/locators, restart and 
  const missingPacket=await r.retrieval(JSON.stringify({...request,request_id:'request:no-packet',intent:{...request.intent,nodes:request.intent.nodes.slice(0,1)}}));assert.equal(missingPacket.outputs.length,0);
  const wrongOutput=await r.retrieval(JSON.stringify({...request,request_id:'request:wrong-output',output_kind:'structured_result'}));assert.equal(wrongOutput.outputs.length,0);
  const readRecipes=JSON.parse(await readFile('fixtures/synthetic/read-recipes.json','utf8'));
- web=createMapServer(r,{retrievalPurpose:purpose,readRecipes});await new Promise(resolve=>web.server.listen(0,'127.0.0.1',resolve));const origin='http://127.0.0.1:'+web.server.address().port;
+ web=createMapServer(r,{storageRoot:root+'/views',retrievalPurpose:purpose,readRecipes});await new Promise(resolve=>web.server.listen(0,'127.0.0.1',resolve));const origin='http://127.0.0.1:'+web.server.address().port;
  let headers={origin,'content-type':'application/json','x-wls-bootstrap':web.bootstrap};const post=(path,input)=>fetch(origin+path,{method:'POST',headers,body:JSON.stringify(input)}),get=path=>fetch(origin+path,{headers});
  const session=await(await post('/api/session',{client:'map-workbench'})).json();headers={origin,'content-type':'application/json','x-wls-session':session.sessionToken};
  assert.equal((await get('/api/projection?'+new URLSearchParams({product:'corridor',cutoff:request.temporal_scope.system_cutoff,limit:'100'}))).status,200);
@@ -56,10 +56,17 @@ test('AssemblePacket binds native bytes, source revisions/locators, restart and 
  const delivered=[];for(const ref of [browserResult.evidence_packet_adapter.native_packet_ref,browserResult.evidence_packet_adapter.mapping_manifest_ref,browserResult.evidence_packet_adapter.retrieval_sidecar_ref]){const response=await get('/api/retrieval-artifact?'+new URLSearchParams({ref}));assert.equal(response.status,200);delivered.push(await response.json());}
  const displayed=readDetails(browserResult,...delivered);assert.ok(displayed.records.some(r=>r.id==='fixture:raw:yes'&&r.included));assert.ok(displayed.records.some(r=>r.id==='fixture:raw:no'&&!r.included));assert.ok(displayed.records.find(r=>r.id==='fixture:rows:yes').anchors.length);assert.equal(calls,2);
  const browserRetry=await(await post('/api/retrieval',browserInput)).json();assert.equal(browserRetry.attempt_id,browserResult.attempt_id);assert.notEqual(browserRetry.current_access_attestation_ref,browserResult.current_access_attestation_ref);assert.equal(calls,2);assert.equal((await ledger.list()).length,count,'Browser plans/packet inspection create neither admission nor NCP occurrence');
+ const viewState=await (await get('/api/state')).json();
+ assert.equal((await post('/api/saved-view',{projectionId:viewState.state.projectionId,narrative:{title:'Private retained comparison',note:'Authored interpretation, no independent source qualification.'},readRequestId:browserInput.requestId})).status,200);
+ const disk=JSON.parse(await readFile(root+'/views/saved-view.json','utf8'));assert.equal(disk.read.request.request_id,browserInput.requestId);assert.equal(disk.state.session,undefined);assert.equal(disk.state.seen,undefined);
+ const reopening=await post('/api/saved-view/restore',{});assert.equal(reopening.status,200);const reopened=await reopening.json();assert.equal(reopened.result.attempt_id,browserResult.attempt_id);assert.equal(reopened.saved.read.request,undefined,'Server-side argument references are not copied into saved-view DTOs');assert.notEqual(reopened.result.current_access_attestation_ref,browserResult.current_access_attestation_ref);assert.equal(calls,2);
+ const restartedRead=await reader().reopenRetrieval(JSON.stringify(disk.read.request));assert.equal(restartedRead.attempt_id,browserResult.attempt_id);assert.equal(calls,2);
+ assert.equal((await ledger.list()).length,count,'Save and restore create no canonical or execution records');
  const realNow=Date.now;try{Date.now=()=>Date.parse('2026-10-20T00:00:01Z');await assert.rejects(r.authorizeDelivery(result),/Current access/);await assert.rejects(r.retrievalArtifact(adapter.native_packet_ref),/Current access/);}finally{Date.now=realNow;}
  await doc('fixture:revoke','wls:rights-revocation',{qualificationRef:'fixture:rights:yes',reason:'Technical revocation'});
  await assert.rejects(r.authorizeDelivery(result),/Current access/);await assert.rejects(r.retrievalArtifact(adapter.native_packet_ref),/Current access/);await assert.rejects(restarted.retrievalArtifact(saved.evidence_packet_adapter.retrieval_sidecar_ref),/Current access/);
- assert.equal((await get('/api/retrieval-artifact?'+new URLSearchParams({ref:browserResult.evidence_packet_adapter.mapping_manifest_ref}))).status,403,'Browser packet mappings are current-access fenced');
+ assert.equal((await get('/api/saved-view')).status,403,'Saved note and read references are current-access fenced');
+ assert.equal((await post('/api/saved-view/restore',{})).status,403,'Revocation cannot be bypassed by reopening without a current projection');
  }finally{if(web)await new Promise(r=>web.server.close(r));await ledger.close();await rm(root,{recursive:true,force:true});}
 });
 

@@ -13,7 +13,7 @@ let sessionToken='',state:any,projection:any,previous:any,map:maplibregl.Map|und
 const status=(text:string)=>el('status').textContent=text;
 async function api(path:string,body?:unknown,timeout=4000){
  const response=await fetch(path,{method:body?'POST':'GET',headers:{'x-wls-session':sessionToken,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:jsonWire(body)}:{}),signal:AbortSignal.timeout(timeout)});
- const value=await response.json();if(['access-revoked','session-expired-or-absent'].includes(value.code)){projection=null;previous=null;retrievalEnabled=false;void loadReadRecipes(requestGeneration,null);(el('retrieve') as HTMLButtonElement).disabled=true;clearEvidencePage();renderRows();if(state)state={...state,selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','retrieval-details','read-status','analysis'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');return value;
+ const value=await response.json();if(['access-revoked','session-expired-or-absent'].includes(value.code)){projection=null;previous=null;retrievalEnabled=false;(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';void loadReadRecipes(requestGeneration,null);(el('retrieve') as HTMLButtonElement).disabled=true;clearEvidencePage();renderRows();if(state)state={...state,selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','retrieval-details','read-status','analysis'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');return value;
 }
 function enqueue<T>(operation:()=>Promise<T>){const work=eventTail.then(operation);eventTail=work.catch(()=>{});return work;}
 async function eventNow(action:string,payload:unknown){const response=await api('/api/event',{schema:'wls.map-event.v1',requestId:crypto.randomUUID(),session:state.session,generation:state.generation+1,capability:'view',origin:'web',action,payload});state=response.state;return state;}
@@ -66,7 +66,7 @@ async function load(){
   await eventNow('set-cutoff',{cutoff,mode:'system-available-as-of'});
   const value=await api('/api/projection?'+new URLSearchParams({product,cutoff,limit:'100'}));if(generation!==requestGeneration)return;
   if(value.projection.nextCursor)throw Error('Projection exceeds this workbench page; use a narrower retained view.');
-  previous=projection;projection=value.projection;state=value.state;findingsContext=null;
+  previous=projection;projection=value.projection;state=value.state;findingsContext=null;(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';
   el('retrieval-result').replaceChildren();el('retrieval-details').replaceChildren();clearEvidencePage();void loadReadRecipes(generation,projection);
   el('mode').textContent=projection.dataMode==='recorded'?'RECORDED · DOCUMENT ADMISSION · PARTIAL COVERAGE':'SYNTHETIC · NO CANONICAL ADMISSION';
   el('coverage').textContent=projection.coverage?.reason??'Synthetic fixture coverage; no operational completeness claim.';
@@ -100,7 +100,7 @@ function startMap(){
  }catch(e){status('Map unavailable · structured results remain available.');}
 }
 el('refresh').onclick=()=>void load();el('search').oninput=renderRows;
-let readAttempt:{binding:string,text:string,id:string}|null=null;
+let readAttempt:{binding:string,text:string,id:string}|null=null,completedReadId:string|null=null;
 let readRecipes:any[]=[],retrievalEnabled=false;
 async function loadReadRecipes(generation:number,binding:any){
  const select=el('read-recipe') as HTMLSelectElement;select.replaceChildren();const text=document.createElement('option');text.value='';text.textContent='Text search';select.append(text);readRecipes=[];(el('evidence-query') as HTMLInputElement).disabled=!retrievalEnabled;el('recipe-scope').textContent='Host request templates are not permission or evidence. Every read resolves its exact Ledger arguments.';
@@ -109,7 +109,7 @@ async function loadReadRecipes(generation:number,binding:any){
  catch{if(generation===requestGeneration&&projection===binding)el('recipe-scope').textContent='Host read templates unavailable; text search remains a separate explicit read.';}
 }
 let nextEvidenceToken:string|null=null,evidenceGeneration=0;
-function clearEvidencePage(){nextEvidenceToken=null;evidenceGeneration++;(el('retrieval-next') as HTMLButtonElement).disabled=true;}
+function clearEvidencePage(){completedReadId=null;nextEvidenceToken=null;evidenceGeneration++;(el('retrieval-next') as HTMLButtonElement).disabled=true;}
 async function searchEvidence(continuationToken?:string){
  const binding=projection,generation=requestGeneration,text=(el('evidence-query') as HTMLInputElement).value,recipeId=(el('read-recipe') as HTMLSelectElement).value;
  if(!binding?.admissionRef||!recipeId&&!text.trim())return;
@@ -118,22 +118,42 @@ async function searchEvidence(continuationToken?:string){
  clearEvidencePage();const evidenceAttempt=evidenceGeneration;
  try{el('retrieval-details').replaceChildren();el('read-status').textContent='Reading the pinned eligible scope…';el('retrieval-result').textContent='Reading the pinned eligible scope…';const result=await api('/api/retrieval',{requestId:readAttempt.id,...selection,...(continuationToken?{continuationToken}:{})},12000);
   if(generation!==requestGeneration||projection!==binding||evidenceAttempt!==evidenceGeneration)return;
-  const reference=result.outputs?.[0]?.ref;let candidates:any=null;if(reference)candidates=await api('/api/retrieval-artifact?'+new URLSearchParams({ref:reference}));
+  await showRead(result,binding,generation,evidenceAttempt,recipeId?readRecipes.find(r=>r.id===recipeId)?.label??recipeId:text);
+ }catch{if(generation===requestGeneration&&projection===binding&&evidenceAttempt===evidenceGeneration){el('retrieval-details').replaceChildren();el('read-status').textContent='Pinned retrieval unavailable. No replacement scope or analytical execution was requested.';el('retrieval-result').textContent='Pinned retrieval unavailable.';}}
+}
+async function showRead(result:any,binding:any,generation:number,evidenceAttempt:number,label:string){
+ const reference=result.outputs?.[0]?.ref;let candidates:any=null;if(reference)candidates=await api('/api/retrieval-artifact?'+new URLSearchParams({ref:reference}));
   let mapping:any=null,sidecar:any=null;if(result.evidence_packet_adapter){mapping=await api('/api/retrieval-artifact?'+new URLSearchParams({ref:result.evidence_packet_adapter.mapping_manifest_ref}));sidecar=await api('/api/retrieval-artifact?'+new URLSearchParams({ref:result.evidence_packet_adapter.retrieval_sidecar_ref}));}
   if(generation!==requestGeneration||projection!==binding||evidenceAttempt!==evidenceGeneration)return;
   const detail=readDetails(result,candidates,mapping,sidecar);renderReadDetails(el('retrieval-details'),detail);
   el('read-status').textContent='Operation: '+result.operation_status+' · answer: '+result.answer_disposition+' · coverage: '+result.coverage.state+' · cutoff: '+binding.cutoff;
-  el('retrieval-result').textContent=JSON.stringify({query:recipeId?readRecipes.find(r=>r.id===recipeId)?.label??recipeId:text,cutoff:binding.cutoff,status:result.operation_status,answer:result.answer_disposition,coverage:result.coverage,semanticSnapshot:result.semantic_snapshot_ref,attempt:result.attempt_id,page:result.page,candidates:detail.records.map((r:any)=>({id:r.id,revision:r.revision,...(r.disposition?{included:r.included,disposition:r.disposition}:{})})),packetDigest:detail.packet,limitations:result.limitations},null,2);
-  nextEvidenceToken=result.page?.next_token??null;(el('retrieval-next') as HTMLButtonElement).disabled=!nextEvidenceToken;
- }catch{if(generation===requestGeneration&&projection===binding&&evidenceAttempt===evidenceGeneration){el('retrieval-details').replaceChildren();el('read-status').textContent='Pinned retrieval unavailable. No replacement scope or analytical execution was requested.';el('retrieval-result').textContent='Pinned retrieval unavailable.';}}
+  el('retrieval-result').textContent=JSON.stringify({query:label,cutoff:binding.cutoff,status:result.operation_status,answer:result.answer_disposition,coverage:result.coverage,semanticSnapshot:result.semantic_snapshot_ref,attempt:result.attempt_id,page:result.page,candidates:detail.records.map((r:any)=>({id:r.id,revision:r.revision,...(r.disposition?{included:r.included,disposition:r.disposition}:{})})),packetDigest:detail.packet,limitations:result.limitations},null,2);
+  completedReadId=result.outputs?.length?result.request_id:null;nextEvidenceToken=result.page?.next_token??null;(el('retrieval-next') as HTMLButtonElement).disabled=!nextEvidenceToken;
 }
 el('retrieve').onclick=()=>void searchEvidence();
 el('retrieval-next').onclick=()=>{if(nextEvidenceToken)void searchEvidence(nextEvidenceToken);};
-function changedRead(){clearEvidencePage();el('retrieval-result').replaceChildren();el('retrieval-details').replaceChildren();el('read-status').textContent='Read selection changed; run the selected read explicitly.';}
+function changedRead(){clearEvidencePage();(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';el('retrieval-result').replaceChildren();el('retrieval-details').replaceChildren();el('read-status').textContent='Read selection changed; run the selected read explicitly.';}
 el('evidence-query').oninput=changedRead;
 el('read-recipe').onchange=()=>{changedRead();const r=readRecipes.find(r=>r.id===(el('read-recipe') as HTMLSelectElement).value);(el('evidence-query') as HTMLInputElement).disabled=!!r||!retrievalEnabled;el('recipe-scope').textContent=r?'Read plan: '+r.stages.join(' → ')+'. Ledger checks the server-side argument references on this explicit read. No preparation or replay.':'Text search over this pinned product and cutoff.';};
-el('save').onclick=async()=>{try{await api('/api/saved-view',{projectionId:projection.id});status('Saved pinned investigation and selection.');}catch(e){status(String(e));}};
-el('restore').onclick=async()=>{try{const saved=await api('/api/saved-view');(el('cutoff') as HTMLInputElement).value=saved.state.cutoff;(el('product') as HTMLSelectElement).value=saved.state.product;await load();if(projection.id!==saved.state.projectionId)throw Error('Saved projection is unavailable; evidence references changed.');if(saved.state.selectedId)await select(saved.state.selectedId);if(saved.state.camera){await event('camera',saved.state.camera);syncCamera();}status('Restored pinned investigation.');}catch(e){status(String(e));}};
+el('save').onclick=()=>void enqueue(async()=>{try{
+ if(!projection)throw Error('No pinned investigation');
+ await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId});status('Saved pinned investigation, private note and retained read references.');
+}catch(e){status(String(e));}});
+el('restore').onclick=()=>void enqueue(async()=>{const generation=++requestGeneration;try{
+ const value=await api('/api/saved-view/restore',{},12000);if(generation!==requestGeneration)return;
+ previous=projection;projection=value.projection;state=value.state;findingsContext=null;clearEvidencePage();
+ (el('cutoff') as HTMLInputElement).value=state.cutoff;(el('product') as HTMLSelectElement).value=state.product;
+ (el('investigation-title') as HTMLInputElement).value=value.saved.narrative.title;(el('investigation-note') as HTMLTextAreaElement).value=value.saved.narrative.note;
+ el('retrieval-result').replaceChildren();el('retrieval-details').replaceChildren();
+ el('mode').textContent=projection.dataMode==='recorded'?'RECORDED · DOCUMENT ADMISSION · PARTIAL COVERAGE':'SYNTHETIC · NO CANONICAL ADMISSION';el('coverage').textContent=projection.coverage?.reason??'Synthetic fixture coverage; no operational completeness claim.';
+ renderRows();inspect(state.selectedId);syncMap();syncCamera();await loadReadRecipes(generation,projection);void loadFindings(generation);void loadAnalysis(generation,projection);
+ if(value.result&&value.saved.read){const selection=value.saved.read.selection;readAttempt={binding:projection.id,text:JSON.stringify(selection),id:value.result.request_id};
+  (el('evidence-query') as HTMLInputElement).value=selection.text??'';
+  if(selection.recipeId){const select=el('read-recipe') as HTMLSelectElement;if(!readRecipes.some(r=>r.id===selection.recipeId)){const option=document.createElement('option');option.value=selection.recipeId;option.textContent='Retained template (not currently configured)';select.append(option);}select.value=selection.recipeId;(el('evidence-query') as HTMLInputElement).disabled=true;}
+  await showRead(value.result,projection,generation,evidenceGeneration,selection.recipeId??selection.text);
+ }else {readAttempt=null;el('read-status').textContent='No retained read was saved.';}
+ status('Restored the pinned investigation. Retained reads reopened without ranking or analytical replay.');
+}catch(e){status('Saved investigation unavailable · '+String(e));}});
 el('compare').onclick=()=>{if(!previous){status('Load another revision before comparison.');return;}try{el('comparison').textContent=JSON.stringify(compareProjections(previous,projection),null,2);if(map){if(swipe){map.removeControl(swipe);swipe=undefined;}else{swipe=new SwipeControl({leftLayers:['previous'],rightLayers:['records'],showPanel:false,basemapLayerIds:['background']});map.addControl(swipe);}}}catch(e){status(String(e));}};
 el('annotate').onclick=async()=>{try{if(!map)throw Error('Map center unavailable');const c=map.getCenter();const result=await api('/api/annotation',{id:'draft:'+crypto.randomUUID(),parentRevision:null,author:'local-session-user',reason:(el('reason') as HTMLInputElement).value,geometry:{type:'Point',coordinates:[c.lng,c.lat]},frame:'EPSG:4326/lon-lat',evidenceRefs:state.selectedId?[state.selectedId]:[],status:'draft'});status('Saved draft annotation '+result.id+' · no source evidence changed.');}catch(e){status(String(e));}};
 async function start(){

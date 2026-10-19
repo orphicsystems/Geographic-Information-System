@@ -1,0 +1,15 @@
+{
+  "schema": "wls.browser-walkthrough.v1",
+  "scope": "Synthetic three-product UI and exact-source inspection only; no genuine-source, hardware GPU or assistive-technology qualification",
+  "checks": [],
+  "screenshots": [],
+  "renderer": "Chromium headless / SwiftShader CPU",
+  "externalRequests": [],
+  "consoleErrors": [],
+  "browser": "151.0.7922.34",
+  "binarySha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+  "httpFailures": [],
+  "status": "fail",
+  "failure": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#status').filter({ hasText: 'Restored pinned investigation.' }) to be visible\u001b[22m\n",
+  "observedStatus": "Restored the pinned investigation. Retained reads reopened without ranking or analytical replay."
+}

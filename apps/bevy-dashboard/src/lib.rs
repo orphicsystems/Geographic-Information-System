@@ -15,3 +15,5 @@ pub mod product_details;
 pub mod retrieval_wire;
 pub mod retrieval_view;
 pub mod read_recipes;
+
+pub mod saved_read;

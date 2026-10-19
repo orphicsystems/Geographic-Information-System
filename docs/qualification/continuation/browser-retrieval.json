@@ -19,6 +19,13 @@
       "externalDelivery": false
     },
     {
+      "name": "private-note-and-typed-packet-restore-without-ranking",
+      "status": "pass",
+      "sameAttempt": true,
+      "samePacket": true,
+      "scriptTextInert": true
+    },
+    {
       "name": "product-change-clears-recipe-selection-and-restores-text-input",
       "status": "pass"
     },

@@ -23,6 +23,8 @@ pub struct SavedView {
     pub cutoff: String,
     pub product: String,
     pub selected_id: Option<String>,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub read:Option<crate::saved_read::SavedRead>,
 }
 #[derive(Resource, Default)]
 pub struct Investigation {
@@ -86,11 +88,12 @@ impl Investigation {
             cutoff: text(p, "cutoff").into(),
             product: p["parameters"][0]["value"].as_str().unwrap_or("").into(),
             selected_id: self.selected_id.clone(),
+            read:None,
         })
     }
     pub fn restore(&mut self, saved: SavedView) -> Result<(), String> {
         let current = self.saved()?;
-        if saved.schema != "wls.view.v1"
+        if !matches!(saved.schema.as_str(),"wls.view.v1"|"wls.view.v2")
             || saved.projection_id != current.projection_id
             || saved.release_ref != current.release_ref
             || saved.cutoff != current.cutoff
@@ -209,11 +212,11 @@ fn retrieval_artifact(reference:&str)->Result<Value,String>{
  let artifact=fetch_read(&format!("/v1/retrieval-artifact?id={encoded}"))?;
  if artifact["schema"]!="wls.retrieval-artifact.v1"||artifact["id"]!=reference||artifact["content_digest"].as_str()!=Some(codec::digest(&artifact["value"])?.as_str()){return Err("retrieval_candidate_binding".into());}Ok(artifact)
 }
-pub(crate) fn fetch_retrieval(payload:&Value)->Result<Value,String>{
+pub(crate) fn fetch_retrieval(payload:&Value,retained_only:bool)->Result<Value,String>{
     crate::retrieval_wire::validate(payload).map_err(str::to_owned)?;
     let body=serde_json::to_vec(payload).map_err(|_|"retrieval_request_json")?;
     if body.len()>16384{return Err("retrieval_request_budget".into());}
-    let result=http_read("/v1/retrieval",Some(&body),Duration::from_secs(12))?;
+    let result=http_read(if retained_only{"/v1/retrieval/reopen"}else{"/v1/retrieval"},Some(&body),Duration::from_secs(12))?;
     crate::retrieval_wire::validate(&result).map_err(str::to_owned)?;
     let candidate=if let Some(reference)=result["outputs"][0]["ref"].as_str(){
         retrieval_artifact(reference)?

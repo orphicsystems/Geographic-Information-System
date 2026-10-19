@@ -48,3 +48,23 @@ candidate table and visible partial/unavailable status. Native work remains on i
 bounded background channel. Native graphics, full assistive technology, large-load
 performance, saved typed-read narratives, general plan editing, genuine products
 and production roles remain unqualified/open.
+
+## Retained-only restoration
+
+POST `/v1/retrieval/reopen` accepts the existing closed request and can only reopen
+its retained result. It never claims a missing request or invokes the ranking
+kernel. Current scope/closure/index/access checks and a fresh delivery attestation
+still apply. Native automatic refresh and next-page requests use this route.
+
+The browser's `wls.map-saved-view.v2` stores only semantic view fields, inert private
+notes and the exact original successful read request/attempt/snapshot. The request
+stays server-side. A restore uses the retained-only route, then issues fresh local
+handles. Missing results, changed source closure, purpose mismatch, revoked rights
+and mismatched attempt/snapshot refuse. Older v1 saved views are validated and
+migrated without their transient session/receipt history. Current projection and
+retained-read guards also cover subsequent polling. A saved note is authored
+interpretation, not evidence or a permission grant. Native wls.view.v2 bookmarks now retain the exact request, selection, original
+attempt and semantic snapshot. Restore waits for the pinned projection and checks
+current host purpose before reopening; missing results never rerank. Old v1 views
+remain readable. Ordered revisioned narratives and native graphics/AT qualification
+remain open.

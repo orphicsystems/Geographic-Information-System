@@ -3,6 +3,7 @@ import json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'python'))
 from wls.private_package import source_files
+from audit_orders import audit
 def read(name):
     p=ROOT/name
     return json.loads(p.read_text()) if p.is_file() else None
@@ -19,7 +20,10 @@ def reconcile():
     for t in fs:gate(t['task'],t['status']=='pass',t.get('observed','No completed acceptance evidence.'))
     # Current code/test evidence cannot stand in for adjudicated source/model,
     # assistive-technology, physical-host or production acceptance records.
-    gate('M01-M32',False,'Complete individual MapLibre acceptance remains open; see docs/map-workbench/status.md and its governing order.')
+    order_audit=audit(ROOT)
+    gate('complete-order-inventory',not order_audit['inventoryIssues'],'All 104 named tasks and normative D1 sections are retained; reference existence is not acceptance.')
+    for t in order_audit['tasks']:
+        if t['task'].startswith('M'):gate(t['task'],t['reportedStatus']=='pass',t['nextAction'])
     gate('D1',False,'Eleven bounded tags include native packet mapping, role-qualified validity and retained chronological paths. Offline grouped scoring does not provide genuine adjudications or baseline receipts. General temporal/spatial/model/index, production roles, frontend workflows and the actual 120-question benchmark remain open.')
     for product in ['materials','corridor','procurement']:
         gate('genuine-'+product,False,'No accepted genuine product dossier and named decision evaluation is retained for this criterion; technical fixtures do not qualify it.')

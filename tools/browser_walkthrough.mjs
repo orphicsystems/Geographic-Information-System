@@ -33,7 +33,7 @@ try{
   if((await page.locator('#support pre').first().innerText()).length===0)throw Error('SOURCE_SUPPORT_EMPTY');
   await page.getByRole('button',{name:'Save investigation',exact:true}).click();
   await page.getByRole('button',{name:'Restore investigation',exact:true}).click();
-  await page.locator('#status').filter({hasText:'Restored pinned investigation.'}).waitFor();
+  await page.locator('#status').filter({hasText:'Restored the pinned investigation.'}).waitFor();
   const screenshot=out+'/browser-'+product+'.png';await page.screenshot({path:screenshot,fullPage:true});receipt.screenshots.push(screenshot);
   receipt.checks.push({product,status:'pass',rows:await page.locator('#rows tr').count(),sourceInspection:'pass',saveRestore:'pass'});
  }

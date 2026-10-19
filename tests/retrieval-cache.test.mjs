@@ -63,3 +63,14 @@ test('index-bound retrieval honors exact generations, restart, missing publicati
   h.deny();const denied=await h.fresh().retrieval(JSON.stringify(exact));assert.equal(denied.operation_status,'refused');assert.equal(h.calls(),2);
  }finally{await rm(root,{recursive:true,force:true});}
 });
+
+test('retained-only reopen cannot create a ranking or claim when the saved result is absent',async()=>{
+ const root=await mkdtemp('/tmp/wls-reopen-only-');try{
+  const h=harness(root),reader=h.fresh();assert.equal(typeof reader.reopenRetrieval,'function');
+  const missing=await reader.reopenRetrieval(JSON.stringify(request));assert.equal(missing.operation_status,'unavailable');assert.equal(h.calls(),0);assert.deepEqual(await readdir(root),[]);
+  const fresh=h.fresh(),original=await fresh.retrieval(JSON.stringify(request));assert.equal(original.operation_status,'complete');assert.equal(h.calls(),1);
+  const restored=await h.fresh().reopenRetrieval(JSON.stringify(request));assert.equal(restored.attempt_id,original.attempt_id);assert.equal(h.calls(),1);
+  const conflict=await h.fresh().reopenRetrieval(JSON.stringify({...request,intent:{type:'text',text:'different'}}));assert.equal(conflict.operation_status,'refused');assert.equal(h.calls(),1);
+  h.deny();const denied=await h.fresh().reopenRetrieval(JSON.stringify(request));assert.equal(denied.operation_status,'refused');assert.equal(h.calls(),1);
+ }finally{await rm(root,{recursive:true,force:true});}
+});

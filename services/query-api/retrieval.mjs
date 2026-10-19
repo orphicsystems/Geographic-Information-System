@@ -60,7 +60,8 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
   guards.set(fresh,guard);await check(guard);readResult(JSON.stringify(fresh));return fresh;
  }
  const service={
-  async retrieval(raw,{signal}={}){
+  async reopenRetrieval(raw,{signal}={}){return service.retrieval(raw,{signal,retainedOnly:true});},
+  async retrieval(raw,{signal,retainedOnly=false}={}){
    const started=performance.now(),parsed=readRequest(raw),{page_request,...r}=parsed,token=page_request?.continuation_token,requestDigest=digest(r),previous=requests.get(r.request_id);
    if(token!==undefined&&r.budget_profile_ref!==PAGED_PROFILE)throw new QueryError('stale','Paging is unavailable for this budget profile');
    if(previous){if(previous.digest!==requestDigest)throw new QueryError('malformed','Request ID conflicts with prior parameters');return delivery(await previous.promise,previous,r,requestDigest,token);}
@@ -78,6 +79,7 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
      if(cache){
       let saved=await cache.lookup(cacheKey);
       if(token!==undefined&&!saved)throw Error('retained-page-unavailable');
+      if(retainedOnly&&!saved)throw Error('retained-result-unavailable');
       if(!saved&&!await cache.claim(cacheKey,requestDigest))saved=await cache.lookup(cacheKey);
       if(saved){
        if(saved.claim.requestDigest!==requestDigest)throw new QueryError('malformed','Request ID conflicts with retained parameters');
@@ -103,6 +105,7 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
        readResult(JSON.stringify(base));return base;
       }
      }
+     if(retainedOnly)throw Error('retained-result-unavailable');
      frozen=await freeze(r,{signal,deadline:started+10000});
      const ontology=frozen.records.find(x=>x.record.id===ontologyRef),roles=frozen.records.find(x=>x.record.id===roleRegistryRef);
      if(ontology?.kind!=='wls:retrieval-ontology'||roles?.kind!=='wls:dependency-role-registry'||roles.value?.schema!=='wls.dependency-role-registry.v1'||JSON.stringify(Object.keys(roles.value.roles).sort())!==JSON.stringify(['derived-from','execution-input','extracted-from','model-input']))throw Error('registry-unavailable');

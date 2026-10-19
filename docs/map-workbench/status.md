@@ -107,3 +107,16 @@ packet test is separate from these synthetic UI doubles. No analysis/preparation
 replay, source collection or sending capability is exposed. M28–M32 genuine product,
 native/AT/performance, saved narrative and complete lifecycle requirements remain
 open; the read-recipe controls do not accept the MapLibre order.
+
+## Full-order audit and private saved-view continuation
+
+`acceptance.json` now has an individual entry for every M01–M32 requirement.
+The grouped historical tables above are not the current per-task ledger. The
+complete original task/section inventory is `../order-audit.md`.
+
+Saved browser views now reauthorize their own original projection after restart;
+private authored notes and exact text/typed read references restore without ranking
+or analytical replay. Session IDs/history and old capabilities are not restored.
+CPU browser and actual Ledger/NCP/BFF checks are separate scopes. This is partial
+M27 engineering: ordered narrative revisions, native graphics/interaction qualification, rights-aware
+media and optional Storymaps remain open, as do genuine products and release.

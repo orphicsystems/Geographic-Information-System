@@ -77,12 +77,12 @@ fn poll(bridge: Res<Bridge>, mut state: ResMut<Investigation>) {
 }
 fn poll_retrieval(mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>,mut view:ResMut<Investigation>){retrieval.poll(&mut view);}
 fn poll_findings(mut bridge:ResMut<wls_dashboard::findings::FindingsBridge>,mut findings:ResMut<wls_dashboard::findings::FindingsState>,mut view:ResMut<Investigation>){bridge.poll(&mut view,&mut findings);}
-fn poll_saved(store:Res<wls_dashboard::saved_views::SavedViews>,bridge:Res<Bridge>,mut state:ResMut<Investigation>,mut controls:ResMut<Controls>){
+fn poll_saved(store:Res<wls_dashboard::saved_views::SavedViews>,bridge:Res<Bridge>,mut state:ResMut<Investigation>,mut controls:ResMut<Controls>,mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>){
     if let Some(response)=store.poll(){match response{
-        Ok(Some(view))=>{controls.product=view.product.clone();controls.explicit_cutoff=view.cutoff.clone();controls.saved=Some(view.clone());controls.pending_restore=true;bridge.request(&mut state,&view.product,&view.cutoff);},
+        Ok(Some(view))=>{retrieval.selection_changed();retrieval.query.clear();retrieval.selected_recipe=None;controls.product=view.product.clone();controls.explicit_cutoff=view.cutoff.clone();controls.saved=Some(view.clone());controls.pending_restore=true;bridge.request(&mut state,&view.product,&view.cutoff);},
         Ok(None)=>{},Err(error)=>state.error=Some(error)
     }}
-    if controls.pending_restore&&!state.loading{controls.pending_restore=false;if let Some(view)=controls.saved.clone(){if let Err(error)=state.restore(view){state.error=Some(error);}}}
+    if controls.pending_restore&&!state.loading{controls.pending_restore=false;if let Some(view)=controls.saved.clone(){let saved_read=view.read.clone();match state.restore(view){Err(error)=>state.error=Some(error),Ok(())=>if let Some(read)=saved_read{if let Err(error)=retrieval.restore_saved(read,&state){state.error=Some(error);}}}}}
 }
 fn poll_map(
     link: Res<wls_dashboard::map_bridge::MapBridge>,
@@ -241,7 +241,7 @@ fn ui(
 ) -> Result {
     let ctx = contexts.ctx_mut()?;
     egui::TopBottomPanel::top("persistent_investigation").show(ctx,|ui|{ui.horizontal(|ui|{
-        if ui.button("Save investigation to file").clicked(){match state.saved(){Ok(view)=>{if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Save(view)){state.error=Some(error);}},Err(error)=>state.error=Some(error)}}
+        if ui.button("Save investigation to file").clicked(){match state.saved().and_then(|mut view|{view.read=retrieval.saved_read(&state)?;if view.read.is_some(){view.schema="wls.view.v2".into();}Ok(view)}){Ok(view)=>{if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Save(view)){state.error=Some(error);}},Err(error)=>state.error=Some(error)}}
         if ui.button("Open saved investigation").clicked(){if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Load){state.error=Some(error);}}
         ui.small("Saved references reopen through the retained projection service; no analysis rerun.");ui.small(format!("Map link: {}",controls.map_status));
     });});

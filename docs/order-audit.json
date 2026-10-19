@@ -1,0 +1,1505 @@
+{
+  "schema": "wls.full-order-audit.v1",
+  "governingOrders": [
+    {
+      "family": "T",
+      "path": "docs/work-order.md",
+      "sha256": "43d389d7d63385c0fb352e78ffb62e93317b6eb53b1c2cbfb6d0e86bbbb08a52"
+    },
+    {
+      "family": "F",
+      "path": "docs/followup/work-order.md",
+      "sha256": "dbc8e4b899941cb94f250ad91ab6f0274e42169ba0f0d88ca12c178783a89eb6"
+    },
+    {
+      "family": "M",
+      "path": "docs/map-workbench/work-order.md",
+      "sha256": "0d184c6b44e9a29531347dd55e9aa88c887676a3a20c0415b5c2e10451489945"
+    },
+    {
+      "family": "D1",
+      "path": "docs/data-system/design-inputs/WLS-Data-System-Design-D1.md",
+      "sha256": "937f61609522de4fed8303598f982451085369640f385de78d08fc3d43724766"
+    }
+  ],
+  "tasks": [
+    {
+      "task": "T01",
+      "title": "Freeze references and authority ownership",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/reference-inventory/received-verification.json",
+      "observed": "All six reference archives matched; pinned Data Intake source interfaces inspected; target identity/privacy/contents rechecked.",
+      "nextAction": "Continue with retained ownership boundaries."
+    },
+    {
+      "task": "T02",
+      "title": "Pin the polyglot build and license matrix",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/toolchain-and-licenses.md",
+      "observed": "Selected Linux Rust/Bevy/egui/Node/Python matrix built and pinned; dependency and license inventory recorded.",
+      "nextAction": "Complete distribution-level hash/wheelhouse/CI work at T43."
+    },
+    {
+      "task": "T03",
+      "title": "Charter all three product investigations",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/product-charters.md",
+      "observed": "All three investigation charters defined with real geography and explicit hypothetical customer assumptions.",
+      "nextAction": "Qualify candidate source packs."
+    },
+    {
+      "task": "T04",
+      "title": "Specify domain records and shared envelopes",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/contracts.md",
+      "observed": "Fifteen schemas, additive measurement/time/basis/uncertainty assertions and Rust/TS/Python map event preparation implemented; original evidence is not reinterpreted; full base contract acceptance remains open.",
+      "nextAction": "Finish exact-support span, operation reader and complete migration acceptance."
+    },
+    {
+      "task": "T05",
+      "title": "Build numerical and migration conformance harness",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/reference-inventory/vendored-runtime.json",
+      "observed": "Three-language serialization/exact-number vectors, native byte preservation, actual worker dispositions, pinned upstream subsets and no-rerun dossier reopening tested.",
+      "nextAction": "Finish complete retained migration/semantic-port parity and dependency gates."
+    },
+    {
+      "task": "T06",
+      "title": "Build recorded projection service contract",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/continuation/report.md",
+      "observed": "Atomic retrieval/index publications now also retain a bounded native evidence packet and exact revision/source-locator mapping. Restart reconstructs and compares the same packet, rechecks redistribution and creates a fresh access-bound delivery sidecar without ranking or admission.",
+      "nextAction": "Complete production authentication/roles, general index/model lifecycle and the remaining query requirements."
+    },
+    {
+      "task": "T07",
+      "title": "Build the first Bevy investigation slice",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/native-smoke.log",
+      "observed": "Native HTTP-linked views, map/globe projection, search, clock/evidence, counts and lineage; keyboard/failure isolation and software smoke pass.",
+      "nextAction": "Close prerequisites; finish all declared product and interaction requirements."
+    },
+    {
+      "task": "T08",
+      "title": "Port Globe semantics without its browser renderer",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/rust.log",
+      "observed": "Three source modes, narrow commands, frame refusal, stale generations and globe-coordinate semantics tested; full scene/industrial port and captures absent.",
+      "nextAction": "Finish mapped scene/recheck parity; supply exact retained industrial captures."
+    },
+    {
+      "task": "T09",
+      "title": "Implement source rights and access registry",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/source-access-attempts.json",
+      "observed": "Six independent rights gates remain fail-closed; research candidates preserved and actual terms/access probes recorded.",
+      "nextAction": "Retain reviewed source-specific terms and qualify each action scope."
+    },
+    {
+      "task": "T10",
+      "title": "Bind existing Data Intake captures",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/python.log",
+      "observed": "Native DAF page retention, durable started/outcome attempt receipts, cancellation/partial pagination, opaque checkpoint restart and redacted failure diagnostics tested.",
+      "nextAction": "Finish production source bindings and owner-qualified access; retained apparatus attempts are not NCP or Ledger admission IDs."
+    },
+    {
+      "task": "T11",
+      "title": "Bind canonical Ledger retention and admission",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/node.log",
+      "observed": "Persistent native Ledger gate now uses OS flock exclusion; actual owner kill/recovery, all-row readback, live-owner refusal and corrupt-evidence recovery refusal pass.",
+      "nextAction": "Qualify production PostgreSQL/PostGIS, storage/backup guarantees and every migration/recovery matrix disposition."
+    },
+    {
+      "task": "T12",
+      "title": "Harden fetch, parser and worker boundaries",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/python.log",
+      "observed": "Exact URL, public-address-pinned TLS/no-redirect/body limits and SSRF tests; CPU worker cancellation/time/memory/output policies enforced. Direct source DNS blocked.",
+      "nextAction": "Qualify source transport, rate/retry policies, hostile document/archive parsing and full boundary matrix."
+    },
+    {
+      "task": "T13",
+      "title": "Implement availability-safe historical queries",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/continuation/report.md",
+      "observed": "An additive temporal contract applies exact dependency roles to world-valid subjects before Rust features. Unknown versus declared-open intervals, half-open boundaries, unrelated future append stability, current-retained cutoff, cache restart and current revocation are exercised through actual Ledger/native reads.",
+      "nextAction": "Complete general uncertain/possible-match time semantics, model/index vintages and the production principal/entitlement matrix; unsupported source-known modes remain refused."
+    },
+    {
+      "task": "T14",
+      "title": "Version entities, classifications and relationship decisions",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/node.log",
+      "observed": "Strict Ledger-bound reviews preserve namespaced identities, rival/effective branches, many-to-many edition maps, quantity bases and suppression; predecessor cutoff and typed readback bindings are checked.",
+      "nextAction": "Complete genuine entity/facility/material/route and ownership review workflows; technical fixture reviews are not production adjudication."
+    },
+    {
+      "task": "T15",
+      "title": "Register bounded NCP execution contracts",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/continuation/report.md",
+      "observed": "Twenty-one core registered operations now include owner-resolved chronological event paths as well as exact aggregation and interval overlap. Separate native occurrence/result identities, sealed cancellation, malformed bindings, input closure and complete bounded wire output are tested.",
+      "nextAction": "Complete selected trained GeoAI, remaining operation families, production execution roles and the unsealed termination/resource matrix."
+    },
+    {
+      "task": "T16",
+      "title": "Adapt FrameMapper as a headless projection service",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/framemapper-runtime.md",
+      "observed": "Unchanged industrial-quality rules run over independently Ledger-resolved source profiles and full classified lineage. Fifty-eight original cases and nine original-module STAC vectors pass; scene body changes only three context imports, exposes no asset-fetch path and preserves upstream receipt semantics separately.",
+      "nextAction": "Finish genuine identity/facility/route relationships, selected remaining engine/adapter rules, full upstream workflow and genuine product/UI acceptance; these tests are synthetic."
+    },
+    {
+      "task": "T17",
+      "title": "Add lineage and independent verification findings",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/scientific-retention.md",
+      "observed": "Persistent optional scientific execution independently resolves Surface report/expected-request roles, retains a fresh native verification UUID and occurrence, rejects tampering/substitution, and preserves unknown physical/source dimensions. Current access/purpose gates propagate through industrial/scientific/scene closure.",
+      "nextAction": "Finish independent checks for every required genuine dependency/worker family, production roles and all native/browser inspection; postprocessing replay does not verify original integration or source truth."
+    },
+    {
+      "task": "T18",
+      "title": "Build rights-aware retained evidence packets",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/persistent-contexts.log",
+      "observed": "Scoped direct collector qualifications now propagate through industrial/scene/scientific documents and NCP result packet exports. Exact native occurrence reopening remains computation-free; access/purpose/expiry and redistribution are independent gates.",
+      "nextAction": "Qualify genuine product packets, complete independent reconstruction and all production delivery/role policies."
+    },
+    {
+      "task": "T19",
+      "title": "Qualify the corridor source pack",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/python.log",
+      "observed": "Genuine CBSA, ECCC water and surface-weather captures normalize distinct clocks; Ontario 511 documentation sample retains direction/recurrence/planned ends without route promotion.",
+      "nextAction": "Obtain authorized 511 key and rights, implement selected rail/Seaway captures and qualified route mapping; do not count documentation samples as live observations."
+    },
+    {
+      "task": "T20",
+      "title": "Qualify the materials source pack",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/python.log",
+      "observed": "Genuine Comtrade, GLEIF and StatCan metadata/series inputs normalize exact values; scalar codes, periods and unqualified classification/units remain separate; suppressed missing values are unknown.",
+      "nextAction": "Qualify units/edition/partners, source rights and complete genuine materials dossier; no grade or supplier-stock inference."
+    },
+    {
+      "task": "T21",
+      "title": "Qualify the procurement source pack",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/closeout/report.md",
+      "observed": "TED eForms 1.13 retains declared change references/reasons, sections, original-language passages and cancellation intent. Ambiguous identities/versions and invalid document-change declarations refuse.",
+      "nextAction": "Qualify genuine revision chains, CanadaBuys access, attachments and complete source rights; structural fixtures do not qualify the source pack."
+    },
+    {
+      "task": "T22",
+      "title": "Complete materials exposure vertical slice",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "fixtures/offline-dossiers/materials.json",
+      "observed": "Exact materials exposure/concentration operation and correction/suppression tests; retained synthetic NCP dossier available through API/MCP.",
+      "nextAction": "Complete source pack, canonical chain and native material/entity/corridor drilldown."
+    },
+    {
+      "task": "T23",
+      "title": "Complete corridor evidence vertical slice",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "fixtures/offline-dossiers/corridor.json",
+      "observed": "Direction/mode/dispatch intersection and direction-changing correction tests; retained synthetic NCP corridor dossier and native fixture view.",
+      "nextAction": "Complete genuine origin-to-destination source coverage, geometry and native correction comparison."
+    },
+    {
+      "task": "T24",
+      "title": "Complete procurement revision vertical slice",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/closeout/report.md",
+      "observed": "Explicit Ledger review scopes now feed exact procurement revision edges into actual NCP and v3 recorded projections. Persistent tests preserve original bytes, later review availability, cancellation, native result identity and restart. Missing predecessors, cycles and forks are nonactionable.",
+      "nextAction": "Complete genuine original-language amendment/attachment investigations, the remaining native comparison workflow and decision acceptance."
+    },
+    {
+      "task": "T25",
+      "title": "Implement bounded RustGIS source inspection",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/rust.log",
+      "observed": "Native RustGIS tiled COG decoder runs unchanged under bounded EPSG4326 window adapter and native NCP occurrence; selected tile/byte lineage tested.",
+      "nextAction": "Finish genuine image pair, polygon workflows, qualified datum transforms and range-source qualification."
+    },
+    {
+      "task": "T26",
+      "title": "Qualify geospatial transforms and geometry operations",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/checks.json",
+      "observed": "Named route/region and region/region intersections use an explicit local E7 lon/lat linear model, exact integer predicates, holes and inclusive boundary witnesses; dateline/degenerate/polar/unit cases and Ledger/NCP/packet composition pass.",
+      "nextAction": "Qualify genuine product geometry and full required tolerance/frame matrix; grid/vertical/survey transforms remain unsupported."
+    },
+    {
+      "task": "T27",
+      "title": "Integrate spatial products and Bevy map layers",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/native-smoke.log",
+      "observed": "Native map/globe semantic picking and double-precision projection; selected inspector input isolation tested.",
+      "nextAction": "Integrate qualified product geometry, clustering/LOD and large-navigation acceptance."
+    },
+    {
+      "task": "T28",
+      "title": "Specify bounded imagery corroboration contracts",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/closeout/report.md",
+      "observed": "Comparability now also binds dimensions and strict digest syntax. Prepared samples, masks, normalization, source metadata and model configuration have distinct immutable bindings. No licensed genuine pair is selected.",
+      "nextAction": "Supply a licensed paired investigation, qualified preparation lineage and the selected offline GeoAI model/labels."
+    },
+    {
+      "task": "T29",
+      "title": "Package an isolated CPU-first GeoAI worker",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/closeout/report.md",
+      "observed": "Existing CPU process host executes the separate non-learned baseline without model imports or downloads; selected GeoAI activation remains blocked.",
+      "nextAction": "Qualify the selected GeoAI constructor, exact offline weights/environment and CPU resource behavior."
+    },
+    {
+      "task": "T30",
+      "title": "Execute candidate imagery change and detection pipeline",
+      "reportedStatus": "not-run",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/closeout/report.md",
+      "observed": "A separately named non-learned baseline executes Ledger-resolved paired artifacts through bounded native NCP and retains masks/scores/provenance. Authored pixel fixtures are not the required selected genuine GeoAI pipeline.",
+      "nextAction": "Complete the selected licensed genuine imagery and trained-model pipeline after its prerequisite gates."
+    },
+    {
+      "task": "T31",
+      "title": "Evaluate and display imagery corroboration",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/closeout/report.md",
+      "observed": "Independent mask metrics cover baseline mask exclusions and error counts; no valid score is presented as probability or physical uncertainty. Genuine grouped labels and imagery overlay acceptance remain open.",
+      "nextAction": "Run independently grouped genuine evaluation and complete the selected imagery overlay/review workflow."
+    },
+    {
+      "task": "T32",
+      "title": "Wrap Estimator Bench declared-reference evaluation",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/python.log",
+      "observed": "Actual Bench evaluate_samples and verify_replay_bundle allowlisted worker calls; declared metrics and unavailable truth tested; native bytes retained.",
+      "nextAction": "Complete registered replay-bundle integration and retained verification findings after prerequisite acceptance."
+    },
+    {
+      "task": "T33",
+      "title": "Wrap State Recompiler exact-affine reconciliation",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/python.log",
+      "observed": "Actual exact-affine process wrapper retains native accepted/held/refused receipts and original candidates.",
+      "nextAction": "Complete full wrapper adversarial/dimensional/covariance policy composition under admitted evidence."
+    },
+    {
+      "task": "T34",
+      "title": "Add bounded temporal and spectral features",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/continuation/report.md",
+      "observed": "The temporal profile adds role-qualified validity and retained chronological simple paths without assuming FIFO/earliest-arrival dominance. A strict grouped evaluator enforces split isolation, frozen matched inputs/budgets, explicit denominators and unknown judgments/measurements.",
+      "nextAction": "Complete broader temporal/spatial/model profiles, actual 120-question independent adjudication/baseline receipts and measured benefit/resource gates. Synthetic evaluation contracts do not qualify retrieval performance."
+    },
+    {
+      "task": "T35",
+      "title": "Qualify cross-instrument composition and policy differences",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/python.log",
+      "observed": "Native numerical policy/byte scopes and incompatible imagery/frame gates tested separately; full cross-instrument composition not executed.",
+      "nextAction": "Compose qualified FrameMapper/RustGIS/GeoAI/Bench/Recompiler outputs only after all dependencies pass."
+    },
+    {
+      "task": "T36",
+      "title": "Complete linked graph, charts, timeline and results",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/closeout/report.md",
+      "observed": "Native/browser details now retain TED source-version and original-language fields plus reviewed change/status evidence. Existing map/results/evidence linkage remains; read AST graph witnesses use exact relationship revisions.",
+      "nextAction": "Complete full native entity/facility/material graphs, concentration/revision charts, genuine geometry and approved large-data qualification."
+    },
+    {
+      "task": "T37",
+      "title": "Complete evidence, comparisons and saved investigations",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/continuation/report.md",
+      "observed": "Private browser investigations now persist semantic view state, inert authored notes and exact successful text/typed read references. Native v2 saved views also preserve exact requests and require original attempt/snapshot identity on retained-only restoration. Restoring reauthorizes the original projection and retained read, preserves attempt/snapshot/packet identity, and creates no ranking, admission or NCP occurrence.",
+      "nextAction": "Finish native saved-read graphics/interaction qualification, ordered narrative revisions, genuine product/scenario/imagery comparisons and supported-host qualification."
+    },
+    {
+      "task": "T38",
+      "title": "Qualify interaction, accessibility and failure states",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/continuation/report.md",
+      "observed": "CPU browser walkthrough now includes inert-note and typed-packet save/restore, keyboard inspection and rights clearing. Session/view state is not restored from disk; wrong/missing/revoked saved scopes refuse. Native saved files use owner-only permissions on Unix.",
+      "nextAction": "Complete full native graphics/keyboard/failure and AT matrices, genuine products and supported-host performance."
+    },
+    {
+      "task": "T39",
+      "title": "Expose least-privilege API and MCP reads",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/continuation/report.md",
+      "observed": "A retained-only read endpoint refuses missing cache publications without ranking or claiming a new request. Browser restoration and native background/page delivery use it. Saved-view and active-read guards recheck current access before disclosing protected metadata.",
+      "nextAction": "Complete production principal/entitlements, broader model/index/spatial profiles, native saved-query host qualification and genuine retrieval benchmark."
+    },
+    {
+      "task": "T40",
+      "title": "Separate privileged control and external sharing gates",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/node.log",
+      "observed": "Privileged controls disabled, read-role refusal and exact recipient/content-digest export preview implemented; no sender exists.",
+      "nextAction": "Finish retained attempt/outcome audit and command idempotency under explicit roles."
+    },
+    {
+      "task": "T41",
+      "title": "Measure native performance and bounded web feasibility",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/native-smoke.log",
+      "observed": "Short 1440x900 software Vulkan smoke covers three products and four scientific fixtures; measured software frame costs retained separately; no qualified hardware/browser performance claim.",
+      "nextAction": "Run approved named-hardware budgets and separate WASM/accessibility feasibility tests; preserve >=80C fail-closed gate."
+    },
+    {
+      "task": "T42",
+      "title": "Run integrated adversarial, recovery and replay qualification",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/current/checks.json",
+      "observed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed.",
+      "nextAction": "Finish every matrix disposition and genuine canonical crash/recovery/replay tests."
+    },
+    {
+      "task": "T43",
+      "title": "Configure approved private CI and reproducible packaging",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/closeout/report.md",
+      "observed": "Create-only deterministic private source packaging verifies the exact source manifest, retains notices and rejects traversal, symlinks, modified bytes and changed archive membership. Local qualification binds its source before/after execution.",
+      "nextAction": "Qualify the approved hosted runner, portable installed binaries, deployment licenses and the remaining release matrix."
+    },
+    {
+      "task": "T44",
+      "title": "Run bounded genuine-source end-to-end investigations",
+      "reportedStatus": "not-run",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/work-order.md",
+      "observed": "No completed implementation or acceptance evidence for this task.",
+      "nextAction": "Implement remaining source/product path after its declared dependency gates and required source/model inputs pass. Do not count synthetic dossier success as acceptance."
+    },
+    {
+      "task": "T45",
+      "title": "Measure decision usefulness and prepare release gate",
+      "reportedStatus": "not-run",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/work-order.md",
+      "observed": "No completed implementation or acceptance evidence for this task.",
+      "nextAction": "Implement remaining source/product path after its declared dependency gates and required source/model inputs pass. Do not count synthetic dossier success as acceptance."
+    },
+    {
+      "task": "T46",
+      "title": "Specify the later C++ extension gate",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/adr/046-disabled-cpp.md",
+      "observed": "Disabled C++ subprocess/C ABI ADR specifies ownership, bounds, allocator, errors, cancellation and activation evidence.",
+      "nextAction": "Keep disabled; prerequisite acceptance and later explicit activation remain required."
+    },
+    {
+      "task": "T47",
+      "title": "Specify the later Julia extension gate",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/adr/047-disabled-julia.md",
+      "observed": "Disabled Julia process ADR specifies pinned depot/manifests, framing, resource/startup limits and parity gates.",
+      "nextAction": "Keep disabled; prerequisite acceptance and later explicit activation remain required."
+    },
+    {
+      "task": "T48",
+      "title": "Deliver handover and explicit release decision",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "T01–T48 unchanged",
+      "governingOrder": "docs/work-order.md",
+      "evidence": "docs/qualification/continuation/report.md",
+      "observed": "The complete audit inventories all 104 T/F/M tasks and 32 normative D1 sections, checks missing/duplicate task membership and evidence paths, and replaces the aggregated MapLibre release gate with individual requirements.",
+      "nextAction": "Continue all unfinished tasks; task membership and file presence do not imply implementation or acceptance. No external input or release decision is fabricated."
+    },
+    {
+      "task": "F01",
+      "title": "Freeze four additional references",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "docs/followup/reference-inventory/received-verification.json",
+      "observed": "Four ZIP sizes/SHA-256/comments matched; extraction inventory and 78 unchanged supplemental runtime/license files",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F02",
+      "title": "Separate common contracts from optional kernels",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "docs/followup/decisions.md",
+      "observed": "Mandatory common records separated from optional kernels; public providers work with scientific workers absent",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F03",
+      "title": "Extend temporal envelopes",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "python/wls/measurement.py",
+      "observed": "Versioned raw clock/text/tick/timezone/precision records and separate event/publication/receipt/usability; 09:00 exclusion tested",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F04",
+      "title": "Specify quantity and normalization basis",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "contracts/json-schema/wls.quantity-basis.v2.json",
+      "observed": "Explicit quantity/commodity/flow/period/mass/currency/boundary and supplier method/installation/batch basis; mismatches refuse comparison",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F05",
+      "title": "Preserve uncertainty knowledge states",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "python/wls/measurement.py",
+      "observed": "Typed uncertainty knowledge; score .91 remains score; unknown covariance never becomes zero",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F06",
+      "title": "Record dependence and coverage once",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "python/wls/measurement.py",
+      "observed": "Included/excluded/represented coverage, shared sources and separate numerical dependence; identical numbers with different basis have different IDs",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F07",
+      "title": "Retain native numerical policies",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "docs/followup/qualification/upstream-unit.log",
+      "observed": "Native policy matrix and singular/asymmetric/zero-diagonal/mixed-scale fixtures, without repair",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F08",
+      "title": "Separate identities and serializations",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "docs/followup/decisions.md",
+      "observed": "Native bytes vs WLS/input/execution/result/verification identities; both export compatibility probes; separate SET pin remains not enabled",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F09",
+      "title": "Bind observations without silent conflicts",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "fixtures/followup/ledger-snapshot.json",
+      "observed": "Actual Ledger isolated SQL fixture admission/readback; retransmission adds zero samples; conflicting bytes retained under separate admitted conflict ID",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F10",
+      "title": "Enforce bounded execution ingress",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "python/wls/scientific_worker.py",
+      "observed": "Strict 1MiB/depth32 ingress; process CPU/memory/wall/output/cancel controls; no partial batch success",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F11",
+      "title": "Implement availability-safe model selection",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "python/wls/scientific.py",
+      "observed": "Transitive resolved dependencies, cycle/late refusal, separate serving status, half-open MCUR vs inclusive ClockSync, post-execution availability",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F12",
+      "title": "Qualify optional clock reconciliation",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "fixtures/followup/supplier.json",
+      "observed": "Actual native clock reconciliation/replay via NCP, independent reference/reboot/evidence bindings, delta6.5 variance21.75",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F13",
+      "title": "Qualify scalar calibration applicability",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "fixtures/followup/supplier.json",
+      "observed": "Actual scalar MCUR profile/observation/serving resolution, range/environment/covariance refusal and six budget terms",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F14",
+      "title": "Preserve batch calibration and shared error",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "fixtures/followup/supplier.json",
+      "observed": "Actual v1/v2 native batch with original raw bytes, full shared covariance and completeness false; 100-repeat shared-zero test",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F15",
+      "title": "Prevent double calibration explicitly",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "tests/test_measurement_followup.py",
+      "observed": "Correction lineage refuses repeat application; qualified H transform gives14, cov-.12, var1.36 and parameter variance2.96; lossy collapse refused",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F16",
+      "title": "Gate aggregation and uncertainty budgets",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "python/wls/measurement.py",
+      "observed": "Native mean compatibility and Budget reconstruction; missing off-diagonal, missing rate denominators, correlated expanded U and TypeA Monte Carlo gated",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F17",
+      "title": "Bound Surface scientific applicability",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "python/wls/scientific_worker.py",
+      "observed": "All six native built-ins use declared finite local charts, guarded integration and RK4 two-grid refinement",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F18",
+      "title": "Distinguish sensitivity from safety claims",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "fixtures/followup/geometry.json",
+      "observed": "Native propagate/box bound/covariance/Wronskian/sampled-route operations; missing clearance refuses; no continuous safety claim",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F19",
+      "title": "Verify Surface exchange at its actual scope",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "fixtures/followup/geometry.json",
+      "observed": "Native v2 transfer record and strict inspection evaluate/verify with independent Ledger-resolved expected request; rehashed forgery refuses",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F20",
+      "title": "Build visual-only geometry preview",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "apps/bevy-dashboard/src/scientific.rs",
+      "observed": "Actual Bevy local preview, original coordinate match to retained actual Ledger result readback, bounded ingress and coordinate-table alternative",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F21",
+      "title": "Integrate evidence and uncertainty interaction",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "services/query-api/measurement.mjs",
+      "observed": "Linked selection/cutoff measurement read assertions and four native inspectors; reported/derived/basis/quality/uncertainty/coverage/scope separated; reopening does not execute",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F22",
+      "title": "Complete four bounded walkthroughs",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "fixtures/followup/inspector.json",
+      "observed": "Four retained author-owned walkthroughs exercise native functions and old dossiers; supplier/imagery genuine-source limitations explicit",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F23",
+      "title": "Run adversarial replay qualification",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "docs/qualification/current/checks.json",
+      "observed": "CPU-first local/selected upstream adversarial tests, native exports/batchv2/Surface verification, Ledger conflict and worker cancellation/crash; no cross-platform/authentication claim",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "F24",
+      "title": "Deliver merged implementation handover",
+      "reportedStatus": "pass",
+      "wholeTaskClosed": true,
+      "statusScope": "Observed CPU fixture implementation and retained evidence, not production/source/decision qualification",
+      "governingOrder": "docs/followup/work-order.md",
+      "evidence": "docs/followup/handover.md",
+      "observed": "Merged technical handover, source/license/optional registry, packets and bounded NO-GO; does not close incomplete base T or new M tasks",
+      "nextAction": "Maintain the explicitly bounded follow-up acceptance; base/MapLibre/production acceptance stays separate."
+    },
+    {
+      "task": "M01",
+      "title": "Reconcile the nonempty baseline and programme schedule",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "tasks/continuation-state.json",
+      "observed": "Repository identity, private visibility and sequential lease checked.",
+      "nextAction": "External NET/four-Link programme completion is not retained here."
+    },
+    {
+      "task": "M02",
+      "title": "Receive and freeze all reference inputs",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/map-workbench/github-review-pins.json",
+      "observed": "All eighteen GitHub reference revisions inventoried.",
+      "nextAction": "Complete source/API intake for selected additional plugins; reviewed metadata is not an archive."
+    },
+    {
+      "task": "M03",
+      "title": "Qualify licenses and lock compatibility",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/map-workbench/runtime-selection.json",
+      "observed": "Pinned locally bundled MapLibre 6.15 and three compatible controls; peer conflicts retained.",
+      "nextAction": "Full selected-export, asset and distribution license qualification."
+    },
+    {
+      "task": "M04",
+      "title": "Extend shared envelopes and identity contracts",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "contracts/map-workbench/state.ts",
+      "observed": "Rust/TS/Python map event and retrieval wire profiles exist.",
+      "nextAction": "Complete all asset, session and geometry contract families and their migration vectors."
+    },
+    {
+      "task": "M05",
+      "title": "Define temporal selection and atomic view state",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "tests/map-contract.test.mjs",
+      "observed": "Atomic view generations, stale response refusal and camera transactions tested.",
+      "nextAction": "Effective interval, complete playback/cancellation and linked panels across all workflows."
+    },
+    {
+      "task": "M06",
+      "title": "Define layer and annotation ownership",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "contracts/map-workbench/state.ts",
+      "observed": "Layer intent reducer and persistent point draft revisions exist.",
+      "nextAction": "Bind actual plugin visibility/order/opacity to the single registry; full editing and rollback."
+    },
+    {
+      "task": "M07",
+      "title": "Specify spatial and asset contracts",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "services/geospatial-worker/src/main.rs",
+      "observed": "Explicit frame refusals and bounded geometry/window profiles exist.",
+      "nextAction": "Opaque rights-aware raster/point-cloud/splat asset contracts and all frame cases."
+    },
+    {
+      "task": "M08",
+      "title": "Design and threat-model the browser boundary",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "tests/map-bff.test.mjs",
+      "observed": "Separate native/browser capabilities, Host/Origin/CSP and expiring local session tested.",
+      "nextAction": "Production principal/entitlements, full threat matrix and supported-host audit."
+    },
+    {
+      "task": "M09",
+      "title": "Build the same-origin browser adapter",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "services/map-browser-bff/server.mjs",
+      "observed": "Loopback BFF mounts retained projection/read/packet and saved-view routes.",
+      "nextAction": "Full recovery, production authorization and genuine-source delivery matrix."
+    },
+    {
+      "task": "M10",
+      "title": "Mount the first linked map slice",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "apps/map-workbench/app.ts",
+      "observed": "Map/results/evidence, temporal selection and native bridge integrated.",
+      "nextAction": "Complete three genuine linked product paths and all interaction variants."
+    },
+    {
+      "task": "M11",
+      "title": "Implement lifecycle and plugin adapter harness",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "apps/map-workbench/app.ts",
+      "observed": "Controls mount locally and pagehide removes the map.",
+      "nextAction": "Dedicated lifecycle harness: repeated attach/detach, style reload, pending requests and resource accounting."
+    },
+    {
+      "task": "M12",
+      "title": "Select shared controls without overlapping shells",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "apps/map-workbench/index.html",
+      "observed": "One existing structured shell; no imported rich HTML scripts.",
+      "nextAction": "Full selected-control keyboard/focus/escape and lifecycle matrix."
+    },
+    {
+      "task": "M13",
+      "title": "Choose one primary layer user interface",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/map-workbench/runtime-selection.json",
+      "observed": "Layer-control selected; competing layer-manager excluded.",
+      "nextAction": "Wire mounted control intents to authoritative layer registry; style reload/order/opacity persistence."
+    },
+    {
+      "task": "M14",
+      "title": "Integrate availability-safe time controls",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "apps/map-workbench/app.ts",
+      "observed": "Availability cutoff input and time-slider with revision reload implemented.",
+      "nextAction": "Separate effective interval, bounded playback and full cancellation/gap/precision behavior."
+    },
+    {
+      "task": "M15",
+      "title": "Integrate explicit two-state comparison",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "apps/map-workbench/investigation.ts",
+      "observed": "Two pinned source projections have exact-support difference and swipe views.",
+      "nextAction": "Independent state/camera locks, imagery comparability/masks and complete resource teardown."
+    },
+    {
+      "task": "M16",
+      "title": "Integrate revisioned geometry annotations",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "tests/map-bff.test.mjs",
+      "observed": "Draft point revisions survive restart and conflict/corruption refusal tests.",
+      "nextAction": "Edit/cancel/revert, bounded polygon/line geometry and complete history UI."
+    },
+    {
+      "task": "M17",
+      "title": "Bind NCP jobs and retained results",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "tests/retrieval-packet.test.mjs",
+      "observed": "Existing retained NCP paths and typed read packets expose immutable original identities.",
+      "nextAction": "Full authorized job status/progress/cancellation interface and race matrix; browser execution remains disabled."
+    },
+    {
+      "task": "M18",
+      "title": "Reuse the bounded RustGIS/GeoLibre worker route",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "services/geospatial-worker/src/main.rs",
+      "observed": "Existing bounded RustGIS/geometry worker and NCP routes retained.",
+      "nextAction": "Remaining feature/point-cloud/range operations and corresponding cancellation/backpressure evidence."
+    },
+    {
+      "task": "M19",
+      "title": "Build bounded asset delivery and retention boundaries",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "services/map-browser-bff/server.mjs",
+      "observed": "Issued read-artifact handles are session/view/current-access bound.",
+      "nextAction": "General media/raster/point range delivery, quotas/eviction and decompression policy."
+    },
+    {
+      "task": "M20",
+      "title": "Add Planetary Computer/STAC discovery and preview",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/framemapper-runtime.md",
+      "observed": "Retained STAC metadata inspector exists; provider plugin disabled.",
+      "nextAction": "Qualified bounded provider discovery/preview and asset resolver; source rights required."
+    },
+    {
+      "task": "M21",
+      "title": "Join discovery to the existing evidence chain",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "tests/persistent-pipeline.test.mjs",
+      "observed": "Generic actual Intake/Ledger/NCP projection path exists.",
+      "nextAction": "Complete selected genuine STAC discovery-to-capture/admission/derivation flow."
+    },
+    {
+      "task": "M22",
+      "title": "Qualify the base lidar path",
+      "reportedStatus": "not-enabled",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/map-workbench/runtime-selection.json",
+      "observed": "Lidar plugin excluded from activated runtime.",
+      "nextAction": "Bounded format/decoder/LOD/metadata pipeline, genuine usable asset and resource/frame tests."
+    },
+    {
+      "task": "M23",
+      "title": "Add NOAA discovery as an adapter",
+      "reportedStatus": "not-enabled",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/map-workbench/status.md",
+      "observed": "NOAA plugin excluded; missing original industrial captures remain explicit.",
+      "nextAction": "NOAA normalization and representative source-qualified lidar fixture using shared loader."
+    },
+    {
+      "task": "M24",
+      "title": "Add USGS discovery as an adapter",
+      "reportedStatus": "not-enabled",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/map-workbench/status.md",
+      "observed": "USGS plugin excluded.",
+      "nextAction": "USGS points versus elevation normalization, qualified genuine fixture and datum comparison."
+    },
+    {
+      "task": "M25",
+      "title": "Specify and optionally qualify Earth Engine access",
+      "reportedStatus": "not-enabled",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/map-workbench/runtime-selection.json",
+      "observed": "Earth Engine disabled; no account, project or token access activated.",
+      "nextAction": "Full exclusion tests and documented service profile; enabled qualification needs explicit project/access scope."
+    },
+    {
+      "task": "M26",
+      "title": "Gate splat and street-view context",
+      "reportedStatus": "not-enabled",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/map-workbench/runtime-selection.json",
+      "observed": "Splat and street-view imports/providers disabled.",
+      "nextAction": "Separate explicit feature/exclusion profiles, qualified assets and hardware if enabling."
+    },
+    {
+      "task": "M27",
+      "title": "Build private narrative and saved investigations",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "tests/retrieval-packet.test.mjs",
+      "observed": "Saved browser view, inert private note and pinned typed read now restore with current access and no ranking. Native v2 typed-read bookmarks preserve original request/attempt/snapshot under current host purpose.",
+      "nextAction": "Ordered revisioned narratives, rights-aware media/annotation steps, native graphics/interaction qualification and optional Storymaps qualification."
+    },
+    {
+      "task": "M28",
+      "title": "Complete three hands-on investigation flows",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/qualification/continuation/browser-retrieval.json",
+      "observed": "CPU browser walkthroughs cover three synthetic products, reads/packets and private save/restore.",
+      "nextAction": "Three genuine source-to-product acceptance walkthroughs plus all selected discovery/job flows."
+    },
+    {
+      "task": "M29",
+      "title": "Qualify accessibility and host interaction",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/qualification/closeout/browser-walkthrough.json",
+      "observed": "Structured tables, keyboard disclosure/input and reduced-motion CPU browser tested.",
+      "nextAction": "Named assistive technology, native focus/shortcut/touch matrix and every non-drag alternative."
+    },
+    {
+      "task": "M30",
+      "title": "Run contract, security and integration qualification",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/qualification/current/checks.json",
+      "observed": "Local contract/security/native/read integration checks exist; source-bound reports retained.",
+      "nextAction": "Complete underlying full matrix including genuine inputs, lifecycle and supported hosts."
+    },
+    {
+      "task": "M31",
+      "title": "Measure bounded performance and recovery",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/qualification/report.md",
+      "observed": "Bounded kernel/resource and local recovery tests retained.",
+      "nextAction": "Measured end-to-end UI/asset load, crash/restart and approved physical-host matrix."
+    },
+    {
+      "task": "M32",
+      "title": "Deliver private release and rollback handover",
+      "reportedStatus": "partial",
+      "wholeTaskClosed": false,
+      "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "evidence": "docs/qualification/continuation/report.md",
+      "observed": "Private checkpoints, source package and rollback/NO-GO handovers retained.",
+      "nextAction": "Close prerequisite acceptance and approved portable/private release matrix."
+    }
+  ],
+  "d1Sections": [
+    {
+      "heading": "A. Python call layer, Rust engine, language-independent data",
+      "part": "Integration contract",
+      "line": 9,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "B. Normative retrieval wire contract",
+      "part": "Integration contract",
+      "line": 26,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "B1. Request: `wls.retrieval-request.v1`",
+      "part": "Integration contract",
+      "line": 30,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "B2. Result: `wls.retrieval-result.v1`",
+      "part": "Integration contract",
+      "line": 53,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "B3. Three identities that must not collapse",
+      "part": "Integration contract",
+      "line": 78,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "B4. Existing evidence-packet adapter",
+      "part": "Integration contract",
+      "line": 88,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "C. End-to-end ownership and acceptance",
+      "part": "Integration contract",
+      "line": 94,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "1. Architecture decisions",
+      "part": "Part I. Architecture and lifecycle",
+      "line": 106,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "2. Runtime topology",
+      "part": "Part I. Architecture and lifecycle",
+      "line": 123,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "3. Three independent planes",
+      "part": "Part I. Architecture and lifecycle",
+      "line": 136,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "4. End-to-end ingestion and index publication",
+      "part": "Part I. Architecture and lifecycle",
+      "line": 146,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "5. Query execution contract",
+      "part": "Part I. Architecture and lifecycle",
+      "line": 158,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "6. Example investigation",
+      "part": "Part I. Architecture and lifecycle",
+      "line": 178,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "7. Failure and recovery behavior",
+      "part": "Part I. Architecture and lifecycle",
+      "line": 186,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "8. Qualification and phased activation",
+      "part": "Part I. Architecture and lifecycle",
+      "line": 203,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "1. Authority and storage decision",
+      "part": "Part II. Data structures, contracts and persistence",
+      "line": 223,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "2. Identity and native compatibility",
+      "part": "Part II. Data structures, contracts and persistence",
+      "line": 231,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "3. Concrete logical schema",
+      "part": "Part II. Data structures, contracts and persistence",
+      "line": 248,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "4. Time: two axes, multiple evidence clocks",
+      "part": "Part II. Data structures, contracts and persistence",
+      "line": 287,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "5. Rights, ACL and purpose are separate gates",
+      "part": "Part II. Data structures, contracts and persistence",
+      "line": 302,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "6. Reproducible snapshots and indexing",
+      "part": "Part II. Data structures, contracts and persistence",
+      "line": 310,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "Deterministic bounded manifest profile",
+      "part": "Part II. Data structures, contracts and persistence",
+      "line": 316,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "7. Corrections, invalidation and retention",
+      "part": "Part II. Data structures, contracts and persistence",
+      "line": 355,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "8. Contract acceptance tests",
+      "part": "Part II. Data structures, contracts and persistence",
+      "line": 365,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "1. Graph representations and identity",
+      "part": "Part III. Graph, retrieval and numerical algorithms",
+      "line": 379,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "2. Eligibility is before every learned or graph feature",
+      "part": "Part III. Graph, retrieval and numerical algorithms",
+      "line": 389,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "3. Typed bounded query plans",
+      "part": "Part III. Graph, retrieval and numerical algorithms",
+      "line": 397,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "4. Traversal and nested structures",
+      "part": "Part III. Graph, retrieval and numerical algorithms",
+      "line": 405,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "5. Exact hybrid ranking baseline",
+      "part": "Part III. Graph, retrieval and numerical algorithms",
+      "line": 417,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "6. Optional sparse spectral branch",
+      "part": "Part III. Graph, retrieval and numerical algorithms",
+      "line": 433,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "7. Invalidation, concurrency and complexity",
+      "part": "Part III. Graph, retrieval and numerical algorithms",
+      "line": 445,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    },
+    {
+      "heading": "8. Qualification plan and stopping gates",
+      "part": "Part III. Graph, retrieval and numerical algorithms",
+      "line": 455,
+      "status": "open",
+      "evidence": "docs/data-system/implementation-status.md",
+      "qualification": "Implemented bounded profiles exist; this inventory does not assert section acceptance."
+    }
+  ],
+  "counts": {
+    "T": {
+      "pass": 3,
+      "partial": 42,
+      "not-run": 3
+    },
+    "F": {
+      "pass": 24
+    },
+    "M": {
+      "partial": 27,
+      "not-enabled": 5
+    }
+  },
+  "inventoryIssues": [],
+  "allOrdersComplete": false,
+  "releaseDecision": "no-go",
+  "scope": "48 base + 24 follow-up + 32 MapLibre tasks and each normative D1 review section. Reported passes are bounded historical evidence, not a new independent acceptance. File existence verifies traceability only.",
+  "remainingInputs": [
+    {
+      "criteria": [
+        "T09",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "M21",
+        "M28"
+      ],
+      "input": "Source-specific reviewed terms/action/admission decisions; authorized 511 key; genuine mapping/decision reviews and source coverage."
+    },
+    {
+      "criteria": [
+        "T08",
+        "M23",
+        "M24"
+      ],
+      "input": "Original Globe industrial retained captures; related datum/geometry qualification."
+    },
+    {
+      "criteria": [
+        "T28",
+        "T29",
+        "T30",
+        "T31"
+      ],
+      "input": "Licensed comparable image pair/masks/preparation lineage, selected offline trained GeoAI constructor/weights/environment, independent grouped labels."
+    },
+    {
+      "criteria": [
+        "T34",
+        "D1"
+      ],
+      "input": "Genuine independently adjudicated 120-question set, matching baseline run receipts and benefit/resource measurements; current evaluator is tooling only."
+    },
+    {
+      "criteria": [
+        "T38",
+        "T41",
+        "T43",
+        "T44",
+        "T45",
+        "T46",
+        "T47",
+        "T48",
+        "M29",
+        "M30",
+        "M31",
+        "M32"
+      ],
+      "input": "Qualified production storage/authentication, owner-provisioned wls-private-qualified runner/caches, supported hardware and named assistive-technology observations."
+    }
+  ],
+  "continuationRule": "Continue independently buildable engineering. Missing inputs block only their own acceptance; no source/model/benchmark or reviewer evidence may be invented."
+}
