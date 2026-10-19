@@ -6,10 +6,10 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": null,
-  "lease_until": null,
+  "active_run": "interactive-20261019T1601Z-retrieval-audit",
+  "lease_until": "2026-10-19T18:00:23.536Z",
   "release_decision": "no-go",
-  "next_step": "Continue genuine T14-T24 maps/source/product criteria and remaining selected engine workflows; then full native/web graph/charts/comparisons, geometry/imagery, D1 and release acceptance. Persistent industrial/scene metadata and all eight optional scientific paths are implemented, not genuine-source qualifications.",
+  "next_step": "Close reproduced signed-zero, purpose authorization, historical rights and graph-hop partial-status failures, then continue the governing T/F/M/D1 sequence.",
   "evidence": "docs/qualification/current/validated-source.json",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Hourly; America/Toronto; enabled",
