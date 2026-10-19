@@ -31,7 +31,7 @@ export function pipelineCall(request,{signal,timeoutMs=20000,retainedOccurrence=
   const sendStop=()=>{if(ready&&requestedStop&&!stopSent){stopSent=true;try{child.kill('SIGTERM');}catch{}}};
   const cooperative=reason=>{
    if(requestedStop)return;requestedStop=reason;
-   if(request.action!=='analyze')return stop(reason);
+   if(!['analyze','analyze-scientific'].includes(request.action))return stop(reason);
    // Keep the native runner alive long enough to seal the cancelled outcome.
    // SIGTERM is handled by its process; its bounded host kills the worker group.
    sendStop();
@@ -45,7 +45,7 @@ export function pipelineCall(request,{signal,timeoutMs=20000,retainedOccurrence=
   child.on('error',()=>{failure='PIPELINE_START_FAILED';});
   child.on('close',code=>{clearTimeout(timer);clearTimeout(grace);signal?.removeEventListener('abort',abort);
    if(failure||code!==0)return reject(Error(failure??(requestedStop?requestedStop+'_UNSEALED':'PIPELINE_FAILED')));
-   try{const wire=Buffer.concat(output),value=parseStrict(wire.toString('utf8'));if(request.action==='analyze')nativeReopenWire(wire);if(value&&typeof value==='object')nativeWires.set(value,wire);resolve(value);}catch{reject(Error('PIPELINE_INVALID_OUTPUT'));}
+   try{const wire=Buffer.concat(output),value=parseStrict(wire.toString('utf8'));if(['analyze','analyze-scientific'].includes(request.action))nativeReopenWire(wire);if(value&&typeof value==='object')nativeWires.set(value,wire);resolve(value);}catch{reject(Error('PIPELINE_INVALID_OUTPUT'));}
   });
   child.stdin.on('error',()=>{});child.stdin.end(raw);
  });

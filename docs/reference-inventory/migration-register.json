@@ -380,20 +380,21 @@
     "license": "GPL-3.0",
     "decision": "retain unchanged bounded lower function/module",
     "destination": "adapters/framemapper/upstream/industrialObservationQuality.ts",
-    "adaptationStatus": "local-synthetic-integration-tested",
+    "adaptationStatus": "persistent-synthetic-ncp-tested",
     "parityEvidence": "docs/qualification/current/node.log",
-    "scope": "No whole application/renderer/provider authority imported"
+    "scope": "58 unchanged upstream cases plus Ledger source/lineage/current access/purpose execution tests; not genuine source acceptance"
   },
   {
     "reference": "REF-03",
     "path": "Notations-FrameMapper-RunTime-claude-osiris-physical-economy-7o9g2w/src/lib/remoteSensing/stacScenes.ts",
     "sha256": "29f4574b9e5f1209845a11763124cdd028a97352cb71a5fccbd9950ee83bfd91",
     "license": "GPL-3.0 plus upstream MIT attribution where applicable",
-    "decision": "review-only; no upstream implementation copied",
-    "destination": null,
-    "adaptationStatus": "not-migrated",
-    "parityEvidence": null,
-    "scope": "Upstream regression where named; not destination parity or integration qualification"
+    "decision": "adapt only three module imports to a transient Ledger-resolved context; no collector, registry authority or web runtime",
+    "destination": "adapters/framemapper/scenes-core.ts",
+    "adaptationStatus": "persistent-synthetic-metadata-ncp-tested",
+    "parityEvidence": "fixtures/framemapper/scene-rule-vectors.json",
+    "scope": "Original body unchanged; native receipt knownAt is not WLS availability; no pixels/assets or publisher-authentication claim",
+    "adaptedSha256": "987056b650aba59a81eb1dfc4169c846743637127acdb1477ca55e3317a5a7a3"
   },
   {
     "reference": "REF-03",
@@ -2187,5 +2188,16 @@
     "adaptationStatus": "local-synthetic-integration-tested",
     "parityEvidence": "docs/qualification/current/rust.log",
     "scope": "No whole application/renderer/provider authority imported"
+  },
+  {
+    "reference": "REF-03",
+    "path": "Notations-FrameMapper-RunTime-claude-osiris-physical-economy-7o9g2w/src/lib/economy/industrialObservationQuality.cases.ts",
+    "sha256": "1e22c46c854c18658bfbdd6ece5bcb400a9517228b6618e9a8ced3cf70e71abb",
+    "license": "GPL-3.0",
+    "decision": "retain unchanged hermetic case suite; not upstream application wrapper",
+    "destination": "adapters/framemapper/upstream/industrialObservationQuality.cases.ts",
+    "adaptationStatus": "test-only-parity-passed",
+    "parityEvidence": "docs/qualification/current/node.log",
+    "scope": "Test-only; registry context supplied independently by qualified WLS Ledger owner, not upstream SOURCE_REGISTRY"
   }
 ]

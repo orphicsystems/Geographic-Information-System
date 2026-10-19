@@ -1,31 +1,58 @@
 {
   "schema": "wls.validated-source.v1",
-  "sourceRevision": "sha256:64602e3ba5545df8f51ed71c93c77a29df3b25e45d6204758dbcaea09daf2929",
+  "sourceRevision": "sha256:93e51ae0aff647f4a3a0db95da7d31fbf4633c48b688be07b72dad9fb10196b6",
+  "sourceFileCount": 435,
   "cleanCheckoutPass": true,
+  "qualificationStages": 9,
+  "pythonTests": 251,
+  "nodeTests": 222,
+  "targetedPersistentContextTests": 74,
+  "qualifiedSourceEvidence": "docs/qualification/current/offline-checks.json",
+  "scope": "Exact source-only CPU offline reconstruction plus final persistent access/export tests and refreshed local runtime bindings. No genuine source/product, imagery inference, browser, new graphics, CI, hardware or release acceptance.",
   "logs": [
     {
-      "path": "docs/qualification/current/python.log",
-      "sha256": "ad82f79939eee282728fde0dc509012d8c3bb0d3b005ed6886d31092a5fbbb25"
+      "path": "docs/qualification/current/offline-checks.json",
+      "sha256": "4612c012f7d2811b7706e7e77e3de0c65c051c446df4948c9c801c966fc8c486"
     },
     {
-      "path": "docs/qualification/current/node.log",
-      "sha256": "0a22d6c69dcc320183571893bb5def6988856aff1f01563fba6699a502448c69"
+      "path": "docs/qualification/current/offline-python.log",
+      "sha256": "a217b627255b69603d222ad19c81eaf49e49ffc8268bc242f5c5528231a38da7"
     },
     {
-      "path": "docs/qualification/current/typecheck.log",
-      "sha256": "277f2071d6403a15dbb2b9340ff692fb030f7252657ea15fe3d972afb35e3839"
+      "path": "docs/qualification/current/offline-node.log",
+      "sha256": "ba7f71d14c00933722334bbbf135e34c8c3fe7b72d6583587f7c29aa81e1233a"
     },
     {
-      "path": "docs/qualification/current/rust.log",
-      "sha256": "5c5c4415757127b274a30533b3e5aafe430838a9ea5eda40b5c9ee6fec85e601"
+      "path": "docs/qualification/current/offline-rust.log",
+      "sha256": "8882ab9bceacc8e9b5c6f758bceaf9c36fb1bc3a03417eed10065768b2c16701"
     },
     {
-      "path": "docs/qualification/current/native-build.log",
-      "sha256": "f1d0e587f4eaf9c5f6803d3e9210c0e1b536942252f03191c763f7b78b97cc4a"
+      "path": "docs/qualification/current/offline-native-build.log",
+      "sha256": "6d9b89463b85b72166c0b1e50db343d5b6f07c1df85bbadcdf91bb38803e8701"
     },
     {
-      "path": "docs/qualification/current/checks.json",
-      "sha256": "25f2200a81073bf794bbb8c1d5974404e1438f19ca9760b46b6683abbe75a067"
+      "path": "docs/qualification/current/clean-checkout.json",
+      "sha256": "f4a5d0001a536a25e25d374d800458c189892d1d7ea79cfec331ab99f032bc1a"
+    },
+    {
+      "path": "docs/qualification/current/clean-checkout.log",
+      "sha256": "37dd3caace98b12f9229b47a7d0f2d9275369ab0fc9f30bdd024e7c1e4b2163d"
+    },
+    {
+      "path": "docs/qualification/current/persistent-contexts.log",
+      "sha256": "a9a049f57aa3673cb77de8e532c5740f20f0d2e65b37079ca05e8c66acee1772"
+    },
+    {
+      "path": "docs/qualification/current/post-reproduction-runtime.log",
+      "sha256": "d396b1966e7a024a59d4fe454a480c9b72895e3698cadb8dc539dea2a6e29db7"
+    },
+    {
+      "path": "docs/qualification/current/framemapper-build.json",
+      "sha256": "b254c6de48864d47e6b18b74b6ffbe646be22f10de326fca4da55fb5b91fd253"
+    },
+    {
+      "path": "docs/qualification/current/retrieval-kernel-build.json",
+      "sha256": "845b6ffe33b41c53931af151e1c9efdcd1ea29de7bd0eb4e4b5d6ff87499676f"
     }
   ]
 }

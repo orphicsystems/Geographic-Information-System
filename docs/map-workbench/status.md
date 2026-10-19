@@ -69,3 +69,12 @@ genuine retained response bytes and fixture-only reviewer terms. It is not a gen
 product, operational source permission, browser visual or accessibility pass. Native
 recorded views omit the authored synthetic route and use recorded-source titles.
 Remaining M lifecycle, genuine-source, browser and release gates remain open.
+
+## Retained metadata continuation
+
+A selected FrameMapper STAC metadata inspector now runs over Ledger-retained page,
+query and source-profile records with an explicit purpose/access fence. It reads no
+pixels, follows no asset or next-page URLs, and grants no discovery/capture rights.
+Nine original-module synthetic vectors and persistent NCP reopen/refusal tests pass.
+This is preparatory backend evidence for spatial-source workflows; it does not
+activate or qualify Planetary Computer, NOAA, USGS lidar or any browser plugin.

@@ -4,8 +4,8 @@ from pathlib import Path
 from .codec import digest,native_loads
 from .runtime import ROOT
 from .workers import Worker,WorkerHost,Limits
-OPERATION='wls.framemapper.inspect-state.v1'
-SOURCES={'services/framemapper-worker/main.mjs','adapters/framemapper/economy.ts','adapters/framemapper/upstream/types.ts','contracts/codec.ts','contracts/json-wire.ts'}
+OPERATIONS={'wls.framemapper.inspect-state.v1':'wls.framemapper-economy-request.v1','wls.framemapper.inspect-industrial.v1':'wls.framemapper-industrial-request.v1','wls.framemapper.inspect-scenes.v1':'wls.framemapper-scenes-request.v1'}
+SOURCES={'services/framemapper-worker/main.mjs','adapters/framemapper/economy.ts','adapters/framemapper/industrial.ts','adapters/framemapper/scenes.ts','adapters/framemapper/scenes-core.ts','adapters/framemapper/scene-context.ts','adapters/framemapper/upstream/industrialObservationQuality.ts','adapters/framemapper/upstream/types.ts','contracts/codec.ts','contracts/json-wire.ts'}
 def pins():
     path=ROOT/'docs/qualification/current/framemapper-build.json'
     if not path.is_file():raise ValueError('framemapper-worker-not-built')
@@ -17,7 +17,7 @@ def pins():
     return r,entries
 
 def invoke(operation,payload):
-    if operation!=OPERATION:raise ValueError('framemapper-operation-unregistered')
+    if operation not in OPERATIONS or payload.get('schema')!=OPERATIONS[operation]:raise ValueError('framemapper-operation-unregistered')
     r,entries=pins();identity=digest({'nodeVersion':r['nodeVersion'],'nodeDigest':r['nodeDigest'],'sourcePins':r['sourcePins']})
     argv=(r['nodeExecutable'],'--jitless','--max-old-space-size=96','--max-semi-space-size=4',str(ROOT/'local-results/framemapper-worker.mjs'))
     worker=Worker(argv,identity,(),tuple(entries))

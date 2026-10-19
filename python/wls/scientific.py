@@ -50,6 +50,24 @@ class LedgerResolver:
                 'transformLineage':deepcopy(candidate['assertion'].get('transformLineage')),
                 'artifactDigest':content_hash,'nativeBytesHex':raw.hex(),'value':native_loads(raw)}
 
+class RetainedDocumentResolver(LedgerResolver):
+    """Explicit document profile; legacy scientific assertions keep their policy.
+
+    These clocks describe retained document availability, not instrument time.
+    The host supplies immutable verified rows, never caller-selected file paths.
+    """
+    def resolve(self,identity):
+        out=super().resolve(identity)
+        row=self.read(identity)['row'];c=row['data']['candidate'];m=c['assertion']['metadata']
+        if row['predicate']!='wls:scientific-artifact':raise ValueError('scientific-artifact-required')
+        from .measurement import instant
+        captured=instant(c['provenance']['capturedAt']);known=instant(c['knownAt']);admitted=instant(row['data']['ruling']['ruledAt'])
+        if captured>known or captured>admitted:raise ValueError('document-receipt-admission-order')
+        out.update(availableAt=max(known,admitted).isoformat(),dependencyRefs=deepcopy(m.get('inputRefs',[])),
+                   servingState=m.get('servingState','active'),transformLineage=deepcopy(m.get('transformLineage')),
+                   availabilityPolicy='wls.retained-document-availability.v1; max known/admitted, not source-event time')
+        return out
+
 def prepare(payload,resolver):
     keys(payload,('schema','operation','purpose','cutoff','operational','bindings','dependencyRefs','correctionId','lineage'))
     if payload['schema']!='wls.scientific-request.v1' or payload['operation'] not in OPERATIONS:raise ValueError('scientific-request-schema')

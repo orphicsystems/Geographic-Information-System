@@ -1,0 +1,1186 @@
+{
+  "schema": "wls.original-scene-rule-vectors.v1",
+  "sourceSha256": "29f4574b9e5f1209845a11763124cdd028a97352cb71a5fccbd9950ee83bfd91",
+  "scope": "Nine synthetic original-module projections, not source capture, pixel inference or operational source qualification.",
+  "cases": [
+    {
+      "name": "selected-metadata",
+      "query": {
+        "schemaVersion": "rs.scene.query.v1",
+        "aoi": {
+          "crs": "OGC:CRS84",
+          "bbox": [
+            -80.25,
+            42.95,
+            -78.5,
+            44.5
+          ]
+        },
+        "interval": {
+          "start": "2025-07-01T00:00:00Z",
+          "end": "2025-07-31T23:59:59Z"
+        },
+        "maxCloudCoverPercent": 30,
+        "knownAtOrBefore": null,
+        "limit": 10
+      },
+      "stacBytesHex": "7b2274797065223a2246656174757265436f6c6c656374696f6e222c226665617475726573223a5b7b2274797065223a2246656174757265222c226964223a2273796e7468657469632d636c656172222c22636f6c6c656374696f6e223a226c616e647361742d63326c322d7372222c22737461635f76657273696f6e223a22312e302e30222c22737461635f657874656e73696f6e73223a5b5d2c226c696e6b73223a5b5d2c2262626f78223a5b2d38302c34332c2d37392c34345d2c2267656f6d65747279223a7b2274797065223a22506f6c79676f6e222c22636f6f7264696e61746573223a5b5b5b2d38302c34335d2c5b2d37392c34335d2c5b2d37392c34345d2c5b2d38302c34345d2c5b2d38302c34335d5d5d7d2c2270726f70657274696573223a7b226461746574696d65223a22323032352d30372d31345431353a34323a34392e3233363537365a222c22706c6174666f726d223a224c414e445341545f39222c22656f3a636c6f75645f636f766572223a352c22677364223a33302c2270726f6a3a65707367223a33323631377d2c22617373657473223a7b22726564223a7b2268726566223a2268747470733a2f2f6578616d706c652e696e76616c69642f444f2d4e4f542d46455443482e746966222c2274797065223a22696d6167652f746966663b206170706c69636174696f6e3d67656f746966663b2070726f66696c653d636c6f75642d6f7074696d697a6564222c22656f3a62616e6473223a5b7b22636f6d6d6f6e5f6e616d65223a22726564227d5d7d7d7d5d2c226c696e6b73223a5b5d7d",
+      "receivedAt": "2026-01-02T00:00:00Z",
+      "expected": {
+        "schemaVersion": "rs.scene.inspection.v1",
+        "mode": "synthetic",
+        "operationRef": "gsc.rs-scene-inspect.v1",
+        "executionRef": "inspection:parity",
+        "verificationRef": null,
+        "provenance": {
+          "sourceId": "fixture:landsat-stac",
+          "sourceVersion": "collection-2",
+          "artifactId": "sha256:26ccabbb335b11f6e44897514949716fcfe35822cf24c59274828452a9d04b43",
+          "evidenceId": "evidence:rs:21523e7bcb1347ae70fe1f8e63fa53e71ab009374be47ff2769e660df452c212",
+          "retrievedAt": "2026-01-02T00:00:00Z",
+          "knownAt": "2026-01-02T00:00:00Z",
+          "publishedAt": null
+        },
+        "query": {
+          "schemaVersion": "rs.scene.query.v1",
+          "aoi": {
+            "crs": "OGC:CRS84",
+            "bbox": [
+              -80.25,
+              42.95,
+              -78.5,
+              44.5
+            ]
+          },
+          "interval": {
+            "start": "2025-07-01T00:00:00Z",
+            "end": "2025-07-31T23:59:59Z"
+          },
+          "maxCloudCoverPercent": 30,
+          "knownAtOrBefore": null,
+          "limit": 10
+        },
+        "accounting": {
+          "fetched": 1,
+          "selected": 1,
+          "filtered": 0,
+          "rejected": 0,
+          "undetermined": 0
+        },
+        "rowDecisions": [
+          {
+            "index": 0,
+            "disposition": "selected",
+            "reason": null
+          }
+        ],
+        "scenes": [
+          {
+            "sceneId": "landsat-c2l2-sr/synthetic-clear",
+            "stacVersion": "1.0.0",
+            "bbox": [
+              -80,
+              43,
+              -79,
+              44
+            ],
+            "nominalDatetime": "2025-07-14T15:42:49.236576Z",
+            "acquisitionInterval": {
+              "start": "2025-07-14T15:42:49.236576Z",
+              "end": "2025-07-14T15:42:49.236576Z"
+            },
+            "metadataCreatedAt": null,
+            "metadataUpdatedAt": null,
+            "platform": "LANDSAT_9",
+            "groundSampleDistanceMeters": 30,
+            "sceneCloudCoverPercent": 5,
+            "assets": [
+              {
+                "key": "red",
+                "declaredMediaType": "image/tiff; application=geotiff; profile=cloud-optimized",
+                "declaredCog": true,
+                "commonBands": [
+                  "red"
+                ],
+                "projectedCrs": "EPSG:32617"
+              }
+            ]
+          }
+        ],
+        "page": {
+          "nextPageAdvertised": false,
+          "reportedMatched": null,
+          "catalogCompleteness": "NOT_ESTABLISHED"
+        },
+        "limits": {
+          "spatialPredicate": "BBOX_CANDIDATE_ONLY",
+          "aoiPixelCoverage": null,
+          "aoiCloudCover": null,
+          "pixelsRead": 0,
+          "positionalAccuracyMeters": null,
+          "physicalCause": "NOT_ESTABLISHED",
+          "confidence": null,
+          "originVerification": "NOT_PERFORMED",
+          "admission": "NOT_PERFORMED",
+          "release": "NOT_PERFORMED"
+        },
+        "emptyKind": null,
+        "representationId": "rs-scenes:b6ee638d2a3d47400406d219f2ff40bff7728840b2eb30445fe52c76f47af917",
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "id": "landsat-c2l2-sr/synthetic-clear",
+              "bbox": [
+                -80,
+                43,
+                -79,
+                44
+              ],
+              "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      -80,
+                      43
+                    ],
+                    [
+                      -79,
+                      43
+                    ],
+                    [
+                      -79,
+                      44
+                    ],
+                    [
+                      -80,
+                      44
+                    ],
+                    [
+                      -80,
+                      43
+                    ]
+                  ]
+                ]
+              },
+              "properties": {
+                "sceneId": "landsat-c2l2-sr/synthetic-clear",
+                "geometryBasis": "STAC_BBOX_ENVELOPE",
+                "mode": "synthetic",
+                "representationId": "rs-scenes:b6ee638d2a3d47400406d219f2ff40bff7728840b2eb30445fe52c76f47af917",
+                "evidenceId": "evidence:rs:21523e7bcb1347ae70fe1f8e63fa53e71ab009374be47ff2769e660df452c212",
+                "sourceId": "fixture:landsat-stac",
+                "nominalDatetime": "2025-07-14T15:42:49.236576Z",
+                "sceneCloudCoverPercent": 5,
+                "knownAt": "2026-01-02T00:00:00Z",
+                "admission": "NOT_PERFORMED",
+                "release": "NOT_PERFORMED",
+                "pixelsRead": 0
+              }
+            }
+          ]
+        },
+        "feedGap": null
+      }
+    },
+    {
+      "name": "empty-page",
+      "query": {
+        "schemaVersion": "rs.scene.query.v1",
+        "aoi": {
+          "crs": "OGC:CRS84",
+          "bbox": [
+            -80.25,
+            42.95,
+            -78.5,
+            44.5
+          ]
+        },
+        "interval": {
+          "start": "2025-07-01T00:00:00Z",
+          "end": "2025-07-31T23:59:59Z"
+        },
+        "maxCloudCoverPercent": 30,
+        "knownAtOrBefore": null,
+        "limit": 10
+      },
+      "stacBytesHex": "7b2274797065223a2246656174757265436f6c6c656374696f6e222c226665617475726573223a5b5d2c226c696e6b73223a5b5d7d",
+      "receivedAt": "2026-01-02T00:00:00Z",
+      "expected": {
+        "schemaVersion": "rs.scene.inspection.v1",
+        "mode": "synthetic",
+        "operationRef": "gsc.rs-scene-inspect.v1",
+        "executionRef": "inspection:parity",
+        "verificationRef": null,
+        "provenance": {
+          "sourceId": "fixture:landsat-stac",
+          "sourceVersion": "collection-2",
+          "artifactId": "sha256:b9e9eff3900d52d79e0b79e83053ee338ee09a845b9da0adf68c37fc3a706e76",
+          "evidenceId": "evidence:rs:a8e4ee23bc067fd2c4c5cc36262ebd6a54db680a9211170e3c7fd5cf6e8528d8",
+          "retrievedAt": "2026-01-02T00:00:00Z",
+          "knownAt": "2026-01-02T00:00:00Z",
+          "publishedAt": null
+        },
+        "query": {
+          "schemaVersion": "rs.scene.query.v1",
+          "aoi": {
+            "crs": "OGC:CRS84",
+            "bbox": [
+              -80.25,
+              42.95,
+              -78.5,
+              44.5
+            ]
+          },
+          "interval": {
+            "start": "2025-07-01T00:00:00Z",
+            "end": "2025-07-31T23:59:59Z"
+          },
+          "maxCloudCoverPercent": 30,
+          "knownAtOrBefore": null,
+          "limit": 10
+        },
+        "accounting": {
+          "fetched": 0,
+          "selected": 0,
+          "filtered": 0,
+          "rejected": 0,
+          "undetermined": 0
+        },
+        "rowDecisions": [],
+        "scenes": [],
+        "page": {
+          "nextPageAdvertised": false,
+          "reportedMatched": null,
+          "catalogCompleteness": "NOT_ESTABLISHED"
+        },
+        "limits": {
+          "spatialPredicate": "BBOX_CANDIDATE_ONLY",
+          "aoiPixelCoverage": null,
+          "aoiCloudCover": null,
+          "pixelsRead": 0,
+          "positionalAccuracyMeters": null,
+          "physicalCause": "NOT_ESTABLISHED",
+          "confidence": null,
+          "originVerification": "NOT_PERFORMED",
+          "admission": "NOT_PERFORMED",
+          "release": "NOT_PERFORMED"
+        },
+        "emptyKind": "EMPTY_RETURNED_PAGE",
+        "representationId": "rs-scenes:4ef1d047c4e9a882c64042dd67f4551d5914e31348c0a1da0a05357714110f7a",
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": []
+        },
+        "feedGap": {
+          "schemaVersion": "industrial-observation-quality.v1",
+          "disposition": "REPRESENTED",
+          "record": {
+            "kind": "FEED_GAP",
+            "mode": "synthetic",
+            "subjectRef": "catalog:landsat-c2l2-sr",
+            "times": {
+              "eventWindow": null,
+              "measurementWindow": {
+                "start": "2025-07-01T00:00:00Z",
+                "end": "2025-07-31T23:59:59Z"
+              },
+              "publishedAt": null,
+              "retrievedAt": "2026-01-02T00:00:00Z"
+            },
+            "evidenceIds": [
+              "evidence:rs:a8e4ee23bc067fd2c4c5cc36262ebd6a54db680a9211170e3c7fd5cf6e8528d8"
+            ],
+            "provenance": [
+              {
+                "evidenceId": "evidence:rs:a8e4ee23bc067fd2c4c5cc36262ebd6a54db680a9211170e3c7fd5cf6e8528d8",
+                "artifactId": "sha256:b9e9eff3900d52d79e0b79e83053ee338ee09a845b9da0adf68c37fc3a706e76",
+                "sourceId": "fixture:landsat-stac",
+                "sourceVersion": "collection-2"
+              }
+            ],
+            "payload": {
+              "kind": "FEED_GAP",
+              "feedRef": "usgs-landsat-c2l2-stac",
+              "queryRef": "query:67694e146cd91e39ab3f3e6d6da636ebe94d10796a4c3054995f517fdb3835f4",
+              "returnedRecords": 0,
+              "coverage": "unknown",
+              "coverageEvidenceId": null,
+              "collectionHealth": "unknown",
+              "healthEvidenceId": null
+            },
+            "confidence": null,
+            "physicalCause": "NOT_ESTABLISHED",
+            "admission": "NOT_PERFORMED"
+          }
+        }
+      }
+    },
+    {
+      "name": "cloud-unknown",
+      "query": {
+        "schemaVersion": "rs.scene.query.v1",
+        "aoi": {
+          "crs": "OGC:CRS84",
+          "bbox": [
+            -80.25,
+            42.95,
+            -78.5,
+            44.5
+          ]
+        },
+        "interval": {
+          "start": "2025-07-01T00:00:00Z",
+          "end": "2025-07-31T23:59:59Z"
+        },
+        "maxCloudCoverPercent": 30,
+        "knownAtOrBefore": null,
+        "limit": 10
+      },
+      "stacBytesHex": "7b2274797065223a2246656174757265436f6c6c656374696f6e222c226665617475726573223a5b7b2274797065223a2246656174757265222c226964223a2273796e7468657469632d636c656172222c22636f6c6c656374696f6e223a226c616e647361742d63326c322d7372222c22737461635f76657273696f6e223a22312e302e30222c22737461635f657874656e73696f6e73223a5b5d2c226c696e6b73223a5b5d2c2262626f78223a5b2d38302c34332c2d37392c34345d2c2267656f6d65747279223a7b2274797065223a22506f6c79676f6e222c22636f6f7264696e61746573223a5b5b5b2d38302c34335d2c5b2d37392c34335d2c5b2d37392c34345d2c5b2d38302c34345d2c5b2d38302c34335d5d5d7d2c2270726f70657274696573223a7b226461746574696d65223a22323032352d30372d31345431353a34323a34392e3233363537365a222c22706c6174666f726d223a224c414e445341545f39222c22677364223a33302c2270726f6a3a65707367223a33323631377d2c22617373657473223a7b22726564223a7b2268726566223a2268747470733a2f2f6578616d706c652e696e76616c69642f444f2d4e4f542d46455443482e746966222c2274797065223a22696d6167652f746966663b206170706c69636174696f6e3d67656f746966663b2070726f66696c653d636c6f75642d6f7074696d697a6564222c22656f3a62616e6473223a5b7b22636f6d6d6f6e5f6e616d65223a22726564227d5d7d7d7d5d2c226c696e6b73223a5b5d7d",
+      "receivedAt": "2026-01-02T00:00:00Z",
+      "expected": {
+        "schemaVersion": "rs.scene.inspection.v1",
+        "mode": "synthetic",
+        "operationRef": "gsc.rs-scene-inspect.v1",
+        "executionRef": "inspection:parity",
+        "verificationRef": null,
+        "provenance": {
+          "sourceId": "fixture:landsat-stac",
+          "sourceVersion": "collection-2",
+          "artifactId": "sha256:042938fce1f2a6cddb8d65ef56718a1dd63c9d0ff67b4acec14faa47faaa1ce1",
+          "evidenceId": "evidence:rs:976469904a8fe1dea24ee5def6ee108bb3c3aa9e2e6a59cce238e3c463f8d5ee",
+          "retrievedAt": "2026-01-02T00:00:00Z",
+          "knownAt": "2026-01-02T00:00:00Z",
+          "publishedAt": null
+        },
+        "query": {
+          "schemaVersion": "rs.scene.query.v1",
+          "aoi": {
+            "crs": "OGC:CRS84",
+            "bbox": [
+              -80.25,
+              42.95,
+              -78.5,
+              44.5
+            ]
+          },
+          "interval": {
+            "start": "2025-07-01T00:00:00Z",
+            "end": "2025-07-31T23:59:59Z"
+          },
+          "maxCloudCoverPercent": 30,
+          "knownAtOrBefore": null,
+          "limit": 10
+        },
+        "accounting": {
+          "fetched": 1,
+          "selected": 0,
+          "filtered": 0,
+          "rejected": 0,
+          "undetermined": 1
+        },
+        "rowDecisions": [
+          {
+            "index": 0,
+            "disposition": "undetermined",
+            "reason": "CLOUD_COVER_UNKNOWN"
+          }
+        ],
+        "scenes": [],
+        "page": {
+          "nextPageAdvertised": false,
+          "reportedMatched": null,
+          "catalogCompleteness": "NOT_ESTABLISHED"
+        },
+        "limits": {
+          "spatialPredicate": "BBOX_CANDIDATE_ONLY",
+          "aoiPixelCoverage": null,
+          "aoiCloudCover": null,
+          "pixelsRead": 0,
+          "positionalAccuracyMeters": null,
+          "physicalCause": "NOT_ESTABLISHED",
+          "confidence": null,
+          "originVerification": "NOT_PERFORMED",
+          "admission": "NOT_PERFORMED",
+          "release": "NOT_PERFORMED"
+        },
+        "emptyKind": "NO_SELECTED_METADATA_CANDIDATES",
+        "representationId": "rs-scenes:81114c5a575d630a3487c8295a9ee2c6065152061b86c60d739f14bcb816a3bc",
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": []
+        },
+        "feedGap": null
+      }
+    },
+    {
+      "name": "duplicate-item",
+      "query": {
+        "schemaVersion": "rs.scene.query.v1",
+        "aoi": {
+          "crs": "OGC:CRS84",
+          "bbox": [
+            -80.25,
+            42.95,
+            -78.5,
+            44.5
+          ]
+        },
+        "interval": {
+          "start": "2025-07-01T00:00:00Z",
+          "end": "2025-07-31T23:59:59Z"
+        },
+        "maxCloudCoverPercent": 30,
+        "knownAtOrBefore": null,
+        "limit": 10
+      },
+      "stacBytesHex": "7b2274797065223a2246656174757265436f6c6c656374696f6e222c226665617475726573223a5b7b2274797065223a2246656174757265222c226964223a2273796e7468657469632d636c656172222c22636f6c6c656374696f6e223a226c616e647361742d63326c322d7372222c22737461635f76657273696f6e223a22312e302e30222c22737461635f657874656e73696f6e73223a5b5d2c226c696e6b73223a5b5d2c2262626f78223a5b2d38302c34332c2d37392c34345d2c2267656f6d65747279223a7b2274797065223a22506f6c79676f6e222c22636f6f7264696e61746573223a5b5b5b2d38302c34335d2c5b2d37392c34335d2c5b2d37392c34345d2c5b2d38302c34345d2c5b2d38302c34335d5d5d7d2c2270726f70657274696573223a7b226461746574696d65223a22323032352d30372d31345431353a34323a34392e3233363537365a222c22706c6174666f726d223a224c414e445341545f39222c22656f3a636c6f75645f636f766572223a352c22677364223a33302c2270726f6a3a65707367223a33323631377d2c22617373657473223a7b22726564223a7b2268726566223a2268747470733a2f2f6578616d706c652e696e76616c69642f444f2d4e4f542d46455443482e746966222c2274797065223a22696d6167652f746966663b206170706c69636174696f6e3d67656f746966663b2070726f66696c653d636c6f75642d6f7074696d697a6564222c22656f3a62616e6473223a5b7b22636f6d6d6f6e5f6e616d65223a22726564227d5d7d7d7d2c7b2274797065223a2246656174757265222c226964223a2273796e7468657469632d636c656172222c22636f6c6c656374696f6e223a226c616e647361742d63326c322d7372222c22737461635f76657273696f6e223a22312e302e30222c22737461635f657874656e73696f6e73223a5b5d2c226c696e6b73223a5b5d2c2262626f78223a5b2d38302c34332c2d37392c34345d2c2267656f6d65747279223a7b2274797065223a22506f6c79676f6e222c22636f6f7264696e61746573223a5b5b5b2d38302c34335d2c5b2d37392c34335d2c5b2d37392c34345d2c5b2d38302c34345d2c5b2d38302c34335d5d5d7d2c2270726f70657274696573223a7b226461746574696d65223a22323032352d30372d31345431353a34323a34392e3233363537365a222c22706c6174666f726d223a224c414e445341545f39222c22656f3a636c6f75645f636f766572223a352c22677364223a33302c2270726f6a3a65707367223a33323631377d2c22617373657473223a7b22726564223a7b2268726566223a2268747470733a2f2f6578616d706c652e696e76616c69642f444f2d4e4f542d46455443482e746966222c2274797065223a22696d6167652f746966663b206170706c69636174696f6e3d67656f746966663b2070726f66696c653d636c6f75642d6f7074696d697a6564222c22656f3a62616e6473223a5b7b22636f6d6d6f6e5f6e616d65223a22726564227d5d7d7d7d5d2c226c696e6b73223a5b5d7d",
+      "receivedAt": "2026-01-02T00:00:00Z",
+      "expected": {
+        "schemaVersion": "rs.scene.inspection.v1",
+        "mode": "synthetic",
+        "operationRef": "gsc.rs-scene-inspect.v1",
+        "executionRef": "inspection:parity",
+        "verificationRef": null,
+        "provenance": {
+          "sourceId": "fixture:landsat-stac",
+          "sourceVersion": "collection-2",
+          "artifactId": "sha256:e6596e8486ed67b471670dec6795d36359908d186814f443cb2ac77dae18d56c",
+          "evidenceId": "evidence:rs:dd7664011ce2af5b844770cd297d295d506e705527e55727324d5f3cf1c69dff",
+          "retrievedAt": "2026-01-02T00:00:00Z",
+          "knownAt": "2026-01-02T00:00:00Z",
+          "publishedAt": null
+        },
+        "query": {
+          "schemaVersion": "rs.scene.query.v1",
+          "aoi": {
+            "crs": "OGC:CRS84",
+            "bbox": [
+              -80.25,
+              42.95,
+              -78.5,
+              44.5
+            ]
+          },
+          "interval": {
+            "start": "2025-07-01T00:00:00Z",
+            "end": "2025-07-31T23:59:59Z"
+          },
+          "maxCloudCoverPercent": 30,
+          "knownAtOrBefore": null,
+          "limit": 10
+        },
+        "accounting": {
+          "fetched": 2,
+          "selected": 1,
+          "filtered": 1,
+          "rejected": 0,
+          "undetermined": 0
+        },
+        "rowDecisions": [
+          {
+            "index": 0,
+            "disposition": "selected",
+            "reason": null
+          },
+          {
+            "index": 1,
+            "disposition": "filtered",
+            "reason": "DUPLICATE_ITEM"
+          }
+        ],
+        "scenes": [
+          {
+            "sceneId": "landsat-c2l2-sr/synthetic-clear",
+            "stacVersion": "1.0.0",
+            "bbox": [
+              -80,
+              43,
+              -79,
+              44
+            ],
+            "nominalDatetime": "2025-07-14T15:42:49.236576Z",
+            "acquisitionInterval": {
+              "start": "2025-07-14T15:42:49.236576Z",
+              "end": "2025-07-14T15:42:49.236576Z"
+            },
+            "metadataCreatedAt": null,
+            "metadataUpdatedAt": null,
+            "platform": "LANDSAT_9",
+            "groundSampleDistanceMeters": 30,
+            "sceneCloudCoverPercent": 5,
+            "assets": [
+              {
+                "key": "red",
+                "declaredMediaType": "image/tiff; application=geotiff; profile=cloud-optimized",
+                "declaredCog": true,
+                "commonBands": [
+                  "red"
+                ],
+                "projectedCrs": "EPSG:32617"
+              }
+            ]
+          }
+        ],
+        "page": {
+          "nextPageAdvertised": false,
+          "reportedMatched": null,
+          "catalogCompleteness": "NOT_ESTABLISHED"
+        },
+        "limits": {
+          "spatialPredicate": "BBOX_CANDIDATE_ONLY",
+          "aoiPixelCoverage": null,
+          "aoiCloudCover": null,
+          "pixelsRead": 0,
+          "positionalAccuracyMeters": null,
+          "physicalCause": "NOT_ESTABLISHED",
+          "confidence": null,
+          "originVerification": "NOT_PERFORMED",
+          "admission": "NOT_PERFORMED",
+          "release": "NOT_PERFORMED"
+        },
+        "emptyKind": null,
+        "representationId": "rs-scenes:c18b51bd03e68e2f3b316ea21b54b0967ca612a7c40de998134112686419a05a",
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "id": "landsat-c2l2-sr/synthetic-clear",
+              "bbox": [
+                -80,
+                43,
+                -79,
+                44
+              ],
+              "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      -80,
+                      43
+                    ],
+                    [
+                      -79,
+                      43
+                    ],
+                    [
+                      -79,
+                      44
+                    ],
+                    [
+                      -80,
+                      44
+                    ],
+                    [
+                      -80,
+                      43
+                    ]
+                  ]
+                ]
+              },
+              "properties": {
+                "sceneId": "landsat-c2l2-sr/synthetic-clear",
+                "geometryBasis": "STAC_BBOX_ENVELOPE",
+                "mode": "synthetic",
+                "representationId": "rs-scenes:c18b51bd03e68e2f3b316ea21b54b0967ca612a7c40de998134112686419a05a",
+                "evidenceId": "evidence:rs:dd7664011ce2af5b844770cd297d295d506e705527e55727324d5f3cf1c69dff",
+                "sourceId": "fixture:landsat-stac",
+                "nominalDatetime": "2025-07-14T15:42:49.236576Z",
+                "sceneCloudCoverPercent": 5,
+                "knownAt": "2026-01-02T00:00:00Z",
+                "admission": "NOT_PERFORMED",
+                "release": "NOT_PERFORMED",
+                "pixelsRead": 0
+              }
+            }
+          ]
+        },
+        "feedGap": null
+      }
+    },
+    {
+      "name": "conflicting-item",
+      "query": {
+        "schemaVersion": "rs.scene.query.v1",
+        "aoi": {
+          "crs": "OGC:CRS84",
+          "bbox": [
+            -80.25,
+            42.95,
+            -78.5,
+            44.5
+          ]
+        },
+        "interval": {
+          "start": "2025-07-01T00:00:00Z",
+          "end": "2025-07-31T23:59:59Z"
+        },
+        "maxCloudCoverPercent": 30,
+        "knownAtOrBefore": null,
+        "limit": 10
+      },
+      "stacBytesHex": "7b2274797065223a2246656174757265436f6c6c656374696f6e222c226665617475726573223a5b7b2274797065223a2246656174757265222c226964223a2273796e7468657469632d636c656172222c22636f6c6c656374696f6e223a226c616e647361742d63326c322d7372222c22737461635f76657273696f6e223a22312e302e30222c22737461635f657874656e73696f6e73223a5b5d2c226c696e6b73223a5b5d2c2262626f78223a5b2d38302c34332c2d37392c34345d2c2267656f6d65747279223a7b2274797065223a22506f6c79676f6e222c22636f6f7264696e61746573223a5b5b5b2d38302c34335d2c5b2d37392c34335d2c5b2d37392c34345d2c5b2d38302c34345d2c5b2d38302c34335d5d5d7d2c2270726f70657274696573223a7b226461746574696d65223a22323032352d30372d31345431353a34323a34392e3233363537365a222c22706c6174666f726d223a224c414e445341545f39222c22656f3a636c6f75645f636f766572223a352c22677364223a33302c2270726f6a3a65707367223a33323631377d2c22617373657473223a7b22726564223a7b2268726566223a2268747470733a2f2f6578616d706c652e696e76616c69642f444f2d4e4f542d46455443482e746966222c2274797065223a22696d6167652f746966663b206170706c69636174696f6e3d67656f746966663b2070726f66696c653d636c6f75642d6f7074696d697a6564222c22656f3a62616e6473223a5b7b22636f6d6d6f6e5f6e616d65223a22726564227d5d7d7d7d2c7b2274797065223a2246656174757265222c226964223a2273796e7468657469632d636c656172222c22636f6c6c656374696f6e223a226c616e647361742d63326c322d7372222c22737461635f76657273696f6e223a22312e302e30222c22737461635f657874656e73696f6e73223a5b5d2c226c696e6b73223a5b5d2c2262626f78223a5b2d38302c34332c2d37392c34345d2c2267656f6d65747279223a7b2274797065223a22506f6c79676f6e222c22636f6f7264696e61746573223a5b5b5b2d38302c34335d2c5b2d37392c34335d2c5b2d37392c34345d2c5b2d38302c34345d2c5b2d38302c34335d5d5d7d2c2270726f70657274696573223a7b226461746574696d65223a22323032352d30372d31345431353a34323a34392e3233363537365a222c22706c6174666f726d223a224c414e445341545f39222c22656f3a636c6f75645f636f766572223a352c22677364223a36302c2270726f6a3a65707367223a33323631377d2c22617373657473223a7b22726564223a7b2268726566223a2268747470733a2f2f6578616d706c652e696e76616c69642f444f2d4e4f542d46455443482e746966222c2274797065223a22696d6167652f746966663b206170706c69636174696f6e3d67656f746966663b2070726f66696c653d636c6f75642d6f7074696d697a6564222c22656f3a62616e6473223a5b7b22636f6d6d6f6e5f6e616d65223a22726564227d5d7d7d7d5d2c226c696e6b73223a5b5d7d",
+      "receivedAt": "2026-01-02T00:00:00Z",
+      "expected": {
+        "schemaVersion": "rs.scene.inspection.v1",
+        "mode": "synthetic",
+        "operationRef": "gsc.rs-scene-inspect.v1",
+        "executionRef": "inspection:parity",
+        "verificationRef": null,
+        "provenance": {
+          "sourceId": "fixture:landsat-stac",
+          "sourceVersion": "collection-2",
+          "artifactId": "sha256:de455ffa331d715abdf6c6c60a56c9fb3770619040d33faea6f1e0d20d3f62ac",
+          "evidenceId": "evidence:rs:8c164bb867e0a0654f9752f892101dc60398bdfb768abaa6305217917ef96a90",
+          "retrievedAt": "2026-01-02T00:00:00Z",
+          "knownAt": "2026-01-02T00:00:00Z",
+          "publishedAt": null
+        },
+        "query": {
+          "schemaVersion": "rs.scene.query.v1",
+          "aoi": {
+            "crs": "OGC:CRS84",
+            "bbox": [
+              -80.25,
+              42.95,
+              -78.5,
+              44.5
+            ]
+          },
+          "interval": {
+            "start": "2025-07-01T00:00:00Z",
+            "end": "2025-07-31T23:59:59Z"
+          },
+          "maxCloudCoverPercent": 30,
+          "knownAtOrBefore": null,
+          "limit": 10
+        },
+        "accounting": {
+          "fetched": 2,
+          "selected": 0,
+          "filtered": 0,
+          "rejected": 2,
+          "undetermined": 0
+        },
+        "rowDecisions": [
+          {
+            "index": 0,
+            "disposition": "rejected",
+            "reason": "CONFLICTING_ITEM_VERSIONS"
+          },
+          {
+            "index": 1,
+            "disposition": "rejected",
+            "reason": "CONFLICTING_ITEM_VERSIONS"
+          }
+        ],
+        "scenes": [],
+        "page": {
+          "nextPageAdvertised": false,
+          "reportedMatched": null,
+          "catalogCompleteness": "NOT_ESTABLISHED"
+        },
+        "limits": {
+          "spatialPredicate": "BBOX_CANDIDATE_ONLY",
+          "aoiPixelCoverage": null,
+          "aoiCloudCover": null,
+          "pixelsRead": 0,
+          "positionalAccuracyMeters": null,
+          "physicalCause": "NOT_ESTABLISHED",
+          "confidence": null,
+          "originVerification": "NOT_PERFORMED",
+          "admission": "NOT_PERFORMED",
+          "release": "NOT_PERFORMED"
+        },
+        "emptyKind": "NO_SELECTED_METADATA_CANDIDATES",
+        "representationId": "rs-scenes:781c9b636569bb6a11ef232577b55525348b104db09a3a9e552e60fb4169da63",
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": []
+        },
+        "feedGap": null
+      }
+    },
+    {
+      "name": "invalid-geometry",
+      "query": {
+        "schemaVersion": "rs.scene.query.v1",
+        "aoi": {
+          "crs": "OGC:CRS84",
+          "bbox": [
+            -80.25,
+            42.95,
+            -78.5,
+            44.5
+          ]
+        },
+        "interval": {
+          "start": "2025-07-01T00:00:00Z",
+          "end": "2025-07-31T23:59:59Z"
+        },
+        "maxCloudCoverPercent": 30,
+        "knownAtOrBefore": null,
+        "limit": 10
+      },
+      "stacBytesHex": "7b2274797065223a2246656174757265436f6c6c656374696f6e222c226665617475726573223a5b7b2274797065223a2246656174757265222c226964223a2273796e7468657469632d636c656172222c22636f6c6c656374696f6e223a226c616e647361742d63326c322d7372222c22737461635f76657273696f6e223a22312e302e30222c22737461635f657874656e73696f6e73223a5b5d2c226c696e6b73223a5b5d2c2262626f78223a5b2d38302c34332c2d37392c34345d2c2267656f6d65747279223a7b2274797065223a22506f6c79676f6e222c22636f6f7264696e61746573223a5b5b5b2d38302c34335d2c5b3939392c34335d2c5b2d37392c34345d2c5b2d38302c34345d2c5b2d38302c34335d5d5d7d2c2270726f70657274696573223a7b226461746574696d65223a22323032352d30372d31345431353a34323a34392e3233363537365a222c22706c6174666f726d223a224c414e445341545f39222c22656f3a636c6f75645f636f766572223a352c22677364223a33302c2270726f6a3a65707367223a33323631377d2c22617373657473223a7b22726564223a7b2268726566223a2268747470733a2f2f6578616d706c652e696e76616c69642f444f2d4e4f542d46455443482e746966222c2274797065223a22696d6167652f746966663b206170706c69636174696f6e3d67656f746966663b2070726f66696c653d636c6f75642d6f7074696d697a6564222c22656f3a62616e6473223a5b7b22636f6d6d6f6e5f6e616d65223a22726564227d5d7d7d7d5d2c226c696e6b73223a5b5d7d",
+      "receivedAt": "2026-01-02T00:00:00Z",
+      "expected": {
+        "schemaVersion": "rs.scene.inspection.v1",
+        "mode": "synthetic",
+        "operationRef": "gsc.rs-scene-inspect.v1",
+        "executionRef": "inspection:parity",
+        "verificationRef": null,
+        "provenance": {
+          "sourceId": "fixture:landsat-stac",
+          "sourceVersion": "collection-2",
+          "artifactId": "sha256:3b7737a45840e08f9746de0faa7ad79aa609a7969a636fa22942703c3174a17c",
+          "evidenceId": "evidence:rs:c3d2710aea2ce68fd64b931b681c0f380741bfabdddc7277a767ecf564dee454",
+          "retrievedAt": "2026-01-02T00:00:00Z",
+          "knownAt": "2026-01-02T00:00:00Z",
+          "publishedAt": null
+        },
+        "query": {
+          "schemaVersion": "rs.scene.query.v1",
+          "aoi": {
+            "crs": "OGC:CRS84",
+            "bbox": [
+              -80.25,
+              42.95,
+              -78.5,
+              44.5
+            ]
+          },
+          "interval": {
+            "start": "2025-07-01T00:00:00Z",
+            "end": "2025-07-31T23:59:59Z"
+          },
+          "maxCloudCoverPercent": 30,
+          "knownAtOrBefore": null,
+          "limit": 10
+        },
+        "accounting": {
+          "fetched": 1,
+          "selected": 0,
+          "filtered": 0,
+          "rejected": 1,
+          "undetermined": 0
+        },
+        "rowDecisions": [
+          {
+            "index": 0,
+            "disposition": "rejected",
+            "reason": "INVALID_GEOMETRY"
+          }
+        ],
+        "scenes": [],
+        "page": {
+          "nextPageAdvertised": false,
+          "reportedMatched": null,
+          "catalogCompleteness": "NOT_ESTABLISHED"
+        },
+        "limits": {
+          "spatialPredicate": "BBOX_CANDIDATE_ONLY",
+          "aoiPixelCoverage": null,
+          "aoiCloudCover": null,
+          "pixelsRead": 0,
+          "positionalAccuracyMeters": null,
+          "physicalCause": "NOT_ESTABLISHED",
+          "confidence": null,
+          "originVerification": "NOT_PERFORMED",
+          "admission": "NOT_PERFORMED",
+          "release": "NOT_PERFORMED"
+        },
+        "emptyKind": "NO_SELECTED_METADATA_CANDIDATES",
+        "representationId": "rs-scenes:6ad58d817d026210e1d3756c679286b49ff6f78eba368fbc8fc01f54302076e0",
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": []
+        },
+        "feedGap": null
+      }
+    },
+    {
+      "name": "next-page",
+      "query": {
+        "schemaVersion": "rs.scene.query.v1",
+        "aoi": {
+          "crs": "OGC:CRS84",
+          "bbox": [
+            -80.25,
+            42.95,
+            -78.5,
+            44.5
+          ]
+        },
+        "interval": {
+          "start": "2025-07-01T00:00:00Z",
+          "end": "2025-07-31T23:59:59Z"
+        },
+        "maxCloudCoverPercent": 30,
+        "knownAtOrBefore": null,
+        "limit": 10
+      },
+      "stacBytesHex": "7b2274797065223a2246656174757265436f6c6c656374696f6e222c226665617475726573223a5b7b2274797065223a2246656174757265222c226964223a2273796e7468657469632d636c656172222c22636f6c6c656374696f6e223a226c616e647361742d63326c322d7372222c22737461635f76657273696f6e223a22312e302e30222c22737461635f657874656e73696f6e73223a5b5d2c226c696e6b73223a5b5d2c2262626f78223a5b2d38302c34332c2d37392c34345d2c2267656f6d65747279223a7b2274797065223a22506f6c79676f6e222c22636f6f7264696e61746573223a5b5b5b2d38302c34335d2c5b2d37392c34335d2c5b2d37392c34345d2c5b2d38302c34345d2c5b2d38302c34335d5d5d7d2c2270726f70657274696573223a7b226461746574696d65223a22323032352d30372d31345431353a34323a34392e3233363537365a222c22706c6174666f726d223a224c414e445341545f39222c22656f3a636c6f75645f636f766572223a352c22677364223a33302c2270726f6a3a65707367223a33323631377d2c22617373657473223a7b22726564223a7b2268726566223a2268747470733a2f2f6578616d706c652e696e76616c69642f444f2d4e4f542d46455443482e746966222c2274797065223a22696d6167652f746966663b206170706c69636174696f6e3d67656f746966663b2070726f66696c653d636c6f75642d6f7074696d697a6564222c22656f3a62616e6473223a5b7b22636f6d6d6f6e5f6e616d65223a22726564227d5d7d7d7d5d2c226c696e6b73223a5b7b2272656c223a226e657874222c2268726566223a2268747470733a2f2f6578616d706c652e696e76616c69642f6e657665722d666f6c6c6f77227d5d7d",
+      "receivedAt": "2026-01-02T00:00:00Z",
+      "expected": {
+        "schemaVersion": "rs.scene.inspection.v1",
+        "mode": "synthetic",
+        "operationRef": "gsc.rs-scene-inspect.v1",
+        "executionRef": "inspection:parity",
+        "verificationRef": null,
+        "provenance": {
+          "sourceId": "fixture:landsat-stac",
+          "sourceVersion": "collection-2",
+          "artifactId": "sha256:9766ddd7973056bb5a22f4c518f0a6fa90e9fe50d189ebf1ea6bfb5efa3cc892",
+          "evidenceId": "evidence:rs:bcc81a4ba05b1cde0541ecf3c8214eb4c9e590c7fe99c089b9390d3edbae3529",
+          "retrievedAt": "2026-01-02T00:00:00Z",
+          "knownAt": "2026-01-02T00:00:00Z",
+          "publishedAt": null
+        },
+        "query": {
+          "schemaVersion": "rs.scene.query.v1",
+          "aoi": {
+            "crs": "OGC:CRS84",
+            "bbox": [
+              -80.25,
+              42.95,
+              -78.5,
+              44.5
+            ]
+          },
+          "interval": {
+            "start": "2025-07-01T00:00:00Z",
+            "end": "2025-07-31T23:59:59Z"
+          },
+          "maxCloudCoverPercent": 30,
+          "knownAtOrBefore": null,
+          "limit": 10
+        },
+        "accounting": {
+          "fetched": 1,
+          "selected": 1,
+          "filtered": 0,
+          "rejected": 0,
+          "undetermined": 0
+        },
+        "rowDecisions": [
+          {
+            "index": 0,
+            "disposition": "selected",
+            "reason": null
+          }
+        ],
+        "scenes": [
+          {
+            "sceneId": "landsat-c2l2-sr/synthetic-clear",
+            "stacVersion": "1.0.0",
+            "bbox": [
+              -80,
+              43,
+              -79,
+              44
+            ],
+            "nominalDatetime": "2025-07-14T15:42:49.236576Z",
+            "acquisitionInterval": {
+              "start": "2025-07-14T15:42:49.236576Z",
+              "end": "2025-07-14T15:42:49.236576Z"
+            },
+            "metadataCreatedAt": null,
+            "metadataUpdatedAt": null,
+            "platform": "LANDSAT_9",
+            "groundSampleDistanceMeters": 30,
+            "sceneCloudCoverPercent": 5,
+            "assets": [
+              {
+                "key": "red",
+                "declaredMediaType": "image/tiff; application=geotiff; profile=cloud-optimized",
+                "declaredCog": true,
+                "commonBands": [
+                  "red"
+                ],
+                "projectedCrs": "EPSG:32617"
+              }
+            ]
+          }
+        ],
+        "page": {
+          "nextPageAdvertised": true,
+          "reportedMatched": null,
+          "catalogCompleteness": "NOT_ESTABLISHED"
+        },
+        "limits": {
+          "spatialPredicate": "BBOX_CANDIDATE_ONLY",
+          "aoiPixelCoverage": null,
+          "aoiCloudCover": null,
+          "pixelsRead": 0,
+          "positionalAccuracyMeters": null,
+          "physicalCause": "NOT_ESTABLISHED",
+          "confidence": null,
+          "originVerification": "NOT_PERFORMED",
+          "admission": "NOT_PERFORMED",
+          "release": "NOT_PERFORMED"
+        },
+        "emptyKind": null,
+        "representationId": "rs-scenes:751019ed78df6f56484eb79cc944d51e200ca017bbe37ece6265f49b0585fd7b",
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "id": "landsat-c2l2-sr/synthetic-clear",
+              "bbox": [
+                -80,
+                43,
+                -79,
+                44
+              ],
+              "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      -80,
+                      43
+                    ],
+                    [
+                      -79,
+                      43
+                    ],
+                    [
+                      -79,
+                      44
+                    ],
+                    [
+                      -80,
+                      44
+                    ],
+                    [
+                      -80,
+                      43
+                    ]
+                  ]
+                ]
+              },
+              "properties": {
+                "sceneId": "landsat-c2l2-sr/synthetic-clear",
+                "geometryBasis": "STAC_BBOX_ENVELOPE",
+                "mode": "synthetic",
+                "representationId": "rs-scenes:751019ed78df6f56484eb79cc944d51e200ca017bbe37ece6265f49b0585fd7b",
+                "evidenceId": "evidence:rs:bcc81a4ba05b1cde0541ecf3c8214eb4c9e590c7fe99c089b9390d3edbae3529",
+                "sourceId": "fixture:landsat-stac",
+                "nominalDatetime": "2025-07-14T15:42:49.236576Z",
+                "sceneCloudCoverPercent": 5,
+                "knownAt": "2026-01-02T00:00:00Z",
+                "admission": "NOT_PERFORMED",
+                "release": "NOT_PERFORMED",
+                "pixelsRead": 0
+              }
+            }
+          ]
+        },
+        "feedGap": null
+      }
+    },
+    {
+      "name": "wrong-collection",
+      "query": {
+        "schemaVersion": "rs.scene.query.v1",
+        "aoi": {
+          "crs": "OGC:CRS84",
+          "bbox": [
+            -80.25,
+            42.95,
+            -78.5,
+            44.5
+          ]
+        },
+        "interval": {
+          "start": "2025-07-01T00:00:00Z",
+          "end": "2025-07-31T23:59:59Z"
+        },
+        "maxCloudCoverPercent": 30,
+        "knownAtOrBefore": null,
+        "limit": 10
+      },
+      "stacBytesHex": "7b2274797065223a2246656174757265436f6c6c656374696f6e222c226665617475726573223a5b7b2274797065223a2246656174757265222c226964223a2273796e7468657469632d636c656172222c22636f6c6c656374696f6e223a22616e6f746865722d636f6c6c656374696f6e222c22737461635f76657273696f6e223a22312e302e30222c22737461635f657874656e73696f6e73223a5b5d2c226c696e6b73223a5b5d2c2262626f78223a5b2d38302c34332c2d37392c34345d2c2267656f6d65747279223a7b2274797065223a22506f6c79676f6e222c22636f6f7264696e61746573223a5b5b5b2d38302c34335d2c5b2d37392c34335d2c5b2d37392c34345d2c5b2d38302c34345d2c5b2d38302c34335d5d5d7d2c2270726f70657274696573223a7b226461746574696d65223a22323032352d30372d31345431353a34323a34392e3233363537365a222c22706c6174666f726d223a224c414e445341545f39222c22656f3a636c6f75645f636f766572223a352c22677364223a33302c2270726f6a3a65707367223a33323631377d2c22617373657473223a7b22726564223a7b2268726566223a2268747470733a2f2f6578616d706c652e696e76616c69642f444f2d4e4f542d46455443482e746966222c2274797065223a22696d6167652f746966663b206170706c69636174696f6e3d67656f746966663b2070726f66696c653d636c6f75642d6f7074696d697a6564222c22656f3a62616e6473223a5b7b22636f6d6d6f6e5f6e616d65223a22726564227d5d7d7d7d5d2c226c696e6b73223a5b5d7d",
+      "receivedAt": "2026-01-02T00:00:00Z",
+      "expected": {
+        "schemaVersion": "rs.scene.inspection.v1",
+        "mode": "synthetic",
+        "operationRef": "gsc.rs-scene-inspect.v1",
+        "executionRef": "inspection:parity",
+        "verificationRef": null,
+        "provenance": {
+          "sourceId": "fixture:landsat-stac",
+          "sourceVersion": "collection-2",
+          "artifactId": "sha256:228633c2b9ddd5ca3e306dc277066e2b001c4dc22206be5f83b5742016044a1b",
+          "evidenceId": "evidence:rs:6ff45dd1f4180e1b461a3810fc4ea00396676ec5259b50fabc36ec3411c46261",
+          "retrievedAt": "2026-01-02T00:00:00Z",
+          "knownAt": "2026-01-02T00:00:00Z",
+          "publishedAt": null
+        },
+        "query": {
+          "schemaVersion": "rs.scene.query.v1",
+          "aoi": {
+            "crs": "OGC:CRS84",
+            "bbox": [
+              -80.25,
+              42.95,
+              -78.5,
+              44.5
+            ]
+          },
+          "interval": {
+            "start": "2025-07-01T00:00:00Z",
+            "end": "2025-07-31T23:59:59Z"
+          },
+          "maxCloudCoverPercent": 30,
+          "knownAtOrBefore": null,
+          "limit": 10
+        },
+        "accounting": {
+          "fetched": 1,
+          "selected": 0,
+          "filtered": 0,
+          "rejected": 1,
+          "undetermined": 0
+        },
+        "rowDecisions": [
+          {
+            "index": 0,
+            "disposition": "rejected",
+            "reason": "WRONG_COLLECTION"
+          }
+        ],
+        "scenes": [],
+        "page": {
+          "nextPageAdvertised": false,
+          "reportedMatched": null,
+          "catalogCompleteness": "NOT_ESTABLISHED"
+        },
+        "limits": {
+          "spatialPredicate": "BBOX_CANDIDATE_ONLY",
+          "aoiPixelCoverage": null,
+          "aoiCloudCover": null,
+          "pixelsRead": 0,
+          "positionalAccuracyMeters": null,
+          "physicalCause": "NOT_ESTABLISHED",
+          "confidence": null,
+          "originVerification": "NOT_PERFORMED",
+          "admission": "NOT_PERFORMED",
+          "release": "NOT_PERFORMED"
+        },
+        "emptyKind": "NO_SELECTED_METADATA_CANDIDATES",
+        "representationId": "rs-scenes:9293808da507d4a0212cd525f05533f684710d6c43441bdbe13511734604a084",
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": []
+        },
+        "feedGap": null
+      }
+    },
+    {
+      "name": "historical-cutoff",
+      "query": {
+        "schemaVersion": "rs.scene.query.v1",
+        "aoi": {
+          "crs": "OGC:CRS84",
+          "bbox": [
+            -80.25,
+            42.95,
+            -78.5,
+            44.5
+          ]
+        },
+        "interval": {
+          "start": "2025-07-01T00:00:00Z",
+          "end": "2025-07-31T23:59:59Z"
+        },
+        "maxCloudCoverPercent": 30,
+        "knownAtOrBefore": "2025-12-01T00:00:00Z",
+        "limit": 10
+      },
+      "stacBytesHex": "7b2274797065223a2246656174757265436f6c6c656374696f6e222c226665617475726573223a5b7b2274797065223a2246656174757265222c226964223a2273796e7468657469632d636c656172222c22636f6c6c656374696f6e223a226c616e647361742d63326c322d7372222c22737461635f76657273696f6e223a22312e302e30222c22737461635f657874656e73696f6e73223a5b5d2c226c696e6b73223a5b5d2c2262626f78223a5b2d38302c34332c2d37392c34345d2c2267656f6d65747279223a7b2274797065223a22506f6c79676f6e222c22636f6f7264696e61746573223a5b5b5b2d38302c34335d2c5b2d37392c34335d2c5b2d37392c34345d2c5b2d38302c34345d2c5b2d38302c34335d5d5d7d2c2270726f70657274696573223a7b226461746574696d65223a22323032352d30372d31345431353a34323a34392e3233363537365a222c22706c6174666f726d223a224c414e445341545f39222c22656f3a636c6f75645f636f766572223a352c22677364223a33302c2270726f6a3a65707367223a33323631377d2c22617373657473223a7b22726564223a7b2268726566223a2268747470733a2f2f6578616d706c652e696e76616c69642f444f2d4e4f542d46455443482e746966222c2274797065223a22696d6167652f746966663b206170706c69636174696f6e3d67656f746966663b2070726f66696c653d636c6f75642d6f7074696d697a6564222c22656f3a62616e6473223a5b7b22636f6d6d6f6e5f6e616d65223a22726564227d5d7d7d7d5d2c226c696e6b73223a5b5d7d",
+      "receivedAt": "2026-01-02T00:00:00Z",
+      "expected": {
+        "schemaVersion": "rs.scene.inspection.v1",
+        "mode": "synthetic",
+        "operationRef": "gsc.rs-scene-inspect.v1",
+        "executionRef": "inspection:parity",
+        "verificationRef": null,
+        "provenance": {
+          "sourceId": "fixture:landsat-stac",
+          "sourceVersion": "collection-2",
+          "artifactId": "sha256:26ccabbb335b11f6e44897514949716fcfe35822cf24c59274828452a9d04b43",
+          "evidenceId": "evidence:rs:540c8275a44161934cdbb39a28305e27234c949aa83bf30e4bc53d7b25d4f683",
+          "retrievedAt": "2026-01-02T00:00:00Z",
+          "knownAt": "2026-01-02T00:00:00Z",
+          "publishedAt": null
+        },
+        "query": {
+          "schemaVersion": "rs.scene.query.v1",
+          "aoi": {
+            "crs": "OGC:CRS84",
+            "bbox": [
+              -80.25,
+              42.95,
+              -78.5,
+              44.5
+            ]
+          },
+          "interval": {
+            "start": "2025-07-01T00:00:00Z",
+            "end": "2025-07-31T23:59:59Z"
+          },
+          "maxCloudCoverPercent": 30,
+          "knownAtOrBefore": "2025-12-01T00:00:00Z",
+          "limit": 10
+        },
+        "accounting": {
+          "fetched": 1,
+          "selected": 0,
+          "filtered": 1,
+          "rejected": 0,
+          "undetermined": 0
+        },
+        "rowDecisions": [
+          {
+            "index": 0,
+            "disposition": "filtered",
+            "reason": "AFTER_KNOWLEDGE_CUTOFF"
+          }
+        ],
+        "scenes": [],
+        "page": {
+          "nextPageAdvertised": false,
+          "reportedMatched": null,
+          "catalogCompleteness": "NOT_ESTABLISHED"
+        },
+        "limits": {
+          "spatialPredicate": "BBOX_CANDIDATE_ONLY",
+          "aoiPixelCoverage": null,
+          "aoiCloudCover": null,
+          "pixelsRead": 0,
+          "positionalAccuracyMeters": null,
+          "physicalCause": "NOT_ESTABLISHED",
+          "confidence": null,
+          "originVerification": "NOT_PERFORMED",
+          "admission": "NOT_PERFORMED",
+          "release": "NOT_PERFORMED"
+        },
+        "emptyKind": "NO_SELECTED_METADATA_CANDIDATES",
+        "representationId": "rs-scenes:5d3035fd3ffe968ddc10a6314cefe157bf2e78d650c58b7ba548860dc89827ea",
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": []
+        },
+        "feedGap": null
+      }
+    }
+  ]
+}

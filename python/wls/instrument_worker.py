@@ -6,7 +6,7 @@ from .codec import native_loads
 def invoke(request):
     if set(request) != {'operation','payload'}:raise ValueError('worker-envelope-fields')
     op,p=request['operation'],request['payload']
-    if op=='wls.framemapper.inspect-state.v1':
+    if op in {'wls.framemapper.inspect-state.v1','wls.framemapper.inspect-industrial.v1','wls.framemapper.inspect-scenes.v1'}:
         from .framemapper import invoke as frame_invoke
         return frame_invoke(op,p)
     if op=='wls.spectral-reference.v1':

@@ -7,22 +7,22 @@
     "D1"
   ],
   "active_run": "automatic-20261019T1532Z-sequential",
-  "lease_until": "2026-10-19T17:32:37.171Z",
+  "lease_until": "2026-10-19T17:32:10.000Z",
   "release_decision": "no-go",
-  "next_step": "Continue remaining industrial/scene migration and independent verifier work, genuine products, full native/web graph/charts/comparisons, geometry/imagery, complete D1 and release qualification in the governing sequential order.",
-  "evidence": "docs/qualification/current/checks.json",
+  "next_step": "Continue genuine T14-T24 maps/source/product criteria and remaining selected engine workflows; then full native/web graph/charts/comparisons, geometry/imagery, D1 and release acceptance. Persistent industrial/scene metadata and all eight optional scientific paths are implemented, not genuine-source qualifications.",
+  "evidence": "docs/qualification/current/validated-source.json",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Hourly; America/Toronto; enabled",
   "last_implementation_checkpoint": "f127b8c44b0ae436f4fa7342ed2d714f553a3142",
   "last_verification": {
     "stages_passed": 9,
-    "python_tests": 246,
-    "node_tests": 148,
+    "python_tests": 251,
+    "node_tests": 222,
     "shared_d1_wire_cases": 53,
-    "upstream_file_pins": 153,
-    "source_only_reproduction": "pass; exact current 419-file source/input snapshot",
-    "native_cpu_smoke": "pass; recorded technical fixture scoped findings and virtual/sorted results; separate seven outcomes, explicit receipt age, no synthetic route overlay. Not a genuine product/browser/accessibility/performance pass."
+    "upstream_file_pins": 154,
+    "source_only_reproduction": "pass; exact current 435-file source/input snapshot, nine stages, 251 Python and 222 Node tests",
+    "native_cpu_smoke": "No new UI or hardware run in this backend continuation. Prior recorded CPU findings/results smoke remains limited to its original technical fixtures."
   },
-  "source_revision": "sha256:8a95a4eb05182cf14f09c68c43418a3ec2097b7ddde954263983bfccd6999045",
-  "last_checkpoint_at": "2026-10-19T15:13:24Z"
+  "source_revision": "sha256:93e51ae0aff647f4a3a0db95da7d31fbf4633c48b688be07b72dad9fb10196b6",
+  "last_checkpoint_at": "2026-10-19T15:58:43Z"
 }

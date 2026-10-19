@@ -39,7 +39,13 @@ export async function closureGuard(ledger,closure,product,cutoff){
   if(raw.row.predicate!=='wls:collector-document'||capture?.sourceId!==m.sourceId||capture.artifactDigest!==sha(raw.bytes)||document.schema!=='wls.normalized-candidates.v1'||!Array.isArray(document.rows)||document.rows.some(row=>row.product!==product||row.sourceId!==m.sourceId))throw Error('LINEAGE_SOURCE_BINDING');
   rows.push({qualificationRef:m.qualificationRecordRef,sourceId:m.sourceId});
  }
- for(const r of closure.records.values()){const b=r.row.data.candidate.assertion.metadata?.accessBinding;if(b){if(Object.keys(b).sort().join(',')!=='qualificationRef,sourceId'||!closure.records.has(b.qualificationRef))throw Error('LINEAGE_ACCESS_BINDING');rows.push({qualificationRef:b.qualificationRef,sourceId:b.sourceId});}}
+ for(const r of closure.records.values()){const m=r.row.data.candidate.assertion.metadata,b=m?.accessBinding;
+  const industrial=['wls:industrial-evidence','wls:industrial-source-profile'].includes(r.row.predicate),scientific=['wls:scientific-input','wls:scientific-artifact'].includes(r.row.predicate),scene=['wls:scene-input','wls:scene-source-profile'].includes(r.row.predicate);
+  if((industrial||scientific||scene)&&!b)throw Error('LINEAGE_ACCESS_BINDING');
+  if(b){if(Object.keys(b).sort().join(',')!=='qualificationRef,sourceId'||!closure.records.has(b.qualificationRef))throw Error('LINEAGE_ACCESS_BINDING');
+  if(industrial||scientific||scene){const q=closure.records.get(b.qualificationRef);if(q.row.predicate!=='wls:rights-qualification'||!Array.isArray(parseStrict(q.bytes.toString('utf8')).recordRefs)||!parseStrict(q.bytes.toString('utf8')).recordRefs.includes(r.row.recordId))throw Error('LINEAGE_QUALIFICATION_SCOPE');}
+  if(scientific&&(typeof m.purpose!=='string'||!m.purpose||m.purpose.length>256))throw Error('LINEAGE_SCIENTIFIC_PURPOSE');
+  rows.push({qualificationRef:b.qualificationRef,sourceId:b.sourceId,...(industrial||scientific||scene?{requiredActions:['access'],requiredPurposes:industrial?['industrial-representation-inspection']:scene?['scene-metadata-inspection']:[m.purpose]}:{})});}}
  const guard={epoch,rows,product};await checkServing(ledger,epoch,rows,product);return guard;
 }
 export async function assertGuard(ledger,g){await checkServing(ledger,g.epoch,g.rows,g.product);}

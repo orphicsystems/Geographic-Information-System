@@ -7,27 +7,32 @@ the existing private repository ID 1424870323, not a replacement app. Read curre
 headers describing earlier lack of authorization are historical; the current user
 has authorized implementation. Preserve source/admission/execution/verification IDs.
 
-The latest checkpoint adds selected unchanged FrameMapper economy rules under a
-fixed compiled TypeScript native NCP worker, with exact source/executable pins and
-Ledger-bound proposed-state evidence. Fifteen operations are registered. Scoped
-seven-dimension findings now reach exact projection/cutoff-bound native/browser/MCP
-reads, separately from export permissions. Signed-zero transport, native numeric
-byte-offset/generation parsing, camera/generation sequencing and stale-selection
-handling have regressions. Native results now virtualize and sort with stable domain
-selection; receipt age is explicitly measured from received time at the shown cutoff. The CPU recorded walkthrough keeps semantic failure and
-unknown checks visible, omits synthetic route geometry and uses source-based titles.
-Native NCP occurrence bytes/seals still reopen without serialization or rerun.
-Earlier review, geometry, Ledger recovery, DAF/NCP cancellation, source normalizers
-and bounded D1 lexical reads remain present. All work is technical CPU qualification;
-genuine source/product, full browser and release acceptance remain unfinished.
+The latest checkpoint adds Ledger-resolved industrial quality and metadata-only
+STAC scene inspection under the fixed compiled FrameMapper worker. Seventeen core
+operations are registered. Fifty-eight unchanged industrial cases and nine original
+scene vectors pass; scene source changes only three imports and fetches no assets.
+Native scene knownAt is explicitly receipt-only, not WLS availability. Source profile,
+original bytes, complete classified lineage, current access and exact purpose are
+independently resolved from Ledger; person-leaf laundering and context injection
+refuse. Eight existing optional scientific operations now execute from persistent
+immutable document bindings under the existing NCP registry. Surface verification
+resolves the expected request independently, retains its own native UUID and NCP
+occurrence, and rejects rehashed metrics/substitutions. Exact-byte reopen performs
+no computation; cancellation yields a sealed refusal. Current access/purpose/expiry
+and redistribution propagate independently through dependent packets. The existing
+native/web findings/results/camera, Ledger recovery, DAF/NCP cancellation, source
+normalizers and bounded D1 lexical reads remain intact. These are CPU synthetic
+qualification paths; genuine product, imagery, browser and release acceptance
+remain unfinished. See docs/scientific-retention.md and docs/framemapper-runtime.md.
 
 Proceed through the remaining base order and dependencies. Independently buildable
 engineering must continue while source/model/rights inputs remain blocked. Next:
 
 1. Finish the remaining T14–T18 genuine entity/facility/route/ownership workflows,
-   remaining upstream FrameMapper industrial/scene rule migration and independent
-   scientific verifier workflows. Selected pure economy rules and scoped inspector
-   reads now exist; finish all original workflow and evidence criteria. The native packet/reopen path now exists; extend all
+   remaining upstream FrameMapper adapter/engine workflow migration and independent
+   scientific checks for every required dependency family. Economy/industrial/scene
+   metadata rules and persistent optional scientific execution now exist; finish
+   original workflow and genuine product evidence criteria. The native packet/reopen path now exists; extend all
    required dependency families and production roles without treating technical
    fixture reviewer/rights declarations as real qualification.
 2. Complete remaining T19–T24 source adapters and genuine dossiers. CanadaBuys is

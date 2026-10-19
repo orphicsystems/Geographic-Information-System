@@ -20,7 +20,9 @@ function sourceBindings(closure){
   if(q.sourceId!==m.sourceId)throw Error('PACKET_SOURCE_SCOPE');sourceRaw.add(m.rawRecordRef);
   for(const ref of [id,m.rawRecordRef,m.qualificationRecordRef,...closure.records.get(m.qualificationRecordRef).inputs])add(ref,m.qualificationRecordRef);
  }
- for(const [id,r] of closure.records){const b=r.row.data.candidate.assertion.metadata?.accessBinding;if(b){const q=qualification(closure.records.get(b.qualificationRef));if(q.sourceId!==b.sourceId)throw Error('PACKET_SOURCE_SCOPE');for(const ref of [id,b.qualificationRef,...closure.records.get(b.qualificationRef).inputs])add(ref,b.qualificationRef);}}
+ for(const [id,r] of closure.records){const b=r.row.data.candidate.assertion.metadata?.accessBinding;if(b){const q=qualification(closure.records.get(b.qualificationRef));if(q.sourceId!==b.sourceId)throw Error('PACKET_SOURCE_SCOPE');
+  if(r.row.predicate==='wls:collector-document'){if(!q.recordRefs?.includes(id))throw Error('PACKET_SOURCE_SCOPE');sourceRaw.add(id);}
+  for(const ref of [id,b.qualificationRef,...closure.records.get(b.qualificationRef).inputs])add(ref,b.qualificationRef);}}
  for(const [id,r] of closure.records)if(r.row.predicate==='wls:collector-document'&&!sourceRaw.has(id))throw Error('PACKET_UNBOUND_SOURCE_QUALIFICATION');
  const memo=new Map();function all(id){if(memo.has(id))return memo.get(id);const s=new Set(direct.get(id)??[]);for(const input of closure.records.get(id).inputs)for(const q of all(input))s.add(q);memo.set(id,s);return s;}
  for(const id of closure.records.keys())all(id);return memo;

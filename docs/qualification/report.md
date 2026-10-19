@@ -5,72 +5,67 @@ remains in scope and is not fully accepted. Nothing has been deployed publicly.*
 
 ## Current implemented and tested continuation
 
-A selected unchanged FrameMapper economy module now runs inside a bounded native
-NCP operation. Seven original-source parity vectors cover the upstream validator;
-measurement class and rate scaling preserve unknown units, price/stock distinctions,
-explicit mass basis and overflow refusal. An admitted proposed-state snapshot binds
-every proposed ID to retained evidence. It does not infer missing canonical identity,
-confidence, known-at times, manufacturing capability or shipments. Fixed source,
-compiler, Node executable and bundle pins prevent request-selected modules. The
-full scene/industrial migration and genuine product composition remain open.
-See `docs/framemapper-runtime.md` for the boundary and local owner command.
+The existing Ledger/Data Intake/NCP substrate now supports two more bounded
+FrameMapper operations: industrial representation validation and retained STAC
+scene metadata inspection. There are 17 core registered operations, with eight
+existing optional scientific operations separately registered under the same NCP
+owner. No canonical database or execution journal was added.
 
-Seven separate retained verification dimensions now reach native, browser and MCP
-inspection through an exact product/projection/view-cutoff context. The internal
-read is distinct from packet export: current authorized display can show retained
-findings even when publisher redistribution restrictions exclude their packet bytes.
-Authored byte scope and source dependencies remain required. Tests reject a wrong
-projection, earlier unavailable cutoff and revoked access, including cached delivery.
-A deliberate semantics failure stays failed; unknown attribution, plausibility,
-corroboration and decision remain unknown. No combined truth badge is computed.
+Industrial trusted context comes from admitted source profiles, original artifacts
+and a complete classified dependency graph. Current access and purpose remain
+separate from historical eligibility and redistribution. Fifty-eight unchanged
+upstream cases pass, including person-leaf laundering, source ambiguity, lineage
+cycles, fabricated confidence, residual bindings and unknown collection health.
+The persistent path retains native representation rejection without calling it a
+failed execution or accepted physical claim.
 
-The native recorded CPU walkthrough exercises Ledger → NCP → projection → retained
-findings and performs no analysis during inspection. A real wire-parser defect was
-found and fixed: numeric byte offsets and generations no longer depend on serde's
-integer storage variant. The native capture shows all seven outcomes and excludes
-the authored synthetic corridor route from recorded views. Source-based titles and
-partial coverage remain explicit. This is a technical fixture with genuine retained
-ECCC response bytes and fixture-only terms/reviewer declarations; it is not an
-operational genuine product or publisher rights grant.
+The scene port preserves the original rule body and changes only three imports
+into a transient Ledger source view. Nine original-module vectors agree. Strict
+UTF-8/duplicate-key/numeric/depth checks precede parsing; retained pages are capped
+at 32 KiB. Asset links are never followed. Reported scene envelopes and cloud
+percentages are metadata candidates, with zero pixels read. The native receipt's
+knownAt remains receipt-only semantics, separately labeled from WLS availability,
+and native inspection invocation IDs remain distinct from NCP execution/result IDs.
+This does not qualify genuine STAC acquisition, imagery or geometric overlays.
 
-Browser view events are serialized, the host requires the next generation after
-exact retry handling, and camera changes and saved camera restore use the view-only
-protocol. Missing selections clear old evidence and retain their unavailable identity;
-late findings responses cannot replace another projection's context. Native stale
-selection behaves likewise. Browser visual/accessibility qualification remains open.
+All eight optional scientific operations execute from bounded persistent immutable
+document bindings. Surface verification independently resolves the expected request,
+retains its native UUID and a fresh NCP occurrence, rejects rehashed false metrics
+and substituted expectations, and reopens without computation. Explicit repeats have
+new execution/result/verification identities. Cancellation retains a sealed refusal.
+The document resolver uses max(known, admitted) availability while preserving source
+bytes and the older assertion resolver's unavailable semantics for missing clocks.
+These are author-owned synthetic scientific fixtures, not real calibration evidence.
 
-The native results drawer now virtualizes visible rows and sorts record, status,
-usable time or receipt age without changing retained row order or selected domain ID.
-Arrow keys follow displayed order. Receipt age uses the received clock and the shown
-cutoff, with exact UTC calendar handling; missing clocks stay unknown and future
-receipt times stay explicitly after cutoff. It is not a source freshness verdict.
+Source-qualified collector records can now join packets through explicit scoped
+bindings without pretending to be normalized product rows. Export restrictions
+propagate through derived documents and occurrences. The final targeted checks
+cover current access expiry separately from display and reference-only export of
+industrial bytes. The native seven finding dimensions remain separately scoped;
+postprocessing replay does not verify original integration, source authenticity,
+physical adequacy or decisions.
 
-JSON transport now preserves signed zero across JavaScript/Python requests, the
-compiled TypeScript worker, HTTP/MCP responses and browser draft persistence. Native
-NCP retention/reopening still preserves exact original occurrence bytes and seals;
-the transport helper does not replace any native serializer or WLS digest codec.
-
-Earlier strict review decisions, source normalization, exact source support, native
-Ledger recovery, DAF/NCP cancellation, rights delivery fences, E7 geometry execution,
-recorded packets and the bounded Petgraph D1 lexical read profile remain present.
-The three-layer boundary remains durable Ledger-controlled evidence, a Rust
-operational engine and bounded Python scientific workers. No synchronized secondary
-graph database or alternate execution journal was added.
+The earlier native recorded walkthrough, sorted virtual results, separate receipt
+age, generation/session/camera handling, signed-zero transport, native byte seals,
+recovery, cancellation and bounded Rust D1 lexical reads remain intact. No frontend
+read action can invoke the new owner commands. No new browser/hardware qualification
+is claimed for this backend continuation. See `docs/framemapper-runtime.md` and
+`docs/scientific-retention.md` for exact contracts and limits.
 
 ## Performed checks
 
 `docs/qualification/current/checks.json` records all nine local stages passing:
 compiled FrameMapper worker, locked spatial/retrieval builds, local map build,
-**246 Python tests**, **148 Node tests**, TypeScript typecheck, locked offline Rust
+**251 Python tests**, **222 Node tests**, TypeScript typecheck, locked offline Rust
 workspace tests and native builds. The Node suite uses two concurrent test files
 to bound PostgreSQL fixture load. The 53 shared D1 wire cases remain protocol tests,
 not the required adjudicated retrieval benefit benchmark.
 
-Exact upstream pin verification passes for **153 unchanged files**. Source-only
+Exact upstream pin verification passes for **154 unchanged files**. Source-only
 offline reconstruction passes with a separate receipt in
 `docs/qualification/current/clean-checkout.json`; its revision matches
 `docs/qualification/source-manifest.json`. The
-current source/input snapshot contains 419 files. Individual checks do not close
+current source/input snapshot contains 435 files. Individual checks do not close
 whole task acceptance; exact remaining scope is in `docs/task-ledger.md`.
 
 The earlier broad native CPU/lavapipe smoke remains scoped to three synthetic
@@ -82,7 +77,7 @@ browser visual, WASM or assistive-technology pass.
 ## Remaining acceptance
 
 Finish qualified genuine source packs and all three product dossiers, remaining
-FrameMapper industrial/scene rules and entity/facility/route reviews, product geometry
+FrameMapper adapter/engine workflows and genuine entity/facility/route reviews, product geometry
 and native/web graph/charts/comparisons/overlays, plugin lifecycle and browser/
 accessibility qualification, licensed imagery/offline model/grouped-label workflows,
 full D1 AST/domain relations/models/durable result and index publication, production

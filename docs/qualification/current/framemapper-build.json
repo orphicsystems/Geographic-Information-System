@@ -1,5 +1,5 @@
 {
-  "bundleDigest": "sha256:b2c09c589481a41ec7d9415c2590464c899601e7c3c575c80371e2964476ea0b",
+  "bundleDigest": "sha256:2c2472c16bca96ca9261edf3199f5f4f6f1c319c56ff06629c5e8e1658d7cea5",
   "compiler": "esbuild/0.28.2",
   "schema": "wls.framemapper-runtime.v1",
   "nodeVersion": "v24.19.0",
@@ -8,11 +8,31 @@
   "sourcePins": [
     {
       "path": "services/framemapper-worker/main.mjs",
-      "digest": "sha256:6f2b2686c5babb893b44e10c98234b2a00dbf5d656698a8ef0c5f96c56d8bf13"
+      "digest": "sha256:60d12e509637b7f9fbfc4874702681ca2976190a98320d998d4eed3a490a33cd"
     },
     {
       "path": "adapters/framemapper/economy.ts",
       "digest": "sha256:d3e1c3e914bd55fde0fe7af41268958e740e113b79033f3fe6154bb42520515d"
+    },
+    {
+      "path": "adapters/framemapper/industrial.ts",
+      "digest": "sha256:9e7af0f15aa14a22836e2283e0b0aa0a2870a1269183948c895b8677484dd6a3"
+    },
+    {
+      "path": "adapters/framemapper/scenes.ts",
+      "digest": "sha256:3a0621f5f10ad51f27633dfde20337f6773bb6bf1719c2aea6a837b499b93b9d"
+    },
+    {
+      "path": "adapters/framemapper/scenes-core.ts",
+      "digest": "sha256:987056b650aba59a81eb1dfc4169c846743637127acdb1477ca55e3317a5a7a3"
+    },
+    {
+      "path": "adapters/framemapper/scene-context.ts",
+      "digest": "sha256:f9e63cffd98ebf29d4d7d655c7269d3aca0e6ab7fffdfd895f10d9dda1b6544b"
+    },
+    {
+      "path": "adapters/framemapper/upstream/industrialObservationQuality.ts",
+      "digest": "sha256:c06beb70500f31f77749352f91c4cdd13a603ed0ed333cc1ed57d439492d7b23"
     },
     {
       "path": "adapters/framemapper/upstream/types.ts",

@@ -31,3 +31,15 @@ The four packets are `fixtures/followup/public.json`, `supplier.json`, `geoai.js
 ## Rollback and operational limits
 
 The last private main checkpoint before this slice is 602b3ea912b298a6e2216b7c1592d4c1ff5755ea. An isolated checkout of that revision restores the prior build without deleting retained Ledger history or modifying native hashes. In the current build, leave Measurement fixtures closed and omit `scientific.register` to disable optional numerical providers; the three public-data views and old packets keep working. The MapLibre registry is entirely not enabled and makes no requests. No external publish/send/deploy command is present. C++/Julia remain disabled and R is absent.
+
+## Persistent-document continuation
+
+The eight existing optional operations now also execute from the persistent native
+Ledger document profile described in `../scientific-retention.md`. All eight have
+retained NCP occurrences and no-rerun reopen checks; the Surface verifier separately
+resolves expected request/report, preserves its native UUID and rejects a rehashed
+false report. A pre-cancelled execution yields a sealed native refusal. Current
+access, purpose, historical eligibility and redistribution remain distinct gates.
+Legacy assertion resolution is unchanged; missing explicit availability remains
+unavailable. These are synthetic author-owned technical cases, not additional
+real-measurement, genuine product, browser or release acceptance.

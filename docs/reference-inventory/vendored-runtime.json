@@ -516,5 +516,12 @@
     "destination": "adapters/framemapper/upstream/types.ts",
     "sha256": "701736f5c4f5cfb3cc3ab1a6aa6bb5846670c46e37b15350cab5ee77add69f7d",
     "adaptation": "unmodified source bytes; selected pure schema/referential/magnitude rules only"
+  },
+  {
+    "component": "framemapper",
+    "source": "Notations-FrameMapper-RunTime-claude-osiris-physical-economy-7o9g2w/src/lib/economy/industrialObservationQuality.cases.ts",
+    "destination": "adapters/framemapper/upstream/industrialObservationQuality.cases.ts",
+    "sha256": "1e22c46c854c18658bfbdd6ece5bcb400a9517228b6618e9a8ced3cf70e71abb",
+    "adaptation": "unmodified upstream hermetic positive/refusal cases; test bundle only, excluded from worker imports"
   }
 ]

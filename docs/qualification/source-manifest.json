@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:8a95a4eb05182cf14f09c68c43418a3ec2097b7ddde954263983bfccd6999045",
+  "revision": "sha256:93e51ae0aff647f4a3a0db95da7d31fbf4633c48b688be07b72dad9fb10196b6",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -32,8 +32,28 @@
       "sha256": "d3e1c3e914bd55fde0fe7af41268958e740e113b79033f3fe6154bb42520515d"
     },
     {
+      "path": "adapters/framemapper/industrial.ts",
+      "sha256": "9e7af0f15aa14a22836e2283e0b0aa0a2870a1269183948c895b8677484dd6a3"
+    },
+    {
       "path": "adapters/framemapper/projection.ts",
       "sha256": "c6a0b0d13ce93f98cb0f54ea005265976614c56fe9f62ce52284e6e2ca5f5d90"
+    },
+    {
+      "path": "adapters/framemapper/scene-context.ts",
+      "sha256": "f9e63cffd98ebf29d4d7d655c7269d3aca0e6ab7fffdfd895f10d9dda1b6544b"
+    },
+    {
+      "path": "adapters/framemapper/scenes-core.ts",
+      "sha256": "987056b650aba59a81eb1dfc4169c846743637127acdb1477ca55e3317a5a7a3"
+    },
+    {
+      "path": "adapters/framemapper/scenes.ts",
+      "sha256": "3a0621f5f10ad51f27633dfde20337f6773bb6bf1719c2aea6a837b499b93b9d"
+    },
+    {
+      "path": "adapters/framemapper/upstream/industrialObservationQuality.cases.ts",
+      "sha256": "1e22c46c854c18658bfbdd6ece5bcb400a9517228b6618e9a8ced3cf70e71abb"
     },
     {
       "path": "adapters/framemapper/upstream/industrialObservationQuality.ts",
@@ -988,6 +1008,10 @@
       "sha256": "aa4e26d448d409837dc290a96493821977dadd1eed6110add7bf275a21bf1f8f"
     },
     {
+      "path": "fixtures/framemapper/scene-rule-vectors.json",
+      "sha256": "b8aaa9ede236c6cdaf1302d426b30da424c26a7bb6046af55ec0a5e239a2f84e"
+    },
+    {
       "path": "fixtures/geospatial/tiled-cog.tif",
       "sha256": "83d68c22ecfb5d8e2cb0e2b6ccc4207e9ff6f84b3182843514040edb80e413d3"
     },
@@ -1137,7 +1161,7 @@
     },
     {
       "path": "python/wls/framemapper.py",
-      "sha256": "2927294fafdee3e8a9a843719253682ec451559aa4684eaf2a914698122ca862"
+      "sha256": "7d0976a8e0031de493636b18a54d18de623e01c6056f83dcc4a3aaa5d91b8a00"
     },
     {
       "path": "python/wls/history.py",
@@ -1149,7 +1173,7 @@
     },
     {
       "path": "python/wls/instrument_worker.py",
-      "sha256": "59b23c5c57fd3c661119187ab45cbbfb07a864899c73a46656dc7b6a10109ac2"
+      "sha256": "36afa0069c6f3f760127996b84f2155b469bafbb4d77d1b689157990a87700b2"
     },
     {
       "path": "python/wls/intake.py",
@@ -1169,7 +1193,7 @@
     },
     {
       "path": "python/wls/ncp.py",
-      "sha256": "aa05e02d5766f89fef4faeaf1989c95ad9f00b71ac22d115bd976756ef63d98a"
+      "sha256": "4516955dde05e606d3295aeaedf31c222967ff27289bc8782248aea1d1b36c2c"
     },
     {
       "path": "python/wls/numeric.py",
@@ -1177,7 +1201,7 @@
     },
     {
       "path": "python/wls/pipeline_worker.py",
-      "sha256": "7cb1e96d99f385d2047620a73049109fdd44362904e4dd47c15b5bf8c221ecc7"
+      "sha256": "c16d144cb03b19a31ddd3c8cc1004356b0091fa60d32d0557fd8cb187f76da13"
     },
     {
       "path": "python/wls/products.py",
@@ -1201,7 +1225,7 @@
     },
     {
       "path": "python/wls/scientific.py",
-      "sha256": "6f3764e5dc47fb51c28b895c85b710ed88d278d788223ae4817bd4abd1765625"
+      "sha256": "bf2b68dc8a353c93c627fd4366408dca9560b60ee8b0805a6eb13827cd0397ab"
     },
     {
       "path": "python/wls/scientific_worker.py",
@@ -1245,7 +1269,7 @@
     },
     {
       "path": "services/framemapper-worker/main.mjs",
-      "sha256": "6f2b2686c5babb893b44e10c98234b2a00dbf5d656698a8ef0c5f96c56d8bf13"
+      "sha256": "60d12e509637b7f9fbfc4874702681ca2976190a98320d998d4eed3a490a33cd"
     },
     {
       "path": "services/geospatial-worker/Cargo.toml",
@@ -1269,7 +1293,7 @@
     },
     {
       "path": "services/pipeline/access.mjs",
-      "sha256": "7c57333d266eab19f083c98dcd9083f6621979251fad699f667d6fc8c0311b49"
+      "sha256": "33f74fdb37f8c3647dd95a16672caf0be7d5293dffedaf4bf5c29b5e45af8ca3"
     },
     {
       "path": "services/pipeline/decisions.mjs",
@@ -1280,16 +1304,28 @@
       "sha256": "d237de225a6d3fd380f67d0cb97fb81c80a22ad18d2f8cb96dc3917d4ee721bc"
     },
     {
+      "path": "services/pipeline/industrial.mjs",
+      "sha256": "face3d6ece387f1ebedd0e31efc6856b63fba0a079bf5a0422891446cf056a90"
+    },
+    {
       "path": "services/pipeline/lineage.mjs",
-      "sha256": "e3b38bcd77aa4dca3570a51851d31fce88aea289bb29e09188f2bd1ac7b25f04"
+      "sha256": "592badf01130f5ec6ed7cfa19e2f53314f6238b0815e1757f430c6457472bac9"
     },
     {
       "path": "services/pipeline/packets.mjs",
-      "sha256": "ceec12bb40c73061d42f351febbdc5bf00b09225ba28f338af9f4b1fd3fb1745"
+      "sha256": "e643693e475a0051f68827e06d5519fb605481ba57c379d45184b40418141425"
     },
     {
       "path": "services/pipeline/runtime.mjs",
-      "sha256": "6aa6ac9aba022d7d79c28bc84e679b8ff9b4eb524c39e95e9d16025dc0cd5bd1"
+      "sha256": "e681b72acd9a7f7af213425bbfeadeb86986a31c2d3b0966bbaa427563db434d"
+    },
+    {
+      "path": "services/pipeline/scenes.mjs",
+      "sha256": "92cee441854568e293b4f5a7c398660c2eced9b2fbbdf6bcfe56692724e9c757"
+    },
+    {
+      "path": "services/pipeline/scientific.mjs",
+      "sha256": "47c81fbc1dbf276c6621dc6517b51935f4162830c29cf929c016cd5363761635"
     },
     {
       "path": "services/pipeline/spatial.mjs",
@@ -1380,6 +1416,14 @@
       "sha256": "891258c9cae0d464cd8dae06f477a8f6a11162f6e92c2237a494c2cea85d8ec7"
     },
     {
+      "path": "tests/framemapper-industrial.test.mjs",
+      "sha256": "d90983cbd1a24b8b5be08e98e2802d046ae7f47744f534b5da3e01782a37f795"
+    },
+    {
+      "path": "tests/framemapper-scenes.test.mjs",
+      "sha256": "713725b4dbf5a25cb92a2ce1a964359978824848bb0004b49502a39be82dfe26"
+    },
+    {
       "path": "tests/framemapper.test.mjs",
       "sha256": "a2ac78e7593f84f62b00ac03b1db75711d109a17609db38e53dc751d0a1b37c4"
     },
@@ -1452,6 +1496,10 @@
       "sha256": "093825a9bbcfd2742ab7abf5cc8ccb01f6156238b6d14b942fd0b714fad0a090"
     },
     {
+      "path": "tests/scientific-retained.test.mjs",
+      "sha256": "b39fdf417c3fb5774749411f3a2536ea8bd3629300397f824056bd5349133110"
+    },
+    {
       "path": "tests/test_contracts.py",
       "sha256": "21d5f2b64d79964f0bc244e93fc23ef5fc1eb7d19195b283758ba96fa7ba328a"
     },
@@ -1494,6 +1542,10 @@
     {
       "path": "tests/test_offline_dossiers.py",
       "sha256": "80a0f3d27c62b099b559c390fedc86489c5c6131a1f4fec6fbb15f2d9a8f68e5"
+    },
+    {
+      "path": "tests/test_retained_document_resolver.py",
+      "sha256": "e738f93309628850ff659c71771ee757a36a15bfc285435473396fc434dacf6a"
     },
     {
       "path": "tests/test_retrieval.py",
@@ -1553,7 +1605,7 @@
     },
     {
       "path": "tools/build_framemapper_runtime.mjs",
-      "sha256": "5fba0e4486f75a2d3fc9c9f53d97ce01cd7f0fe34bc48c7803e0b646f2117a74"
+      "sha256": "55febad27f2464fde9b21b3b46138439b32ea28933cb8de0a04fc48271e5d7c9"
     },
     {
       "path": "tools/build_ledger_harness.mjs",
@@ -1608,6 +1660,10 @@
       "sha256": "05811b2db01324cb1af3aa74a64b2aa7e8b504bd0792f1af89e8b456c7fdb8fc"
     },
     {
+      "path": "tools/execute_scientific.mjs",
+      "sha256": "26f9aae9b9f5d9b1eb03f414a20ec75d27a4acdf0c03829aa25d26bee58e24f4"
+    },
+    {
       "path": "tools/followup_fixtures.py",
       "sha256": "50814ad05fa204fd2c6583bdb0d229cbcffcc7219f9db349829d58618c951c8b"
     },
@@ -1622,6 +1678,14 @@
     {
       "path": "tools/inspect_framemapper.mjs",
       "sha256": "b09137c65324b7a519b4a7984e4798984c3a273de991cb4d819f728c38334f71"
+    },
+    {
+      "path": "tools/inspect_industrial.mjs",
+      "sha256": "0d5a81651ea0fb77120f8846f75133daf74a06bf82cb0cd011e9d3c0a2da9d0d"
+    },
+    {
+      "path": "tools/inspect_scenes.mjs",
+      "sha256": "3a8a95246aad41594c1e81fb866c9e741e6c89873405fb17cce49b6fe7111aa3"
     },
     {
       "path": "tools/link_followup_preview.mjs",
@@ -1661,7 +1725,7 @@
     },
     {
       "path": "tools/update_task_evidence.py",
-      "sha256": "1af728cc24414617f7b0a04e2781aa0ee18d2621e1717f245cb02d91dd9269e8"
+      "sha256": "f4f90ec3a2c4feff0db7253e97d532525c87873b7f8d6e2e7d663a09b2872089"
     },
     {
       "path": "tools/vendor_runtime_references.py",
@@ -1677,7 +1741,7 @@
     },
     {
       "path": "tsconfig.json",
-      "sha256": "88dba278929d0fa3c84261662f1c367292f80db6b38da46ffa23f30d627678cb"
+      "sha256": "a0c4d28c8ea51b46d2af9a46b7d00d4c98a966f5d6305f8573f7c32629ad9c74"
     }
   ]
 }

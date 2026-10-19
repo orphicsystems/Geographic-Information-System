@@ -15,16 +15,35 @@ from .runtime import ROOT
 
 def invoke(request):
     action=request['action']
-    fields={'normalize':{'action','capture','rawBytesHex'},'analyze':{'action','operation','inputRefs','payload'},'reopen':{'action','execution','result'},'reopen-retained':{'action','occurrence'}}
+    fields={'normalize':{'action','capture','rawBytesHex'},'analyze':{'action','operation','inputRefs','payload'},'analyze-scientific':{'action','inputRef','request','documents'},'reopen':{'action','execution','result'},'reopen-retained':{'action','occurrence'}}
     if action not in fields or set(request)!=fields[action]:raise ValueError('pipeline-action-fields')
     if action=='normalize':
         from .source_normalizers import normalize
         return {'schema':'wls.normalized-candidates.v1','rows':normalize(bytes.fromhex(request['rawBytesHex']),request['capture'])}
+    if action=='analyze-scientific':
+        from .runtime import bind_ncp
+        bind_ncp() # configure the pinned native registry imports
+        from .scientific import RetainedDocumentResolver,register
+        from .ncp import domain_recording,execute
+        documents=request['documents']
+        if type(documents) is not list or not 1<=len(documents)<=64:raise ValueError('scientific-document-limit')
+        entries={}
+        for d in documents:
+            if set(d)!={'row','bytesHex'}:raise ValueError('scientific-document-fields')
+            identity=d['row']['recordId']
+            if identity in entries:raise ValueError('duplicate-scientific-document')
+            entries[identity]={'row':d['row'],'bytes':bytes.fromhex(d['bytesHex'])}
+        resolver=RetainedDocumentResolver(entries.get);payload=request['request']
+        registry=register(resolver,cancelled=CANCELLED)
+        run=domain_recording(payload,[request['inputRef']],mode='recorded')
+        execution,result=execute(registry,run,{'revision':0,'channel':'event','interval_s':[0,1]},payload['operation'],payload)
+        return {'schema':'wls.ncp-retained-occurrence.v1','recording':run,'execution':execution,'result':result,
+                'disposition':{'worker_cancelled':'cancelled','worker_time-limited':'time-limited','worker_failed':'failed'}.get(execution.get('refusal',{}).get('code'),execution['status'])}
     if action=='analyze':
         from .runtime import bind_ncp
         from .ncp import domain_recording, execute
         operation=request['operation']
-        if operation not in ('wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1','wls.temporal-features.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1','wls.framemapper.inspect-state.v1'):raise ValueError('unsupported-retained-operation')
+        if operation not in ('wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1','wls.temporal-features.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1','wls.framemapper.inspect-state.v1','wls.framemapper.inspect-industrial.v1','wls.framemapper.inspect-scenes.v1'):raise ValueError('unsupported-retained-operation')
         payload=request['payload']
         if not request['inputRefs']:raise ValueError('admitted-input-refs-required')
         registry=bind_ncp(cancelled=CANCELLED)
@@ -37,6 +56,10 @@ def invoke(request):
         if occurrence.get('schema') not in {'wls.ncp-domain-occurrence.v1','wls.ncp-retained-occurrence.v1'}:raise ValueError('retained-occurrence-schema')
         from .runtime import bind_ncp
         bind_ncp()
+        from .ncp import OPERATIONS
+        if occurrence['execution']['operation_id'] not in OPERATIONS:
+            from .scientific import register,LedgerResolver
+            register(LedgerResolver(lambda _:None)) # validators only; reopening never executes
         from .ncp import reopen
         return reopen(occurrence['execution'],occurrence['result'])
     if action=='reopen':
