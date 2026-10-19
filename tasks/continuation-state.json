@@ -6,14 +6,14 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": "codex-20261019-full-order-continuation",
-  "lease_until": "2026-10-19T21:20:17.358Z",
+  "active_run": null,
+  "lease_until": null,
   "release_decision": "no-go",
   "next_step": "Continue remaining T/F/M/D1 work: source-pack rail/Seaway and procurement attachments/revisions; qualified genuine dossiers/geometry; full graph/chart/imagery/plugin workflows; five remaining registered AST operators/scientific composition, model/index/native packet profiles and the 120-question benchmark; production storage/authentication, approved CI/packaging, named hardware/accessibility and release acceptance. Preserve six read operators, Ledger-scoped arguments/domain records, guarded pages/MCP, reviewed procurement execution and source/witness-pruning regressions. The CPU difference baseline does not replace trained GeoAI.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Hourly; America/Toronto; observed enabled during this continuation",
-  "last_implementation_checkpoint": "79ab1d62eff4d07494bec036add29bf9d65dd34d",
+  "last_implementation_checkpoint": "9f877ba8f40d0bf90e7a6388ec75454e59017dc3",
   "last_verification": {
     "stages_passed": 9,
     "python_tests": 284,
@@ -27,6 +27,6 @@
     "post_reconstruction_runtime_tests": 9
   },
   "source_revision": "sha256:9504d81a75770f8c098ab964091e880b304aa5df996eed3a3cf0132e1ad596b0",
-  "last_checkpoint_at": "2026-10-19T17:36:15.445Z",
+  "last_checkpoint_at": "2026-10-19T19:11:45.870982+00:00",
   "last_verified_at": "2026-10-19T19:07:14.872511+00:00"
 }
