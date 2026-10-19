@@ -11,5 +11,15 @@
   "release_decision": "no-go",
   "next_step": "Continue T14-T18 integration, then source/product/spatial/UI/retrieval/release criteria in governing sequence.",
   "evidence": "docs/qualification/current/checks.json",
-  "automatic_task_id": null
+  "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
+  "automatic_schedule": "Hourly; America/Toronto; enabled",
+  "last_implementation_checkpoint": "5121247a1cea476ddb4b9d31b73de98716ca932f",
+  "last_verification": {
+    "stages_passed": 8,
+    "python_tests": 243,
+    "node_tests": 137,
+    "shared_d1_wire_cases": 53,
+    "source_only_reproduction": "pass; report-only corrections documented",
+    "native_cpu_smoke": "pass; synthetic products and scientific fixtures only"
+  }
 }
