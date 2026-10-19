@@ -6,8 +6,8 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": null,
-  "lease_until": null,
+  "active_run": "codex-20261019-full-order-continuation",
+  "lease_until": "2026-10-19T21:20:17.358Z",
   "release_decision": "no-go",
   "next_step": "Continue remaining source-pack rail/Seaway/procurement revision engineering; qualified genuine dossiers/geometry; full graph/charts/imagery/plugin workflows; D1 typed/domain/temporal/spatial/index/paging/packet work and production/release acceptance. The tested CPU difference baseline does not replace trained GeoAI.",
   "evidence": "docs/qualification/closeout/report.md",
