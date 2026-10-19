@@ -6,8 +6,8 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": null,
-  "lease_until": null,
+  "active_run": "codex-20261019-source-workflows",
+  "lease_until": "2026-10-20T00:25:00Z",
   "release_decision": "no-go",
   "next_step": "Read tasks/continuation.md, docs/order-audit.md/json and docs/map-workbench/acceptance.json. Continue every unmet original T01-T48/F01-F24/M01-M32/D1 criterion sequentially: remaining source/attachment adapters and independently available source-rights evidence; genuine three-product dossiers; native saved-read host qualification, ordered revisioned narratives, full graph/chart/imagery and layer/plugin lifecycle; broader temporal/spatial/model/index profiles; production authentication/storage/recovery/distribution; independent benchmark and supported hardware/AT. Preserve current authorization, original request/attempt/snapshot/native packet identities, retained-only reopen without ranking/admission/NCP and thermal/model/source gates. Unavailable owner inputs block only their own criteria.",
   "evidence": "docs/qualification/continuation/report.md",
