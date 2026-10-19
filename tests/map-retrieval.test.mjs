@@ -5,7 +5,7 @@ test('browser retrieval binds host purpose and pinned projection, limits artifac
  let calls=0,lastRequest,denied=false;
  const reader={query:async()=>({id:'projection:1',admissionRef:'admission:1',cutoff:'2026-10-19T00:00:00Z',rows:[{id:'record:1'}]}),
   authorizeDelivery:async()=>{if(denied)throw Object.assign(Error('revoked'),{code:'rights-blocked'});},
-  retrieval:async raw=>{calls++;lastRequest=JSON.parse(raw);return {schema:'wls.retrieval-result.v1',operation_status:'partial',candidate_manifest_ref:'candidate:1'};},
+  retrieval:async raw=>{calls++;lastRequest=JSON.parse(raw);return {schema:'wls.retrieval-result.v1',operation_status:'partial',candidate_manifest_ref:'candidate:1',outputs:[{ref:'page:1'}],page:{ordinal:0,total:2,next_token:'page-token:fixture',terminal:false}};},
   retrievalArtifact:async ref=>({schema:'wls.retrieval-artifact.v1',id:ref,value:{generation_candidates:[{id:'record:1',revision:'r:1'}]}})};
  const app=createMapServer(reader,{retrievalPurpose:'owner-qualified-investigation'});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
  const origin='http://127.0.0.1:'+app.server.address().port;
@@ -23,10 +23,15 @@ test('browser retrieval binds host purpose and pinned projection, limits artifac
   assert.equal((await get('/api/projection?product=materials&cutoff=2026-10-19T00:00:00Z')).status,200);
   assert.equal((await post('/api/retrieval',{...input,purpose:'arbitrary'})).status,400);assert.equal(calls,0);
   assert.equal((await post('/api/retrieval',input)).status,200);assert.equal(calls,1);
+  assert.equal(lastRequest.budget_profile_ref,'wls:interactive-paged.v1');
+  assert.equal((await post('/api/retrieval',{...input,continuationToken:'page-token:forged'})).status,400);assert.equal(calls,1);
+  assert.equal((await post('/api/retrieval',{...input,continuationToken:'page-token:fixture'})).status,200);assert.equal(lastRequest.page_request.continuation_token,'page-token:fixture');
+  assert.equal((await get('/api/retrieval-artifact?ref=page:1')).status,200);
   assert.equal(lastRequest.requested_scope.purpose,'owner-qualified-investigation');assert.equal(lastRequest.temporal_scope.system_cutoff,'2026-10-19T00:00:00Z');assert.deepEqual(lastRequest.analytical_operation_refs,[]);
   assert.equal((await get('/api/retrieval-artifact?ref=unbound:artifact')).status,400);
   assert.equal((await get('/api/retrieval-artifact?ref=candidate:1')).status,200);
   await get('/api/projection?product=materials&cutoff=2026-10-19T00:00:00Z');assert.equal((await get('/api/retrieval-artifact?ref=candidate:1')).status,400,'A view swap clears prior delivery capabilities');
-  denied=true;assert.equal((await post('/api/retrieval',input)).status,403);assert.equal(calls,1);
+  assert.equal((await post('/api/retrieval',{...input,continuationToken:'page-token:fixture'})).status,400,'A view swap clears old paging capabilities');
+  denied=true;assert.equal((await post('/api/retrieval',input)).status,403);assert.equal(calls,2);
  }finally{await new Promise(r=>app.server.close(r));}
 });

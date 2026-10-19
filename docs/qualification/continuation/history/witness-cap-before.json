@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "witnesses": [],
+  "missingValidWitness": [
+    "E",
+    "B",
+    "D"
+  ],
+  "scope": "Authored regression; pruned fourth path can satisfy a simple path that the first three cannot."
+}

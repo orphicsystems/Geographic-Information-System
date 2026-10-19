@@ -1,0 +1,65 @@
+{
+  "schema": "wls.clean-checkout-check.v1",
+  "sourceRevision": "sha256:59af8e671faed614997fcf88ef922c1ae243f156018a2d60acf5843acf9263ad",
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/.venv/bin/python",
+        "-m",
+        "venv",
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792436299823992633/.venv"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.8693294280001282
+    },
+    {
+      "command": [
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792436299823992633/.venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--require-hashes",
+        "--find-links",
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/wheelhouse",
+        "-r",
+        "requirements.hashed.lock"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 6.839908604999437
+    },
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.5719691539998166
+    },
+    {
+      "command": [
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792436299823992633/.venv/bin/python",
+        "tools/check_runtime_pins.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.031938681000610813
+    },
+    {
+      "command": [
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792436299823992633/.venv/bin/python",
+        "tools/qualify.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 95.07726233100038
+    }
+  ],
+  "passed": true,
+  "cacheAssumptions": [
+    "Preprovisioned hashed Linux/Python3.12 wheelhouse",
+    "npm package cache",
+    "Cargo source/build cache"
+  ],
+  "scope": "Source-only offline checkout on this Linux host; not a portable package or hosted runner qualification."
+}

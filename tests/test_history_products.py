@@ -92,3 +92,15 @@ def test_suppressed_missing_value_is_unknown_not_parse_failure_or_zero():
     rows=[base('available',value='10',region='CA',**common),base('suppressed',value=None,suppressed=True,region='US',**common)]
     result=exposure(rows,T1,**common)
     assert result['coverage']=='partial' and result['observedTotal']=='10' and result['unresolved']==['suppressed']
+
+@pytest.mark.parametrize('shape',['gap','cycle-with-head','fork','missing-procedure'])
+def test_incomplete_or_disconnected_revision_chain_is_never_actionable(shape):
+    common=dict(providerId='ted',procedureId='p',lotId='1',capabilities=['polymer'],support=['artifact:fixture'],specification='3 mm',deadline='2026-11-01T12:00:00Z',status='amended')
+    a=base('a',**common);b=base('b',supersedes='a',**common)
+    rows=[a,b]
+    if shape=='gap':b['supersedes']='absent'
+    if shape=='cycle-with-head':rows=[a,base('c',supersedes='d',**common),base('d',supersedes='c',**common)]
+    if shape=='fork':rows.append(base('c',supersedes='a',**common))
+    if shape=='missing-procedure':rows=[{**a,'procedureId':None}]
+    result=procurement(rows,T1,capabilities=['polymer'])['opportunities'][0]
+    assert not result['actionable']

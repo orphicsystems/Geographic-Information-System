@@ -12,7 +12,7 @@ let sessionToken='',state:any,projection:any,previous:any,map:maplibregl.Map|und
 const status=(text:string)=>el('status').textContent=text;
 async function api(path:string,body?:unknown,timeout=4000){
  const response=await fetch(path,{method:body?'POST':'GET',headers:{'x-wls-session':sessionToken,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:jsonWire(body)}:{}),signal:AbortSignal.timeout(timeout)});
- const value=await response.json();if(['access-revoked','session-expired-or-absent'].includes(value.code)){projection=null;previous=null;renderRows();if(state)state={...state,selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','analysis'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');return value;
+ const value=await response.json();if(['access-revoked','session-expired-or-absent'].includes(value.code)){projection=null;previous=null;clearEvidencePage();renderRows();if(state)state={...state,selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','analysis'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');return value;
 }
 function enqueue<T>(operation:()=>Promise<T>){const work=eventTail.then(operation);eventTail=work.catch(()=>{});return work;}
 async function eventNow(action:string,payload:unknown){const response=await api('/api/event',{schema:'wls.map-event.v1',requestId:crypto.randomUUID(),session:state.session,generation:state.generation+1,capability:'view',origin:'web',action,payload});state=response.state;return state;}
@@ -66,7 +66,7 @@ async function load(){
   const value=await api('/api/projection?'+new URLSearchParams({product,cutoff,limit:'100'}));if(generation!==requestGeneration)return;
   if(value.projection.nextCursor)throw Error('Projection exceeds this workbench page; use a narrower retained view.');
   previous=projection;projection=value.projection;state=value.state;findingsContext=null;
-  el('retrieval-result').replaceChildren();
+  el('retrieval-result').replaceChildren();clearEvidencePage();
   el('mode').textContent=projection.dataMode==='recorded'?'RECORDED · DOCUMENT ADMISSION · PARTIAL COVERAGE':'SYNTHETIC · NO CANONICAL ADMISSION';
   el('coverage').textContent=projection.coverage?.reason??'Synthetic fixture coverage; no operational completeness claim.';
   renderRows();inspect(state.selectedId);syncMap();void loadFindings(generation);status(projection.rows.length+' records · '+projection.cutoff);
@@ -100,17 +100,24 @@ function startMap(){
 }
 el('refresh').onclick=()=>void load();el('search').oninput=renderRows;
 let readAttempt:{binding:string,text:string,id:string}|null=null;
-el('retrieve').onclick=async()=>{
+let nextEvidenceToken:string|null=null,evidenceGeneration=0;
+function clearEvidencePage(){nextEvidenceToken=null;evidenceGeneration++;(el('retrieval-next') as HTMLButtonElement).disabled=true;}
+async function searchEvidence(continuationToken?:string){
  const binding=projection,generation=requestGeneration,text=(el('evidence-query') as HTMLInputElement).value;
  if(!binding?.admissionRef||!text.trim())return;
  if(!readAttempt||readAttempt.binding!==binding.id||readAttempt.text!==text)readAttempt={binding:binding.id,text,id:'web-read:'+crypto.randomUUID()};
- try{el('retrieval-result').textContent='Reading the pinned eligible scope…';const result=await api('/api/retrieval',{requestId:readAttempt.id,text},12000);
-  if(generation!==requestGeneration||projection!==binding)return;
-  let candidates:any=null;if(result.candidate_manifest_ref)candidates=await api('/api/retrieval-artifact?'+new URLSearchParams({ref:result.candidate_manifest_ref}));
-  if(generation!==requestGeneration||projection!==binding)return;
-  el('retrieval-result').textContent=JSON.stringify({query:text,cutoff:binding.cutoff,status:result.operation_status,answer:result.answer_disposition,coverage:result.coverage,semanticSnapshot:result.semantic_snapshot_ref,attempt:result.attempt_id,candidates:candidates?.value?.generation_candidates??[],limitations:result.limitations},null,2);
- }catch{if(generation===requestGeneration&&projection===binding)el('retrieval-result').textContent='Pinned retrieval unavailable. No replacement scope or analytical execution was requested.';}
-};
+ clearEvidencePage();const evidenceAttempt=evidenceGeneration;
+ try{el('retrieval-result').textContent='Reading the pinned eligible scope…';const result=await api('/api/retrieval',{requestId:readAttempt.id,text,...(continuationToken?{continuationToken}:{})},12000);
+  if(generation!==requestGeneration||projection!==binding||evidenceAttempt!==evidenceGeneration)return;
+  const reference=result.outputs?.[0]?.ref;let candidates:any=null;if(reference)candidates=await api('/api/retrieval-artifact?'+new URLSearchParams({ref:reference}));
+  if(generation!==requestGeneration||projection!==binding||evidenceAttempt!==evidenceGeneration)return;
+  el('retrieval-result').textContent=JSON.stringify({query:text,cutoff:binding.cutoff,status:result.operation_status,answer:result.answer_disposition,coverage:result.coverage,semanticSnapshot:result.semantic_snapshot_ref,attempt:result.attempt_id,page:result.page,candidates:candidates?.value?.record_refs??candidates?.value?.generation_candidates??[],limitations:result.limitations},null,2);
+  nextEvidenceToken=result.page?.next_token??null;(el('retrieval-next') as HTMLButtonElement).disabled=!nextEvidenceToken;
+ }catch{if(generation===requestGeneration&&projection===binding&&evidenceAttempt===evidenceGeneration)el('retrieval-result').textContent='Pinned retrieval unavailable. No replacement scope or analytical execution was requested.';}
+}
+el('retrieve').onclick=()=>void searchEvidence();
+el('retrieval-next').onclick=()=>{if(nextEvidenceToken)void searchEvidence(nextEvidenceToken);};
+el('evidence-query').oninput=clearEvidencePage;
 el('save').onclick=async()=>{try{await api('/api/saved-view',{projectionId:projection.id});status('Saved pinned investigation and selection.');}catch(e){status(String(e));}};
 el('restore').onclick=async()=>{try{const saved=await api('/api/saved-view');(el('cutoff') as HTMLInputElement).value=saved.state.cutoff;(el('product') as HTMLSelectElement).value=saved.state.product;await load();if(projection.id!==saved.state.projectionId)throw Error('Saved projection is unavailable; evidence references changed.');if(saved.state.selectedId)await select(saved.state.selectedId);if(saved.state.camera){await event('camera',saved.state.camera);syncCamera();}status('Restored pinned investigation.');}catch(e){status(String(e));}};
 el('compare').onclick=()=>{if(!previous){status('Load another revision before comparison.');return;}try{el('comparison').textContent=JSON.stringify(compareProjections(previous,projection),null,2);if(map){if(swipe){map.removeControl(swipe);swipe=undefined;}else{swipe=new SwipeControl({leftLayers:['previous'],rightLayers:['records'],showPanel:false,basemapLayerIds:['background']});map.addControl(swipe);}}}catch(e){status(String(e));}};

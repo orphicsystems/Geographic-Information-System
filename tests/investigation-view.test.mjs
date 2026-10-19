@@ -15,3 +15,9 @@ test('revision comparison pairs only immutable IDs or explicit predecessor links
  delete next.rows[0].supersedes;assert.deepEqual(compareProjections(old,next).changes.map(c=>c.kind),['added','removed']);
  assert.throws(()=>compareProjections(old,projection([],'materials')),/scope/);assert.throws(()=>compareProjections(old,projection([],'procurement','synthetic-main')),/scope/);
 });
+test('original TED field names and a status-only cancellation remain visible',()=>{
+ const before=projection([{id:'v:1',noticeVersion:'01',originalLanguage:'FRA',status:'open',summary:'Original'}]);
+ const after=projection([{id:'v:2',supersedes:'v:1',noticeVersion:'02',originalLanguage:'FRA',status:'cancelled',summary:'Original',changedNoticeIdentifier:'source-notice-01',revisionDecisionRefs:['review:1']}]);
+ const row=contextRows(after)[0];assert.equal(row.version,'02');assert.equal(row.language,'FRA');assert.deepEqual(row.revisionReviews,['review:1']);
+ const changes=compareProjections(before,after).changes[0].fields;assert.equal(changes.find(f=>f.field==='status').after,'cancelled');
+});

@@ -109,17 +109,20 @@ export async function resolveSourceRows(ledger,inputRefs,{cutoff,product,purpose
 export function requireExecutionAuthor(authority,conditions){
  if(typeof authority!=='string'||!authority.trim()||authority.length>256||authority.startsWith('notationsos.')||authority.startsWith('wls.')||!Array.isArray(conditions)||!conditions.length||conditions.length>32||conditions.some(c=>typeof c!=='string'||!c.trim()||c.length>4096))throw Error('EXPLICIT_EXECUTION_AUTHOR_SCOPE_REQUIRED');
 }
-export async function analyzeRetained(ledger,{inputRefs,product,operation,parameters,cutoff,purpose,authority,conditions,signal}){
+export async function analyzeRetained(ledger,{inputRefs,product,operation,parameters,cutoff,purpose,authority,conditions,signal,reviewScopes=[]}){
  requireExecutionAuthor(authority,conditions);
  const operations={materials:'wls.material-exposure.v1',corridor:'wls.corridor-evidence.v1',procurement:'wls.procurement-revisions.v1'};
+ if(!Array.isArray(reviewScopes))throw Error('REVIEW_OPERATION_SCOPE');
  if(operations[product]!==operation||Object.hasOwn(parameters,'records')||Object.hasOwn(parameters,'cutoff'))throw Error('DOMAIN_OPERATION_SCOPE');
- const records=await resolveSourceRows(ledger,inputRefs,{cutoff,product,purpose});
- const occurrence=await pipelineCall({action:'analyze',operation,inputRefs,payload:{...parameters,records,cutoff}},{signal});
+ let records=await resolveSourceRows(ledger,inputRefs,{cutoff,product,purpose}),reviewDecisionRefs=[];
+ if(reviewScopes.length){if(product!=='procurement')throw Error('REVIEW_OPERATION_SCOPE');const {resolveProcurementRevisions}=await import('./procurement.mjs');const reviewed=await resolveProcurementRevisions(ledger,records,{inputRefs,reviewScopes,cutoff});records=reviewed.rows;reviewDecisionRefs=reviewed.decisionRefs;}
+ const executionInputs=[...inputRefs,...reviewDecisionRefs];
+ const occurrence=await pipelineCall({action:'analyze',operation,inputRefs:executionInputs,payload:{...parameters,records,cutoff}},{signal});
  // Retain native sealed occurrence/refusal before interpreting completion.
  // Its publication clock is this document's packaging clock, not a fabricated
  // publisher clock on the external source observations.
  const at=now(),bytes=pipelineBytes(occurrence),id='wls:ncp:'+occurrence.execution.execution_id;
- const saved=await retainDocument(ledger,{id,kind:'wls:ncp-occurrence',bytes,metadata:{inputRefs,cutoff,product,operation,...(purpose===undefined?{}:{purpose}),nativeExecutionId:occurrence.execution.execution_id,nativeResultId:occurrence.result?.result_id??null},
+ const saved=await retainDocument(ledger,{id,kind:'wls:ncp-occurrence',bytes,metadata:{inputRefs:executionInputs,...(reviewDecisionRefs.length?{sourceInputRefs:inputRefs,reviewDecisionRefs,reviewScopes}:{}),cutoff,product,operation,...(purpose===undefined?{}:{purpose}),nativeExecutionId:occurrence.execution.execution_id,nativeResultId:occurrence.result?.result_id??null},
   publishedAt:at,capturedAt:at,availableAt:at,authority,rightsDecision:'PERMITTED',conditions});
  return {...saved,status:occurrence.execution.status,disposition:occurrence.disposition??occurrence.execution.status,occurrence};
 }

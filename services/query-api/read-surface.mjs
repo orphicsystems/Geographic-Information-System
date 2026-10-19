@@ -7,14 +7,22 @@ const TOOLS=Object.freeze({
  'wls_findings':{description:'Read scoped retained findings without promoting unknown checks.',allowed:['product']},
  'wls_findings_context':{description:'Read scoped retained finding dimensions for an exact admitted projection and view cutoff; no computation.',allowed:['product','projectionRef','cutoff']},
  'wls_evidence':{description:'Inspect exact retained evidence under its display rights.',allowed:['id']}
- ,'wls_measurement_context':{description:'Read scoped clocks, quality, quantity basis and uncertainty for an exact selection or a retained scientific fixture.',allowed:['product','cutoff','id','walkthrough']}
+ ,'wls_measurement_context':{description:'Read scoped clocks, quality, quantity basis and uncertainty for an exact selection or a retained scientific fixture.',allowed:['product','cutoff','id','walkthrough']},
+ 'wls_retrieval':{description:'Read bounded eligible evidence or a registered read AST under explicit purpose/cutoff; no analytical execution, collection or admission.',allowed:['request']},
+ 'wls_retrieval_artifact':{description:'Reopen an authorized artifact of a retained retrieval; current rights are rechecked.',allowed:['ref']}
 });
+const bound=k=>k==='request'?16384:k==='cursor'?1024:256;
 export function descriptors(){return Object.entries(TOOLS).map(([name,t])=>({name,description:t.description,
- inputSchema:{type:'object',properties:Object.fromEntries(t.allowed.map(k=>[k,{type:'string',maxLength:k==='cursor'?1024:256}])),additionalProperties:false}}));}
-export function read(reader,name,args){
+ inputSchema:{type:'object',properties:Object.fromEntries(t.allowed.map(k=>[k,{type:'string',maxLength:bound(k)}])),additionalProperties:false}}));}
+export function read(reader,name,args,{signal}={}){
  const t=TOOLS[name];
  if(!t)throw new QueryError('unauthorized','Tool not registered for read role');
- if(!args||typeof args!=='object'||Array.isArray(args)||Object.keys(args).some(k=>!t.allowed.includes(k)||typeof args[k]!=='string'||args[k].length>(k==='cursor'?1024:256)))throw new QueryError('malformed','Bounded read arguments required');
+ if(!args||typeof args!=='object'||Array.isArray(args)||Object.keys(args).some(k=>!t.allowed.includes(k)||typeof args[k]!=='string'||Buffer.byteLength(args[k])>bound(k)))throw new QueryError('malformed','Bounded read arguments required');
+ if(name==='wls_retrieval'||name==='wls_retrieval_artifact'){
+  const key=name==='wls_retrieval'?'request':'ref',method=name==='wls_retrieval'?'retrieval':'retrievalArtifact';
+  if(Object.keys(args).join(',')!==key||typeof reader[method]!=='function')throw new QueryError('unavailable','Qualified retrieval reader is unbound');
+  return reader[method](args[key],{signal});
+ }
  if(['wls_dossier','wls_analysis','wls_findings'].includes(name)){
   if(Object.keys(args).join(',')!=='product'||!['materials','corridor','procurement'].includes(args.product))throw new QueryError('malformed','Known product required');
   const method=name.slice(4);if(typeof reader[method]!=='function')throw new QueryError('unavailable','Retained dossier reader is not bound');

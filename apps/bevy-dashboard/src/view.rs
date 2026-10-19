@@ -209,13 +209,13 @@ pub(crate) fn fetch_retrieval(payload:&Value)->Result<Value,String>{
     if body.len()>16384{return Err("retrieval_request_budget".into());}
     let result=http_read("/v1/retrieval",Some(&body),Duration::from_secs(12))?;
     crate::retrieval_wire::validate(&result).map_err(str::to_owned)?;
-    let candidate=if let Some(reference)=result["candidate_manifest_ref"].as_str(){
+    let candidate=if let Some(reference)=result["outputs"][0]["ref"].as_str(){
         if reference.len()>256{return Err("retrieval_candidate_ref".into());}
         let encoded=reference.bytes().map(|b|if b.is_ascii_alphanumeric()||b"-_.~".contains(&b){(b as char).to_string()}else{format!("%{b:02X}")}).collect::<String>();
         let artifact=fetch_read(&format!("/v1/retrieval-artifact?id={encoded}"))?;
         if artifact["schema"]!="wls.retrieval-artifact.v1"||artifact["id"]!=reference||artifact["content_digest"].as_str()!=Some(codec::digest(&artifact["value"])?.as_str()){return Err("retrieval_candidate_binding".into());}artifact
     }else{Value::Null};
-    Ok(serde_json::json!({"schema":"wls.native-retrieval-view.v1","envelope":result,"candidateManifest":candidate}))
+    Ok(serde_json::json!({"schema":"wls.native-retrieval-view.v1","envelope":result,"selectedEvidence":candidate}))
 }
 fn http_read(path:&str,body:Option<&[u8]>,timeout:Duration)->Result<Value,String>{
     let address = SocketAddr::from(([127, 0, 0, 1], 8173));

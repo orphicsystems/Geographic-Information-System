@@ -1,0 +1,7 @@
+{
+  "scope": "Relocatable CPU lavapipe loader binding; original api_version preserved; no physical GPU",
+  "originalIcdDigest": "sha256:70f8e5269b77accdfa3b380aa58c0ff8d70a5d04689d72f47e1f3b4b73521b5c",
+  "softwareLibraryDigest": "sha256:ffe30bf716897920648e2eb3f610765faef7abae73171899a3056d34766b5c78",
+  "derivedIcdDigest": "sha256:257689aad691516ad705b2a99aa478a03d2b1b102fcf20228933e819389762e2",
+  "softwareLibrary": "/tmp/wls-software-renderer/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so"
+}

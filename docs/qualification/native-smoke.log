@@ -7,5 +7,5 @@ SMOKE_CAPTURE: public fixture-projection:8519b7424c92e400e19576b52e6b4a4846865a1
 SMOKE_CAPTURE: supplier fixture-projection:8519b7424c92e400e19576b52e6b4a4846865a1b6671df72d164ecf396baabec
 SMOKE_CAPTURE: geoai fixture-projection:8519b7424c92e400e19576b52e6b4a4846865a1b6671df72d164ecf396baabec
 SMOKE_CAPTURE: geometry fixture-projection:8519b7424c92e400e19576b52e6b4a4846865a1b6671df72d164ecf396baabec
-SOFTWARE_FRAME_TIMING samples=224 p50_ms=36.313 p95_ms=120.331 max_ms=655.121
+SOFTWARE_FRAME_TIMING samples=224 p50_ms=30.448 p95_ms=63.867 max_ms=630.757
 SMOKE_PASSED: three synthetic products loaded through HTTP; graphics only, not source or decision qualification

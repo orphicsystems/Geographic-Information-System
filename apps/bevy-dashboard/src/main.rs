@@ -252,6 +252,7 @@ fn ui(
             ui.horizontal(|ui|{ui.add_enabled(enabled,egui::TextEdit::singleline(&mut retrieval.query).char_limit(4096));if ui.add_enabled(enabled&&!retrieval.loading,egui::Button::new("Search pinned evidence")).clicked(){retrieval.start();}});
             if !enabled{ui.label("Unavailable until an admitted view and owner-configured WLS_RETRIEVAL_PURPOSE are present.");}
             if retrieval.loading{ui.label("Reading or refreshing current permission…");}
+            if ui.add_enabled(retrieval.can_next_page(),egui::Button::new("Next evidence page")).clicked(){retrieval.next_page();}
             if let Some(error)=&retrieval.error{ui.label(format!("Unavailable: {error}"));}
             if let Some(result)=&retrieval.result{egui::ScrollArea::vertical().id_salt("retrieval-detail").max_height(200.0).show(ui,|ui|{ui.monospace(serde_json::to_string_pretty(result).unwrap_or_default());});}
         });

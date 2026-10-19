@@ -246,6 +246,10 @@ impl SnapshotGraph {
                 let key = (r.clone(), state);
                 let queued = queued_counts.entry(key).or_insert(0);
                 if !fresh && *queued >= 3 {
+                    // Different simple-path histories can permit different
+                    // continuations. Pruning one is an unexplored frontier,
+                    // even when its (record, automaton state) was seen before.
+                    status = "partial";
                     continue;
                 }
                 *queued += 1;
@@ -397,6 +401,7 @@ mod tests {
 #[path = "../../../apps/bevy-dashboard/src/codec.rs"]
 pub mod codec;
 pub mod ranking;
+pub mod plan;
 
 #[path = "../../../apps/bevy-dashboard/src/map_contract.rs"]
 pub mod map_contract;

@@ -9,23 +9,24 @@
   "active_run": "codex-20261019-full-order-continuation",
   "lease_until": "2026-10-19T21:20:17.358Z",
   "release_decision": "no-go",
-  "next_step": "Continue remaining source-pack rail/Seaway/procurement revision engineering; qualified genuine dossiers/geometry; full graph/charts/imagery/plugin workflows; D1 typed/domain/temporal/spatial/index/paging/packet work and production/release acceptance. The tested CPU difference baseline does not replace trained GeoAI.",
-  "evidence": "docs/qualification/closeout/report.md",
+  "next_step": "Continue remaining T/F/M/D1 work: source-pack rail/Seaway and procurement attachments/revisions; qualified genuine dossiers/geometry; full graph/chart/imagery/plugin workflows; five remaining registered AST operators/scientific composition, model/index/native packet profiles and the 120-question benchmark; production storage/authentication, approved CI/packaging, named hardware/accessibility and release acceptance. Preserve six read operators, Ledger-scoped arguments/domain records, guarded pages/MCP, reviewed procurement execution and source/witness-pruning regressions. The CPU difference baseline does not replace trained GeoAI.",
+  "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
-  "automatic_schedule": "Hourly; America/Toronto; resumed and observed enabled",
+  "automatic_schedule": "Hourly; America/Toronto; observed enabled during this continuation",
   "last_implementation_checkpoint": "79ab1d62eff4d07494bec036add29bf9d65dd34d",
   "last_verification": {
     "stages_passed": 9,
-    "python_tests": 264,
-    "node_tests": 235,
+    "python_tests": 284,
+    "node_tests": 246,
     "shared_d1_wire_cases": 53,
     "upstream_file_pins": 154,
-    "source_only_reproduction": "pass; exact final 450-file source/input snapshot, all nine stages",
+    "source_only_reproduction": "pass; exact final 464-file source/input snapshot, all nine stages",
     "native_cpu_smoke": "pass; three synthetic products and four scientific fixtures via lavapipe; no physical GPU",
-    "browser_walkthrough": "pass; actual Chromium/SwiftShader synthetic product selection/evidence/save/restore/search/comparison, zero external requests or HTTP/console failures",
-    "whole_order_accepted": false
+    "browser_walkthrough": "pass; actual CPU Chromium two-page retrieval, one Rust ranking, query/rights clearing; synthetic UI doubles are separate from real SQL/NCP tests",
+    "whole_order_accepted": false,
+    "post_reconstruction_runtime_tests": 9
   },
-  "source_revision": "sha256:f26025eddb639f78559492d32d426e2f025814c25f6d6573dbda5336daedac06",
+  "source_revision": "sha256:9504d81a75770f8c098ab964091e880b304aa5df996eed3a3cf0132e1ad596b0",
   "last_checkpoint_at": "2026-10-19T17:36:15.445Z",
-  "last_verified_at": "2026-10-19T17:34:12.239831+00:00"
+  "last_verified_at": "2026-10-19T19:07:14.872511+00:00"
 }

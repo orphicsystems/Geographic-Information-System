@@ -9,17 +9,19 @@ export async function retainProjection(ledger,{id,occurrenceRef,inputRefs,produc
  if(occurrence.status!=='completed')throw Error('COMPLETED_NCP_OCCURRENCE_REQUIRED');
  const native=occurrence.result;
  const retained=await ledger.read(occurrenceRef),metadata=retained.row.data.candidate.assertion.metadata;
- if(metadata.product!==product||metadata.cutoff!==inputCutoff||JSON.stringify(metadata.inputRefs)!==JSON.stringify(inputRefs))throw Error('PROJECTION_OCCURRENCE_BINDING');
+ if(metadata.product!==product||metadata.cutoff!==inputCutoff||JSON.stringify(metadata.sourceInputRefs??metadata.inputRefs)!==JSON.stringify(inputRefs))throw Error('PROJECTION_OCCURRENCE_BINDING');
  const purpose=metadata.purpose;
  const rows=await resolveSourceRows(ledger,inputRefs,{cutoff:inputCutoff,product,purpose});
  const at=new Date().toISOString();
- const document={schema:'wls.recorded-projection.v2',product,inputCutoff,inputRefs,occurrenceRef,
+ const document={schema:metadata.reviewDecisionRefs?.length?'wls.recorded-projection.v3':'wls.recorded-projection.v2',product,inputCutoff,inputRefs,occurrenceRef,
+  ...(metadata.reviewDecisionRefs?.length?{reviewScopes:metadata.reviewScopes,reviewDecisionRefs:metadata.reviewDecisionRefs}:{}),
   nativeExecutionId:native.execution_id,nativeResultId:native.result_id,nativeRecordDigest:native.record_digest,
   sourceRowIds:rows.map(r=>r.id),coverage:{state:'partial',reason:'Only explicitly retained source captures are present; absent sources are gaps.'},
   scope:'Canonical admission of documented capture/normalization/execution records is not independent authentication or physical-truth acceptance.'};
  return retainDocument(ledger,{id,kind:'wls:recorded-projection',bytes:Buffer.from(JSON.stringify(document)),metadata:{inputRefs:[...inputRefs,occurrenceRef],product,inputCutoff,...(purpose===undefined?{}:{purpose})},publishedAt:at,capturedAt:at,availableAt:at,authority,conditions,rightsDecision:'PERMITTED'});
 }
-export function recordedReader(ledger,{projectionRefs,purpose}){
+export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[]}){
+ if(!Array.isArray(domainRefs)||domainRefs.length>256||new Set(domainRefs).size!==domainRefs.length||domainRefs.some(ref=>typeof ref!=='string'||!ref||ref.length>256))throw Error('PINNED_DOMAIN_REFS_REQUIRED');
  if(!projectionRefs||Object.keys(projectionRefs).some(k=>!['corridor','materials','procurement'].includes(k)))throw Error('PINNED_PROJECTION_REFS_REQUIRED');
  if(purpose!==undefined&&(typeof purpose!=='string'||!purpose.trim()||purpose.length>256||purpose.includes('\0')))throw Error('EXPLICIT_READ_PURPOSE_REQUIRED');
  const deliveries=new WeakMap();
@@ -35,8 +37,14 @@ export function recordedReader(ledger,{projectionRefs,purpose}){
   if(boundPurpose!==undefined&&boundPurpose!==requestedPurpose)fail('rights-blocked','Projection purpose does not match this read');
   if(Math.max(parseTime(retained.row.data.candidate.knownAt),parseTime(retained.row.data.ruling.ruledAt))>parseTime(viewCutoff))fail('unavailable','Projection result was unavailable at this view cutoff');
   const document=parseStrict(retained.bytes.toString('utf8'));
-  if(document.schema!=='wls.recorded-projection.v2'||document.product!==product)fail('unavailable','Recorded projection contract failed');
+  if(!['wls.recorded-projection.v2','wls.recorded-projection.v3'].includes(document.schema)||document.product!==product)fail('unavailable','Recorded projection contract failed');
   let rows;try{rows=await resolveSourceRows(ledger,document.inputRefs,{cutoff:document.inputCutoff,product,purpose:requestedPurpose});}catch(error){if(/SOURCE_RIGHTS|CURRENT_ACCESS/.test(error.message))fail('rights-blocked','Current access permission is unavailable or changed');throw error;}
+  if(document.schema==='wls.recorded-projection.v3'){
+   if(product!=='procurement')fail('unavailable','Revision reviews are outside this product');
+   const {resolveProcurementRevisions}=await import('../pipeline/procurement.mjs');
+   const reviewed=await resolveProcurementRevisions(ledger,rows,{inputRefs:document.inputRefs,reviewScopes:document.reviewScopes,cutoff:document.inputCutoff});
+   if(digest(reviewed.decisionRefs)!==digest(document.reviewDecisionRefs))fail('unavailable','Pinned revision decision membership changed');rows=reviewed.rows;
+  }
   if(JSON.stringify(rows.map(r=>r.id))!==JSON.stringify(document.sourceRowIds))fail('unavailable','Pinned source membership changed');
   const occurrence=await ledger.read(document.occurrenceRef);
   if(Math.max(parseTime(occurrence.row.data.candidate.knownAt),parseTime(occurrence.row.data.ruling.ruledAt))>parseTime(viewCutoff))fail('unavailable','Execution result was unavailable at view cutoff');
@@ -47,21 +55,36 @@ export function recordedReader(ledger,{projectionRefs,purpose}){
   const guard={epoch,rows:accessRows,product,purpose:requestedPurpose};await fence(guard);return {retained,document,rows,guard};
  }
  return {
-  async frozenRetrieval(product,cutoff,registryRefs,scope){
+  async frozenRetrieval(product,cutoff,registryRefs,scope,{argumentRefs=[],temporalScope=null}={}){
    if(!scope||scope.product!==product||scope.action!=='internal-display'||typeof scope.purpose!=='string'||!scope.purpose.trim()||scope.purpose.length>256||scope.purpose.includes('\0'))fail('rights-blocked','Explicit retrieval purpose is required');
    const loaded=await load(product,cutoff,scope.purpose),{document,rows,guard}=loaded;
-   const records=new Map(),edges=[],visiting=new Set();
+   if(!Array.isArray(argumentRefs)||argumentRefs.length>16||new Set(argumentRefs).size!==argumentRefs.length)throw Error('RETRIEVAL_ARGUMENT_REFS');
+   const records=new Map(),edges=[],visiting=new Set(),unboundSources=new Set(),qualifiedSources=new Set();
+   const internalKinds=new Set(['wls:rights-qualification','wls:source-terms','wls:ncp-occurrence','wls:review-decision','wls:recorded-projection','wls:retrieval-ontology','wls:dependency-role-registry','wls:normalized-source-rows','wls:collector-document']);
    async function visit(id){
     if(records.has(id))return;if(visiting.has(id))throw Error('COMPUTATIONAL_DEPENDENCY_CYCLE');if(records.size+visiting.size>=5000)throw Error('RETRIEVAL_CLOSURE_BUDGET');visiting.add(id);
     const item=await ledger.read(id),candidate=item.row.data.candidate;
     if(Math.max(parseTime(candidate.knownAt),parseTime(item.row.data.ruling.ruledAt))>parseTime(cutoff))throw Error('RETRIEVAL_DEPENDENCY_AFTER_CUTOFF');
     const record={id,revision:candidate.provenance.artifactDigest},metadata=candidate.assertion.metadata??{},dependencies=[];
     const binding=metadata.accessBinding;
+    if(!internalKinds.has(item.row.predicate)&&!binding)fail('rights-blocked','Dependency requires a scoped access binding');
+    if(item.row.predicate==='wls:collector-document'){
+     if(!metadata.capture||metadata.capture.artifactDigest!==record.revision||typeof metadata.capture.sourceId!=='string'||!metadata.capture.sourceId||binding&&binding.sourceId!==metadata.capture.sourceId)fail('rights-blocked','Collector source qualification does not match its retained capture');
+     if(parseTime(metadata.capture.receivedAt)>parseTime(cutoff))throw Error('RETRIEVAL_SOURCE_AFTER_CUTOFF');
+     if(!binding)unboundSources.add(id);
+    }
     if(binding){
      if(Object.keys(binding).sort().join(',')!=='qualificationRef,sourceId'||typeof binding.sourceId!=='string')fail('rights-blocked','Dependency access binding is unavailable');
      dependencies.push([binding.qualificationRef,'execution-input']);
     }
-    if(item.row.predicate==='wls:normalized-source-rows'){dependencies.push([metadata.rawRecordRef,'extracted-from'],[metadata.qualificationRecordRef,'execution-input']);}
+    if(item.row.predicate==='wls:normalized-source-rows'){
+     // Domain/argument dependencies may introduce source rows outside the initial
+     // product input list. They receive the same independent rights resolution.
+     await resolveSourceRows(ledger,[id],{cutoff,product,purpose:scope.purpose});
+     qualifiedSources.add(metadata.rawRecordRef);
+     guard.rows.push({qualificationRef:metadata.qualificationRecordRef,sourceId:metadata.sourceId,requiredPurposes:[scope.purpose]});
+     dependencies.push([metadata.rawRecordRef,'extracted-from'],[metadata.qualificationRecordRef,'execution-input']);
+    }
     if(item.row.predicate==='wls:rights-qualification'){const q=parseStrict(item.bytes.toString('utf8'));for(const gate of Object.values(q.gates))if(gate.reviewedTermsRef)dependencies.push([gate.reviewedTermsRef,'execution-input']);}
     for(const ref of metadata.inputRefs??[])dependencies.push([ref,'derived-from']);
     for(const [ref,role] of dependencies){if(!ref)throw Error('RETRIEVAL_DEPENDENCY_MISSING');await visit(ref);edges.push({source:record,role,target:records.get(ref).record});}
@@ -71,14 +94,34 @@ export function recordedReader(ledger,{projectionRefs,purpose}){
      for(const action of ['access','retention','transformation','internal-display'])if(!eligible(q,binding.sourceId,product,action,parseTime(cutoff)))fail('rights-blocked','Dependency historical permission is unavailable');
      guard.rows.push({qualificationRef:binding.qualificationRef,sourceId:binding.sourceId,requiredActions:['access'],requiredPurposes:[scope.purpose]});
     }
-    visiting.delete(id);records.set(id,{record,kind:item.row.predicate,value:['wls:retrieval-ontology','wls:dependency-role-registry'].includes(item.row.predicate)?parseStrict(item.bytes.toString('utf8')):null});
+    visiting.delete(id);records.set(id,{record,kind:item.row.predicate,value:['wls:retrieval-ontology','wls:dependency-role-registry','wls:retrieval-arguments','wls:retrieval-node','wls:retrieval-relation'].includes(item.row.predicate)?parseStrict(item.bytes.toString('utf8')):null,inputRefs:metadata.inputRefs??[]});
    }
    // Original source documents can be non-JSON. Their bytes are verified by
    // native readback; only typed registry/metadata documents need parsing.
-   await visit(projectionRefs[product]);for(const ref of registryRefs)await visit(ref);
-   const documents=document.inputRefs.map(id=>({record:records.get(id).record,text:rows.filter(r=>r.admissionRef===id).map(r=>r.summary).join('\n'),embedding:null}));
+   await visit(projectionRefs[product]);for(const ref of [...registryRefs,...domainRefs,...argumentRefs])await visit(ref);
+   if([...unboundSources].some(id=>!qualifiedSources.has(id)))fail('rights-blocked','Source dependency has no independently qualified binding');
+   const effective=temporalScope?.mode==='valid-at-system-as-of'?parseTime(temporalScope.effective_at):null;
+   const valid=(from,to)=>{if(from===null||from===undefined)return false;const a=parseTime(from),b=to===null?Infinity:parseTime(to);if(b<=a)throw Error('DOMAIN_VALID_INTERVAL');return effective===null||a<=effective&&effective<b;};
+   let temporalUnknown=false;
+   const selectedRows=effective===null?rows:rows.filter(row=>{if(!row.effectiveFrom||row.effectiveTo==null&&row.effectiveEndKind!=='declared-open'){temporalUnknown=true;return false;}return valid(row.effectiveFrom,row.effectiveTo);});
+   const documents=document.inputRefs.filter(id=>effective===null||selectedRows.some(row=>row.admissionRef===id)).map(id=>({record:records.get(id).record,text:selectedRows.filter(r=>r.admissionRef===id).map(r=>r.summary).join('\n'),embedding:null}));
+   const domainNodes=[],relations=[];
+   const exactKeys=(v,keys)=>v&&Object.keys(v).sort().join(',')===keys.split(',').sort().join(',');
+   for(const ref of domainRefs){const r=records.get(ref),v=r.value;
+    if(r.kind==='wls:retrieval-node'){
+     if(!exactKeys(v,'schema,node_type,text,effective_from,effective_to')||v.schema!=='wls.retrieval-domain-node.v1'||typeof v.node_type!=='string'||!v.node_type||v.node_type.length>256||typeof v.text!=='string'||Buffer.byteLength(v.text)>4096||!r.inputRefs.length)throw Error('DOMAIN_NODE_CONTRACT');
+     if(v.effective_from===null){if(effective!==null){temporalUnknown=true;continue;}if(v.effective_to!==null)throw Error('DOMAIN_VALID_INTERVAL');}else if(!valid(v.effective_from,v.effective_to))continue;
+     domainNodes.push({record:r.record,nodeType:v.node_type});documents.push({record:r.record,text:v.text,embedding:null});
+    }else if(r.kind!=='wls:retrieval-relation')throw Error('DOMAIN_ROOT_TYPE');
+   }
+   const nodeRecords=new Map(domainNodes.map(n=>[n.record.id,n.record]));
+   for(const ref of domainRefs){const r=records.get(ref),v=r.value;if(r.kind!=='wls:retrieval-relation')continue;
+    if(!exactKeys(v,'schema,source_ref,target_ref,relation_type,effective_from,effective_to')||v.schema!=='wls.retrieval-domain-relation.v1'||!r.inputRefs.includes(v.source_ref)||!r.inputRefs.includes(v.target_ref)||!domainRefs.includes(v.source_ref)||!domainRefs.includes(v.target_ref)||typeof v.relation_type!=='string'||!v.relation_type||v.relation_type.length>256)throw Error('DOMAIN_RELATION_CONTRACT');
+    if(v.effective_from===null){if(effective!==null){temporalUnknown=true;continue;}if(v.effective_to!==null)throw Error('DOMAIN_VALID_INTERVAL');}else if(!valid(v.effective_from,v.effective_to))continue;
+    if(nodeRecords.has(v.source_ref)&&nodeRecords.has(v.target_ref))relations.push({record:r.record,source:nodeRecords.get(v.source_ref),target:nodeRecords.get(v.target_ref),relation_type:v.relation_type});
+   }
    const uniqueEdges=[...new Map(edges.map(e=>[digest(e),e])).values()];await fence(guard);
-   const value={documents,relations:[],records:[...records.values()],prerequisites:uniqueEdges,coverage:document.coverage,currentAccessEpoch:guard.epoch,guardProjectionRef:projectionRefs[product]};
+   const value={documents,relations,domainNodes,records:[...records.values()],prerequisites:uniqueEdges,coverage:temporalUnknown?{state:'partial',reason:'Effective interval is unknown for part of this scope.'}:document.coverage,currentAccessEpoch:guard.epoch,guardProjectionRef:projectionRefs[product]};
    deliveries.set(value,guard);return value;
   },
   async authorizeDelivery(value){const guard=deliveries.get(value);if(!guard)fail('rights-blocked','Delivery is not bound to an authorized read');await fence(guard);},

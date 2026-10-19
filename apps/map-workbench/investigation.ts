@@ -5,8 +5,9 @@ export function contextRows(projection:any){
   entity:r.identity?`${r.identity.namespace}:${r.identity.providerKey} · ${r.identity.resolution}`:'Unknown',
   material:r.material??null,classification:r.classification??null,region:r.region??null,period:r.period??null,
   value:r.value??r.assertion?.value??null,unit:r.unit??r.assertion?.unit??null,
-  procedure:r.procedureId??null,lot:r.lotId??null,version:r.version??r.versionId??null,
-  specification:r.specification??null,deadline:r.deadline??null,language:r.language??null,
+  procedure:r.procedureId??null,lot:r.lotId??null,version:r.version??r.versionId??r.noticeVersion??null,
+  specification:r.specification??null,deadline:r.deadline??null,language:r.language??r.originalLanguage??null,status:r.status??null,
+  changedNotice:r.changedNoticeIdentifier??null,revisionReviews:r.revisionDecisionRefs??[],
   direction:r.direction??null,modes:r.modes??[],event:r.eventAt??r.assertion?.clocks?.event?.value??null,
   received:r.receivedAt??r.assertion?.clocks?.received?.value??null,available:r.availableAt??null,
   supports:(r.assertion?.support??r.support??[]).map((s:any)=>({ref:s.artifactRef??s.artifactDigest??s.digest,text:s.exactText})),
@@ -16,7 +17,7 @@ export function compareProjections(before:any,after:any){
  const product=(p:any)=>p.parameters?.find((x:any)=>x.name==='product')?.value??p.product;
  if(product(before)!==product(after)||before.dataMode!==after.dataMode)throw Error('comparison-scope-mismatch');
  const old=contextRows(before),current=contextRows(after),changes:any[]=[];
- const fields=['reported','specification','deadline','direction','modes','value','unit','period','classification'];
+ const fields=['reported','specification','deadline','status','version','changedNotice','revisionReviews','direction','modes','value','unit','period','classification'];
  for(const row of current){
   const prior=old.find((r:any)=>r.id===row.id)||old.find((r:any)=>r.id===row.supersedes);
   if(!prior){changes.push({kind:'added',id:row.id,previousId:null,fields:[],beforeSupport:[],afterSupport:row.supports});continue;}
@@ -33,7 +34,7 @@ export function renderInvestigation(host:HTMLElement,projection:any,onSelect:(id
  const title=document.createElement('h2');title.textContent='Linked '+product+' investigation';host.append(title);
  const note=document.createElement('p');note.textContent='Reported fields and exact evidence; missing fields remain unknown. No supplier or route relationship is inferred.';host.append(note);
  const table=document.createElement('table'),head=document.createElement('thead'),tr=document.createElement('tr'),body=document.createElement('tbody');
- const columns=product==='materials'?['material','classification','region','period','value','unit']:product==='procurement'?['procedure','lot','version','language','specification','deadline']:['direction','modes','event','received','available'];
+ const columns=product==='materials'?['material','classification','region','period','value','unit']:product==='procurement'?['procedure','lot','version','language','status','specification','deadline']:['direction','modes','event','received','available'];
  for(const label of ['Record',...columns]){const th=document.createElement('th');th.scope='col';th.textContent=label;tr.append(th);}head.append(tr);table.append(head,body);
  for(const r of rows){const line=document.createElement('tr'),cell=document.createElement('td'),button=document.createElement('button');button.textContent=r.reported;button.onclick=()=>onSelect(r.id);cell.append(button);line.append(cell);
   for(const key of columns){const td=document.createElement('td'),v=(r as any)[key];td.textContent=v===null||v===undefined||Array.isArray(v)&&!v.length?'Unknown':Array.isArray(v)?v.join(', '):String(v);line.append(td);}body.append(line);

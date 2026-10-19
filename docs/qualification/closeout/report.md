@@ -1,5 +1,10 @@
 # Product, retrieval and imagery closeout engineering
 
+The current sequential extension and remaining criteria are recorded in
+[`../continuation/report.md`](../continuation/report.md). The implementation and
+test counts below are retained evidence of the preceding checkpoint, not a claim
+that its source revision is the latest one or that the entire order is accepted.
+
 Release remains **NO-GO**. This extends private repository ID 1424870323 from the
 exact recovered `791d5c3754f870a1255943461de8bd102bff4ee2` tree. It does not accept
 the full T/F/M/D1 programme. Current source identity is in `../source-manifest.json`;

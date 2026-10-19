@@ -1,0 +1,97 @@
+{
+  "schema": "wls.unchanged-component-evidence.v1",
+  "evidenceSourceRevision": "sha256:59af8e671faed614997fcf88ef922c1ae243f156018a2d60acf5843acf9263ad",
+  "currentSourceRevision": "sha256:9504d81a75770f8c098ab964091e880b304aa5df996eed3a3cf0132e1ad596b0",
+  "status": "pass",
+  "scope": "Native display/fixture read code is unchanged from the executed software-rendered walkthrough; this does not reattribute its original execution to a later source tree.",
+  "files": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "9d2ecd4c9a77f2924f42192eb55d1ade92eee7acf138311c2ed66217fd5d637f"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "f8db217f6c4f0e4e3a88fa496335b79dba0c2e161d92e3bb64de7a7823e676be"
+    },
+    {
+      "path": "apps/bevy-dashboard/Cargo.toml",
+      "sha256": "c81e960d63bd0db3db875fd963fc2b1fab55abfb55b14aa826cdb8ec3b53beaf"
+    },
+    {
+      "path": "apps/bevy-dashboard/examples/ui_compare.rs",
+      "sha256": "0d4a2f9efecde99515314255e6f7799cfa60ffc7cf2b2416ae8b889094f38441"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/codec.rs",
+      "sha256": "af341e03f1964ae47d097af2c552ed7cf3c1f4727f5de6a720c7c5f421c70664"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/findings.rs",
+      "sha256": "653565be5e6e13030838234759d865b2b415a954a0a9a215826bd5a70d88e710"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/geography.rs",
+      "sha256": "8578af71b4eed4169051b25fece570b1629268d202ec3fcda7228f363d8fcb9f"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/lib.rs",
+      "sha256": "5825412d9f53644b5efe221ba36e158620c7279b02b9a5d064aad3c5e5ac48f5"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/main.rs",
+      "sha256": "19d11d0263316b65eb2ee3d8bf226d6b58e7eaaf41151d90a6eef8c91ed314cf"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/map_bridge.rs",
+      "sha256": "c0ab5ed7f0867335aa9fd685a8047215ce1a0faa7d67b79d4b47cd865c7fa785"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/map_contract.rs",
+      "sha256": "784c1c281d78218fa6fea47dc942d8fa7c5fc34b67ddd192f14781822d72f255"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/numeric.rs",
+      "sha256": "2b103fe5f1c3ed06a3f586d609de3d2b4ac97e41cff7043911f1012cfc118c36"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/product_details.rs",
+      "sha256": "ef8ba0e70b3fd0c1315d39f847feb82fae73033e6ae24c285790444b070b7748"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/results.rs",
+      "sha256": "022cd470342b978c5873cc7958de2f36d8910901df7df70cc77a410c54618d62"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/retrieval_view.rs",
+      "sha256": "36a3c2cee72cb282f0d6a38baa2d96b8743f883a89f09b6267c0738e16f487eb"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/saved_views.rs",
+      "sha256": "cecb137f50500a0a625cb59e8999ed97097fd759e757d9d3e140bd667501ba85"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/scientific.rs",
+      "sha256": "620d9e96c7114276eb4047f778f08fb1c97288eae46040206e7bf8d67b2da7b9"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/view.rs",
+      "sha256": "afeba175700635e3578c4c0648cc73340443b6355244d0a872f9ae9e9381347c"
+    },
+    {
+      "path": "services/query-api/dossiers.mjs",
+      "sha256": "8137e3f9bdb8e2405e9d05170061027eec9d383afa50de234ee32fbd23e077c0"
+    },
+    {
+      "path": "services/query-api/measurement.mjs",
+      "sha256": "190186828795a74f97b446e51a905de2c20deafd58de8326a9eaf12045b736d7"
+    },
+    {
+      "path": "services/query-api/query.mjs",
+      "sha256": "38cfd2cd31844bff913cad65c487bd13b4ea17d83929fd1f5fed0e37404eb4f7"
+    },
+    {
+      "path": "services/query-api/server.mjs",
+      "sha256": "a34dfb1ba71348fed65aeb93501f44c5e398e8fb94ecf6753a3f6bf0507c1088"
+    }
+  ]
+}

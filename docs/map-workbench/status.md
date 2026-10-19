@@ -1,5 +1,11 @@
 # MapLibre order intake and scheduling
 
+Current continuation evidence: `../qualification/continuation/report.md`. The
+browser now has guarded retained-evidence pages; view/query/rights changes clear
+old capabilities. The actual CPU Chromium paging walkthrough and session tests
+are separate from genuine product, accessibility and physical-host acceptance.
+The historical intake dispositions below are not current blanket runtime claims.
+
 The new M01–M32 order supplements T01–T48 and F01–F24. It does not replace their unfinished work. GitHub plugin reads verified the private repository ID 1424870323 and main at 602b3ea912b298a6e2216b7c1592d4c1ff5755ea. The locally implemented measurement follow-up is the active slice; all changes are retained without overwriting the existing README correction.
 
 The received M order and manifest are retained verbatim. All 18 exact repository URLs were inspected through GitHub. `github-review-pins.json` binds exact branch revision snapshots, received manifest/license bytes, SHA-256, package versions, peer constraints, scripts and reuse/exclusion decisions. These are **read-only GitHub review inputs**, not user-attached archives or complete source/API/runtime qualification. No archive name or archive hash is invented. Storymaps has no package.json at the repository root at the reviewed revision; its layout remains a source-inspection gate.

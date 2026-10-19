@@ -1,0 +1,430 @@
+{
+  "schema": "wls.release-reconciliation.v1",
+  "sourceRevision": "sha256:9504d81a75770f8c098ab964091e880b304aa5df996eed3a3cf0132e1ad596b0",
+  "releaseDecision": "no-go",
+  "gates": [
+    {
+      "requirement": "T01-T48-membership",
+      "status": "pass",
+      "reason": "Every original base task must be accounted for exactly once."
+    },
+    {
+      "requirement": "T01",
+      "status": "pass",
+      "reason": "All six reference archives matched; pinned Data Intake source interfaces inspected; target identity/privacy/contents rechecked."
+    },
+    {
+      "requirement": "T02",
+      "status": "pass",
+      "reason": "Selected Linux Rust/Bevy/egui/Node/Python matrix built and pinned; dependency and license inventory recorded."
+    },
+    {
+      "requirement": "T03",
+      "status": "pass",
+      "reason": "All three investigation charters defined with real geography and explicit hypothetical customer assumptions."
+    },
+    {
+      "requirement": "T04",
+      "status": "open",
+      "reason": "Finish exact-support span, operation reader and complete migration acceptance."
+    },
+    {
+      "requirement": "T05",
+      "status": "open",
+      "reason": "Finish complete retained migration/semantic-port parity and dependency gates."
+    },
+    {
+      "requirement": "T06",
+      "status": "open",
+      "reason": "Finish qualified index generations, native packet profiles and production roles."
+    },
+    {
+      "requirement": "T07",
+      "status": "open",
+      "reason": "Close prerequisites; finish all declared product and interaction requirements."
+    },
+    {
+      "requirement": "T08",
+      "status": "open",
+      "reason": "Finish mapped scene/recheck parity; supply exact retained industrial captures."
+    },
+    {
+      "requirement": "T09",
+      "status": "open",
+      "reason": "Retain reviewed source-specific terms and qualify each action scope."
+    },
+    {
+      "requirement": "T10",
+      "status": "open",
+      "reason": "Finish production source bindings and owner-qualified access; retained apparatus attempts are not NCP or Ledger admission IDs."
+    },
+    {
+      "requirement": "T11",
+      "status": "open",
+      "reason": "Qualify production PostgreSQL/PostGIS, storage/backup guarantees and every migration/recovery matrix disposition."
+    },
+    {
+      "requirement": "T12",
+      "status": "open",
+      "reason": "Qualify source transport, rate/retry policies, hostile document/archive parsing and full boundary matrix."
+    },
+    {
+      "requirement": "T13",
+      "status": "open",
+      "reason": "Complete world-valid/model/index vintages and the full production principal, entitlement and purpose matrix."
+    },
+    {
+      "requirement": "T14",
+      "status": "open",
+      "reason": "Complete genuine entity/facility/material/route and ownership review workflows; technical fixture reviews are not production adjudication."
+    },
+    {
+      "requirement": "T15",
+      "status": "open",
+      "reason": "Complete selected trained GeoAI and remaining operation families, production roles and unsealed termination handling."
+    },
+    {
+      "requirement": "T16",
+      "status": "open",
+      "reason": "Finish genuine identity/facility/route relationships, selected remaining engine/adapter rules, full upstream workflow and genuine product/UI acceptance; these tests are synthetic."
+    },
+    {
+      "requirement": "T17",
+      "status": "open",
+      "reason": "Finish independent checks for every required genuine dependency/worker family, production roles and all native/browser inspection; postprocessing replay does not verify original integration or source truth."
+    },
+    {
+      "requirement": "T18",
+      "status": "open",
+      "reason": "Qualify genuine product packets, complete independent reconstruction and all production delivery/role policies."
+    },
+    {
+      "requirement": "T19",
+      "status": "open",
+      "reason": "Obtain authorized 511 key and rights, implement selected rail/Seaway captures and qualified route mapping; do not count documentation samples as live observations."
+    },
+    {
+      "requirement": "T20",
+      "status": "open",
+      "reason": "Qualify units/edition/partners, source rights and complete genuine materials dossier; no grade or supplier-stock inference."
+    },
+    {
+      "requirement": "T21",
+      "status": "open",
+      "reason": "Qualify genuine revision chains, CanadaBuys access, attachments and complete source rights; structural fixtures do not qualify the source pack."
+    },
+    {
+      "requirement": "T22",
+      "status": "open",
+      "reason": "Complete source pack, canonical chain and native material/entity/corridor drilldown."
+    },
+    {
+      "requirement": "T23",
+      "status": "open",
+      "reason": "Complete genuine origin-to-destination source coverage, geometry and native correction comparison."
+    },
+    {
+      "requirement": "T24",
+      "status": "open",
+      "reason": "Complete genuine original-language amendment/attachment investigations, the remaining native comparison workflow and decision acceptance."
+    },
+    {
+      "requirement": "T25",
+      "status": "open",
+      "reason": "Finish genuine image pair, polygon workflows, qualified datum transforms and range-source qualification."
+    },
+    {
+      "requirement": "T26",
+      "status": "open",
+      "reason": "Qualify genuine product geometry and full required tolerance/frame matrix; grid/vertical/survey transforms remain unsupported."
+    },
+    {
+      "requirement": "T27",
+      "status": "open",
+      "reason": "Integrate qualified product geometry, clustering/LOD and large-navigation acceptance."
+    },
+    {
+      "requirement": "T28",
+      "status": "open",
+      "reason": "Supply a licensed paired investigation, qualified preparation lineage and the selected offline GeoAI model/labels."
+    },
+    {
+      "requirement": "T29",
+      "status": "open",
+      "reason": "Qualify the selected GeoAI constructor, exact offline weights/environment and CPU resource behavior."
+    },
+    {
+      "requirement": "T30",
+      "status": "open",
+      "reason": "Complete the selected licensed genuine imagery and trained-model pipeline after its prerequisite gates."
+    },
+    {
+      "requirement": "T31",
+      "status": "open",
+      "reason": "Run independently grouped genuine evaluation and complete the selected imagery overlay/review workflow."
+    },
+    {
+      "requirement": "T32",
+      "status": "open",
+      "reason": "Complete registered replay-bundle integration and retained verification findings after prerequisite acceptance."
+    },
+    {
+      "requirement": "T33",
+      "status": "open",
+      "reason": "Complete full wrapper adversarial/dimensional/covariance policy composition under admitted evidence."
+    },
+    {
+      "requirement": "T34",
+      "status": "open",
+      "reason": "Finish registered scientific/spatial/temporal AST composition, learned model/index qualification and adjudicated benefit/resource benchmarks."
+    },
+    {
+      "requirement": "T35",
+      "status": "open",
+      "reason": "Compose qualified FrameMapper/RustGIS/GeoAI/Bench/Recompiler outputs only after all dependencies pass."
+    },
+    {
+      "requirement": "T36",
+      "status": "open",
+      "reason": "Complete full native entity/facility/material graphs, concentration/revision charts, genuine geometry and approved large-data qualification."
+    },
+    {
+      "requirement": "T37",
+      "status": "open",
+      "reason": "Complete all genuine product/scenario/imagery comparisons and saved narrative acceptance."
+    },
+    {
+      "requirement": "T38",
+      "status": "open",
+      "reason": "Complete genuine product failure matrices, named assistive-technology checks and supported-host acceptance."
+    },
+    {
+      "requirement": "T39",
+      "status": "open",
+      "reason": "Finish remaining five AST operators, model/index/packet profiles, complete temporal/spatial semantics, production authentication and the 120-question benchmark."
+    },
+    {
+      "requirement": "T40",
+      "status": "open",
+      "reason": "Finish retained attempt/outcome audit and command idempotency under explicit roles."
+    },
+    {
+      "requirement": "T41",
+      "status": "open",
+      "reason": "Run approved named-hardware budgets and separate WASM/accessibility feasibility tests; preserve >=80C fail-closed gate."
+    },
+    {
+      "requirement": "T42",
+      "status": "open",
+      "reason": "Finish every matrix disposition and genuine canonical crash/recovery/replay tests."
+    },
+    {
+      "requirement": "T43",
+      "status": "open",
+      "reason": "Qualify the approved hosted runner, portable installed binaries, deployment licenses and the remaining release matrix."
+    },
+    {
+      "requirement": "T44",
+      "status": "open",
+      "reason": "Implement remaining source/product path after its declared dependency gates and required source/model inputs pass. Do not count synthetic dossier success as acceptance."
+    },
+    {
+      "requirement": "T45",
+      "status": "open",
+      "reason": "Implement remaining source/product path after its declared dependency gates and required source/model inputs pass. Do not count synthetic dossier success as acceptance."
+    },
+    {
+      "requirement": "T46",
+      "status": "open",
+      "reason": "Keep disabled; prerequisite acceptance and later explicit activation remain required."
+    },
+    {
+      "requirement": "T47",
+      "status": "open",
+      "reason": "Keep disabled; prerequisite acceptance and later explicit activation remain required."
+    },
+    {
+      "requirement": "T48",
+      "status": "open",
+      "reason": "Continue outstanding T/F/M/D1 engineering and source/model/label/hardware/production acceptance; no whole-order completion or public release is asserted."
+    },
+    {
+      "requirement": "F01-F24-membership",
+      "status": "pass",
+      "reason": "Supplemental requirements remain distinct from base task evidence."
+    },
+    {
+      "requirement": "F01",
+      "status": "pass",
+      "reason": "Four ZIP sizes/SHA-256/comments matched; extraction inventory and 78 unchanged supplemental runtime/license files"
+    },
+    {
+      "requirement": "F02",
+      "status": "pass",
+      "reason": "Mandatory common records separated from optional kernels; public providers work with scientific workers absent"
+    },
+    {
+      "requirement": "F03",
+      "status": "pass",
+      "reason": "Versioned raw clock/text/tick/timezone/precision records and separate event/publication/receipt/usability; 09:00 exclusion tested"
+    },
+    {
+      "requirement": "F04",
+      "status": "pass",
+      "reason": "Explicit quantity/commodity/flow/period/mass/currency/boundary and supplier method/installation/batch basis; mismatches refuse comparison"
+    },
+    {
+      "requirement": "F05",
+      "status": "pass",
+      "reason": "Typed uncertainty knowledge; score .91 remains score; unknown covariance never becomes zero"
+    },
+    {
+      "requirement": "F06",
+      "status": "pass",
+      "reason": "Included/excluded/represented coverage, shared sources and separate numerical dependence; identical numbers with different basis have different IDs"
+    },
+    {
+      "requirement": "F07",
+      "status": "pass",
+      "reason": "Native policy matrix and singular/asymmetric/zero-diagonal/mixed-scale fixtures, without repair"
+    },
+    {
+      "requirement": "F08",
+      "status": "pass",
+      "reason": "Native bytes vs WLS/input/execution/result/verification identities; both export compatibility probes; separate SET pin remains not enabled"
+    },
+    {
+      "requirement": "F09",
+      "status": "pass",
+      "reason": "Actual Ledger isolated SQL fixture admission/readback; retransmission adds zero samples; conflicting bytes retained under separate admitted conflict ID"
+    },
+    {
+      "requirement": "F10",
+      "status": "pass",
+      "reason": "Strict 1MiB/depth32 ingress; process CPU/memory/wall/output/cancel controls; no partial batch success"
+    },
+    {
+      "requirement": "F11",
+      "status": "pass",
+      "reason": "Transitive resolved dependencies, cycle/late refusal, separate serving status, half-open MCUR vs inclusive ClockSync, post-execution availability"
+    },
+    {
+      "requirement": "F12",
+      "status": "pass",
+      "reason": "Actual native clock reconciliation/replay via NCP, independent reference/reboot/evidence bindings, delta6.5 variance21.75"
+    },
+    {
+      "requirement": "F13",
+      "status": "pass",
+      "reason": "Actual scalar MCUR profile/observation/serving resolution, range/environment/covariance refusal and six budget terms"
+    },
+    {
+      "requirement": "F14",
+      "status": "pass",
+      "reason": "Actual v1/v2 native batch with original raw bytes, full shared covariance and completeness false; 100-repeat shared-zero test"
+    },
+    {
+      "requirement": "F15",
+      "status": "pass",
+      "reason": "Correction lineage refuses repeat application; qualified H transform gives14, cov-.12, var1.36 and parameter variance2.96; lossy collapse refused"
+    },
+    {
+      "requirement": "F16",
+      "status": "pass",
+      "reason": "Native mean compatibility and Budget reconstruction; missing off-diagonal, missing rate denominators, correlated expanded U and TypeA Monte Carlo gated"
+    },
+    {
+      "requirement": "F17",
+      "status": "pass",
+      "reason": "All six native built-ins use declared finite local charts, guarded integration and RK4 two-grid refinement"
+    },
+    {
+      "requirement": "F18",
+      "status": "pass",
+      "reason": "Native propagate/box bound/covariance/Wronskian/sampled-route operations; missing clearance refuses; no continuous safety claim"
+    },
+    {
+      "requirement": "F19",
+      "status": "pass",
+      "reason": "Native v2 transfer record and strict inspection evaluate/verify with independent Ledger-resolved expected request; rehashed forgery refuses"
+    },
+    {
+      "requirement": "F20",
+      "status": "pass",
+      "reason": "Actual Bevy local preview, original coordinate match to retained actual Ledger result readback, bounded ingress and coordinate-table alternative"
+    },
+    {
+      "requirement": "F21",
+      "status": "pass",
+      "reason": "Linked selection/cutoff measurement read assertions and four native inspectors; reported/derived/basis/quality/uncertainty/coverage/scope separated; reopening does not execute"
+    },
+    {
+      "requirement": "F22",
+      "status": "pass",
+      "reason": "Four retained author-owned walkthroughs exercise native functions and old dossiers; supplier/imagery genuine-source limitations explicit"
+    },
+    {
+      "requirement": "F23",
+      "status": "pass",
+      "reason": "CPU-first local/selected upstream adversarial tests, native exports/batchv2/Surface verification, Ledger conflict and worker cancellation/crash; no cross-platform/authentication claim"
+    },
+    {
+      "requirement": "F24",
+      "status": "pass",
+      "reason": "Merged technical handover, source/license/optional registry, packets and bounded NO-GO; does not close incomplete base T or new M tasks"
+    },
+    {
+      "requirement": "M01-M32",
+      "status": "open",
+      "reason": "Complete individual MapLibre acceptance remains open; see docs/map-workbench/status.md and its governing order."
+    },
+    {
+      "requirement": "D1",
+      "status": "open",
+      "reason": "Remaining registered scientific AST operators, exact index/packet profiles, model rights, production roles and the adjudicated 120-question benchmark remain open."
+    },
+    {
+      "requirement": "genuine-materials",
+      "status": "open",
+      "reason": "No accepted genuine product dossier and named decision evaluation is retained for this criterion; technical fixtures do not qualify it."
+    },
+    {
+      "requirement": "genuine-corridor",
+      "status": "open",
+      "reason": "No accepted genuine product dossier and named decision evaluation is retained for this criterion; technical fixtures do not qualify it."
+    },
+    {
+      "requirement": "genuine-procurement",
+      "status": "open",
+      "reason": "No accepted genuine product dossier and named decision evaluation is retained for this criterion; technical fixtures do not qualify it."
+    },
+    {
+      "requirement": "trained-GeoAI",
+      "status": "open",
+      "reason": "Licensed comparable image pair, offline weights/constructor/environment and independent grouped labels are not qualified."
+    },
+    {
+      "requirement": "production-and-hosted-release",
+      "status": "open",
+      "reason": "Approved production PostgreSQL/PostGIS/authentication, runner, supported hardware and assistive-technology evidence remain unqualified."
+    },
+    {
+      "requirement": "current-local-qualification",
+      "status": "pass",
+      "reason": "Requires all nine actual local stages against this exact source revision."
+    },
+    {
+      "requirement": "offline-reproduction",
+      "status": "pass",
+      "reason": "A previous source revision cannot qualify this checkout."
+    },
+    {
+      "requirement": "private-source-package",
+      "status": "pass",
+      "reason": "Source ZIP integrity is separate from installed-binary portability, licensing acceptance and release."
+    }
+  ],
+  "scope": "Conservative reconciliation of current open criteria, not a policy waiver or completed release evaluator. Open external criteria are explicit and must be integrated with their actual authority before activation.",
+  "publicDeployment": false,
+  "externalDelivery": false
+}

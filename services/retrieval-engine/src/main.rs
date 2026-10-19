@@ -24,6 +24,8 @@ struct Request {
     seeds: Vec<RecordRef>,
     transitions: Vec<Transition>,
     accepting: Vec<u16>,
+    #[serde(default)]
+    plan: Option<Vec<wls_retrieval_engine::plan::Node>>,
 }
 fn run(value: Value) -> Result<Value, String> {
     let start = Instant::now();
@@ -37,7 +39,8 @@ fn run(value: Value) -> Result<Value, String> {
     {
         return Err("kernel-profile-budget".into());
     }
-    let bound = json!({"documents":r.documents,"relations":r.relations});
+    let mut bound = json!({"documents":r.documents,"relations":r.relations});
+    if let Some(plan)=&r.plan { bound["plan"]=serde_json::to_value(plan).map_err(|_|"ast-binding")?; }
     if codec::digest(&bound)? != r.snapshot_digest {
         return Err("immutable-snapshot-binding".into());
     }
@@ -46,6 +49,11 @@ fn run(value: Value) -> Result<Value, String> {
         r.relations,
     )
     .map_err(str::to_owned)?;
+    if let Some(plan)=r.plan {
+        if !r.query.is_empty() || r.query_vector.is_some() || !r.seeds.is_empty() || !r.transitions.is_empty() || !r.accepting.is_empty() { return Err("ast-mixed-query".into()); }
+        let result=wls_retrieval_engine::plan::execute(&r.documents,&graph,plan).map_err(str::to_owned)?;
+        return Ok(json!({"schema":"wls.retrieval-kernel-result.v1","snapshot_ref":r.snapshot_ref,"input_snapshot_digest":r.snapshot_digest,"access_attestation_ref":r.access_attestation_ref,"plan":result,"rerank_candidates":result.record_refs.iter().take(40).collect::<Vec<_>>(),"generation_candidates":result.record_refs.iter().take(20).collect::<Vec<_>>(),"elapsed_seconds":start.elapsed().as_secs_f64(),"tokenizer_profile_ref":"wls.nfkc-casefold-alnum.v1","fusion_profile_ref":"wls.equal-rrf-60.v1","authority":"trusted eligible snapshot only; current permission must be rechecked at delivery"}));
+    }
     let lexical = ranking::lexical(&r.query, &r.documents).map_err(str::to_owned)?;
     let (semantic, semantic_status) = if let Some(v) = &r.query_vector {
         (

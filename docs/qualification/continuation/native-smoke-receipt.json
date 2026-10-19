@@ -1,0 +1,52 @@
+{
+  "schema": "wls.software-rendering-receipt.v1",
+  "sourceRevision": "sha256:59af8e671faed614997fcf88ef922c1ae243f156018a2d60acf5843acf9263ad",
+  "status": "pass",
+  "scope": "Seven authored synthetic CPU/lavapipe walkthroughs, not physical GPU, trained inference or genuine-source acceptance",
+  "retainedSelectedFrame": "docs/qualification/continuation/native-procurement.png",
+  "captures": [
+    {
+      "name": "corridor",
+      "sha256": "ee5af9be4fc7732169c5747d8222430ffe669ca539e7e16cd0e83153576248f7",
+      "sizeBytes": 324524,
+      "modifiedNs": 1792436282259895892
+    },
+    {
+      "name": "materials",
+      "sha256": "3f13f2c00e71d6f3cdf65e23ad90bcbed59b8f40a447863aae713f63284070b7",
+      "sizeBytes": 316763,
+      "modifiedNs": 1792436283815931314
+    },
+    {
+      "name": "procurement",
+      "sha256": "3b5888f29f52557c4650c6d63134041c25eab8171e57e52f1fafe35f8003fd1b",
+      "sizeBytes": 318680,
+      "modifiedNs": 1792436285255964098
+    },
+    {
+      "name": "public",
+      "sha256": "416f60845eafaa0b4c9108f679b2e014b4a6f08287db078707ab3dd4ef55a60f",
+      "sizeBytes": 277347,
+      "modifiedNs": 1792436288308033461
+    },
+    {
+      "name": "supplier",
+      "sha256": "445c7ac072f7d2e600dc8cdfd75ff5d882db3f6fa05861c0e4ad2dafdc60c346",
+      "sizeBytes": 285184,
+      "modifiedNs": 1792436289692064898
+    },
+    {
+      "name": "geoai",
+      "sha256": "11985c4965a5df9aa35c758a25227c3eb810ae07a36991a14950ae7f7010368a",
+      "sizeBytes": 224390,
+      "modifiedNs": 1792436290888092089
+    },
+    {
+      "name": "geometry",
+      "sha256": "0e40277f8f10c4b24559dccd3a86cbe9a0e97bb433b98fd3006ea57fe1fd91d7",
+      "sizeBytes": 276239,
+      "modifiedNs": 1792436292240122866
+    }
+  ],
+  "log": "docs/qualification/native-smoke.log"
+}

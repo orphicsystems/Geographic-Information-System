@@ -65,7 +65,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    if(url.pathname==='/api/session'&&req.method==='POST'){
     if(req.headers.origin!==origin||bootUsed||!equal(req.headers['x-wls-bootstrap'],bootstrap)||sessions.size>=1)throw Error('bootstrap-refused');
     const input=await body(req);if(Object.keys(input).join(',')!=='client'||input.client!=='map-workbench')throw Error('client-refused');
-    bootUsed=true;const sessionToken=token();sessions.set(sessionToken,{expiresAt:clock()+sessionTtlMs,requests:0,mutations:0,retrievalRefs:new Set()});
+    bootUsed=true;const sessionToken=token();sessions.set(sessionToken,{expiresAt:clock()+sessionTtlMs,requests:0,mutations:0,retrievalRefs:new Set(),retrievalTokens:new Map()});
     return send(200,{sessionToken,expiresAt:clock()+sessionTtlMs,capabilities:['view','draft-annotation','saved-view',...(retrievalPurpose&&typeof reader.retrieval==='function'?['retrieval-read']:[])],state});
    }
    const native=['/native/event','/native/state'].includes(url.pathname);
@@ -85,7 +85,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     const data=await reader.query(url.searchParams);await reader.authorizeDelivery?.(data);
     if(requestedGeneration!==state.generation)throw Error('stale-query-generation');
     projection=data;domainIds=data.rows.map(r=>r.id);
-    for(const session of sessions.values())session.retrievalRefs.clear();
+    for(const session of sessions.values()){session.retrievalRefs.clear();session.retrievalTokens.clear();}
     state={...state,generation:state.generation+1,product:url.searchParams.get('product')??'corridor',lastEvent:{origin:'web',action:'projection-load',requestId:'projection:'+data.id},projectionId:data.id,cutoff:data.cutoff,staleSelection:state.selectedId!==null&&!domainIds.includes(state.selectedId)};
     return send(200,{projection,state});
    }
@@ -106,15 +106,17 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    if(req.method==='POST'&&url.pathname==='/api/retrieval'&&!url.search){
     if(!retrievalPurpose||typeof reader.retrieval!=='function'||!projection?.admissionRef)throw Error('retrieval-unavailable');
     const input=await body(req);
-    if(Object.keys(input).sort().join(',')!=='requestId,text'||typeof input.text!=='string'||!input.text.trim()||Buffer.byteLength(input.text)>4096||typeof input.requestId!=='string'||!/^web-read:[a-f0-9-]{36}$/.test(input.requestId))throw Error('retrieval-read-fields');
+    if(!['requestId,text','continuationToken,requestId,text'].includes(Object.keys(input).sort().join(','))||typeof input.text!=='string'||!input.text.trim()||Buffer.byteLength(input.text)>4096||typeof input.requestId!=='string'||!/^web-read:[a-f0-9-]{36}$/.test(input.requestId))throw Error('retrieval-read-fields');
     const generation=state.generation,binding=projection,session=sessions.get(req.headers['x-wls-session']);
-    const request={schema:'wls.retrieval-request.v1',contract_profile_ref:'wls:retrieval-cpu.v1',request_id:input.requestId,intent:{type:'text',text:input.text},entity_refs:[],relation_type_refs:[],temporal_scope:{mode:'system-available-as-of',system_cutoff:binding.cutoff},requested_scope:{product:state.product,purpose:retrievalPurpose,action:'internal-display'},snapshot_requirement:{type:'resolve'},data_mode:'admitted',output_kind:'structured_result',budget_profile_ref:'wls:interactive.v1',analytical_operation_refs:[],branch_policy_ref:'wls:baseline.v1'};
+    if(input.continuationToken!==undefined&&(typeof input.continuationToken!=='string'||Buffer.byteLength(input.continuationToken)>2048||session.retrievalTokens.get(input.continuationToken)!==input.requestId+'\0'+input.text))throw Error('session-page-token-unavailable');
+    const request={schema:'wls.retrieval-request.v1',contract_profile_ref:'wls:retrieval-cpu.v1',request_id:input.requestId,intent:{type:'text',text:input.text},entity_refs:[],relation_type_refs:[],temporal_scope:{mode:'system-available-as-of',system_cutoff:binding.cutoff},requested_scope:{product:state.product,purpose:retrievalPurpose,action:'internal-display'},snapshot_requirement:{type:'resolve'},data_mode:'admitted',output_kind:'structured_result',budget_profile_ref:'wls:interactive-paged.v1',analytical_operation_refs:[],branch_policy_ref:'wls:baseline.v1',...(input.continuationToken===undefined?{}:{page_request:{continuation_token:input.continuationToken}})};
     const abort=new AbortController();req.once('aborted',()=>abort.abort());res.once('close',()=>{if(!res.writableEnded)abort.abort();});
     const value=await reader.retrieval(jsonWire(request),{signal:abort.signal});
     if(generation!==state.generation||projection!==binding||session.expiresAt<=clock())throw Error('stale-retrieval-generation');
     await reader.authorizeDelivery?.(value);
-    const refs=['candidate_manifest_ref','build_manifest_ref','evidence_paths_ref','exposure_manifest_ref'].map(k=>value[k]).filter(Boolean);
-    if(session.retrievalRefs.size+refs.length>128)throw Error('retrieval-reference-budget');for(const ref of refs)session.retrievalRefs.add(ref);
+    const refs=[...['candidate_manifest_ref','build_manifest_ref','evidence_paths_ref','exposure_manifest_ref'].map(k=>value[k]),...(value.outputs??[]).map(o=>o.ref)].filter(Boolean);
+    if(new Set([...session.retrievalRefs,...refs]).size>128)throw Error('retrieval-reference-budget');for(const ref of refs)session.retrievalRefs.add(ref);
+    if(value.page?.next_token){if(session.retrievalTokens.size>=32&&!session.retrievalTokens.has(value.page.next_token))throw Error('retrieval-token-budget');session.retrievalTokens.set(value.page.next_token,input.requestId+'\0'+input.text);}
     if(Buffer.byteLength(jsonWire(value))>1048576)throw Error('retrieval-output-budget');return send(200,value);
    }
    if(req.method==='GET'&&url.pathname==='/api/retrieval-artifact'&&[...url.searchParams.keys()].join(',')==='ref'){
@@ -151,7 +153,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(req.method==='GET')return send(200,await boundedFile(resolve(storageRoot,'saved-view.json')));
    }
    throw Error('route-or-capability-not-registered');
-  }catch(error){if(error.code==='rights-blocked'){projection=null;domainIds=[];state={...state,projectionId:'unavailable',selectedId:null,staleSelection:true,generation:state.generation+1};return send(403,{schema:'wls.map-error.v1',status:'refused',code:'access-revoked',retryable:false});}send(400,{schema:'wls.map-error.v1',status:'refused',code:error.message?.match(/^[a-z][a-z0-9_-]{0,80}$/)?error.message:'request-unavailable',retryable:false});}
+  }catch(error){if(error.code==='rights-blocked'){projection=null;domainIds=[];for(const s of sessions.values()){s.retrievalRefs.clear();s.retrievalTokens.clear();}state={...state,projectionId:'unavailable',selectedId:null,staleSelection:true,generation:state.generation+1};return send(403,{schema:'wls.map-error.v1',status:'refused',code:'access-revoked',retryable:false});}send(400,{schema:'wls.map-error.v1',status:'refused',code:error.message?.match(/^[a-z][a-z0-9_-]{0,80}$/)?error.message:'request-unavailable',retryable:false});}
  });
  return {server,bootstrap,nativeCapability,resetSession(){sessions.clear();state={...state,session:token(),generation:state.generation+1,seen:[]};},state:()=>structuredClone(state)};
 }

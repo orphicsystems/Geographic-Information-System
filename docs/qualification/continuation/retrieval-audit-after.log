@@ -1,0 +1,22 @@
+✔ atomic retrieval publication survives restart without ranking and reattests delivery (81.139847ms)
+✔ interrupted, missing, corrupted or changed publications never silently rerank (85.391486ms)
+✔ cache preserves signed zero, refuses mutation, and claims once across writers (10.813921ms)
+✔ opaque candidate pages reopen after restart without reranking and recheck current rights (71.839711ms)
+✔ an unknown page cannot start ranking or become a new request identity (3.112177ms)
+✔ actual Rust executes resolved DAG, typed paths, filtered corpus and deterministic fusion (55.131948ms)
+✔ native AST refuses unknown parameters, disconnected/forward nodes and widened budgets (109.898791ms)
+✔ argument records and relation allowlists are resolved before native execution (1.106616ms)
+✔ a pruned alternate simple-path history cannot produce a complete negative (15.900613ms)
+✔ source purpose alone gates ranking; a reader without a fixed purpose cannot widen it (369.631926ms)
+✔ legacy product-only profiles retain old reads and refuse an asserted D1 purpose (206.470764ms)
+✔ a restricted ontology dependency cannot enter lexical features or ranking (331.492336ms)
+✔ empty source projections retain a current expiry fence on cached deliveries (220.180752ms)
+✔ an authorized argument cannot launder an unqualified copied source into the retrieval closure (371.373965ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2165.787361

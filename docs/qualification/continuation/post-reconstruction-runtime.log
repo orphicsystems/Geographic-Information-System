@@ -1,0 +1,17 @@
+✔ persistent native Ledger -> retained genuine source bytes -> NCP -> recorded readback survives restart (8726.74792ms)
+✔ Ledger-bound geometry -> NCP -> verification/packet preserves exact inputs and refuses rights and unit escalation (5431.160369ms)
+✔ actual Rust kernel preserves ranks, typed witnesses and exact evidence lane (34.486379ms)
+✔ TypeScript and Python manifest roots and deterministic wire bytes agree (22.367451ms)
+✔ actual Rust IPC preserves signed-zero snapshot and vector identities (18.98618ms)
+✔ actual Rust executes resolved DAG, typed paths, filtered corpus and deterministic fusion (52.354305ms)
+✔ native AST refuses unknown parameters, disconnected/forward nodes and widened budgets (98.169873ms)
+✔ argument records and relation allowlists are resolved before native execution (1.11536ms)
+✔ a pruned alternate simple-path history cannot produce a complete negative (16.373245ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9397.962823

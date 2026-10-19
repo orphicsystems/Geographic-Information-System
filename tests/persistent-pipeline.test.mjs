@@ -8,6 +8,7 @@ import {retrievalCache} from '../services/query-api/retrieval-cache.mjs';
 import {createServer} from '../services/query-api/server.mjs';
 import {kernelBinding} from '../services/query-api/retrieval-kernel.mjs';
 import {retainProjection,recordedReader} from '../services/query-api/recorded.mjs';
+import {read as mcpRead} from '../services/query-api/read-surface.mjs';
 const at='2026-10-19T01:08:00.000Z',authority='fixture:technical-reviewer';
 const conditions=['Fixture reviewer and test database only. Genuine ECCC response bytes do not make this a production admission or a physical-truth claim.'];
 test('persistent native Ledger -> retained genuine source bytes -> NCP -> recorded readback survives restart',{timeout:90000},async()=>{
@@ -42,6 +43,15 @@ test('persistent native Ledger -> retained genuine source bytes -> NCP -> record
   await retainProjection(ledger,{id:'fixture:projection',occurrenceRef:first.id,inputRefs:['fixture:rows'],product:'corridor',inputCutoff:at,authority,conditions});
   await doc('fixture:ontology','wls:retrieval-ontology',Buffer.from(JSON.stringify({schema:'wls.document-retrieval-ontology.v1',revision:'fixture:1',relation_types:[]})));
   await doc('fixture:roles','wls:dependency-role-registry',Buffer.from(JSON.stringify({schema:'wls.dependency-role-registry.v1',revision:'fixture:1',roles:Object.fromEntries(['derived-from','extracted-from','execution-input','model-input'].map(k=>[k,{world_valid_required:false}]))})));
+  const domainRefs=['fixture:facility','fixture:region','fixture:location'];
+  const domainAccess={qualificationRef:'fixture:domain-rights',sourceId:'fixture:authored-domain'};
+  const domainQ={sourceId:domainAccess.sourceId,recordRefs:[...domainRefs,'fixture:domain-ontology','fixture:args-seed','fixture:args-expand','fixture:args-select'],allowedProducts:['corridor'],allowedPurposes:[purpose],gates:Object.fromEntries(['access','retention','transformation','internal-display'].map(k=>[k,gate]))};
+  await doc(domainAccess.qualificationRef,'wls:rights-qualification',Buffer.from(JSON.stringify(domainQ)));
+  const domainDoc=(id,kind,value,inputRefs)=>doc(id,kind,Buffer.from(JSON.stringify(value)),{inputRefs,purpose,accessBinding:domainAccess});
+  for(const [id,node_type,text] of [['fixture:facility','facility-assertion','Fixture facility assertion; no physical acceptance'],['fixture:region','region-assertion','Fixture region assertion']])await domainDoc(id,'wls:retrieval-node',{schema:'wls.retrieval-domain-node.v1',node_type,text,effective_from:at,effective_to:null},['fixture:rows']);
+  await domainDoc('fixture:location','wls:retrieval-relation',{schema:'wls.retrieval-domain-relation.v1',source_ref:'fixture:facility',target_ref:'fixture:region',relation_type:'fixture:located-in',effective_from:at,effective_to:null},['fixture:facility','fixture:region']);
+  await domainDoc('fixture:domain-ontology','wls:retrieval-ontology',{schema:'wls.domain-retrieval-ontology.v1',revision:'fixture:1',relation_types:[{id:'fixture:located-in',source_types:['facility-assertion'],target_types:['region-assertion']}]},[]);
+  for(const [id,kind,parameters,inputRefs] of [['fixture:args-seed','ResolveEntity',{record_ids:['fixture:facility']},['fixture:facility']],['fixture:args-expand','Expand',{transitions:[{from:0,to:1,relation_type:'fixture:located-in',reverse:false}],accepting:[1]},['fixture:location']],['fixture:args-select','SelectEvidence',{limit:10},[]]])await domainDoc(id,'wls:retrieval-arguments',{schema:'wls.retrieval-plan-arguments.v1',kind,parameters},inputRefs);
   let kernelCalls=0;const actualKernel=kernelBinding();
   const retrievalBindings={kernel:{...actualKernel,execute:async(...args)=>{kernelCalls++;return actualKernel.execute(...args);}},principalRef:'fixture:read-role',ontologyRef:'fixture:ontology',roleRegistryRef:'fixture:roles',cache:retrievalCache(root+'/retrieval-cache')};
   const retrievalReader=attachRetrieval(recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'},purpose}),retrievalBindings);
@@ -55,6 +65,8 @@ test('persistent native Ledger -> retained genuine source bytes -> NCP -> record
   const repeated=await retrievalReader.retrieval(JSON.stringify(retrievalRequest));assert.equal(repeated.attempt_id,retrieved.attempt_id);assert.notEqual(repeated.current_access_attestation_ref,retrieved.current_access_attestation_ref);
   await assert.rejects(retrievalReader.retrieval(JSON.stringify({...retrievalRequest,intent:{type:'text',text:'different'}})),/conflicts/);
   assert.equal(kernelCalls,1,'Transport retry must not rerun the kernel');
+  const mcpRetrieved=await mcpRead(retrievalReader,'wls_retrieval',{request:JSON.stringify(retrievalRequest)});assert.equal(mcpRetrieved.attempt_id,retrieved.attempt_id);await retrievalReader.authorizeDelivery(mcpRetrieved);
+  const mcpArtifact=await mcpRead(retrievalReader,'wls_retrieval_artifact',{ref:mcpRetrieved.candidate_manifest_ref});assert.equal(mcpArtifact.value.generation_candidates[0].id,'fixture:rows');assert.equal(kernelCalls,1);
   const restartedRetrieval=attachRetrieval(recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'},purpose}),{...retrievalBindings,cache:retrievalCache(root+'/retrieval-cache')});
   const reopenedRetrieval=await restartedRetrieval.retrieval(JSON.stringify(retrievalRequest));assert.equal(reopenedRetrieval.operation_status,'partial',JSON.stringify(reopenedRetrieval));assert.equal(reopenedRetrieval.attempt_id,retrieved.attempt_id);assert.notEqual(reopenedRetrieval.current_access_attestation_ref,retrieved.current_access_attestation_ref);assert.equal(kernelCalls,1,'Restarted service reopens a published result without reranking');
   const analysis=await retrievalReader.analysisContext({product:'corridor',projectionRef:'fixture:projection',cutoff:retrievalRequest.temporal_scope.system_cutoff});assert.equal(analysis.resultRef,first.occurrence.result.result_id);await retrievalReader.authorizeDelivery(analysis);
@@ -70,6 +82,19 @@ test('persistent native Ledger -> retained genuine source bytes -> NCP -> record
    assert.equal(kernelCalls,1);
   }finally{await new Promise(r=>http.close(r));}
 
+  let domainCalls=0;
+  const domainBindings={...retrievalBindings,ontologyRef:'fixture:domain-ontology',kernel:{...actualKernel,execute:async(...args)=>{domainCalls++;return actualKernel.execute(...args);}}};
+  const domainReader=()=>attachRetrieval(recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'},purpose,domainRefs}),domainBindings);
+  const typedRequest={...retrievalRequest,request_id:'request:domain',entity_refs:[],relation_type_refs:['fixture:located-in'],output_kind:'graph_view',intent:{type:'typed_plan',ast_profile_ref:'wls:retrieval-read-ast.v1',nodes:[{node_id:'seed',kind:'ResolveEntity',input_refs:[],arguments_ref:'fixture:args-seed'},{node_id:'expand',kind:'Expand',input_refs:['seed'],arguments_ref:'fixture:args-expand'},{node_id:'select',kind:'SelectEvidence',input_refs:['expand'],arguments_ref:'fixture:args-select'}]}};
+  const typedReader=domainReader(),typed=await typedReader.retrieval(JSON.stringify(typedRequest));assert.equal(typed.operation_status,'partial',JSON.stringify(typed));
+  assert.equal(typed.outputs[0].kind,'graph_view');
+  const graphArtifact=await typedReader.retrievalArtifact(typed.candidate_manifest_ref);assert.deepEqual(graphArtifact.value.generation_candidates.map(x=>x.id),['fixture:region']);
+  assert.deepEqual(graphArtifact.value.plan.stages[1].evidence_paths[0].edges.map(x=>x.id),['fixture:location']);
+  const typedRestart=await domainReader().retrieval(JSON.stringify(typedRequest));assert.equal(typedRestart.attempt_id,typed.attempt_id);assert.equal(domainCalls,1);
+  const effective=await domainReader().retrieval(JSON.stringify({...typedRequest,request_id:'request:domain-valid',temporal_scope:{...typedRequest.temporal_scope,mode:'valid-at-system-as-of',effective_at:'2026-10-19T01:08:00Z'}}));assert.equal(effective.operation_status,'partial',JSON.stringify(effective));assert.notEqual(effective.semantic_snapshot_ref,typed.semantic_snapshot_ref);
+  await doc('fixture:domain-revoked','wls:rights-revocation',Buffer.from(JSON.stringify({qualificationRef:domainAccess.qualificationRef,reason:'Fixture domain-grant revocation'})));
+  await assert.rejects(typedReader.authorizeDelivery(typed),/Current access/);
+  const deniedDomain=await domainReader().retrieval(JSON.stringify(typedRequest));assert.equal(deniedDomain.operation_status,'refused');assert.equal(domainCalls,2,'Domain revocation blocks retained pages without reranking');
   const before=(await ledger.list()).length;
   const sealed=await reopenRetained(ledger,first.id);assert.equal(sealed.result.record_digest,first.occurrence.result.record_digest);
   assert.equal((await ledger.list()).length,before,'Reopen must not rerun or append an occurrence');

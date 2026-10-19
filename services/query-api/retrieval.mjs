@@ -2,12 +2,17 @@
  * Cache entries are rebuildable immutable projections, never canonical evidence.
  * No collection, model upload, analytical execution or admission route exists.
  */
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {performance} from 'node:perf_hooks';
 import {digest,parseStrict} from '../../contracts/codec.ts';
 import {request as readRequest,result as readResult} from '../../contracts/retrieval/validate.ts';
 import {manifest,semanticIdentity} from '../../contracts/retrieval/manifests.ts';
 import {QueryError} from './query.mjs';
+import {compilePlan,validateDomain,ontologyProfile} from './retrieval-plan.mjs';
+import {PAGED_PROFILE,preparePages,selectPage} from './retrieval-pages.mjs';
+const hostRecipe=['./retrieval.mjs','./recorded.mjs','./query.mjs','./retrieval-plan.mjs','./retrieval-pages.mjs','../pipeline/procurement.mjs','../pipeline/decisions.mjs','../pipeline/access.mjs','../pipeline/runtime.mjs','../../contracts/retrieval/validate.ts','../../contracts/retrieval/manifests.ts'].map(path=>({path,sha256:createHash('sha256').update(readFileSync(new URL(path,import.meta.url))).digest('hex')}));
+const hostRecipeDigest=digest(hostRecipe);
 export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegistryRef,cache=null}){
  if(!principalRef||!ontologyRef||!roleRegistryRef||typeof reader.frozenRetrieval!=='function')throw Error('EXPLICIT_RETRIEVAL_BINDINGS_REQUIRED');
  const baseAuthorize=reader.authorizeDelivery.bind(reader),requests=new Map(),artifacts=new Map(),guards=new WeakMap();let pending=0,tail=Promise.resolve();
@@ -16,16 +21,39 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
  const check=async guard=>{if(guard!==null)await baseAuthorize(guard);};
  const cacheBindings={principalRef,ontologyRef,roleRegistryRef};
  // Access epochs are current serving facts, not historical content identity.
- const closure=f=>digest({documents:f.documents,relations:f.relations,records:f.records,prerequisites:f.prerequisites,coverage:f.coverage,projectionRef:f.guardProjectionRef});
+ const closure=f=>digest({documents:f.documents,relations:f.relations,domainNodes:f.domainNodes??[],records:f.records,prerequisites:f.prerequisites,coverage:f.coverage,projectionRef:f.guardProjectionRef});
+ const freeze=r=>reader.frozenRetrieval(r.requested_scope.product,r.temporal_scope.system_cutoff,[ontologyRef,roleRegistryRef],r.requested_scope,{argumentRefs:r.intent.type==='typed_plan'?[...new Set(r.intent.nodes.map(n=>n.arguments_ref))]:[],temporalScope:r.temporal_scope});
  const attestation=(guard,snapshot,scope,owned)=>artifact('current-access-attestation',{schema:'wls.current-access-attestation.v1',semantic_snapshot_ref:snapshot,principal_ref:principalRef,authorization_epoch:guard.currentAccessEpoch,scope,checked_at:new Date().toISOString(),verdict:'allow'},guard,owned);
  function profile(r){
-  if(r.contract_profile_ref!=='wls:retrieval-cpu.v1'||r.budget_profile_ref!=='wls:interactive.v1'||r.branch_policy_ref!=='wls:baseline.v1')throw Error('profile-unavailable');
-  if(r.data_mode!=='admitted'||r.requested_scope.action!=='internal-display'||r.intent.type!=='text'||r.temporal_scope.mode!=='system-available-as-of'||r.spatial_scope||r.page_request||r.model_profile_ref||r.analytical_operation_refs.length||r.relation_type_refs.length||r.output_kind!=='structured_result')throw Error('feature-unavailable');
+  if(r.contract_profile_ref!=='wls:retrieval-cpu.v1'||!['wls:interactive.v1',PAGED_PROFILE].includes(r.budget_profile_ref)||r.branch_policy_ref!=='wls:baseline.v1')throw Error('profile-unavailable');
+  if(r.data_mode!=='admitted'||r.requested_scope.action!=='internal-display'||!['system-available-as-of','valid-at-system-as-of'].includes(r.temporal_scope.mode)||r.spatial_scope||r.page_request||r.model_profile_ref||r.analytical_operation_refs.length||!['structured_result','graph_view'].includes(r.output_kind))throw Error('feature-unavailable');
+  if(r.intent.type==='text'&&r.relation_type_refs.length)throw Error('text-relation-scope-unavailable');
+  if(r.intent.type==='typed_plan'&&r.entity_refs.length)throw Error('typed-plan-requires-explicit-resolve-node');
+ }
+ async function delivery(result,entry,r,requestDigest,token){
+  await service.authorizeDelivery(result);
+  if(!guards.has(result))return result;
+  const guard=guards.get(result),fresh={...structuredClone(result),result_id:id('retrieval-result'),current_access_attestation_ref:attestation(guard,result.semantic_snapshot_ref,r.requested_scope,entry.owned)};
+  if(r.budget_profile_ref===PAGED_PROFILE){
+   const candidate=artifacts.get(result.candidate_manifest_ref);if(!candidate)throw new QueryError('unavailable','Retained page is unavailable');
+   let selected,page;try{({selected,page}=selectPage(candidate.value.paging,{request:r,requestDigest,snapshotRef:result.semantic_snapshot_ref,principalRef,token}));}catch{throw new QueryError('stale','Page token is outside the pinned result scope');}
+   fresh.page=page;fresh.outputs=[{...fresh.outputs[0],ref:selected.output_ref,provenance_refs:selected.record_refs.map(r=>r.id)}];
+   if(!artifacts.has(selected.output_ref))throw new QueryError('unavailable','Retained page artifact is unavailable');
+   fresh.exposure_manifest_ref=artifact('retrieval-exposure',{schema:'wls.retrieval-exposure.v1',retrieved:candidate.value.rerank_candidates,model_exposed:[],cited:[],delivered:selected.record_refs},guard,entry.owned);
+  }else if(token!==undefined)throw new QueryError('stale','Paging is unavailable for this budget profile');
+  // Reattestation runs periodically in native clients. Bound these transient
+  // delivery artifacts separately from the immutable retained computation.
+  entry.transient??=[];entry.transient.push(fresh.current_access_attestation_ref);
+  if(fresh.exposure_manifest_ref!==result.exposure_manifest_ref)entry.transient.push(fresh.exposure_manifest_ref);
+  while(entry.transient.length>64){const old=entry.transient.shift();artifacts.delete(old);entry.owned.splice(entry.owned.indexOf(old),1);}
+  guards.set(fresh,guard);await check(guard);readResult(JSON.stringify(fresh));return fresh;
  }
  const service={
   async retrieval(raw,{signal}={}){
-   const started=performance.now(),r=readRequest(raw),requestDigest=digest(r),previous=requests.get(r.request_id);
-   if(previous){if(previous.digest!==requestDigest)throw new QueryError('malformed','Request ID conflicts with prior parameters');const result=await previous.promise;await service.authorizeDelivery(result);if(!guards.has(result))return result;const guard=guards.get(result),fresh={...structuredClone(result),result_id:id('retrieval-result'),current_access_attestation_ref:attestation(guard,result.semantic_snapshot_ref,r.requested_scope,previous.owned)};guards.set(fresh,guard);return fresh;}
+   const started=performance.now(),parsed=readRequest(raw),{page_request,...r}=parsed,token=page_request?.continuation_token,requestDigest=digest(r),previous=requests.get(r.request_id);
+   if(token!==undefined&&r.budget_profile_ref!==PAGED_PROFILE)throw new QueryError('stale','Paging is unavailable for this budget profile');
+   if(previous){if(previous.digest!==requestDigest)throw new QueryError('malformed','Request ID conflicts with prior parameters');return delivery(await previous.promise,previous,r,requestDigest,token);}
+   if(token!==undefined&&!cache)throw new QueryError('stale','Retained page is unavailable');
    if(pending>=8)throw new QueryError('unavailable','Retrieval queue is full');
    const entry={digest:requestDigest,owned:[],promise:null};
    const operation=async()=>{
@@ -38,13 +66,14 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
      const cacheKey=cache?.key(cacheBindings,r.request_id);
      if(cache){
       let saved=await cache.lookup(cacheKey);
+      if(token!==undefined&&!saved)throw Error('retained-page-unavailable');
       if(!saved&&!await cache.claim(cacheKey,requestDigest))saved=await cache.lookup(cacheKey);
       if(saved){
        if(saved.claim.requestDigest!==requestDigest)throw new QueryError('malformed','Request ID conflicts with retained parameters');
        if(!saved.result)throw Error('retained-publication-unavailable');
        const stored=saved.result;readResult(JSON.stringify(stored.result));
        if(stored.result.outputs.length){
-        frozen=await reader.frozenRetrieval(r.requested_scope.product,r.temporal_scope.system_cutoff,[ontologyRef,roleRegistryRef],r.requested_scope);
+        frozen=await freeze(r);
         if(closure(frozen)!==stored.closureDigest)throw Error('retained-snapshot-unavailable');await check(frozen);
        }
        const transient=owned.shift();artifacts.delete(transient);
@@ -55,11 +84,14 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
        readResult(JSON.stringify(base));return base;
       }
      }
-     frozen=await reader.frozenRetrieval(r.requested_scope.product,r.temporal_scope.system_cutoff,[ontologyRef,roleRegistryRef],r.requested_scope);
+     frozen=await freeze(r);
      const ontology=frozen.records.find(x=>x.record.id===ontologyRef),roles=frozen.records.find(x=>x.record.id===roleRegistryRef);
-     if(ontology?.kind!=='wls:retrieval-ontology'||ontology.value?.schema!=='wls.document-retrieval-ontology.v1'||roles?.kind!=='wls:dependency-role-registry'||roles.value?.schema!=='wls.dependency-role-registry.v1'||JSON.stringify(Object.keys(roles.value.roles).sort())!==JSON.stringify(['derived-from','execution-input','extracted-from','model-input']))throw Error('registry-unavailable');
+     if(ontology?.kind!=='wls:retrieval-ontology'||roles?.kind!=='wls:dependency-role-registry'||roles.value?.schema!=='wls.dependency-role-registry.v1'||JSON.stringify(Object.keys(roles.value.roles).sort())!==JSON.stringify(['derived-from','execution-input','extracted-from','model-input']))throw Error('registry-unavailable');
      if(Object.values(roles.value.roles).some(v=>!v||Object.keys(v).join(',')!=='world_valid_required'||typeof v.world_valid_required!=='boolean')||frozen.prerequisites.some(e=>!Object.hasOwn(roles.value.roles,e.role)))throw Error('registry-unavailable');
-     if(Object.keys(ontology.value).sort().join(',')!=='relation_types,revision,schema'||!Array.isArray(ontology.value.relation_types)||ontology.value.relation_types.length>32)throw Error('registry-unavailable');
+     const signatures=ontologyProfile(ontology.value);validateDomain(frozen,ontology.value);
+     if(r.relation_type_refs.some(ref=>!signatures.has(ref)))throw Error('relation-profile-unavailable');
+     if(r.temporal_scope.mode==='valid-at-system-as-of'&&Object.values(roles.value.roles).some(v=>v.world_valid_required))throw Error('world-valid-dependency-profile-unavailable');
+     const plan=compilePlan(r,frozen,ontology.value);
      const blocks={};const build=(kind,entries,order,key)=>{const m=manifest(kind,entries,order,key);Object.assign(blocks,m.blocks);return m.rootDigest;};
      const recordRoot=build('eligible-records',frozen.records.map(x=>x.record),'wls.record-id-revision-order.v1',r=>[r.id,r.revision]);
      const dependencyRoot=build('prerequisite-edges',frozen.prerequisites,'wls.prerequisite-order.v1',e=>[e.source.id,e.source.revision,e.role,e.target.id,e.target.revision]);
@@ -67,20 +99,22 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
      const policyRoot=build('historical-policy-revisions',frozen.records.filter(x=>['wls:rights-qualification','wls:source-terms'].includes(x.kind)).map(x=>x.record),'wls.record-id-revision-order.v1',r=>[r.id,r.revision]);
      const identityRoot=build('identity-adjudications',[],'wls.record-id-revision-order.v1',r=>[r.id,r.revision]);
      const coverageRoot=build('semantic-coverage',[{scope:r.requested_scope.product,state:frozen.coverage.state,reason:frozen.coverage.reason??'declared-scope'}],'wls.coverage-scope-order.v1',r=>[r.scope]);
-     const semantic={schema:'wls.semantic-projection.v1',contractProfile:r.contract_profile_ref,adapterVersions:{kernel:kernel.semanticAdapterVersion,tokenizer:'wls.nfkc-casefold-alnum.v1'},ontologyManifestRoot:ontologyRoot,dependencyRoleRegistryRevision:roles.record.revision,knowledgeMode:r.temporal_scope.mode,cutoff:r.temporal_scope.system_cutoff,effectiveScope:null,canonicalSelectionPredicate:{pinnedProjectionRef:frozen.guardProjectionRef,dataMode:r.data_mode},product:r.requested_scope.product,purpose:r.requested_scope.purpose,historicalPolicyManifestRoot:policyRoot,identityAdjudicationManifestRoot:identityRoot,recordManifestRoot:recordRoot,dependencyManifestRoot:dependencyRoot,coverageManifestRoot:coverageRoot};
+     const semantic={schema:'wls.semantic-projection.v1',contractProfile:r.contract_profile_ref,adapterVersions:{kernel:kernel.semanticAdapterVersion,readProjection:hostRecipeDigest,tokenizer:'wls.nfkc-casefold-alnum.v1'},ontologyManifestRoot:ontologyRoot,dependencyRoleRegistryRevision:roles.record.revision,knowledgeMode:r.temporal_scope.mode,cutoff:r.temporal_scope.system_cutoff,effectiveScope:r.temporal_scope.effective_at??null,canonicalSelectionPredicate:{pinnedProjectionRef:frozen.guardProjectionRef,dataMode:r.data_mode},product:r.requested_scope.product,purpose:r.requested_scope.purpose,historicalPolicyManifestRoot:policyRoot,identityAdjudicationManifestRoot:identityRoot,recordManifestRoot:recordRoot,dependencyManifestRoot:dependencyRoot,coverageManifestRoot:coverageRoot};
      const semanticDigest=semanticIdentity(semantic),snapshotRef='semantic-snapshot:'+semanticDigest.slice(7);
      if(r.snapshot_requirement.type==='exact'&&r.snapshot_requirement.semantic_snapshot_ref!==snapshotRef)throw Error('snapshot-unavailable');
      if(r.snapshot_requirement.index_generation_ref)throw Error('index-generation-unavailable');
      const accessRef=attestation(frozen,snapshotRef,r.requested_scope,owned);
      const seeds=r.entity_refs.map(ref=>{const d=frozen.documents.find(d=>d.record.id===ref);if(!d)throw Error('exact-evidence-unavailable');return d.record;});
      const timeoutMs=Math.floor(10000-(performance.now()-started));await check(frozen);
-     const output=await kernel.execute({schema:'wls.retrieval-kernel.v1',snapshot_ref:snapshotRef,access_attestation_ref:accessRef,snapshot_digest:digest({documents:frozen.documents,relations:frozen.relations}),documents:frozen.documents,relations:frozen.relations,query:r.intent.text,query_vector:null,seeds,transitions:[],accepting:[]},{signal,timeoutMs});
+     const kernelScope={documents:frozen.documents,relations:frozen.relations,...(plan?{plan}:{})};
+     const output=await kernel.execute({schema:'wls.retrieval-kernel.v1',snapshot_ref:snapshotRef,access_attestation_ref:accessRef,snapshot_digest:digest(kernelScope),...kernelScope,query:plan?'':r.intent.text,query_vector:null,seeds:plan?[]:seeds,transitions:[],accepting:[]},{signal,timeoutMs});
      await check(frozen);
-     const candidateRef=artifact('retrieval-candidates',output,frozen,owned),buildRef=artifact('retrieval-build-manifest',{schema:'wls.snapshot-manifest.v1',semantic,semantic_digest:semanticDigest,blocks,input_record_refs:frozen.records.map(x=>x.record),kernel_code_digest:kernel.codeDigest,normalized_request:r,built_at:new Date().toISOString()},frozen,owned);
+     if(r.budget_profile_ref===PAGED_PROFILE)output.paging=preparePages(output,{request:r,requestDigest,snapshotRef,principalRef,artifact:(kind,value)=>artifact(kind,value,frozen,owned)});
+     const candidateRef=artifact('retrieval-candidates',output,frozen,owned),buildRef=artifact('retrieval-build-manifest',{schema:'wls.snapshot-manifest.v1',semantic,semantic_digest:semanticDigest,blocks,input_record_refs:frozen.records.map(x=>x.record),kernel_code_digest:kernel.codeDigest,host_recipe:hostRecipe,normalized_request:r,built_at:new Date().toISOString()},frozen,owned);
      const exposureRef=artifact('retrieval-exposure',{schema:'wls.retrieval-exposure.v1',retrieved:output.rerank_candidates,model_exposed:[],cited:[],delivered:output.generation_candidates},frozen,owned);
-     const coverage=frozen.coverage.state==='complete'?'complete':'partial';
+     const coverage=frozen.coverage.state==='complete'&&(!plan||output.plan.status==='complete')?'complete':'partial';
      Object.assign(base,{operation_status:coverage==='complete'?'complete':'partial',answer_disposition:coverage==='complete'?(output.generation_candidates.length?'complete':'insufficient_evidence'):'partial',semantic_snapshot_ref:snapshotRef,build_manifest_ref:buildRef,current_access_attestation_ref:attestation(frozen,snapshotRef,r.requested_scope,owned),candidate_manifest_ref:candidateRef,evidence_paths_ref:candidateRef,exposure_manifest_ref:exposureRef,
-      branch_results:[{branch_id:'lexical',requirement:'required',operation_status:'complete',coverage:'complete',budget_usage:[]},{branch_id:'semantic',requirement:'optional',operation_status:'unavailable',coverage:'unavailable',budget_usage:[],reason:{code:'model-profile-unavailable',stage:'semantic',message:'No registered embedding model is enabled.'}},{branch_id:'graph',requirement:'optional',operation_status:'unavailable',coverage:'unavailable',budget_usage:[],reason:{code:'graph-relations-unavailable',stage:'graph',message:'No qualified domain relation projection is registered.'}}],coverage:{state:coverage,reason_codes:coverage==='partial'?['source-pack-incomplete']:[]},outputs:[{kind:r.output_kind==='graph_view'?'graph_view':'evidence_candidates',ref:candidateRef,provenance_refs:output.generation_candidates.map(x=>x.id),operation_refs:[]}],limitations:[{code:'document-scope',stage:'projection',message:'Admitted documented captures and derivations; physical truth and full source coverage are not established.'}]});
+      branch_results:plan?output.plan.stages.map(s=>({branch_id:s.node_id,requirement:'required',operation_status:s.status,coverage:s.status==='complete'?'complete':'partial',budget_usage:[]})):[{branch_id:'lexical',requirement:'required',operation_status:'complete',coverage:'complete',budget_usage:[]},{branch_id:'semantic',requirement:'optional',operation_status:'unavailable',coverage:'unavailable',budget_usage:[],reason:{code:'model-profile-unavailable',stage:'semantic',message:'No registered embedding model is enabled.'}},{branch_id:'graph',requirement:'optional',operation_status:'unavailable',coverage:'unavailable',budget_usage:[],reason:{code:'graph-plan-unrequested',stage:'graph',message:'Graph expansion requires an explicit typed plan.'}}],coverage:{state:coverage,reason_codes:coverage==='partial'?[...(frozen.coverage.state==='complete'?[]:['source-pack-incomplete']),...(plan&&output.plan.status!=='complete'?['graph-frontier-truncated']:[])]:[]},outputs:[{kind:r.output_kind==='graph_view'?'graph_view':'evidence_candidates',ref:candidateRef,provenance_refs:output.generation_candidates.map(x=>x.id),operation_refs:[]}],limitations:[{code:'document-scope',stage:'projection',message:'Admitted documented captures and derivations; physical truth and full source coverage are not established.'}]});
      guards.set(base,frozen);
      if(cache){
       await check(frozen);
@@ -104,7 +138,7 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
    };
    pending++;entry.promise=tail.then(operation);tail=entry.promise.catch(()=>{}).finally(()=>{pending--;});requests.set(r.request_id,entry);
    while(requests.size>32){const [key,old]=requests.entries().next().value;for(const ref of old.owned)artifacts.delete(ref);requests.delete(key);}
-   return entry.promise;
+   return delivery(await entry.promise,entry,r,requestDigest,token);
   },
   async retrievalArtifact(ref){const entry=artifacts.get(ref);if(!entry)throw new QueryError('unavailable','Pinned retrieval artifact is unavailable');await check(entry.guard);const value={schema:'wls.retrieval-artifact.v1',id:ref,content_digest:digest(entry.value),value:structuredClone(entry.value)};guards.set(value,entry.guard);return value;},
   async authorizeDelivery(value){if(guards.has(value))return check(guards.get(value));if(value?.schema==='wls.retrieval-result.v1'&&value.outputs.length===0)return;return baseAuthorize(value);}

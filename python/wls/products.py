@@ -56,10 +56,18 @@ def procurement(records, cutoff, *, capabilities):
     output = []
     for key, versions in sorted(groups.items()):
         # Revisions must explicitly form one chain; parallel candidates remain unresolved.
+        by_id={v['id']:v for v in versions}
+        gaps=[v['id'] for v in versions if v.get('supersedes') and v['supersedes'] not in by_id]
+        successors={}
+        for v in versions:
+            if v.get('supersedes'):successors.setdefault(v['supersedes'],[]).append(v['id'])
         predecessors = {v['supersedes'] for v in versions if v.get('supersedes')}
         heads = [v for v in versions if v['id'] not in predecessors]
-        if len(heads) != 1:
-            output.append({'identity': list(key), 'status': 'revision-conflict', 'actionable': False,
+        visited=set();cursor=heads[0] if len(heads)==1 else None
+        while cursor is not None and cursor['id'] not in visited:
+            visited.add(cursor['id']);cursor=by_id.get(cursor.get('supersedes'))
+        if gaps or len(heads) != 1 or len(visited)!=len(versions) or any(len(s)>1 for s in successors.values()):
+            output.append({'identity': list(key), 'status': 'revision-gap' if gaps else 'revision-conflict', 'actionable': False,
                            'versions': versions, 'diff': []})
             continue
         head = heads[0]
@@ -73,6 +81,7 @@ def procurement(records, cutoff, *, capabilities):
                                     'oldSupport': old['support'], 'newSupport': head['support']})
         output.append({'identity': list(key), 'status': head['status'], 'versions': versions,
                        'actionable': bool(matching) and head['status'] in ('open', 'amended')
+                                     and bool(head.get('providerId')) and bool(head.get('procedureId'))
                                      and head.get('lotId') is not None and bool(head.get('specification'))
                                      and head.get('deadline') is not None and instant(head['deadline'])>instant(cutoff),
                        'matchedCapabilities': matching, 'diff': changes,

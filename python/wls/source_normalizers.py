@@ -138,9 +138,15 @@ def ted_notice(raw,capture):
     if len(raw)>262144 or b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():raise ValueError('xml-entities-or-byte-limit')
     root=ET.fromstring(raw)
     ns={'cbc':'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2',
-        'cac':'urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2'}
+        'cac':'urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2',
+        'ext':'urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2',
+        'efext':'http://data.europa.eu/p27/eforms-ubl-extensions/1',
+        'efac':'http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1',
+        'efbc':'http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1'}
     def text(parent,path):
-        node=parent.find(path,ns)
+        nodes=parent.findall(path,ns)
+        if len(nodes)>1:raise ValueError('notice-ambiguous-scalar')
+        node=nodes[0] if nodes else None
         return node.text.strip() if node is not None and node.text else None
     def date_time(date,time):
         if date is None or time is None:return None
@@ -154,12 +160,28 @@ def ted_notice(raw,capture):
     if not notice or not procedure or not version:raise ValueError('notice-procedure-version-required')
     kind=text(root,'cbc:NoticeTypeCode');language=text(root,'cbc:NoticeLanguageCode')
     issued=date_time(text(root,'cbc:IssueDate'),text(root,'cbc:IssueTime'))
+    # TED eForms 1.13 BT-758 is a publisher-declared notice/version reference.
+    # It is retained verbatim, not promoted to a canonical row predecessor.
+    changes=root.findall('ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/efext:EformsExtension/efac:Changes',ns)
+    if len(changes)>1 or len(changes)!=len(root.findall('.//efac:Changes',ns)):raise ValueError('notice-ambiguous-changes')
+    change=changes[0] if changes else None
+    previous=text(change,'efbc:ChangedNoticeIdentifier') if change is not None else None
+    reason=text(change,'efac:ChangeReason/cbc:ReasonCode') if change is not None else None
+    if change is not None and (not previous or not reason):raise ValueError('notice-change-reference-and-reason-required')
+    descriptions_of_change=[]
+    if change is not None:
+        for entry in change.findall('efac:Change',ns):
+            sections=[n.text.strip() for n in entry.findall('efac:ChangedSection/efbc:ChangedSectionIdentifier',ns) if n.text]
+            indicator=text(entry,'efbc:ProcurementDocumentsChangeIndicator');date=text(entry,'efbc:ProcurementDocumentsChangeDate')
+            if indicator not in (None,'true','false') or (indicator=='true')!=(date is not None):raise ValueError('notice-documents-change-policy')
+            descriptions_of_change.append({'sections':sections,'descriptions':[{'language':n.attrib.get('languageID'),'text':n.text or ''} for n in entry.findall('efbc:ChangeDescription',ns)],'procurementDocumentsChanged':None if indicator is None else indicator=='true','procurementDocumentsChangeDateOriginal':date})
     lots=root.findall('cac:ProcurementProjectLot',ns)
     if not 1<=len(lots)<=100:raise ValueError('notice-lot-budget')
-    rows=[]
+    rows=[];seen_lots=set()
     for i,lot in enumerate(lots):
         lot_id=text(lot,'cbc:ID')
-        if not lot_id:raise ValueError('notice-lot-identity-required')
+        if not lot_id or lot_id in seen_lots:raise ValueError('notice-lot-identity-required')
+        seen_lots.add(lot_id)
         descriptions=[{'language':d.attrib.get('languageID'),'text':d.text or ''} for d in lot.findall('cac:ProcurementProject/cbc:Description',ns)]
         codes=sorted({d.text for d in lot.findall('cac:ProcurementProject//cbc:ItemClassificationCode',ns) if d.attrib.get('listName')=='cpv' and d.text})
         deadline_parent=lot.find('cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod',ns)
@@ -169,7 +191,8 @@ def ted_notice(raw,capture):
                    noticeId=notice,noticeVersion=version,noticeType=kind,originalLanguage=language,issuedAt=issued,
                    capabilities=['polymers'] if '19520000' in codes else [],capabilityMapRef='wls:cpv-screening.v1',classificationCodes=codes,
                    specification='\n'.join(d['text'] for d in descriptions) if descriptions else None,descriptions=descriptions,deadline=deadline,
-                   status='awarded' if kind=='can-standard' else 'unqualified-notice-status',supersedes=None,
+                   status='cancelled' if previous and reason=='cancel' else 'cancellation-intent' if previous and reason=='cancel-intent' else 'awarded' if kind=='can-standard' else ('amended' if previous else 'open') if kind=='cn-standard' and root.tag=='{urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2}ContractNotice' else 'unqualified-notice-status',supersedes=None,
+                   changedNoticeIdentifier=previous,changeReasonCode=reason,declaredChanges=descriptions_of_change,
                    latitude=None,longitude=None,support=[support(raw,pointer='UBL:ProcurementProjectLot/'+lot_id)],
                    summary='TED '+notice+' / '+lot_id+': '+(descriptions[0]['text'] if descriptions else 'description unavailable'),
                    limitations=['Document issuance is not TED publication time.','Unsigned downloaded XML does not independently authenticate an official signed notice.','CPV screening is a category match, not buyer acceptance or supplier qualification.','Revision links require an explicit retained relationship decision.'])

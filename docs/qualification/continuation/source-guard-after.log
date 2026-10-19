@@ -1,0 +1,14 @@
+✔ source purpose alone gates ranking; a reader without a fixed purpose cannot widen it (373.398904ms)
+✔ legacy product-only profiles retain old reads and refuse an asserted D1 purpose (199.231995ms)
+✔ a restricted ontology dependency cannot enter lexical features or ranking (305.879845ms)
+✔ empty source projections retain a current expiry fence on cached deliveries (193.866174ms)
+✔ an authorized argument cannot launder a copied source: true (306.998368ms)
+✔ an authorized argument cannot launder a copied source: wrong-source (302.990369ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2244.700307

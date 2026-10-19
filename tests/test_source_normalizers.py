@@ -80,3 +80,23 @@ def test_statcan_exact_value_keeps_scalar_and_unqualified_classification_separat
     assert rows[1]['region'] is None and 'polypropylene' not in rows[1]['material']
     bad=json.loads(raw);bad[0]['object']['coordinate']='1.1.1';changed=json.dumps(bad).encode()
     with pytest.raises(ValueError):normalize(changed,receipt(changed,'statcan-series'))
+
+def notice_fixture(reason=None, indicator=None):
+    # Author-created structural fixture, never a genuine TED notice.
+    extra='' if reason is None else f'''<ext:UBLExtensions><ext:UBLExtension><ext:ExtensionContent><efext:EformsExtension><efac:Changes><efbc:ChangedNoticeIdentifier>fixture-previous-01</efbc:ChangedNoticeIdentifier><efac:Change><efbc:ChangeDescription languageID="FRA">Épaisseur corrigée</efbc:ChangeDescription><efac:ChangedSection><efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier></efac:ChangedSection>{'<efbc:ProcurementDocumentsChangeIndicator>'+indicator+'</efbc:ProcurementDocumentsChangeIndicator>' if indicator else ''}</efac:Change><efac:ChangeReason><cbc:ReasonCode>{reason}</cbc:ReasonCode></efac:ChangeReason></efac:Changes></efext:EformsExtension></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions>'''
+    return f'''<ContractNotice xmlns="urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:efext="http://data.europa.eu/p27/eforms-ubl-extensions/1" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1">{extra}<cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID="FRA">Feuille polymère 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>'''.encode()
+
+@pytest.mark.parametrize('reason,status',[(None,'open'),('update-add','amended'),('cancel','cancelled'),('cancel-intent','cancellation-intent')])
+def test_ted_declared_changes_keep_original_language_and_require_separate_reviewed_row_links(reason,status):
+    raw=notice_fixture(reason);row=normalize(raw,receipt(raw,'ted-notice'))[0]
+    assert row['status']==status and row['supersedes'] is None
+    assert row['specification']=='Feuille polymère 3 mm' and row['deadline']=='2026-11-01T12:00:00Z'
+    assert row['changedNoticeIdentifier']==(None if reason is None else 'fixture-previous-01')
+    if reason:assert row['declaredChanges'][0]['descriptions'][0]['text']=='Épaisseur corrigée'
+    span=row['support'][0];assert raw[span['byteStart']:span['byteEnd']].decode()==span['exactText']
+
+def test_ted_ambiguous_scalars_and_unproven_changed_documents_refuse():
+    raw=notice_fixture('update-add','true')
+    with pytest.raises(ValueError,match='documents-change-policy'):normalize(raw,receipt(raw,'ted-notice'))
+    raw=notice_fixture().replace(b'<cbc:VersionID>01</cbc:VersionID>',b'<cbc:VersionID>01</cbc:VersionID><cbc:VersionID>02</cbc:VersionID>')
+    with pytest.raises(ValueError,match='ambiguous-scalar'):normalize(raw,receipt(raw,'ted-notice'))

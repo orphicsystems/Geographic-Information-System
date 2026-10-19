@@ -72,3 +72,18 @@ request identity without reranking. Both preserve partial source coverage. They 
 not activate typed AST, domain relations, semantic models, spectral retrieval,
 analytical execution, paging or index publication. The 120-question adjudicated
 benchmark remains unperformed. See `../qualification/closeout/report.md`.
+
+## Typed reads and guarded pages
+
+The former text-only execution limit is extended by the six closed read operators
+and host-selected, individually qualified domain assertion records documented in
+`read-ast.md`. Effective-time eligibility is applied before features; unknown source
+intervals produce partial coverage. Raw-source dependencies introduced by arguments
+must independently qualify; changing a dependency's document kind does not grant
+its source rights. Witness pruning is partial, never a complete negative.
+
+Native/browser/MCP readers support the same guarded retained candidate pages. Source
+projection/plan/policy recipe identities are now bound beside the Rust code profile.
+Current delivery attestations remain separate. All other AST/scientific/model/index/
+packet and production/benchmark requirements remain open as detailed in the current
+continuation report. Protocol tests are still not adjudicated retrieval questions.
