@@ -6,8 +6,8 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": null,
-  "lease_until": null,
+  "active_run": "automatic-20261019T1532Z-sequential",
+  "lease_until": "2026-10-19T17:32:37.171Z",
   "release_decision": "no-go",
   "next_step": "Continue remaining industrial/scene migration and independent verifier work, genuine products, full native/web graph/charts/comparisons, geometry/imagery, complete D1 and release qualification in the governing sequential order.",
   "evidence": "docs/qualification/current/checks.json",
