@@ -78,3 +78,15 @@ pixels, follows no asset or next-page URLs, and grants no discovery/capture righ
 Nine original-module synthetic vectors and persistent NCP reopen/refusal tests pass.
 This is preparatory backend evidence for spatial-source workflows; it does not
 activate or qualify Planetary Computer, NOAA, USGS lidar or any browser plugin.
+
+## Tested product/search extension
+
+A real local Chromium 151 / SwiftShader walkthrough now covers three synthetic
+products, pointer selection, exact-support inspection, keyboard/search, save/restore
+and two-cutoff comparison. The final receipt has no external requests, HTTP failures
+or console errors. Screenshots and DOM accessibility structure are under
+`docs/qualification/closeout`; named screen-reader and genuine-source acceptance
+remain open. A camera/load generation race found by this walkthrough was fixed by
+serializing each full UI state transaction. The availability-only timeline cannot add
+its own data sources; unknown sources still enter through the retained authority path.
+Native/backend tests and the new browser search capability do not close every M task.

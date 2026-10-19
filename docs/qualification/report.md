@@ -1,3 +1,7 @@
+# Current validated extension
+
+The final 450-file source/input snapshot passes all nine stages in a clean offline copy: **264 Python tests and 235 Node tests**, Rust workspace checks and locked native builds. Actual Chromium/SwiftShader and native lavapipe walkthroughs pass at their technical-fixture scopes. [Current closeout report](closeout/report.md) supersedes the older counts and in-memory/browser limitations below. **Release remains NO-GO; the full order is unfinished.**
+
 # Current WLS qualification evidence
 
 **Release decision: NO-GO. The complete T01–T48, F01–F24, M01–M32 and D1 order

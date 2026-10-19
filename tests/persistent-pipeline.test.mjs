@@ -4,6 +4,7 @@ import {mkdtemp,rm,readFile,writeFile} from 'node:fs/promises';
 import {openLedger,documentRequest,sha} from '../adapters/persistent-ledger.mjs';
 import {pipelineCall,retainDocument,resolveSourceRows,analyzeRetained,reopenRetained} from '../services/pipeline/runtime.mjs';
 import {attachRetrieval} from '../services/query-api/retrieval.mjs';
+import {retrievalCache} from '../services/query-api/retrieval-cache.mjs';
 import {createServer} from '../services/query-api/server.mjs';
 import {kernelBinding} from '../services/query-api/retrieval-kernel.mjs';
 import {retainProjection,recordedReader} from '../services/query-api/recorded.mjs';
@@ -42,7 +43,8 @@ test('persistent native Ledger -> retained genuine source bytes -> NCP -> record
   await doc('fixture:ontology','wls:retrieval-ontology',Buffer.from(JSON.stringify({schema:'wls.document-retrieval-ontology.v1',revision:'fixture:1',relation_types:[]})));
   await doc('fixture:roles','wls:dependency-role-registry',Buffer.from(JSON.stringify({schema:'wls.dependency-role-registry.v1',revision:'fixture:1',roles:Object.fromEntries(['derived-from','extracted-from','execution-input','model-input'].map(k=>[k,{world_valid_required:false}]))})));
   let kernelCalls=0;const actualKernel=kernelBinding();
-  const retrievalReader=attachRetrieval(recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'},purpose}),{kernel:{...actualKernel,execute:async(...args)=>{kernelCalls++;return actualKernel.execute(...args);}},principalRef:'fixture:read-role',ontologyRef:'fixture:ontology',roleRegistryRef:'fixture:roles'});
+  const retrievalBindings={kernel:{...actualKernel,execute:async(...args)=>{kernelCalls++;return actualKernel.execute(...args);}},principalRef:'fixture:read-role',ontologyRef:'fixture:ontology',roleRegistryRef:'fixture:roles',cache:retrievalCache(root+'/retrieval-cache')};
+  const retrievalReader=attachRetrieval(recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'},purpose}),retrievalBindings);
   const retrievalRequest={schema:'wls.retrieval-request.v1',contract_profile_ref:'wls:retrieval-cpu.v1',request_id:'request:integration',intent:{type:'text',text:'water level'},entity_refs:['fixture:rows'],relation_type_refs:[],temporal_scope:{mode:'system-available-as-of',system_cutoff:new Date(Date.now()+1000).toISOString().replace(/\.\d{3}Z$/,'Z')},requested_scope:{product:'corridor',purpose:'fixture-investigation',action:'internal-display'},snapshot_requirement:{type:'resolve'},data_mode:'admitted',output_kind:'structured_result',budget_profile_ref:'wls:interactive.v1',analytical_operation_refs:[],branch_policy_ref:'wls:baseline.v1'};
   const denied=await retrievalReader.retrieval(JSON.stringify({...retrievalRequest,request_id:'request:wrong-purpose',requested_scope:{...retrievalRequest.requested_scope,purpose:'forbidden-purpose'}}));
   assert.equal(denied.operation_status,'refused');assert.equal(denied.outputs.length,0);assert.equal(kernelCalls,0,'Purpose refusal happens before ranking or model exposure');
@@ -53,6 +55,10 @@ test('persistent native Ledger -> retained genuine source bytes -> NCP -> record
   const repeated=await retrievalReader.retrieval(JSON.stringify(retrievalRequest));assert.equal(repeated.attempt_id,retrieved.attempt_id);assert.notEqual(repeated.current_access_attestation_ref,retrieved.current_access_attestation_ref);
   await assert.rejects(retrievalReader.retrieval(JSON.stringify({...retrievalRequest,intent:{type:'text',text:'different'}})),/conflicts/);
   assert.equal(kernelCalls,1,'Transport retry must not rerun the kernel');
+  const restartedRetrieval=attachRetrieval(recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'},purpose}),{...retrievalBindings,cache:retrievalCache(root+'/retrieval-cache')});
+  const reopenedRetrieval=await restartedRetrieval.retrieval(JSON.stringify(retrievalRequest));assert.equal(reopenedRetrieval.operation_status,'partial',JSON.stringify(reopenedRetrieval));assert.equal(reopenedRetrieval.attempt_id,retrieved.attempt_id);assert.notEqual(reopenedRetrieval.current_access_attestation_ref,retrieved.current_access_attestation_ref);assert.equal(kernelCalls,1,'Restarted service reopens a published result without reranking');
+  const analysis=await retrievalReader.analysisContext({product:'corridor',projectionRef:'fixture:projection',cutoff:retrievalRequest.temporal_scope.system_cutoff});assert.equal(analysis.resultRef,first.occurrence.result.result_id);await retrievalReader.authorizeDelivery(analysis);
+  await assert.rejects(retrievalReader.analysisContext({product:'corridor',projectionRef:'fixture:other',cutoff:retrievalRequest.temporal_scope.system_cutoff}),/pinned/);
   const http=createServer(retrievalReader);await new Promise(r=>http.listen(0,'127.0.0.1',r));
   const origin='http://127.0.0.1:'+http.address().port;
   try{

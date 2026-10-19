@@ -9,20 +9,23 @@
   "active_run": "codex-ab55aa0861cc-closeout",
   "lease_until": "2026-10-19T19:04:48.609Z",
   "release_decision": "no-go",
-  "next_step": "Continue genuine T14-T24 entity/facility/route/source/product criteria, remaining adapter/engine workflows, native/web graph/charts/comparisons, geometry/imagery, full D1 and release acceptance. Preserve explicit purpose and historical/current rights fences; all independently buildable work remains in scope.",
-  "evidence": "docs/qualification/current/validated-source.json",
+  "next_step": "Continue remaining source-pack rail/Seaway/procurement revision engineering; qualified genuine dossiers/geometry; full graph/charts/imagery/plugin workflows; D1 typed/domain/temporal/spatial/index/paging/packet work and production/release acceptance. The tested CPU difference baseline does not replace trained GeoAI.",
+  "evidence": "docs/qualification/closeout/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
-  "automatic_schedule": "Hourly; America/Toronto; observed disabled at recovery",
+  "automatic_schedule": "Hourly; America/Toronto; resumed and observed enabled",
   "last_implementation_checkpoint": "b72dd8c0ce4c622180bab6559442f6b4c1ecdc5b",
   "last_verification": {
     "stages_passed": 9,
-    "python_tests": 251,
-    "node_tests": 228,
+    "python_tests": 264,
+    "node_tests": 235,
     "shared_d1_wire_cases": 53,
     "upstream_file_pins": 154,
-    "source_only_reproduction": "pass; exact current 437-file source/input snapshot, nine stages, 251 Python and 228 Node tests; nine post-reconstruction retrieval tests pass",
-    "native_cpu_smoke": "No new UI or hardware run in this retrieval/backend correction. Prior recorded CPU findings/results smoke keeps its original technical-fixture scope."
+    "source_only_reproduction": "pass; exact final 450-file source/input snapshot, all nine stages",
+    "native_cpu_smoke": "pass; three synthetic products and four scientific fixtures via lavapipe; no physical GPU",
+    "browser_walkthrough": "pass; actual Chromium/SwiftShader synthetic product selection/evidence/save/restore/search/comparison, zero external requests or HTTP/console failures",
+    "whole_order_accepted": false
   },
-  "source_revision": "sha256:52d6f3cd9e5f2e331e772fd0625cde1d8c4b788ee87338785d515dfcba3c95fd",
-  "last_checkpoint_at": "2026-10-19T16:19:13.640695Z"
+  "source_revision": "sha256:f26025eddb639f78559492d32d426e2f025814c25f6d6573dbda5336daedac06",
+  "last_checkpoint_at": "2026-10-19T16:19:13.640695Z",
+  "last_verified_at": "2026-10-19T17:34:12.239831+00:00"
 }

@@ -79,7 +79,7 @@ impl FindingsBridge{
  pub fn poll(&mut self,view:&mut Investigation,state:&mut FindingsState){
   let scope=view.projection.as_ref().and_then(Scope::from_projection);
   if scope!=state.scope{state.scope=scope.clone();state.context=None;state.error=None;state.loading=false;}
-  if let Ok(mut slot)=self.latest.lock(){if let Some((key,result))=slot.take(){let denied=result.as_ref().is_err_and(|e|e=="rights_blocked");if state.accept(key,result)&&denied{view.projection=None;view.selected_id=None;view.error=Some("rights_blocked".into());state.scope=None;return;}}}
+  if let Ok(mut slot)=self.latest.lock(){if let Some((key,result))=slot.take(){let denied=result.as_ref().is_err_and(|e|e=="rights_blocked");if state.accept(key,result)&&denied{view.projection=None;view.previous_projection=None;view.selected_id=None;view.error=Some("rights_blocked".into());state.scope=None;return;}}}
   if let Some(scope)=scope{if self.last_scope.as_ref()!=Some(&scope)||self.last_request.elapsed()>=Duration::from_secs(2){
    self.last_scope=Some(scope.clone());self.last_request=Instant::now();match self.tx.try_send(scope){Ok(())=>state.loading=true,Err(_)=>state.error=Some("findings-queue-full".into())}
   }}

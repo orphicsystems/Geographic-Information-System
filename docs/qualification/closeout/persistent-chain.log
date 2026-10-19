@@ -1,0 +1,10 @@
+✔ Ledger-resolved paired imagery -> bounded NCP -> exact reopen and purpose revocation (4508.107008ms)
+✔ persistent native Ledger -> retained genuine source bytes -> NCP -> recorded readback survives restart (7117.59757ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7862.026014

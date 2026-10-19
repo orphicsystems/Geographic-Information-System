@@ -81,3 +81,25 @@ until all criteria have evidence; pause automatic continuation only when complet
 or when every remaining action requires a specific unavailable owner input. In the
 latter case identify the concrete input and affected criteria, not a generic request
 for permission. Notify the user of implemented progress or actionable blockers only.
+
+## Current product/search and imagery baseline extension
+
+Read docs/qualification/closeout/report.md before resuming. The tested extension
+adds atomic disposable retrieval publication/restart, guarded browser/native D1
+text-search clients, exact-ID/predecessor product comparisons, the camera/load
+transaction fix, and a separate Ledger/NCP absolute-difference imagery baseline.
+Do not repeat already passing scope without a change/failure. The baseline is not
+GeoAI or genuine imagery qualification; its maximum 4,096 pixels reserves the full
+sealed 1 MiB transport, not just raster bytes. Full T30/GeoAI remains unaccepted.
+
+The automatic task was observed disabled on recovery and explicitly resumed during
+this session. Consult its actual tool state rather than trusting older enabled notes.
+The current lease still prevents overlap until the private checkpoint is released.
+
+Continue independent engineering: finish source-pack rail/Seaway and procurement
+revision adapters, genuine qualified mapping/dossiers, full graph/charts/imagery and
+plugin workflows, D1 typed/domain/temporal/spatial/index/paging/packet execution and
+release/recovery/production/CI/packaging criteria. Source/model/label/hardware inputs
+block only their corresponding acceptance, not this remaining engineering. Preserve
+all existing rights/purpose/availability gates. Do not replace the selected trained
+GeoAI requirement or genuine dossiers with the separately named baseline/fixtures.

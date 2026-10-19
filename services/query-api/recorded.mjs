@@ -82,6 +82,12 @@ export function recordedReader(ledger,{projectionRefs,purpose}){
    deliveries.set(value,guard);return value;
   },
   async authorizeDelivery(value){const guard=deliveries.get(value);if(!guard)fail('rights-blocked','Delivery is not bound to an authorized read');await fence(guard);},
+  async analysisContext({product,projectionRef,cutoff}){
+   if(projectionRefs[product]!==projectionRef)fail('unavailable','Analysis does not match the pinned product projection');
+   const {document,guard}=await load(product,cutoff),native=await reopenRetained(ledger,document.occurrenceRef),result=native.result;
+   if(native.status!=='completed'||!result||result.execution_id!==document.nativeExecutionId||result.result_id!==document.nativeResultId||result.record_digest!==document.nativeRecordDigest)fail('unavailable','Retained analysis binding failed');
+   return deliver({schema:'wls.analysis-context.v1',product,projectionRef,cutoff,inputCutoff:document.inputCutoff,executionRef:document.occurrenceRef,resultRef:result.result_id,payload:result.data.nativeOutput,coverage:document.coverage,physicalAcceptance:'not-established'},guard);
+  },
   async query(params){
    for(const key of params.keys())if(!['product','cutoff','mode','limit','cursor','snapshot'].includes(key)||params.getAll(key).length!==1)fail('malformed','Unknown or duplicate parameter');
    const product=params.get('product')??'corridor',cutoff=params.get('cutoff');

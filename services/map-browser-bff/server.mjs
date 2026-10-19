@@ -21,8 +21,9 @@ async function body(req){
 async function boundedFile(path){
  const file=await open(path,'r');try{const stat=await file.stat();if(!stat.isFile()||stat.size>16384)throw Error('view-file-budget');const bytes=Buffer.alloc(16385);const {bytesRead}=await file.read(bytes,0,bytes.length,0);if(bytesRead>16384)throw Error('view-file-budget');return parseStrict(bytes.subarray(0,bytesRead).toString('utf8'));}finally{await file.close();}
 }
-export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clock=()=>Date.now(),initialCutoff='2026-10-18T17:00:00Z'}={}){
+export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clock=()=>Date.now(),initialCutoff='2026-10-18T17:00:00Z',retrievalPurpose=null}={}){
  if(!Number.isSafeInteger(sessionTtlMs)||sessionTtlMs<1||sessionTtlMs>900000)throw Error('session-ttl');
+ if(retrievalPurpose!==null&&(typeof retrievalPurpose!=='string'||!retrievalPurpose.trim()||retrievalPurpose.length>256))throw Error('retrieval-purpose');
  const bootstrap=token(),nativeCapability=token(),sessions=new Map();let bootUsed=false;
  let state={schema:'wls.map-view.v1',session:token(),generation:0,projectionId:'unloaded',cutoff:initialCutoff,selectedId:null,selectionOrigin:'restore',seen:[],staleSelection:false,camera:{longitude:-81,latitude:43,zoom:6},layers:[]};
  let domainIds=[],projection=null,annotations=new Map(),mutations=Promise.resolve();
@@ -64,8 +65,8 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    if(url.pathname==='/api/session'&&req.method==='POST'){
     if(req.headers.origin!==origin||bootUsed||!equal(req.headers['x-wls-bootstrap'],bootstrap)||sessions.size>=1)throw Error('bootstrap-refused');
     const input=await body(req);if(Object.keys(input).join(',')!=='client'||input.client!=='map-workbench')throw Error('client-refused');
-    bootUsed=true;const sessionToken=token();sessions.set(sessionToken,{expiresAt:clock()+sessionTtlMs,requests:0,mutations:0});
-    return send(200,{sessionToken,expiresAt:clock()+sessionTtlMs,capabilities:['view','draft-annotation','saved-view'],state});
+    bootUsed=true;const sessionToken=token();sessions.set(sessionToken,{expiresAt:clock()+sessionTtlMs,requests:0,mutations:0,retrievalRefs:new Set()});
+    return send(200,{sessionToken,expiresAt:clock()+sessionTtlMs,capabilities:['view','draft-annotation','saved-view',...(retrievalPurpose&&typeof reader.retrieval==='function'?['retrieval-read']:[])],state});
    }
    const native=['/native/event','/native/state'].includes(url.pathname);
    if(native){if(req.headers.origin||!equal(req.headers['x-wls-native'],nativeCapability))throw Error('native-capability-refused');}
@@ -84,6 +85,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     const data=await reader.query(url.searchParams);await reader.authorizeDelivery?.(data);
     if(requestedGeneration!==state.generation)throw Error('stale-query-generation');
     projection=data;domainIds=data.rows.map(r=>r.id);
+    for(const session of sessions.values())session.retrievalRefs.clear();
     state={...state,generation:state.generation+1,product:url.searchParams.get('product')??'corridor',lastEvent:{origin:'web',action:'projection-load',requestId:'projection:'+data.id},projectionId:data.id,cutoff:data.cutoff,staleSelection:state.selectedId!==null&&!domainIds.includes(state.selectedId)};
     return send(200,{projection,state});
    }
@@ -93,6 +95,34 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     const value=await reader.findingsContext({product:state.product,projectionRef:binding.admissionRef,cutoff:binding.cutoff});
     if(generation!==state.generation||projection!==binding)throw Error('stale-findings-generation');
     await reader.authorizeDelivery?.(value);if(Buffer.byteLength(JSON.stringify(value))>1048576)throw Error('findings-output-budget');return send(200,value);
+   }
+   if(req.method==='GET'&&url.pathname==='/api/analysis'&&!url.search){
+    if(!projection?.admissionRef||typeof reader.analysisContext!=='function')throw Error('analysis-unavailable');
+    const binding=projection,generation=state.generation;
+    const value=await reader.analysisContext({product:state.product,projectionRef:binding.admissionRef,cutoff:binding.cutoff});
+    if(generation!==state.generation||projection!==binding)throw Error('stale-analysis-generation');
+    await reader.authorizeDelivery?.(value);if(Buffer.byteLength(jsonWire(value))>1048576)throw Error('analysis-output-budget');return send(200,value);
+   }
+   if(req.method==='POST'&&url.pathname==='/api/retrieval'&&!url.search){
+    if(!retrievalPurpose||typeof reader.retrieval!=='function'||!projection?.admissionRef)throw Error('retrieval-unavailable');
+    const input=await body(req);
+    if(Object.keys(input).sort().join(',')!=='requestId,text'||typeof input.text!=='string'||!input.text.trim()||Buffer.byteLength(input.text)>4096||typeof input.requestId!=='string'||!/^web-read:[a-f0-9-]{36}$/.test(input.requestId))throw Error('retrieval-read-fields');
+    const generation=state.generation,binding=projection,session=sessions.get(req.headers['x-wls-session']);
+    const request={schema:'wls.retrieval-request.v1',contract_profile_ref:'wls:retrieval-cpu.v1',request_id:input.requestId,intent:{type:'text',text:input.text},entity_refs:[],relation_type_refs:[],temporal_scope:{mode:'system-available-as-of',system_cutoff:binding.cutoff},requested_scope:{product:state.product,purpose:retrievalPurpose,action:'internal-display'},snapshot_requirement:{type:'resolve'},data_mode:'admitted',output_kind:'structured_result',budget_profile_ref:'wls:interactive.v1',analytical_operation_refs:[],branch_policy_ref:'wls:baseline.v1'};
+    const abort=new AbortController();req.once('aborted',()=>abort.abort());res.once('close',()=>{if(!res.writableEnded)abort.abort();});
+    const value=await reader.retrieval(jsonWire(request),{signal:abort.signal});
+    if(generation!==state.generation||projection!==binding||session.expiresAt<=clock())throw Error('stale-retrieval-generation');
+    await reader.authorizeDelivery?.(value);
+    const refs=['candidate_manifest_ref','build_manifest_ref','evidence_paths_ref','exposure_manifest_ref'].map(k=>value[k]).filter(Boolean);
+    if(session.retrievalRefs.size+refs.length>128)throw Error('retrieval-reference-budget');for(const ref of refs)session.retrievalRefs.add(ref);
+    if(Buffer.byteLength(jsonWire(value))>1048576)throw Error('retrieval-output-budget');return send(200,value);
+   }
+   if(req.method==='GET'&&url.pathname==='/api/retrieval-artifact'&&[...url.searchParams.keys()].join(',')==='ref'){
+    const session=sessions.get(req.headers['x-wls-session']),ref=url.searchParams.get('ref');
+    if(!session.retrievalRefs.has(ref)||typeof reader.retrievalArtifact!=='function')throw Error('retrieval-artifact-unavailable');
+    const generation=state.generation,binding=projection,value=await reader.retrievalArtifact(ref);
+    if(generation!==state.generation||projection!==binding||session.expiresAt<=clock())throw Error('stale-retrieval-generation');await reader.authorizeDelivery?.(value);
+    if(Buffer.byteLength(jsonWire(value))>1048576)throw Error('retrieval-output-budget');return send(200,value);
    }
    if(req.method==='POST'&&['/api/event','/native/event'].includes(url.pathname)&&!url.search){
     const event=await body(req);

@@ -185,3 +185,32 @@ them alike. Reopening embeds the retained bytes unchanged in a bounded native
 verification request. Newly produced occurrences are checked to fit that request's
 size/depth envelope before admission. Old malformed or seal-mismatched artifacts
 refuse; their identities are never repaired or reissued automatically.
+
+## Retained retrieval and paired-image baseline
+
+When owner-authored reader bindings contain an explicit purpose, the recorded
+launcher binds disposable retrieval publication under `LEDGER_ROOT/retrieval-cache`.
+Files contain sensitive authorized derivatives; they are private, bounded and never
+an authority source. Restarted reads verify their request, content and current rights.
+An interrupted claim or missing result reports unavailable rather than reranking.
+Do not repair a publication by editing its files. Use a new explicit request identity
+for recomputation; existing unavailable requests keep their identity and disposition.
+
+For native text retrieval, launch with `WLS_RETRIEVAL_PURPOSE` equal to the qualified
+reader purpose. This is client configuration, not an entitlement grant: the source
+and reader independently enforce it. The browser purpose is host-bound. Neither
+interface accepts arbitrary operation names, executable paths, SQL, models or URLs.
+
+`node tools/analyze_imagery.mjs LEDGER_ROOT OWNER_REQUEST_JSON` accepts exactly
+`inputRef`, `product`, `cutoff`, `authority`, `conditions`. The input is a
+`wls:scientific-input` holding `wls.retained-imagery-request.v1`, operation
+`wls.imagery.absolute-difference.v1`, purpose, cutoff and before/after/model bindings.
+All three are independently retained `wls:scientific-artifact` records with scoped
+purpose/access qualifications. The baseline uses inline masks/configuration: their
+metadata IDs, preparation/mask/bundle refs name the corresponding retained artifact,
+and licenseReviewRef names its qualification. Prepared pixels carry a separate
+preparedDigest; source raster bytes and extraction/preparation need their own retained
+provenance before genuine-source acceptance. Original bytes are never rehashed through
+JSONB. Only explicit owner execution creates a new native NCP occurrence; retained
+reopening performs no computation. GeoAI remains disabled pending its qualified local
+image/model/label bundle. The baseline is not a trained GeoAI implementation.

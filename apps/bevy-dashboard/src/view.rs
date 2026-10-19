@@ -27,6 +27,7 @@ pub struct SavedView {
 #[derive(Resource, Default)]
 pub struct Investigation {
     pub projection: Option<Value>,
+    pub previous_projection: Option<Value>,
     pub selected_id: Option<String>,
     pub generation: u64,
     pub loading: bool,
@@ -46,12 +47,14 @@ impl Investigation {
                 let missing=self.selected_id.is_some()&&!rows.is_some_and(|r|r.iter().any(|x|x["id"].as_str()==self.selected_id.as_deref()));
                 self.selection_stale=same_product&&missing;
                 if !same_product||self.selected_id.is_none(){self.selected_id=rows.and_then(|r|r.first()).and_then(|r|r["id"].as_str()).map(str::to_owned);self.selection_stale=false;}
+                self.previous_projection=if same_product&&self.projection.as_ref().is_some_and(|old|old["dataMode"]==v["dataMode"]){self.projection.take()}else{None};
                 self.projection = Some(v);
                 self.error = None;
             }
             Err(e) => {
                 if e == "rights_blocked" {
                     self.projection = None;
+                    self.previous_projection=None;
                     self.selected_id = None;
                     self.selection_stale=false;
                 }
@@ -197,9 +200,25 @@ pub fn fetch(product: &str, cutoff: &str) -> Result<Value, String> {
     validate_projection(fetch_read(&format!("/v1/projection?product={product}&cutoff={cutoff}&limit=100"))?)
 }
 pub(crate) fn fetch_read(path:&str)->Result<Value,String>{
-    if path.len()>4096||path.contains(['\r','\n'])||!(path.starts_with("/v1/projection?")||path.starts_with("/v2/findings-context?")){return Err("invalid_read_route".into());}
+    if path.len()>4096||path.contains(['\r','\n'])||!(path.starts_with("/v1/projection?")||path.starts_with("/v2/findings-context?")||path.starts_with("/v1/retrieval-artifact?id=")){return Err("invalid_read_route".into());}
+    http_read(path,None,Duration::from_secs(2))
+}
+pub(crate) fn fetch_retrieval(payload:&Value)->Result<Value,String>{
+    crate::retrieval_wire::validate(payload).map_err(str::to_owned)?;
+    let body=serde_json::to_vec(payload).map_err(|_|"retrieval_request_json")?;
+    if body.len()>16384{return Err("retrieval_request_budget".into());}
+    let result=http_read("/v1/retrieval",Some(&body),Duration::from_secs(12))?;
+    crate::retrieval_wire::validate(&result).map_err(str::to_owned)?;
+    let candidate=if let Some(reference)=result["candidate_manifest_ref"].as_str(){
+        if reference.len()>256{return Err("retrieval_candidate_ref".into());}
+        let encoded=reference.bytes().map(|b|if b.is_ascii_alphanumeric()||b"-_.~".contains(&b){(b as char).to_string()}else{format!("%{b:02X}")}).collect::<String>();
+        let artifact=fetch_read(&format!("/v1/retrieval-artifact?id={encoded}"))?;
+        if artifact["schema"]!="wls.retrieval-artifact.v1"||artifact["id"]!=reference||artifact["content_digest"].as_str()!=Some(codec::digest(&artifact["value"])?.as_str()){return Err("retrieval_candidate_binding".into());}artifact
+    }else{Value::Null};
+    Ok(serde_json::json!({"schema":"wls.native-retrieval-view.v1","envelope":result,"candidateManifest":candidate}))
+}
+fn http_read(path:&str,body:Option<&[u8]>,timeout:Duration)->Result<Value,String>{
     let address = SocketAddr::from(([127, 0, 0, 1], 8173));
-    let timeout = Duration::from_secs(2);
     let deadline = std::time::Instant::now() + timeout;
     let mut stream = TcpStream::connect_timeout(&address, timeout)
         .map_err(|_| "disconnected_fixture_service")?;
@@ -209,12 +228,11 @@ pub(crate) fn fetch_read(path:&str)->Result<Value,String>{
     stream
         .set_write_timeout(Some(timeout))
         .map_err(|_| "write_timeout_setup")?;
-    let request = format!(
-        "GET {path} HTTP/1.0\r\nHost: 127.0.0.1:8173\r\nConnection: close\r\n\r\n"
-    );
+    let request=if let Some(b)=body{format!("POST {path} HTTP/1.0\r\nHost: 127.0.0.1:8173\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",b.len())}else{format!("GET {path} HTTP/1.0\r\nHost: 127.0.0.1:8173\r\nConnection: close\r\n\r\n")};
     stream
         .write_all(request.as_bytes())
         .map_err(|_| "fixture_write_failed")?;
+    if let Some(b)=body{stream.write_all(b).map_err(|_|"retrieval_write_failed")?;}
     let mut raw = Vec::new();
     let mut chunk = [0u8; 16384];
     loop {

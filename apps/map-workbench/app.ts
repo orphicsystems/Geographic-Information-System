@@ -5,15 +5,18 @@ import {TimeSliderControl} from 'maplibre-gl-time-slider';
 import './style.css';
 import {jsonWire} from '../../contracts/json-wire.ts';
 import {findingRows} from './findings.ts';
+import {renderInvestigation,compareProjections} from './investigation.ts';
 maplibregl.setWorkerUrl('/map-worker.js');
 const el=(id:string)=>document.getElementById(id)!;
 let sessionToken='',state:any,projection:any,previous:any,map:maplibregl.Map|undefined,swipe:SwipeControl|undefined,timeline:TimeSliderControl|undefined,requestGeneration=0,findingsContext:any=null,eventTail:Promise<unknown>=Promise.resolve(),applyingCamera=false;
 const status=(text:string)=>el('status').textContent=text;
-async function api(path:string,body?:unknown){
- const response=await fetch(path,{method:body?'POST':'GET',headers:{'x-wls-session':sessionToken,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:jsonWire(body)}:{}),signal:AbortSignal.timeout(4000)});
- const value=await response.json();if(value.code==='access-revoked'){projection=null;previous=null;renderRows();if(state)state={...state,selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');return value;
+async function api(path:string,body?:unknown,timeout=4000){
+ const response=await fetch(path,{method:body?'POST':'GET',headers:{'x-wls-session':sessionToken,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:jsonWire(body)}:{}),signal:AbortSignal.timeout(timeout)});
+ const value=await response.json();if(['access-revoked','session-expired-or-absent'].includes(value.code)){projection=null;previous=null;renderRows();if(state)state={...state,selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','analysis'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');return value;
 }
-function event(action:string,payload:unknown){const work=eventTail.then(async()=>{const response=await api('/api/event',{schema:'wls.map-event.v1',requestId:crypto.randomUUID(),session:state.session,generation:state.generation+1,capability:'view',origin:'web',action,payload});state=response.state;return state;});eventTail=work.catch(()=>{});return work;}
+function enqueue<T>(operation:()=>Promise<T>){const work=eventTail.then(operation);eventTail=work.catch(()=>{});return work;}
+async function eventNow(action:string,payload:unknown){const response=await api('/api/event',{schema:'wls.map-event.v1',requestId:crypto.randomUUID(),session:state.session,generation:state.generation+1,capability:'view',origin:'web',action,payload});state=response.state;return state;}
+function event(action:string,payload:unknown){return enqueue(()=>eventNow(action,payload));}
 function inspect(id:string|null){
  renderFindings(id);
  const row=projection?.rows.find((r:any)=>r.id===id);if(!row){for(const key of ['clocks','support','lineage'])el(key).replaceChildren();el('selection').textContent=state?.staleSelection?'Selected record is unavailable at this cutoff.':'Select a record.';return;}
@@ -40,6 +43,8 @@ async function loadFindings(generation:number){
 function syncCamera(){if(!map||!state?.camera)return;const c=state.camera;applyingCamera=true;try{map.jumpTo({center:[c.longitude,c.latitude],zoom:c.zoom});}finally{applyingCamera=false;}}
 async function select(id:string){try{await event('select',{domainId:id,projectionId:projection.id});inspect(id);}catch(e){status(String(e));}}
 function renderRows(){
+ renderInvestigation(el('product-context'),projection,id=>void select(id));
+ if(!projection)el('analysis').replaceChildren();
  const search=(el('search') as HTMLInputElement).value.toLowerCase();el('rows').replaceChildren();
  for(const row of projection?.rows??[]){if(!(row.summary+' '+row.id).toLowerCase().includes(search))continue;
   const tr=document.createElement('tr');tr.dataset.id=row.id;const title=document.createElement('td'),button=document.createElement('button');button.textContent=row.summary;button.onclick=()=>select(row.id);title.append(button);
@@ -56,14 +61,26 @@ async function load(){
  const generation=++requestGeneration;
  try{status('Loading requested revision; the previous view remains visible.');
   const product=(el('product') as HTMLSelectElement).value,cutoff=(el('cutoff') as HTMLInputElement).value;
-  await event('set-cutoff',{cutoff,mode:'system-available-as-of'});
+  await enqueue(async()=>{
+  await eventNow('set-cutoff',{cutoff,mode:'system-available-as-of'});
   const value=await api('/api/projection?'+new URLSearchParams({product,cutoff,limit:'100'}));if(generation!==requestGeneration)return;
   if(value.projection.nextCursor)throw Error('Projection exceeds this workbench page; use a narrower retained view.');
   previous=projection;projection=value.projection;state=value.state;findingsContext=null;
+  el('retrieval-result').replaceChildren();
   el('mode').textContent=projection.dataMode==='recorded'?'RECORDED · DOCUMENT ADMISSION · PARTIAL COVERAGE':'SYNTHETIC · NO CANONICAL ADMISSION';
   el('coverage').textContent=projection.coverage?.reason??'Synthetic fixture coverage; no operational completeness claim.';
   renderRows();inspect(state.selectedId);syncMap();void loadFindings(generation);status(projection.rows.length+' records · '+projection.cutoff);
+  void loadAnalysis(generation,projection);
+  });
  }catch(e){status('View unavailable · '+String(e)+' · previous revision retained.');}
+}
+async function loadAnalysis(generation:number,binding:any){
+ el('analysis').textContent='Retained analysis unavailable; reported source fields remain inspectable.';
+ if(!binding.admissionRef)return;
+ try{const value=await api('/api/analysis');if(generation!==requestGeneration||projection!==binding)return;
+  if(value.projectionRef!==binding.admissionRef||value.cutoff!==binding.cutoff)throw Error('Analysis scope mismatch');
+  el('analysis').textContent=JSON.stringify({executionRef:value.executionRef,resultRef:value.resultRef,inputCutoff:value.inputCutoff,coverage:value.coverage,analysis:value.payload,physicalAcceptance:value.physicalAcceptance},null,2);
+ }catch{if(generation===requestGeneration&&projection===binding)el('analysis').textContent='Pinned analysis unavailable at this cutoff or permission scope.';}
 }
 function startMap(){
  try{
@@ -73,22 +90,39 @@ function startMap(){
   map.on('load',()=>{
    for(const name of ['records','previous']){map!.addSource(name,{type:'geojson',data:features([])});map!.addLayer({id:name,type:'circle',source:name,paint:{'circle-radius':7,'circle-color':name==='records'?'#126b78':'#b36a2f','circle-opacity':.85}});}
    map!.addControl(new LayerControl({layers:['records','previous'],showStyleEditor:false,enableContextMenu:false,enableBackgroundPresets:false,enableDragAndDrop:false,collapsed:false}),'top-right');
-   timeline=new TimeSliderControl({startDate:'2026-10-18T01:00:00Z',endDate:'2026-10-18T17:00:00Z',initialDate:'2026-10-18T17:00:00Z',granularity:'hour',granularities:['hour'],autoPlay:false,sources:[]});
+   const end=new Date(state.cutoff),start=new Date(end.valueOf()-16*3600000);
+   timeline=new TimeSliderControl({startDate:start,endDate:end,initialDate:end,granularity:'hour',granularities:['hour'],autoPlay:false,sources:[],className:'wls-availability-timeline'});
+   timeline!.addSource=()=>{throw Error('Source discovery requires a qualified retained projection.');};
    timeline.on('change',(e:{state:{currentDate:Date}})=>{(el('cutoff') as HTMLInputElement).value=e.state.currentDate.toISOString().replace('.000Z','Z');void load();});map!.addControl(timeline);
    map!.on('click','records',e=>{const id=e.features?.[0]?.properties?.domainId;if(typeof id==='string')void select(id);});syncMap();
   });
  }catch(e){status('Map unavailable · structured results remain available.');}
 }
 el('refresh').onclick=()=>void load();el('search').oninput=renderRows;
+let readAttempt:{binding:string,text:string,id:string}|null=null;
+el('retrieve').onclick=async()=>{
+ const binding=projection,generation=requestGeneration,text=(el('evidence-query') as HTMLInputElement).value;
+ if(!binding?.admissionRef||!text.trim())return;
+ if(!readAttempt||readAttempt.binding!==binding.id||readAttempt.text!==text)readAttempt={binding:binding.id,text,id:'web-read:'+crypto.randomUUID()};
+ try{el('retrieval-result').textContent='Reading the pinned eligible scope…';const result=await api('/api/retrieval',{requestId:readAttempt.id,text},12000);
+  if(generation!==requestGeneration||projection!==binding)return;
+  let candidates:any=null;if(result.candidate_manifest_ref)candidates=await api('/api/retrieval-artifact?'+new URLSearchParams({ref:result.candidate_manifest_ref}));
+  if(generation!==requestGeneration||projection!==binding)return;
+  el('retrieval-result').textContent=JSON.stringify({query:text,cutoff:binding.cutoff,status:result.operation_status,answer:result.answer_disposition,coverage:result.coverage,semanticSnapshot:result.semantic_snapshot_ref,attempt:result.attempt_id,candidates:candidates?.value?.generation_candidates??[],limitations:result.limitations},null,2);
+ }catch{if(generation===requestGeneration&&projection===binding)el('retrieval-result').textContent='Pinned retrieval unavailable. No replacement scope or analytical execution was requested.';}
+};
 el('save').onclick=async()=>{try{await api('/api/saved-view',{projectionId:projection.id});status('Saved pinned investigation and selection.');}catch(e){status(String(e));}};
 el('restore').onclick=async()=>{try{const saved=await api('/api/saved-view');(el('cutoff') as HTMLInputElement).value=saved.state.cutoff;(el('product') as HTMLSelectElement).value=saved.state.product;await load();if(projection.id!==saved.state.projectionId)throw Error('Saved projection is unavailable; evidence references changed.');if(saved.state.selectedId)await select(saved.state.selectedId);if(saved.state.camera){await event('camera',saved.state.camera);syncCamera();}status('Restored pinned investigation.');}catch(e){status(String(e));}};
-el('compare').onclick=()=>{if(!previous){status('Load another revision before comparison.');return;}el('comparison').textContent=JSON.stringify({previousCutoff:previous.cutoff,currentCutoff:projection.cutoff,added:projection.rows.filter((r:any)=>!previous.rows.some((o:any)=>o.id===r.id)).map((r:any)=>r.id),removed:previous.rows.filter((r:any)=>!projection.rows.some((o:any)=>o.id===r.id)).map((r:any)=>r.id)},null,2);if(map){if(swipe){map.removeControl(swipe);swipe=undefined;}else{swipe=new SwipeControl({leftLayers:['previous'],rightLayers:['records'],showPanel:false,basemapLayerIds:['background']});map.addControl(swipe);}}};
+el('compare').onclick=()=>{if(!previous){status('Load another revision before comparison.');return;}try{el('comparison').textContent=JSON.stringify(compareProjections(previous,projection),null,2);if(map){if(swipe){map.removeControl(swipe);swipe=undefined;}else{swipe=new SwipeControl({leftLayers:['previous'],rightLayers:['records'],showPanel:false,basemapLayerIds:['background']});map.addControl(swipe);}}}catch(e){status(String(e));}};
 el('annotate').onclick=async()=>{try{if(!map)throw Error('Map center unavailable');const c=map.getCenter();const result=await api('/api/annotation',{id:'draft:'+crypto.randomUUID(),parentRevision:null,author:'local-session-user',reason:(el('reason') as HTMLInputElement).value,geometry:{type:'Point',coordinates:[c.lng,c.lat]},frame:'EPSG:4326/lon-lat',evidenceRefs:state.selectedId?[state.selectedId]:[],status:'draft'});status('Saved draft annotation '+result.id+' · no source evidence changed.');}catch(e){status(String(e));}};
 async function start(){
  try{const boot=new URLSearchParams(location.hash.slice(1)).get('bootstrap');history.replaceState(null,'',location.pathname);
   const response=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json','x-wls-bootstrap':boot??''},body:JSON.stringify({client:'map-workbench'})});
-  const session=await response.json();if(!response.ok)throw Error(session.code);sessionToken=session.sessionToken;state=session.state;(el('cutoff') as HTMLInputElement).value=state.cutoff;startMap();await load();
+  const session=await response.json();if(!response.ok)throw Error(session.code);sessionToken=session.sessionToken;state=session.state;
+  if(session.capabilities.includes('retrieval-read')){(el('evidence-query') as HTMLInputElement).disabled=false;(el('retrieve') as HTMLButtonElement).disabled=false;el('retrieval-state').textContent='Search uses this product’s pinned cutoff and owner-qualified purpose. Results retain source coverage limits.';}
+  (el('cutoff') as HTMLInputElement).value=state.cutoff;startMap();await load();
   setInterval(async()=>{try{const current=await api('/api/state');if(current.state.generation>state.generation){const changed=current.state.cutoff!==state.cutoff;state=current.state;syncCamera();inspect(state.selectedId);if(changed){(el('cutoff') as HTMLInputElement).value=state.cutoff;await load();}}await loadFindings(requestGeneration);}catch(e){status('Session disconnected or expired; reopen from the local launcher.');}},1500);
  }catch(e){status('Session unavailable · reopen from the local launcher. '+String(e));}
 }
 void start();
+window.addEventListener('pagehide',()=>{requestGeneration++;if(map){map.remove();map=undefined;}swipe=undefined;timeline=undefined;projection=null;previous=null;});

@@ -1,0 +1,13 @@
+✔ browser retrieval binds host purpose and pinned projection, limits artifact reads and rejects authority fields (64.235936ms)
+✔ persistent native Ledger -> retained genuine source bytes -> NCP -> recorded readback survives restart (6907.798543ms)
+✔ atomic retrieval publication survives restart without ranking and reattests delivery (61.237033ms)
+✔ interrupted, missing, corrupted or changed publications never silently rerank (77.010786ms)
+✔ cache preserves signed zero, refuses mutation, and claims once across writers (10.209994ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7482.586272

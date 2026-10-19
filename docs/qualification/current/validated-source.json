@@ -1,54 +1,121 @@
 {
   "schema": "wls.validated-source.v1",
-  "sourceRevision": "sha256:52d6f3cd9e5f2e331e772fd0625cde1d8c4b788ee87338785d515dfcba3c95fd",
-  "sourceFileCount": 437,
-  "cleanCheckoutPass": true,
-  "qualificationStages": 9,
-  "pythonTests": 251,
-  "nodeTests": 228,
-  "targetedRetrievalTests": 9,
-  "qualifiedSourceEvidence": "docs/qualification/current/offline-checks.json",
-  "scope": "Exact source-only CPU offline reconstruction and refreshed local runtime/persistent retrieval tests. No genuine product, imagery, browser, hardware, production authorization or full release qualification.",
-  "logs": [
-    {
-      "path": "docs/qualification/current/checks.json",
-      "sha256": "aa44809939a3ddd61acd52ae605dd4edf4f580b76d6326cfefebfe7e6269f057"
-    },
-    {
-      "path": "docs/qualification/current/offline-checks.json",
-      "sha256": "fd96466a840bf828ebcd8a1e6d212e7e4f1b57b4daf82f00f24800ffa423d956"
-    },
-    {
-      "path": "docs/qualification/current/offline-python.log",
-      "sha256": "54382788bcb47b70dc2f538f2f48220b39de6a46fc77309f201d65f5a9ae3fbc"
-    },
-    {
-      "path": "docs/qualification/current/offline-node.log",
-      "sha256": "1a3005f901360309ed55b98df1c6187be9f6b352413065be77776743099275fe"
-    },
-    {
-      "path": "docs/qualification/current/offline-rust.log",
-      "sha256": "ea936d6aea8fac0f0740c9f21d765fa2dd0d9ee91af75d9702eeb46bda191f16"
-    },
-    {
-      "path": "docs/qualification/current/offline-native-build.log",
-      "sha256": "658632356d3becae36d19b43fc147b50203959c9f2a14b009970de21a9cb12b0"
-    },
-    {
-      "path": "docs/qualification/current/retrieval-audit.log",
-      "sha256": "23a4d9fff675c827afdf444bd52b2c5e3280e027de96d783e624e98dfb6c72e2"
-    },
-    {
-      "path": "docs/qualification/current/post-reproduction-runtime.log",
-      "sha256": "0fa2ac1c592285250d53f512b7cefc8acb5d91e83dbf92fc6465554ce790e624"
-    },
-    {
-      "path": "docs/qualification/current/retrieval-kernel-build.json",
-      "sha256": "a1894f2bef0857e1798680ae1624f9625ac0c1fecdf2bff6e7e7d0364c36aba1"
-    },
-    {
-      "path": "docs/qualification/current/framemapper-build.json",
-      "sha256": "b254c6de48864d47e6b18b74b6ffbe646be22f10de326fca4da55fb5b91fd253"
-    }
-  ]
+  "revision": "sha256:f26025eddb639f78559492d32d426e2f025814c25f6d6573dbda5336daedac06",
+  "filesVerified": 450,
+  "freshChecks": {
+    "schema": "wls.local-qualification.v1",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "checks": [
+      {
+        "check": "framemapper-build",
+        "command": [
+          "node",
+          "tools/build_framemapper_runtime.mjs"
+        ],
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedSeconds": 0.3148558100001537
+      },
+      {
+        "check": "spatial-build",
+        "command": [
+          "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792431078914354793/.venv/bin/python",
+          "tools/build_spatial.py"
+        ],
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedSeconds": 0.215112954000233
+      },
+      {
+        "check": "retrieval-build",
+        "command": [
+          "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792431078914354793/.venv/bin/python",
+          "tools/build_retrieval.py"
+        ],
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedSeconds": 0.21497050800007855
+      },
+      {
+        "check": "map-build",
+        "command": [
+          "node",
+          "tools/build_map_workbench.mjs"
+        ],
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedSeconds": 0.2672131869999248
+      },
+      {
+        "check": "python",
+        "command": [
+          "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792431078914354793/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests"
+        ],
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedSeconds": 19.945411081999737
+      },
+      {
+        "check": "node",
+        "command": [
+          "npm",
+          "test"
+        ],
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedSeconds": 61.07266890699975
+      },
+      {
+        "check": "typecheck",
+        "command": [
+          "npm",
+          "run",
+          "typecheck"
+        ],
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedSeconds": 1.4259708220001812
+      },
+      {
+        "check": "rust",
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--workspace"
+        ],
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedSeconds": 2.678169821999745
+      },
+      {
+        "check": "native-build",
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--offline",
+          "-p",
+          "wls-dashboard",
+          "-p",
+          "wls-geospatial-worker"
+        ],
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedSeconds": 0.2147221600002922
+      }
+    ],
+    "scope": "CPU offline tests and build; no genuine-source, inference, hosted CI or physical GPU qualification"
+  },
+  "sourceOnlyReproduction": "pass",
+  "pythonTests": 264,
+  "nodeTests": 235,
+  "upstreamFilePins": 154,
+  "scope": "This Linux CPU source/input snapshot; full programme release remains NO-GO"
 }

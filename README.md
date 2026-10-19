@@ -47,3 +47,10 @@ work, custom C++ provider or Julia runtime is enabled. GeoAI activation fails cl
 without qualified local imagery, model/weights, masks and grouped evaluation labels.
 
 Measurement/time/scientific follow-up: [bounded implementation handover](docs/followup/handover.md), [F acceptance](docs/followup/acceptance.md), and [MapLibre reference/contract preparation](docs/map-workbench/status.md). The full T/F/M release remains NO-GO; retained synthetic views do not establish genuine-source or operational authority qualification.
+
+The current product/search extension adds atomic retained retrieval publications,
+read-only browser/native D1 text search, exact-support revision comparisons and a
+separately named non-learned CPU imagery baseline. The actual Chromium walkthrough
+is now exercised, in addition to native software rendering. [Closeout engineering
+and remaining acceptance](docs/qualification/closeout/report.md) distinguishes these
+checks from genuine products, trained GeoAI and complete D1/release qualification.

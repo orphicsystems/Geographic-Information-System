@@ -58,11 +58,12 @@ fn main() -> AppExit {
         .init_resource::<Controls>()
         .init_resource::<wls_dashboard::findings::FindingsState>()
         .init_resource::<wls_dashboard::findings::FindingsBridge>()
+        .init_resource::<wls_dashboard::retrieval_view::RetrievalView>()
         .init_resource::<Bridge>()
         .init_resource::<wls_dashboard::map_bridge::MapBridge>()
         .init_resource::<wls_dashboard::saved_views::SavedViews>()
         .add_systems(Startup, setup)
-        .add_systems(Update, (poll, poll_map, poll_saved, poll_findings, smoke, recorded_smoke))
+        .add_systems(Update, (poll, poll_map, poll_saved, poll_findings, poll_retrieval, smoke, recorded_smoke))
         .add_systems(EguiPrimaryContextPass, ui)
         .run()
 }
@@ -74,6 +75,7 @@ fn setup(mut commands: Commands, bridge: Res<Bridge>, mut state: ResMut<Investig
 fn poll(bridge: Res<Bridge>, mut state: ResMut<Investigation>) {
     bridge.poll(&mut state);
 }
+fn poll_retrieval(mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>,mut view:ResMut<Investigation>){retrieval.poll(&mut view);}
 fn poll_findings(mut bridge:ResMut<wls_dashboard::findings::FindingsBridge>,mut findings:ResMut<wls_dashboard::findings::FindingsState>,mut view:ResMut<Investigation>){bridge.poll(&mut view,&mut findings);}
 fn poll_saved(store:Res<wls_dashboard::saved_views::SavedViews>,bridge:Res<Bridge>,mut state:ResMut<Investigation>,mut controls:ResMut<Controls>){
     if let Some(response)=store.poll(){match response{
@@ -96,7 +98,7 @@ fn poll_map(
         });
     }
     if !link.enabled(){controls.map_status="disabled".into();return;}
-    let response=match link.poll(){Some(Ok(v))=>{controls.map_status="connected".into();v},Some(Err(e))=>{controls.map_status=e.clone();if e=="map_link_access_revoked"{state.projection=None;state.selected_id=None;state.error=Some("rights_blocked".into());}return},None=>return};
+    let response=match link.poll(){Some(Ok(v))=>{controls.map_status="connected".into();v},Some(Err(e))=>{controls.map_status=e.clone();if e=="map_link_access_revoked"{state.projection=None;state.previous_projection=None;state.selected_id=None;state.error=Some("rights_blocked".into());}return},None=>return};
     {
         let remote = &response["state"];
         let Some(incoming) = wls_dashboard::codec::safe_u64(&remote["generation"]) else { return; };
@@ -234,6 +236,7 @@ fn ui(
     mut controls: ResMut<Controls>,
     bridge: Res<Bridge>,
     findings:Res<wls_dashboard::findings::FindingsState>,
+    mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>,
     saved_store: Res<wls_dashboard::saved_views::SavedViews>,
 ) -> Result {
     let ctx = contexts.ctx_mut()?;
@@ -242,6 +245,17 @@ fn ui(
         if ui.button("Open saved investigation").clicked(){if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Load){state.error=Some(error);}}
         ui.small("Saved references reopen through the retained projection service; no analysis rerun.");ui.small(format!("Map link: {}",controls.map_status));
     });});
+    egui::TopBottomPanel::top("retained_retrieval").show(ctx,|ui|{
+        ui.collapsing("Search retained evidence / D1",|ui|{
+            let enabled=retrieval.enabled();
+            ui.small("This read uses the shown product/cutoff and an explicitly configured purpose. Coverage limits remain visible; no analytical operation runs.");
+            ui.horizontal(|ui|{ui.add_enabled(enabled,egui::TextEdit::singleline(&mut retrieval.query).char_limit(4096));if ui.add_enabled(enabled&&!retrieval.loading,egui::Button::new("Search pinned evidence")).clicked(){retrieval.start();}});
+            if !enabled{ui.label("Unavailable until an admitted view and owner-configured WLS_RETRIEVAL_PURPOSE are present.");}
+            if retrieval.loading{ui.label("Reading or refreshing current permission…");}
+            if let Some(error)=&retrieval.error{ui.label(format!("Unavailable: {error}"));}
+            if let Some(result)=&retrieval.result{egui::ScrollArea::vertical().id_salt("retrieval-detail").max_height(200.0).show(ui,|ui|{ui.monospace(serde_json::to_string_pretty(result).unwrap_or_default());});}
+        });
+    });
     draw(ctx, &mut state, &mut controls, &bridge,&findings);
     Ok(())
 }
@@ -348,6 +362,28 @@ fn draw(
                 if controls.inspector_findings{if let Some(p)=&projection{findings.draw(ui,p,row);}return;}
                 ui.strong(text(row,"title"));ui.label(format!("{}  /  {}",text(row,"id"),text(row,"status")));
                 ui.separator();ui.label(text(row,"summary"));
+                ui.collapsing("Reported product fields / exact values",|ui|{
+                    let product=projection.as_ref().and_then(|p|p["parameters"][0]["value"].as_str()).unwrap_or("");
+                    egui::Grid::new("reported-product-fields").striped(true).show(ui,|ui|{
+                        for key in wls_dashboard::product_details::fields(product){ui.label(*key);ui.label(wls_dashboard::product_details::reported(row,key));ui.end_row();}
+                    });
+                    ui.small("Missing fields remain unknown. These reported relationships are not supplier or route qualification.");
+                });
+                ui.collapsing("Compare two pinned revisions / original support",|ui|{
+                    if let Some(old)=&state.previous_projection{
+                        ui.label(format!("Previous {} / {}",text(old,"id"),text(old,"cutoff")));
+                        if let Some(current)=&projection{ui.label(format!("Current {} / {}",text(current,"id"),text(current,"cutoff")));}
+                        if let Some(prior)=wls_dashboard::product_details::predecessor(old,row){
+                            let product=projection.as_ref().and_then(|p|p["parameters"][0]["value"].as_str()).unwrap_or("");
+                            egui::Grid::new("revision-comparison").striped(true).show(ui,|ui|{
+                                ui.strong("Field");ui.strong("Previous");ui.strong("Current");ui.end_row();
+                                for key in wls_dashboard::product_details::fields(product){if prior[key]!=row[key]{ui.label(*key);ui.label(wls_dashboard::product_details::reported(prior,key));ui.label(wls_dashboard::product_details::reported(row,key));ui.end_row();}}
+                            });
+                            ui.label("Previous exact support");if let Some(s)=prior["assertion"]["support"].as_array(){for anchor in s{ui.small(text(anchor,"artifactRef"));ui.label(text(anchor,"exactText"));}}
+                            ui.label("Current exact support remains below. A visual comparison does not establish scientific comparability.");
+                        }else{ui.label("No exact ID or explicit predecessor link. No identity match is inferred from equal names.");}
+                    }else{ui.label("Load a second revision of this product to compare. Each view retains its own cutoff and source mode.");}
+                });
                 if let Some(p)=&projection{ui.label(format!("Receipt age at shown cutoff: {}",wls_dashboard::results::receipt_age_label(row,text(p,"cutoff"))));ui.small("Age uses the received clock, not publisher age, freshness or source truth.");}
                 ui.add_space(8.0);ui.strong("Independent clock fields");
                 egui::Grid::new("clocks").striped(true).show(ui,|ui|{for key in ["event","publication","received","usable","effectiveStart","effectiveEnd","correctionLearned","trustedTimestamp"]{ui.label(key);ui.label(row["assertion"]["clocks"][key]["value"].as_str().unwrap_or("unknown"));ui.end_row();}});

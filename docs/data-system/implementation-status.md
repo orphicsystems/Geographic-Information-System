@@ -52,3 +52,23 @@ durable retrieval result/index publication, full evidence-packet/token budgeting
 contradiction/source independence treatment, embeddings/model permissions, genuine
 120-question adjudication and benefit benchmark, and large-graph resource review.
 No other graph database, alternate execution journal or public endpoint was added.
+
+## Product/search continuation (supersedes the in-memory-cache limit above)
+
+`services/query-api/retrieval-cache.mjs` now publishes disposable, immutable request
+claims and bounded results atomically. Missing/interrupted results cannot implicitly
+rerun ranking. Restart re-resolves the frozen Ledger closure under current rights,
+compares its content identity, reopens artifacts and refreshes the access attestation.
+Publication hashes preserve signed zero. The cache is not canonical storage, a
+permission source, or an NCP occurrence journal. Cross-process claims are exclusive;
+corruption/unknown files refuse. Cache reset requires an explicit operator action
+and new request identities; it is never an automatic repair.
+
+Browser and native text read clients now use the same existing D1 subset. The
+browser purpose comes from host configuration, artifact references are session/view
+bound, and a view change removes those delivery capabilities. Native requests use
+explicit `WLS_RETRIEVAL_PURPOSE` and reattest successful deliveries using the same
+request identity without reranking. Both preserve partial source coverage. They do
+not activate typed AST, domain relations, semantic models, spectral retrieval,
+analytical execution, paging or index publication. The 120-question adjudicated
+benchmark remains unperformed. See `../qualification/closeout/report.md`.

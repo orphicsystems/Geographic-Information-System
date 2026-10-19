@@ -10,3 +10,7 @@ pub mod scientific;
 
 pub mod findings;
 pub mod results;
+pub mod product_details;
+#[path="../../../services/retrieval-engine/src/wire.rs"]
+pub mod retrieval_wire;
+pub mod retrieval_view;
