@@ -6,14 +6,14 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": "codex-ab55aa0861cc-closeout",
-  "lease_until": "2026-10-19T19:04:48.609Z",
+  "active_run": null,
+  "lease_until": null,
   "release_decision": "no-go",
   "next_step": "Continue remaining source-pack rail/Seaway/procurement revision engineering; qualified genuine dossiers/geometry; full graph/charts/imagery/plugin workflows; D1 typed/domain/temporal/spatial/index/paging/packet work and production/release acceptance. The tested CPU difference baseline does not replace trained GeoAI.",
   "evidence": "docs/qualification/closeout/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Hourly; America/Toronto; resumed and observed enabled",
-  "last_implementation_checkpoint": "b72dd8c0ce4c622180bab6559442f6b4c1ecdc5b",
+  "last_implementation_checkpoint": "79ab1d62eff4d07494bec036add29bf9d65dd34d",
   "last_verification": {
     "stages_passed": 9,
     "python_tests": 264,
@@ -26,6 +26,6 @@
     "whole_order_accepted": false
   },
   "source_revision": "sha256:f26025eddb639f78559492d32d426e2f025814c25f6d6573dbda5336daedac06",
-  "last_checkpoint_at": "2026-10-19T16:19:13.640695Z",
+  "last_checkpoint_at": "2026-10-19T17:36:15.445Z",
   "last_verified_at": "2026-10-19T17:34:12.239831+00:00"
 }
