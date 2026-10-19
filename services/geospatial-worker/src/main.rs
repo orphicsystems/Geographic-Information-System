@@ -3,6 +3,9 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::io::{self, Read};
 mod raster;
+mod intersection;
+#[allow(dead_code)]
+#[path="../../../apps/bevy-dashboard/src/codec.rs"]mod codec;
 pub use raster::DataError;
 pub type Result<T,E=DataError> = std::result::Result<T,E>;
 const LIMIT: usize = 1_048_576;
@@ -44,7 +47,7 @@ fn inside(p: Coord, b: [f64; 4]) -> bool {
 }
 fn run(r: &Value) -> Result<Value, String> {
     let obj = r.as_object().ok_or("request-object")?;
-    if obj.keys().any(|k| {
+    if obj.len()!=5||obj.keys().any(|k| {
         !["operation", "crs", "verticalDatum", "payload", "inputRef"].contains(&k.as_str())
     }) {
         return Err("unknown-request-field".into());
@@ -101,6 +104,8 @@ fn run(r: &Value) -> Result<Value, String> {
             json!({"sourceFeatureCount":features.len(),"returnedFeatureCount":rows.len(),"features":rows,
                 "format":"GeoJSON Point subset","boundedBeforeParseBytes":LIMIT})
         }
+        "wls.geo.route-region-intersection.v1" => intersection::run(p,false)?,
+        "wls.geo.region-intersection.v1" => intersection::run(p,true)?,
         "wls.geo.read-raster-window.v1" => raster::read_window(p)?,
         _ => return Err("operation-not-registered".into()),
     };
@@ -126,6 +131,7 @@ fn main() {
             if raw.len() > LIMIT {
                 return Err("input-byte-limit".into());
             }
+            codec::parse(std::str::from_utf8(&raw).map_err(|_|"invalid-utf8")?)?;
             let r: Value = serde_json::from_slice(&raw).map_err(|_| "invalid-json".to_string())?;
             run(&r)
         });

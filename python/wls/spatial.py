@@ -4,7 +4,7 @@ from .codec import native_loads
 from .runtime import ROOT
 from .workers import Worker,WorkerHost,Limits
 
-OPERATIONS=('wls.geo.inspect-source.v1','wls.geo.read-features.v1','wls.geo.distance.v1','wls.geo.read-raster-window.v1')
+OPERATIONS=('wls.geo.inspect-source.v1','wls.geo.read-features.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1','wls.geo.read-raster-window.v1')
 def invoke(operation,payload):
     if operation not in OPERATIONS:raise ValueError('spatial-operation-unregistered')
     if set(payload)!={'crs','verticalDatum','inputRef','payload'}:raise ValueError('spatial-payload-fields')

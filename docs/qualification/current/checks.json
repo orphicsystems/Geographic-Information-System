@@ -11,7 +11,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.4223599310062127
+      "elapsedSeconds": 0.6186681469989708
     },
     {
       "check": "retrieval-build",
@@ -21,7 +21,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 2.397189281997271
+      "elapsedSeconds": 0.47099545699893497
     },
     {
       "check": "map-build",
@@ -31,7 +31,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.5703359320032177
+      "elapsedSeconds": 0.5678529049910139
     },
     {
       "check": "python",
@@ -44,7 +44,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 26.94866806200298
+      "elapsedSeconds": 23.840951201011194
     },
     {
       "check": "node",
@@ -54,7 +54,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 31.079338626004755
+      "elapsedSeconds": 76.30981277300452
     },
     {
       "check": "typecheck",
@@ -65,7 +65,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 3.672585626001819
+      "elapsedSeconds": 5.921262548989034
     },
     {
       "check": "rust",
@@ -78,7 +78,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 12.74250735300302
+      "elapsedSeconds": 10.947361810001894
     },
     {
       "check": "native-build",
@@ -94,7 +94,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.4705252909916453
+      "elapsedSeconds": 0.46873361901089083
     }
   ],
   "scope": "CPU offline tests and build; no genuine-source, inference, hosted CI or physical GPU qualification"

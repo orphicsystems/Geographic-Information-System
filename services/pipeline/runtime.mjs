@@ -8,8 +8,20 @@ import {sha,documentRequest} from '../../adapters/persistent-ledger.mjs';
 import {parseTime} from '../query-api/query.mjs';
 const root=resolve(import.meta.dirname,'../..');
 const now=()=>new Date().toISOString();
-export function pipelineCall(request,{signal,timeoutMs=20000}={}){
- const raw=Buffer.from(JSON.stringify(request));if(raw.length>1048576)throw Error('PIPELINE_INPUT_LIMIT');
+const nativeWires=new WeakMap();
+function nativeReopenWire(bytes){
+ const wire=Buffer.concat([Buffer.from('{"action":"reopen-retained","occurrence":'),bytes,Buffer.from('}')]);
+ parseStrict(wire.toString('utf8'));return wire;
+}
+export function pipelineBytes(value){const wire=nativeWires.get(value);if(!wire)throw Error('NATIVE_PIPELINE_BYTES_UNAVAILABLE');return Buffer.from(wire);}
+export function pipelineCall(request,{signal,timeoutMs=20000,retainedOccurrence=null}={}){
+ let raw;
+ if(retainedOccurrence!==null){
+  if(request.action!=='reopen-retained'||Object.keys(request).join(',')!=='action'||!Buffer.isBuffer(retainedOccurrence))throw Error('RETAINED_REOPEN_ENVELOPE');
+  parseStrict(retainedOccurrence.toString('utf8'));
+  raw=nativeReopenWire(retainedOccurrence);
+ }else raw=Buffer.from(JSON.stringify(request));
+ if(raw.length>1048576)throw Error('PIPELINE_INPUT_LIMIT');
  if(!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>60000)throw Error('PIPELINE_TIME_LIMIT');
  return new Promise((resolve,reject)=>{
   const child=spawn(root+'/.venv/bin/python',['-m','wls.pipeline_worker'],{cwd:root,env:{PATH:process.env.PATH,PYTHONPATH:root+'/python',PYTHONHASHSEED:'0'},stdio:['pipe','pipe','pipe'],detached:true});
@@ -32,7 +44,7 @@ export function pipelineCall(request,{signal,timeoutMs=20000}={}){
   child.on('error',()=>{failure='PIPELINE_START_FAILED';});
   child.on('close',code=>{clearTimeout(timer);clearTimeout(grace);signal?.removeEventListener('abort',abort);
    if(failure||code!==0)return reject(Error(failure??(requestedStop?requestedStop+'_UNSEALED':'PIPELINE_FAILED')));
-   try{resolve(parseStrict(Buffer.concat(output).toString('utf8')));}catch{reject(Error('PIPELINE_INVALID_OUTPUT'));}
+   try{const wire=Buffer.concat(output),value=parseStrict(wire.toString('utf8'));if(request.action==='analyze')nativeReopenWire(wire);if(value&&typeof value==='object')nativeWires.set(value,wire);resolve(value);}catch{reject(Error('PIPELINE_INVALID_OUTPUT'));}
   });
   child.stdin.on('error',()=>{});child.stdin.end(raw);
  });
@@ -88,7 +100,11 @@ export async function resolveSourceRows(ledger,inputRefs,{cutoff,product,qualifi
  }
  if(rows.length>100)throw Error('SOURCE_ROW_LIMIT');return rows;
 }
+export function requireExecutionAuthor(authority,conditions){
+ if(typeof authority!=='string'||!authority.trim()||authority.length>256||authority.startsWith('notationsos.')||authority.startsWith('wls.')||!Array.isArray(conditions)||!conditions.length||conditions.length>32||conditions.some(c=>typeof c!=='string'||!c.trim()||c.length>4096))throw Error('EXPLICIT_EXECUTION_AUTHOR_SCOPE_REQUIRED');
+}
 export async function analyzeRetained(ledger,{inputRefs,product,operation,parameters,cutoff,authority,conditions,signal}){
+ requireExecutionAuthor(authority,conditions);
  const operations={materials:'wls.material-exposure.v1',corridor:'wls.corridor-evidence.v1',procurement:'wls.procurement-revisions.v1'};
  if(operations[product]!==operation||Object.hasOwn(parameters,'records')||Object.hasOwn(parameters,'cutoff'))throw Error('DOMAIN_OPERATION_SCOPE');
  const records=await resolveSourceRows(ledger,inputRefs,{cutoff,product});
@@ -96,7 +112,7 @@ export async function analyzeRetained(ledger,{inputRefs,product,operation,parame
  // Retain native sealed occurrence/refusal before interpreting completion.
  // Its publication clock is this document's packaging clock, not a fabricated
  // publisher clock on the external source observations.
- const at=now(),bytes=Buffer.from(JSON.stringify(occurrence)),id='wls:ncp:'+occurrence.execution.execution_id;
+ const at=now(),bytes=pipelineBytes(occurrence),id='wls:ncp:'+occurrence.execution.execution_id;
  const saved=await retainDocument(ledger,{id,kind:'wls:ncp-occurrence',bytes,metadata:{inputRefs,cutoff,product,operation,nativeExecutionId:occurrence.execution.execution_id,nativeResultId:occurrence.result?.result_id??null},
   publishedAt:at,capturedAt:at,availableAt:at,authority,rightsDecision:'PERMITTED',conditions});
  return {...saved,status:occurrence.execution.status,disposition:occurrence.disposition??occurrence.execution.status,occurrence};
@@ -105,7 +121,6 @@ export async function reopenRetained(ledger,id){
  const retained=await ledger.read(id);
  if(retained.row.predicate!=='wls:ncp-occurrence')throw Error('NOT_NCP_OCCURRENCE');
  const occurrence=parseStrict(retained.bytes.toString('utf8'));
- if(!occurrence.result){await pipelineCall({action:'reopen',execution:occurrence.execution,result:null});return {status:occurrence.execution.status,execution:occurrence.execution,result:null};}
- const result=await pipelineCall({action:'reopen',execution:occurrence.execution,result:occurrence.result});
+ const result=await pipelineCall({action:'reopen-retained'},{retainedOccurrence:retained.bytes});
  return {status:occurrence.execution.status,execution:occurrence.execution,result};
 }

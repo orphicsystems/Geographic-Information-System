@@ -67,3 +67,58 @@ def reopen_view(saved):
     if saved.get('schema')!='wls.saved-investigation.v1' or saved.get('viewDigest')!=digest({k:v for k,v in saved.items() if k!='viewDigest'}):
         raise ValueError('saved-investigation-integrity')
     return deepcopy(saved)
+
+
+def verify_recorded_packet(packet):
+    """Independent offline read: validates bytes/closure, never imports an engine."""
+    if packet.get('schema') != 'wls.recorded-evidence-packet.v1':
+        raise ValueError('recorded-packet-schema')
+    if packet.get('packetDigest') != digest({k:v for k,v in packet.items() if k!='packetDigest'}):
+        raise ValueError('packet-integrity')
+    if packet.get('externalDelivery') is not False or packet.get('physicalTruthAttested') is not False:
+        raise ValueError('packet-authority-contract')
+    entries=packet['manifest']
+    if not isinstance(entries,list) or not 1<=len(entries)<=128:
+        raise ValueError('packet-manifest-limit')
+    ids=set();included=set()
+    for e in entries:
+        if not isinstance(e['id'],str) or e['id'] in ids or type(e['included']) is not bool:
+            raise ValueError('packet-membership')
+        ids.add(e['id'])
+        n=e['sizeBytes']
+        if isinstance(n,bool) or not isinstance(n,(int,float)) or int(n)!=n or not 0<=n<=1048576:
+            raise ValueError('artifact-size')
+        if e['included']:
+            text=packet['artifactsHex'][e['id']]
+            if not isinstance(text,str) or len(text)%2 or any(c not in '0123456789abcdef' for c in text):
+                raise ValueError('artifact-encoding')
+            raw=bytes.fromhex(text)
+            if len(raw)!=n or 'sha256:'+hashlib.sha256(raw).hexdigest()!=e['digest']:
+                raise ValueError('artifact-integrity')
+            included.add(e['id'])
+        elif e['id'] in packet['artifactsHex']:
+            raise ValueError('excluded-artifact-present')
+    if set(packet['artifactsHex'])!=included or not packet['targetRefs'] or not set(packet['targetRefs'])<=ids:
+        raise ValueError('artifact-membership')
+    lineage=packet['lineage'];records={r['id']:r for r in lineage['records']}
+    if len(records)!=len(lineage['records']) or set(records)!=ids:
+        raise ValueError('lineage-membership')
+    graph={i:[] for i in ids}
+    for edge in lineage['edges']:
+        if edge['from'] not in ids or edge['to'] not in ids:
+            raise ValueError('lineage-edge-membership')
+        graph[edge['from']].append(edge['to'])
+    for e in entries:
+        if records[e['id']]['digest']!=e['digest']:
+            raise ValueError('lineage-digest-binding')
+    seen=set();visiting=set()
+    def visit(i):
+        if i in visiting:raise ValueError('lineage-cycle')
+        if i in seen:return
+        visiting.add(i)
+        for ref in graph[i]:visit(ref)
+        visiting.remove(i);seen.add(i)
+    for i in graph:visit(i)
+    return {'integrity':'pass','sourceTruth':'not-established','publisherAttestation':'not-established',
+            'execution':'not-performed','externalDelivery':False,
+            'includedArtifacts':len(included),'referenceOnlyArtifacts':len(ids)-len(included)}

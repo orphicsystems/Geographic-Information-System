@@ -1,9 +1,9 @@
 # WLS contract profile 1.0.0
 
-The eleven JSON Schema 2020-12 files are the initial record/envelope contracts.
+The initial JSON Schema 2020-12 files define the original record/envelope contracts.
 Python validates schemas and cross-field identities and clocks. The synthetic
-query service and Rust client implement a bounded subset, explicitly refusing
-genuine/admitted payloads until authority integration is qualified. A schema pass
+query service and Rust client originally implemented a bounded synthetic subset.
+The separate recorded v2 integration below now reads native documented admissions. A schema pass
 does not verify any source, rights grant or admission reference.
 
 UTF-8 JSON inputs reject duplicate keys at every depth, unpaired surrogates,
@@ -72,3 +72,54 @@ The pure historical projection now enforces transitive dependency availability
 and pins only eligible records at a cutoff. Appending future data cannot change
 a prior projection identity. This is tested separately from the current synthetic
 HTTP reader; it is not a claim that a genuine Ledger query service is connected.
+
+## Native recorded integration profiles
+
+The initial v1 fixture profile above remains supported. Separately negotiated
+recorded projection v2 requires native documented admissions; it does not establish
+physical truth. Shared D1 request/result and manifest profiles are specified under
+`contracts/retrieval/` and `docs/data-system/design-inputs/`.
+
+Review documents are exact-field `wls.review-decision.v1` or classification-only
+`wls.review-decision.v2`. The latter retains a namespaced source edition/code,
+multiple namespaced target editions/codes with individual quantity bases, and
+`not-suppressed`, `suppressed` or `unknown` suppression. There is no inferred
+allocation/share. Supersession references must precede the declared input cutoff;
+effective intervals remain distinct from availability/admission. Document kind,
+author, clocks and dependency metadata bind typed review readback.
+
+`wls.retained-frame-projection.v1` is a headless candidate/read projection over
+admitted normalized rows, review resolutions and an optional exact NCP occurrence.
+Provider identifiers survive reviewed grouping. Conflicting reviews or provider
+values are not selected by order; an accepted identity map is not a capability or
+quantity decision. The unchanged upstream industrial quality validator remains a
+separate limited rule migration, not the complete upstream economy engine.
+
+`wls.retained-verification.v1` has a separate content-addressed verification ID,
+all seven scoped dimensions, explicit evidence references and bounded native
+lineage. Automatically passed integrity/availability findings explicitly exclude
+publisher identity, trusted timestamp and truth claims. Manual findings must name
+the actual admitting author as verifier. Reviewed dependency groups count declared
+underlying sources only; independent corroboration remains unestablished.
+
+`wls.recorded-evidence-packet.v1` is distinct from the synthetic packet v1 profile.
+It holds at most 128 native records and 1 MiB wire bytes, a WLS outer digest, exact
+native artifact digests/hex where qualified, reference-only exclusion dispositions,
+corrections, findings and original native execution/result IDs. Export permissions
+propagate through all declared source dependencies. An explicit authored
+qualification separately scopes references and byte inclusion. Reopening compares
+native membership/digests/access bindings and current permissions without analysis.
+Python offline verification cannot grant current rights or authenticate a publisher.
+No route sends a packet externally.
+
+Native NCP JSON is retained byte for byte, including integral floating point
+representations, Unicode and original native seals. The WLS numeric codec is a
+separate scope. A newly produced occurrence must fit the native reopen request's
+size/depth envelope before admission; parsing and serializing native numbers again
+is not an admissible way to repair a native seal.
+
+`wls.retained-geometry-input.v1` and `wls:lonlat-linear-e7.v1` define the bounded
+intersection profile documented in `docs/operations.md`. Geographic degrees,
+longitude/latitude axis order, E7 lattice, inclusive boundaries and a selected
+longitude branch are mandatory. Unsupported datum transformations, polar or invalid
+geometry, oversized extents and unit ambiguity produce explicit refusals.

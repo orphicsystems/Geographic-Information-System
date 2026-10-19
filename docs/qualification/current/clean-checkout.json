@@ -1,20 +1,20 @@
 {
   "schema": "wls.clean-checkout-check.v1",
-  "sourceRevision": "sha256:2547bd1fb1b4960f08c61263136c72764238148afda6e4c218f3169409c31022",
+  "sourceRevision": "sha256:5c333f790bf8ea212e93ca6ac601c95860ee612e7a61b0d2aefa70579b709bf9",
   "checks": [
     {
       "command": [
         "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/.venv/bin/python",
         "-m",
         "venv",
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792414272818606324/.venv"
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792417348253182725/.venv"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 8.771894737001276
+      "elapsedSeconds": 3.076256187996478
     },
     {
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792414272818606324/.venv/bin/python",
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792417348253182725/.venv/bin/python",
         "-m",
         "pip",
         "install",
@@ -26,7 +26,7 @@
         "requirements.hashed.lock"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 38.55170476299827
+      "elapsedSeconds": 13.187622184996144
     },
     {
       "command": [
@@ -36,23 +36,23 @@
         "--ignore-scripts"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 10.766899092006497
+      "elapsedSeconds": 8.86875334600336
     },
     {
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792414272818606324/.venv/bin/python",
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792417348253182725/.venv/bin/python",
         "tools/check_runtime_pins.py"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 0.11633499299932737
+      "elapsedSeconds": 0.06551164299889933
     },
     {
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792414272818606324/.venv/bin/python",
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792417348253182725/.venv/bin/python",
         "tools/qualify.py"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 86.35253505600849
+      "elapsedSeconds": 81.06896540299931
     }
   ],
   "passed": true,
@@ -61,10 +61,5 @@
     "npm package cache",
     "Cargo source/build cache"
   ],
-  "scope": "Source-only offline checkout on this Linux host; not a portable package or hosted runner qualification.",
-  "sourceRevisionNote": "Receipt corrected to the manifest in the copied checkout. Subsequent edits affect only task evidence generation and the clean-checkout receipt source-path correction; runtime and dependencies are unchanged.",
-  "postSnapshotReportOnlyPaths": [
-    "tools/update_task_evidence.py",
-    "tools/clean_checkout_check.py"
-  ]
+  "scope": "Source-only offline checkout on this Linux host; not a portable package or hosted runner qualification."
 }

@@ -7,23 +7,32 @@ the existing private repository ID 1424870323, not a replacement app. Read curre
 headers describing earlier lack of authorization are historical; the current user
 has authorized implementation. Preserve source/admission/execution/verification IDs.
 
-The latest checkpoint adds OS-lock crash recovery, acquisition attempt/page audit,
-cooperative native NCP cancellation and seal-checked refusal reopening; current
-rights fences across cached reads/artifacts; ECCC weather, Ontario documentation
-and StatCan series normalization; a built Petgraph CPU kernel, frozen Unicode,
-D1 schemas/conformance and an optional local lexical retrieval read profile.
+The latest checkpoint connects strict native reviewed maps, Ledger-backed
+FrameMapper candidate projections, seven-dimension verification and retained recorded
+packets with independent offline verification and pinned rights-aware HTTP/MCP reads.
+Two local E7 intersection operations and a canonical geometry execution path join
+Ledger → native NCP → verification → packet. Fourteen operations are registered.
+Native NCP occurrence JSON now uses pipelineBytes() for exact retention and raw-byte
+reopening: JavaScript must not reserialize native integral floats or reissue seals.
+The earlier crash recovery, DAF/NCP cancellation, source normalization and bounded
+D1 lexical read integration remain present. All work is technical CPU qualification;
+genuine source/product and full release acceptance remain unfinished.
 
 Proceed through the remaining base order and dependencies. Independently buildable
 engineering must continue while source/model/rights inputs remain blocked. Next:
 
-1. Finish T14–T18 authority-integrated decisions, FrameMapper rule migration,
-   independent findings and canonical packet composition, including all current
-   rights/reopen guards. Existing fixture passes are not entire-task acceptance.
+1. Finish the remaining T14–T18 genuine entity/facility/route/ownership workflows,
+   selected upstream FrameMapper economy/industrial rule migration and independent
+   verifier/UI inspection. The native packet/reopen path now exists; extend all
+   required dependency families and production roles without treating technical
+   fixture reviewer/rights declarations as real qualification.
 2. Complete remaining T19–T24 source adapters and genuine dossiers. CanadaBuys is
    still unavailable; Ontario 511 needs the authorized owner key. StatCan unit,
    edition and partner scopes remain unqualified. Preserve failed source coverage.
-3. Complete T26 route/polygon intersections and T27 product geometry; maintain
-   unsupported vertical/grid transforms. T28–T31 still require licensed image pairs,
+3. T26 has bounded route/region and region/region E7 linear intersections and
+   canonical execution; finish genuine qualified product geometry, complete frame/
+   tolerance matrix and T27 native spatial products. Preserve explicit local model,
+   units, wrap, polar/extent refusals and unsupported vertical/grid transforms. T28–T31 still require licensed image pairs,
    pinned offline models and independently grouped labels; do not invent them.
 4. Complete linked native graph/charts/product comparisons, full MapLibre lifecycle
    and browser/accessibility qualification, including generation/session/camera

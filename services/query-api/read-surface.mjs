@@ -2,7 +2,7 @@
 import {QueryError} from './query.mjs';
 const TOOLS=Object.freeze({
  'wls_projection':{description:'Read a snapshot-bound investigation projection; source mode and limitations remain explicit.',allowed:['product','cutoff','mode','effectiveAt','limit','cursor','snapshot']},
- 'wls_dossier':{description:'Reopen a pinned synthetic investigation packet without execution.',allowed:['product']},
+ 'wls_dossier':{description:'Reopen a pinned retained investigation packet without execution; source mode and export limitations remain explicit.',allowed:['product']},
  'wls_analysis':{description:'Read the retained NCP result, cutoff, source mode and limitations.',allowed:['product']},
  'wls_findings':{description:'Read scoped retained findings without promoting unknown checks.',allowed:['product']},
  'wls_evidence':{description:'Inspect exact retained evidence under its display rights.',allowed:['id']}

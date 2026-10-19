@@ -1,0 +1,40 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mkdtemp,rm} from 'node:fs/promises';
+import {openLedger} from '../adapters/persistent-ledger.mjs';
+import {retainDocument,reopenRetained} from '../services/pipeline/runtime.mjs';
+import {analyzeGeometryRetained} from '../services/pipeline/spatial.mjs';
+import {retainVerification,recordClosure} from '../services/pipeline/lineage.mjs';
+import {retainRecordedPacket,reopenRecordedPacket} from '../services/pipeline/packets.mjs';
+const at='2026-10-19T01:08:00Z',authority='fixture:geometry-reviewer',conditions=['Author-owned geometry fixture and fixture permission only; no qualified corridor or physical restriction.'];
+test('Ledger-bound geometry -> NCP -> verification/packet preserves exact inputs and refuses rights and unit escalation',{timeout:60000},async()=>{
+ const root=await mkdtemp('/tmp/wls-retained-spatial-'),ledger=await openLedger(root);
+ const doc=(id,kind,body,metadata={})=>retainDocument(ledger,{id,kind,bytes:Buffer.from(JSON.stringify(body)),metadata,publishedAt:at,capturedAt:at,availableAt:at,ruledAt:at,authority,conditions,rightsDecision:'PERMITTED'});
+ try{
+  await doc('fixture:geometry-terms','wls:source-terms',{terms:'Authored geometry qualification fixture, no real source license.'});
+  const gate={state:'allowed',reviewedTermsRef:'fixture:geometry-terms',reviewer:authority,rightsVersion:'fixture:1',reviewedAt:at,effectiveFrom:at,expiresAt:'2027-01-01T00:00:00Z'},gates=Object.fromEntries(['retention','transformation','internal-display','redistribution'].map(a=>[a,gate]));
+  await doc('fixture:geometry-rights','wls:rights-qualification',{sourceId:'fixture:geometry-author',recordRefs:['fixture:geometry','fixture:bad-units','fixture:bad-fields'],allowedProducts:['corridor'],gates});
+  const document={schema:'wls.retained-geometry-input.v1',operation:'wls.geo.route-region-intersection.v1',crs:'EPSG:4326',verticalDatum:null,payload:{geometryModel:'wls:lonlat-linear-e7.v1',units:'degree',boundary:'inclusive',longitudeWrap:'shortest-about-region-origin',route:{type:'LineString',coordinates:[[178,0],[-178,0]]},region:{type:'Polygon',coordinates:[[[179,-1],[-179,-1],[-179,1],[179,1],[179,-1]]]}}};
+  const meta={accessBinding:{qualificationRef:'fixture:geometry-rights',sourceId:'fixture:geometry-author'}};
+  await doc('fixture:geometry','wls:geometry-input',document,meta);
+  const request={inputRef:'fixture:geometry',operation:document.operation,product:'corridor',cutoff:at,authority,conditions};
+  await assert.rejects(analyzeGeometryRetained({...ledger,read:()=>{throw Error('unexpected-read');}},{...request,authority:''}),/EXECUTION_AUTHOR_SCOPE/);
+  const first=await analyzeGeometryRetained(ledger,request),output=first.occurrence.result.data.nativeOutput;
+  assert.match((await ledger.read(first.id)).bytes.toString('utf8'),/"unwrapOriginLongitude":179\.0/, 'Native integral floats survive JavaScript readback without a reissued NCP seal');
+  assert.equal(first.status,'completed');assert.equal(output.retainedInputRef,'fixture:geometry');assert.equal(output.nativeResult.result.intersects,true);
+  const count=(await ledger.list()).length;assert.equal((await reopenRetained(ledger,first.id)).result.result_id,first.occurrence.result.result_id);assert.equal((await ledger.list()).length,count);
+  const second=await analyzeGeometryRetained(ledger,request);assert.notEqual(first.id,second.id,'Explicit replay creates a new native occurrence');
+  const verification=await retainVerification(ledger,{targetRefs:[first.id],cutoff:new Date().toISOString(),product:'corridor',authority,conditions});
+  const cutoff=new Date().toISOString(),closure=await recordClosure(ledger,[first.id,verification.id],cutoff),all=[...closure.records.keys(),'fixture:packet-rights'];
+  await doc('fixture:packet-rights','wls:rights-qualification',{sourceId:'wls:authored-documents',recordRefs:all,referenceRefs:all,allowedProducts:['corridor'],gates});
+  const packet=await retainRecordedPacket(ledger,{targetRefs:[first.id],verificationRefs:[verification.id],authoredQualificationRef:'fixture:packet-rights',product:'corridor',inputCutoff:at,viewCutoff:cutoff,authority,conditions});
+  const p=await reopenRecordedPacket(ledger,packet.id);assert.ok(p.packet.manifest.every(e=>e.included));assert.ok(p.packet.manifest.find(e=>e.id===first.id).sourceQualificationRefs.includes('fixture:geometry-rights'));
+  await doc('fixture:bad-units','wls:geometry-input',{...document,payload:{...document.payload,units:'metre'}},meta);
+  const refused=await analyzeGeometryRetained(ledger,{...request,inputRef:'fixture:bad-units'});assert.equal(refused.status,'refused');assert.equal((await reopenRetained(ledger,refused.id)).result,null);
+  await doc('fixture:bad-fields','wls:geometry-input',{...document,inputRef:'fixture:injected'},meta);
+  await assert.rejects(analyzeGeometryRetained(ledger,{...request,inputRef:'fixture:bad-fields'}),/GEOMETRY_CONTRACT/);
+  await assert.rejects(analyzeGeometryRetained(ledger,{...request,operation:'shell'}),/OPERATION_SCOPE/);
+  await assert.rejects(analyzeGeometryRetained(ledger,{...request,product:'materials'}),/CURRENT_ACCESS/);
+  await doc('fixture:geometry-revocation','wls:rights-revocation',{qualificationRef:'fixture:geometry-rights'});
+  const before=(await ledger.list()).length;await assert.rejects(analyzeGeometryRetained(ledger,request),/CURRENT_ACCESS/);assert.equal((await ledger.list()).length,before,'Revoked reads must not start an occurrence');
+  await assert.rejects(reopenRecordedPacket(ledger,packet.id),/CURRENT_ACCESS/);await assert.rejects(p.authorizeDelivery(),/CURRENT_ACCESS/);
+ }finally{await ledger.close();await rm(root,{recursive:true,force:true});}
+});

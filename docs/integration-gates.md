@@ -1,66 +1,83 @@
 # Integration checks and remaining gates
 
-## Actual upstream paths exercised
+The entire T01–T48, F01–F24, M01–M32 and D1 scope remains in force. Technical
+checks below are bounded evidence, not whole-milestone acceptance or release.
 
-- **Data Intake:** native AcquisitionOrchestrator/execute_plan through SCOUT and
-  DurablePool.restore. Tests cover capture, duplicate restart, revision, timeout,
-  unchanged checkpoint on failure and unknown-rights refusal. DAF admission is not
-  canonical Ledger admission. Extraction failures may retain earlier objects.
-- **Ledger:** unchanged admitRecords and immutable-file helpers, compiled headlessly.
-  Actual embedded PostgreSQL transactions cover retained bytes, admission, duplicate
-  retry, refusal, conflict rollback and corrupted readback. This is an isolated
-  synthetic qualification database, not an existing operational Ledger deployment.
-- **NCP:** actual OperationRegistry, extension schema registry and runner. Seven
-  allowlisted operations bind payloads to retained recording evidence and use the
-  bounded worker host. Tests cover new replay occurrences, seal-checked reopening,
-  timeout/cancellation/output limits, native Bench metrics and Recompiler dispositions.
+## Actual authority paths
 
-Selected runtime sources are committed verbatim with source/destination hashes.
-The remote source receipt also verifies pinned Git blobs. The retrieval-added trailing
-newline was removed only when the result exactly matched the expected blob identity.
-The SCOUT submodule commit belongs to repository ID 1340058242, now named
-Notations-Compute-Runtime. Its namespace and pinned commit remain unchanged.
+- Data Intake executes native DAF/SCOUT collection with DurablePool restoration,
+  immutable apparatus attempt/page receipts, cancellation and partial checkpoints.
+  Intake retention is separate from Ledger admission and native NCP identities.
+- Persistent PGlite PostgreSQL runs unchanged native Ledger admission and retained
+  byte readback. OS flock excludes competing owners; explicit dead-owner recovery
+  verifies every native row and artifact. Production PostgreSQL/PostGIS, backup,
+  distributed roles and durability guarantees remain unqualified.
+- Native NCP registers fourteen fixed operations: three domain products, temporal
+  features, Bench evaluation/replay, Recompiler, six spatial operations and the
+  SciPy spectral reference. Cooperative cancellation seals native refusals. A hard
+  termination before sealing still needs native accepted-attempt handling.
+- Versioned review documents preserve rival identities and effective branches.
+  Classification v2 has explicitly namespaced edition mappings, multiple targets
+  with separate quantity bases and a suppression state. Superseded decisions must
+  have been available at the new decision's declared input cutoff.
+- A headless FrameMapper service consumes native source-row documents, reviewed
+  identities/classifications/relationships and a pinned NCP occurrence. It retains
+  source/provider keys, competing candidates and coverage gaps. It imports no
+  freight, carrier, spending or command routes; it does not run the upstream
+  scalar-weighted compiler or claim geometric fusion. Complete selected upstream
+  economy/industrial rule migration and genuine product qualification remain open.
+- Retained verification documents have seven separate dimensions, explicit targets
+  and named authors. Integrity and availability checks do not establish trusted
+  time or source truth. Three fixture mirrors under one explicit reviewed upstream
+  group count as one declared source; ungrouped sources remain unknown. Different
+  group labels do not establish independent corroboration.
+- Recorded evidence packets retain exact native occurrence/result bytes where
+  explicitly permitted, correction/review history and lineage. An explicit
+  admitted qualification scopes authored references and bytes. Source redistribution
+  gates propagate to derived documents, including copied excerpts. Blocked bytes
+  remain excluded with reasons. TypeScript and independent Python verification
+  catch byte mutation. Reopening and pinned HTTP/MCP reads launch no analysis and
+  recheck current access, revocation and redistribution permission.
 
-## Source-backed product gates
+## Spatial and retrieval boundaries
 
-No source candidate is silently activated. Separate access/retention/transformation/
-display/redistribution/commercial-use gates still apply. See source-access-attempts.json.
+The unchanged lower RustGIS geometry/COG sources remain pinned. Tiled EPSG:4326
+windows report selected tiles, overview and actual resolution; synthetic TIFF
+success is not genuine imagery qualification. Named route/region and region/region
+intersection operations use an explicit local linear lon/lat E7 lattice model,
+exact integer predicates, inclusive boundaries and an explicit antimeridian branch.
+They refuse unsupported units, off-grid values, invalid/degenerate rings, polar
+geometry and extents over twenty degrees. NAD27/grid/vertical transformations
+remain unsupported; neither intersections nor spherical distances are survey work.
+Qualified product geometry, route picking, clustering and LOD remain unfinished.
 
-The direct address-pinned collector cannot resolve external DNS here. Ordinary
-proxied probes received StatCan/ECCC terms pages, while CanadaBuys returned HTTP 403.
-Those probes do not establish qualified acquisition, source rights or historical data.
-No general proxy/redirect fallback was substituted into the hardened fetcher.
+The Petgraph kernel is built in the locked Rust workspace. D1 currently serves an
+optional lexical/exact document read profile with admitted registries and explicit
+host identity. Shared manifests, Unicode profile and 53 wire conformance cases are
+not a full retrieval benchmark. Complete domain relations/AST/time-state execution,
+models, durable results/indices, production authentication and adjudicated benefit
+benchmarks remain open. Spectral retrieval is disabled.
 
-Ontario 511 needs an owner-provided authorized developer key. CBSA direction/history,
-Comtrade redistribution, source-specific terms, revision normalization and real source
-captures still require qualification. The original Globe .industrial-data captures are
-absent. Synthetic fixtures and new unrelated captures cannot close that exact replay gap.
+## Source, imagery and release gates
 
-## Remaining engineering
+The managed-proxy collector uses fixed verified HTTPS endpoints without caller URLs
+or redirects; the original address-pinned transport remains separate. Genuine
+CBSA, ECCC water/weather, Comtrade, GLEIF, TED and StatCan response bytes are technical
+fixtures, not source-owner access/rights decisions or accepted operational evidence.
+Ontario 511 documentation samples are not live captures; an authorized owner key
+and reviewed rights are absent. CanadaBuys failures remain recorded gaps. Selected
+rail/Seaway captures, qualified units/editions/route mappings and complete genuine
+product dossiers remain unfinished. Exact original Globe industrial captures are
+absent and cannot be replaced by unrelated acquisitions.
 
-The native authority modules have local integration evidence; an operational configured
-Data Intake → Ledger → NCP → real projection → Bevy chain remains unfinished. The
-current Bevy projection reader accepts synthetic v1 input, not arbitrary admitted data.
-Source-specific normalizers, full entity adjudication, persistent application-level
-saved investigations, linked product comparisons and comprehensive accessibility/
-failure walkthroughs still need implementation and qualification.
+Licensed paired imagery, offline pinned model weights/constructor path and grouped
+independent labels remain absent. GeoAI activation fails closed before model import;
+no unreviewed pretrained download or physical GPU workload is enabled. Hardware
+work requires valid telemetry below 80 C.
 
-RustGIS integration currently qualifies bounded inline Point GeoJSON and spherical
-distance through the selected lower geometry crate. Raster/COG windows, polygon/route
-intersections, datum grids and full spatial products remain unimplemented or refused.
-GeoAI comparability checks and independent mask IoU/precision/recall are implemented;
-model inference, image preparation and native overlays remain blocked/unimplemented.
-The upstream model constructor can instantiate a model before a pinned offline loading
-path is qualified. No model or inference runtime has been activated.
-
-## Release gates
-
-Owner-provisioned private CI is configured but unrun. Hashed Linux/Python3.12 wheels
-and a source-only offline reproduction check exist; portability and hosted runner
-qualification remain open. Software-rendered smoke timings are measured, not a physical
-GPU/performance pass. Browser/WASM and assistive-technology qualification remain open.
-
-Ledger and the pinned SCOUT tree have no reviewed root licence grant. Private integration
-work does not assert distribution/deployment clearance. All three genuine-source product
-walkthroughs and decision-usefulness measurements remain open. C++/Julia ADRs are
-specified and disabled; their dependency gates and operational handover remain unaccepted.
+Browser visual reachability, full native/web investigation workflows, accessibility,
+approved hardware budgets, private hosted CI, portable packaging, security matrix,
+genuine end-to-end dossiers and decision usefulness remain unfinished. Previously
+captured software smoke is scoped to synthetic/scientific fixtures. Some upstream
+root licences remain unreviewed. C++/Julia stay disabled. No public deployment or
+external delivery has occurred; the release decision remains **NO-GO**.

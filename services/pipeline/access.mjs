@@ -8,9 +8,12 @@ export async function policyEpoch(ledger){
 }
 export async function checkServing(ledger,epoch,rows,product){
  if(await policyEpoch(ledger)!==epoch)throw Error('CURRENT_ACCESS_FENCE');
+ const revoked=new Set();for(const policy of (await ledger.list()).filter(r=>r.kind==='wls:rights-revocation'&&parseTime(r.admittedAt)<=Date.now())){const r=parseStrict((await ledger.read(policy.id)).bytes.toString('utf8'));revoked.add(r.qualificationRef);}
  const bindings=new Map();for(const row of rows)bindings.set(row.qualificationRef+'\0'+row.sourceId,{ref:row.qualificationRef,source:row.sourceId});
  for(const {ref,source} of bindings.values()){
-  const q=parseStrict((await ledger.read(ref)).bytes.toString('utf8'));
+  if(revoked.has(ref))throw Error('CURRENT_ACCESS_FENCE');
+  const retained=await ledger.read(ref);if(retained.row.predicate!=='wls:rights-qualification')throw Error('CURRENT_ACCESS_FENCE');
+  const q=parseStrict(retained.bytes.toString('utf8'));
   if(q.sourceId!==source||!q.allowedProducts?.includes(product))throw Error('CURRENT_ACCESS_FENCE');
   const now=Date.now();
   for(const action of actions){const g=q.gates?.[action];if(g?.state!=='allowed'||!g.reviewedTermsRef||!g.reviewer||!g.rightsVersion||parseTime(g.reviewedAt)>now||parseTime(g.effectiveFrom)>now||parseTime(g.expiresAt)<=now)throw Error('CURRENT_ACCESS_FENCE');}

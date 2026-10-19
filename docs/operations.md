@@ -95,8 +95,8 @@ transport profile, not a change to the original address-pinned transport. Availa
 is environment-dependent; recent package/source calls have timed out at the proxy.
 
 The optional D1 SciPy reference runs only through its registered NCP operation.
-It has no retrieval activation grant or demonstrated benefit. The Petgraph crate
-is outside the qualified Cargo workspace until dependencies and tests qualify.
+It has no retrieval activation grant or demonstrated benefit. The Petgraph crate is built in the locked workspace. Its bounded CPU read
+profile remains distinct from complete D1 or release qualification.
 
 ## Verified crash recovery and D1 read profile
 
@@ -118,3 +118,70 @@ operation, not a collection, analysis execution or admission capability.
 `GET /v1/retrieval-artifact?id=...` rechecks current access. D1 result artifacts are
 bounded process-local projections; restart makes them unavailable. Saving a durable
 retrieval result remains separate unfinished work, not a silent recomputation.
+
+## Recorded decision, finding and packet composition
+
+`node tools/compose_evidence.mjs LEDGER_ROOT OWNER_REQUEST_JSON` is an explicit
+local owner workflow, separate from all frontend/read credentials. The bounded
+request has exactly `action`, `author` and `request`. `author` supplies explicit
+`authority`, `conditions`, `rightsDecision: PERMITTED` and `at`; there is no default
+reviewer. Fixed actions are `retain-decision`, `retain-frame-projection`,
+`retain-verification` and `retain-packet`. These retain documented publications;
+they cannot confer source rights or establish physical truth. See the exported
+function contracts in `services/pipeline/{decisions,framemapper,lineage,packets}.mjs`.
+
+Packet construction requires an already admitted rights qualification for
+`sourceId: wls:authored-documents`, the product, all referenced IDs in
+`referenceRefs`, and explicitly exportable IDs in `recordRefs`. Its independent
+retention/transformation/internal-display/redistribution gates require the actual
+reviewer, reviewed terms, rights version and validity interval. Every publisher
+qualification is checked separately. This is an input requirement, not permission
+to generate rights grants. Fixture reviewers and fixture terms do not qualify a
+real capture. Derived documents inherit source byte restrictions conservatively.
+
+The packet pins native execution/result identities, manifest digests, original and
+corrected review dependencies and seven-dimension findings. Reference-only entries
+identify omitted bytes and reasons. `tools/verify_packet.py PACKET_JSON` independently
+verifies recorded packet integrity in Python, without importing or executing an
+analytical provider. Retained reopening rechecks native artifacts and current rights;
+it does not append a new occurrence. Offline verification cannot check current
+revocations without the authority service and does not claim source authentication.
+
+The launcher accepts a fifth optional packet manifest:
+`node tools/run_recorded.mjs LEDGER_ROOT PROJECTION_REFS_JSON - PACKET_REFS_JSON`.
+Use retrieval bindings in place of `-` when that separate profile is configured.
+Packet refs map supported product names to exact already admitted packet IDs.
+HTTP `/v1/dossier` and `/v1/findings`, and corresponding MCP read tools, return only
+pinned packets and reauthorize asynchronous results before delivery. No packet
+construction, replay or transmission command is exposed to a read credential.
+
+`node tools/analyze_geometry.mjs LEDGER_ROOT OWNER_REQUEST_JSON` executes only
+one fixed named geometry operation over a `wls:geometry-input` already admitted
+before its explicit cutoff. The request contains exactly `inputRef`, `operation`,
+`product`, `cutoff`, `authority` and `conditions`. Geometry inputs use schema
+`wls.retained-geometry-input.v1` with exactly `operation`, `crs`, `verticalDatum`
+and `payload` in addition to `schema`. Native metadata declares an `accessBinding`
+with an admitted qualification and source ID; the qualification explicitly scopes
+this input in `recordRefs`. Every dependency is read through native Ledger and
+checked at the cutoff and against current policy. Frontend reads cannot launch it.
+
+The intersection payload requires `geometryModel: wls:lonlat-linear-e7.v1`,
+`units: degree`, `boundary: inclusive` and
+`longitudeWrap: shortest-about-region-origin`, plus `route`/`region` or
+`leftRegion`/`rightRegion` GeoJSON geometry objects. Coordinates must lie on the
+E7 lattice within a 1e-12 degree binary representation tolerance. That tolerance
+is not measurement uncertainty. Both extents fit a twenty-degree window and
+latitude strictly between -85 and 85 degrees. Exterior rings and disjoint interior
+holes must be simple and closed; touching/crossing holes, zero edges, off-grid and
+unsupported frames refuse. Inclusive boundary contacts carry segment/ring witnesses,
+not fabricated physical restrictions. The underlying [GeoJSON standard](https://www.rfc-editor.org/rfc/rfc7946)
+and this narrower explicit wrap/model profile remain distinct; no great-circle,
+area, length, vertical transform or survey-precision claim is made.
+
+NCP occurrence retention now stores the worker's exact UTF-8 JSON bytes rather
+than serializing parsed JavaScript numbers again. In particular, native `179.0`
+and `179` can have different native seals even though the WLS numeric codec treats
+them alike. Reopening embeds the retained bytes unchanged in a bounded native
+verification request. Newly produced occurrences are checked to fit that request's
+size/depth envelope before admission. Old malformed or seal-mismatched artifacts
+refuse; their identities are never repaired or reissued automatically.
