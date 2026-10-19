@@ -6,14 +6,14 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": "codex-20261019-1935-sequential",
-  "lease_until": "2026-10-19T22:35:00.000Z",
+  "active_run": null,
+  "lease_until": null,
   "release_decision": "no-go",
   "next_step": "Continue the complete T/F/M/D1 order: AssemblePacket and exact native source-anchor/sidecar mapping; qualified model generation and full temporal/spatial/eligibility/benchmark profiles; remaining rail/Seaway/importer/facility/procurement attachment adapters; genuine dossiers/geometry/adjudication; complete native/browser graph/charts/imagery/plugins/accessibility; production authentication/storage/recovery, approved CI/portable packaging, supported hardware and release acceptance. Preserve ten bounded AST tags, exact-scan generations and artifact fences, owner-only analysis preparation and current/historical rights. Retained vectors and the CPU imagery baseline do not qualify a trained model or genuine product.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Hourly; America/Toronto; observed enabled during this continuation",
-  "last_implementation_checkpoint": "9f877ba8f40d0bf90e7a6388ec75454e59017dc3",
+  "last_implementation_checkpoint": "c83fb6dcfb633e2ce268e9277dc7b16e10e3d3f6",
   "last_verification": {
     "stages_passed": 9,
     "python_tests": 297,
@@ -27,6 +27,6 @@
     "post_reconstruction_runtime_tests": 26
   },
   "source_revision": "sha256:9f939674029d1fbb9e8047c80f6d45a1444c48d74ca667e80c37f8dd608daba5",
-  "last_checkpoint_at": "2026-10-19T20:04:36.287525+00:00",
+  "last_checkpoint_at": "2026-10-19T20:06:25.526912+00:00",
   "last_verified_at": "2026-10-19T20:04:36.287525+00:00"
 }
