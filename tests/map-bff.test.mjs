@@ -1,3 +1,4 @@
+import {jsonWire} from '../contracts/json-wire.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,mkdtemp,rm} from 'node:fs/promises';
@@ -9,7 +10,7 @@ test('browser and native capabilities stay separate; drafts and saved views cann
  const app=createMapServer(reader,{storageRoot:root,sessionTtlMs:1000,clock:()=>time});
  await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
  const origin='http://127.0.0.1:'+app.server.address().port;
- const send=async(path,{body,headers={}}={})=>{const response=await fetch(origin+path,{...(body?{method:'POST',body:JSON.stringify(body)}:{}),headers:{...(body?{'content-type':'application/json',origin}:{}),...headers}});return {status:response.status,value:await response.json(),headers:response.headers};};
+ const send=async(path,{body,headers={}}={})=>{const response=await fetch(origin+path,{...(body?{method:'POST',body:jsonWire(body)}:{}),headers:{...(body?{'content-type':'application/json',origin}:{}),...headers}});return {status:response.status,value:await response.json(),headers:response.headers};};
  try{
   assert.equal((await send('/api/state')).status,400);
   assert.equal((await send('/api/session',{body:{client:'map-workbench'},headers:{origin:'https://attacker.invalid','x-wls-bootstrap':app.bootstrap}})).status,400);
@@ -44,17 +45,17 @@ test('draft revisions survive restart and corrupt history refuses without partia
  const start=async()=>{
   app=createMapServer(reader,{storageRoot:root});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
   const origin='http://127.0.0.1:'+app.server.address().port;
-  const post=async(path,body,headers)=>fetch(origin+path,{method:'POST',headers:{origin,'content-type':'application/json',...headers},body:JSON.stringify(body)});
+  const post=async(path,body,headers)=>fetch(origin+path,{method:'POST',headers:{origin,'content-type':'application/json',...headers},body:jsonWire(body)});
   const session=await (await post('/api/session',{client:'map-workbench'},{'x-wls-bootstrap':app.bootstrap})).json();
   return {origin,headers:{'x-wls-session':session.sessionToken},post};
  };
  try{
   let client=await start();
-  const draft={id:'draft:reopen',parentRevision:null,author:'fixture:user',reason:'Restart fixture',geometry:{type:'Point',coordinates:[-81,43]},frame:'EPSG:4326/lon-lat',evidenceRefs:[],status:'draft'};
+  const draft={id:'draft:reopen',parentRevision:null,author:'fixture:user',reason:'Restart fixture',geometry:{type:'Point',coordinates:[-0,43]},frame:'EPSG:4326/lon-lat',evidenceRefs:[],status:'draft'};
   assert.equal((await client.post('/api/annotation',draft,client.headers)).status,200);
   assert.equal((await client.post('/api/annotation',{...draft,parentRevision:0,reason:'Second revision'},client.headers)).status,200);
   await new Promise(r=>app.server.close(r));client=await start();
-  const state=await (await fetch(client.origin+'/api/state',{headers:client.headers})).json();assert.equal(state.annotations.length,1);assert.equal(state.annotations[0].revision,1);
+  const state=await (await fetch(client.origin+'/api/state',{headers:client.headers})).json();assert.equal(state.annotations.length,1);assert.equal(state.annotations[0].revision,1);assert.ok(Object.is(state.annotations[0].geometry.coordinates[0],-0),'Signed zero must survive draft persistence and HTTP');
   await new Promise(r=>app.server.close(r));
   const {readdir,writeFile}=await import('node:fs/promises');const files=(await readdir(root)).filter(f=>/^[a-f0-9]{64}\.json$/.test(f));await writeFile(root+'/'+files[0],'{}');
   client=await start();assert.equal((await fetch(client.origin+'/api/state',{headers:client.headers})).status,400);

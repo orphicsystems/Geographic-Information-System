@@ -4,6 +4,7 @@
 import {spawn} from 'node:child_process';
 import {resolve} from 'node:path';
 import {parseStrict,digest} from '../../contracts/codec.ts';
+import {jsonWire} from '../../contracts/json-wire.ts';
 import {sha,documentRequest} from '../../adapters/persistent-ledger.mjs';
 import {parseTime} from '../query-api/query.mjs';
 const root=resolve(import.meta.dirname,'../..');
@@ -20,7 +21,7 @@ export function pipelineCall(request,{signal,timeoutMs=20000,retainedOccurrence=
   if(request.action!=='reopen-retained'||Object.keys(request).join(',')!=='action'||!Buffer.isBuffer(retainedOccurrence))throw Error('RETAINED_REOPEN_ENVELOPE');
   parseStrict(retainedOccurrence.toString('utf8'));
   raw=nativeReopenWire(retainedOccurrence);
- }else raw=Buffer.from(JSON.stringify(request));
+ }else raw=Buffer.from(jsonWire(request));
  if(raw.length>1048576)throw Error('PIPELINE_INPUT_LIMIT');
  if(!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>60000)throw Error('PIPELINE_TIME_LIMIT');
  return new Promise((resolve,reject)=>{

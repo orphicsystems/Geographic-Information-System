@@ -17,6 +17,9 @@ struct Controls {
     explicit_cutoff: String,
     pending_restore: bool,
     map_status:String,
+    inspector_findings:bool,
+    results_sort:wls_dashboard::results::Sort,
+    results_descending:bool,
 }
 impl Default for Controls {
     fn default() -> Self {
@@ -34,10 +37,13 @@ impl Default for Controls {
             explicit_cutoff: std::env::var("WLS_VIEW_CUTOFF").unwrap_or_default(),
             pending_restore: false,
             map_status:"disabled".into(),
+            inspector_findings:false,
+            results_sort:Default::default(),
+            results_descending:false,
         }
     }
 }
-fn main() {
+fn main() -> AppExit {
     App::new()
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
@@ -50,13 +56,15 @@ fn main() {
         .add_plugins(EguiPlugin::default())
         .init_resource::<Investigation>()
         .init_resource::<Controls>()
+        .init_resource::<wls_dashboard::findings::FindingsState>()
+        .init_resource::<wls_dashboard::findings::FindingsBridge>()
         .init_resource::<Bridge>()
         .init_resource::<wls_dashboard::map_bridge::MapBridge>()
         .init_resource::<wls_dashboard::saved_views::SavedViews>()
         .add_systems(Startup, setup)
-        .add_systems(Update, (poll, poll_map, poll_saved, smoke))
+        .add_systems(Update, (poll, poll_map, poll_saved, poll_findings, smoke, recorded_smoke))
         .add_systems(EguiPrimaryContextPass, ui)
-        .run();
+        .run()
 }
 fn setup(mut commands: Commands, bridge: Res<Bridge>, mut state: ResMut<Investigation>) {
     commands.spawn(Camera2d);
@@ -66,6 +74,7 @@ fn setup(mut commands: Commands, bridge: Res<Bridge>, mut state: ResMut<Investig
 fn poll(bridge: Res<Bridge>, mut state: ResMut<Investigation>) {
     bridge.poll(&mut state);
 }
+fn poll_findings(mut bridge:ResMut<wls_dashboard::findings::FindingsBridge>,mut findings:ResMut<wls_dashboard::findings::FindingsState>,mut view:ResMut<Investigation>){bridge.poll(&mut view,&mut findings);}
 fn poll_saved(store:Res<wls_dashboard::saved_views::SavedViews>,bridge:Res<Bridge>,mut state:ResMut<Investigation>,mut controls:ResMut<Controls>){
     if let Some(response)=store.poll(){match response{
         Ok(Some(view))=>{controls.product=view.product.clone();controls.explicit_cutoff=view.cutoff.clone();controls.saved=Some(view.clone());controls.pending_restore=true;bridge.request(&mut state,&view.product,&view.cutoff);},
@@ -90,7 +99,7 @@ fn poll_map(
     let response=match link.poll(){Some(Ok(v))=>{controls.map_status="connected".into();v},Some(Err(e))=>{controls.map_status=e.clone();if e=="map_link_access_revoked"{state.projection=None;state.selected_id=None;state.error=Some("rights_blocked".into());}return},None=>return};
     {
         let remote = &response["state"];
-        let incoming = remote["generation"].as_u64().unwrap_or(0);
+        let Some(incoming) = wls_dashboard::codec::safe_u64(&remote["generation"]) else { return; };
         if incoming <= *generation {
             return;
         }
@@ -105,6 +114,7 @@ fn poll_map(
                 .is_some_and(|p| p["id"] == remote["projectionId"])
             {
                 state.selected_id = remote["selectedId"].as_str().map(str::to_owned);
+                state.selection_stale=remote["staleSelection"]==true;
                 if remote["staleSelection"] == true {
                     state.error = Some("map_selection_unavailable_at_cutoff".into());
                 }
@@ -206,11 +216,24 @@ fn smoke(
         }
     }
 }
+// A separate CPU fixture walkthrough exercises the actual recorded finding path.
+fn recorded_smoke(mut commands:Commands,mut frame:Local<u32>,mut ready:Local<u32>,state:Res<Investigation>,findings:Res<wls_dashboard::findings::FindingsState>,mut controls:ResMut<Controls>,mut exit:MessageWriter<AppExit>){
+ if !std::env::args().any(|a|a=="--smoke-recorded-findings"){return;}*frame+=1;controls.inspector_findings=true;
+ if *frame>600{eprintln!("RECORDED_SMOKE_FAILED: no complete scoped finding response {:?}",findings.error);exit.write(AppExit::error());return;}
+ if let Some(error)=&state.error{eprintln!("RECORDED_SMOKE_FAILED: {error}");exit.write(AppExit::error());return;}
+ let Some(context)=&findings.context else{return;};
+ if state.loading||findings.loading{return;}
+ let failed=context["reports"].as_array().is_some_and(|rs|rs.iter().any(|r|r["document"]["findings"].as_array().is_some_and(|cs|cs.iter().any(|c|c["dimension"]=="semantics"&&c["outcome"]=="fail"))));
+ if !failed{eprintln!("RECORDED_SMOKE_FAILED: expected scoped fixture failure missing");exit.write(AppExit::error());return;}*ready+=1;
+ if *ready==10{commands.spawn(bevy::render::view::screenshot::Screenshot::primary_window()).observe(bevy::render::view::screenshot::save_to_disk("local-results/recorded-findings.png"));}
+ if *ready==30{println!("RECORDED_SMOKE_PASSED: Ledger/NCP/projection/scoped-findings read; deliberately failed semantics and unknown checks retained. packet={}",context["packetRef"]);exit.write(AppExit::Success);}
+}
 fn ui(
     mut contexts: EguiContexts,
     mut state: ResMut<Investigation>,
     mut controls: ResMut<Controls>,
     bridge: Res<Bridge>,
+    findings:Res<wls_dashboard::findings::FindingsState>,
     saved_store: Res<wls_dashboard::saved_views::SavedViews>,
 ) -> Result {
     let ctx = contexts.ctx_mut()?;
@@ -219,7 +242,7 @@ fn ui(
         if ui.button("Open saved investigation").clicked(){if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Load){state.error=Some(error);}}
         ui.small("Saved references reopen through the retained projection service; no analysis rerun.");ui.small(format!("Map link: {}",controls.map_status));
     });});
-    draw(ctx, &mut state, &mut controls, &bridge);
+    draw(ctx, &mut state, &mut controls, &bridge,&findings);
     Ok(())
 }
 fn draw(
@@ -227,6 +250,7 @@ fn draw(
     mut state: &mut Investigation,
     controls: &mut Controls,
     bridge: &Bridge,
+    findings:&wls_dashboard::findings::FindingsState,
 ) {
     let mut visuals = egui::Visuals::dark();
     visuals.override_text_color = Some(egui::Color32::from_rgb(210, 218, 228));
@@ -291,7 +315,7 @@ fn draw(
         return;
     }
     egui::TopBottomPanel::bottom("timeline").min_height(108.0).show(ctx,|ui|{
-        ui.horizontal(|ui|{ui.strong("SYSTEM AVAILABLE AS OF");if ui.add(egui::Slider::new(&mut controls.hour,1..=17).text("UTC hour · 18 Oct 2026")).changed(){request=true;}
+        ui.horizontal(|ui|{ui.strong("SYSTEM AVAILABLE AS OF");if ui.add(egui::Slider::new(&mut controls.hour,1..=17).text("Fixture UTC hour · 18 Oct 2026")).changed(){controls.explicit_cutoff.clear();request=true;}
             if ui.button("Pin view").clicked(){match state.saved(){Ok(v)=>controls.saved=Some(v),Err(e)=>state.error=Some(e)}}
             if ui.add_enabled(controls.saved.is_some(),egui::Button::new("Restore selection")).clicked(){if let Some(v)=controls.saved.clone(){if let Err(e)=state.restore(v){state.error=Some(e);}}}
         });
@@ -309,25 +333,22 @@ fn draw(
                 .input(|i| i.key_pressed(egui::Key::ArrowDown) || i.key_pressed(egui::Key::ArrowUp))
             && !rows.is_empty()
         {
-            let index = rows
-                .iter()
-                .position(|r| r["id"].as_str() == state.selected_id.as_deref())
-                .unwrap_or(0);
-            let next = if ctx.input(|i| i.key_pressed(egui::Key::ArrowDown)) {
-                (index + 1).min(rows.len() - 1)
-            } else {
-                index.saturating_sub(1)
-            };
-            state.selected_id = rows[next]["id"].as_str().map(str::to_owned);
+            let cutoff=projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("");
+            let order=wls_dashboard::results::row_order(rows,controls.results_sort,controls.results_descending,cutoff);
+            let index=order.iter().position(|&i|rows[i]["id"].as_str()==state.selected_id.as_deref());
+            let next=match index{None=>0,Some(i) if ctx.input(|i|i.key_pressed(egui::Key::ArrowDown))=>(i+1).min(order.len()-1),Some(i)=>i.saturating_sub(1)};
+            let _=state.select(text(&rows[order[next]],"id"));
         }
     }
     egui::SidePanel::right("evidence").min_width(360.0).default_width(420.0).show(ctx,|ui|{
-        ui.heading("Evidence inspector");ui.small("Exact support · clocks · limitations");ui.separator();
+        ui.heading("Evidence inspector");ui.small("Exact support · clocks · limitations");ui.horizontal(|ui|{ui.selectable_value(&mut controls.inspector_findings,false,"Evidence");ui.selectable_value(&mut controls.inspector_findings,true,"Scoped findings");});ui.separator();
         egui::ScrollArea::vertical().show(ui,|ui|{
             let row=rows.and_then(|rs|rs.iter().find(|r|r["id"].as_str()==state.selected_id.as_deref()));
             if let Some(row)=row {
+                if controls.inspector_findings{if let Some(p)=&projection{findings.draw(ui,p,row);}return;}
                 ui.strong(text(row,"title"));ui.label(format!("{}  /  {}",text(row,"id"),text(row,"status")));
                 ui.separator();ui.label(text(row,"summary"));
+                if let Some(p)=&projection{ui.label(format!("Receipt age at shown cutoff: {}",wls_dashboard::results::receipt_age_label(row,text(p,"cutoff"))));ui.small("Age uses the received clock, not publisher age, freshness or source truth.");}
                 ui.add_space(8.0);ui.strong("Independent clock fields");
                 egui::Grid::new("clocks").striped(true).show(ui,|ui|{for key in ["event","publication","received","usable","effectiveStart","effectiveEnd","correctionLearned","trustedTimestamp"]{ui.label(key);ui.label(row["assertion"]["clocks"][key]["value"].as_str().unwrap_or("unknown"));ui.end_row();}});
                 ui.separator();
@@ -342,24 +363,26 @@ fn draw(
                     ui.label("Uncertainty: unknown; no covariance or sampling design declared. Missing correlation does not mean independence.");
                     ui.label("A separate v2 assertion can enrich this record. The original v1 evidence and saved cutoff remain unchanged.");
                 });
-            }else{ui.label("Select a row or map marker. Tab navigates controls; arrow keys select results when no text control has focus.");}
+            }else{if state.selection_stale{ui.colored_label(egui::Color32::YELLOW,format!("Selected record {} is unavailable at this cutoff. No replacement was selected.",state.selected_id.as_deref().unwrap_or("unknown")));}ui.label("Select a row or map marker. Tab navigates controls; arrow keys select results when no text control has focus.");}
         });
     });
     egui::CentralPanel::default().show(ctx,|ui|{
         let shown_product=projection.as_ref().and_then(|p|p["parameters"][0]["value"].as_str()).unwrap_or(&controls.product);
-        let title=match shown_product{"materials"=>"MATERIALS / polypropylene investigation","procurement"=>"PROCUREMENT / requirement revision history",_=>"CORRIDOR / Detroit to Windsor to Brampton"};
+        let recorded=projection.as_ref().is_some_and(|p|p["dataMode"]=="recorded");
+        let title=match (shown_product,recorded){("materials",true)=>"MATERIALS / retained source observations",("procurement",true)=>"PROCUREMENT / retained source notices",(_,true)=>"CORRIDOR / retained source observations",("materials",false)=>"MATERIALS / polypropylene investigation",("procurement",false)=>"PROCUREMENT / requirement revision history",_=>"CORRIDOR / Detroit to Windsor to Brampton"};
         ui.heading(title);
         if let Some(p)=&projection {if let Some(warnings)=p["coverageWarnings"].as_array(){for w in warnings{ui.small(format!("COVERAGE GAP · {}",w.as_str().unwrap_or("unknown")));}}}
+        if recorded{if let Some(p)=&projection{ui.small(format!("Coverage: {} · {}",text(&p["coverage"],"state"),text(&p["coverage"],"reason")));}}
         ui.separator();
         ui.horizontal(|ui|{
             ui.checkbox(&mut controls.globe,"3D globe projection");
             ui.label("Find record");ui.text_edit_singleline(&mut controls.search);
             if ui.button("Select match").clicked(){
-                if let Some(row)=rows.and_then(|rs|rs.iter().find(|r|text(r,"title").to_lowercase().contains(&controls.search.to_lowercase()))){state.selected_id=row["id"].as_str().map(str::to_owned);}
+                if let Some(row)=rows.and_then(|rs|rs.iter().find(|r|text(r,"title").to_lowercase().contains(&controls.search.to_lowercase()))){let _=state.select(text(row,"id"));}
             }
         });
         if controls.globe{ui.horizontal(|ui|{ui.add(egui::Slider::new(&mut controls.center_lon,-180.0..=180.0).text("Center longitude"));ui.add(egui::Slider::new(&mut controls.center_lat,-90.0..=90.0).text("Center latitude"));});}
-        ui.small("Author-created schematic coordinates · EPSG:4326 · not navigational geometry");
+        ui.small(if recorded{"Retained source coordinates · qualified route geometry unavailable"}else{"Author-created schematic coordinates · EPSG:4326 · not navigational geometry"});
         let (rect,_)=ui.allocate_exact_size(egui::vec2(ui.available_width(),220.0),egui::Sense::hover());
         ui.painter().rect_filled(rect,4.0,egui::Color32::from_rgb(12,18,25));
         let radius=rect.height().min(rect.width())*0.46;
@@ -385,12 +408,12 @@ fn draw(
             for lon in [-83.0,-82.0,-81.0,-80.0]{ui.painter().line_segment([point(lon,41.0),point(lon,45.0)],egui::Stroke::new(1.0,egui::Color32::from_gray(40)));}
         }
         let path=[point(-83.05,42.33),point(-83.04,42.31),point(-81.22,42.95),point(-79.76,43.73)];
-        for p in path.windows(2){if rect.contains(p[0])&&rect.contains(p[1]){ui.painter().line_segment([p[0],p[1]],egui::Stroke::new(2.0,egui::Color32::from_rgb(47,100,111)));}}
+        if !recorded{for p in path.windows(2){if rect.contains(p[0])&&rect.contains(p[1]){ui.painter().line_segment([p[0],p[1]],egui::Stroke::new(2.0,egui::Color32::from_rgb(47,100,111)));}}}
         if let Some(rows)=rows {
             for (i,row) in rows.iter().enumerate(){let (Some(lon),Some(lat))=(row["longitude"].as_f64(),row["latitude"].as_f64()) else {continue;};let p=point(lon,lat);let selected=row["id"].as_str()==state.selected_id.as_deref();
                 if !rect.contains(p){continue;}
                 ui.painter().circle_filled(p,if selected{7.0}else{5.0},if selected{egui::Color32::WHITE}else{egui::Color32::from_rgb(85,183,185)});
-                if ui.interact(egui::Rect::from_center_size(p,egui::vec2(18.0,18.0)),egui::Id::new(("map",i)),egui::Sense::click()).clicked(){state.selected_id=row["id"].as_str().map(str::to_owned);}
+                if ui.interact(egui::Rect::from_center_size(p,egui::vec2(18.0,18.0)),egui::Id::new(("map",i)),egui::Sense::click()).clicked(){let _=state.select(text(row,"id"));}
             }
             if let Some(selected)=rows.iter().find(|r|r["id"].as_str()==state.selected_id.as_deref()){
                 ui.collapsing("Selected claim to evidence lineage",|ui|{
@@ -406,11 +429,19 @@ fn draw(
                 for (hour,count) in hours{ui.horizontal(|ui|{ui.label(format!("{hour}:00 UTC · {count} records"));ui.add(egui::ProgressBar::new(count as f32/rows.len().max(1) as f32).desired_width(150.0));});}
             });
             ui.add_space(8.0);ui.strong(format!("{} available records · selection links map, table and evidence",rows.len()));
-            egui::ScrollArea::vertical().max_height(300.0).show(ui,|ui|{
-                egui::Grid::new("results").striped(true).num_columns(3).show(ui,|ui|{
-                    ui.strong("Record / version");ui.strong("Status");ui.strong("Usable UTC");ui.end_row();
-                    for row in rows{if ui.selectable_label(row["id"].as_str()==state.selected_id.as_deref(),text(row,"title")).clicked(){state.selected_id=row["id"].as_str().map(str::to_owned);}ui.label(text(row,"status"));ui.label(text(row,"availableAt"));ui.end_row();}
-                });
+            let cutoff=projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("");
+            ui.horizontal(|ui|{ui.label("Sort results");for(sort,label)in wls_dashboard::results::Sort::ALL{ui.selectable_value(&mut controls.results_sort,sort,label);}ui.checkbox(&mut controls.results_descending,"Descending");});
+            ui.small("Receipt age is measured from received UTC to shown cutoff. Unknown or after-cutoff clocks are not freshness claims and sort last.");
+            let order=wls_dashboard::results::row_order(rows,controls.results_sort,controls.results_descending,cutoff);
+            let width=ui.available_width();let column=[(width-400.0).max(80.0),70.0,180.0,120.0];
+            ui.horizontal(|ui|{for(i,(_,label))in wls_dashboard::results::Sort::ALL.iter().enumerate(){ui.add_sized([column[i],20.0],egui::Label::new(*label));}});
+            egui::ScrollArea::vertical().id_salt("results-scroll").max_height(300.0).show_rows(ui,20.0,order.len(),|ui,range|{
+                for visible in range{let row=&rows[order[visible]];ui.push_id(text(row,"id"),|ui|{ui.horizontal(|ui|{
+                    if ui.add_sized([column[0],20.0],egui::Button::selectable(row["id"].as_str()==state.selected_id.as_deref(),text(row,"title")).truncate()).on_hover_text(text(row,"title")).clicked(){let _=state.select(text(row,"id"));}
+                    ui.add_sized([column[1],20.0],egui::Label::new(text(row,"status")).truncate());
+                    ui.add_sized([column[2],20.0],egui::Label::new(text(row,"availableAt")).truncate());
+                    ui.add_sized([column[3],20.0],egui::Label::new(wls_dashboard::results::receipt_age_label(row,cutoff)).truncate());
+                });});}
             });
             if rows.is_empty(){ui.label("EMPTY AT THIS CUTOFF · This is not evidence that conditions were normal or demand was absent.");}
         }else{ui.label("No projection loaded. Start the local fixture service, then choose Refresh. A disconnected service is never replaced with invented live data.");}
@@ -452,13 +483,14 @@ mod tests {
             events,
             ..Default::default()
         };
-        let output = ctx.run(input, |ctx| draw(ctx, s, c, b));
+        let output = ctx.run(input, |ctx| draw(ctx, s, c, b,&Default::default()));
         assert!(!output.shapes.is_empty());
     }
     #[test]
     fn keyboard_selection_changes_all_panel_identity() {
         let ctx = egui::Context::default();
         let mut s = state();
+        s.select("fixture-row:weather").unwrap();
         let mut c = Controls::default();
         let b = Bridge::default();
         frame(&ctx, &mut s, &mut c, &b, vec![]);

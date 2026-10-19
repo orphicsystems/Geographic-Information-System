@@ -77,7 +77,7 @@ async function currentPacketBytes(closure,packet,auth){
   for(const ref of e.sourceQualificationRefs){const q=qualification(closure.records.get(ref));if(!eligible(q,q.sourceId,packet.product,'redistribution',at))throw Error('PACKET_CURRENT_REDISTRIBUTION_BLOCKED');}
  }
 }
-export async function reopenRecordedPacket(ledger,id){
+export async function recordedPacketContext(ledger,id){
  const r=await ledger.read(id);if(r.row.predicate!=='wls:recorded-evidence-packet')throw Error('PACKET_RECORD_REQUIRED');const packet=parseStrict(r.bytes.toString('utf8'));verifyRecordedPacket(packet);
  const roots=[...new Set([...packet.targetRefs,...packet.verificationRefs,...packet.correctionRefs,packet.authoredQualificationRef])];
  const metadata=r.row.data.candidate.assertion.metadata;
@@ -86,6 +86,11 @@ export async function reopenRecordedPacket(ledger,id){
  if(closure.records.size!==packet.manifest.length)throw Error('PACKET_REOPEN_MEMBERSHIP');
  const bindings=sourceBindings(closure);
  for(const e of packet.manifest){const item=closure.records.get(e.id);if(!item||sha(item.bytes)!==e.digest||item.bytes.length!==e.sizeBytes||item.row.predicate!==e.kind||digest([...bindings.get(e.id)].sort())!==digest(e.sourceQualificationRefs)||item.row.data.candidate.knownAt!==e.availableAt||item.row.data.ruling.ruledAt!==e.admittedAt)throw Error('PACKET_REOPEN_BINDING');}
- await currentPacketBytes(closure,packet,auth);await assertGuard(ledger,guard);await assertGuard(ledger,auth.guard);
- return {packet,authorizeDelivery:async()=>{await currentPacketBytes(closure,packet,auth);await assertGuard(ledger,guard);await assertGuard(ledger,auth.guard);}};
+ await assertGuard(ledger,guard);await assertGuard(ledger,auth.guard);
+ return {packet,closure,auth,packetRecord:r,authorizeContext:async()=>{await assertGuard(ledger,guard);await assertGuard(ledger,auth.guard);}};
+}
+export async function reopenRecordedPacket(ledger,id){
+ const context=await recordedPacketContext(ledger,id),{packet,closure,auth}=context;
+ const authorizeDelivery=async()=>{await currentPacketBytes(closure,packet,auth);await context.authorizeContext();};
+ await authorizeDelivery();return {packet,authorizeDelivery};
 }

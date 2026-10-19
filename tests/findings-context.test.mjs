@@ -1,0 +1,45 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile,mkdtemp,rm} from 'node:fs/promises';
+import {openLedger,sha} from '../adapters/persistent-ledger.mjs';
+import {pipelineCall,retainDocument,analyzeRetained} from '../services/pipeline/runtime.mjs';
+import {retainProjection,recordedReader} from '../services/query-api/recorded.mjs';
+import {recordClosure,retainVerification} from '../services/pipeline/lineage.mjs';
+import {retainRecordedPacket} from '../services/pipeline/packets.mjs';
+import {attachRecordedPackets} from '../services/query-api/recorded-packets.mjs';
+import {createServer} from '../services/query-api/server.mjs';import {createMapServer} from '../services/map-browser-bff/server.mjs';
+import {findingRows} from '../apps/map-workbench/findings.ts';import {read} from '../services/query-api/read-surface.mjs';
+const authority='fixture:findings-reviewer',conditions=['Technical fixture reviewer and rights only; source truth remains unestablished.'],at='2026-10-19T01:08:00Z';
+test('internal findings stay available when export bytes are excluded; exact projection/cutoff and revocation bind native/browser/MCP reads',{timeout:90000},async()=>{
+ const root=await mkdtemp('/tmp/wls-findings-'),ledger=await openLedger(root);let http,web;
+ const doc=(id,kind,body,metadata={})=>retainDocument(ledger,{id,kind,bytes:Buffer.isBuffer(body)?body:Buffer.from(JSON.stringify(body)),metadata,publishedAt:at,capturedAt:at,availableAt:at,ruledAt:at,authority,conditions,rightsDecision:'PERMITTED'});
+ try{
+  const raw=await readFile('fixtures/recorded-source/eccc-water.json'),capture={sourceId:'eccc-water',url:'https://api.weather.gc.ca/collections/hydrometric-realtime/items',receivedAt:'2026-10-19T01:07:33.676Z',artifactDigest:sha(raw)};
+  await doc('fixture:source','wls:collector-document',raw,{capture});await doc('fixture:terms','wls:source-terms',{terms:'Test only.'});
+  const gate={state:'allowed',reviewedTermsRef:'fixture:terms',reviewer:authority,rightsVersion:'fixture:1',reviewedAt:at,effectiveFrom:at,expiresAt:'2027-01-01T00:00:00Z'},gates=Object.fromEntries(['retention','transformation','internal-display'].map(k=>[k,gate]));
+  await doc('fixture:rights','wls:rights-qualification',{sourceId:'eccc-water',allowedProducts:['corridor'],gates});
+  const normalized=await pipelineCall({action:'normalize',capture,rawBytesHex:raw.toString('hex')});await doc('fixture:rows','wls:normalized-source-rows',normalized,{rawRecordRef:'fixture:source',qualificationRecordRef:'fixture:rights',sourceId:'eccc-water'});
+  const ncp=await analyzeRetained(ledger,{inputRefs:['fixture:rows'],product:'corridor',operation:'wls.corridor-evidence.v1',parameters:{route_nodes:['401'],direction:'inbound-canada',mode:'truck',dispatch_at:at},cutoff:at,authority,conditions});
+  await retainProjection(ledger,{id:'fixture:projection',occurrenceRef:ncp.id,inputRefs:['fixture:rows'],product:'corridor',inputCutoff:at,authority,conditions});
+  const verification=await retainVerification(ledger,{targetRefs:['fixture:projection'],cutoff:new Date().toISOString(),product:'corridor',authority,conditions,assessments:[{dimension:'semantics',outcome:'fail',reason:'Fixture check deliberately fails; water level is not a truck restriction.',verifierId:authority,evidenceRefs:['fixture:rows']}]});
+  const viewCutoff=new Date().toISOString(),closure=await recordClosure(ledger,['fixture:projection',verification.id],viewCutoff);
+  await doc('fixture:authored-terms','wls:source-terms',{terms:'Scoped authored content fixture.'});const ownGate={...gate,reviewedTermsRef:'fixture:authored-terms'},all=[...closure.records.keys(),'fixture:authored-terms','fixture:packet-rights'];
+  await doc('fixture:packet-rights','wls:rights-qualification',{sourceId:'wls:authored-documents',recordRefs:all,referenceRefs:all,allowedProducts:['corridor'],gates:Object.fromEntries(['retention','transformation','internal-display','redistribution'].map(k=>[k,ownGate]))});
+  const packet=await retainRecordedPacket(ledger,{targetRefs:['fixture:projection'],verificationRefs:[verification.id],authoredQualificationRef:'fixture:packet-rights',product:'corridor',inputCutoff:at,viewCutoff,authority,conditions});
+  const reader=attachRecordedPackets(recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'}}),ledger,{packetRefs:{corridor:packet.id}}),cutoff=new Date(Date.now()+1000).toISOString().replace(/\.\d{3}Z$/,'Z'),scope={product:'corridor',projectionRef:'fixture:projection',cutoff};
+  const before=(await ledger.list()).length,context=await reader.findingsContext(scope);assert.equal(context.reports[0].disposition,'internal-display-only');assert.equal((await reader.dossier('corridor')).artifactsHex[verification.id],undefined,'Export exclusion does not imply internal display denial');
+  const prepared=findingRows(context,scope,'fixture:rows');assert.equal(prepared.length,7);assert.equal(prepared.find(c=>c.dimension==='semantics').outcome,'fail');assert.equal(prepared.find(c=>c.dimension==='attribution').outcome,'unknown');assert.equal(prepared.find(c=>c.dimension==='integrity').outcome,'pass');
+  assert.equal(findingRows(context,scope,'unrelated:row').length,0);assert.throws(()=>findingRows({...context,projectionRef:'wrong'},scope,'fixture:rows'),/view-binding/);
+  const bad=structuredClone(context);bad.reports[0].document.findings[0].outcome='truth';assert.throws(()=>findingRows(bad,scope,'fixture:rows'),/scope-contract/);
+  await assert.rejects(reader.findingsContext({...scope,projectionRef:'unrelated'}),e=>e.code==='unavailable');await assert.rejects(reader.findingsContext({...scope,cutoff:at}),e=>e.code==='unavailable');
+  assert.equal((await read(reader,'wls_findings_context',scope)).projectionRef,scope.projectionRef);
+  http=createServer(reader);await new Promise(r=>http.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+http.address().port,query=new URLSearchParams(scope);
+  assert.equal((await fetch(origin+'/v2/findings-context?'+query)).status,200);query.append('cutoff',cutoff);assert.equal((await fetch(origin+'/v2/findings-context?'+query)).status,400);
+  web=createMapServer(reader,{initialCutoff:cutoff});await new Promise(r=>web.server.listen(0,'127.0.0.1',r));const wo='http://127.0.0.1:'+web.server.address().port;
+  const session=await (await fetch(wo+'/api/session',{method:'POST',headers:{origin:wo,'content-type':'application/json','x-wls-bootstrap':web.bootstrap},body:JSON.stringify({client:'map-workbench'})})).json(),headers={'x-wls-session':session.sessionToken};
+  assert.equal((await fetch(wo+'/api/projection?'+new URLSearchParams({product:'corridor',cutoff}),{headers})).status,200);
+  const response=await fetch(wo+'/api/findings',{headers});assert.equal(response.status,200);assert.equal((await response.json()).reports[0].document.findings.find(c=>c.dimension==='semantics').outcome,'fail');
+  assert.equal((await ledger.list()).length,before,'Inspection does not append or rerun an occurrence');
+  await doc('fixture:revocation','wls:rights-revocation',{qualificationRef:'fixture:packet-rights'});
+  await assert.rejects(reader.authorizeDelivery(context),e=>e.code==='rights-blocked');assert.equal((await fetch(origin+'/v2/findings-context?'+new URLSearchParams(scope))).status,403);
+  const denied=await fetch(wo+'/api/findings',{headers});assert.equal(denied.status,403);assert.equal((await denied.json()).code,'access-revoked');assert.equal(web.state().selectedId,null);
+ }finally{if(http?.listening)await new Promise(r=>http.close(r));if(web?.server.listening)await new Promise(r=>web.server.close(r));await ledger.close();await rm(root,{recursive:true,force:true});}
+});

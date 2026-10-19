@@ -21,6 +21,10 @@ def host(limits=Limits()):
         pins.append((str(path),'sha256:'+hashlib.sha256(path.read_bytes()).hexdigest()))
     for path in [ROOT/'services/geospatial-worker/src/main.rs',ROOT/'services/geospatial-worker/src/raster.rs',ROOT/'services/geospatial-worker/src/intersection.rs',ROOT/'apps/bevy-dashboard/src/codec.rs',ROOT/'adapters/vendor/rustgis-cog/cog.rs',ROOT/'Cargo.lock',ROOT/'target/debug/wls-geospatial-worker']:
         if path.is_file():pins.append((str(path),'sha256:'+hashlib.sha256(path.read_bytes()).hexdigest()))
+    frame_receipt=ROOT/'docs/qualification/current/framemapper-build.json'
+    if frame_receipt.is_file():
+        from .framemapper import pins as frame_pins
+        _,frame_files=frame_pins();pins.extend(frame_files)
     pins.append((sys.executable,'sha256:'+hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest()))
     identity=digest([{'path':str(Path(p).relative_to(ROOT)) if Path(p).is_relative_to(ROOT) else 'python-executable','digest':d} for p,d in pins])
     paths=(str(ROOT/'python'),str(ROOT/'adapters/vendor/bench'),str(ROOT/'adapters/vendor/recompiler/src'))

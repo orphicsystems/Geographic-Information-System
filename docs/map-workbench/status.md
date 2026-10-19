@@ -45,3 +45,27 @@ and the cloud browser returned connection refused for the local workspace origin
 No public relay, deployment or browser visual pass is claimed. Genuine products,
 full accessibility, all plugin lifecycle cases and approved hardware performance
 remain open for M11–M32. These checks do not close the MapLibre order.
+
+## Scoped findings and interaction continuation
+
+Recorded findings now use an explicit projection/product/view-cutoff context.
+Internal display and export are separate: a current authorized inspector may show
+an exact retained finding whose bytes are excluded from an export packet. Authored
+byte scope, every source dependency and current policy are rechecked. A wrong
+projection, earlier unavailable cutoff or revoked access refuses. The technical
+fixture deliberately fails semantics and leaves unperformed dimensions unknown;
+there is no aggregate truth score and inspection creates no analytical occurrence.
+
+The browser prepares seven typed findings, clears old evidence on missing selection
+or access loss, discards stale context responses and serializes local view events.
+The host requires the next generation after exact retry handling. Camera moveend,
+remote camera updates and saved camera restore share the same view-only protocol.
+Signed-zero coordinates survive HTTP and draft persistence. Native byte-offset and
+generation readers use the shared numeric policy rather than serde storage variants.
+
+A native CPU/lavapipe recorded walkthrough has separate evidence in
+`../qualification/current/recorded-native-smoke.log`. It is a technical fixture with
+genuine retained response bytes and fixture-only reviewer terms. It is not a genuine
+product, operational source permission, browser visual or accessibility pass. Native
+recorded views omit the authored synthetic route and use recorded-source titles.
+Remaining M lifecycle, genuine-source, browser and release gates remain open.

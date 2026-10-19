@@ -30,6 +30,7 @@ pub struct Investigation {
     pub selected_id: Option<String>,
     pub generation: u64,
     pub loading: bool,
+    pub selection_stale: bool,
     pub error: Option<String>,
 }
 impl Investigation {
@@ -41,15 +42,10 @@ impl Investigation {
         match response {
             Ok(v) => {
                 let rows = v["rows"].as_array();
-                if !rows.is_some_and(|r| {
-                    r.iter()
-                        .any(|x| x["id"].as_str() == self.selected_id.as_deref())
-                }) {
-                    self.selected_id = rows
-                        .and_then(|r| r.first())
-                        .and_then(|r| r["id"].as_str())
-                        .map(str::to_owned);
-                }
+                let same_product=self.projection.as_ref().is_some_and(|old|old["parameters"][0]["value"]==v["parameters"][0]["value"]);
+                let missing=self.selected_id.is_some()&&!rows.is_some_and(|r|r.iter().any(|x|x["id"].as_str()==self.selected_id.as_deref()));
+                self.selection_stale=same_product&&missing;
+                if !same_product||self.selected_id.is_none(){self.selected_id=rows.and_then(|r|r.first()).and_then(|r|r["id"].as_str()).map(str::to_owned);self.selection_stale=false;}
                 self.projection = Some(v);
                 self.error = None;
             }
@@ -57,6 +53,7 @@ impl Investigation {
                 if e == "rights_blocked" {
                     self.projection = None;
                     self.selected_id = None;
+                    self.selection_stale=false;
                 }
                 self.error = Some(e);
             } // Preserve last valid pinned view with visible failure.
@@ -70,6 +67,7 @@ impl Investigation {
             .is_some_and(|rows| rows.iter().any(|r| r["id"] == id))
         {
             self.selected_id = Some(id.to_owned());
+            self.selection_stale=false;
             Ok(())
         } else {
             Err("unknown_domain_id".into())
@@ -77,6 +75,7 @@ impl Investigation {
     }
     pub fn saved(&self) -> Result<SavedView, String> {
         let p = self.projection.as_ref().ok_or("no_projection")?;
+        if self.selection_stale{return Err("selection_unavailable_at_cutoff".into());}
         Ok(SavedView {
             schema: "wls.view.v1".into(),
             projection_id: text(p, "id").into(),
@@ -161,8 +160,8 @@ pub fn validate_projection(v: Value) -> Result<Value, String> {
                 return Err("evidence_integrity_failed".into());
             }
             if recorded {
-                let start = support["byteStart"].as_u64().ok_or("missing_byte_span")?;
-                let end = support["byteEnd"].as_u64().ok_or("missing_byte_span")?;
+                let start = codec::safe_u64(&support["byteStart"]).ok_or("missing_byte_span")?;
+                let end = codec::safe_u64(&support["byteEnd"]).ok_or("missing_byte_span")?;
                 if end <= start
                     || end - start != raw.len() as u64
                     || support["artifactDigest"].as_str().is_none()
@@ -195,6 +194,10 @@ pub fn fetch(product: &str, cutoff: &str) -> Result<Value, String> {
     {
         return Err("invalid_view_request".into());
     }
+    validate_projection(fetch_read(&format!("/v1/projection?product={product}&cutoff={cutoff}&limit=100"))?)
+}
+pub(crate) fn fetch_read(path:&str)->Result<Value,String>{
+    if path.len()>4096||path.contains(['\r','\n'])||!(path.starts_with("/v1/projection?")||path.starts_with("/v2/findings-context?")){return Err("invalid_read_route".into());}
     let address = SocketAddr::from(([127, 0, 0, 1], 8173));
     let timeout = Duration::from_secs(2);
     let deadline = std::time::Instant::now() + timeout;
@@ -207,7 +210,7 @@ pub fn fetch(product: &str, cutoff: &str) -> Result<Value, String> {
         .set_write_timeout(Some(timeout))
         .map_err(|_| "write_timeout_setup")?;
     let request = format!(
-        "GET /v1/projection?product={product}&cutoff={cutoff}&limit=100 HTTP/1.0\r\nHost: 127.0.0.1:8173\r\nConnection: close\r\n\r\n"
+        "GET {path} HTTP/1.0\r\nHost: 127.0.0.1:8173\r\nConnection: close\r\n\r\n"
     );
     stream
         .write_all(request.as_bytes())
@@ -248,7 +251,7 @@ pub fn fetch(product: &str, cutoff: &str) -> Result<Value, String> {
         return Err("unsupported_http_framing".into());
     }
     let body = std::str::from_utf8(&raw[split + 4..]).map_err(|_| "invalid_utf8")?;
-    validate_projection(codec::parse(body)?)
+    codec::parse(body)
 }
 struct Request {
     generation: u64,
@@ -335,6 +338,13 @@ mod tests {
         b["projection"].clone()
     }
     #[test]
+    fn a_missing_selection_is_not_replaced_with_an_unrelated_record(){
+        let mut s=Investigation::default();s.accept(0,Ok(fixture()));let selected=s.selected_id.clone().unwrap();
+        let mut next=fixture();next["rows"].as_array_mut().unwrap().retain(|r|r["id"]!=selected);s.accept(0,Ok(next.clone()));
+        assert_eq!(s.selected_id.as_deref(),Some(selected.as_str()));assert!(s.selection_stale);assert!(s.saved().is_err());
+        if let Some(id)=next["rows"][0]["id"].as_str(){s.select(id).unwrap();assert!(!s.selection_stale);}
+    }
+    #[test]
     fn rights_denial_removes_previously_visible_evidence() {
         let mut s = Investigation {
             projection: Some(fixture()),
@@ -418,6 +428,11 @@ mod tests {
             }
         }
         assert!(validate_projection(v.clone()).is_ok());
+        // Exercise the same shared numeric parser as HTTP, not json! storage.
+        assert!(validate_projection(codec::parse(&v.to_string()).unwrap()).is_ok());
+        let mut bad = v.clone();
+        bad["rows"][0]["assertion"]["support"][0]["byteStart"] = serde_json::json!(12.5);
+        assert!(validate_projection(codec::parse(&bad.to_string()).unwrap()).is_err());
         v["rows"][0]["assertion"]["support"][0]["byteEnd"] = serde_json::json!(0);
         assert!(validate_projection(v).is_err());
     }

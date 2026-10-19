@@ -1,6 +1,7 @@
 /** One loopback origin, view-only sessions and a separate native capability.
  * No arbitrary URL, provider script, source collection, job or canonical write API.
  */
+import {jsonWire} from '../../contracts/json-wire.ts';
 import http from 'node:http';
 import {randomBytes,timingSafeEqual} from 'node:crypto';
 import {readFile,mkdir,writeFile,rename,readdir,open} from 'node:fs/promises';
@@ -49,7 +50,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
  const server=http.createServer({maxHeaderSize:8192,requestTimeout:3000,headersTimeout:3000},async(req,res)=>{
   const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cross-Origin-Opener-Policy':'same-origin',
    'Content-Security-Policy':"default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"};
-  const send=(status,value,type='application/json')=>{res.writeHead(status,{...headers,'Content-Type':type});res.end(type==='application/json'?JSON.stringify(value):value);};
+  const send=(status,value,type='application/json')=>{res.writeHead(status,{...headers,'Content-Type':type});res.end(type==='application/json'?jsonWire(value):value);};
   try{
    const port=req.socket.localPort,origin=`http://127.0.0.1:${port}`;
    if(req.headers.host!==`127.0.0.1:${port}`)throw Error('host-refused');
@@ -86,6 +87,13 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     state={...state,generation:state.generation+1,product:url.searchParams.get('product')??'corridor',lastEvent:{origin:'web',action:'projection-load',requestId:'projection:'+data.id},projectionId:data.id,cutoff:data.cutoff,staleSelection:state.selectedId!==null&&!domainIds.includes(state.selectedId)};
     return send(200,{projection,state});
    }
+   if(req.method==='GET'&&url.pathname==='/api/findings'&&!url.search){
+    if(!projection?.admissionRef||typeof reader.findingsContext!=='function')throw Error('findings-unavailable');
+    const binding=projection,generation=state.generation;
+    const value=await reader.findingsContext({product:state.product,projectionRef:binding.admissionRef,cutoff:binding.cutoff});
+    if(generation!==state.generation||projection!==binding)throw Error('stale-findings-generation');
+    await reader.authorizeDelivery?.(value);if(Buffer.byteLength(JSON.stringify(value))>1048576)throw Error('findings-output-budget');return send(200,value);
+   }
    if(req.method==='POST'&&['/api/event','/native/event'].includes(url.pathname)&&!url.search){
     const event=await body(req);
     if(event.origin!==(native?'native':'web'))throw Error('event-origin-binding');
@@ -98,7 +106,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
      const previous=annotations.get(draft.id)??null,result=annotationRevision(previous,draft);
      if(!previous&&annotations.size>=256)throw Error('annotation-budget');
      if(storageRoot){await mkdir(storageRoot,{recursive:true,mode:0o700});
-      const path=resolve(storageRoot,result.assertionId.slice(7)+'.json');await writeFile(path,JSON.stringify(result),{flag:'wx',mode:0o600});}
+      const path=resolve(storageRoot,result.assertionId.slice(7)+'.json');await writeFile(path,jsonWire(result),{flag:'wx',mode:0o600});}
      annotations.set(result.id,result);return result;
     });return send(200,result);
    }
@@ -107,7 +115,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(req.method==='POST'){
      const input=await body(req);if(Object.keys(input).join(',')!=='projectionId'||input.projectionId!==projection?.id)throw Error('saved-projection-binding');
      const saved={schema:'wls.map-saved-view.v1',state,projectionRef:projection.admissionRef??null,dataMode:projection.dataMode,readOnly:true};
-     await serial(async()=>{await mkdir(storageRoot,{recursive:true,mode:0o700});await writeFile(resolve(storageRoot,'saved-view.tmp'),JSON.stringify(saved),{mode:0o600});await rename(resolve(storageRoot,'saved-view.tmp'),resolve(storageRoot,'saved-view.json'));});
+     await serial(async()=>{await mkdir(storageRoot,{recursive:true,mode:0o700});await writeFile(resolve(storageRoot,'saved-view.tmp'),jsonWire(saved),{mode:0o600});await rename(resolve(storageRoot,'saved-view.tmp'),resolve(storageRoot,'saved-view.json'));});
      return send(200,saved);
     }
     if(req.method==='GET')return send(200,await boundedFile(resolve(storageRoot,'saved-view.json')));

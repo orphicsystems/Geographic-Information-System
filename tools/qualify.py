@@ -3,7 +3,8 @@ import hashlib,json,os,platform,shutil,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs/qualification/current';OUT.mkdir(parents=True,exist_ok=True)
-commands=[('spatial-build',[sys.executable,'tools/build_spatial.py']),
+commands=[('framemapper-build',['node','tools/build_framemapper_runtime.mjs']),
+          ('spatial-build',[sys.executable,'tools/build_spatial.py']),
           ('retrieval-build',[sys.executable,'tools/build_retrieval.py']),
           ('map-build',['node','tools/build_map_workbench.mjs']),
           ('python',[sys.executable,'-m','pytest','-q','tests']),

@@ -5,6 +5,7 @@ const TOOLS=Object.freeze({
  'wls_dossier':{description:'Reopen a pinned retained investigation packet without execution; source mode and export limitations remain explicit.',allowed:['product']},
  'wls_analysis':{description:'Read the retained NCP result, cutoff, source mode and limitations.',allowed:['product']},
  'wls_findings':{description:'Read scoped retained findings without promoting unknown checks.',allowed:['product']},
+ 'wls_findings_context':{description:'Read scoped retained finding dimensions for an exact admitted projection and view cutoff; no computation.',allowed:['product','projectionRef','cutoff']},
  'wls_evidence':{description:'Inspect exact retained evidence under its display rights.',allowed:['id']}
  ,'wls_measurement_context':{description:'Read scoped clocks, quality, quantity basis and uncertainty for an exact selection or a retained scientific fixture.',allowed:['product','cutoff','id','walkthrough']}
 });
@@ -19,6 +20,7 @@ export function read(reader,name,args){
   const method=name.slice(4);if(typeof reader[method]!=='function')throw new QueryError('unavailable','Retained dossier reader is not bound');
   return reader[method](args.product);
  }
+ if(name==='wls_findings_context'){if(Object.keys(args).sort().join(',')!=='cutoff,product,projectionRef'||typeof reader.findingsContext!=='function')throw new QueryError('unavailable','Scoped findings reader unbound');return reader.findingsContext(args);}
  if(name==='wls_evidence'){
   if(Object.keys(args).join(',')!=='id')throw new QueryError('malformed','Evidence identity required');
   return reader.evidence(args.id);

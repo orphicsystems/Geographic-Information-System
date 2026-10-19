@@ -509,5 +509,12 @@
     "destination": "adapters/vendor/ledger/src/fixtures/digest.ts",
     "sha256": "f02e4bfb47d2b32f7e58399ebd4d9147124b7fb07e022a6c88e528698d104423",
     "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "framemapper",
+    "source": "Notations-FrameMapper-RunTime-claude-osiris-physical-economy-7o9g2w/src/lib/economy/types.ts",
+    "destination": "adapters/framemapper/upstream/types.ts",
+    "sha256": "701736f5c4f5cfb3cc3ab1a6aa6bb5846670c46e37b15350cab5ee77add69f7d",
+    "adaptation": "unmodified source bytes; selected pure schema/referential/magnitude rules only"
   }
 ]

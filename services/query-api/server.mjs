@@ -1,3 +1,4 @@
+import {jsonWire} from '../../contracts/json-wire.ts';
 import http from 'node:http';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -6,7 +7,7 @@ import {measurementReader} from './measurement.mjs';
 import {fixtureReader,QueryError} from './query.mjs';
 export function createServer(reader){
  return http.createServer({maxHeaderSize:8192,requestTimeout:3000,headersTimeout:3000},async(req,res)=>{
-  const send=async(status,value)=>{if(status===200)await reader.authorizeDelivery?.(value);const bytes=JSON.stringify(value);if(Buffer.byteLength(bytes)>1048576)throw new QueryError('limit-exceeded','Response exceeds the bounded read profile');res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Connection':'close'});res.end(bytes);};
+  const send=async(status,value)=>{if(status===200)await reader.authorizeDelivery?.(value);const bytes=jsonWire(value);if(Buffer.byteLength(bytes)>1048576)throw new QueryError('limit-exceeded','Response exceeds the bounded read profile');res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Connection':'close'});res.end(bytes);};
   try{
    if(req.method!=='GET'&&!(req.method==='POST'&&req.url==='/v1/retrieval')) throw new QueryError('unauthorized','Fixture service is read-only');
    if(![`127.0.0.1:${req.socket.localPort}`,`localhost:${req.socket.localPort}`].includes(req.headers.host)) throw new QueryError('unauthorized','Host not allowed');
@@ -27,6 +28,12 @@ export function createServer(reader){
    }
    if(url.pathname==='/v1/projection') return await send(200,await reader.query(url.searchParams));
    if(url.pathname==='/v1/evidence'&&[...url.searchParams.keys()].join(',')==='id') return await send(200,await reader.evidence(url.searchParams.get('id')));
+   if(url.pathname==='/v2/findings-context'){
+    if(typeof reader.findingsContext!=='function')throw new QueryError('unavailable','Findings context unbound');
+    const args={};for(const[k,v]of url.searchParams){if(Object.hasOwn(args,k)||!['product','cutoff','projectionRef'].includes(k)||v.length>256)throw new QueryError('malformed','Bounded unique findings arguments required');args[k]=v;}
+    if(Object.keys(args).sort().join(',')!=='cutoff,product,projectionRef')throw new QueryError('malformed','Complete findings scope required');
+    return await send(200,await reader.findingsContext(args));
+   }
    if(url.pathname==='/v2/measurement-context'){
     if(typeof reader.measurement!=='function')throw new QueryError('unavailable','Measurement reader unbound');
     const args={};for(const[k,v]of url.searchParams){if(Object.hasOwn(args,k)||!['product','cutoff','id','walkthrough'].includes(k)||v.length>256)throw new QueryError('malformed','Bounded unique measurement arguments required');args[k]=v;}

@@ -19,7 +19,7 @@ export function validateEvent(input:unknown){
 export function reduce(state:State,input:unknown,availableDomainIds:string[]):State{
  const e=validateEvent(input);if(e.session!==state.session)throw Error('stale_session');
  if(state.seen.includes(String(e.requestId))){if(state.receipts?.[String(e.requestId)]!==digest(e as Json))throw Error('idempotency_conflict');return structuredClone(state);}
- if(Number(e.generation)<state.generation)throw Error('stale_generation');
+ if(Number(e.generation)!==state.generation+1)throw Error('stale_generation');
  const s=structuredClone(state);s.seen=[...s.seen,String(e.requestId)].slice(-256);s.generation=Number(e.generation);
  s.receipts=Object.fromEntries(s.seen.map(id=>[id,id===e.requestId?digest(e as Json):state.receipts?.[id]??'unbound-legacy']));
  s.lastEvent={origin:String(e.origin),action:String(e.action),requestId:String(e.requestId)};

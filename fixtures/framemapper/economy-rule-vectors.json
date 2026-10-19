@@ -1,0 +1,805 @@
+{
+  "schema": "wls.framemapper-rule-vectors.v1",
+  "sourceSha256": "701736f5c4f5cfb3cc3ab1a6aa6bb5846670c46e37b15350cab5ee77add69f7d",
+  "scope": "Actual unchanged upstream validateState outputs; authored technical states, no genuine source qualification.",
+  "cases": [
+    {
+      "name": "valid",
+      "request": {
+        "schema": "wls.framemapper-economy-request.v1",
+        "inputRef": "fixture:state",
+        "state": {
+          "commodity": "fixture-copper",
+          "commodityName": "Authored technical fixture",
+          "entities": [
+            {
+              "id": "ent:mine:a",
+              "kind": "mine",
+              "name": "A",
+              "lat": 45,
+              "lng": -80,
+              "geoPrecision": "site"
+            },
+            {
+              "id": "ent:port:b",
+              "kind": "port",
+              "name": "B"
+            }
+          ],
+          "observations": [
+            {
+              "id": "obs:a",
+              "entityId": "ent:mine:a",
+              "metric": "production",
+              "value": 2,
+              "unit": "Mt/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            },
+            {
+              "id": "obs:price",
+              "entityId": "ent:mine:a",
+              "metric": "price",
+              "value": 3000,
+              "unit": "USD/t",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "flows": [
+            {
+              "id": "flow:a",
+              "fromEntityId": "ent:mine:a",
+              "toEntityId": "ent:port:b",
+              "quantity": 10,
+              "unit": "kt gross/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "mode": "road",
+              "form": "ore",
+              "commodity": "fixture-copper",
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "capacities": [],
+          "dependencies": [],
+          "events": [],
+          "sources": [
+            {
+              "sourceId": "fixture:source-A",
+              "sourceName": "Authored fixture A"
+            }
+          ],
+          "unresolved": [
+            {
+              "scheme": "fixture:provider-id",
+              "identifier": "unresolved-original",
+              "sourceId": "fixture:source-A",
+              "occurrences": 1,
+              "remedy": "Explicit review required."
+            }
+          ]
+        }
+      },
+      "nativeIssues": []
+    },
+    {
+      "name": "duplicate-entity",
+      "request": {
+        "schema": "wls.framemapper-economy-request.v1",
+        "inputRef": "fixture:state",
+        "state": {
+          "commodity": "fixture-copper",
+          "commodityName": "Authored technical fixture",
+          "entities": [
+            {
+              "id": "ent:mine:a",
+              "kind": "mine",
+              "name": "A",
+              "lat": 45,
+              "lng": -80,
+              "geoPrecision": "site"
+            },
+            {
+              "id": "ent:port:b",
+              "kind": "port",
+              "name": "B"
+            },
+            {
+              "id": "ent:mine:a",
+              "kind": "mine",
+              "name": "A",
+              "lat": 45,
+              "lng": -80,
+              "geoPrecision": "site"
+            }
+          ],
+          "observations": [
+            {
+              "id": "obs:a",
+              "entityId": "ent:mine:a",
+              "metric": "production",
+              "value": 2,
+              "unit": "Mt/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            },
+            {
+              "id": "obs:price",
+              "entityId": "ent:mine:a",
+              "metric": "price",
+              "value": 3000,
+              "unit": "USD/t",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "flows": [
+            {
+              "id": "flow:a",
+              "fromEntityId": "ent:mine:a",
+              "toEntityId": "ent:port:b",
+              "quantity": 10,
+              "unit": "kt gross/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "mode": "road",
+              "form": "ore",
+              "commodity": "fixture-copper",
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "capacities": [],
+          "dependencies": [],
+          "events": [],
+          "sources": [
+            {
+              "sourceId": "fixture:source-A",
+              "sourceName": "Authored fixture A"
+            }
+          ],
+          "unresolved": [
+            {
+              "scheme": "fixture:provider-id",
+              "identifier": "unresolved-original",
+              "sourceId": "fixture:source-A",
+              "occurrences": 1,
+              "remedy": "Explicit review required."
+            }
+          ]
+        }
+      },
+      "nativeIssues": [
+        {
+          "severity": "error",
+          "message": "Duplicate entity id: ent:mine:a"
+        }
+      ]
+    },
+    {
+      "name": "unknown-reference",
+      "request": {
+        "schema": "wls.framemapper-economy-request.v1",
+        "inputRef": "fixture:state",
+        "state": {
+          "commodity": "fixture-copper",
+          "commodityName": "Authored technical fixture",
+          "entities": [
+            {
+              "id": "ent:mine:a",
+              "kind": "mine",
+              "name": "A",
+              "lat": 45,
+              "lng": -80,
+              "geoPrecision": "site"
+            },
+            {
+              "id": "ent:port:b",
+              "kind": "port",
+              "name": "B"
+            }
+          ],
+          "observations": [
+            {
+              "id": "obs:a",
+              "entityId": "ent:mine:a",
+              "metric": "production",
+              "value": 2,
+              "unit": "Mt/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            },
+            {
+              "id": "obs:price",
+              "entityId": "ent:mine:a",
+              "metric": "price",
+              "value": 3000,
+              "unit": "USD/t",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "flows": [
+            {
+              "id": "flow:a",
+              "fromEntityId": "ent:mine:missing",
+              "toEntityId": "ent:port:b",
+              "quantity": 10,
+              "unit": "kt gross/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "mode": "road",
+              "form": "ore",
+              "commodity": "fixture-copper",
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "capacities": [],
+          "dependencies": [],
+          "events": [],
+          "sources": [
+            {
+              "sourceId": "fixture:source-A",
+              "sourceName": "Authored fixture A"
+            }
+          ],
+          "unresolved": [
+            {
+              "scheme": "fixture:provider-id",
+              "identifier": "unresolved-original",
+              "sourceId": "fixture:source-A",
+              "occurrences": 1,
+              "remedy": "Explicit review required."
+            }
+          ]
+        }
+      },
+      "nativeIssues": [
+        {
+          "severity": "error",
+          "message": "flow flow:a references unknown entity ent:mine:missing"
+        }
+      ]
+    },
+    {
+      "name": "negative-self-loop",
+      "request": {
+        "schema": "wls.framemapper-economy-request.v1",
+        "inputRef": "fixture:state",
+        "state": {
+          "commodity": "fixture-copper",
+          "commodityName": "Authored technical fixture",
+          "entities": [
+            {
+              "id": "ent:mine:a",
+              "kind": "mine",
+              "name": "A",
+              "lat": 45,
+              "lng": -80,
+              "geoPrecision": "site"
+            },
+            {
+              "id": "ent:port:b",
+              "kind": "port",
+              "name": "B"
+            }
+          ],
+          "observations": [
+            {
+              "id": "obs:a",
+              "entityId": "ent:mine:a",
+              "metric": "production",
+              "value": 2,
+              "unit": "Mt/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            },
+            {
+              "id": "obs:price",
+              "entityId": "ent:mine:a",
+              "metric": "price",
+              "value": 3000,
+              "unit": "USD/t",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "flows": [
+            {
+              "id": "flow:a",
+              "fromEntityId": "ent:mine:a",
+              "toEntityId": "ent:mine:a",
+              "quantity": -5,
+              "unit": "kt gross/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "mode": "road",
+              "form": "ore",
+              "commodity": "fixture-copper",
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "capacities": [],
+          "dependencies": [],
+          "events": [],
+          "sources": [
+            {
+              "sourceId": "fixture:source-A",
+              "sourceName": "Authored fixture A"
+            }
+          ],
+          "unresolved": [
+            {
+              "scheme": "fixture:provider-id",
+              "identifier": "unresolved-original",
+              "sourceId": "fixture:source-A",
+              "occurrences": 1,
+              "remedy": "Explicit review required."
+            }
+          ]
+        }
+      },
+      "nativeIssues": [
+        {
+          "severity": "error",
+          "message": "Flow flow:a is a self-loop"
+        },
+        {
+          "severity": "error",
+          "message": "Flow flow:a has negative quantity"
+        }
+      ]
+    },
+    {
+      "name": "missing-provenance",
+      "request": {
+        "schema": "wls.framemapper-economy-request.v1",
+        "inputRef": "fixture:state",
+        "state": {
+          "commodity": "fixture-copper",
+          "commodityName": "Authored technical fixture",
+          "entities": [
+            {
+              "id": "ent:mine:a",
+              "kind": "mine",
+              "name": "A",
+              "lat": 45,
+              "lng": -80,
+              "geoPrecision": "site"
+            },
+            {
+              "id": "ent:port:b",
+              "kind": "port",
+              "name": "B"
+            }
+          ],
+          "observations": [
+            {
+              "id": "obs:a",
+              "entityId": "ent:mine:a",
+              "metric": "production",
+              "value": 2,
+              "unit": "Mt/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {}
+            },
+            {
+              "id": "obs:price",
+              "entityId": "ent:mine:a",
+              "metric": "price",
+              "value": 3000,
+              "unit": "USD/t",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "flows": [
+            {
+              "id": "flow:a",
+              "fromEntityId": "ent:mine:a",
+              "toEntityId": "ent:port:b",
+              "quantity": 10,
+              "unit": "kt gross/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "mode": "road",
+              "form": "ore",
+              "commodity": "fixture-copper",
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "capacities": [],
+          "dependencies": [],
+          "events": [],
+          "sources": [
+            {
+              "sourceId": "fixture:source-A",
+              "sourceName": "Authored fixture A"
+            }
+          ],
+          "unresolved": [
+            {
+              "scheme": "fixture:provider-id",
+              "identifier": "unresolved-original",
+              "sourceId": "fixture:source-A",
+              "occurrences": 1,
+              "remedy": "Explicit review required."
+            }
+          ]
+        }
+      },
+      "nativeIssues": [
+        {
+          "severity": "error",
+          "message": "Record obs:a lacks provenance (sourceId/retrievedAt)"
+        }
+      ]
+    },
+    {
+      "name": "coordinate-mismatch",
+      "request": {
+        "schema": "wls.framemapper-economy-request.v1",
+        "inputRef": "fixture:state",
+        "state": {
+          "commodity": "fixture-copper",
+          "commodityName": "Authored technical fixture",
+          "entities": [
+            {
+              "id": "ent:mine:a",
+              "kind": "mine",
+              "name": "A",
+              "lat": 123,
+              "geoPrecision": "site"
+            },
+            {
+              "id": "ent:port:b",
+              "kind": "port",
+              "name": "B"
+            }
+          ],
+          "observations": [
+            {
+              "id": "obs:a",
+              "entityId": "ent:mine:a",
+              "metric": "production",
+              "value": 2,
+              "unit": "Mt/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            },
+            {
+              "id": "obs:price",
+              "entityId": "ent:mine:a",
+              "metric": "price",
+              "value": 3000,
+              "unit": "USD/t",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "flows": [
+            {
+              "id": "flow:a",
+              "fromEntityId": "ent:mine:a",
+              "toEntityId": "ent:port:b",
+              "quantity": 10,
+              "unit": "kt gross/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "mode": "road",
+              "form": "ore",
+              "commodity": "fixture-copper",
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "capacities": [],
+          "dependencies": [],
+          "events": [],
+          "sources": [
+            {
+              "sourceId": "fixture:source-A",
+              "sourceName": "Authored fixture A"
+            }
+          ],
+          "unresolved": [
+            {
+              "scheme": "fixture:provider-id",
+              "identifier": "unresolved-original",
+              "sourceId": "fixture:source-A",
+              "occurrences": 1,
+              "remedy": "Explicit review required."
+            }
+          ]
+        }
+      },
+      "nativeIssues": [
+        {
+          "severity": "error",
+          "message": "Entity ent:mine:a has only one of lat/lng"
+        },
+        {
+          "severity": "error",
+          "message": "Entity ent:mine:a lat out of range"
+        }
+      ]
+    },
+    {
+      "name": "malformed-known-at",
+      "request": {
+        "schema": "wls.framemapper-economy-request.v1",
+        "inputRef": "fixture:state",
+        "state": {
+          "commodity": "fixture-copper",
+          "commodityName": "Authored technical fixture",
+          "entities": [
+            {
+              "id": "ent:mine:a",
+              "kind": "mine",
+              "name": "A",
+              "lat": 45,
+              "lng": -80,
+              "geoPrecision": "site"
+            },
+            {
+              "id": "ent:port:b",
+              "kind": "port",
+              "name": "B"
+            }
+          ],
+          "observations": [
+            {
+              "id": "obs:a",
+              "entityId": "ent:mine:a",
+              "metric": "production",
+              "value": 2,
+              "unit": "Mt/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              },
+              "knownAt": "yesterday"
+            },
+            {
+              "id": "obs:price",
+              "entityId": "ent:mine:a",
+              "metric": "price",
+              "value": 3000,
+              "unit": "USD/t",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "flows": [
+            {
+              "id": "flow:a",
+              "fromEntityId": "ent:mine:a",
+              "toEntityId": "ent:port:b",
+              "quantity": 10,
+              "unit": "kt gross/y",
+              "basis": "gross_weight",
+              "period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+              },
+              "mode": "road",
+              "form": "ore",
+              "commodity": "fixture-copper",
+              "valueKind": "representative",
+              "confidence": "low",
+              "provenance": {
+                "sourceId": "fixture:source-A",
+                "sourceName": "Authored fixture A",
+                "retrievedAt": "2026-10-19T01:00:00Z"
+              }
+            }
+          ],
+          "capacities": [],
+          "dependencies": [],
+          "events": [],
+          "sources": [
+            {
+              "sourceId": "fixture:source-A",
+              "sourceName": "Authored fixture A"
+            }
+          ],
+          "unresolved": [
+            {
+              "scheme": "fixture:provider-id",
+              "identifier": "unresolved-original",
+              "sourceId": "fixture:source-A",
+              "occurrences": 1,
+              "remedy": "Explicit review required."
+            }
+          ]
+        }
+      },
+      "nativeIssues": [
+        {
+          "severity": "error",
+          "message": "Observation obs:a has malformed knownAt"
+        }
+      ]
+    }
+  ]
+}

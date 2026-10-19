@@ -7,7 +7,7 @@ test('semantic selection is idempotent, namespaced, snapshot-bound and preserves
  assert.throws(()=>reduce(s,{...event,payload:{...event.payload,domainId:'changed'}},[]),/idempotency_conflict/);
  assert.throws(()=>reduce(s,{...event,requestId:'another',generation:0},[]),/stale_generation/);
  assert.throws(()=>reduce(s,{...event,session:'old'},[]),/stale_session/);
- assert.throws(()=>reduce(s,{...event,requestId:'another',payload:{...event.payload,projectionId:'different'}},[]),/projection_mismatch/);
+ assert.throws(()=>reduce(s,{...event,requestId:'another',generation:2,payload:{...event.payload,projectionId:'different'}},[]),/projection_mismatch/);
  assert.throws(()=>validateEvent({...event,capability:'execute'}));assert.throws(()=>validateEvent({...event,action:'fetch',payload:{url:'http://localhost'}}));
 });
 test('one layer registry preserves rights and source refs; annotations conflict and spatial transforms refuse',()=>{
@@ -29,3 +29,10 @@ test('18 immutable review snapshots remain separate from the three selected runt
 });
 import {parseStrict,digest}from'../contracts/codec.ts';
 for(const c of JSON.parse(readFileSync(new URL('../fixtures/map-workbench/events.json',import.meta.url),'utf8')))test('shared map event '+c.name,()=>{const call=()=>validateEvent(parseStrict(c.raw));if(c.valid)assert.equal(digest(call()),c.digest);else assert.throws(call);});
+test('a distinct view event must advance exactly one generation; retries remain idempotent',()=>{
+ const one=reduce(state,event,['domain:restriction']);
+ assert.throws(()=>reduce(one,{...event,requestId:'same-generation'},[]),/stale_generation/);
+ assert.throws(()=>reduce(one,{...event,requestId:'skipped-generation',generation:100},[]),/stale_generation/);
+ const two=reduce(one,{...event,requestId:'next',generation:2,action:'camera',payload:{longitude:179,latitude:42,zoom:7}},[]);
+ assert.equal(two.generation,2);assert.deepEqual(two.camera,{longitude:179,latitude:42,zoom:7});assert.deepEqual(reduce(two,{...event,requestId:'next',generation:2,action:'camera',payload:two.camera},[]),two);
+});

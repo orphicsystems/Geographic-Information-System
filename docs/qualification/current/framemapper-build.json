@@ -1,0 +1,30 @@
+{
+  "bundleDigest": "sha256:b2c09c589481a41ec7d9415c2590464c899601e7c3c575c80371e2964476ea0b",
+  "compiler": "esbuild/0.28.2",
+  "schema": "wls.framemapper-runtime.v1",
+  "nodeVersion": "v24.19.0",
+  "nodeExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+  "nodeDigest": "sha256:bc17c508ffeed0ec622934f9b7fa72f8e78da65350e63c3eceb56fa688aa5e12",
+  "sourcePins": [
+    {
+      "path": "services/framemapper-worker/main.mjs",
+      "digest": "sha256:6f2b2686c5babb893b44e10c98234b2a00dbf5d656698a8ef0c5f96c56d8bf13"
+    },
+    {
+      "path": "adapters/framemapper/economy.ts",
+      "digest": "sha256:d3e1c3e914bd55fde0fe7af41268958e740e113b79033f3fe6154bb42520515d"
+    },
+    {
+      "path": "adapters/framemapper/upstream/types.ts",
+      "digest": "sha256:701736f5c4f5cfb3cc3ab1a6aa6bb5846670c46e37b15350cab5ee77add69f7d"
+    },
+    {
+      "path": "contracts/codec.ts",
+      "digest": "sha256:1d1cc2ba8ebdfa29165b415476e63500953620245f644733a9a19fef25902432"
+    },
+    {
+      "path": "contracts/json-wire.ts",
+      "digest": "sha256:86e52cf13202607458555e03b6fa54b465d17ed9fe07c86b5f85ce771f403f4d"
+    }
+  ]
+}

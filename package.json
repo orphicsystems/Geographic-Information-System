@@ -13,7 +13,7 @@
     "serve:map": "node services/map-browser-bff/server.mjs",
     "build:ledger": "node tools/build_ledger_runtime.mjs",
     "typecheck": "tsc --noEmit",
-    "pretest": "node tools/build_ledger_harness.mjs && node tools/build_ledger_runtime.mjs",
+    "pretest": "node tools/build_ledger_harness.mjs && node tools/build_ledger_runtime.mjs && node tools/build_framemapper_runtime.mjs",
     "mcp": "node services/query-api/mcp.mjs"
   },
   "devDependencies": {

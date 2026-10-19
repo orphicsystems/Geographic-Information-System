@@ -7,23 +7,27 @@ the existing private repository ID 1424870323, not a replacement app. Read curre
 headers describing earlier lack of authorization are historical; the current user
 has authorized implementation. Preserve source/admission/execution/verification IDs.
 
-The latest checkpoint connects strict native reviewed maps, Ledger-backed
-FrameMapper candidate projections, seven-dimension verification and retained recorded
-packets with independent offline verification and pinned rights-aware HTTP/MCP reads.
-Two local E7 intersection operations and a canonical geometry execution path join
-Ledger → native NCP → verification → packet. Fourteen operations are registered.
-Native NCP occurrence JSON now uses pipelineBytes() for exact retention and raw-byte
-reopening: JavaScript must not reserialize native integral floats or reissue seals.
-The earlier crash recovery, DAF/NCP cancellation, source normalization and bounded
-D1 lexical read integration remain present. All work is technical CPU qualification;
-genuine source/product and full release acceptance remain unfinished.
+The latest checkpoint adds selected unchanged FrameMapper economy rules under a
+fixed compiled TypeScript native NCP worker, with exact source/executable pins and
+Ledger-bound proposed-state evidence. Fifteen operations are registered. Scoped
+seven-dimension findings now reach exact projection/cutoff-bound native/browser/MCP
+reads, separately from export permissions. Signed-zero transport, native numeric
+byte-offset/generation parsing, camera/generation sequencing and stale-selection
+handling have regressions. Native results now virtualize and sort with stable domain
+selection; receipt age is explicitly measured from received time at the shown cutoff. The CPU recorded walkthrough keeps semantic failure and
+unknown checks visible, omits synthetic route geometry and uses source-based titles.
+Native NCP occurrence bytes/seals still reopen without serialization or rerun.
+Earlier review, geometry, Ledger recovery, DAF/NCP cancellation, source normalizers
+and bounded D1 lexical reads remain present. All work is technical CPU qualification;
+genuine source/product, full browser and release acceptance remain unfinished.
 
 Proceed through the remaining base order and dependencies. Independently buildable
 engineering must continue while source/model/rights inputs remain blocked. Next:
 
 1. Finish the remaining T14–T18 genuine entity/facility/route/ownership workflows,
-   selected upstream FrameMapper economy/industrial rule migration and independent
-   verifier/UI inspection. The native packet/reopen path now exists; extend all
+   remaining upstream FrameMapper industrial/scene rule migration and independent
+   scientific verifier workflows. Selected pure economy rules and scoped inspector
+   reads now exist; finish all original workflow and evidence criteria. The native packet/reopen path now exists; extend all
    required dependency families and production roles without treating technical
    fixture reviewer/rights declarations as real qualification.
 2. Complete remaining T19–T24 source adapters and genuine dossiers. CanadaBuys is

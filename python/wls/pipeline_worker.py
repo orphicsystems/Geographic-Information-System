@@ -24,13 +24,13 @@ def invoke(request):
         from .runtime import bind_ncp
         from .ncp import domain_recording, execute
         operation=request['operation']
-        if operation not in ('wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1','wls.temporal-features.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1'):raise ValueError('unsupported-retained-operation')
+        if operation not in ('wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1','wls.temporal-features.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1','wls.framemapper.inspect-state.v1'):raise ValueError('unsupported-retained-operation')
         payload=request['payload']
         if not request['inputRefs']:raise ValueError('admitted-input-refs-required')
         registry=bind_ncp(cancelled=CANCELLED)
         run=domain_recording(payload,request['inputRefs'],mode='recorded')
         execution,result=execute(registry,run,{'revision':0,'channel':'event','interval_s':[0,1]},operation,payload)
-        return {'schema':'wls.ncp-retained-occurrence.v1' if operation.startswith('wls.geo.') else 'wls.ncp-domain-occurrence.v1','recording':run,'execution':execution,'result':result,
+        return {'schema':'wls.ncp-retained-occurrence.v1' if operation.startswith(('wls.geo.','wls.framemapper.')) else 'wls.ncp-domain-occurrence.v1','recording':run,'execution':execution,'result':result,
                 'disposition':{'worker_cancelled':'cancelled','worker_time-limited':'time-limited','worker_failed':'failed'}.get(execution.get('refusal',{}).get('code'),execution['status'])}
     if action=='reopen-retained':
         occurrence=request['occurrence']

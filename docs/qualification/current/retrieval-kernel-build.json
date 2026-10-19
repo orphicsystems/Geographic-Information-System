@@ -1,6 +1,6 @@
 {
   "schema": "wls.retrieval-kernel-build.v1",
-  "binarySha256": "a7150bc2e494deae858754e976d11190fd64f42ee20e340fc9633fc418adaef2",
+  "binarySha256": "e1b3175a8f0d0afe213a47a01b5814737402345db7fe939bab71b2c68e6bcf52",
   "files": [
     {
       "path": "services/retrieval-engine/src/lib.rs",
@@ -20,7 +20,7 @@
     },
     {
       "path": "apps/bevy-dashboard/src/codec.rs",
-      "sha256": "aadf7f8f36a9e7241188cba4c4c6319cc539e5fc49f58afef498398757c4c840"
+      "sha256": "af341e03f1964ae47d097af2c552ed7cf3c1f4727f5de6a720c7c5f421c70664"
     },
     {
       "path": "apps/bevy-dashboard/src/map_contract.rs",

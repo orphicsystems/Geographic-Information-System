@@ -1,3 +1,4 @@
+import {jsonWire} from '../../contracts/json-wire.ts';
 import {Server}from'@modelcontextprotocol/sdk/server/index.js';
 import {StdioServerTransport}from'@modelcontextprotocol/sdk/server/stdio.js';
 import {ListToolsRequestSchema,CallToolRequestSchema}from'@modelcontextprotocol/sdk/types.js';
@@ -10,7 +11,7 @@ export function createMcp(reader){
  const server=new Server({name:'world-logistics-systems-read',version:'0.1.0'},{capabilities:{tools:{}}});
  server.setRequestHandler(ListToolsRequestSchema,async()=>({tools:descriptors()}));
  server.setRequestHandler(CallToolRequestSchema,async request=>{
-  try{const value=await read(reader,request.params.name,request.params.arguments??{});await reader.authorizeDelivery?.(value);if(Buffer.byteLength(JSON.stringify(value))>1048576)throw Error('read-output-limit');return{content:[{type:'text',text:JSON.stringify(value)}],isError:false};}
+  try{const value=await read(reader,request.params.name,request.params.arguments??{});await reader.authorizeDelivery?.(value);if(Buffer.byteLength(JSON.stringify(value))>1048576)throw Error('read-output-limit');return{content:[{type:'text',text:jsonWire(value)}],isError:false};}
   catch(error){return{content:[{type:'text',text:JSON.stringify({code:error.code??'unavailable',message:error.code?error.message:'Read unavailable'})}],isError:true};}
  });return server;
 }

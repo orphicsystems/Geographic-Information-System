@@ -312,11 +312,11 @@
     "path": "Notations-FrameMapper-RunTime-claude-osiris-physical-economy-7o9g2w/src/lib/economy/types.ts",
     "sha256": "701736f5c4f5cfb3cc3ab1a6aa6bb5846670c46e37b15350cab5ee77add69f7d",
     "license": "GPL-3.0 plus upstream MIT attribution where applicable",
-    "decision": "review-only; no upstream implementation copied",
-    "destination": null,
-    "adaptationStatus": "not-migrated",
-    "parityEvidence": null,
-    "scope": "Upstream regression where named; not destination parity or integration qualification"
+    "decision": "Retain unchanged selected pure types/validation/magnitude rules; not the upstream canonical store or command engine",
+    "destination": "adapters/framemapper/upstream/types.ts",
+    "adaptationStatus": "bounded-native-ncp-integration",
+    "parityEvidence": "docs/qualification/current/node.log",
+    "scope": "Pure validation/rate scaling; original identifiers and basis declarations retained; no admission or truth promotion"
   },
   {
     "reference": "REF-03",

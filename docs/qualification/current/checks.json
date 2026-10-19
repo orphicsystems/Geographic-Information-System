@@ -4,6 +4,16 @@
   "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
   "checks": [
     {
+      "check": "framemapper-build",
+      "command": [
+        "node",
+        "tools/build_framemapper_runtime.mjs"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.6241397060075542
+    },
+    {
       "check": "spatial-build",
       "command": [
         "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/.venv/bin/python",
@@ -11,7 +21,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.6186681469989708
+      "elapsedSeconds": 2.4210687890008558
     },
     {
       "check": "retrieval-build",
@@ -21,7 +31,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.47099545699893497
+      "elapsedSeconds": 2.080482296005357
     },
     {
       "check": "map-build",
@@ -31,7 +41,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.5678529049910139
+      "elapsedSeconds": 0.5195138239942025
     },
     {
       "check": "python",
@@ -44,7 +54,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 23.840951201011194
+      "elapsedSeconds": 36.47051126600127
     },
     {
       "check": "node",
@@ -54,7 +64,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 76.30981277300452
+      "elapsedSeconds": 72.86096038100368
     },
     {
       "check": "typecheck",
@@ -65,7 +75,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 5.921262548989034
+      "elapsedSeconds": 2.6477988279948477
     },
     {
       "check": "rust",
@@ -78,7 +88,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 10.947361810001894
+      "elapsedSeconds": 16.308642176998546
     },
     {
       "check": "native-build",
@@ -94,7 +104,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.46873361901089083
+      "elapsedSeconds": 10.868226663005771
     }
   ],
   "scope": "CPU offline tests and build; no genuine-source, inference, hosted CI or physical GPU qualification"

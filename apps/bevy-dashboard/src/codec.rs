@@ -1,6 +1,13 @@
 use serde_json::{Map, Number, Value};
 use sha2::{Digest, Sha256};
 
+/// JSON numbers follow the shared binary64 policy, independent of serde's
+/// integer/float storage variant. Negative zero is not an unsigned offset.
+pub fn safe_u64(v: &Value) -> Option<u64> {
+    v.as_f64().filter(|n| n.is_finite() && !n.is_sign_negative()
+        && n.fract() == 0.0 && *n <= 9_007_199_254_740_991.0).map(|n| n as u64)
+}
+
 pub fn parse(raw: &str) -> Result<Value, String> {
     if raw.len() > 1_048_576 {
         return Err("size_limit".into());
@@ -180,6 +187,15 @@ pub fn digest(v: &Value) -> Result<String, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn unsigned_fields_use_numeric_policy_not_json_storage_variants() {
+        for raw in ["0", "12", "12.0", "12e0", "9007199254740991"] {
+            assert!(safe_u64(&parse(raw).unwrap()).is_some(), "{raw}");
+        }
+        for raw in ["-0", "-0.0", "-1", "12.5", "null", "\"12\""] {
+            assert!(safe_u64(&parse(raw).unwrap()).is_none(), "{raw}");
+        }
+    }
     #[test]
     fn shared_golden_vectors() {
         let vectors: Value = serde_json::from_str(include_str!(

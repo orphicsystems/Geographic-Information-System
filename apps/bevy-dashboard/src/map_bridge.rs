@@ -126,9 +126,10 @@ impl Default for MapBridge {
                         && remote["state"]["selectedId"] != json!(current.selected_id)
                     {
                         sequence += 1;
-                        let generation = remote["state"]["generation"].as_u64().unwrap_or(0) + 1;
-                        let event = json!({"schema":"wls.map-event.v1","requestId":format!("native:{start}:{sequence}"),"session":remote["state"]["session"],"generation":generation,"capability":"view","origin":"native","action":"select","payload":{"domainId":current.selected_id,"projectionId":current.projection_id}});
-                        response = exchange("/native/event", Some(&event), &capability);
+                        if let Some(generation) = crate::codec::safe_u64(&remote["state"]["generation"]).filter(|n| *n < 9_007_199_254_740_991) {
+                            let event = json!({"schema":"wls.map-event.v1","requestId":format!("native:{start}:{sequence}"),"session":remote["state"]["session"],"generation":generation+1,"capability":"view","origin":"native","action":"select","payload":{"domainId":current.selected_id,"projectionId":current.projection_id}});
+                            response = exchange("/native/event", Some(&event), &capability);
+                        } else { response = Err("invalid_map_generation".into()); }
                     }
                     if response.is_ok(){previous = Some(current.clone());}
                 }
