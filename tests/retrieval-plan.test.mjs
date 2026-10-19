@@ -61,3 +61,10 @@ test('native semantic reads require complete normalized vectors and retain relev
   const malformed=structuredClone(plan);change(malformed[1].arguments);await assert.rejects(kernelBinding().execute(input(malformed)),/REFUSED/);
  }
 });
+test('native packet stage is terminal, bounded and cannot silently truncate mandatory evidence',async()=>{
+ const valid=[node('seed','ResolveEntity',{record_ids:['a','b']}),node('packet','AssemblePacket',{},['seed'])];
+ const result=await kernelBinding().execute(input(valid));assert.deepEqual(result.plan.record_refs.map(r=>r.id),['a','b']);
+ for(const plan of [[...valid,node('after','SelectEvidence',{limit:1},['packet'])],[node('packet','AssemblePacket',{shell:'whoami'},['seed'])],[node('packet','AssemblePacket',{})],[node('seed','ResolveEntity',{record_ids:[]}),node('packet','AssemblePacket',{},['seed'])]])await assert.rejects(kernelBinding().execute(input(plan)),/REFUSED/);
+ const many=Array.from({length:21},(_,i)=>({record:ref('record:'+i),text:'fixture',embedding:null})),plan=[node('seed','ResolveEntity',{record_ids:many.map(d=>d.record.id)}),node('packet','AssemblePacket',{},['seed'])];
+ const p=input(plan);p.documents=many;p.snapshot_digest=digest({documents:many,relations,plan});p.relations=[];p.snapshot_digest=digest({documents:many,relations:[],plan});await assert.rejects(kernelBinding().execute(p),/REFUSED/);
+});

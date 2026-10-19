@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wls.retrieval-packet-sidecar.v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "wls.retrieval-packet-sidecar.v1"
+    },
+    "adapter_profile_ref": {
+      "const": "wls:retrieval-native-evidence-packet.v1"
+    },
+    "normalized_request_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "semantic_snapshot_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "build_manifest_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "current_access_attestation_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "candidate_manifest_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "exposure_manifest_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "native_packet_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "mapping_manifest_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "native_packet_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "operation_status": {
+      "enum": [
+        "complete",
+        "partial"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "complete",
+            "partial"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "state",
+        "reason_codes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "adapter_profile_ref",
+    "normalized_request_ref",
+    "semantic_snapshot_ref",
+    "build_manifest_ref",
+    "current_access_attestation_ref",
+    "candidate_manifest_ref",
+    "exposure_manifest_ref",
+    "native_packet_ref",
+    "mapping_manifest_ref",
+    "native_packet_digest",
+    "operation_status",
+    "coverage"
+  ],
+  "additionalProperties": false
+}

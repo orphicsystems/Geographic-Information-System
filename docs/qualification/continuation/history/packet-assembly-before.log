@@ -1,0 +1,31 @@
+✖ AssemblePacket binds native bytes, source revisions/locators, restart and fresh delivery without admission (4368.887908ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5003.886826
+
+✖ failing tests:
+
+test at tests/retrieval-packet.test.mjs:9:1
+✖ AssemblePacket binds native bytes, source revisions/locators, restart and fresh delivery without admission (4368.887908ms)
+  AssertionError [ERR_ASSERTION]: {"schema":"wls.retrieval-result.v1","contract_profile_ref":"wls:retrieval-cpu.v1","request_id":"request:packet","result_id":"retrieval-result:cbba2a85-a5d6-4950-8c12-5634bbceb429","attempt_id":"retrieval-attempt:78744e8c-f237-4f19-a7b6-e5163317b34a","normalized_request_ref":"normalized-request:8bc64f64-a32c-46e8-afdb-9d9506baed21","operation_status":"unavailable","answer_disposition":"unavailable","branch_results":[],"coverage":{"state":"unavailable","reason_codes":["required-scope-unavailable"]},"budget_usage":{"budget_profile_ref":"wls:interactive.v1","stages":[{"stage":"total-including-queue","elapsed_ms":5.466545000000224,"examined_count":null}]},"outputs":[],"limitations":[],"errors":[{"code":"retrieval-unavailable","stage":"retrieval","message":"The requested scope or a required dependency is unavailable."}],"page":{"ordinal":0,"total":null,"terminal":true}}
+  + actual - expected
+  
+  + 'unavailable'
+  - 'partial'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ab55aa0861cc/World-Logistics-Systems/tests/retrieval-packet.test.mjs:35:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'unavailable',
+    expected: 'partial',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -2,6 +2,8 @@
 from copy import deepcopy
 import hashlib
 import json
+import re
+from .validate import instant
 from .codec import digest
 from .rights import evaluate
 
@@ -42,14 +44,23 @@ def build_packet(investigation, artifacts, profiles, *, product, at):
     return packet
 
 def verify_packet(packet):
+    if not isinstance(packet,dict) or set(packet)!={'schema','investigation','manifest','artifactsHex','createdAt','externalDelivery','limitations','packetDigest'}:raise ValueError('packet-fields')
     if packet.get('schema')!='wls.evidence-packet.v1':raise ValueError('unsupported-packet-version')
+    if packet['externalDelivery'] is not False or not isinstance(packet['manifest'],list) or not isinstance(packet['artifactsHex'],dict) or not isinstance(packet['limitations'],list) or any(not isinstance(x,str) for x in packet['limitations']):raise ValueError('packet-contract')
+    if not isinstance(packet['createdAt'],str) or instant(packet['createdAt']).tzinfo is None:raise ValueError('packet-time')
     if packet.get('packetDigest')!=digest({k:v for k,v in packet.items() if k!='packetDigest'}):raise ValueError('packet-integrity')
     ids=set()
     for entry in packet['manifest']:
+        if not isinstance(entry,dict) or set(entry)!={'id','digest','sizeBytes','rightsRef','included','disposition'}:raise ValueError('artifact-fields')
+        if any(not isinstance(entry[k],str) or not entry[k] for k in ['id','rightsRef','disposition']) or type(entry['included']) is not bool or not isinstance(entry['digest'],str) or not re.fullmatch(r'sha256:[0-9a-f]{64}',entry['digest']):raise ValueError('artifact-contract')
+        n=entry['sizeBytes']
+        if isinstance(n,bool) or not isinstance(n,(int,float)) or int(n)!=n or not 0<=n<=1048576:raise ValueError('artifact-size')
         if entry['id'] in ids:raise ValueError('duplicate-artifact')
         ids.add(entry['id'])
         if entry['included']:
-            raw=bytes.fromhex(packet['artifactsHex'][entry['id']])
+            text=packet['artifactsHex'].get(entry['id'])
+            if not isinstance(text,str) or not re.fullmatch(r'(?:[0-9a-f]{2})*',text):raise ValueError('artifact-encoding')
+            raw=bytes.fromhex(text)
             if len(raw)!=entry['sizeBytes'] or 'sha256:'+hashlib.sha256(raw).hexdigest()!=entry['digest']:raise ValueError('artifact-integrity')
         elif entry['id'] in packet['artifactsHex']:raise ValueError('excluded-artifact-present')
     if set(packet['artifactsHex'])!={e['id'] for e in packet['manifest'] if e['included']}:raise ValueError('artifact-membership')

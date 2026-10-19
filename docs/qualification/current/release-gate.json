@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:9f939674029d1fbb9e8047c80f6d45a1444c48d74ca667e80c37f8dd608daba5",
+  "sourceRevision": "sha256:46eda225898602c7638544c843ebb6a5795980f675a9412efb8c145056bd4d46",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -36,7 +36,7 @@
     {
       "requirement": "T06",
       "status": "open",
-      "reason": "Complete native packet adapters, production authentication/roles and all remaining query requirements."
+      "reason": "Complete production authentication/roles, general index/model lifecycle and the remaining query requirements."
     },
     {
       "requirement": "T07",
@@ -176,7 +176,7 @@
     {
       "requirement": "T34",
       "status": "open",
-      "reason": "Finish AssemblePacket/native mapping, broader temporal/spatial composition, qualified model generation and adjudicated retrieval/benefit/resource benchmarks."
+      "reason": "Complete broader temporal/spatial semantics, qualified model generation and the grouped retrieval/benefit/resource benchmark; eleven bounded tags do not accept full D1."
     },
     {
       "requirement": "T35",
@@ -201,7 +201,7 @@
     {
       "requirement": "T39",
       "status": "open",
-      "reason": "Complete native packet/sidecar profiles, production authentication, full model lifecycle and the grouped 120-question benchmark; general temporal/spatial profiles remain gated."
+      "reason": "Complete production authentication, full model/index lifecycle and the grouped 120-question benchmark; genuine product, broader semantic and UI packet workflows remain open."
     },
     {
       "requirement": "T40",
@@ -246,7 +246,7 @@
     {
       "requirement": "T48",
       "status": "open",
-      "reason": "Continue all outstanding source/product/UI/imagery, packet, model/evaluation, production and release criteria. These technical fixtures do not accept the entire order."
+      "reason": "Continue outstanding source/product/UI/imagery, model/evaluation, production and release work. No genuine dossier or whole-order acceptance is asserted."
     },
     {
       "requirement": "F01-F24-membership",
@@ -381,7 +381,7 @@
     {
       "requirement": "D1",
       "status": "open",
-      "reason": "Native packet/sidecar assembly, broader registered temporal/spatial composition, qualified model generation/rights, production roles and the adjudicated 120-question benchmark remain open. Ten bounded retained-read operators and exact-scan generations do not close D1."
+      "reason": "Eleven bounded backend tags now include a negotiated artifact-only native packet/mapping/delivery profile. Broader temporal/spatial semantics, qualified model generation/rights, production roles, packet UI workflows and the adjudicated 120-question benchmark remain open; these checks do not close D1."
     },
     {
       "requirement": "genuine-materials",

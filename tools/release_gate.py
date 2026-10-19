@@ -20,7 +20,7 @@ def reconcile():
     # Current code/test evidence cannot stand in for adjudicated source/model,
     # assistive-technology, physical-host or production acceptance records.
     gate('M01-M32',False,'Complete individual MapLibre acceptance remains open; see docs/map-workbench/status.md and its governing order.')
-    gate('D1',False,'Native packet/sidecar assembly, broader registered temporal/spatial composition, qualified model generation/rights, production roles and the adjudicated 120-question benchmark remain open. Ten bounded retained-read operators and exact-scan generations do not close D1.')
+    gate('D1',False,'Eleven bounded backend tags now include a negotiated artifact-only native packet/mapping/delivery profile. Broader temporal/spatial semantics, qualified model generation/rights, production roles, packet UI workflows and the adjudicated 120-question benchmark remain open; these checks do not close D1.')
     for product in ['materials','corridor','procurement']:
         gate('genuine-'+product,False,'No accepted genuine product dossier and named decision evaluation is retained for this criterion; technical fixtures do not qualify it.')
     gate('trained-GeoAI',False,'Licensed comparable image pair, offline weights/constructor/environment and independent grouped labels are not qualified.')

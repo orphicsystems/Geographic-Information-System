@@ -1,0 +1,130 @@
+....FFF.FFF                                                              [100%]
+=================================== FAILURES ===================================
+_______ test_native_packet_rehashed_contract_forgeries_refuse[<lambda>0] _______
+
+change = <function <lambda> at 0x7fc50713db20>
+
+    @pytest.mark.parametrize('change',[
+     lambda p:p.update(externalDelivery=True),
+     lambda p:p.update(undocumentedField='not-native-v1'),
+     lambda p:p['manifest'][0].update(included=1),
+     lambda p:p['manifest'][0].update(sizeBytes=True),
+     lambda p:p['manifest'][0].update(extra='not-native-v1'),
+     lambda p:p['artifactsHex'].update(a=p['artifactsHex']['a'].upper()),
+     lambda p:p.update(createdAt='not-a-time'),
+    ])
+    def test_native_packet_rehashed_contract_forgeries_refuse(change):
+     p=packet();change(p);p['packetDigest']=digest({k:v for k,v in p.items() if k!='packetDigest'})
+>    with pytest.raises(ValueError):verify_packet(p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_evidence.py:44: Failed
+_______ test_native_packet_rehashed_contract_forgeries_refuse[<lambda>1] _______
+
+change = <function <lambda> at 0x7fc50713dbc0>
+
+    @pytest.mark.parametrize('change',[
+     lambda p:p.update(externalDelivery=True),
+     lambda p:p.update(undocumentedField='not-native-v1'),
+     lambda p:p['manifest'][0].update(included=1),
+     lambda p:p['manifest'][0].update(sizeBytes=True),
+     lambda p:p['manifest'][0].update(extra='not-native-v1'),
+     lambda p:p['artifactsHex'].update(a=p['artifactsHex']['a'].upper()),
+     lambda p:p.update(createdAt='not-a-time'),
+    ])
+    def test_native_packet_rehashed_contract_forgeries_refuse(change):
+     p=packet();change(p);p['packetDigest']=digest({k:v for k,v in p.items() if k!='packetDigest'})
+>    with pytest.raises(ValueError):verify_packet(p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_evidence.py:44: Failed
+_______ test_native_packet_rehashed_contract_forgeries_refuse[<lambda>2] _______
+
+change = <function <lambda> at 0x7fc50713dc60>
+
+    @pytest.mark.parametrize('change',[
+     lambda p:p.update(externalDelivery=True),
+     lambda p:p.update(undocumentedField='not-native-v1'),
+     lambda p:p['manifest'][0].update(included=1),
+     lambda p:p['manifest'][0].update(sizeBytes=True),
+     lambda p:p['manifest'][0].update(extra='not-native-v1'),
+     lambda p:p['artifactsHex'].update(a=p['artifactsHex']['a'].upper()),
+     lambda p:p.update(createdAt='not-a-time'),
+    ])
+    def test_native_packet_rehashed_contract_forgeries_refuse(change):
+     p=packet();change(p);p['packetDigest']=digest({k:v for k,v in p.items() if k!='packetDigest'})
+>    with pytest.raises(ValueError):verify_packet(p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_evidence.py:44: Failed
+_______ test_native_packet_rehashed_contract_forgeries_refuse[<lambda>4] _______
+
+change = <function <lambda> at 0x7fc50713dda0>
+
+    @pytest.mark.parametrize('change',[
+     lambda p:p.update(externalDelivery=True),
+     lambda p:p.update(undocumentedField='not-native-v1'),
+     lambda p:p['manifest'][0].update(included=1),
+     lambda p:p['manifest'][0].update(sizeBytes=True),
+     lambda p:p['manifest'][0].update(extra='not-native-v1'),
+     lambda p:p['artifactsHex'].update(a=p['artifactsHex']['a'].upper()),
+     lambda p:p.update(createdAt='not-a-time'),
+    ])
+    def test_native_packet_rehashed_contract_forgeries_refuse(change):
+     p=packet();change(p);p['packetDigest']=digest({k:v for k,v in p.items() if k!='packetDigest'})
+>    with pytest.raises(ValueError):verify_packet(p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_evidence.py:44: Failed
+_______ test_native_packet_rehashed_contract_forgeries_refuse[<lambda>5] _______
+
+change = <function <lambda> at 0x7fc50713de40>
+
+    @pytest.mark.parametrize('change',[
+     lambda p:p.update(externalDelivery=True),
+     lambda p:p.update(undocumentedField='not-native-v1'),
+     lambda p:p['manifest'][0].update(included=1),
+     lambda p:p['manifest'][0].update(sizeBytes=True),
+     lambda p:p['manifest'][0].update(extra='not-native-v1'),
+     lambda p:p['artifactsHex'].update(a=p['artifactsHex']['a'].upper()),
+     lambda p:p.update(createdAt='not-a-time'),
+    ])
+    def test_native_packet_rehashed_contract_forgeries_refuse(change):
+     p=packet();change(p);p['packetDigest']=digest({k:v for k,v in p.items() if k!='packetDigest'})
+>    with pytest.raises(ValueError):verify_packet(p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_evidence.py:44: Failed
+_______ test_native_packet_rehashed_contract_forgeries_refuse[<lambda>6] _______
+
+change = <function <lambda> at 0x7fc50713dee0>
+
+    @pytest.mark.parametrize('change',[
+     lambda p:p.update(externalDelivery=True),
+     lambda p:p.update(undocumentedField='not-native-v1'),
+     lambda p:p['manifest'][0].update(included=1),
+     lambda p:p['manifest'][0].update(sizeBytes=True),
+     lambda p:p['manifest'][0].update(extra='not-native-v1'),
+     lambda p:p['artifactsHex'].update(a=p['artifactsHex']['a'].upper()),
+     lambda p:p.update(createdAt='not-a-time'),
+    ])
+    def test_native_packet_rehashed_contract_forgeries_refuse(change):
+     p=packet();change(p);p['packetDigest']=digest({k:v for k,v in p.items() if k!='packetDigest'})
+>    with pytest.raises(ValueError):verify_packet(p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E    Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_evidence.py:44: Failed
+=========================== short test summary info ============================
+FAILED tests/test_evidence.py::test_native_packet_rehashed_contract_forgeries_refuse[<lambda>0]
+FAILED tests/test_evidence.py::test_native_packet_rehashed_contract_forgeries_refuse[<lambda>1]
+FAILED tests/test_evidence.py::test_native_packet_rehashed_contract_forgeries_refuse[<lambda>2]
+FAILED tests/test_evidence.py::test_native_packet_rehashed_contract_forgeries_refuse[<lambda>4]
+FAILED tests/test_evidence.py::test_native_packet_rehashed_contract_forgeries_refuse[<lambda>5]
+FAILED tests/test_evidence.py::test_native_packet_rehashed_contract_forgeries_refuse[<lambda>6]
+6 failed, 5 passed in 0.08s

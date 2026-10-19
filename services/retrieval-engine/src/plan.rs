@@ -27,6 +27,7 @@ pub enum Operator {
     TemporalJoin(RetainedAnalysis),
     SpatialFilter(RetainedAnalysis),
     Semantic(SemanticInput),
+    AssemblePacket(Empty),
 }
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -81,6 +82,7 @@ pub struct ResultSet {
 /// Exact parameter and DAG validation happens again in Rust, after host resolution.
 pub fn execute(documents: &[Document], graph: &SnapshotGraph, nodes: Vec<Node>) -> Result<ResultSet, &'static str> {
     if nodes.is_empty() || nodes.len() > 16 { return Err("ast-node-budget"); }
+    if nodes[..nodes.len()-1].iter().any(|n|matches!(n.operation,Operator::AssemblePacket(_))) { return Err("ast-packet-terminal-required"); }
     let consumed:BTreeSet<_>=nodes.iter().flat_map(|n|n.input_refs.iter()).collect();
     if nodes[..nodes.len()-1].iter().any(|n|!consumed.contains(&n.node_id)) { return Err("ast-disconnected-stage"); }
     let deadline = Instant::now() + Duration::from_secs(2);
@@ -146,6 +148,10 @@ pub fn execute(documents: &[Document], graph: &SnapshotGraph, nodes: Vec<Node>) 
                 ranked.sort_by(|a,b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
                 relevance_scores=ranked.iter().take(200).map(|(r,s)|ranking::Ranked{record:r.clone(),score:*s}).collect();
                 ranked.into_iter().map(|(r,_)|r).take(200).collect()
+            }
+            Operator::AssemblePacket(_) => {
+                if parents.len()!=1 || input.is_empty() || input.len()>20 { return Err("ast-packet-selection-budget"); }
+                input
             }
             Operator::SelectEvidence(args) => {
                 if parents.len()!=1 || args.limit==0 || args.limit>40 { return Err("ast-selection-budget"); }

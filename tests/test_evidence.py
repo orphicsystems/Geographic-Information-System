@@ -29,3 +29,16 @@ def test_saved_investigation_is_immutable_and_reopens_without_execution():
  original['cutoff']='later';assert reopen_view(v)['projection']['cutoff']==T
  v['results'].append('invented')
  with pytest.raises(ValueError):reopen_view(v)
+
+@pytest.mark.parametrize('change',[
+ lambda p:p.update(externalDelivery=True),
+ lambda p:p.update(undocumentedField='not-native-v1'),
+ lambda p:p['manifest'][0].update(included=1),
+ lambda p:p['manifest'][0].update(sizeBytes=True),
+ lambda p:p['manifest'][0].update(extra='not-native-v1'),
+ lambda p:p['artifactsHex'].update(a=p['artifactsHex']['a'].upper()),
+ lambda p:p.update(createdAt='not-a-time'),
+])
+def test_native_packet_rehashed_contract_forgeries_refuse(change):
+ p=packet();change(p);p['packetDigest']=digest({k:v for k,v in p.items() if k!='packetDigest'})
+ with pytest.raises(ValueError):verify_packet(p)

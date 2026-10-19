@@ -3,6 +3,7 @@ import {performance} from 'node:perf_hooks';
 import {parseStrict,digest} from '../../contracts/codec.ts';
 import {parseTime,QueryError} from './query.mjs';
 import {resolveSourceRows,reopenRetained,retainDocument,eligible} from '../pipeline/runtime.mjs';
+import {assembleNativePacket} from './retrieval-packet.mjs';
 import {resolveRetainedAnalysis} from './retrieval-analysis.mjs';
 import {policyEpoch,checkServing} from '../pipeline/access.mjs';
 const fail=(code,message)=>{throw new QueryError(code,message);};
@@ -27,7 +28,7 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[]}){
  if(!projectionRefs||Object.keys(projectionRefs).some(k=>!['corridor','materials','procurement'].includes(k)))throw Error('PINNED_PROJECTION_REFS_REQUIRED');
  if(purpose!==undefined&&(typeof purpose!=='string'||!purpose.trim()||purpose.length>256||purpose.includes('\0')))throw Error('EXPLICIT_READ_PURPOSE_REQUIRED');
  const deliveries=new WeakMap();
- async function fence(guard){try{await checkServing(ledger,guard.epoch,guard.rows,guard.product);}catch{fail('rights-blocked','Current access permission is unavailable or changed');}}
+ async function fence(guard){try{await checkServing(ledger,guard.epoch,guard.rows,guard.product);for(const check of guard.packetChecks??[])check();}catch{fail('rights-blocked','Current access permission is unavailable or changed');}}
  async function deliver(value,guard){await fence(guard);deliveries.set(value,guard);return value;}
  async function load(product,viewCutoff,requestedPurpose=purpose){
   if(purpose!==undefined&&requestedPurpose!==purpose)fail('rights-blocked','Requested purpose is outside this reader scope');
@@ -128,8 +129,9 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[]}){
    }
    const uniqueEdges=[...new Map(edges.map(e=>[digest(e),e])).values()];await fence(guard);
    const value={documents,relations,domainNodes,records:[...records.values()],prerequisites:uniqueEdges,coverage:temporalUnknown?{state:'partial',reason:'Effective interval is unknown for part of this scope.'}:document.coverage,currentAccessEpoch:guard.epoch,guardProjectionRef:projectionRefs[product]};
-   deliveries.set(value,guard);return value;
+   guard.retrievalCutoff=cutoff;deliveries.set(value,guard);return value;
   },
+  async retrievalPacket(frozen,selected,options={}){const guard=deliveries.get(frozen);if(!guard)fail('rights-blocked','Packet is not bound to an authorized projection');if(Object.keys(options).some(k=>!['cutoff','createdAt','signal','deadline','occurrenceRefs'].includes(k))||options.cutoff!==guard.retrievalCutoff)throw Error('PACKET_FROZEN_SCOPE_REQUIRED');await fence(guard);const packet=await assembleNativePacket(ledger,frozen,selected,{product:guard.product,purpose:guard.purpose,...options});guard.packetChecks??=[];if(guard.packetChecks.length>=16)throw Error('PACKET_DELIVERY_BUDGET');guard.packetChecks.push(packet.authorizeBytes);await fence(guard);return packet;},
   async authorizeDelivery(value){const guard=deliveries.get(value);if(!guard)fail('rights-blocked','Delivery is not bound to an authorized read');await fence(guard);},
   async analysisContext({product,projectionRef,cutoff}){
    if(projectionRefs[product]!==projectionRef)fail('unavailable','Analysis does not match the pinned product projection');

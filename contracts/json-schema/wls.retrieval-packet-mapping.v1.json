@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wls.retrieval-packet-mapping.v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "wls.retrieval-packet-mapping.v1"
+    },
+    "adapter_profile_ref": {
+      "const": "wls:retrieval-native-evidence-packet.v1"
+    },
+    "native_packet_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "native_evidence_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "retrieval_record": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "id",
+              "revision"
+            ],
+            "additionalProperties": false
+          },
+          "source_anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "normalized_record": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "revision": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "revision"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "row_ref": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "source_record": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "revision": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revision"
+                  ],
+                  "additionalProperties": false
+                },
+                "locator": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "source-span",
+                        "artifact-bytes"
+                      ]
+                    },
+                    "artifactDigest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "byteStart": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1048576
+                    },
+                    "byteEnd": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1048576
+                    },
+                    "spanDigest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "artifactDigest",
+                    "byteStart",
+                    "byteEnd",
+                    "spanDigest"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "normalized_record",
+                "row_ref",
+                "source_record",
+                "locator"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 256
+          },
+          "source_anchor_disposition": {
+            "enum": [
+              "retained-byte-locators",
+              "no-source-locator-in-closure"
+            ]
+          },
+          "qualification_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "maxItems": 128
+          },
+          "byte_disposition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "omission_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "native_evidence_ref",
+          "retrieval_record",
+          "source_anchors",
+          "source_anchor_disposition",
+          "qualification_refs",
+          "byte_disposition",
+          "omission_reasons"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128
+    },
+    "execution_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "occurrence_record": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "id",
+              "revision"
+            ],
+            "additionalProperties": false
+          },
+          "operation_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "execution_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "result_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "native_record_digest": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "occurrence_record",
+          "operation_ref",
+          "execution_id",
+          "result_id",
+          "native_record_digest"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 16
+    },
+    "native_claim_refs": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "unrepresented_native_fields": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "retrieval-status",
+          "rankings",
+          "source-anchors",
+          "policy-audit",
+          "current-access"
+        ]
+      },
+      "maxItems": 5
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "maxItems": 16
+    }
+  },
+  "required": [
+    "schema",
+    "adapter_profile_ref",
+    "native_packet_digest",
+    "entries",
+    "execution_bindings",
+    "native_claim_refs",
+    "unrepresented_native_fields",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

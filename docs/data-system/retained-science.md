@@ -84,3 +84,44 @@ exclude mixed generations; an interrupted writer leaves future builds unavailabl
 until the operator explicitly rebuilds this disposable directory. Already
 published exact generations remain readable if authorized and intact. The data
 is never a replacement for Ledger or an NCP occurrence.
+
+
+## Native packet adapter
+
+`wls:retrieval-packet-ast.v1` admits the same bounded read tags plus a terminal
+`AssemblePacket` with one parent and empty parameters. The request must explicitly
+select evidence_packet and the nonpaged interactive budget. Rust refuses empty or
+more than twenty selected records and any nonterminal packet stage. The host also
+compares the final native stage membership to the delivered candidates; no silent
+truncation can become a packet covering a larger set.
+
+The negotiated adapter `wls:retrieval-native-evidence-packet.v1` packages evidence
+artifacts only. It uses the inspected existing Python `wls.evidence-packet.v1`
+family: schema, investigation, manifest, artifactsHex, createdAt,
+externalDelivery=false, limitations and packetDigest. No native claim field is
+invented. A closed bounded member schema and separate mapping/delivery schemas
+are pinned under contracts/json-schema; the generator is
+`tools/generate_packet_adapter_contracts.py`.
+
+The packet preserves exact Ledger bytes and revisions. A direct qualified byte
+scope and all transitive source permissions must allow historical and current
+redistribution for inclusion. Unqualified records remain explicit reference-only
+manifest entries. This is not an external sender or an export-rights grant.
+Source anchors retain the exact raw-record revision, normalized row, byte offsets,
+artifact and span digest. Standalone retained sources use an explicit whole-artifact
+byte locator; missing source locators and other omissions are stated rather than
+fabricated. The mapping does not infer physical claims or independent corroboration.
+
+Analytical packet composition also includes each exact retained NCP occurrence
+and its input closure. The mapping keeps operation, execution, result and native
+record digest identities separate. Native seal reopening performs no execution;
+occurrence bytes remain reference-only without a direct redistribution grant.
+
+Native packet and mapping handles are immutable projections. The fresh delivery
+sidecar binds normalized request, semantic snapshot, build, exposure, exact native
+packet digest and current access attestation. Retrieved, model-exposed, cited,
+delivered, byte-delivered and reference-only sets stay distinct. Retry/restart
+reopens the same native bytes without ranking, NCP execution or Ledger admission.
+Every result/artifact rechecks the current policy/index fence and included-byte
+redistribution expiry. Broader packet UI workflows and full D1 acceptance remain
+open.

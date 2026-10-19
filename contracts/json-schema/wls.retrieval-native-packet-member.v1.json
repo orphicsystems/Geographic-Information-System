@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wls.retrieval-native-packet-member.v1",
+  "title": "Bounded retrieval member of the existing native wls.evidence-packet.v1 family",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "wls.evidence-packet.v1"
+    },
+    "investigation": {},
+    "manifest": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1048576
+          },
+          "rightsRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "included": {
+            "type": "boolean"
+          },
+          "disposition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "id",
+          "digest",
+          "sizeBytes",
+          "rightsRef",
+          "included",
+          "disposition"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128
+    },
+    "artifactsHex": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(?:[0-9a-f]{2})*$"
+      }
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "externalDelivery": {
+      "const": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "packetDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema",
+    "investigation",
+    "manifest",
+    "artifactsHex",
+    "createdAt",
+    "externalDelivery",
+    "limitations",
+    "packetDigest"
+  ],
+  "additionalProperties": false
+}

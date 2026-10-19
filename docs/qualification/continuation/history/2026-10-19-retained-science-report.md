@@ -1,0 +1,41 @@
+Historical report copied from private checkpoint c83fb6dcfb633e2ce268e9277dc7b16e10e3d3f6. Its relative current-evidence links refer to the files at that immutable checkpoint, not later replacement receipts.
+
+# Retained-science and exact-scan continuation — 19 October 2026
+
+Release remains **NO-GO**. The entire T01–T48, F01–F24, M01–M32 and D1 order remains in scope. No genuine dossier, trained imagery, production or whole-order acceptance is asserted. The previous read-plan/procurement checkpoint is preserved in `history/2026-10-19-read-plan-procurement-report.md`.
+
+## Implemented behavior
+
+- Immutable **exact-scan index generations** bind principal, purpose, current policy epoch, semantic snapshot, recipe and the full sorted eligible corpus. Generation bytes are synced and read back before an atomic create-only publication pointer appears. A failed/orphan build is not an exact published generation. Published files are immutable; current source authorization is checked before and after use and every cached delivery. Exact requests refuse absent, corrupt, changed, cross-principal or uncommitted generations without fallback or ranking. This is a bounded exact-scan index, not an inverted, ANN or performance qualification.
+- Two fixed owner-only NCP operations, `wls.read.aggregate.v1` and `wls.read.temporal-join.v1`, independently resolve retained observation/domain/basis records. Complete declared-set count and exact rational sum retain basis identity; unknown/incompatible bases, malformed numbers and partial input totals refuse. Half-open interval joins keep endpoint exclusions and explicit unknown intervals, with partial coverage. They do not implement chronological reachability or trusted/source-known time.
+- The explicit `wls:retrieval-retained-science-ast.v1` profile adds **Aggregate, TemporalJoin, SpatialFilter and Semantic** to the six existing tags. Aggregate and time/spatial predicates read already completed qualified NCP occurrences; API/BFF/MCP reads cannot prepare or run analyses. A new owner command performs explicit preparation through the existing NCP registry and Ledger retention. Native occurrence/result identities remain distinct from the retrieval attempt, delivery and sidecar hashes.
+- Native Rust checks the retained result's digest, exact input/output record revisions, operator schema, coverage and budget again. Exact aggregation accepts only a complete explicitly enumerated root set; it cannot total a ranked/truncated search. At most twenty mandatory aggregate records fit this profile. Spatial reads consume at most sixteen existing local E7 intersection outcomes, retain all operation references and native byte digests, and preserve unsupported CRS/vertical/geometry refusals. Current and historical access, purpose and receipt cutoffs apply before ranking.
+- Semantic reads compute exact cosine over **individually retained normalized vectors**. Each vector binds the selected model, source text digest and document identity; query vectors bind exact query text. The model binds retained offline bundle bytes and preprocessing. This bounded profile permits declared frozen-external manifests, refuses WLS-trained models and hidden corpus context, and performs no inference/download. Authored vector fixtures do not qualify a trained model, establish embedding-generation authenticity or demonstrate retrieval benefit. Relevance scores stay separate from source quality and verification.
+- Retrieval closure byte limits, cancellation and the shared deadline now also cover the new retained readers and their native seal checks. The strict existing v1 result schema is preserved: generation identity belongs in the build manifest rather than an invented result field. Existing page/cache and read-role behavior remains intact.
+
+## Observed audit corrections
+
+The service integration first rejected an added result field; the generation binding was moved into the existing build sidecar instead of widening the closed native contract. A native negative test then reproduced a lexical result set being accepted as an exact aggregate scope even though host validation refused that composition. Rust now independently requires a direct, complete ResolveEntity/Filter root. Both negative regressions are retained in tests. A follow-up audit also observed a direct artifact read surviving removal of its required index publication. Result, artifact, cached and page deliveries now share the same generation fence; the original observation is retained in history/missing-index-artifact-before.json. These observations do not constitute an independent scientific or source-truth verification.
+
+Retained-science tests use authored quantities/intervals/geometries/vectors and a separately retained genuine ECCC source response under a technical fixture declaration. They exercise actual native Ledger SQL/file storage, NCP, native seal reopening and the Rust kernel. Their fixture authority is not a production source adjudication.
+
+## Remaining full-order scope
+
+All original task statuses remain in the task/evidence ledgers, not reduced to this continuation. Independently buildable engineering still includes:
+
+1. **AssemblePacket** and its exact negotiated native packet/source-anchor mapping and delivery sidecar; richer model/index publication/invalidation, model generation lifecycle, the full registered temporal/spatial/operator matrix and the grouped 120-question retrieval benchmark. Ten bounded tags are not full D1 acceptance. Spectral candidate activation remains disabled pending its own benefit gates.
+2. Remaining rail/Seaway, importer/facility/mineral and procurement attachment/revision adapters; genuine entity/facility/route/ownership adjudication and full source-to-product geometry/dossier paths.
+3. Complete native/browser graph, concentration/revision chart, imagery overlay, comparison, plugin/lifecycle, saved narrative and failure/accessibility workflows. Unchanged renderer fixtures are not genuine product or supported-hardware acceptance.
+4. Production canonical PostgreSQL/PostGIS/storage/recovery and authentication/entitlement roles; the full security, cancellation/termination, backup/restore and distribution matrix; approved hosted runner and portable installed-binary qualification.
+
+Concrete unavailable acceptance inputs remain: authorized Ontario 511 key and source-specific reviewed rights/admission decisions; original Globe industrial captures; selected licensed comparable image pair, preparation/mask provenance, exact offline trained GeoAI constructor/weights/environment and independent grouped labels; genuine entity/decision/retrieval adjudication; named supported hardware, assistive-technology and approved hosted-runner evidence. These block their own criteria, not the independent engineering above. The CPU imagery difference baseline remains separate from selected trained GeoAI.
+
+No public deployment, outbound business message, account/credential creation, paid service, C++/Julia activation or physical GPU workload occurred. The >=80°C or missing-telemetry refusal is unchanged.
+
+## Verification
+
+Fresh final source identity, performed checks, exact counts and offline reconstruction are recorded below after execution. Earlier receipts remain historical and do not qualify the current source automatically.
+
+Final source/input revision: `sha256:9f939674029d1fbb9e8047c80f6d45a1444c48d74ca667e80c37f8dd608daba5` (474 files). All nine local stages and all nine clean offline stages passed: **297 Python tests, 264 Node tests**, TypeScript checks, Rust workspace tests and locked native builds. All **154** imported upstream file pins remain unchanged. After restoring the local source's pinned binaries, **26** actual native/SQL/NCP/index/semantic contract/runtime checks passed (`../current/retained-science.log`). The create-only source package passes exact byte verification (`../current/private-package.json`).
+
+The original pre-artifact-fence reconstruction remains separately retained in history; it does not qualify the final source. No new browser screenshots, named physical hardware, trained inference, assistive-technology or hosted-runner acceptance is claimed for this continuation. The current reconciliation retains **NO-GO**, including every open original criterion.

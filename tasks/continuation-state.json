@@ -9,24 +9,24 @@
   "active_run": "codex-20261019-2009-sequential",
   "lease_until": "2026-10-19T23:10:00+00:00",
   "release_decision": "no-go",
-  "next_step": "Continue the complete T/F/M/D1 order: AssemblePacket and exact native source-anchor/sidecar mapping; qualified model generation and full temporal/spatial/eligibility/benchmark profiles; remaining rail/Seaway/importer/facility/procurement attachment adapters; genuine dossiers/geometry/adjudication; complete native/browser graph/charts/imagery/plugins/accessibility; production authentication/storage/recovery, approved CI/portable packaging, supported hardware and release acceptance. Preserve ten bounded AST tags, exact-scan generations and artifact fences, owner-only analysis preparation and current/historical rights. Retained vectors and the CPU imagery baseline do not qualify a trained model or genuine product.",
+  "next_step": "Continue complete T01-T48/F01-F24/M01-M32/D1 scope sequentially: broader temporal/spatial/eligibility profiles, qualified model generation/lifecycle and grouped 120-question benchmark; remaining rail/Seaway/importer/facility/mineral/procurement attachment adapters and genuine dossiers/geometry/adjudication; full native/browser graph/charts/imagery, packet review, comparison, plugins, narrative and accessibility; production authentication/storage/recovery, approved CI/portable binaries, supported hardware and release. Preserve eleven bounded backend tags, exact-scan publication/artifact fences, native packet/source-locator/NCP identity mapping, current and historical rights/purpose, owner-only science preparation, no implicit model download and thermal refusal. Retained vectors and CPU imagery baseline do not qualify a trained model or genuine product.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
-  "automatic_schedule": "Hourly; America/Toronto; observed enabled during this continuation",
+  "automatic_schedule": "Existing recurring schedule retained; enabled state not queried in this checkpoint.",
   "last_implementation_checkpoint": "c83fb6dcfb633e2ce268e9277dc7b16e10e3d3f6",
   "last_verification": {
     "stages_passed": 9,
-    "python_tests": 297,
-    "node_tests": 264,
+    "python_tests": 304,
+    "node_tests": 267,
     "shared_d1_wire_cases": 53,
     "upstream_file_pins": 154,
-    "source_only_reproduction": "pass; exact final 474-file source/input snapshot, all nine stages",
+    "source_only_reproduction": "pass; exact final 480-file source/input snapshot, all nine stages",
+    "post_reconstruction_runtime_tests": 31,
     "native_cpu_smoke": "Prior historical software-rendered fixture receipt retained; not rerun in this continuation.",
     "browser_walkthrough": "Prior historical Chromium fixture receipt retained; no new browser/inference qualification in this continuation.",
-    "whole_order_accepted": false,
-    "post_reconstruction_runtime_tests": 26
+    "whole_order_accepted": false
   },
-  "source_revision": "sha256:9f939674029d1fbb9e8047c80f6d45a1444c48d74ca667e80c37f8dd608daba5",
+  "source_revision": "sha256:46eda225898602c7638544c843ebb6a5795980f675a9412efb8c145056bd4d46",
   "last_checkpoint_at": "2026-10-19T20:06:25.526912+00:00",
-  "last_verified_at": "2026-10-19T20:04:36.287525+00:00"
+  "last_verified_at": "2026-10-19T20:27:31.572528+00:00"
 }

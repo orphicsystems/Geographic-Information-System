@@ -118,3 +118,32 @@ model generation, broader temporal/spatial operators, adjudication and productio
 acceptance remain engineering/qualification work. Exact-scan generations are
 disposable projections, never a canonical or execution journal. Preserve all
 source/product/UI/imagery/release obligations listed above and their ledgers.
+
+
+## Latest native packet continuation
+
+The bounded backend now implements all eleven named AST tags. The additive
+wls:retrieval-packet-ast.v1 profile requires terminal AssemblePacket, empty retained
+parameters, one parent, an explicit evidence_packet output and the nonpaged
+interactive budget. Native and host checks refuse empty/over-twenty selection,
+nonterminal packaging and silent truncation. The existing closed native packet
+family has an explicit bounded member schema, exact source-revision/byte-locator
+mapping and a fresh current-access-bound delivery sidecar. Qualified exact bytes
+and reference-only exclusions remain distinct. Analyses include their exact NCP
+occurrence/input closure and distinct operation/execution/result/native digest
+bindings. Read packaging performs neither analysis nor canonical admission.
+Current policy, index publication and included-byte redistribution expiry fence
+all artifacts/results and retry/restart; native offline verification is independent.
+
+Next continue the **complete order**, sequentially: full temporal/spatial/eligibility
+profiles, qualified model generation/lifecycle and the grouped 120-question
+benchmark; remaining source/attachment adapters and genuine dossiers/geometry/
+adjudication; full native/browser graph/charts/imagery, packet review, comparison,
+plugins, narrative and accessibility; production authentication/storage/recovery,
+approved CI/portable binaries, supported hardware and release acceptance. See the
+latest report for exact performed evidence and all concrete owner inputs. Eleven
+bounded backend tags are not full D1 or whole-order acceptance. Earlier incomplete
+feature counts above are checkpoint history. Keep every T/F/M criterion open at
+its documented status, the same canonical/execution substrate, current and historical
+rights/purpose gates, no implicit model download and thermal refusal. Independent
+engineering remains; the recurring task should continue.

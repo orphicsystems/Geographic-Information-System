@@ -108,3 +108,15 @@ qualification only; no optimized index or named-host capacity claim follows.
 
 The full T/F/M source/product/UI/imagery and release work is retained in the task
 ledger and [current continuation evidence](../qualification/continuation/report.md).
+
+
+### Negotiated native packet continuation
+
+All eleven named AST tags now have bounded backend implementations. AssemblePacket
+is terminal and nonpaged, preserves the existing native packet family, and records
+exact revisions/source byte locators and omissions in closed sidecars. Current
+access, exact index publication and included-byte redistribution fence every
+result/artifact and reopened cache. No read creates an analytical occurrence or
+canonical admission. This does not qualify every temporal/spatial/model profile,
+genuine source dossier, frontend packet workflow or full D1 criterion. Current
+checks and remaining scope are in ../qualification/continuation/report.md.
