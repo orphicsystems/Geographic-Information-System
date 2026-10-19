@@ -1,6 +1,6 @@
 """Reproduce from source-only copy and provisioned offline caches, without accounts."""
 from pathlib import Path
-import json,os,shutil,subprocess,sys,time
+import json,os,shutil,signal,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/'local-results'/('clean-checkout-'+str(time.time_ns()))
 if DEST.exists():raise ValueError('choose-new-clean-checkout-directory; retained output is not overwritten')
@@ -15,10 +15,24 @@ env=os.environ.copy();env['PATH']=str(Path.home()/'.cargo/bin')+os.pathsep+env['
 rows=[]
 with (ROOT/'docs/qualification/current/clean-checkout.log').open('w') as log:
  for command in commands:
-  started=time.monotonic();result=subprocess.run(command,cwd=DEST,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=180)
-  rows.append({'command':command,'exitCode':result.returncode,'elapsedSeconds':time.monotonic()-started})
-  print(command[-1],result.returncode,flush=True)
-  if result.returncode:break
+  started=time.monotonic()
+  try:
+   with subprocess.Popen(command,cwd=DEST,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True) as process:
+    try:code=process.wait(timeout=300 if command[-1]=='tools/qualify.py' else 180)
+    except subprocess.TimeoutExpired:
+     try:os.killpg(process.pid,signal.SIGTERM)
+     except ProcessLookupError:pass
+     try:process.wait(timeout=5)
+     except subprocess.TimeoutExpired:
+      try:os.killpg(process.pid,signal.SIGKILL)
+      except ProcessLookupError:pass
+      process.wait()
+     raise
+   row={'command':command,'exitCode':code,'elapsedSeconds':time.monotonic()-started}
+  except (OSError,subprocess.TimeoutExpired) as error:
+   row={'command':command,'exitCode':None,'status':'blocked','reason':type(error).__name__,'elapsedSeconds':time.monotonic()-started}
+  rows.append(row);print(command[-1],row['exitCode'],flush=True)
+  if row['exitCode']!=0:break
 receipt={'schema':'wls.clean-checkout-check.v1','sourceRevision':json.loads((DEST/'docs/qualification/source-manifest.json').read_text())['revision'],'checks':rows,'passed':len(rows)==len(commands) and all(r['exitCode']==0 for r in rows),
  'cacheAssumptions':['Preprovisioned hashed Linux/Python3.12 wheelhouse','npm package cache','Cargo source/build cache'],
  'scope':'Source-only offline checkout on this Linux host; not a portable package or hosted runner qualification.'}

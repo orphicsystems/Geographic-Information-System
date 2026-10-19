@@ -193,6 +193,11 @@ impl SnapshotGraph {
                 }
             }
             if path.edges.len() >= 3 {
+                // A live automaton frontier was cut by the resource profile.
+                // No witness is not a complete negative beyond that cap.
+                if transitions.iter().any(|r| r.from == path.state) {
+                    status = "partial";
+                }
                 continue;
             }
             let mut next = vec![];
@@ -357,6 +362,35 @@ mod tests {
             .unwrap();
         assert_eq!(result.status, "partial");
         assert_eq!(result.witnesses.len(), 50);
+    }
+    #[test]
+    fn truncated_hops_never_claim_a_complete_negative() {
+        let nodes = (0..5).map(|i| r(&format!("n:{i}"))).collect();
+        let edges = (0..4)
+            .map(|i| {
+                e(
+                    &format!("e:{i}"),
+                    &format!("n:{i}"),
+                    &format!("n:{}", i + 1),
+                    "supports",
+                )
+            })
+            .collect();
+        let g = SnapshotGraph::new(nodes, edges).unwrap();
+        let plan: Vec<_> = (0..4)
+            .map(|i| Transition {
+                from: i,
+                to: i + 1,
+                relation_type: "supports".into(),
+                reverse: false,
+            })
+            .collect();
+        let over = g.expand(&[r("n:0")], &plan, &[4]).unwrap();
+        assert_eq!(over.status, "partial");
+        assert!(over.witnesses.is_empty());
+        let exact = g.expand(&[r("n:0")], &plan[..3], &[3]).unwrap();
+        assert_eq!(exact.status, "complete");
+        assert_eq!(exact.witnesses[0].records.len(), 4);
     }
 }
 

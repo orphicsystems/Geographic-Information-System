@@ -37,7 +37,7 @@ export async function closureGuard(ledger,closure,product,cutoff){
   const m=r.row.data.candidate.assertion.metadata;if(!m?.qualificationRecordRef||!m.sourceId||!closure.records.has(m.rawRecordRef)||!closure.records.has(m.qualificationRecordRef))throw Error('LINEAGE_SOURCE_BINDING');
   const raw=closure.records.get(m.rawRecordRef),capture=raw.row.data.candidate.assertion.metadata?.capture,document=parseStrict(r.bytes.toString('utf8'));
   if(raw.row.predicate!=='wls:collector-document'||capture?.sourceId!==m.sourceId||capture.artifactDigest!==sha(raw.bytes)||document.schema!=='wls.normalized-candidates.v1'||!Array.isArray(document.rows)||document.rows.some(row=>row.product!==product||row.sourceId!==m.sourceId))throw Error('LINEAGE_SOURCE_BINDING');
-  rows.push({qualificationRef:m.qualificationRecordRef,sourceId:m.sourceId});
+  rows.push({qualificationRef:m.qualificationRecordRef,sourceId:m.sourceId,...(m.purpose===undefined?{}:{requiredPurposes:[m.purpose]})});
  }
  for(const r of closure.records.values()){const m=r.row.data.candidate.assertion.metadata,b=m?.accessBinding;
   const industrial=['wls:industrial-evidence','wls:industrial-source-profile'].includes(r.row.predicate),scientific=['wls:scientific-input','wls:scientific-artifact'].includes(r.row.predicate),scene=['wls:scene-input','wls:scene-source-profile'].includes(r.row.predicate);

@@ -19,15 +19,22 @@ test('persistent native Ledger -> retained genuine source bytes -> NCP -> record
   await doc('fixture:source','wls:collector-document',raw,{capture,externalPublisherPublishedAt:null,basis:'Collector-authored retained-document declaration; external publication time remains unknown.'});
   await doc('fixture:terms','wls:source-terms',await readFile(new URL('../fixtures/recorded-source/eccc-terms.html',import.meta.url)));
   const gate={state:'allowed',reviewedTermsRef:'fixture:terms',reviewer:authority,rightsVersion:'fixture:scope',reviewedAt:at,effectiveFrom:at,expiresAt:'2027-01-01T00:00:00Z'};
-  const profile={sourceId:'eccc-water',allowedProducts:['corridor'],gates:Object.fromEntries(['retention','transformation','internal-display'].map(k=>[k,gate]))};
+  const purpose='fixture-investigation';
+  const profile={sourceId:'eccc-water',allowedProducts:['corridor'],allowedPurposes:[purpose],gates:Object.fromEntries(['retention','transformation','internal-display'].map(k=>[k,gate]))};
   await doc('fixture:rights','wls:rights-qualification',Buffer.from(JSON.stringify(profile)));
   const normalized=await pipelineCall({action:'normalize',capture,rawBytesHex:raw.toString('hex')});
   assert.equal(normalized.rows.length,3);assert.equal(normalized.rows[0].publisherPublishedAt,null);
   assert.equal(normalized.rows[0].verticalDatum,null);
-  await doc('fixture:rows','wls:normalized-source-rows',Buffer.from(JSON.stringify(normalized)),{rawRecordRef:'fixture:source',qualificationRecordRef:'fixture:rights',sourceId:'eccc-water'});
-  await assert.rejects(resolveSourceRows(ledger,['fixture:rows'],{cutoff:'2026-10-19T01:07:00Z',product:'corridor'}),/NOT_AVAILABLE/);
-  await assert.rejects(resolveSourceRows(ledger,['fixture:rows'],{cutoff:at,product:'corridor',qualificationAt:'2027-01-02T00:00:00Z'}),/RIGHTS_BLOCKED/);
-  const request={inputRefs:['fixture:rows'],product:'corridor',operation:'wls.corridor-evidence.v1',parameters:{route_nodes:['windsor-border','401'],direction:'inbound-canada',mode:'truck',dispatch_at:at},cutoff:at,authority,conditions};
+  await doc('fixture:rows','wls:normalized-source-rows',Buffer.from(JSON.stringify(normalized)),{rawRecordRef:'fixture:source',qualificationRecordRef:'fixture:rights',sourceId:'eccc-water',purpose});
+  await assert.rejects(resolveSourceRows(ledger,['fixture:rows'],{cutoff:'2026-10-19T01:07:00Z',product:'corridor',purpose}),/NOT_AVAILABLE/);
+  await assert.rejects(resolveSourceRows(ledger,['fixture:rows'],{cutoff:at,product:'corridor',purpose,qualificationAt:'2027-01-02T00:00:00Z'}),/RIGHTS_BLOCKED/);
+  await assert.rejects(resolveSourceRows(ledger,['fixture:rows'],{cutoff:at,product:'corridor'}),/PURPOSE/);
+  const futureProfile={...profile,gates:Object.fromEntries(Object.entries(profile.gates).map(([k,v])=>[k,{...v,effectiveFrom:'2026-10-19T02:00:00Z'}]))};
+  await doc('fixture:future-rights','wls:rights-qualification',Buffer.from(JSON.stringify(futureProfile)));
+  await doc('fixture:future-rights-rows','wls:normalized-source-rows',Buffer.from(JSON.stringify(normalized)),{rawRecordRef:'fixture:source',qualificationRecordRef:'fixture:future-rights',sourceId:'eccc-water',purpose});
+  await assert.rejects(resolveSourceRows(ledger,['fixture:future-rights-rows'],{cutoff:at,product:'corridor',purpose}),/HISTORICAL/);
+  assert.equal((await resolveSourceRows(ledger,['fixture:future-rights-rows'],{cutoff:'2026-10-19T02:01:00Z',product:'corridor',purpose})).length,3);
+  const request={inputRefs:['fixture:rows'],product:'corridor',operation:'wls.corridor-evidence.v1',parameters:{route_nodes:['windsor-border','401'],direction:'inbound-canada',mode:'truck',dispatch_at:at},cutoff:at,purpose,authority,conditions};
   const first=await analyzeRetained(ledger,request);assert.equal(first.status,'completed');
   assert.deepEqual(first.occurrence.result.data.nativeOutput.applicableRefs,[],'Water context must not turn into truck restrictions');
   const second=await analyzeRetained(ledger,request);assert.notEqual(first.occurrence.execution.execution_id,second.occurrence.execution.execution_id);
@@ -35,8 +42,12 @@ test('persistent native Ledger -> retained genuine source bytes -> NCP -> record
   await doc('fixture:ontology','wls:retrieval-ontology',Buffer.from(JSON.stringify({schema:'wls.document-retrieval-ontology.v1',revision:'fixture:1',relation_types:[]})));
   await doc('fixture:roles','wls:dependency-role-registry',Buffer.from(JSON.stringify({schema:'wls.dependency-role-registry.v1',revision:'fixture:1',roles:Object.fromEntries(['derived-from','extracted-from','execution-input','model-input'].map(k=>[k,{world_valid_required:false}]))})));
   let kernelCalls=0;const actualKernel=kernelBinding();
-  const retrievalReader=attachRetrieval(recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'}}),{kernel:{...actualKernel,execute:async(...args)=>{kernelCalls++;return actualKernel.execute(...args);}},principalRef:'fixture:read-role',ontologyRef:'fixture:ontology',roleRegistryRef:'fixture:roles'});
+  const retrievalReader=attachRetrieval(recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'},purpose}),{kernel:{...actualKernel,execute:async(...args)=>{kernelCalls++;return actualKernel.execute(...args);}},principalRef:'fixture:read-role',ontologyRef:'fixture:ontology',roleRegistryRef:'fixture:roles'});
   const retrievalRequest={schema:'wls.retrieval-request.v1',contract_profile_ref:'wls:retrieval-cpu.v1',request_id:'request:integration',intent:{type:'text',text:'water level'},entity_refs:['fixture:rows'],relation_type_refs:[],temporal_scope:{mode:'system-available-as-of',system_cutoff:new Date(Date.now()+1000).toISOString().replace(/\.\d{3}Z$/,'Z')},requested_scope:{product:'corridor',purpose:'fixture-investigation',action:'internal-display'},snapshot_requirement:{type:'resolve'},data_mode:'admitted',output_kind:'structured_result',budget_profile_ref:'wls:interactive.v1',analytical_operation_refs:[],branch_policy_ref:'wls:baseline.v1'};
+  const denied=await retrievalReader.retrieval(JSON.stringify({...retrievalRequest,request_id:'request:wrong-purpose',requested_scope:{...retrievalRequest.requested_scope,purpose:'forbidden-purpose'}}));
+  assert.equal(denied.operation_status,'refused');assert.equal(denied.outputs.length,0);assert.equal(kernelCalls,0,'Purpose refusal happens before ranking or model exposure');
+  const unscoped=recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'}});
+  await assert.rejects(unscoped.query(new URLSearchParams({product:'corridor',cutoff:retrievalRequest.temporal_scope.system_cutoff})),/purpose/i);
   const retrieved=await retrievalReader.retrieval(JSON.stringify(retrievalRequest));assert.equal(retrieved.operation_status,'partial',JSON.stringify(retrieved));
   const candidates=await retrievalReader.retrievalArtifact(retrieved.candidate_manifest_ref);assert.equal(candidates.value.generation_candidates[0].id,'fixture:rows');
   const repeated=await retrievalReader.retrieval(JSON.stringify(retrievalRequest));assert.equal(repeated.attempt_id,retrieved.attempt_id);assert.notEqual(repeated.current_access_attestation_ref,retrieved.current_access_attestation_ref);
@@ -56,7 +67,7 @@ test('persistent native Ledger -> retained genuine source bytes -> NCP -> record
   const before=(await ledger.list()).length;
   const sealed=await reopenRetained(ledger,first.id);assert.equal(sealed.result.record_digest,first.occurrence.result.record_digest);
   assert.equal((await ledger.list()).length,before,'Reopen must not rerun or append an occurrence');
-  const reader=recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'}});
+  const reader=recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'},purpose});
   await assert.rejects(reader.query(new URLSearchParams({product:'corridor',cutoff:at})),/unavailable/i);
   const query=new URLSearchParams({product:'corridor',cutoff:new Date().toISOString(),limit:'1'});
   const page=await reader.query(query);assert.equal(page.dataMode,'recorded');assert.equal(page.rows.length,1);assert.equal(page.coverage.state,'partial');
@@ -70,16 +81,19 @@ test('persistent native Ledger -> retained genuine source bytes -> NCP -> record
   await assert.rejects(ledger.read('fixture:denied'),/record-unavailable/);
   const changed=documentRequest({id:'fixture:source',kind:'wls:collector-document',bytes:Buffer.from('replacement'),metadata:{},publishedAt:at,capturedAt:at,availableAt:at,ruledAt:at,authority,conditions,rightsDecision:'PERMITTED'});
   await assert.rejects(ledger.admit(changed),/CONFLICT/);
-  const currentReader=recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'}});
+  const currentReader=recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'},purpose});
   const cached=await currentReader.query(new URLSearchParams({product:'corridor',cutoff:new Date().toISOString()}));
   let revokeDuringRead=true;
   const racingReader=recordedReader({...ledger,read:async id=>{
    if(id===first.id&&revokeDuringRead){revokeDuringRead=false;await doc('fixture:revoked','wls:rights-revocation',Buffer.from(JSON.stringify({qualificationRef:'fixture:rights',reason:'Fixture revocation during delivery'})));}
    return ledger.read(id);
-  }},{projectionRefs:{corridor:'fixture:projection'}});
+  }},{projectionRefs:{corridor:'fixture:projection'},purpose});
   await assert.rejects(racingReader.query(new URLSearchParams({product:'corridor',cutoff:new Date().toISOString()})),/Current access/);
   await assert.rejects(currentReader.authorizeDelivery(cached),/Current access/,'Cached result must recheck the current policy epoch before every delivery');
-  await assert.rejects(resolveSourceRows(ledger,['fixture:rows'],{cutoff:at,product:'corridor'}),/RIGHTS_REVOKED/);
+  await assert.rejects(retrievalReader.authorizeDelivery(retrieved),/Current access/);
+  await assert.rejects(retrievalReader.retrievalArtifact(retrieved.candidate_manifest_ref),/Current access/);
+  assert.equal(kernelCalls,1,'Revoked delivery does not rerun the kernel');
+  await assert.rejects(resolveSourceRows(ledger,['fixture:rows'],{cutoff:at,product:'corridor',purpose}),/RIGHTS_REVOKED/);
   await writeFile(root+'/artifacts/'+sha(raw).slice(7),'tampered');
   await assert.rejects(ledger.read('fixture:source'),/tampered|digest|integrity/i);
  }finally{await ledger.close();await rm(root,{recursive:true,force:true});}

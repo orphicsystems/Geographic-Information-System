@@ -9,7 +9,7 @@
   "active_run": "interactive-20261019T1601Z-retrieval-audit",
   "lease_until": "2026-10-19T18:00:23.536Z",
   "release_decision": "no-go",
-  "next_step": "Close reproduced signed-zero, purpose authorization, historical rights and graph-hop partial-status failures, then continue the governing T/F/M/D1 sequence.",
+  "next_step": "Continue genuine T14-T24 entity/facility/route/source/product criteria, remaining adapter/engine workflows, native/web graph/charts/comparisons, geometry/imagery, full D1 and release acceptance. Preserve explicit purpose and historical/current rights fences; all independently buildable work remains in scope.",
   "evidence": "docs/qualification/current/validated-source.json",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Hourly; America/Toronto; enabled",
@@ -17,12 +17,12 @@
   "last_verification": {
     "stages_passed": 9,
     "python_tests": 251,
-    "node_tests": 222,
+    "node_tests": 228,
     "shared_d1_wire_cases": 53,
     "upstream_file_pins": 154,
-    "source_only_reproduction": "pass; exact current 435-file source/input snapshot, nine stages, 251 Python and 222 Node tests",
-    "native_cpu_smoke": "No new UI or hardware run in this backend continuation. Prior recorded CPU findings/results smoke remains limited to its original technical fixtures."
+    "source_only_reproduction": "pass; exact current 437-file source/input snapshot, nine stages, 251 Python and 228 Node tests; nine post-reconstruction retrieval tests pass",
+    "native_cpu_smoke": "No new UI or hardware run in this retrieval/backend correction. Prior recorded CPU findings/results smoke keeps its original technical-fixture scope."
   },
-  "source_revision": "sha256:93e51ae0aff647f4a3a0db95da7d31fbf4633c48b688be07b72dad9fb10196b6",
-  "last_checkpoint_at": "2026-10-19T16:00:00Z"
+  "source_revision": "sha256:52d6f3cd9e5f2e331e772fd0625cde1d8c4b788ee87338785d515dfcba3c95fd",
+  "last_checkpoint_at": "2026-10-19T16:17:06.428044Z"
 }

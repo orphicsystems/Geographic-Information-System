@@ -2,6 +2,14 @@
 import {digest,parseStrict} from '../../contracts/codec.ts';
 import {parseTime} from '../query-api/query.mjs';
 const actions=['retention','transformation','internal-display'];
+/** A declared purpose needs an explicit grant. Restricted profiles cannot serve
+ * unscoped reads; legacy product-only profiles assert no purpose permission. */
+export function permitsPurposes(qualification,purposes=[]){
+ if(!Array.isArray(purposes)||purposes.some(p=>typeof p!=='string'||!p.trim()||p.length>256||p.includes('\0')))return false;
+ const allowed=qualification.allowedPurposes;
+ if(allowed===undefined)return purposes.length===0;
+ return Array.isArray(allowed)&&allowed.length<=64&&allowed.every(p=>typeof p==='string'&&p.trim()&&p.length<=256&&!p.includes('\0'))&&new Set(allowed).size===allowed.length&&purposes.length>0&&purposes.every(p=>allowed.includes(p));
+}
 export async function policyEpoch(ledger){
  const policies=(await ledger.list()).filter(r=>['wls:rights-qualification','wls:rights-revocation','wls:source-terms'].includes(r.kind));
  return digest(policies.sort((a,b)=>a.id.localeCompare(b.id)).map(r=>({id:r.id,kind:r.kind,admittedAt:r.admittedAt})));
@@ -19,7 +27,7 @@ export async function checkServing(ledger,epoch,rows,product){
   if(revoked.has(ref))throw Error('CURRENT_ACCESS_FENCE');
   const retained=await ledger.read(ref);if(retained.row.predicate!=='wls:rights-qualification')throw Error('CURRENT_ACCESS_FENCE');
   const q=parseStrict(retained.bytes.toString('utf8'));
-  if(typeof source!=='string'||!source||q.sourceId!==source||!Array.isArray(q.allowedProducts)||!q.allowedProducts.includes(product)||(requiredPurposes.length&&(!Array.isArray(q.allowedPurposes)||requiredPurposes.some(p=>!q.allowedPurposes.includes(p)))))throw Error('CURRENT_ACCESS_FENCE');
+  if(typeof source!=='string'||!source||q.sourceId!==source||!Array.isArray(q.allowedProducts)||!q.allowedProducts.includes(product)||!permitsPurposes(q,requiredPurposes))throw Error('CURRENT_ACCESS_FENCE');
   const now=Date.now();
   for(const action of [...actions,...requiredActions]){const g=q.gates?.[action];if(g?.state!=='allowed'||!g.reviewedTermsRef||!g.reviewer||!g.rightsVersion||parseTime(g.reviewedAt)>now||parseTime(g.effectiveFrom)>now||parseTime(g.expiresAt)<=now)throw Error('CURRENT_ACCESS_FENCE');}
  }

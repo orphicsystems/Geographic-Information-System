@@ -32,7 +32,7 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
     let frozen;
     try{
      profile(r);if(signal?.aborted)throw Error('cancelled');if(performance.now()-started>=10000)throw Error('deadline');
-     frozen=await reader.frozenRetrieval(r.requested_scope.product,r.temporal_scope.system_cutoff,[ontologyRef,roleRegistryRef]);
+     frozen=await reader.frozenRetrieval(r.requested_scope.product,r.temporal_scope.system_cutoff,[ontologyRef,roleRegistryRef],r.requested_scope);
      const ontology=frozen.records.find(x=>x.record.id===ontologyRef),roles=frozen.records.find(x=>x.record.id===roleRegistryRef);
      if(ontology?.kind!=='wls:retrieval-ontology'||ontology.value?.schema!=='wls.document-retrieval-ontology.v1'||roles?.kind!=='wls:dependency-role-registry'||roles.value?.schema!=='wls.dependency-role-registry.v1'||JSON.stringify(Object.keys(roles.value.roles).sort())!==JSON.stringify(['derived-from','execution-input','extracted-from','model-input']))throw Error('registry-unavailable');
      if(Object.values(roles.value.roles).some(v=>!v||Object.keys(v).join(',')!=='world_valid_required'||typeof v.world_valid_required!=='boolean')||frozen.prerequisites.some(e=>!Object.hasOwn(roles.value.roles,e.role)))throw Error('registry-unavailable');

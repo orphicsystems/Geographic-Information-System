@@ -1,5 +1,5 @@
 """Run local qualification with explicit per-check receipts; never changes task acceptance."""
-import hashlib,json,os,platform,shutil,subprocess,sys,time
+import hashlib,json,os,platform,shutil,signal,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs/qualification/current';OUT.mkdir(parents=True,exist_ok=True)
@@ -12,13 +12,20 @@ commands=[('framemapper-build',['node','tools/build_framemapper_runtime.mjs']),
           ('rust',['cargo','test','--locked','--offline','--workspace']),
           ('native-build',['cargo','build','--locked','--offline','-p','wls-dashboard','-p','wls-geospatial-worker'])]
 rows=[]
+def interrupt(*_):raise KeyboardInterrupt
+signal.signal(signal.SIGTERM,interrupt)
 for name,cmd in commands:
     start=time.monotonic()
     try:
         with (OUT/(name+'.log')).open('w') as log:
-            result=subprocess.run(cmd,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,timeout=120)
-        row={'check':name,'command':cmd,'status':'pass' if result.returncode==0 else 'fail','exitCode':result.returncode}
-    except (OSError,subprocess.TimeoutExpired) as e:
+            with subprocess.Popen(cmd,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,start_new_session=True) as process:
+                try:code=process.wait(timeout=180 if name=='node' else 120)
+                except BaseException:
+                    try:os.killpg(process.pid,signal.SIGKILL)
+                    except ProcessLookupError:pass
+                    process.wait();raise
+        row={'check':name,'command':cmd,'status':'pass' if code==0 else 'fail','exitCode':code}
+    except (OSError,subprocess.TimeoutExpired,KeyboardInterrupt) as e:
         row={'check':name,'command':cmd,'status':'blocked','reason':type(e).__name__}
     row['elapsedSeconds']=time.monotonic()-start;rows.append(row);print(name,row['status'],flush=True)
     if row['status']!='pass':break

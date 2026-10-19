@@ -3,7 +3,35 @@
 **Release decision: NO-GO. The complete T01–T48, F01–F24, M01–M32 and D1 order
 remains in scope and is not fully accepted. Nothing has been deployed publicly.**
 
-## Current implemented and tested continuation
+## Current retrieval corrections
+
+The recorded/Ledger read path and existing Rust kernel now preserve signed zero
+through IPC, enforce explicit source/registry purpose grants before ranking, and
+check source permissions at both the historical cutoff and current delivery time.
+Purpose-bound projections refuse unscoped legacy reads. Product-only legacy
+qualifications retain their earlier read contract without asserting a D1 purpose
+grant. Empty source projections retain current expiry fences on cached delivery.
+Revoked retained results and candidate artifacts refuse without rerunning analysis.
+The Rust graph reports a live frontier truncated by its hop cap as partial.
+
+The regressions include actual Rust IPC and persistent Ledger/NCP execution,
+readback, retry and revocation, plus isolated dependency-purpose/empty-source
+fixtures. The launcher accepts an additive versioned purpose binding manifest.
+See `docs/data-system/retrieval-scope.md`. This does not activate full D1 AST,
+domain graph, models, durable index publication or additional source rights.
+
+The first broad run hit the qualification harness's 120-second Node-suite limit.
+The blocked receipt is retained in `docs/qualification/history/`. Its original
+console output was overwritten during the retry; that gap is explicit. The separate
+retry-start log is labeled accordingly and is not attributed to the timed-out run.
+The test-only Node cap is now 180 seconds, with process-group cleanup on interruption;
+source-only reconstruction has a 300-second qualification-command cap and retains
+timeout diagnostics. Application worker limits remain unchanged. The subsequent
+nine-stage local run passed. Offline reconstruction passes for the exact 437-file source/input snapshot.
+Nine post-reconstruction tests also pass after refreshing the pinned local binaries.
+The validated source receipt binds the matching manifest and log hashes.
+
+## Preserved industrial, scene and scientific implementation
 
 The existing Ledger/Data Intake/NCP substrate now supports two more bounded
 FrameMapper operations: industrial representation validation and retained STAC
@@ -56,7 +84,7 @@ is claimed for this backend continuation. See `docs/framemapper-runtime.md` and
 
 `docs/qualification/current/checks.json` records all nine local stages passing:
 compiled FrameMapper worker, locked spatial/retrieval builds, local map build,
-**251 Python tests**, **222 Node tests**, TypeScript typecheck, locked offline Rust
+**251 Python tests**, **228 Node tests**, TypeScript typecheck, locked offline Rust
 workspace tests and native builds. The Node suite uses two concurrent test files
 to bound PostgreSQL fixture load. The 53 shared D1 wire cases remain protocol tests,
 not the required adjudicated retrieval benefit benchmark.
@@ -65,7 +93,7 @@ Exact upstream pin verification passes for **154 unchanged files**. Source-only
 offline reconstruction passes with a separate receipt in
 `docs/qualification/current/clean-checkout.json`; its revision matches
 `docs/qualification/source-manifest.json`. The
-current source/input snapshot contains 435 files. Individual checks do not close
+current source/input snapshot contains 437 files. Individual checks do not close
 whole task acceptance; exact remaining scope is in `docs/task-ledger.md`.
 
 The earlier broad native CPU/lavapipe smoke remains scoped to three synthetic

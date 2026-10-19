@@ -1,7 +1,7 @@
 /** Rights-aware projections read from native Ledger, never a second canonical store. */
 import {parseStrict,digest} from '../../contracts/codec.ts';
 import {parseTime,QueryError} from './query.mjs';
-import {resolveSourceRows,reopenRetained,retainDocument} from '../pipeline/runtime.mjs';
+import {resolveSourceRows,reopenRetained,retainDocument,eligible} from '../pipeline/runtime.mjs';
 import {policyEpoch,checkServing} from '../pipeline/access.mjs';
 const fail=(code,message)=>{throw new QueryError(code,message);};
 export async function retainProjection(ledger,{id,occurrenceRef,inputRefs,product,inputCutoff,authority,conditions}){
@@ -10,46 +10,67 @@ export async function retainProjection(ledger,{id,occurrenceRef,inputRefs,produc
  const native=occurrence.result;
  const retained=await ledger.read(occurrenceRef),metadata=retained.row.data.candidate.assertion.metadata;
  if(metadata.product!==product||metadata.cutoff!==inputCutoff||JSON.stringify(metadata.inputRefs)!==JSON.stringify(inputRefs))throw Error('PROJECTION_OCCURRENCE_BINDING');
- const rows=await resolveSourceRows(ledger,inputRefs,{cutoff:inputCutoff,product});
+ const purpose=metadata.purpose;
+ const rows=await resolveSourceRows(ledger,inputRefs,{cutoff:inputCutoff,product,purpose});
  const at=new Date().toISOString();
  const document={schema:'wls.recorded-projection.v2',product,inputCutoff,inputRefs,occurrenceRef,
   nativeExecutionId:native.execution_id,nativeResultId:native.result_id,nativeRecordDigest:native.record_digest,
   sourceRowIds:rows.map(r=>r.id),coverage:{state:'partial',reason:'Only explicitly retained source captures are present; absent sources are gaps.'},
   scope:'Canonical admission of documented capture/normalization/execution records is not independent authentication or physical-truth acceptance.'};
- return retainDocument(ledger,{id,kind:'wls:recorded-projection',bytes:Buffer.from(JSON.stringify(document)),metadata:{inputRefs:[...inputRefs,occurrenceRef],product,inputCutoff},publishedAt:at,capturedAt:at,availableAt:at,authority,conditions,rightsDecision:'PERMITTED'});
+ return retainDocument(ledger,{id,kind:'wls:recorded-projection',bytes:Buffer.from(JSON.stringify(document)),metadata:{inputRefs:[...inputRefs,occurrenceRef],product,inputCutoff,...(purpose===undefined?{}:{purpose})},publishedAt:at,capturedAt:at,availableAt:at,authority,conditions,rightsDecision:'PERMITTED'});
 }
-export function recordedReader(ledger,{projectionRefs}){
+export function recordedReader(ledger,{projectionRefs,purpose}){
  if(!projectionRefs||Object.keys(projectionRefs).some(k=>!['corridor','materials','procurement'].includes(k)))throw Error('PINNED_PROJECTION_REFS_REQUIRED');
+ if(purpose!==undefined&&(typeof purpose!=='string'||!purpose.trim()||purpose.length>256||purpose.includes('\0')))throw Error('EXPLICIT_READ_PURPOSE_REQUIRED');
  const deliveries=new WeakMap();
  async function fence(guard){try{await checkServing(ledger,guard.epoch,guard.rows,guard.product);}catch{fail('rights-blocked','Current access permission is unavailable or changed');}}
  async function deliver(value,guard){await fence(guard);deliveries.set(value,guard);return value;}
- async function load(product,viewCutoff){
+ async function load(product,viewCutoff,requestedPurpose=purpose){
+  if(purpose!==undefined&&requestedPurpose!==purpose)fail('rights-blocked','Requested purpose is outside this reader scope');
   const epoch=await policyEpoch(ledger);
   const id=projectionRefs[product];if(!id)fail('unavailable','No admitted recorded projection for this product');
   const retained=await ledger.read(id);
   if(retained.row.predicate!=='wls:recorded-projection')fail('unavailable','Projection document binding failed');
+  const boundPurpose=retained.row.data.candidate.assertion.metadata?.purpose;
+  if(boundPurpose!==undefined&&boundPurpose!==requestedPurpose)fail('rights-blocked','Projection purpose does not match this read');
   if(Math.max(parseTime(retained.row.data.candidate.knownAt),parseTime(retained.row.data.ruling.ruledAt))>parseTime(viewCutoff))fail('unavailable','Projection result was unavailable at this view cutoff');
   const document=parseStrict(retained.bytes.toString('utf8'));
   if(document.schema!=='wls.recorded-projection.v2'||document.product!==product)fail('unavailable','Recorded projection contract failed');
-  let rows;try{rows=await resolveSourceRows(ledger,document.inputRefs,{cutoff:document.inputCutoff,product});}catch(error){if(/SOURCE_RIGHTS|CURRENT_ACCESS/.test(error.message))fail('rights-blocked','Current access permission is unavailable or changed');throw error;}
+  let rows;try{rows=await resolveSourceRows(ledger,document.inputRefs,{cutoff:document.inputCutoff,product,purpose:requestedPurpose});}catch(error){if(/SOURCE_RIGHTS|CURRENT_ACCESS/.test(error.message))fail('rights-blocked','Current access permission is unavailable or changed');throw error;}
   if(JSON.stringify(rows.map(r=>r.id))!==JSON.stringify(document.sourceRowIds))fail('unavailable','Pinned source membership changed');
   const occurrence=await ledger.read(document.occurrenceRef);
   if(Math.max(parseTime(occurrence.row.data.candidate.knownAt),parseTime(occurrence.row.data.ruling.ruledAt))>parseTime(viewCutoff))fail('unavailable','Execution result was unavailable at view cutoff');
-  const guard={epoch,rows,product};await fence(guard);return {retained,document,rows,guard};
+  // Bind permissions even for an empty normalized document. A zero-row source
+  // must not evade expiry checks on cached delivery.
+  const accessRows=[];
+  for(const ref of document.inputRefs){const item=await ledger.read(ref),m=item.row.data.candidate.assertion.metadata;accessRows.push({qualificationRef:m.qualificationRecordRef,sourceId:m.sourceId,...(requestedPurpose===undefined?{}:{requiredPurposes:[requestedPurpose]})});}
+  const guard={epoch,rows:accessRows,product,purpose:requestedPurpose};await fence(guard);return {retained,document,rows,guard};
  }
  return {
-  async frozenRetrieval(product,cutoff,registryRefs){
-   const loaded=await load(product,cutoff),{document,rows,guard}=loaded;
+  async frozenRetrieval(product,cutoff,registryRefs,scope){
+   if(!scope||scope.product!==product||scope.action!=='internal-display'||typeof scope.purpose!=='string'||!scope.purpose.trim()||scope.purpose.length>256||scope.purpose.includes('\0'))fail('rights-blocked','Explicit retrieval purpose is required');
+   const loaded=await load(product,cutoff,scope.purpose),{document,rows,guard}=loaded;
    const records=new Map(),edges=[],visiting=new Set();
    async function visit(id){
     if(records.has(id))return;if(visiting.has(id))throw Error('COMPUTATIONAL_DEPENDENCY_CYCLE');if(records.size+visiting.size>=5000)throw Error('RETRIEVAL_CLOSURE_BUDGET');visiting.add(id);
     const item=await ledger.read(id),candidate=item.row.data.candidate;
     if(Math.max(parseTime(candidate.knownAt),parseTime(item.row.data.ruling.ruledAt))>parseTime(cutoff))throw Error('RETRIEVAL_DEPENDENCY_AFTER_CUTOFF');
     const record={id,revision:candidate.provenance.artifactDigest},metadata=candidate.assertion.metadata??{},dependencies=[];
+    const binding=metadata.accessBinding;
+    if(binding){
+     if(Object.keys(binding).sort().join(',')!=='qualificationRef,sourceId'||typeof binding.sourceId!=='string')fail('rights-blocked','Dependency access binding is unavailable');
+     dependencies.push([binding.qualificationRef,'execution-input']);
+    }
     if(item.row.predicate==='wls:normalized-source-rows'){dependencies.push([metadata.rawRecordRef,'extracted-from'],[metadata.qualificationRecordRef,'execution-input']);}
     if(item.row.predicate==='wls:rights-qualification'){const q=parseStrict(item.bytes.toString('utf8'));for(const gate of Object.values(q.gates))if(gate.reviewedTermsRef)dependencies.push([gate.reviewedTermsRef,'execution-input']);}
     for(const ref of metadata.inputRefs??[])dependencies.push([ref,'derived-from']);
     for(const [ref,role] of dependencies){if(!ref)throw Error('RETRIEVAL_DEPENDENCY_MISSING');await visit(ref);edges.push({source:record,role,target:records.get(ref).record});}
+    if(binding){
+     const retainedPolicy=await ledger.read(binding.qualificationRef),q=parseStrict(retainedPolicy.bytes.toString('utf8'));
+     if(retainedPolicy.row.predicate!=='wls:rights-qualification'||!Array.isArray(q.recordRefs)||!q.recordRefs.includes(id))fail('rights-blocked','Dependency qualification scope is unavailable');
+     for(const action of ['access','retention','transformation','internal-display'])if(!eligible(q,binding.sourceId,product,action,parseTime(cutoff)))fail('rights-blocked','Dependency historical permission is unavailable');
+     guard.rows.push({qualificationRef:binding.qualificationRef,sourceId:binding.sourceId,requiredActions:['access'],requiredPurposes:[scope.purpose]});
+    }
     visiting.delete(id);records.set(id,{record,kind:item.row.predicate,value:['wls:retrieval-ontology','wls:dependency-role-registry'].includes(item.row.predicate)?parseStrict(item.bytes.toString('utf8')):null});
    }
    // Original source documents can be non-JSON. Their bytes are verified by
@@ -90,7 +111,7 @@ export function recordedReader(ledger,{projectionRefs}){
    for(const product of Object.keys(projectionRefs)){
     const {document,guard}=await load(product,new Date().toISOString());
     if(!document.inputRefs.includes(id))continue;
-    const rows=await resolveSourceRows(ledger,[id],{cutoff:document.inputCutoff,product});
+    const rows=await resolveSourceRows(ledger,[id],{cutoff:document.inputCutoff,product,purpose:guard.purpose});
     return deliver({id,kind:'exact-source-support',rows:rows.map(r=>({id:r.id,support:r.support,sourceUrl:r.sourceUrl})),internalDisplay:true,exportPermission:'not-granted-by-read-route'},guard);
    }
    fail('not-found','Evidence is not in the pinned projection');

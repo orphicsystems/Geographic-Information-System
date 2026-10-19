@@ -7,6 +7,7 @@ import {parseStrict,digest} from '../../contracts/codec.ts';
 import {jsonWire} from '../../contracts/json-wire.ts';
 import {sha,documentRequest} from '../../adapters/persistent-ledger.mjs';
 import {parseTime} from '../query-api/query.mjs';
+import {permitsPurposes} from './access.mjs';
 const root=resolve(import.meta.dirname,'../..');
 const now=()=>new Date().toISOString();
 const nativeWires=new WeakMap();
@@ -62,7 +63,7 @@ export function eligible(qualification,sourceId,product,action,at){
  if(!['reviewedTermsRef','reviewer','rightsVersion','reviewedAt','effectiveFrom','expiresAt'].every(k=>typeof gate[k]==='string'&&gate[k]))return false;
  return parseTime(gate.reviewedAt)<=at&&parseTime(gate.effectiveFrom)<=at&&at<parseTime(gate.expiresAt);
 }
-export async function resolveSourceRows(ledger,inputRefs,{cutoff,product,qualificationAt=now()}){
+export async function resolveSourceRows(ledger,inputRefs,{cutoff,product,purpose,qualificationAt=now()}){
  if(!Array.isArray(inputRefs)||!inputRefs.length||inputRefs.length>100||new Set(inputRefs).size!==inputRefs.length)throw Error('BOUNDED_UNIQUE_INPUT_REFS_REQUIRED');
  const boundary=parseTime(cutoff),current=parseTime(qualificationAt),rows=[];
  for(const id of inputRefs){
@@ -72,9 +73,13 @@ export async function resolveSourceRows(ledger,inputRefs,{cutoff,product,qualifi
   const raw=await ledger.read(metadata.rawRecordRef),q=await ledger.read(metadata.qualificationRecordRef);
   if(q.row.predicate!=='wls:rights-qualification')throw Error('RIGHTS_QUALIFICATION_RECORD_REQUIRED');
   const qualification=parseStrict(q.bytes.toString('utf8'));
+  if(!permitsPurposes(qualification,purpose===undefined?[]:[purpose]))throw Error('SOURCE_RIGHTS_PURPOSE_BLOCKED');
   // Current policy is checked as well as historical policy: expiry/revocation
   // cannot be evaded with a historical cutoff.
-  for(const action of ['retention','transformation','internal-display'])if(!eligible(qualification,metadata.sourceId,product,action,current))throw Error('SOURCE_RIGHTS_BLOCKED:'+action);
+  for(const action of ['retention','transformation','internal-display']){
+   if(!eligible(qualification,metadata.sourceId,product,action,boundary))throw Error('SOURCE_RIGHTS_HISTORICAL_BLOCKED:'+action);
+   if(!eligible(qualification,metadata.sourceId,product,action,current))throw Error('SOURCE_RIGHTS_BLOCKED:'+action);
+  }
   const termRefs=new Set(['retention','transformation','internal-display'].map(action=>qualification.gates[action].reviewedTermsRef));
   for(const ref of termRefs){const terms=await ledger.read(ref);if(terms.row.predicate!=='wls:source-terms'||parseTime(terms.row.data.ruling.ruledAt)>boundary)throw Error('RETAINED_REVIEWED_TERMS_REQUIRED');}
   for(const policy of (await ledger.list()).filter(r=>r.kind==='wls:rights-revocation')){
@@ -104,17 +109,17 @@ export async function resolveSourceRows(ledger,inputRefs,{cutoff,product,qualifi
 export function requireExecutionAuthor(authority,conditions){
  if(typeof authority!=='string'||!authority.trim()||authority.length>256||authority.startsWith('notationsos.')||authority.startsWith('wls.')||!Array.isArray(conditions)||!conditions.length||conditions.length>32||conditions.some(c=>typeof c!=='string'||!c.trim()||c.length>4096))throw Error('EXPLICIT_EXECUTION_AUTHOR_SCOPE_REQUIRED');
 }
-export async function analyzeRetained(ledger,{inputRefs,product,operation,parameters,cutoff,authority,conditions,signal}){
+export async function analyzeRetained(ledger,{inputRefs,product,operation,parameters,cutoff,purpose,authority,conditions,signal}){
  requireExecutionAuthor(authority,conditions);
  const operations={materials:'wls.material-exposure.v1',corridor:'wls.corridor-evidence.v1',procurement:'wls.procurement-revisions.v1'};
  if(operations[product]!==operation||Object.hasOwn(parameters,'records')||Object.hasOwn(parameters,'cutoff'))throw Error('DOMAIN_OPERATION_SCOPE');
- const records=await resolveSourceRows(ledger,inputRefs,{cutoff,product});
+ const records=await resolveSourceRows(ledger,inputRefs,{cutoff,product,purpose});
  const occurrence=await pipelineCall({action:'analyze',operation,inputRefs,payload:{...parameters,records,cutoff}},{signal});
  // Retain native sealed occurrence/refusal before interpreting completion.
  // Its publication clock is this document's packaging clock, not a fabricated
  // publisher clock on the external source observations.
  const at=now(),bytes=pipelineBytes(occurrence),id='wls:ncp:'+occurrence.execution.execution_id;
- const saved=await retainDocument(ledger,{id,kind:'wls:ncp-occurrence',bytes,metadata:{inputRefs,cutoff,product,operation,nativeExecutionId:occurrence.execution.execution_id,nativeResultId:occurrence.result?.result_id??null},
+ const saved=await retainDocument(ledger,{id,kind:'wls:ncp-occurrence',bytes,metadata:{inputRefs,cutoff,product,operation,...(purpose===undefined?{}:{purpose}),nativeExecutionId:occurrence.execution.execution_id,nativeResultId:occurrence.result?.result_id??null},
   publishedAt:at,capturedAt:at,availableAt:at,authority,rightsDecision:'PERMITTED',conditions});
  return {...saved,status:occurrence.execution.status,disposition:occurrence.disposition??occurrence.execution.status,occurrence};
 }

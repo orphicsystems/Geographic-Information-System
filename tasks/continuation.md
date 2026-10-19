@@ -7,6 +7,17 @@ the existing private repository ID 1424870323, not a replacement app. Read curre
 headers describing earlier lack of authorization are historical; the current user
 has authorized implementation. Preserve source/admission/execution/verification IDs.
 
+The latest retrieval audit closes signed-zero IPC loss, unqualified purpose reads,
+later-effective rights leaking into earlier cutoffs, and a graph-hop cap returning
+a complete negative. Scoped ontology prerequisites and empty-source cached expiry
+are covered. D1 reads require explicit purpose grants before features/ranking;
+owner-configured purposes bind native projections and source reads. Product-only
+legacy profiles keep their earlier read contract without asserting a D1 grant.
+The original suite timeout is retained in docs/qualification/history; test-harness
+timeouts and process cleanup are separate from unchanged application-worker caps.
+These corrections do not activate full AST/domain graph/model/index workflows or
+close any of the remaining whole-task acceptance criteria listed below.
+
 The latest checkpoint adds Ledger-resolved industrial quality and metadata-only
 STAC scene inspection under the fixed compiled FrameMapper worker. Seventeen core
 operations are registered. Fifty-eight unchanged industrial cases and nine original

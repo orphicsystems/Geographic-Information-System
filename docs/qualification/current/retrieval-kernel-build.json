@@ -1,10 +1,10 @@
 {
   "schema": "wls.retrieval-kernel-build.v1",
-  "binarySha256": "e1b3175a8f0d0afe213a47a01b5814737402345db7fe939bab71b2c68e6bcf52",
+  "binarySha256": "a94b9057238e947d128f717448f830a0b62252a5588d73079234a508481aac24",
   "files": [
     {
       "path": "services/retrieval-engine/src/lib.rs",
-      "sha256": "6be6d6b27d958b3dd0a31626070f82cfb47dec6afaf0de13c23ab2d493087b85"
+      "sha256": "dcd4971856baa31b87e8fdb6326741411be2bebeba2be1ef345be6542d93a021"
     },
     {
       "path": "services/retrieval-engine/src/main.rs",

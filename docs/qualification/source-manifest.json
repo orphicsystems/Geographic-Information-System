@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:93e51ae0aff647f4a3a0db95da7d31fbf4633c48b688be07b72dad9fb10196b6",
+  "revision": "sha256:52d6f3cd9e5f2e331e772fd0625cde1d8c4b788ee87338785d515dfcba3c95fd",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -1293,7 +1293,7 @@
     },
     {
       "path": "services/pipeline/access.mjs",
-      "sha256": "33f74fdb37f8c3647dd95a16672caf0be7d5293dffedaf4bf5c29b5e45af8ca3"
+      "sha256": "e10d5ee51a7c262646a7b1792a36f33afbfae9289937fd6410cbbad1f70526ec"
     },
     {
       "path": "services/pipeline/decisions.mjs",
@@ -1309,7 +1309,7 @@
     },
     {
       "path": "services/pipeline/lineage.mjs",
-      "sha256": "592badf01130f5ec6ed7cfa19e2f53314f6238b0815e1757f430c6457472bac9"
+      "sha256": "b9990abc6d3be838c12e8ab07527d63934b8482f7af26b2b5b3dd7e6b047e41b"
     },
     {
       "path": "services/pipeline/packets.mjs",
@@ -1317,7 +1317,7 @@
     },
     {
       "path": "services/pipeline/runtime.mjs",
-      "sha256": "e681b72acd9a7f7af213425bbfeadeb86986a31c2d3b0966bbaa427563db434d"
+      "sha256": "db6adbef485be1f9dc19f3c0864a9b0188e1d89450954ce4886f8ae2a453ac65"
     },
     {
       "path": "services/pipeline/scenes.mjs",
@@ -1361,15 +1361,15 @@
     },
     {
       "path": "services/query-api/recorded.mjs",
-      "sha256": "c503a4cc64b8f23cab378e2deea8617603d7852d6b0410caa1dadb710d94f98b"
+      "sha256": "76112519283470f3a04a67cb77f6c5734929a77faf441fb2be938ff58ee6f6a7"
     },
     {
       "path": "services/query-api/retrieval-kernel.mjs",
-      "sha256": "a1ab3984814a8f0bef7145fbefde352351e7843fdd9ebda468874540b0982373"
+      "sha256": "38591717a09b223cef67ae8d752e5f8cfa422e7f2aa6d62f88ac4cc5d0412a39"
     },
     {
       "path": "services/query-api/retrieval.mjs",
-      "sha256": "4f32847e0b2dfc6dca545b0224a4f1a965e2945b68108bcea765a11338abb378"
+      "sha256": "344e4d7a0f6fdfea830650280754ffa46f969661be4a8aa681ac685e327ab91f"
     },
     {
       "path": "services/query-api/server.mjs",
@@ -1381,7 +1381,7 @@
     },
     {
       "path": "services/retrieval-engine/src/lib.rs",
-      "sha256": "6be6d6b27d958b3dd0a31626070f82cfb47dec6afaf0de13c23ab2d493087b85"
+      "sha256": "dcd4971856baa31b87e8fdb6326741411be2bebeba2be1ef345be6542d93a021"
     },
     {
       "path": "services/retrieval-engine/src/main.rs",
@@ -1398,6 +1398,10 @@
     {
       "path": "source-registry/candidates.json",
       "sha256": "c48e60c0e710ac8a67ebd963387c91a8013511782a4eaa2c93132a55ab6c5aac"
+    },
+    {
+      "path": "tests/access-purpose.test.mjs",
+      "sha256": "d15cc8c7e4db26751971fbec1d4871998fc1c35a20cdeebc5d2fe0ba009aaa81"
     },
     {
       "path": "tests/decisions.test.mjs",
@@ -1465,7 +1469,7 @@
     },
     {
       "path": "tests/persistent-pipeline.test.mjs",
-      "sha256": "5593f5fa73b8819db285fda14ff2b160030df6d0ef8655163ed05c76fcfc40e1"
+      "sha256": "0fa46a09f6393dad697d74d1cb61e1dcc3d176f0917c8da0dbf2f3cbcafe0890"
     },
     {
       "path": "tests/pipeline-cancellation.test.mjs",
@@ -1493,7 +1497,11 @@
     },
     {
       "path": "tests/retrieval-kernel.test.mjs",
-      "sha256": "093825a9bbcfd2742ab7abf5cc8ccb01f6156238b6d14b942fd0b714fad0a090"
+      "sha256": "4a79051d1dbf9ff9e53a30cad05a84f8f22fec1ae2b045ec99ad27261d39a5a5"
+    },
+    {
+      "path": "tests/retrieval-scope.test.mjs",
+      "sha256": "cfccad1c8f6022a6ef5bd6fd22b0cf23840c126b80ef4ea1d26c1f7981084282"
     },
     {
       "path": "tests/scientific-retained.test.mjs",
@@ -1653,7 +1661,7 @@
     },
     {
       "path": "tools/clean_checkout_check.py",
-      "sha256": "216aa24b78bba9e5ba7f236cdcbc7abb584c1162e663a4871e56cf8f0bce0e02"
+      "sha256": "d13cdc9349e877824239a0872ae13cecb54f949d05cc6618a6232932515cf06a"
     },
     {
       "path": "tools/compose_evidence.mjs",
@@ -1701,7 +1709,7 @@
     },
     {
       "path": "tools/qualify.py",
-      "sha256": "06300c7b7b9d97b94274c9ff11235643af6d6d4570fc3cd2a3b293591fb1a5c0"
+      "sha256": "437fc87aa7cf154ac639075d39172f22d37f46e3a16adee4e374112caee95b5f"
     },
     {
       "path": "tools/recorded_fixture_server.mjs",
@@ -1717,7 +1725,7 @@
     },
     {
       "path": "tools/run_recorded.mjs",
-      "sha256": "f6f8fe927f709c154c064711acf8c52a52e6c992bc05506e72c9dd7381834589"
+      "sha256": "2e97637e5514451299180dcc36ef0509ba3c0a38e1ff289a20383a0d6f2b3ba9"
     },
     {
       "path": "tools/update_followup_evidence.py",
@@ -1725,7 +1733,7 @@
     },
     {
       "path": "tools/update_task_evidence.py",
-      "sha256": "f4f90ec3a2c4feff0db7253e97d532525c87873b7f8d6e2e7d663a09b2872089"
+      "sha256": "b4464e4e118472558757ec812ecc6d22abc377bfb6a29a3ef06e99e070e931a7"
     },
     {
       "path": "tools/vendor_runtime_references.py",
