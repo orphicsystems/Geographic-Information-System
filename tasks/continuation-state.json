@@ -6,8 +6,8 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": null,
-  "lease_until": null,
+  "active_run": "codex-20261019-2009-sequential",
+  "lease_until": "2026-10-19T23:10:00+00:00",
   "release_decision": "no-go",
   "next_step": "Continue the complete T/F/M/D1 order: AssemblePacket and exact native source-anchor/sidecar mapping; qualified model generation and full temporal/spatial/eligibility/benchmark profiles; remaining rail/Seaway/importer/facility/procurement attachment adapters; genuine dossiers/geometry/adjudication; complete native/browser graph/charts/imagery/plugins/accessibility; production authentication/storage/recovery, approved CI/portable packaging, supported hardware and release acceptance. Preserve ten bounded AST tags, exact-scan generations and artifact fences, owner-only analysis preparation and current/historical rights. Retained vectors and the CPU imagery baseline do not qualify a trained model or genuine product.",
   "evidence": "docs/qualification/continuation/report.md",
