@@ -5,7 +5,7 @@ import {retainedDossiers} from './dossiers.mjs';
 import {measurementReader} from './measurement.mjs';
 import {fixtureReader,QueryError} from './query.mjs';
 export function createServer(reader){
- return http.createServer({maxHeaderSize:8192,requestTimeout:3000,headersTimeout:3000},(req,res)=>{
+ return http.createServer({maxHeaderSize:8192,requestTimeout:3000,headersTimeout:3000},async(req,res)=>{
   const send=(status,value)=>{const bytes=JSON.stringify(value);res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Connection':'close'});res.end(bytes);};
   try{
    if(req.method!=='GET') throw new QueryError('unauthorized','Fixture service is read-only');
@@ -14,8 +14,8 @@ export function createServer(reader){
    if(req.headers.origin || req.headers['sec-fetch-site']==='cross-site') throw new QueryError('unauthorized','Browser cross-origin access refused');
    if((req.url?.length??0)>4096) throw new QueryError('limit-exceeded','Request too long');
    const url=new URL(req.url,'http://127.0.0.1');
-   if(url.pathname==='/v1/projection') return send(200,reader.query(url.searchParams));
-   if(url.pathname==='/v1/evidence'&&[...url.searchParams.keys()].join(',')==='id') return send(200,reader.evidence(url.searchParams.get('id')));
+   if(url.pathname==='/v1/projection') return send(200,await reader.query(url.searchParams));
+   if(url.pathname==='/v1/evidence'&&[...url.searchParams.keys()].join(',')==='id') return send(200,await reader.evidence(url.searchParams.get('id')));
    if(url.pathname==='/v2/measurement-context'){
     if(typeof reader.measurement!=='function')throw new QueryError('unavailable','Measurement reader unbound');
     const args={};for(const[k,v]of url.searchParams){if(Object.hasOwn(args,k)||!['product','cutoff','id','walkthrough'].includes(k)||v.length>256)throw new QueryError('malformed','Bounded unique measurement arguments required');args[k]=v;}
@@ -23,7 +23,7 @@ export function createServer(reader){
    }
    if(['/v1/dossier','/v1/analysis','/v1/findings'].includes(url.pathname)&&[...url.searchParams.keys()].join(',')==='product'){
     const method=url.pathname.slice(4);if(typeof reader[method]!=='function')throw new QueryError('unavailable','Dossier reader unbound');
-    return send(200,reader[method](url.searchParams.get('product')));
+    return send(200,await reader[method](url.searchParams.get('product')));
    }
    throw new QueryError('not-found','Unknown read route');
   }catch(error){

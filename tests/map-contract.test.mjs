@@ -4,6 +4,7 @@ const state={schema:'wls.map-view.v1',session:'fixture:session',generation:0,pro
 const event={schema:'wls.map-event.v1',requestId:'fixture:request',session:'fixture:session',generation:1,capability:'view',origin:'web',action:'select',payload:{domainId:'domain:restriction',projectionId:'fixture:projection'}};
 test('semantic selection is idempotent, namespaced, snapshot-bound and preserves missing selections',()=>{
  let s=reduce(state,event,[]);assert.equal(s.selectedId,'domain:restriction');assert.equal(s.staleSelection,true);assert.deepEqual(reduce(s,event,[]),s);
+ assert.throws(()=>reduce(s,{...event,payload:{...event.payload,domainId:'changed'}},[]),/idempotency_conflict/);
  assert.throws(()=>reduce(s,{...event,requestId:'another',generation:0},[]),/stale_generation/);
  assert.throws(()=>reduce(s,{...event,session:'old'},[]),/stale_session/);
  assert.throws(()=>reduce(s,{...event,requestId:'another',payload:{...event.payload,projectionId:'different'}},[]),/projection_mismatch/);
@@ -18,9 +19,13 @@ test('one layer registry preserves rights and source refs; annotations conflict 
  assert.throws(()=>assetFrame('EPSG:4326/lon-lat','NAVD88','m','WGS84-ellipsoid'));
  assert.throws(()=>assetFrame('EPSG:4326/lon-lat',null,'m',null));
 });
-test('all 18 optional plugin imports remain disabled; review data is not runtime code',()=>{
+test('18 immutable review snapshots remain separate from the three selected runtime controls',()=>{
  const pins=JSON.parse(readFileSync(new URL('../docs/map-workbench/github-review-pins.json',import.meta.url),'utf8'));
  assert.equal(pins.references.length,18);assert.ok(pins.references.every(p=>p.implementationEnabled===false&&/^[a-f0-9]{40}$/.test(p.reviewedHead)));
+ const runtime=JSON.parse(readFileSync(new URL('../docs/map-workbench/runtime-selection.json',import.meta.url),'utf8'));
+ assert.deepEqual(runtime.references.filter(r=>r.enabled).map(r=>r.name).sort(),['maplibre-gl-layer-control','maplibre-gl-swipe','maplibre-gl-time-slider']);
+ const app=readFileSync(new URL('../apps/map-workbench/app.ts',import.meta.url),'utf8');
+ for(const ref of runtime.references)if(!ref.enabled)assert.ok(!app.includes("from '"+ref.name+"'"));
 });
 import {parseStrict,digest}from'../contracts/codec.ts';
 for(const c of JSON.parse(readFileSync(new URL('../fixtures/map-workbench/events.json',import.meta.url),'utf8')))test('shared map event '+c.name,()=>{const call=()=>validateEvent(parseStrict(c.raw));if(c.valid)assert.equal(digest(call()),c.digest);else assert.throws(call);});

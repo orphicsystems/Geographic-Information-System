@@ -10,7 +10,8 @@
   },
   "include": [
     "contracts/**/*.ts",
-    "adapters/**/*.ts"
+    "adapters/**/*.ts",
+    "apps/map-workbench/**/*.ts"
   ],
   "exclude": [
     "adapters/vendor/**"

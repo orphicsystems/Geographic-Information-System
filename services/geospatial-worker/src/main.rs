@@ -2,6 +2,9 @@ use rustgis_geom::{Coord, haversine_m};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::io::{self, Read};
+mod raster;
+pub use raster::DataError;
+pub type Result<T,E=DataError> = std::result::Result<T,E>;
 const LIMIT: usize = 1_048_576;
 fn coordinate(v: &Value) -> Result<Coord, String> {
     let a = v.as_array().ok_or("coordinate-array")?;
@@ -98,20 +101,22 @@ fn run(r: &Value) -> Result<Value, String> {
             json!({"sourceFeatureCount":features.len(),"returnedFeatureCount":rows.len(),"features":rows,
                 "format":"GeoJSON Point subset","boundedBeforeParseBytes":LIMIT})
         }
-        "wls.geo.read-raster-window.v1" => return Err(
-            "raster-backend-unqualified: no COG resolution claim or unbounded load_all fallback"
-                .into(),
-        ),
+        "wls.geo.read-raster-window.v1" => raster::read_window(p)?,
         _ => return Err("operation-not-registered".into()),
     };
     Ok(
         json!({"schema":"wls.geospatial-result.v1","operation":r["operation"],"inputRef":r["inputRef"],
         "inputDigest":format!("sha256:{:x}",Sha256::digest(serde_json::to_vec(r).map_err(|_|"serialization")?)),
         "horizontalCrs":"EPSG:4326","axisOrder":"longitude,latitude","verticalDatum":null,"result":result,
-        "limitations":["No datum-grid, vertical, raster or survey-precision qualification."]}),
+        "limitations":["Only explicitly supported EPSG:4326 geometry or bounded retained tiled TIFF windows; no datum-grid, vertical or survey-precision qualification."]}),
     )
 }
 fn main() {
+    if std::env::args().nth(1).as_deref()==Some("--fixture-cog"){
+        use std::io::Write;
+        let _=io::stdout().write_all(&raster::cog::example(128,64));
+        return;
+    }
     let mut raw = Vec::new();
     let value = io::stdin()
         .take((LIMIT + 1) as u64)
@@ -154,7 +159,7 @@ mod tests {
         assert!(v["result"]["distanceM"].as_f64().unwrap() < 1e-6);
     }
     #[test]
-    fn refuses_unsupported_frames_and_rasters() {
+    fn refuses_unsupported_frames_and_missing_raster_bytes() {
         let mut r = request("wls.geo.distance.v1", json!({"from":[0,0],"to":[0,0]}));
         r["crs"] = json!("EPSG:4267");
         assert!(run(&r).is_err());

@@ -9,8 +9,11 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "serve": "node services/query-api/server.mjs",
+    "build:map": "node tools/build_map_workbench.mjs",
+    "serve:map": "node services/map-browser-bff/server.mjs",
+    "build:ledger": "node tools/build_ledger_runtime.mjs",
     "typecheck": "tsc --noEmit",
-    "pretest": "node tools/build_ledger_harness.mjs",
+    "pretest": "node tools/build_ledger_harness.mjs && node tools/build_ledger_runtime.mjs",
     "mcp": "node services/query-api/mcp.mjs"
   },
   "devDependencies": {
@@ -21,5 +24,11 @@
     "esbuild": "0.28.2",
     "typescript": "5.9.3",
     "zod": "4.4.3"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.15.0",
+    "maplibre-gl-layer-control": "0.18.2",
+    "maplibre-gl-swipe": "0.14.0",
+    "maplibre-gl-time-slider": "1.8.7"
   }
 }

@@ -6,6 +6,12 @@ from .codec import native_loads
 def invoke(request):
     if set(request) != {'operation','payload'}:raise ValueError('worker-envelope-fields')
     op,p=request['operation'],request['payload']
+    if op=='wls.spectral-reference.v1':
+        from .spectral import solve
+        return solve(p)
+    if op.startswith('wls.geo.'):
+        from .spatial import invoke as spatial_invoke
+        return spatial_invoke(op,p)
     if op=='cbsr.affine-exact.v1':
         from cbsr.affine import reconcile_affine_exact
         return reconcile_affine_exact(p)

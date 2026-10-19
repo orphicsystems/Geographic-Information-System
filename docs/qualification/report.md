@@ -1,4 +1,4 @@
-# Current implementation qualification — 18 October 2026
+# Current implementation qualification — 19 October 2026
 
 **Release decision: NO-GO for operational use, distribution or deployment.**
 All T01–T48 requirements remain in scope. This report records completed engineering
@@ -8,14 +8,14 @@ checks; it does not close unimplemented or blocked milestone acceptance.
 
 | Area | Executed evidence | Boundary |
 |---|---|---|
-| Native acquisition | Actual DAF/SCOUT persistence, restart deduplication, revision, timeout/checkpoint and rights-refusal tests | Synthetic capture; no qualified public-source acquisition |
-| Canonical admission adapter | Unmodified Ledger retain/admit/readback; actual SQL transaction/retry/conflict/refusal/corruption checks | Isolated test database; not operational canonical deployment |
-| Execution | Seven operations through actual NCP registry/schema/runner; payload/evidence binding; native byte retention and replay identities | No new execution authority; no physical truth or source-admission inference |
+| Native acquisition | Actual DAF/SCOUT persistence, restart deduplication, revision, timeout/checkpoint and rights-refusal tests | Genuine publisher byte captures and normalizers implemented; owner-qualified operational admission remains open |
+| Canonical admission adapter | Unmodified Ledger retain/admit/readback; actual SQL transaction/retry/conflict/refusal/corruption checks | Persistent PGlite native admission/readback/restart tested; production PostgreSQL/PostGIS and crash recovery unqualified |
+| Execution | Twelve operations through actual NCP registry/schema/runner; payload/evidence binding; native byte retention and replay identities | No new execution authority; no physical truth or source-admission inference |
 | Scientific workers | Bench declared-reference/unavailable metrics; Recompiler accepted/held/refused; process time/cancel/output/pin tests | Original native numerical policies preserved |
-| Historical/domain analyses | Transitive availability, stable prior projection identities, candidate conflicts, exact exposure, corrections/directions and procurement diffs | Genuine-source parsers/maps and product qualification remain open |
+| Historical/domain analyses | Transitive availability, stable prior projection identities, candidate conflicts, exact exposure, corrections/directions and procurement diffs | CBSA/ECCC/Comtrade/GLEIF/TED parsers tested; complete genuine-source dossiers and physical mappings remain open |
 | Retained dossiers | Materials, corridor and procurement packets execute over authored inputs; offline reopening, mutation refusal and scoped findings | Explicitly synthetic/unadmitted; not genuine-source dossiers |
 | API/MCP | Real stdio initialize/list/call; projection/evidence/dossier/analysis/findings reads; write/escalation refusal | No collection, execution, admission, SQL, filesystem or sending tools |
-| RustGIS | Unchanged lower geometry crate plus bounded Point GeoJSON/distance worker; dateline/pole/frame/field checks | COG, polygons, datum-grid transforms and survey precision unqualified |
+| RustGIS | Unchanged lower geometry crate plus bounded Point GeoJSON/distance worker; dateline/pole/frame/field checks | Bounded tiled COG window execution tested; genuine imagery, polygons, datum-grid transforms and survey precision unqualified |
 | Imagery | Cutoff/processing/mask/CRS comparisons; independent binary-mask metrics and grouped leakage refusal | No GeoAI model inference, genuine image pair or qualified label set |
 | Native application | All three HTTP fixture views plus globe projection; keyboard/input isolation and failure retention; screenshots inspected | Synthetic UI; full product/accessibility/performance acceptance open |
 | Packaging/security | Exact vendored-source checks, hashed Linux wheels, source-only offline reproduction; current npm audit zero known vulnerabilities | Hosted CI, deployment, portable packages and independent security review unqualified |
@@ -73,3 +73,25 @@ These counts exclude the separately retained upstream reference suites.
 
 
 The measurement/time follow-up and MapLibre contract preparation are retained in [the F handover](../followup/handover.md). Final source-only qualification records 271 local tests and 558 separately selected upstream tests, exact runtime pins and a short software-rendering smoke. See [the scoped report](../followup/qualification/report.json). These checks do not close the remaining base or MapLibre release gates.
+
+## Sequential follow-up implementation
+
+The persistent integration, source captures, MapLibre browser BFF and selected
+local controls, native semantic bridge and saved views, decision revision reader,
+and bounded tiled COG worker now exist and have individual CPU test evidence.
+MapLibre browser visual qualification remains blocked: connected browser timed
+out and cloud browser refused the local workspace endpoint. No public relay or
+deployment was created. Draft annotation restart/corruption tests pass.
+
+D1 design inputs are retained verbatim under `docs/data-system/design-inputs/`.
+Manifest/eligibility/ranking references and a hash-pinned SciPy CPU reference have
+local tests. The Petgraph engine source is not qualified: its pinned dependency
+was unavailable and proxy downloads timed out, so it is excluded from the release
+workspace. See `docs/data-system/implementation-status.md` for exact implemented
+and outstanding scope. No retrieval benefit or complete end-to-end D1 claim exists.
+
+All original orders remain open where their complete acceptance evidence is absent.
+Genuine captures are technical fixtures, not owner rights decisions. Imagery model
+weights, genuine image pairs and adjudicated labels are still missing; the source
+family integrations, product dossiers, retrieval service and full release matrix
+remain unfinished. Nothing was deployed publicly.

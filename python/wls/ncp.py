@@ -1,9 +1,13 @@
 """Bindings to the actual ciw registry/runner. No alternate execution journal."""
 from copy import deepcopy
 from .codec import digest
+from threading import Lock
+_schema_lock=Lock()
+_registered_schemas=set()
 
 OPERATIONS=('wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1',
-            'wls.temporal-features.v1','bench.evaluate.v1','bench.verify-replay.v1','cbsr.affine-exact.v1')
+            'wls.temporal-features.v1','bench.evaluate.v1','bench.verify-replay.v1','cbsr.affine-exact.v1',
+            'wls.geo.inspect-source.v1','wls.geo.read-features.v1','wls.geo.distance.v1','wls.geo.read-raster-window.v1','wls.spectral-reference.v1')
 
 def register(host):
     from ciw.operations.registry import Operation, OperationRegistry
@@ -23,7 +27,12 @@ def register(host):
         def validator(operation_id,data,run,parameters,selection,op=name):
             if data['worker']['inputDigest']!=digest({'operation':op,'payload':parameters['payload']}):raise ValueError('worker-input-binding')
             if data['inputEvidenceId']!=run['evidence_id'] or data['nativeOutput']!=data['worker']['output']:raise ValueError('worker-output-binding')
-        register_payload_validator(name,validator,role='backend')
+        # Native schemas are process-global and immutable. Multiple scoped
+        # registry/worker bindings share this module's same schema contract.
+        with _schema_lock:
+            if name not in _registered_schemas:
+                register_payload_validator(name,validator,role='backend')
+                _registered_schemas.add(name)
         registry.register(Operation(name,'backend',execute,
                                    lambda op=name:{'provider':'wls.process-worker.v1','codeDigest':host.workers[op].code_digest,
                                                    'operationId':op,'isolation':'cpu/subprocess/resource-limits'}))

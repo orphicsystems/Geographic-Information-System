@@ -79,6 +79,13 @@
       "sizeBytes": 371261
     },
     {
+      "name": "scipy",
+      "version": "1.16.3",
+      "filename": "scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1",
+      "sizeBytes": 35676692
+    },
+    {
       "name": "typing_extensions",
       "version": "4.16.0",
       "filename": "typing_extensions-4.16.0-py3-none-any.whl",

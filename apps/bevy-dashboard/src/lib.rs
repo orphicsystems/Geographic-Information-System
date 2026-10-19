@@ -2,6 +2,8 @@ pub mod codec;
 pub mod geography;
 pub mod view;
 
+pub mod map_bridge;
+pub mod saved_views;
+pub mod map_contract;
 pub mod numeric;
 pub mod scientific;
-pub mod map_contract;

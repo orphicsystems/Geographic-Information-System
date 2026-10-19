@@ -17,12 +17,16 @@ def source_binding(source_id, fetch, *, max_bytes=1048576):
         def fetch(self):
             if set(self.request.parameters)-{'since'}:raise ValueError('unknown-source-selector')
             documents=[]
-            for locator,raw in fetch(self.request.parameters.get('since')):
+            for item in fetch(self.request.parameters.get('since')):
+                if len(item) not in (2,3):raise ValueError('capture-document-shape')
+                locator,raw=item[:2]
+                received_at=item[2] if len(item)==3 else self.request.requested_at
+                if instant(received_at)<instant(self.request.requested_at):raise ValueError('receipt-before-request')
                 if not isinstance(raw,str) or len(raw.encode('utf-8'))>max_bytes:raise ValueError('source-body-limit')
                 if len(documents)>=32:raise ValueError('source-page-limit')
                 documents.append(RawDocument(source_name=self.source.name,source_kind='documentation',content=raw,
                                               locator=locator,retrieval_method='wls:bounded-capture.v1',
-                                              retrieved_at=self.request.requested_at))
+                                              retrieved_at=received_at))
             return tuple(documents)
     return AdapterBinding('wls:'+source_id,lambda s,r:Source(s,r),VerbatimExtractor,
                           advance_position=lambda artifacts,old:max((a.locator for a in artifacts),default=old),

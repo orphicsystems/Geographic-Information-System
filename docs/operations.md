@@ -69,3 +69,31 @@ references first; regenerate caches second. Do not rewrite evidence or change na
 serializer hashes as part of a rollback. C++/Julia remain disabled under ADRs 046/047.
 No external report delivery, publication or deployment is enabled. The release decision
 remains NO-GO while product, source, security or qualification gates remain open.
+
+## Persistent recorded-data path
+
+Build the Ledger and map bundles with `node tools/build_ledger_runtime.mjs` and
+`node tools/build_map_workbench.mjs`. Capture a fixed registered source with
+`tools/capture_source.py SOURCE --profile QUALIFIED_PROFILE --root CAPTURE_ROOT`;
+the profile must already grant the requested actions. Inspect retained source,
+capture, normalized rows and qualifications before an explicit digest-bound review.
+`node tools/admit_capture.mjs LEDGER_ROOT CAPTURE_REVIEW_DIRECTORY REVIEW_DECISION_JSON`
+uses the native Ledger gate, never a direct canonical SQL write. There is no default
+reviewer and test reviewer identities do not authorize operational admission.
+
+`node tools/run_recorded.mjs LEDGER_ROOT PINNED_PROJECTION_REFS_JSON` opens the
+read-only native port 8173 and browser port 8174 over already retained projections.
+The printed browser fragment is a one-time local bootstrap secret. The native
+capability file is separate; set `WLS_MAP_BRIDGE_FILE` to that protected file when
+launching Bevy. Never put either secret into a committed artifact. Restart expires
+sessions. Normal Ledger shutdown/reopen is tested; a stale owner lock requires
+offline recovery review and is not deleted automatically.
+
+The new source transport uses a fixed endpoint registry and verified HTTPS through
+the managed proxy. It rejects redirects and caller URLs; this is a distinct reviewed
+transport profile, not a change to the original address-pinned transport. Availability
+is environment-dependent; recent package/source calls have timed out at the proxy.
+
+The optional D1 SciPy reference runs only through its registered NCP operation.
+It has no retrieval activation grant or demonstrated benefit. The Petgraph crate
+is outside the qualified Cargo workspace until dependencies and tests qualify.

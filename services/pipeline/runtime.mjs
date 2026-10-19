@@ -1,0 +1,102 @@
+/** The canonical read/compute/write path. Setup is local and explicitly authorized.
+ * These functions are not exposed to browser credentials or the read-only MCP.
+ */
+import {spawn} from 'node:child_process';
+import {resolve} from 'node:path';
+import {parseStrict,digest} from '../../contracts/codec.ts';
+import {sha,documentRequest} from '../../adapters/persistent-ledger.mjs';
+import {parseTime} from '../query-api/query.mjs';
+const root=resolve(import.meta.dirname,'../..');
+const now=()=>new Date().toISOString();
+export function pipelineCall(request,{signal,timeoutMs=20000}={}){
+ const raw=Buffer.from(JSON.stringify(request));if(raw.length>1048576)throw Error('PIPELINE_INPUT_LIMIT');
+ if(!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>60000)throw Error('PIPELINE_TIME_LIMIT');
+ return new Promise((resolve,reject)=>{
+  const child=spawn(root+'/.venv/bin/python',['-m','wls.pipeline_worker'],{cwd:root,env:{PATH:process.env.PATH,PYTHONPATH:root+'/python',PYTHONHASHSEED:'0'},stdio:['pipe','pipe','pipe'],detached:true});
+  let output=[],size=0,diagnostic=0,failure=null;
+  const stop=reason=>{failure??=reason;try{process.kill(-child.pid,'SIGKILL');}catch{}};
+  const abort=()=>stop('PIPELINE_CANCELLED');
+  const timer=setTimeout(()=>stop('PIPELINE_TIME_LIMIT'),timeoutMs);
+  signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
+  child.stdout.on('data',b=>{size+=b.length;if(size>1048576)stop('PIPELINE_OUTPUT_LIMIT');else output.push(b);});
+  child.stderr.on('data',b=>{diagnostic+=b.length;if(diagnostic>65536)stop('PIPELINE_DIAGNOSTIC_LIMIT');});
+  child.on('error',()=>{failure='PIPELINE_START_FAILED';});
+  child.on('close',code=>{clearTimeout(timer);signal?.removeEventListener('abort',abort);
+   if(failure||code!==0)return reject(Error(failure??'PIPELINE_FAILED'));
+   try{resolve(parseStrict(Buffer.concat(output).toString('utf8')));}catch{reject(Error('PIPELINE_INVALID_OUTPUT'));}
+  });
+  child.stdin.on('error',()=>{});child.stdin.end(raw);
+ });
+}
+export async function retainDocument(ledger,{id,kind,bytes,metadata,publishedAt,capturedAt,availableAt,authority,rightsDecision,conditions,ruledAt=now()}){
+ const request=documentRequest({id,kind,bytes,metadata,publishedAt,capturedAt,availableAt,authority,rightsDecision,conditions,ruledAt});
+ const receipt=await ledger.admit(request);
+ if(!receipt.nativeResult.admitted.includes(id))throw Error('NATIVE_ADMISSION_REFUSED:'+receipt.nativeResult.refused.map(x=>x.because).join(';'));
+ const retained=await ledger.read(id);return {id,receipt,row:retained.row,artifactDigest:sha(retained.bytes)};
+}
+export function eligible(qualification,sourceId,product,action,at){
+ if(qualification.sourceId!==sourceId||!qualification.allowedProducts?.includes(product))return false;
+ const gate=qualification.gates?.[action];if(gate?.state!=='allowed')return false;
+ if(!['reviewedTermsRef','reviewer','rightsVersion','reviewedAt','effectiveFrom','expiresAt'].every(k=>typeof gate[k]==='string'&&gate[k]))return false;
+ return parseTime(gate.reviewedAt)<=at&&parseTime(gate.effectiveFrom)<=at&&at<parseTime(gate.expiresAt);
+}
+export async function resolveSourceRows(ledger,inputRefs,{cutoff,product,qualificationAt=now()}){
+ if(!Array.isArray(inputRefs)||!inputRefs.length||inputRefs.length>100||new Set(inputRefs).size!==inputRefs.length)throw Error('BOUNDED_UNIQUE_INPUT_REFS_REQUIRED');
+ const boundary=parseTime(cutoff),current=parseTime(qualificationAt),rows=[];
+ for(const id of inputRefs){
+  const retained=await ledger.read(id),candidate=retained.row.data.candidate,metadata=candidate.assertion.metadata;
+  if(candidate.assertion.predicate!=='wls:normalized-source-rows'||!metadata?.rawRecordRef||!metadata?.qualificationRecordRef)throw Error('SOURCE_ROW_BINDING_REQUIRED');
+  if(Math.max(parseTime(candidate.knownAt),parseTime(retained.row.data.ruling.ruledAt))>boundary)throw Error('INPUT_NOT_AVAILABLE_AT_CUTOFF');
+  const raw=await ledger.read(metadata.rawRecordRef),q=await ledger.read(metadata.qualificationRecordRef);
+  if(q.row.predicate!=='wls:rights-qualification')throw Error('RIGHTS_QUALIFICATION_RECORD_REQUIRED');
+  const qualification=parseStrict(q.bytes.toString('utf8'));
+  // Current policy is checked as well as historical policy: expiry/revocation
+  // cannot be evaded with a historical cutoff.
+  for(const action of ['retention','transformation','internal-display'])if(!eligible(qualification,metadata.sourceId,product,action,current))throw Error('SOURCE_RIGHTS_BLOCKED:'+action);
+  const termRefs=new Set(['retention','transformation','internal-display'].map(action=>qualification.gates[action].reviewedTermsRef));
+  for(const ref of termRefs){const terms=await ledger.read(ref);if(terms.row.predicate!=='wls:source-terms'||parseTime(terms.row.data.ruling.ruledAt)>boundary)throw Error('RETAINED_REVIEWED_TERMS_REQUIRED');}
+  for(const policy of (await ledger.list()).filter(r=>r.kind==='wls:rights-revocation')){
+   const revocation=parseStrict((await ledger.read(policy.id)).bytes.toString('utf8'));
+   if(revocation.qualificationRef===metadata.qualificationRecordRef&&parseTime(policy.admittedAt)<=current)throw Error('SOURCE_RIGHTS_REVOKED');
+  }
+  for(const dependency of [raw,q])if(Math.max(parseTime(dependency.row.data.candidate.knownAt),parseTime(dependency.row.data.ruling.ruledAt))>boundary)throw Error('DEPENDENCY_AFTER_CUTOFF');
+  const normalized=parseStrict(retained.bytes.toString('utf8'));
+  if(normalized.schema!=='wls.normalized-candidates.v1'||normalized.rows.length>100)throw Error('NORMALIZED_ROW_CONTRACT');
+  const capture=raw.row.data.candidate.assertion.metadata?.capture;
+  if(!capture||capture.sourceId!==metadata.sourceId||capture.artifactDigest!==sha(raw.bytes))throw Error('RETAINED_CAPTURE_BINDING_REQUIRED');
+  const checked=await pipelineCall({action:'normalize',capture,rawBytesHex:raw.bytes.toString('hex')});
+  if(digest(checked)!==digest(normalized))throw Error('SOURCE_NORMALIZATION_REPLAY_MISMATCH');
+  for(const row of normalized.rows){
+   if(row.sourceId!==metadata.sourceId||row.product!==product)throw Error('SOURCE_PRODUCT_BINDING');
+   for(const support of row.support){
+    const span=raw.bytes.subarray(support.byteStart,support.byteEnd);
+    if(!Number.isSafeInteger(support.byteStart)||!Number.isSafeInteger(support.byteEnd)||support.byteStart<0||support.byteEnd>raw.bytes.length||support.byteStart>=support.byteEnd||sha(raw.bytes)!==support.artifactDigest||sha(span)!==support.spanDigest||span.toString('utf8')!==support.exactText)throw Error('EXACT_SOURCE_SUPPORT_FAILED');
+   }
+   rows.push({...row,canonicalAdmission:true,availableAt:candidate.knownAt,admittedAt:retained.row.data.ruling.ruledAt,
+    dependencies:[{id:metadata.rawRecordRef,availableAt:raw.row.data.candidate.knownAt,admittedAt:raw.row.data.ruling.ruledAt},{id:metadata.qualificationRecordRef,availableAt:q.row.data.candidate.knownAt,admittedAt:q.row.data.ruling.ruledAt}],
+    admissionRef:id,qualificationRef:metadata.qualificationRecordRef});
+  }
+ }
+ if(rows.length>100)throw Error('SOURCE_ROW_LIMIT');return rows;
+}
+export async function analyzeRetained(ledger,{inputRefs,product,operation,parameters,cutoff,authority,conditions,signal}){
+ const operations={materials:'wls.material-exposure.v1',corridor:'wls.corridor-evidence.v1',procurement:'wls.procurement-revisions.v1'};
+ if(operations[product]!==operation||Object.hasOwn(parameters,'records')||Object.hasOwn(parameters,'cutoff'))throw Error('DOMAIN_OPERATION_SCOPE');
+ const records=await resolveSourceRows(ledger,inputRefs,{cutoff,product});
+ const occurrence=await pipelineCall({action:'analyze',operation,inputRefs,payload:{...parameters,records,cutoff}},{signal});
+ // Retain native sealed occurrence/refusal before interpreting completion.
+ // Its publication clock is this document's packaging clock, not a fabricated
+ // publisher clock on the external source observations.
+ const at=now(),bytes=Buffer.from(JSON.stringify(occurrence)),id='wls:ncp:'+occurrence.execution.execution_id;
+ const saved=await retainDocument(ledger,{id,kind:'wls:ncp-occurrence',bytes,metadata:{inputRefs,cutoff,product,operation,nativeExecutionId:occurrence.execution.execution_id,nativeResultId:occurrence.result?.result_id??null},
+  publishedAt:at,capturedAt:at,availableAt:at,authority,rightsDecision:'PERMITTED',conditions});
+ return {...saved,status:occurrence.execution.status,occurrence};
+}
+export async function reopenRetained(ledger,id){
+ const retained=await ledger.read(id);
+ if(retained.row.predicate!=='wls:ncp-occurrence')throw Error('NOT_NCP_OCCURRENCE');
+ const occurrence=parseStrict(retained.bytes.toString('utf8'));
+ if(!occurrence.result)return {status:'refused',execution:occurrence.execution,result:null};
+ const result=await pipelineCall({action:'reopen',execution:occurrence.execution,result:occurrence.result});
+ return {status:occurrence.execution.status,execution:occurrence.execution,result};
+}

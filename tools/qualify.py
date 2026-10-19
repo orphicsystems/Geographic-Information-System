@@ -3,7 +3,9 @@ import hashlib,json,os,platform,shutil,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs/qualification/current';OUT.mkdir(parents=True,exist_ok=True)
-commands=[('python',[sys.executable,'-m','pytest','-q','tests']),
+commands=[('spatial-build',[sys.executable,'tools/build_spatial.py']),
+          ('map-build',['node','tools/build_map_workbench.mjs']),
+          ('python',[sys.executable,'-m','pytest','-q','tests']),
           ('node',['npm','test']),('typecheck',['npm','run','typecheck']),
           ('rust',['cargo','test','--locked','--offline','--workspace']),
           ('native-build',['cargo','build','--locked','--offline','-p','wls-dashboard','-p','wls-geospatial-worker'])]

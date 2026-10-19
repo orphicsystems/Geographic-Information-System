@@ -4,6 +4,7 @@ from fractions import Fraction
 import math
 from .history import as_of
 from .codec import digest
+from .validate import instant
 
 def exposure(records, cutoff, *, material, classification, period, unit):
     rows = [r for r in as_of(records, cutoff)['rows'] if r['material'] == material
@@ -25,7 +26,8 @@ def exposure(records, cutoff, *, material, classification, period, unit):
     total = sum(totals.values(), Fraction(0))
     return {'schema': 'wls.material-exposure.v1', 'material': material,
             'classification': classification, 'period': period, 'unit': unit,
-            'observedTotal': str(total), 'denominator': 'sum of unsuppressed selected regional values',
+            'observedTotal': str(total) if totals else None, 'coverage':'partial' if unresolved and totals else 'unavailable' if not totals else 'observed-selected-scope',
+            'denominator': 'sum of unsuppressed selected regional values',
             'regions': [{'region': region, 'value': str(value),
                          'share': str(value / total) if total else None} for region, value in sorted(totals.items())],
             'hhi': str(sum((v/total)**2 for v in totals.values())) if total else None,
@@ -40,14 +42,16 @@ def corridor(records, cutoff, *, route_nodes, direction, mode, dispatch_at):
                 and r['direction'] in (direction, 'both') and mode in r['modes']]
     return {'schema': 'wls.corridor-evidence.v1', 'cutoff': cutoff, 'dispatchAt': dispatch_at,
             'direction': direction, 'mode': mode, 'events': selected,
-            'applicableRefs': [r['id'] for r in selected if r['id'] not in superseded],
-            'limitations': ['Route-node matching uses declared topology, not a geometric clearance assessment.']}
+            'applicableRefs': [r['id'] for r in selected if r['id'] not in superseded and r.get('effectiveEndKind')!='unknown'],
+            'possibleMatchRefs':[r['id'] for r in selected if r['id'] not in superseded and r.get('effectiveEndKind')=='unknown'],
+            'limitations': ['Route-node matching uses declared topology, not a geometric clearance assessment.',
+                            'Unknown effective ends produce possible context matches, never exact ongoing applicability.']}
 
 def procurement(records, cutoff, *, capabilities):
     rows = as_of(records, cutoff)['rows']
     groups = {}
     for row in rows:
-        key = (row['providerId'], row['procedureId'], row['lotId'])
+        key = (row['providerId'], row['procedureId'] or '', row['lotId'] or '')
         groups.setdefault(key, []).append(row)
     output = []
     for key, versions in sorted(groups.items()):
@@ -68,7 +72,9 @@ def procurement(records, cutoff, *, capabilities):
                     changes.append({'field': field, 'old': old[field], 'new': head[field],
                                     'oldSupport': old['support'], 'newSupport': head['support']})
         output.append({'identity': list(key), 'status': head['status'], 'versions': versions,
-                       'actionable': bool(matching) and head['status'] in ('open', 'amended'),
+                       'actionable': bool(matching) and head['status'] in ('open', 'amended')
+                                     and head.get('lotId') is not None and bool(head.get('specification'))
+                                     and head.get('deadline') is not None and instant(head['deadline'])>instant(cutoff),
                        'matchedCapabilities': matching, 'diff': changes,
                        'limitations': ['Capability overlap is not win probability or a bid instruction.']})
     return {'schema': 'wls.procurement-revisions.v1', 'cutoff': cutoff, 'opportunities': output}

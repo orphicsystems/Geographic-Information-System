@@ -14,6 +14,8 @@ struct Controls {
     search: String,
     science: bool,
     science_selected: usize,
+    explicit_cutoff: String,
+    pending_restore: bool,
 }
 impl Default for Controls {
     fn default() -> Self {
@@ -28,6 +30,8 @@ impl Default for Controls {
             search: String::new(),
             science: false,
             science_selected: 0,
+            explicit_cutoff: std::env::var("WLS_VIEW_CUTOFF").unwrap_or_default(),
+            pending_restore: false,
         }
     }
 }
@@ -35,7 +39,7 @@ fn main() {
     App::new()
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
-                title: "World Logistics Systems · synthetic investigation".into(),
+                title: "World Logistics Systems · evidence investigation".into(),
                 resolution: (1440, 900).into(),
                 ..default()
             }),
@@ -45,17 +49,68 @@ fn main() {
         .init_resource::<Investigation>()
         .init_resource::<Controls>()
         .init_resource::<Bridge>()
+        .init_resource::<wls_dashboard::map_bridge::MapBridge>()
+        .init_resource::<wls_dashboard::saved_views::SavedViews>()
         .add_systems(Startup, setup)
-        .add_systems(Update, (poll, smoke))
+        .add_systems(Update, (poll, poll_map, poll_saved, smoke))
         .add_systems(EguiPrimaryContextPass, ui)
         .run();
 }
 fn setup(mut commands: Commands, bridge: Res<Bridge>, mut state: ResMut<Investigation>) {
     commands.spawn(Camera2d);
-    bridge.request(&mut state, "corridor", "2026-10-18T17:00:00Z");
+    let cutoff=std::env::var("WLS_VIEW_CUTOFF").unwrap_or_else(|_|"2026-10-18T17:00:00Z".into());
+    bridge.request(&mut state, "corridor", &cutoff);
 }
 fn poll(bridge: Res<Bridge>, mut state: ResMut<Investigation>) {
     bridge.poll(&mut state);
+}
+fn poll_saved(store:Res<wls_dashboard::saved_views::SavedViews>,bridge:Res<Bridge>,mut state:ResMut<Investigation>,mut controls:ResMut<Controls>){
+    if let Some(response)=store.poll(){match response{
+        Ok(Some(view))=>{controls.product=view.product.clone();controls.explicit_cutoff=view.cutoff.clone();controls.saved=Some(view.clone());controls.pending_restore=true;bridge.request(&mut state,&view.product,&view.cutoff);},
+        Ok(None)=>{},Err(error)=>state.error=Some(error)
+    }}
+    if controls.pending_restore&&!state.loading{controls.pending_restore=false;if let Some(view)=controls.saved.clone(){if let Err(error)=state.restore(view){state.error=Some(error);}}}
+}
+fn poll_map(
+    link: Res<wls_dashboard::map_bridge::MapBridge>,
+    bridge: Res<Bridge>,
+    mut state: ResMut<Investigation>,
+    mut controls: ResMut<Controls>,
+    mut generation: Local<u64>,
+) {
+    if let Some(projection) = &state.projection {
+        link.send(wls_dashboard::map_bridge::LocalSelection {
+            projection_id: text(projection, "id").to_owned(),
+            selected_id: state.selected_id.clone(),
+        });
+    }
+    if let Some(Ok(response)) = link.poll() {
+        let remote = &response["state"];
+        let incoming = remote["generation"].as_u64().unwrap_or(0);
+        if incoming <= *generation {
+            return;
+        }
+        *generation = incoming;
+        if remote["lastEvent"]["origin"] == "web" {
+            if remote["lastEvent"]["action"] == "camera" {
+                if let (Some(lon),Some(lat))=(remote["camera"]["longitude"].as_f64(),remote["camera"]["latitude"].as_f64()){controls.center_lon=lon;controls.center_lat=lat;}
+            }
+            if state
+                .projection
+                .as_ref()
+                .is_some_and(|p| p["id"] == remote["projectionId"])
+            {
+                state.selected_id = remote["selectedId"].as_str().map(str::to_owned);
+                if remote["staleSelection"] == true {
+                    state.error = Some("map_selection_unavailable_at_cutoff".into());
+                }
+            } else if let Some(cutoff) = remote["cutoff"].as_str() {
+                if let Some(product)=remote["product"].as_str(){if matches!(product,"corridor"|"materials"|"procurement"){controls.product=product.to_owned();}}
+                controls.explicit_cutoff = cutoff.to_owned();
+                bridge.request(&mut state, &controls.product, cutoff);
+            }
+        }
+    }
 }
 // Explicit bounded development smoke mode, CPU software rendering used in qualification.
 fn smoke(
@@ -152,8 +207,14 @@ fn ui(
     mut state: ResMut<Investigation>,
     mut controls: ResMut<Controls>,
     bridge: Res<Bridge>,
+    saved_store: Res<wls_dashboard::saved_views::SavedViews>,
 ) -> Result {
     let ctx = contexts.ctx_mut()?;
+    egui::TopBottomPanel::top("persistent_investigation").show(ctx,|ui|{ui.horizontal(|ui|{
+        if ui.button("Save investigation to file").clicked(){match state.saved(){Ok(view)=>{if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Save(view)){state.error=Some(error);}},Err(error)=>state.error=Some(error)}}
+        if ui.button("Open saved investigation").clicked(){if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Load){state.error=Some(error);}}
+        ui.small("Saved references reopen through the retained projection service; no analysis rerun.");
+    });});
     draw(ctx, &mut state, &mut controls, &bridge);
     Ok(())
 }
@@ -177,7 +238,17 @@ fn draw(
         ui.horizontal(|ui| {
             ui.heading("WORLD LOGISTICS SYSTEMS");
             ui.separator();
-            ui.strong("SYNTHETIC · NO CANONICAL ADMISSION");
+            ui.strong(
+                if state
+                    .projection
+                    .as_ref()
+                    .is_some_and(|p| p["dataMode"] == "recorded")
+                {
+                    "RECORDED · DOCUMENT ADMISSION · PARTIAL COVERAGE"
+                } else {
+                    "SYNTHETIC · NO CANONICAL ADMISSION"
+                },
+            );
         });
         ui.horizontal(|ui| {
             for (id, label) in [
@@ -221,6 +292,7 @@ fn draw(
             if ui.add_enabled(controls.saved.is_some(),egui::Button::new("Restore selection")).clicked(){if let Some(v)=controls.saved.clone(){if let Err(e)=state.restore(v){state.error=Some(e);}}}
         });
         ui.label("A source received before a cutoff can still be excluded if it was not usable. This slider never claims what the world knew.");
+        ui.horizontal(|ui|{ui.label("Explicit UTC view cutoff");ui.text_edit_singleline(&mut controls.explicit_cutoff);if ui.button("Load cutoff").clicked(){request=true;}});
         if state.loading {ui.horizontal(|ui|{ui.spinner();ui.label("Loading requested revision; panels retain the previous pinned revision.");});}
         if let Some(error)=&state.error {ui.colored_label(egui::Color32::LIGHT_RED,format!("UNAVAILABLE / {error} · Last valid view retained; explicit refresh required."));}
         if let Some(p)=&state.projection {ui.small(format!("Shown cutoff: {}  |  {}  |  {}",text(p,"cutoff"),text(p,"releaseRef"),text(p,"id")));}
@@ -256,9 +328,9 @@ fn draw(
                 egui::Grid::new("clocks").striped(true).show(ui,|ui|{for key in ["event","publication","received","usable","effectiveStart","effectiveEnd","correctionLearned","trustedTimestamp"]{ui.label(key);ui.label(row["assertion"]["clocks"][key]["value"].as_str().unwrap_or("unknown"));ui.end_row();}});
                 ui.separator();
                 if let Some(items)=row["details"].as_array(){for d in items{ui.strong(text(d,"name"));ui.label(text(d,"value"));}}
-                ui.separator();ui.strong("Exact synthetic evidence");
+                ui.separator();ui.strong("Exact retained support");
                 if let Some(supports)=row["assertion"]["support"].as_array(){for s in supports{ui.small(text(s,"artifactRef"));ui.label(text(s,"exactText"));ui.small(text(s,"digest"));ui.small(text(s,"locator"));}}
-                ui.separator();ui.label("Integrity: byte binding checked. Attribution / trusted time / corroboration / decision acceptance: unverified. No source collection or numerical execution is implied.");
+                ui.separator();ui.label("Integrity: exact support checked. Document admission, source authenticity, trusted time, independent corroboration and decision acceptance are separate claims.");
                 ui.collapsing("Measurement context v2 / legacy migration",|ui|{
                     ui.label(format!("Selection {} | View cutoff {}",text(row,"id"),projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("unknown")));
                     ui.label("Reported value: retained source text. Derived physical value: unavailable.");
@@ -311,7 +383,7 @@ fn draw(
         let path=[point(-83.05,42.33),point(-83.04,42.31),point(-81.22,42.95),point(-79.76,43.73)];
         for p in path.windows(2){if rect.contains(p[0])&&rect.contains(p[1]){ui.painter().line_segment([p[0],p[1]],egui::Stroke::new(2.0,egui::Color32::from_rgb(47,100,111)));}}
         if let Some(rows)=rows {
-            for (i,row) in rows.iter().enumerate(){let p=point(row["longitude"].as_f64().unwrap_or(0.0),row["latitude"].as_f64().unwrap_or(0.0));let selected=row["id"].as_str()==state.selected_id.as_deref();
+            for (i,row) in rows.iter().enumerate(){let (Some(lon),Some(lat))=(row["longitude"].as_f64(),row["latitude"].as_f64()) else {continue;};let p=point(lon,lat);let selected=row["id"].as_str()==state.selected_id.as_deref();
                 if !rect.contains(p){continue;}
                 ui.painter().circle_filled(p,if selected{7.0}else{5.0},if selected{egui::Color32::WHITE}else{egui::Color32::from_rgb(85,183,185)});
                 if ui.interact(egui::Rect::from_center_size(p,egui::vec2(18.0,18.0)),egui::Id::new(("map",i)),egui::Sense::click()).clicked(){state.selected_id=row["id"].as_str().map(str::to_owned);}
@@ -320,7 +392,7 @@ fn draw(
                 ui.collapsing("Selected claim to evidence lineage",|ui|{
                     ui.strong(text(selected,"id"));
                     if let Some(support)=selected["assertion"]["support"].as_array(){for artifact in support{ui.label(format!("Supported by {} · exact text in inspector",text(artifact,"artifactRef")));}}
-                    ui.label("Admission / execution / independent corroboration: not established by this synthetic view.");
+                    ui.label("Inspect the projection's document admission and execution references. Independent corroboration and decision acceptance require separate evidence.");
                 });
             }
             ui.collapsing("Availability chart / structured alternative",|ui|{
@@ -340,7 +412,11 @@ fn draw(
         }else{ui.label("No projection loaded. Start the local fixture service, then choose Refresh. A disconnected service is never replaced with invented live data.");}
     });
     if request {
-        let cutoff = format!("2026-10-18T{:02}:00:00Z", controls.hour);
+        let cutoff = if controls.explicit_cutoff.is_empty() {
+            format!("2026-10-18T{:02}:00:00Z", controls.hour)
+        } else {
+            controls.explicit_cutoff.clone()
+        };
         bridge.request(&mut state, &controls.product, &cutoff);
     }
 }

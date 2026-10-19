@@ -23,3 +23,25 @@ The scheduling instruction remains NET, then four Link repositories. Their names
 | M28–M32 | blocked for acceptance | Requires underlying genuine-source products, approved host, accessibility/performance and queue prerequisites; technical preparation does not close release |
 
 The three existing product dossiers and four scientific fixtures remain usable independently of every MapLibre provider. No M task is labeled complete from these preparation tests. Public release remains NO-GO. C++/Julia are disabled; R is absent.
+
+## 19 October implementation update
+
+The initial dispositions above are retained as intake history. The runtime now
+bundles MapLibre 6.15.0 with layer-control 0.18.2, swipe 0.14.0 and time-slider
+1.8.7. Exact package/source/integrity details are in `runtime-selection.json`.
+Other optional plugins remain excluded. This update does not clear external
+programme dependencies or activate credentialed providers.
+
+M04–M10 now have partial runtime evidence: strict local session/native capabilities,
+Host/Origin/CSP guards, bounded same-origin view-only BFF, linked evidence table,
+selection/time/projection handling and native semantic bridge. Draft annotations
+persist content-addressed revisions and refuse corrupt or conflicting recovery.
+Saved investigation state retains projection and product references; reopening
+does not create analytical occurrences. Selected controls are bundled locally.
+
+The native CPU smoke check passes for three synthetic products and four scientific
+fixtures. Browser visual qualification is blocked: the connected browser timed out
+and the cloud browser returned connection refused for the local workspace origin.
+No public relay, deployment or browser visual pass is claimed. Genuine products,
+full accessibility, all plugin lifecycle cases and approved hardware performance
+remain open for M11–M32. These checks do not close the MapLibre order.

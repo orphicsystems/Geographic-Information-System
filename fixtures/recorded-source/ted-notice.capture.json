@@ -1,0 +1,27 @@
+{
+  "schema": "wls.source-capture.v1",
+  "sourceId": "ted-notice",
+  "url": "https://ted.europa.eu/en/notice/674256-2026/xml",
+  "collector": "wls.fixed-managed-https.v1",
+  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+  "requestStartedAt": "2026-10-19T01:39:46.225Z",
+  "receivedAt": "2026-10-19T01:39:51.430Z",
+  "publishedAt": null,
+  "status": "captured",
+  "request": {
+    "method": "GET",
+    "bodyDigest": null,
+    "redirects": "refused",
+    "maximumBytes": 262144,
+    "timeoutSeconds": 15
+  },
+  "canonicalAdmission": false,
+  "byteLength": 32537,
+  "artifactDigest": "sha256:ef569749935212d5460c245e87c458755e94b76d4f469c777bdcda2765354a8a",
+  "response": {
+    "status": 200,
+    "mediaType": "application/xml",
+    "etag": "\"202600202\"",
+    "lastModified": null
+  }
+}

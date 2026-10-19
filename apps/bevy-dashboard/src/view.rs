@@ -104,11 +104,19 @@ pub fn text<'a>(v: &'a Value, key: &str) -> &'a str {
     v[key].as_str().unwrap_or("unknown")
 }
 pub fn validate_projection(v: Value) -> Result<Value, String> {
-    if v["schemaId"] != "wls.ProjectionEnvelope.v1"
-        || v["schemaVersion"] != "1.0.0"
-        || v["dataMode"] != "synthetic-main"
-        || v["canonicalAdmission"] != false
-        || !v["admissionRef"].is_null()
+    let recorded = v["schemaId"] == "wls.ProjectionEnvelope.v2"
+        && v["schemaVersion"] == "2.0.0"
+        && v["dataMode"] == "recorded"
+        && v["canonicalAdmission"] == true
+        && v["admissionRef"].as_str().is_some()
+        && v["executionRef"].as_str().is_some()
+        && v["inputCutoff"].as_str().is_some();
+    if !recorded
+        && (v["schemaId"] != "wls.ProjectionEnvelope.v1"
+            || v["schemaVersion"] != "1.0.0"
+            || v["dataMode"] != "synthetic-main"
+            || v["canonicalAdmission"] != false
+            || !v["admissionRef"].is_null())
     {
         return Err("unsupported_fixture_contract".into());
     }
@@ -122,10 +130,12 @@ pub fn validate_projection(v: Value) -> Result<Value, String> {
         if !ids.insert(id) {
             return Err("duplicate_id".into());
         }
-        let lat = row["latitude"].as_f64().ok_or("missing_latitude")?;
-        let lon = row["longitude"].as_f64().ok_or("missing_longitude")?;
-        if !(-90.0..=90.0).contains(&lat) || !(-180.0..=180.0).contains(&lon) {
-            return Err("invalid_coordinate".into());
+        if !(recorded && row["latitude"].is_null() && row["longitude"].is_null()) {
+            let lat = row["latitude"].as_f64().ok_or("missing_latitude")?;
+            let lon = row["longitude"].as_f64().ok_or("missing_longitude")?;
+            if !(-90.0..=90.0).contains(&lat) || !(-180.0..=180.0).contains(&lon) {
+                return Err("invalid_coordinate".into());
+            }
         }
         if row["summary"] != row["assertion"]["value"]
             || row["availableAt"] != row["assertion"]["availableAt"]
@@ -142,9 +152,21 @@ pub fn validate_projection(v: Value) -> Result<Value, String> {
         for support in supports {
             let raw = support["exactText"].as_str().ok_or("missing_exact_text")?;
             if support["digest"] != format!("sha256:{:x}", Sha256::digest(raw.as_bytes()))
-                || row["summary"] != raw
+                || (!recorded && row["summary"] != raw)
             {
                 return Err("evidence_integrity_failed".into());
+            }
+            if recorded {
+                let start = support["byteStart"].as_u64().ok_or("missing_byte_span")?;
+                let end = support["byteEnd"].as_u64().ok_or("missing_byte_span")?;
+                if end <= start
+                    || end - start != raw.len() as u64
+                    || support["artifactDigest"].as_str().is_none()
+                    || row["admissionRef"].as_str().is_none()
+                    || row["qualificationRef"].as_str().is_none()
+                {
+                    return Err("recorded_support_binding_failed".into());
+                }
             }
         }
     }
@@ -355,5 +377,18 @@ mod tests {
     fn unsupported_frames_refuse() {
         assert!(require_same_vertical_frame("WGS84-ellipsoid", "NAVD88").is_err());
         assert!(require_same_vertical_frame("NAVD88", "NAVD88").is_ok());
+    }
+    #[test]
+    fn recorded_support_uses_byte_spans_and_missing_coordinates_stay_missing(){
+        let mut v=fixture();
+        v["schemaId"]=serde_json::json!("wls.ProjectionEnvelope.v2");v["schemaVersion"]=serde_json::json!("2.0.0");
+        v["dataMode"]=serde_json::json!("recorded");v["canonicalAdmission"]=serde_json::json!(true);
+        v["admissionRef"]=serde_json::json!("fixture:admitted-document");v["executionRef"]=serde_json::json!("fixture:ncp-occurrence");v["inputCutoff"]=v["cutoff"].clone();
+        for row in v["rows"].as_array_mut().unwrap(){
+            row["latitude"]=Value::Null;row["longitude"]=Value::Null;row["admissionRef"]=serde_json::json!("fixture:row-document");row["qualificationRef"]=serde_json::json!("fixture:review");
+            for support in row["assertion"]["support"].as_array_mut().unwrap(){let n=support["exactText"].as_str().unwrap().len();support["byteStart"]=serde_json::json!(12);support["byteEnd"]=serde_json::json!(12+n);support["artifactDigest"]=support["digest"].clone();}
+        }
+        assert!(validate_projection(v.clone()).is_ok());
+        v["rows"][0]["assertion"]["support"][0]["byteEnd"]=serde_json::json!(0);assert!(validate_projection(v).is_err());
     }
 }

@@ -1,6 +1,6 @@
 /** Preparation-only semantic boundary. This grants no job, source or native command authority. */
 import {digest,type Json} from '../codec.ts';
-export type State={schema:'wls.map-view.v1';session:string;generation:number;projectionId:string;cutoff:string;selectedId:string|null;selectionOrigin:'native'|'web'|'restore';seen:string[];staleSelection:boolean;camera:{longitude:number;latitude:number;zoom:number};layers:Layer[]};
+export type State={schema:'wls.map-view.v1';session:string;generation:number;projectionId:string;cutoff:string;selectedId:string|null;selectionOrigin:'native'|'web'|'restore';seen:string[];receipts?:Record<string,string>;lastEvent?:{origin:string;action:string;requestId:string};staleSelection:boolean;camera:{longitude:number;latitude:number;zoom:number};layers:Layer[]};
 export type Layer={id:string;revision:string;visible:boolean;opacity:number;order:number;sourceMode:'synthetic-main'|'recorded'|'not-activated';rightsRef:string;sourceRefs:string[]};
 const exact=(v:unknown,fields:string[]):Record<string,unknown>=>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).sort().join(',')!==[...fields].sort().join(','))throw Error('map_contract_fields');return v as Record<string,unknown>;};
 const text=(v:unknown):string=>{if(typeof v!=='string'||!v.trim()||v.length>256)throw Error('map_text');return v;};
@@ -18,9 +18,11 @@ export function validateEvent(input:unknown){
 }
 export function reduce(state:State,input:unknown,availableDomainIds:string[]):State{
  const e=validateEvent(input);if(e.session!==state.session)throw Error('stale_session');
+ if(state.seen.includes(String(e.requestId))){if(state.receipts?.[String(e.requestId)]!==digest(e as Json))throw Error('idempotency_conflict');return structuredClone(state);}
  if(Number(e.generation)<state.generation)throw Error('stale_generation');
- if(state.seen.includes(String(e.requestId)))return structuredClone(state);
  const s=structuredClone(state);s.seen=[...s.seen,String(e.requestId)].slice(-256);s.generation=Number(e.generation);
+ s.receipts=Object.fromEntries(s.seen.map(id=>[id,id===e.requestId?digest(e as Json):state.receipts?.[id]??'unbound-legacy']));
+ s.lastEvent={origin:String(e.origin),action:String(e.action),requestId:String(e.requestId)};
  const p=e.payload as Record<string,unknown>;
  if(e.action==='select'){
   if(p.projectionId!==s.projectionId)throw Error('projection_mismatch');

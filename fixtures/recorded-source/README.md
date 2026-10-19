@@ -1,0 +1,22 @@
+# Retained source-byte fixtures
+
+These are real publisher responses captured by the fixed-endpoint transport in
+October 2026. Each `*.capture.json` binds the exact response SHA-256, endpoint,
+receipt time and transport conditions. Receipt is not publication, availability
+or Ledger admission. Files are retained technical qualification inputs; they are
+not an admitted operational corpus or a commercial redistribution grant.
+
+| Prefix | Publisher | Meaning and limits |
+| --- | --- | --- |
+| cbsa-waits | Canada Border Services Agency, https://www.cbsa-asfc.gc.ca/bwt-taf/menu-eng.html | Page rows, including explicitly absent commercial-delay reporting; not predicted crossing times. Commercial reuse requires the applicable terms review. |
+| eccc-water | Environment and Climate Change Canada, https://api.weather.gc.ca/collections/hydrometric-realtime/items | Three station observations; unknown vertical datum; no inferred truck or navigation restrictions. |
+| eccc-terms | Environment and Climate Change Canada | Exact terms response retained separately from observations. A terms capture does not itself authorize admission. |
+| comtrade-preview | United Nations Comtrade, https://comtradeapi.un.org/ | One annual Canada/world aggregate for HS H6:390210. No partner concentration or supplier capability can be inferred. |
+| gleif-identity | Global Legal Entity Identifier Foundation, https://api.gleif.org/ | Legal-entity identifiers and publisher metadata; no facility or material qualification. |
+| ted-search | Publications Office of the European Union, https://api.ted.europa.eu/v3/notices/search | Search response, pagination and language fields; search metadata is not a qualified procurement dossier. |
+| ted-notice | Publications Office of the European Union, https://ted.europa.eu/ | Award notice 674256-2026, original Lithuanian description and lot references. It is not an open opportunity or an established revision chain. |
+
+Normalizers preserve exact source-byte spans. Tests use isolated databases and
+fixture reviewer identities. Only an explicit digest-bound owner decision and
+current source qualification can activate a captured document through the native
+Ledger gate. No source rights or business truth are asserted by these tests.

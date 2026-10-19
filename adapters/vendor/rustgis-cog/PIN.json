@@ -1,0 +1,7 @@
+{
+  "sourceArchive": "project_sources/05-RustGIS-main.zip",
+  "sourcePath": "crates/data/src/raster/cog.rs",
+  "sha256": "6d039ced83a1cadc302fb4707a3ab72b68bae98c4f4010c0cf023301831f6813",
+  "copied": "unmodified production module and upstream tests",
+  "boundary": "WLS supplies a stricter EPSG:4326-only TIFF tag/decoder binding; no whole-raster fallback or source URL"
+}

@@ -48,15 +48,21 @@ def test_direction_and_mode_and_dispatch_interval():
           base('opposite',routeNodes=['bridge'],direction='west',modes=['road'],effectiveFrom=T0)]
     assert corridor(rows,T1,route_nodes=['bridge'],direction='east',mode='road',dispatch_at=T1)['applicableRefs']==['r1']
     assert corridor(rows,T2,route_nodes=['bridge'],direction='east',mode='rail',dispatch_at=T2)['events']==[]
+    rows[0]['effectiveTo']=None;rows[0]['effectiveEndKind']='unknown'
+    uncertain=corridor(rows,T1,route_nodes=['bridge'],direction='east',mode='road',dispatch_at=T1)
+    assert uncertain['applicableRefs']==[] and uncertain['possibleMatchRefs']==['r1']
 
 def test_procurement_amendment_does_not_duplicate_demand_and_cancel_is_not_actionable():
     common=dict(providerId='ted',procedureId='p',lotId='1',capabilities=['polymer'],support=['artifact:1'])
-    a=base(specification='2 mm',deadline=T1,status='open',**common)
+    a=base(specification='2 mm',deadline='2026-10-18T10:00:00Z',status='open',**common)
     b=base('b',availableAt=T2,supersedes='r1',specification='3 mm',deadline=T2,status='cancelled',**common)
     result=procurement([a,b],T2,capabilities=['polymer'])['opportunities']
     assert len(result)==1 and not result[0]['actionable']
     assert {d['field'] for d in result[0]['diff']}=={'specification','deadline','status'}
     assert procurement([a,b],T1,capabilities=['polymer'])['opportunities'][0]['actionable']
+    assert not procurement([a],'2026-10-18T10:00:00Z',capabilities=['polymer'])['opportunities'][0]['actionable']
+    a['deadline']=None
+    assert not procurement([a],T1,capabilities=['polymer'])['opportunities'][0]['actionable']
 
 def test_equal_power_does_not_collapse_raw_identity():
     def seq(values):return [base(str(i),eventSeconds=i,value=v) for i,v in enumerate(values)]

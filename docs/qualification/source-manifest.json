@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:c7a9abc00720229cfe73ac4eb14a63af70d8f25826cd9b088a24117d55099e63",
+  "revision": "sha256:9bc9126a38b3499566b3eccf20e7850b51838fc9c245344a658e946bd44b53c2",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -17,11 +17,11 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "3aad81d63dcec962450c83a793f6df38a8d8e560da5183cce217d5aa7d9c2f8f"
+      "sha256": "24a4e449c7fb195910acfc23cd8e9c094fefe9dc4344e5c821898e5b718f01d8"
     },
     {
       "path": "Cargo.toml",
-      "sha256": "5c6b22f1fe36ab08307222ba09b21795ac26ebea6751cfbc9d1d61930ede9c83"
+      "sha256": "bb6bda8f138d8fd379db4a70ddc8071c6e71e37f8ee39a4ab748d64dccaf615e"
     },
     {
       "path": "adapters/framemapper/LICENSE",
@@ -40,12 +40,20 @@
       "sha256": "757f1ab1976de5f3ad178ce2b345eab30d900c0776d81269bfd79e10e0612011"
     },
     {
+      "path": "adapters/ledger-context.mjs",
+      "sha256": "1da8165d2b310592aae4f379501a0357d82d63c9a8df623f377dc12e19557d25"
+    },
+    {
       "path": "adapters/ledger.mjs",
       "sha256": "713deaefe681a5191519210fba87fb2e4507423cb77c701511c5785981588331"
     },
     {
       "path": "adapters/observations.mjs",
       "sha256": "ee5b035991fd8048525cb511cdc9829fa0f9eaabae1f6d58cdc0244b89baae31"
+    },
+    {
+      "path": "adapters/persistent-ledger.mjs",
+      "sha256": "5b4d32cd9526f3df7fd0c150a56c94371bdcabf3f6f3e6e6ed854e3bc370ab09"
     },
     {
       "path": "adapters/rustgis-geom/ATTRIBUTION.md",
@@ -504,6 +512,18 @@
       "sha256": "f7e0340f8df2340e576813c817e12136c102fa2d81eff85b98b8810e0e8c89dd"
     },
     {
+      "path": "adapters/vendor/rustgis-cog/LICENSE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "adapters/vendor/rustgis-cog/PIN.json",
+      "sha256": "266cc7ba992b990473c723a14bfa9d76ed640dd08b0e9b6ac4a90e767072ead1"
+    },
+    {
+      "path": "adapters/vendor/rustgis-cog/cog.rs",
+      "sha256": "6d039ced83a1cadc302fb4707a3ab72b68bae98c4f4010c0cf023301831f6813"
+    },
+    {
       "path": "adapters/vendor/surface/LICENSE",
       "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
     },
@@ -697,11 +717,15 @@
     },
     {
       "path": "apps/bevy-dashboard/src/lib.rs",
-      "sha256": "95ca78c67b80195b19067e7e316e4f1d5a465aa77f3428f77a3598781c53f9d6"
+      "sha256": "d2cb656793e8a299998e76a598aded42f2f43a444cbde8bfa32f0df95448e3f8"
     },
     {
       "path": "apps/bevy-dashboard/src/main.rs",
-      "sha256": "df5746b73c2a2238d26fcf6a40cad7fa10f19bb95ddec782c69f88e91c767063"
+      "sha256": "b5d738b9ea7c3e5bd45ad89e7ba976813e592b06db3e620381fc74125c9b91e2"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/map_bridge.rs",
+      "sha256": "9fd2bbf102f276f0451c723df9eb742e95a7d88745f0eb29074baaac1411fc9d"
     },
     {
       "path": "apps/bevy-dashboard/src/map_contract.rs",
@@ -712,12 +736,28 @@
       "sha256": "2b103fe5f1c3ed06a3f586d609de3d2b4ac97e41cff7043911f1012cfc118c36"
     },
     {
+      "path": "apps/bevy-dashboard/src/saved_views.rs",
+      "sha256": "cecb137f50500a0a625cb59e8999ed97097fd759e757d9d3e140bd667501ba85"
+    },
+    {
       "path": "apps/bevy-dashboard/src/scientific.rs",
       "sha256": "620d9e96c7114276eb4047f778f08fb1c97288eae46040206e7bf8d67b2da7b9"
     },
     {
       "path": "apps/bevy-dashboard/src/view.rs",
-      "sha256": "c2837b21df7dfdbff78c364a4456ffc83d7409af2e177cf171877d5f505d651f"
+      "sha256": "450e759badbe9a9e59850089703d63f42915bdf5bab41eaac30a38c0b910c829"
+    },
+    {
+      "path": "apps/map-workbench/app.ts",
+      "sha256": "4d24450213cca6393fb3a89be55680e6b4421a625a4ccd4d51a474ac93076387"
+    },
+    {
+      "path": "apps/map-workbench/index.html",
+      "sha256": "cb7bb64f6654d2e6eec40c852e39661be4513eefe7c4be7b300d38380c7b5b82"
+    },
+    {
+      "path": "apps/map-workbench/style.css",
+      "sha256": "5657fe4ccf867a00215b043e3f9cfe7196c38a063c25342cb80d247a6588e9fb"
     },
     {
       "path": "contracts/codec.ts",
@@ -837,7 +877,7 @@
     },
     {
       "path": "contracts/map-workbench/state.ts",
-      "sha256": "4bf4b7519674ca39a36bd385fa705b52a986b49828c52aede45c945bfb3d4752"
+      "sha256": "75799bc80266e5c59978a86826174ddc6cf4d9e9974249bdc812c142436c07b8"
     },
     {
       "path": "contracts/measurement.ts",
@@ -888,6 +928,10 @@
       "sha256": "5261de710c4e15ab3f5d0a900a02d688280067570a1da0825cd4572063513c32"
     },
     {
+      "path": "fixtures/geospatial/tiled-cog.tif",
+      "sha256": "83d68c22ecfb5d8e2cb0e2b6ccc4207e9ff6f84b3182843514040edb80e413d3"
+    },
+    {
       "path": "fixtures/map-workbench/events.json",
       "sha256": "7efa80bc152377c7fa45554942d53029ac6488f70c93461c7f25f9aeebf49902"
     },
@@ -904,16 +948,72 @@
       "sha256": "10a9200d98d5309ff4dee395fc0bcc29325011f9bfb623c874c44cbd639cc8f2"
     },
     {
+      "path": "fixtures/recorded-source/README.md",
+      "sha256": "1a530bf987a0f1d79b3b762c6617694290c0e9c47ecba58f425b099fbfe3b143"
+    },
+    {
+      "path": "fixtures/recorded-source/cbsa-waits.capture.json",
+      "sha256": "b88ebd252b26780ae4c08ef1f028cbef340bee087a6b642bb1fce9240942d6fe"
+    },
+    {
+      "path": "fixtures/recorded-source/cbsa-waits.raw",
+      "sha256": "6768c7b195cfc14f12b1d458abbb0f086c132ecdde5aafaf7a1a389ef5bd82f3"
+    },
+    {
+      "path": "fixtures/recorded-source/comtrade-preview.capture.json",
+      "sha256": "085ca5209effb6a1ae28a01ec2a5109ea051d34be9b31c2c4820b02708676d7c"
+    },
+    {
+      "path": "fixtures/recorded-source/comtrade-preview.raw",
+      "sha256": "30a40f6fd87a548e43d152eb36f6062bf8fc2e092d1cd4c7b1abe3ce9bc98db4"
+    },
+    {
+      "path": "fixtures/recorded-source/eccc-terms.html",
+      "sha256": "b77b61cda7d2b995f39c6b00467cda27d399a7abd83eea100081e37d8b1abbc9"
+    },
+    {
+      "path": "fixtures/recorded-source/eccc-water.capture.json",
+      "sha256": "29c295daa083c17ad00ea3e955ba9f006b5f14a1d683ee32da0c74cca47f21d1"
+    },
+    {
+      "path": "fixtures/recorded-source/eccc-water.json",
+      "sha256": "38ef9bee6fced32aca116afcdc3a87ad5ba12a621fdec9adc87ea2e1db31d36a"
+    },
+    {
+      "path": "fixtures/recorded-source/gleif-identity.capture.json",
+      "sha256": "a4627cccf3dbf8990617e1c812c223d06fa3aa2955790040aec73da27b5dacb4"
+    },
+    {
+      "path": "fixtures/recorded-source/gleif-identity.raw",
+      "sha256": "36ae37d7f662187d271cb6211f58587f51352d184ad31689e81e3358d2e644a9"
+    },
+    {
+      "path": "fixtures/recorded-source/ted-notice.capture.json",
+      "sha256": "22662db66ac18da04dbf4f1a23d15de061da69c0c43fb1c0e3b490f962397519"
+    },
+    {
+      "path": "fixtures/recorded-source/ted-notice.raw",
+      "sha256": "ef569749935212d5460c245e87c458755e94b76d4f469c777bdcda2765354a8a"
+    },
+    {
+      "path": "fixtures/recorded-source/ted-search.capture.json",
+      "sha256": "c6f00ccf5baac83858fcb5f5448419a17c089353d4e5156486411db18a9657c9"
+    },
+    {
+      "path": "fixtures/recorded-source/ted-search.raw",
+      "sha256": "1c7da5a9848fa61346339b2b3757f715b255edca9211f467faddd2c3dd69cd55"
+    },
+    {
       "path": "fixtures/synthetic/investigations.json",
       "sha256": "62d8daba5d40084b4d691d1b502c7af66b895f470d72c5041c6b6c4d7c3a1b56"
     },
     {
       "path": "package-lock.json",
-      "sha256": "d044ab004bb7c68d0d45a9dca67946c344ad155bd11492169691d2a72d08fc6a"
+      "sha256": "8626aab450720cb93d2905eabd26bf9ff55c9acd22f49b755b2ad9310b4937cc"
     },
     {
       "path": "package.json",
-      "sha256": "c1b6584e0f4aab8abb4fce3137292491bb21d0a7132a90f5fac975c017ba9d82"
+      "sha256": "39d2ad7af82566f85af83a160b28d644aee981e60ddb65a67308647902452134"
     },
     {
       "path": "python/wls/__init__.py",
@@ -941,11 +1041,15 @@
     },
     {
       "path": "python/wls/instrument_worker.py",
-      "sha256": "dd48b6759ded02289da495d9f57af02e6b3bd65331420ff77c912ee7c88b8c3d"
+      "sha256": "e108ab7e3fcd982e3d094c9d12de588db9e41554eeae2f56075aca5c51430ee4"
     },
     {
       "path": "python/wls/intake.py",
-      "sha256": "db083bd6f5c07274b8b5646cb66450a70f9d3b80abd3a7c31607da8dabfd77cb"
+      "sha256": "fa09cfe7c3a1cd550056a5eeab3245ed8d91d51e969a60183065ec0e3418f91a"
+    },
+    {
+      "path": "python/wls/manifests.py",
+      "sha256": "76822bfe613baa2ba316bd734a012d4490de1c66c27ab12346b8a22dc01430e3"
     },
     {
       "path": "python/wls/map_contract.py",
@@ -957,15 +1061,23 @@
     },
     {
       "path": "python/wls/ncp.py",
-      "sha256": "efc3ad0ba1f99573e5a50d6ce0319d6dbbef7bb3e395d6abd4a0e577fc59421b"
+      "sha256": "9cb67dbc26812f46400c9b6d12e38ec4ebd0882049ecd36f0c03703b2f6c47f7"
     },
     {
       "path": "python/wls/numeric.py",
       "sha256": "4b58ff985cbe9332c03dd2fa42f358d38e52254371be5708fd4db1ab8b65a68a"
     },
     {
+      "path": "python/wls/pipeline_worker.py",
+      "sha256": "9f49f0be3b3279e48538ca4df0cb2e69ea7353d7396f389c943c9233389c22f6"
+    },
+    {
       "path": "python/wls/products.py",
-      "sha256": "f31cdb45217616e12818b4f2b1ebbda448c46f4534e60991cf3030e4cb839968"
+      "sha256": "d5dd528fa172788e12db188701f220d89e1e4cccb81e1c8d787e3b01a212ae8e"
+    },
+    {
+      "path": "python/wls/retrieval.py",
+      "sha256": "3925a046e5084010c0e290b0ad1f940f0b819ab7d72d89a61ef8ba860ade0e78"
     },
     {
       "path": "python/wls/rights.py",
@@ -973,7 +1085,7 @@
     },
     {
       "path": "python/wls/runtime.py",
-      "sha256": "7d1c8134c04e599d99c1f3fb1ec397a6bd1fed6c2582abb95333365978afc54f"
+      "sha256": "c84ad9fb8b82c1ab5adf7e86426da49e220b58384f01ee2d6efd020562b0f521"
     },
     {
       "path": "python/wls/scientific.py",
@@ -982,6 +1094,22 @@
     {
       "path": "python/wls/scientific_worker.py",
       "sha256": "e6140eee0730d6789afe26b96b71cbe0880ce06018d56cbd7fb594573d7e7652"
+    },
+    {
+      "path": "python/wls/source_normalizers.py",
+      "sha256": "06f9f18c402c2cb709535a42bd1baf767e9e93f0c868659ee22a42965d843731"
+    },
+    {
+      "path": "python/wls/source_transport.py",
+      "sha256": "6bd7ba7cab1b276d3882fb5e703607435a51d3b4d7b43add4cba1d416c6255d5"
+    },
+    {
+      "path": "python/wls/spatial.py",
+      "sha256": "729230a385cdd4b416c299862f9ed4d5c419ffc15ff3e50efac59e17aab076e0"
+    },
+    {
+      "path": "python/wls/spectral.py",
+      "sha256": "a530e9053e4625821856b039c7ef62596adcf7526fa88269f66a462ad980cb06"
     },
     {
       "path": "python/wls/validate.py",
@@ -993,11 +1121,11 @@
     },
     {
       "path": "requirements.hashed.lock",
-      "sha256": "4d5657415da9efdc5fa09660599c86086f64469eb2f296f8f18f08bf7a317a4f"
+      "sha256": "e4fd456151b8ef129288bd9853ee9a082a1fcb619720271c434e7f037089b71b"
     },
     {
       "path": "requirements.lock",
-      "sha256": "ebacfd894363b8e5226c6d2abf707bd1beb62d7b8a5d083caaf0c1fe33798035"
+      "sha256": "168452456769f1a2c41e78f36ce1ee42f274e5405eb69fa0892508f073604afb"
     },
     {
       "path": "rust-toolchain.toml",
@@ -1005,11 +1133,27 @@
     },
     {
       "path": "services/geospatial-worker/Cargo.toml",
-      "sha256": "d1f43cc00f6226257cceda5e1ed635907b57f2ddad5f60b72a06f200dbf9ffab"
+      "sha256": "2a17b35a8819c145b1cae1aa488dcb3bc7d5245f53c9f46b28ecaa26c057d552"
     },
     {
       "path": "services/geospatial-worker/src/main.rs",
-      "sha256": "63987784b8b05bc3a262a086fe09fc1e729f1ed6a77efda049e0b8752d2c09fc"
+      "sha256": "396de7e1062d51cac4a9434eaec4291931f1c7c6bbc8b8d568726d34068bb735"
+    },
+    {
+      "path": "services/geospatial-worker/src/raster.rs",
+      "sha256": "4ac2295619058f257c3b9769427f3eafe1be59444dff1caa9f3647d8a8760dbc"
+    },
+    {
+      "path": "services/map-browser-bff/server.mjs",
+      "sha256": "4185ee01cef0f8f1fbde4c12dabbcdbc8da7a1a62d0201357b8be429464ba3fc"
+    },
+    {
+      "path": "services/pipeline/decisions.mjs",
+      "sha256": "5e451b71063025f050a8a20a735546f6b660e83cbc38737f356473468abe5f1f"
+    },
+    {
+      "path": "services/pipeline/runtime.mjs",
+      "sha256": "cc4df5abcde19cc8e2da29240df85d0f2cd3ea2e0161decd73a80341751aa471"
     },
     {
       "path": "services/query-api/control-policy.mjs",
@@ -1036,12 +1180,28 @@
       "sha256": "8afa09b6fa6137daa65f926416cd7bd2eaea2ac015c10bd5682aacb79d066127"
     },
     {
+      "path": "services/query-api/recorded.mjs",
+      "sha256": "b5fbcabcc536f896359116b3883aa276d448b2bd9863421b1f0bb1b83bdbb049"
+    },
+    {
       "path": "services/query-api/server.mjs",
-      "sha256": "e1ef0e707c0579f2def2297aa6d5033854ec2972c124e2b53c72af0dd1da0a20"
+      "sha256": "55f304b99fc18cbcb3b1c13d5e384e9a076ff7d24a614adba18a5b1c5f17304f"
+    },
+    {
+      "path": "services/retrieval-engine/Cargo.toml",
+      "sha256": "04de58cb9e522c8d4956b9cfe7456c0f8b7a7e1b9e4eb2b43e71916cda631ff4"
+    },
+    {
+      "path": "services/retrieval-engine/src/lib.rs",
+      "sha256": "312a3fd7c486b42d17b32cc39f66a2367484e1c114e3bb7fa304ca95e8734ff7"
     },
     {
       "path": "source-registry/candidates.json",
       "sha256": "c48e60c0e710ac8a67ebd963387c91a8013511782a4eaa2c93132a55ab6c5aac"
+    },
+    {
+      "path": "tests/decisions.test.mjs",
+      "sha256": "37e4b6a097c7a0e77d456911a359e506ede24428a034332634ef3d52cbf6c07f"
     },
     {
       "path": "tests/dossiers.test.mjs",
@@ -1056,8 +1216,12 @@
       "sha256": "f7654f45cdf064d6a2465392bf5ba106642facaf409c141c6720f88cc5f3496e"
     },
     {
+      "path": "tests/map-bff.test.mjs",
+      "sha256": "07361782a166ef05cd3164f5677746c5a5402559372e4e7bde08bb699654cbe4"
+    },
+    {
       "path": "tests/map-contract.test.mjs",
-      "sha256": "966bdd9298848f1007473d8f3ad821fead299392ce7495c2b94e570d300b21e8"
+      "sha256": "c080f1bdffa31f6d83c1a0fb1dc2e9c6dcd484c01125ee24e7dd3a10bf444679"
     },
     {
       "path": "tests/mcp.test.mjs",
@@ -1074,6 +1238,10 @@
     {
       "path": "tests/observations.test.mjs",
       "sha256": "fc53338c174f82ff1451e87af3a80c3d3988b6db6b92aa5eb64ef8a26ae80654"
+    },
+    {
+      "path": "tests/persistent-pipeline.test.mjs",
+      "sha256": "248f518f3bb0d30569df6fde9c1610ce5093b1ae87b05bad39d22a8c5a03c8ae"
     },
     {
       "path": "tests/query.test.mjs",
@@ -1097,7 +1265,7 @@
     },
     {
       "path": "tests/test_history_products.py",
-      "sha256": "804ed8c2ac04effdbeffdf229e1795648c27c916ae819b423786bcf50fb0bfb9"
+      "sha256": "17da27ca246c6018770ba86fd1aa7d7c463c7cb603dce9590a3b2ed77b0c7208"
     },
     {
       "path": "tests/test_imagery.py",
@@ -1106,6 +1274,10 @@
     {
       "path": "tests/test_intake.py",
       "sha256": "f6dc633642e0b740d4c0e026d2af3f443b469a02a10413177eb6cc5bb2b07d64"
+    },
+    {
+      "path": "tests/test_manifests.py",
+      "sha256": "116800ab65e19430f620ce0f599afb8be315158e9e38b57c831810a24825bae0"
     },
     {
       "path": "tests/test_measurement_followup.py",
@@ -1120,8 +1292,24 @@
       "sha256": "80a0f3d27c62b099b559c390fedc86489c5c6131a1f4fec6fbb15f2d9a8f68e5"
     },
     {
+      "path": "tests/test_retrieval.py",
+      "sha256": "9087e169712a18194c069f72a10c5eee2aa7ca45d46ba8f4c4aa4d50ba9dc3a5"
+    },
+    {
       "path": "tests/test_rights.py",
       "sha256": "1b11febe17fd4e936339be5309d76827b6477d89366cc905f7bf4a83a2b903fd"
+    },
+    {
+      "path": "tests/test_source_normalizers.py",
+      "sha256": "d00a69891d166831c8199999cfc73ccd535ea7edabf90d3fee10efa4f80329e7"
+    },
+    {
+      "path": "tests/test_spatial_ncp.py",
+      "sha256": "52cc14a1bc1a716ebe17d3df9797f5278ed38eb84105cccfdcff1c96061e835c"
+    },
+    {
+      "path": "tests/test_spectral.py",
+      "sha256": "b7153d9ef64285068c4d5fc2c321ced59d0875cf6b6e667394eaac4243dca6e1"
     },
     {
       "path": "tests/test_workers.py",
@@ -1130,6 +1318,10 @@
     {
       "path": "tests/view.test.mjs",
       "sha256": "a90308f27c6a6c374a00f290e6539468c68152b92ede2d76f6f5ef8fbbf46ba6"
+    },
+    {
+      "path": "tools/admit_capture.mjs",
+      "sha256": "00703e5bfa6d222cd48e248c648a9a4a8ff88b0a9225dedb430ff1953fd61e4b"
     },
     {
       "path": "tools/build_contracts.py",
@@ -1152,6 +1344,14 @@
       "sha256": "d0fd1fcbfd89efb89245aefc992e09f98f8a0dd4ef2d79887398e08e25af1bea"
     },
     {
+      "path": "tools/build_ledger_runtime.mjs",
+      "sha256": "b8778eecff0f319f9f5e9ac2f466190be3422be15590b2c7a94a992cfa8b0784"
+    },
+    {
+      "path": "tools/build_map_workbench.mjs",
+      "sha256": "a55d566668dcc3e20b9cc4d8a75b80e1e929aa3621fdbef9e607deee96ddd04c"
+    },
+    {
       "path": "tools/build_offline_dossiers.py",
       "sha256": "7ffab0b31f90e6f469d97510b9584e0e9f116f6daa5ef8abad6df9cb25cf9a4b"
     },
@@ -1160,12 +1360,20 @@
       "sha256": "205d0c4e7fbcfd27ba2cb537b2c9c1b768868343d35ea39359b3abddc6e8225f"
     },
     {
+      "path": "tools/build_spatial.py",
+      "sha256": "3aa88ef62ca9c650c727cd6c4cd519a04cd255e7feed6f6f02a1624143260326"
+    },
+    {
       "path": "tools/build_wheelhouse_manifest.py",
       "sha256": "d6b6e65395de5a485650def788477e51f7c57537325d404c8558ede29f0d9283"
     },
     {
+      "path": "tools/capture_source.py",
+      "sha256": "6748731a26b5975d0fb1667bfb79d3de64371ca83c2248fbc1e93956e6d005d2"
+    },
+    {
       "path": "tools/check_runtime_pins.py",
-      "sha256": "aa11011ef369af2bfd0718ecaed5781d54b0d945c5b44ef86957b7dbbc2b82d2"
+      "sha256": "9126367e4ba105477eb32b6dd62edc020521263914d22b20b65d22c37f3d1e78"
     },
     {
       "path": "tools/clean_checkout_check.py",
@@ -1184,16 +1392,24 @@
       "sha256": "6d56153b2d987c70c37189daf7c8c2cdb92e6fc5837ae22e65702c845ca07b80"
     },
     {
+      "path": "tools/map_runtime_inventory.mjs",
+      "sha256": "a5a58a76e4702a5cd22eed79d8f53d43708ed96cc3d70a5de943486aa910b3fc"
+    },
+    {
       "path": "tools/native_smoke.py",
       "sha256": "7ccdbe973577f36ca7743406bf2a2dade6e922aa86e1387d52a60bce0741affd"
     },
     {
       "path": "tools/qualify.py",
-      "sha256": "2eb9da6889be71b28028e00533fab063cb90377c1e30d9c8a60a4abb718f8ad5"
+      "sha256": "78b4f59846a7ced5999155d07e38ffdb5529cd49028772de130b67881b3d06af"
     },
     {
       "path": "tools/reference_regressions.py",
       "sha256": "7eba68edf63b915deae98831dc420ecad98662782a9a6dffae80b4a4e0a13c30"
+    },
+    {
+      "path": "tools/run_recorded.mjs",
+      "sha256": "383479912bdc17dfb6c99125c79eab522e1c47f872801165ff623bfe075c98af"
     },
     {
       "path": "tools/update_followup_evidence.py",
@@ -1201,7 +1417,7 @@
     },
     {
       "path": "tools/update_task_evidence.py",
-      "sha256": "8f3aec4ebc153b6292394492f6e736902850655a52b05e66ae99690d52aed6c8"
+      "sha256": "4d4c9a8b06223410a5b903a18407d10e85d0b0794047cb5caaa3c4751c48f832"
     },
     {
       "path": "tools/vendor_runtime_references.py",
@@ -1217,7 +1433,7 @@
     },
     {
       "path": "tsconfig.json",
-      "sha256": "41b9b48f8253b5d6e04faa1b20d4109edb4bfe71623f69387f9af3b40f436684"
+      "sha256": "88dba278929d0fa3c84261662f1c367292f80db6b38da46ffa23f30d627678cb"
     }
   ]
 }
