@@ -6,14 +6,14 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": "codex-20261019-order-audit",
-  "lease_until": "2026-10-20T00:59:52Z",
+  "active_run": null,
+  "lease_until": null,
   "release_decision": "no-go",
   "next_step": "Read tasks/continuation.md, docs/order-audit.md/json and docs/map-workbench/acceptance.json. Continue every unmet original T01-T48/F01-F24/M01-M32/D1 criterion sequentially: remaining source/attachment adapters and independently available source-rights evidence; genuine three-product dossiers; native saved-read host qualification, ordered revisioned narratives, full graph/chart/imagery and layer/plugin lifecycle; broader temporal/spatial/model/index profiles; production authentication/storage/recovery/distribution; independent benchmark and supported hardware/AT. Preserve current authorization, original request/attempt/snapshot/native packet identities, retained-only reopen without ranking/admission/NCP and thermal/model/source gates. Unavailable owner inputs block only their own criteria.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
-  "last_implementation_checkpoint": "9b5d948f3ae6f58f746f5b23245fb28f33ceb873",
+  "last_implementation_checkpoint": "bc5fea331bf36b4da93d30343d4e0a4c79aafa7b",
   "last_verification": {
     "stages_passed": 9,
     "python_tests": 341,
@@ -31,7 +31,7 @@
     "open_release_gates": 83
   },
   "source_revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
-  "last_checkpoint_at": "2026-10-19T21:58:30Z",
+  "last_checkpoint_at": "2026-10-19T22:29:19.270888Z",
   "last_verified_at": "2026-10-19T22:28:05.814517Z",
   "audit": "docs/order-audit.json"
 }
