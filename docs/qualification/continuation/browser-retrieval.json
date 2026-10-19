@@ -11,16 +11,28 @@
       "sameSnapshot": true
     },
     {
+      "name": "typed-read-and-packet-recipes-with-keyboard-source-inspection",
+      "status": "pass",
+      "exactCandidates": 2,
+      "packetEntries": 2,
+      "allReferenceOnly": true,
+      "externalDelivery": false
+    },
+    {
+      "name": "product-change-clears-recipe-selection-and-restores-text-input",
+      "status": "pass"
+    },
+    {
       "name": "changed-query-and-rights-denial-clear-page-capabilities",
       "status": "pass"
     }
   ],
   "status": "pass",
-  "screenshot": "docs/qualification/continuation/browser-retrieval-page.png",
+  "screenshot": "docs/qualification/continuation/browser-read-recipes.png",
   "consoleErrors": [],
   "expectedRightsDenialDiagnostics": [
     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
   ],
   "externalRequests": [],
-  "kernelCalls": 1
+  "kernelCalls": 3
 }

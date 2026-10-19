@@ -1,20 +1,20 @@
 {
   "schema": "wls.clean-checkout-check.v1",
-  "sourceRevision": "sha256:c849ae00dc762b6f237bacec86efde70edb448a62ef739d19f899c238e0c2d36",
+  "sourceRevision": "sha256:7ad9ba9e9622c4a26747dbd9fceba726d6ac59f8a21582150788475022c27206",
   "checks": [
     {
       "command": [
         "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/.venv/bin/python",
         "-m",
         "venv",
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792444016456105748/.venv"
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792446735145973486/.venv"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 1.8186056170015945
+      "elapsedSeconds": 1.819033568001032
     },
     {
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792444016456105748/.venv/bin/python",
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792446735145973486/.venv/bin/python",
         "-m",
         "pip",
         "install",
@@ -26,7 +26,7 @@
         "requirements.hashed.lock"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 6.3855565970006865
+      "elapsedSeconds": 6.440017363998777
     },
     {
       "command": [
@@ -36,23 +36,23 @@
         "--ignore-scripts"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 2.425293888001761
+      "elapsedSeconds": 2.6225609989996883
     },
     {
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792444016456105748/.venv/bin/python",
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792446735145973486/.venv/bin/python",
         "tools/check_runtime_pins.py"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 0.0322026130015729
+      "elapsedSeconds": 0.06400738199954503
     },
     {
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792444016456105748/.venv/bin/python",
+        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792446735145973486/.venv/bin/python",
         "tools/qualify.py"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 106.18467153999882
+      "elapsedSeconds": 115.08432641200125
     }
   ],
   "passed": true,

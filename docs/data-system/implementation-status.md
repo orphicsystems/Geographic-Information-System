@@ -133,3 +133,15 @@ and keeps unavailable human judgments and measurements explicit. No genuine
 120-question dataset, model quality, physical route, full frontend or release
 acceptance is established. See temporal-profile.md, retrieval-evaluation.md and the
 current continuation report for exact scope and verification.
+
+### Retained read-recipe clients
+
+Native and browser clients select bounded host-authored typed templates without
+inline parameters or authority. The host binds purpose/product/cutoff and the
+existing Ledger reader resolves immutable arguments and retained NCP outputs.
+Packet inspectors preserve exact revisions, inclusions/exclusions, source locators
+and separate NCP identities; issued mapping/sidecar handles retain current-access
+and session/view fences. These client, CPU-browser and native Ledger integration
+tests do not qualify genuine products, general plan editing, saved narratives,
+production roles or the adjudicated benchmark. See read-recipes.md and the current
+continuation evidence; all original T/F/M/D1 acceptance remains in scope.

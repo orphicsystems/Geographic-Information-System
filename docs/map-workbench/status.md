@@ -96,3 +96,14 @@ remain open. A camera/load generation race found by this walkthrough was fixed b
 serializing each full UI state transaction. The availability-only timeline cannot add
 its own data sources; unknown sources still enter through the retained authority path.
 Native/backend tests and the new browser search capability do not close every M task.
+
+## Retained read-recipe and packet interaction
+
+The browser now exposes optional host-authored typed read templates and structured
+candidate/packet inspection. Its current CPU Chromium walkthrough covers keyboard
+source disclosures, exact selection, packet exclusions, product reset and rights
+clearing, with no external requests. The actual native Ledger/NCP-to-Rust-to-BFF
+packet test is separate from these synthetic UI doubles. No analysis/preparation,
+replay, source collection or sending capability is exposed. M28–M32 genuine product,
+native/AT/performance, saved narrative and complete lifecycle requirements remain
+open; the read-recipe controls do not accept the MapLibre order.

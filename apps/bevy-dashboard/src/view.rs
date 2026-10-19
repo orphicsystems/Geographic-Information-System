@@ -203,6 +203,12 @@ pub(crate) fn fetch_read(path:&str)->Result<Value,String>{
     if path.len()>4096||path.contains(['\r','\n'])||!(path.starts_with("/v1/projection?")||path.starts_with("/v2/findings-context?")||path.starts_with("/v1/retrieval-artifact?id=")){return Err("invalid_read_route".into());}
     http_read(path,None,Duration::from_secs(2))
 }
+fn retrieval_artifact(reference:&str)->Result<Value,String>{
+ if reference.is_empty()||reference.len()>256{return Err("retrieval_candidate_ref".into());}
+ let encoded=reference.bytes().map(|b|if b.is_ascii_alphanumeric()||b"-_.~".contains(&b){(b as char).to_string()}else{format!("%{b:02X}")}).collect::<String>();
+ let artifact=fetch_read(&format!("/v1/retrieval-artifact?id={encoded}"))?;
+ if artifact["schema"]!="wls.retrieval-artifact.v1"||artifact["id"]!=reference||artifact["content_digest"].as_str()!=Some(codec::digest(&artifact["value"])?.as_str()){return Err("retrieval_candidate_binding".into());}Ok(artifact)
+}
 pub(crate) fn fetch_retrieval(payload:&Value)->Result<Value,String>{
     crate::retrieval_wire::validate(payload).map_err(str::to_owned)?;
     let body=serde_json::to_vec(payload).map_err(|_|"retrieval_request_json")?;
@@ -210,12 +216,14 @@ pub(crate) fn fetch_retrieval(payload:&Value)->Result<Value,String>{
     let result=http_read("/v1/retrieval",Some(&body),Duration::from_secs(12))?;
     crate::retrieval_wire::validate(&result).map_err(str::to_owned)?;
     let candidate=if let Some(reference)=result["outputs"][0]["ref"].as_str(){
-        if reference.len()>256{return Err("retrieval_candidate_ref".into());}
-        let encoded=reference.bytes().map(|b|if b.is_ascii_alphanumeric()||b"-_.~".contains(&b){(b as char).to_string()}else{format!("%{b:02X}")}).collect::<String>();
-        let artifact=fetch_read(&format!("/v1/retrieval-artifact?id={encoded}"))?;
-        if artifact["schema"]!="wls.retrieval-artifact.v1"||artifact["id"]!=reference||artifact["content_digest"].as_str()!=Some(codec::digest(&artifact["value"])?.as_str()){return Err("retrieval_candidate_binding".into());}artifact
+        retrieval_artifact(reference)?
     }else{Value::Null};
-    Ok(serde_json::json!({"schema":"wls.native-retrieval-view.v1","envelope":result,"selectedEvidence":candidate}))
+    let (mapping,sidecar)=if result["evidence_packet_adapter"].is_object(){
+        let a=&result["evidence_packet_adapter"];let mapping=retrieval_artifact(a["mapping_manifest_ref"].as_str().ok_or("retrieval_packet_mapping")?)?;let sidecar=retrieval_artifact(a["retrieval_sidecar_ref"].as_str().ok_or("retrieval_packet_sidecar")?)?;
+        if candidate["id"]!=a["native_packet_ref"]||candidate["value"]["schema"]!="wls.evidence-packet.v1"||candidate["value"]["externalDelivery"]!=false||candidate["value"]["packetDigest"]!=a["native_packet_digest"]||mapping["value"]["schema"]!="wls.retrieval-packet-mapping.v1"||mapping["value"]["native_packet_digest"]!=a["native_packet_digest"]||sidecar["value"]["schema"]!="wls.retrieval-packet-sidecar.v1"||sidecar["value"]["native_packet_ref"]!=a["native_packet_ref"]||sidecar["value"]["native_packet_digest"]!=a["native_packet_digest"]||sidecar["value"]["mapping_manifest_ref"]!=a["mapping_manifest_ref"]{return Err("retrieval_packet_binding".into());}
+        for k in ["normalized_request_ref","semantic_snapshot_ref","build_manifest_ref","current_access_attestation_ref","candidate_manifest_ref","exposure_manifest_ref"]{if sidecar["value"][k]!=result[k]{return Err("retrieval_packet_binding".into());}}(mapping,sidecar)
+    }else{(Value::Null,Value::Null)};
+    Ok(serde_json::json!({"schema":"wls.native-retrieval-view.v1","envelope":result,"selectedEvidence":candidate,"packetMapping":mapping,"packetSidecar":sidecar}))
 }
 fn http_read(path:&str,body:Option<&[u8]>,timeout:Duration)->Result<Value,String>{
     let address = SocketAddr::from(([127, 0, 0, 1], 8173));

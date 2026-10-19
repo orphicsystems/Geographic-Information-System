@@ -1,0 +1,29 @@
+✔ closed host recipes bind typed reads without accepting principal, clocks, commands or source parameters (8.454828ms)
+✔ packet recipes are terminal nonpaged read plans and never a replay or external-send capability (0.587406ms)
+✔ shared native/browser fixture and bounded owner config reject duplicate keys, malformed UTF-8 and oversized files (16.050541ms)
+✖ browser recipes are product/session scoped and packet mapping handles cannot be supplied by the caller (34.229463ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 282.45499
+
+✖ failing tests:
+
+test at tests/read-recipes.test.mjs:26:1
+✖ browser recipes are product/session scoped and packet mapping handles cannot be supplied by the caller (34.229463ms)
+  AssertionError [ERR_ASSERTION]: Template discovery cannot disclose a protected argument reference before Ledger authorization
+      at TestContext.<anonymous> (file:///workspace/scratch/ab55aa0861cc/World-Logistics-Systems/tests/read-recipes.test.mjs:31:392)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

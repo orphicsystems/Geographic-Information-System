@@ -17,16 +17,17 @@
   "last_verification": {
     "stages_passed": 9,
     "python_tests": 338,
-    "node_tests": 275,
+    "node_tests": 280,
+    "rust_tests": 66,
     "shared_d1_wire_cases": 56,
     "upstream_file_pins": 154,
-    "source_only_reproduction": "pass; exact final 489-file source/input snapshot, all nine stages",
-    "post_reconstruction_runtime_tests": 36,
+    "source_only_reproduction": "pass; exact final 496-file source/input snapshot, all nine stages",
+    "post_reconstruction_runtime_tests": 42,
     "native_cpu_smoke": "Prior historical software-rendered fixture receipt retained; not rerun in this continuation.",
-    "browser_walkthrough": "Prior historical Chromium fixture receipt retained; no new browser/inference qualification in this continuation.",
+    "browser_walkthrough": "Fresh Chromium 151.0.7922.34 / SwiftShader CPU: three synthetic products plus typed read/packet/page/keyboard/reset/rights walkthroughs pass; UI doubles and native Ledger integration are separate. No genuine product, inference, physical GPU or AT qualification.",
     "whole_order_accepted": false
   },
-  "source_revision": "sha256:c849ae00dc762b6f237bacec86efde70edb448a62ef739d19f899c238e0c2d36",
+  "source_revision": "sha256:7ad9ba9e9622c4a26747dbd9fceba726d6ac59f8a21582150788475022c27206",
   "last_checkpoint_at": "2026-10-19T21:11:31Z",
-  "last_verified_at": "2026-10-19T21:10:04Z"
+  "last_verified_at": "2026-10-19T21:55:56Z"
 }

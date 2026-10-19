@@ -169,3 +169,20 @@ adjudication/hardware inputs visible. Source and model input blocks apply only t
 their own acceptance. Preserve current/historical rights and purpose, immutable
 native identities, exact-scan publication fences, no implicit downloads and thermal
 refusal. Do not call synthetic evaluator labels the required real benchmark.
+
+## Latest read-recipe client continuation
+
+Native and browser clients now select bounded host-authored typed read templates
+from optional explicit WLS_READ_RECIPES local config. These inert templates carry
+immutable argument references, not inline parameters, authority or clocks. The
+host binds purpose/product/cutoff; Ledger independently checks the full closure and
+current rights. No UI action prepares or replays an analysis. Packet inspection
+preserves native revisions, included/reference-only bytes, exact locators and
+distinct NCP identities. Mapping/sidecar handles are issued per browser session/view.
+
+Read docs/data-system/read-recipes.md and the current continuation report. CPU
+browser read doubles plus actual Rust are separate from the native Ledger/NCP-to-
+Rust-to-BFF test. Neither qualifies genuine products or full native graphics/AT.
+Saved typed-read narratives, full graph/charts/imagery/plugin workflows, broader
+model/index/temporal/spatial profiles, remaining source packs, actual adjudication,
+production security/storage/recovery and complete release acceptance remain active.

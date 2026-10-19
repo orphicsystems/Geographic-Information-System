@@ -14,3 +14,4 @@ pub mod product_details;
 #[path="../../../services/retrieval-engine/src/wire.rs"]
 pub mod retrieval_wire;
 pub mod retrieval_view;
+pub mod read_recipes;

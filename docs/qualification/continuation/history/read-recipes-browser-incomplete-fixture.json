@@ -1,0 +1,20 @@
+{
+  "schema": "wls.browser-retrieval-walkthrough.v1",
+  "scope": "Synthetic UI read doubles plus actual Rust ranking; not native Ledger, genuine product, hardware GPU or assistive-technology qualification",
+  "checks": [
+    {
+      "name": "two-pages-one-native-ranking",
+      "status": "pass",
+      "firstCount": 10,
+      "secondCount": 7,
+      "sameAttempt": true,
+      "sameSnapshot": true
+    }
+  ],
+  "status": "fail",
+  "failure": "PACKET_RECIPE",
+  "consoleErrors": [],
+  "expectedRightsDenialDiagnostics": [],
+  "externalRequests": [],
+  "kernelCalls": 3
+}

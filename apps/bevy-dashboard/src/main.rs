@@ -249,12 +249,19 @@ fn ui(
         ui.collapsing("Search retained evidence / D1",|ui|{
             let enabled=retrieval.enabled();
             ui.small("This read uses the shown product/cutoff and an explicitly configured purpose. Coverage limits remain visible; no analytical operation runs.");
-            ui.horizontal(|ui|{ui.add_enabled(enabled,egui::TextEdit::singleline(&mut retrieval.query).char_limit(4096));if ui.add_enabled(enabled&&!retrieval.loading,egui::Button::new("Search pinned evidence")).clicked(){retrieval.start();}});
+            let prior=retrieval.selected_recipe.clone();let product=retrieval.product().unwrap_or("").to_owned();
+            let label=retrieval.recipes.iter().find(|r|r["id"].as_str()==retrieval.selected_recipe.as_deref()).and_then(|r|r["label"].as_str()).unwrap_or("Text search").to_owned();
+            egui::ComboBox::from_id_salt("read-recipe").selected_text(label).show_ui(ui,|ui|{ui.selectable_value(&mut retrieval.selected_recipe,None,"Text search");let recipes=retrieval.recipes.clone();for r in recipes.iter().filter(|r|r["product"]==product){ui.selectable_value(&mut retrieval.selected_recipe,r["id"].as_str().map(str::to_owned),r["label"].as_str().unwrap_or("Read template"));}});
+            if prior!=retrieval.selected_recipe{retrieval.selection_changed();}
+            let typed=retrieval.selected_recipe.is_some();
+            ui.horizontal(|ui|{if ui.add_enabled(enabled&&!typed,egui::TextEdit::singleline(&mut retrieval.query).char_limit(4096)).changed(){retrieval.selection_changed();}if ui.add_enabled(enabled&&!retrieval.loading,egui::Button::new("Search pinned evidence")).clicked(){retrieval.start();}});
+            if let Some(error)=&retrieval.configuration_error{ui.label(format!("Read recipe config unavailable: {error}; text search remains separate."));}
+            if typed{ui.small("Host request template only. Argument records and any original NCP occurrence are resolved independently; no preparation or replay is requested.");}
             if !enabled{ui.label("Unavailable until an admitted view and owner-configured WLS_RETRIEVAL_PURPOSE are present.");}
             if retrieval.loading{ui.label("Reading or refreshing current permission…");}
             if ui.add_enabled(retrieval.can_next_page(),egui::Button::new("Next evidence page")).clicked(){retrieval.next_page();}
             if let Some(error)=&retrieval.error{ui.label(format!("Unavailable: {error}"));}
-            if let Some(result)=&retrieval.result{egui::ScrollArea::vertical().id_salt("retrieval-detail").max_height(200.0).show(ui,|ui|{ui.monospace(serde_json::to_string_pretty(result).unwrap_or_default());});}
+            if let Some(result)=&retrieval.result{egui::ScrollArea::vertical().id_salt("retrieval-detail").max_height(300.0).show(ui,|ui|{wls_dashboard::retrieval_view::draw_result(ui,result);});}
         });
     });
     draw(ctx, &mut state, &mut controls, &bridge,&findings);

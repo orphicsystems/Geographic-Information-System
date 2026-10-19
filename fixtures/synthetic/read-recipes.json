@@ -1,0 +1,7 @@
+{
+  "schema": "wls.read-recipe-catalog.v1",
+  "recipes": [
+    {"id":"fixture:exact-recipe","label":"Fixture · exact retained selection","product":"corridor","contract_profile_ref":"wls:retrieval-cpu.v1","intent":{"type":"typed_plan","ast_profile_ref":"wls:retrieval-read-ast.v1","nodes":[{"node_id":"seed","kind":"ResolveEntity","input_refs":[],"arguments_ref":"fixture:seed"}]},"relation_type_refs":[],"analytical_operation_refs":[],"model_profile_ref":null,"output_kind":"structured_result","budget_profile_ref":"wls:interactive-paged.v1"},
+    {"id":"fixture:packet-recipe","label":"Fixture · retained evidence packet","product":"corridor","contract_profile_ref":"wls:retrieval-cpu.v1","intent":{"type":"typed_plan","ast_profile_ref":"wls:retrieval-packet-ast.v1","nodes":[{"node_id":"seed","kind":"ResolveEntity","input_refs":[],"arguments_ref":"fixture:seed"},{"node_id":"packet","kind":"AssemblePacket","input_refs":["seed"],"arguments_ref":"fixture:packet"}]},"relation_type_refs":[],"analytical_operation_refs":[],"model_profile_ref":null,"output_kind":"evidence_packet","budget_profile_ref":"wls:interactive.v1"}
+  ]
+}

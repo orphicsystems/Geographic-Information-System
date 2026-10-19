@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:c849ae00dc762b6f237bacec86efde70edb448a62ef739d19f899c238e0c2d36",
+  "revision": "sha256:7ad9ba9e9622c4a26747dbd9fceba726d6ac59f8a21582150788475022c27206",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -753,11 +753,11 @@
     },
     {
       "path": "apps/bevy-dashboard/src/lib.rs",
-      "sha256": "5825412d9f53644b5efe221ba36e158620c7279b02b9a5d064aad3c5e5ac48f5"
+      "sha256": "71959adf26355d64dcc5d4bce9cdeb45b64d64f1490793a05515bc4bc7349f9a"
     },
     {
       "path": "apps/bevy-dashboard/src/main.rs",
-      "sha256": "19d11d0263316b65eb2ee3d8bf226d6b58e7eaaf41151d90a6eef8c91ed314cf"
+      "sha256": "1ad269127efa7b35ed3cca58f33e1b1aba3854ff1587048eca4d16a30fa67e92"
     },
     {
       "path": "apps/bevy-dashboard/src/map_bridge.rs",
@@ -776,12 +776,16 @@
       "sha256": "ef8ba0e70b3fd0c1315d39f847feb82fae73033e6ae24c285790444b070b7748"
     },
     {
+      "path": "apps/bevy-dashboard/src/read_recipes.rs",
+      "sha256": "5370451376043c73ad624dc8e445d4c914eba535724c82e1b1b234e9de8675cd"
+    },
+    {
       "path": "apps/bevy-dashboard/src/results.rs",
       "sha256": "022cd470342b978c5873cc7958de2f36d8910901df7df70cc77a410c54618d62"
     },
     {
       "path": "apps/bevy-dashboard/src/retrieval_view.rs",
-      "sha256": "36a3c2cee72cb282f0d6a38baa2d96b8743f883a89f09b6267c0738e16f487eb"
+      "sha256": "3aaf568d259d889226683979e96138ba57297e616355edf2ec95fb04888f0d61"
     },
     {
       "path": "apps/bevy-dashboard/src/saved_views.rs",
@@ -793,11 +797,11 @@
     },
     {
       "path": "apps/bevy-dashboard/src/view.rs",
-      "sha256": "afeba175700635e3578c4c0648cc73340443b6355244d0a872f9ae9e9381347c"
+      "sha256": "f1cef0eb239afcf558582fc3b01663361f1e0d39ccfa7d381181ed526ae2f02d"
     },
     {
       "path": "apps/map-workbench/app.ts",
-      "sha256": "e49e890faf40da5d2bb07c843a0fc1e2128bb62e068d0b2b2a0e28e1f47dad78"
+      "sha256": "9d6dad9b95ba6edf7f8502485e227ead08208f82eb173b5d554387762befa55c"
     },
     {
       "path": "apps/map-workbench/findings.ts",
@@ -805,11 +809,15 @@
     },
     {
       "path": "apps/map-workbench/index.html",
-      "sha256": "d5a0b8d47ade4aa04707ac9701f2f60a89cd62cc21ecc84a1f62c834c574b2bf"
+      "sha256": "5f0d529d9b700c95b6b878ed0fb05188e7ef0a8b42b9e454e332c9e14e9e8dca"
     },
     {
       "path": "apps/map-workbench/investigation.ts",
       "sha256": "7f436034b1e0879cfd9fb27955197e9d977f3beefb7f2739179f8f5b46cb5406"
+    },
+    {
+      "path": "apps/map-workbench/retrieval-details.ts",
+      "sha256": "b92b11bed13ac06b840b05c4de31593123dcbef67c5b7d2d6b6aeed2c12f01b6"
     },
     {
       "path": "apps/map-workbench/style.css",
@@ -978,6 +986,10 @@
     {
       "path": "contracts/retrieval/manifests.ts",
       "sha256": "9f6d395c1d3d35a33d74bd9e6d9708578cbcba121f8054b728fd90590455e4a7"
+    },
+    {
+      "path": "contracts/retrieval/read-recipes.ts",
+      "sha256": "0ca9197c8dd80ca7d289274243676bc8c00731578c7fcb0891d219b03fcd9f14"
     },
     {
       "path": "contracts/retrieval/unicode-profile.json",
@@ -1168,6 +1180,10 @@
       "sha256": "62d8daba5d40084b4d691d1b502c7af66b895f470d72c5041c6b6c4d7c3a1b56"
     },
     {
+      "path": "fixtures/synthetic/read-recipes.json",
+      "sha256": "66ffcc6b70bb37ab0860e10083c0772dd2a78604e890267a4a85d7319c87595a"
+    },
+    {
       "path": "package-lock.json",
       "sha256": "8626aab450720cb93d2905eabd26bf9ff55c9acd22f49b755b2ad9310b4937cc"
     },
@@ -1333,7 +1349,7 @@
     },
     {
       "path": "services/map-browser-bff/server.mjs",
-      "sha256": "7d1e8d365c0f1f3783a22e07d60025a0b0c0d8eeaf8a8dbef1dac6fd453a5449"
+      "sha256": "0fa80c0dbf27453a062bd4ce33280486fac4a69295ffab018c94e6753ce1d347"
     },
     {
       "path": "services/pipeline/access.mjs",
@@ -1406,6 +1422,10 @@
     {
       "path": "services/query-api/query.mjs",
       "sha256": "38cfd2cd31844bff913cad65c487bd13b4ea17d83929fd1f5fed0e37404eb4f7"
+    },
+    {
+      "path": "services/query-api/read-recipe-config.mjs",
+      "sha256": "cd98ef2e7e0098fcad0fabd096f0cbc0c477e6543777feb0eef445ec6f16bba5"
     },
     {
       "path": "services/query-api/read-surface.mjs",
@@ -1596,6 +1616,10 @@
       "sha256": "e268d076372e04be2c3f8f4fa1017b8dea67c8641122854670c12b6d25cd54e6"
     },
     {
+      "path": "tests/read-recipes.test.mjs",
+      "sha256": "9a29be30eb570a0ba5160af2e830d1a3413ea201066b7f4291a402c7b6847c4d"
+    },
+    {
       "path": "tests/read-surface.test.mjs",
       "sha256": "9f0f0ad60cc4eeb8a0e945156be7b8baadd3484768e1b4b7fdbacb44ab7d4c21"
     },
@@ -1616,6 +1640,10 @@
       "sha256": "aad513b1731faf7c4b7aa859c3d8ba12b3bc86d18299be3300e5f08a48571d3b"
     },
     {
+      "path": "tests/retrieval-details.test.mjs",
+      "sha256": "afe611a29e9b6248ad8c57a2b6c32a7d512907d8ca8570e25330ec4655b1fcc1"
+    },
+    {
       "path": "tests/retrieval-index.test.mjs",
       "sha256": "378474fbdbf7e1eb16965c5f048d0f78f69cc8ad7f9f2ce184b5d702930e26cd"
     },
@@ -1625,7 +1653,7 @@
     },
     {
       "path": "tests/retrieval-packet.test.mjs",
-      "sha256": "0c55533cda456c301c86d83753ba59971afbc0311c204e8d907fad169fd86337"
+      "sha256": "a636f2671c3ecfc56b12236281b8bfeaa97aa88f259954903641334fe470a9b8"
     },
     {
       "path": "tests/retrieval-pages.test.mjs",
@@ -1773,7 +1801,7 @@
     },
     {
       "path": "tools/browser_retrieval_walkthrough.mjs",
-      "sha256": "c34fe552a1d6331b736b50f18b6dc276e3ff042914f1f669f7d4932e9daaf34f"
+      "sha256": "121202d571a69abbda58d823e801f0f2aa6a1ca4af18cee91cff831ddeab692a"
     },
     {
       "path": "tools/browser_walkthrough.mjs",
@@ -1929,11 +1957,11 @@
     },
     {
       "path": "tools/run_recorded.mjs",
-      "sha256": "21a53623d46156957254c0be56e4483b9cd0876591e3767025383cfb3374f756"
+      "sha256": "6b58656e755ef1d594516b195a7b372028d8505a10874d76b031814c806f324f"
     },
     {
       "path": "tools/update_closeout_evidence.py",
-      "sha256": "2b9f24cccb2c972e876d11fae968f40159b872ea49569bbed34f1c920384a239"
+      "sha256": "f3ca6560973356779490af6f3ddbd483600af734fca3b7d86941fa9325d4dd9a"
     },
     {
       "path": "tools/update_followup_evidence.py",

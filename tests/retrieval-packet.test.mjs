@@ -5,9 +5,11 @@ import {retainDocument,pipelineCall,analyzeRetained} from '../services/pipeline/
 import {recordedReader,retainProjection} from '../services/query-api/recorded.mjs';
 import {attachRetrieval} from '../services/query-api/retrieval.mjs';import {kernelBinding} from '../services/query-api/retrieval-kernel.mjs';
 import {retrievalCache} from '../services/query-api/retrieval-cache.mjs';import {retrievalIndex} from '../services/query-api/retrieval-index.mjs';
+import {createMapServer} from '../services/map-browser-bff/server.mjs';
+import {readDetails} from '../apps/map-workbench/retrieval-details.ts';
 const exec=promisify(execFile),at='2026-10-19T01:08:00Z',purpose='fixture-packet-inspection',authority='fixture:packet-reviewer';
 test('AssemblePacket binds native bytes, source revisions/locators, restart and fresh delivery without admission',{timeout:90000},async()=>{
- const root=await mkdtemp('/tmp/wls-retrieval-packet-');let ledger=await openLedger(root);
+ const root=await mkdtemp('/tmp/wls-retrieval-packet-');let ledger=await openLedger(root),web=null;
  try{
  const doc=(id,kind,body,metadata={})=>retainDocument(ledger,{id,kind,bytes:Buffer.isBuffer(body)?body:Buffer.from(JSON.stringify(body)),metadata,publishedAt:at,capturedAt:at,availableAt:at,ruledAt:at,authority,conditions:['Authored technical fixture only; no production source permission.'],rightsDecision:'PERMITTED'});
  const raw=await readFile(new URL('../fixtures/recorded-source/eccc-water.json',import.meta.url)),capture={sourceId:'eccc-water',url:'https://api.weather.gc.ca/collections/hydrometric-realtime/items',receivedAt:'2026-10-19T01:07:33.676Z',artifactDigest:sha(raw)};
@@ -44,10 +46,21 @@ test('AssemblePacket binds native bytes, source revisions/locators, restart and 
  const restarted=reader(),saved=await restarted.retrieval(JSON.stringify(request));assert.equal(saved.attempt_id,result.attempt_id);assert.equal(saved.evidence_packet_adapter.native_packet_digest,packet.packetDigest);assert.equal(calls,1);assert.equal((await ledger.list()).length,count);
  const missingPacket=await r.retrieval(JSON.stringify({...request,request_id:'request:no-packet',intent:{...request.intent,nodes:request.intent.nodes.slice(0,1)}}));assert.equal(missingPacket.outputs.length,0);
  const wrongOutput=await r.retrieval(JSON.stringify({...request,request_id:'request:wrong-output',output_kind:'structured_result'}));assert.equal(wrongOutput.outputs.length,0);
+ const readRecipes=JSON.parse(await readFile('fixtures/synthetic/read-recipes.json','utf8'));
+ web=createMapServer(r,{retrievalPurpose:purpose,readRecipes});await new Promise(resolve=>web.server.listen(0,'127.0.0.1',resolve));const origin='http://127.0.0.1:'+web.server.address().port;
+ let headers={origin,'content-type':'application/json','x-wls-bootstrap':web.bootstrap};const post=(path,input)=>fetch(origin+path,{method:'POST',headers,body:JSON.stringify(input)}),get=path=>fetch(origin+path,{headers});
+ const session=await(await post('/api/session',{client:'map-workbench'})).json();headers={origin,'content-type':'application/json','x-wls-session':session.sessionToken};
+ assert.equal((await get('/api/projection?'+new URLSearchParams({product:'corridor',cutoff:request.temporal_scope.system_cutoff,limit:'100'}))).status,200);
+ assert.equal((await(await get('/api/read-recipes')).json()).recipes.length,2);
+ const browserInput={requestId:'web-read:00000000-0000-4000-8000-000000000002',recipeId:'fixture:packet-recipe'},browserResponse=await post('/api/retrieval',browserInput);assert.equal(browserResponse.status,200);const browserResult=await browserResponse.json();assert.ok(browserResult.evidence_packet_adapter,JSON.stringify(browserResult));
+ const delivered=[];for(const ref of [browserResult.evidence_packet_adapter.native_packet_ref,browserResult.evidence_packet_adapter.mapping_manifest_ref,browserResult.evidence_packet_adapter.retrieval_sidecar_ref]){const response=await get('/api/retrieval-artifact?'+new URLSearchParams({ref}));assert.equal(response.status,200);delivered.push(await response.json());}
+ const displayed=readDetails(browserResult,...delivered);assert.ok(displayed.records.some(r=>r.id==='fixture:raw:yes'&&r.included));assert.ok(displayed.records.some(r=>r.id==='fixture:raw:no'&&!r.included));assert.ok(displayed.records.find(r=>r.id==='fixture:rows:yes').anchors.length);assert.equal(calls,2);
+ const browserRetry=await(await post('/api/retrieval',browserInput)).json();assert.equal(browserRetry.attempt_id,browserResult.attempt_id);assert.notEqual(browserRetry.current_access_attestation_ref,browserResult.current_access_attestation_ref);assert.equal(calls,2);assert.equal((await ledger.list()).length,count,'Browser plans/packet inspection create neither admission nor NCP occurrence');
  const realNow=Date.now;try{Date.now=()=>Date.parse('2026-10-20T00:00:01Z');await assert.rejects(r.authorizeDelivery(result),/Current access/);await assert.rejects(r.retrievalArtifact(adapter.native_packet_ref),/Current access/);}finally{Date.now=realNow;}
  await doc('fixture:revoke','wls:rights-revocation',{qualificationRef:'fixture:rights:yes',reason:'Technical revocation'});
  await assert.rejects(r.authorizeDelivery(result),/Current access/);await assert.rejects(r.retrievalArtifact(adapter.native_packet_ref),/Current access/);await assert.rejects(restarted.retrievalArtifact(saved.evidence_packet_adapter.retrieval_sidecar_ref),/Current access/);
- }finally{await ledger.close();await rm(root,{recursive:true,force:true});}
+ assert.equal((await get('/api/retrieval-artifact?'+new URLSearchParams({ref:browserResult.evidence_packet_adapter.mapping_manifest_ref}))).status,403,'Browser packet mappings are current-access fenced');
+ }finally{if(web)await new Promise(r=>web.server.close(r));await ledger.close();await rm(root,{recursive:true,force:true});}
 });
 
 test('negotiated native member rejects rehashed shape/byte/authority forgeries',async()=>{

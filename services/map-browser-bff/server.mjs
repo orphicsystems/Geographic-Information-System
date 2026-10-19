@@ -8,6 +8,9 @@ import {readFile,mkdir,writeFile,rename,readdir,open} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseStrict} from '../../contracts/codec.ts';
+import {digest} from '../../contracts/codec.ts';
+import {catalog,recipeRequest} from '../../contracts/retrieval/read-recipes.ts';
+import {request as validateRead} from '../../contracts/retrieval/validate.ts';
 import {reduce,annotationRevision} from '../../contracts/map-workbench/state.ts';
 import {fixtureReader} from '../query-api/query.mjs';
 const assets=resolve(import.meta.dirname,'../../local-results/map-workbench');
@@ -21,9 +24,10 @@ async function body(req){
 async function boundedFile(path){
  const file=await open(path,'r');try{const stat=await file.stat();if(!stat.isFile()||stat.size>16384)throw Error('view-file-budget');const bytes=Buffer.alloc(16385);const {bytesRead}=await file.read(bytes,0,bytes.length,0);if(bytesRead>16384)throw Error('view-file-budget');return parseStrict(bytes.subarray(0,bytesRead).toString('utf8'));}finally{await file.close();}
 }
-export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clock=()=>Date.now(),initialCutoff='2026-10-18T17:00:00Z',retrievalPurpose=null}={}){
+export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clock=()=>Date.now(),initialCutoff='2026-10-18T17:00:00Z',retrievalPurpose=null,readRecipes={schema:'wls.read-recipe-catalog.v1',recipes:[]}}={}){
  if(!Number.isSafeInteger(sessionTtlMs)||sessionTtlMs<1||sessionTtlMs>900000)throw Error('session-ttl');
  if(retrievalPurpose!==null&&(typeof retrievalPurpose!=='string'||!retrievalPurpose.trim()||retrievalPurpose.length>256))throw Error('retrieval-purpose');
+ const recipes=catalog(readRecipes).recipes;
  const bootstrap=token(),nativeCapability=token(),sessions=new Map();let bootUsed=false;
  let state={schema:'wls.map-view.v1',session:token(),generation:0,projectionId:'unloaded',cutoff:initialCutoff,selectedId:null,selectionOrigin:'restore',seen:[],staleSelection:false,camera:{longitude:-81,latitude:43,zoom:6},layers:[]};
  let domainIds=[],projection=null,annotations=new Map(),mutations=Promise.resolve();
@@ -103,20 +107,30 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(generation!==state.generation||projection!==binding)throw Error('stale-analysis-generation');
     await reader.authorizeDelivery?.(value);if(Buffer.byteLength(jsonWire(value))>1048576)throw Error('analysis-output-budget');return send(200,value);
    }
+   if(req.method==='GET'&&url.pathname==='/api/read-recipes'&&!url.search){
+    if(!retrievalPurpose||typeof reader.retrieval!=='function'||!projection?.admissionRef)throw Error('retrieval-unavailable');
+    return send(200,{schema:'wls.read-recipe-view.v1',recipes:recipes.filter(r=>r.product===state.product).map(r=>({id:r.id,label:r.label,product:r.product,output_kind:r.output_kind,stages:r.intent.nodes.map(n=>n.kind)})),limitations:['Host template labels only, not evidence availability. Argument/model record references remain server-side until the requested read independently checks Ledger eligibility and current access. No analysis is executed.']});
+   }
    if(req.method==='POST'&&url.pathname==='/api/retrieval'&&!url.search){
     if(!retrievalPurpose||typeof reader.retrieval!=='function'||!projection?.admissionRef)throw Error('retrieval-unavailable');
     const input=await body(req);
-    if(!['requestId,text','continuationToken,requestId,text'].includes(Object.keys(input).sort().join(','))||typeof input.text!=='string'||!input.text.trim()||Buffer.byteLength(input.text)>4096||typeof input.requestId!=='string'||!/^web-read:[a-f0-9-]{36}$/.test(input.requestId))throw Error('retrieval-read-fields');
+    const keys=Object.keys(input).sort().join(','),isRecipe=['recipeId,requestId','continuationToken,recipeId,requestId'].includes(keys);
+    if(!isRecipe&&(!['requestId,text','continuationToken,requestId,text'].includes(keys)||typeof input.text!=='string'||!input.text.trim()||Buffer.byteLength(input.text)>4096)||typeof input.requestId!=='string'||!/^web-read:[a-f0-9-]{36}$/.test(input.requestId))throw Error('retrieval-read-fields');
     const generation=state.generation,binding=projection,session=sessions.get(req.headers['x-wls-session']);
-    if(input.continuationToken!==undefined&&(typeof input.continuationToken!=='string'||Buffer.byteLength(input.continuationToken)>2048||session.retrievalTokens.get(input.continuationToken)!==input.requestId+'\0'+input.text))throw Error('session-page-token-unavailable');
-    const request={schema:'wls.retrieval-request.v1',contract_profile_ref:'wls:retrieval-cpu.v1',request_id:input.requestId,intent:{type:'text',text:input.text},entity_refs:[],relation_type_refs:[],temporal_scope:{mode:'system-available-as-of',system_cutoff:binding.cutoff},requested_scope:{product:state.product,purpose:retrievalPurpose,action:'internal-display'},snapshot_requirement:{type:'resolve'},data_mode:'admitted',output_kind:'structured_result',budget_profile_ref:'wls:interactive-paged.v1',analytical_operation_refs:[],branch_policy_ref:'wls:baseline.v1',...(input.continuationToken===undefined?{}:{page_request:{continuation_token:input.continuationToken}})};
+    const selection=digest(isRecipe?{recipeId:input.recipeId??null}:{text:input.text});
+    if(input.continuationToken!==undefined&&(typeof input.continuationToken!=='string'||Buffer.byteLength(input.continuationToken)>2048||session.retrievalTokens.get(input.continuationToken)!==input.requestId+'\0'+selection))throw Error('session-page-token-unavailable');
+    const recipe=isRecipe?recipes.find(r=>r.id===input.recipeId&&r.product===state.product):null;
+    if(isRecipe&&!recipe)throw Error('read-recipe-unavailable');
+    const request=recipe?recipeRequest(recipe,{product:state.product,purpose:retrievalPurpose,cutoff:binding.cutoff,requestId:input.requestId,continuationToken:input.continuationToken}):{schema:'wls.retrieval-request.v1',contract_profile_ref:'wls:retrieval-cpu.v1',request_id:input.requestId,intent:{type:'text',text:input.text},entity_refs:[],relation_type_refs:[],temporal_scope:{mode:'system-available-as-of',system_cutoff:binding.cutoff},requested_scope:{product:state.product,purpose:retrievalPurpose,action:'internal-display'},snapshot_requirement:{type:'resolve'},data_mode:'admitted',output_kind:'structured_result',budget_profile_ref:'wls:interactive-paged.v1',analytical_operation_refs:[],branch_policy_ref:'wls:baseline.v1',...(input.continuationToken===undefined?{}:{page_request:{continuation_token:input.continuationToken}})};
+    validateRead(jsonWire(request));
     const abort=new AbortController();req.once('aborted',()=>abort.abort());res.once('close',()=>{if(!res.writableEnded)abort.abort();});
     const value=await reader.retrieval(jsonWire(request),{signal:abort.signal});
     if(generation!==state.generation||projection!==binding||session.expiresAt<=clock())throw Error('stale-retrieval-generation');
     await reader.authorizeDelivery?.(value);
-    const refs=[...['candidate_manifest_ref','build_manifest_ref','evidence_paths_ref','exposure_manifest_ref'].map(k=>value[k]),...(value.outputs??[]).map(o=>o.ref)].filter(Boolean);
+    const adapter=value.evidence_packet_adapter;
+    const refs=[...['candidate_manifest_ref','build_manifest_ref','evidence_paths_ref','exposure_manifest_ref'].map(k=>value[k]),...(value.outputs??[]).map(o=>o.ref),...(adapter?[adapter.native_packet_ref,adapter.mapping_manifest_ref,adapter.retrieval_sidecar_ref]:[])].filter(Boolean);
     if(new Set([...session.retrievalRefs,...refs]).size>128)throw Error('retrieval-reference-budget');for(const ref of refs)session.retrievalRefs.add(ref);
-    if(value.page?.next_token){if(session.retrievalTokens.size>=32&&!session.retrievalTokens.has(value.page.next_token))throw Error('retrieval-token-budget');session.retrievalTokens.set(value.page.next_token,input.requestId+'\0'+input.text);}
+    if(value.page?.next_token){if(session.retrievalTokens.size>=32&&!session.retrievalTokens.has(value.page.next_token))throw Error('retrieval-token-budget');session.retrievalTokens.set(value.page.next_token,input.requestId+'\0'+selection);}
     if(Buffer.byteLength(jsonWire(value))>1048576)throw Error('retrieval-output-budget');return send(200,value);
    }
    if(req.method==='GET'&&url.pathname==='/api/retrieval-artifact'&&[...url.searchParams.keys()].join(',')==='ref'){

@@ -1,0 +1,8 @@
+file:///workspace/scratch/ab55aa0861cc/World-Logistics-Systems/tools/browser_retrieval_walkthrough.mjs:46
+ await page.locator('#read-recipe').selectOption('fixture:packet-recipe');await page.getByRole('button',{name:'Search pinned evidence',exact:true}).click();await page.locator('#retrieval-result').filter({hasText:/packetDigest/}).waitFor();const packet=JSON.parse(await page.locator('#retrieval-result').innerText());if(!/^sha256:[a-f0-9]{64}$/.test(packet.packetDigest)||packet.candidates.length!==2||packet.candidates.some(r=>r.included!==false)||kernelCalls!==3)throw Error('PACKET_RECIPE');
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^
+
+Error: PACKET_RECIPE
+    at file:///workspace/scratch/ab55aa0861cc/World-Logistics-Systems/tools/browser_retrieval_walkthrough.mjs:46:471
+
+Node.js v24.19.0

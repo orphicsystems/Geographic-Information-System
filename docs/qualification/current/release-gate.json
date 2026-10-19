@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:c849ae00dc762b6f237bacec86efde70edb448a62ef739d19f899c238e0c2d36",
+  "sourceRevision": "sha256:7ad9ba9e9622c4a26747dbd9fceba726d6ac59f8a21582150788475022c27206",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -191,17 +191,17 @@
     {
       "requirement": "T37",
       "status": "open",
-      "reason": "Complete all genuine product/scenario/imagery comparisons and saved narrative acceptance."
+      "reason": "Finish genuine product/scenario/imagery comparisons, saved typed-read/narrative workflows and complete supported-host qualification."
     },
     {
       "requirement": "T38",
       "status": "open",
-      "reason": "Complete genuine product failure matrices, named assistive-technology checks and supported-host acceptance."
+      "reason": "Complete native end-to-end graphics/keyboard/failure matrices, genuine products, named assistive technology and supported-host performance qualification."
     },
     {
       "requirement": "T39",
       "status": "open",
-      "reason": "Complete production authentication/entitlements, full model/index lifecycle, genuine adjudicated benchmark and complete native/browser typed/packet workflows."
+      "reason": "Complete production authentication/entitlements, model/index lifecycle, broader profiles and the genuine independently adjudicated retrieval benchmark."
     },
     {
       "requirement": "T40",
@@ -246,7 +246,7 @@
     {
       "requirement": "T48",
       "status": "open",
-      "reason": "Continue all outstanding source/product/UI/imagery, model/adjudication/evaluation, production and release requirements. Whole-order acceptance is not asserted."
+      "reason": "Continue every outstanding source/product/UI/imagery/model/evaluation/production/release requirement; bounded client tests do not accept the whole order."
     },
     {
       "requirement": "F01-F24-membership",
