@@ -6,14 +6,14 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": "manual-20261019T1431Z-sequential",
-  "lease_until": "2026-10-19T16:31:32.000Z",
+  "active_run": null,
+  "lease_until": null,
   "release_decision": "no-go",
   "next_step": "Continue remaining industrial/scene migration and independent verifier work, genuine products, full native/web graph/charts/comparisons, geometry/imagery, complete D1 and release qualification in the governing sequential order.",
   "evidence": "docs/qualification/current/checks.json",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Hourly; America/Toronto; enabled",
-  "last_implementation_checkpoint": "829af77fcca1e40fef3138ed775ac12412e010ff",
+  "last_implementation_checkpoint": "f127b8c44b0ae436f4fa7342ed2d714f553a3142",
   "last_verification": {
     "stages_passed": 9,
     "python_tests": 246,
@@ -24,5 +24,5 @@
     "native_cpu_smoke": "pass; recorded technical fixture scoped findings and virtual/sorted results; separate seven outcomes, explicit receipt age, no synthetic route overlay. Not a genuine product/browser/accessibility/performance pass."
   },
   "source_revision": "sha256:8a95a4eb05182cf14f09c68c43418a3ec2097b7ddde954263983bfccd6999045",
-  "last_checkpoint_at": "2026-10-19T13:46:24Z"
+  "last_checkpoint_at": "2026-10-19T15:13:24Z"
 }
