@@ -6,20 +6,23 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": "manual-20261019T1318Z-t14-t18",
-  "lease_until": "2026-10-19T15:18:14Z",
+  "active_run": null,
+  "lease_until": null,
   "release_decision": "no-go",
-  "next_step": "Continue T14-T18 integration, then source/product/spatial/UI/retrieval/release criteria in governing sequence.",
+  "next_step": "Continue remaining FrameMapper/verifier and genuine source/product criteria, then native/web spatial investigations, imagery, full D1 and release qualification in the governing sequence.",
   "evidence": "docs/qualification/current/checks.json",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Hourly; America/Toronto; enabled",
-  "last_implementation_checkpoint": "5121247a1cea476ddb4b9d31b73de98716ca932f",
+  "last_implementation_checkpoint": "829af77fcca1e40fef3138ed775ac12412e010ff",
   "last_verification": {
     "stages_passed": 8,
-    "python_tests": 243,
-    "node_tests": 137,
+    "python_tests": 245,
+    "node_tests": 141,
     "shared_d1_wire_cases": 53,
-    "source_only_reproduction": "pass; report-only corrections documented",
-    "native_cpu_smoke": "pass; synthetic products and scientific fixtures only"
-  }
+    "upstream_file_pins": 152,
+    "source_only_reproduction": "pass; exact current 403-file source/input snapshot",
+    "native_cpu_smoke": "Previous pass for synthetic products/scientific fixtures only; no new visual qualification."
+  },
+  "source_revision": "sha256:5c333f790bf8ea212e93ca6ac601c95860ee612e7a61b0d2aefa70579b709bf9",
+  "last_checkpoint_at": "2026-10-19T13:46:24Z"
 }
