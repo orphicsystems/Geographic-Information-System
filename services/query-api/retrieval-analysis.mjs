@@ -51,7 +51,8 @@ export async function resolveRetainedAnalysis(ledger,record,{kind,product,purpos
  const parameters=record.value.parameters;
  if(!parameters||Object.keys(parameters).join(',')!=='occurrence_ref'||typeof parameters.occurrence_ref!=='string'||!record.inputRefs.includes(parameters.occurrence_ref))throw Error('AST_ANALYSIS_OCCURRENCE_BINDING');
  const ref=parameters.occurrence_ref,retained=await ledger.read(ref),m=retained.row.data.candidate.assertion.metadata;
- if(retained.row.predicate!=='wls:ncp-occurrence'||m.operation!==analysisOperations[kind]||m.product!==product||m.purpose!==purpose||m.inputRefs?.length!==1||!closureRecords.has(m.inputRefs[0]))throw Error('AST_ANALYSIS_SCOPE');
+ const allowed=kind==='TemporalJoin'?[analysisOperations.TemporalJoin,analysisOperations.Chronological]:[analysisOperations[kind]];
+ if(retained.row.predicate!=='wls:ncp-occurrence'||!allowed.includes(m.operation)||m.product!==product||m.purpose!==purpose||m.inputRefs?.length!==1||!closureRecords.has(m.inputRefs[0]))throw Error('AST_ANALYSIS_SCOPE');
  const resolved=await resolveReadAnalysisInput(ledger,{inputRef:m.inputRefs[0],product,cutoff:m.cutoff});
  if(resolved.request.operation!==m.operation||resolved.request.purpose!==purpose)throw Error('AST_ANALYSIS_REQUEST');
  const reopened=await reopenRetained(ledger,ref,budget(options)),native=reopened.result,occurrence=parseStrict(retained.bytes.toString('utf8'));

@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:46eda225898602c7638544c843ebb6a5795980f675a9412efb8c145056bd4d46",
+  "sourceRevision": "sha256:c849ae00dc762b6f237bacec86efde70edb448a62ef739d19f899c238e0c2d36",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -71,7 +71,7 @@
     {
       "requirement": "T13",
       "status": "open",
-      "reason": "Complete world-valid/model/index vintages and the full production principal, entitlement and purpose matrix."
+      "reason": "Complete general uncertain/possible-match time semantics, model/index vintages and the production principal/entitlement matrix; unsupported source-known modes remain refused."
     },
     {
       "requirement": "T14",
@@ -81,7 +81,7 @@
     {
       "requirement": "T15",
       "status": "open",
-      "reason": "Complete trained GeoAI, remaining dependency families, production execution roles and unsealed termination handling."
+      "reason": "Complete selected trained GeoAI, remaining operation families, production execution roles and the unsealed termination/resource matrix."
     },
     {
       "requirement": "T16",
@@ -176,7 +176,7 @@
     {
       "requirement": "T34",
       "status": "open",
-      "reason": "Complete broader temporal/spatial semantics, qualified model generation and the grouped retrieval/benefit/resource benchmark; eleven bounded tags do not accept full D1."
+      "reason": "Complete broader temporal/spatial/model profiles, actual 120-question independent adjudication/baseline receipts and measured benefit/resource gates. Synthetic evaluation contracts do not qualify retrieval performance."
     },
     {
       "requirement": "T35",
@@ -201,7 +201,7 @@
     {
       "requirement": "T39",
       "status": "open",
-      "reason": "Complete production authentication, full model/index lifecycle and the grouped 120-question benchmark; genuine product, broader semantic and UI packet workflows remain open."
+      "reason": "Complete production authentication/entitlements, full model/index lifecycle, genuine adjudicated benchmark and complete native/browser typed/packet workflows."
     },
     {
       "requirement": "T40",
@@ -246,7 +246,7 @@
     {
       "requirement": "T48",
       "status": "open",
-      "reason": "Continue outstanding source/product/UI/imagery, model/evaluation, production and release work. No genuine dossier or whole-order acceptance is asserted."
+      "reason": "Continue all outstanding source/product/UI/imagery, model/adjudication/evaluation, production and release requirements. Whole-order acceptance is not asserted."
     },
     {
       "requirement": "F01-F24-membership",
@@ -381,7 +381,7 @@
     {
       "requirement": "D1",
       "status": "open",
-      "reason": "Eleven bounded backend tags now include a negotiated artifact-only native packet/mapping/delivery profile. Broader temporal/spatial semantics, qualified model generation/rights, production roles, packet UI workflows and the adjudicated 120-question benchmark remain open; these checks do not close D1."
+      "reason": "Eleven bounded tags include native packet mapping, role-qualified validity and retained chronological paths. Offline grouped scoring does not provide genuine adjudications or baseline receipts. General temporal/spatial/model/index, production roles, frontend workflows and the actual 120-question benchmark remain open."
     },
     {
       "requirement": "genuine-materials",

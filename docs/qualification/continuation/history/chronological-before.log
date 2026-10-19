@@ -1,0 +1,307 @@
+FFFFFFFFFFFFF                                                            [100%]
+=================================== FAILURES ===================================
+___ test_chronological_paths_preserve_time_states_and_simple_path_histories ____
+
+    def test_chronological_paths_preserve_time_states_and_simple_path_histories():
+        p=payload([event('SX','S','X',0,10),event('XM','X','M',10,20),event('SM','S','M',0,30),event('MX','M','X',35,40),event('XT','X','T',45,50)])
+>       out=run(p)
+            ^^^^^^
+
+tests/test_chronological.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': 3, '...'reported', 'record': {'id': 'XT', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+_________ test_simultaneous_overlap_is_not_a_chronological_connection __________
+
+    def test_simultaneous_overlap_is_not_a_chronological_connection():
+        p=payload([event('SM','S','M',0,30),event('too-early','M','T',20,40),event('wait','M','T',30,50)])
+>       out=run(p);assert [[r['id'] for r in x['event_refs']] for x in out['paths']]==[['SM','wait']]
+            ^^^^^^
+
+tests/test_chronological.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': 3, '...eported', 'record': {'id': 'wait', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+______ test_unknown_times_and_caps_never_become_complete_negative_results ______
+
+    def test_unknown_times_and_caps_never_become_complete_negative_results():
+>       p=payload([event('unknown','S','T',None,None)]);out=run(p)
+                                                            ^^^^^^
+
+tests/test_chronological.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': 3, '...rted', 'record': {'id': 'unknown', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+_____________ test_event_status_is_not_silently_promoted_or_mixed ______________
+
+    def test_event_status_is_not_silently_promoted_or_mixed():
+        p=payload([event('planned','S','T',0,10,'planned'),event('reported','S','T',0,10)])
+>       assert run(p)['record_refs']==[ref('reported')]
+               ^^^^^^
+
+tests/test_chronological.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': 3, '...ted', 'record': {'id': 'reported', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+_ test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>0] _
+
+change = <function <lambda> at 0x7fa4601c5c60>
+
+    @pytest.mark.parametrize('change',[
+        lambda p:p['parameters'].update(max_hops=True),lambda p:p['parameters'].update(max_hops=4),
+        lambda p:p['parameters'].update(source_ref='absent'),lambda p:p['records'].append(p['records'][0]),
+        lambda p:p['records'][0].update(arrival=time(0)),lambda p:p['records'][0].update(event_status='verified-actual'),
+        lambda p:p['records'][0].update(departure='2026-02-30T00:00:00Z'),
+        lambda p:p['records'][0]['source'].update(revision='conflicting-revision'),
+    ])
+    def test_chronological_profile_rejects_ambiguous_or_coerced_contracts(change):
+        p=payload([event('ST','S','T',0,10),event('ST2','S','T',20,30)]);change(p)
+>       with pytest.raises(ValueError):run(p)
+                                       ^^^^^^
+
+tests/test_chronological.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': True...reported', 'record': {'id': 'ST2', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+_ test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>1] _
+
+change = <function <lambda> at 0x7fa4601c5d00>
+
+    @pytest.mark.parametrize('change',[
+        lambda p:p['parameters'].update(max_hops=True),lambda p:p['parameters'].update(max_hops=4),
+        lambda p:p['parameters'].update(source_ref='absent'),lambda p:p['records'].append(p['records'][0]),
+        lambda p:p['records'][0].update(arrival=time(0)),lambda p:p['records'][0].update(event_status='verified-actual'),
+        lambda p:p['records'][0].update(departure='2026-02-30T00:00:00Z'),
+        lambda p:p['records'][0]['source'].update(revision='conflicting-revision'),
+    ])
+    def test_chronological_profile_rejects_ambiguous_or_coerced_contracts(change):
+        p=payload([event('ST','S','T',0,10),event('ST2','S','T',20,30)]);change(p)
+>       with pytest.raises(ValueError):run(p)
+                                       ^^^^^^
+
+tests/test_chronological.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': 4, '...reported', 'record': {'id': 'ST2', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+_ test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>2] _
+
+change = <function <lambda> at 0x7fa4601c5da0>
+
+    @pytest.mark.parametrize('change',[
+        lambda p:p['parameters'].update(max_hops=True),lambda p:p['parameters'].update(max_hops=4),
+        lambda p:p['parameters'].update(source_ref='absent'),lambda p:p['records'].append(p['records'][0]),
+        lambda p:p['records'][0].update(arrival=time(0)),lambda p:p['records'][0].update(event_status='verified-actual'),
+        lambda p:p['records'][0].update(departure='2026-02-30T00:00:00Z'),
+        lambda p:p['records'][0]['source'].update(revision='conflicting-revision'),
+    ])
+    def test_chronological_profile_rejects_ambiguous_or_coerced_contracts(change):
+        p=payload([event('ST','S','T',0,10),event('ST2','S','T',20,30)]);change(p)
+>       with pytest.raises(ValueError):run(p)
+                                       ^^^^^^
+
+tests/test_chronological.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': 3, '...reported', 'record': {'id': 'ST2', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+_ test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>3] _
+
+change = <function <lambda> at 0x7fa4601c5e40>
+
+    @pytest.mark.parametrize('change',[
+        lambda p:p['parameters'].update(max_hops=True),lambda p:p['parameters'].update(max_hops=4),
+        lambda p:p['parameters'].update(source_ref='absent'),lambda p:p['records'].append(p['records'][0]),
+        lambda p:p['records'][0].update(arrival=time(0)),lambda p:p['records'][0].update(event_status='verified-actual'),
+        lambda p:p['records'][0].update(departure='2026-02-30T00:00:00Z'),
+        lambda p:p['records'][0]['source'].update(revision='conflicting-revision'),
+    ])
+    def test_chronological_profile_rejects_ambiguous_or_coerced_contracts(change):
+        p=payload([event('ST','S','T',0,10),event('ST2','S','T',20,30)]);change(p)
+>       with pytest.raises(ValueError):run(p)
+                                       ^^^^^^
+
+tests/test_chronological.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': 3, '...'reported', 'record': {'id': 'ST', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+_ test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>4] _
+
+change = <function <lambda> at 0x7fa4601c5ee0>
+
+    @pytest.mark.parametrize('change',[
+        lambda p:p['parameters'].update(max_hops=True),lambda p:p['parameters'].update(max_hops=4),
+        lambda p:p['parameters'].update(source_ref='absent'),lambda p:p['records'].append(p['records'][0]),
+        lambda p:p['records'][0].update(arrival=time(0)),lambda p:p['records'][0].update(event_status='verified-actual'),
+        lambda p:p['records'][0].update(departure='2026-02-30T00:00:00Z'),
+        lambda p:p['records'][0]['source'].update(revision='conflicting-revision'),
+    ])
+    def test_chronological_profile_rejects_ambiguous_or_coerced_contracts(change):
+        p=payload([event('ST','S','T',0,10),event('ST2','S','T',20,30)]);change(p)
+>       with pytest.raises(ValueError):run(p)
+                                       ^^^^^^
+
+tests/test_chronological.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': 3, '...reported', 'record': {'id': 'ST2', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+_ test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>5] _
+
+change = <function <lambda> at 0x7fa4601c5f80>
+
+    @pytest.mark.parametrize('change',[
+        lambda p:p['parameters'].update(max_hops=True),lambda p:p['parameters'].update(max_hops=4),
+        lambda p:p['parameters'].update(source_ref='absent'),lambda p:p['records'].append(p['records'][0]),
+        lambda p:p['records'][0].update(arrival=time(0)),lambda p:p['records'][0].update(event_status='verified-actual'),
+        lambda p:p['records'][0].update(departure='2026-02-30T00:00:00Z'),
+        lambda p:p['records'][0]['source'].update(revision='conflicting-revision'),
+    ])
+    def test_chronological_profile_rejects_ambiguous_or_coerced_contracts(change):
+        p=payload([event('ST','S','T',0,10),event('ST2','S','T',20,30)]);change(p)
+>       with pytest.raises(ValueError):run(p)
+                                       ^^^^^^
+
+tests/test_chronological.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': 3, '...reported', 'record': {'id': 'ST2', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+_ test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>6] _
+
+change = <function <lambda> at 0x7fa4601c6020>
+
+    @pytest.mark.parametrize('change',[
+        lambda p:p['parameters'].update(max_hops=True),lambda p:p['parameters'].update(max_hops=4),
+        lambda p:p['parameters'].update(source_ref='absent'),lambda p:p['records'].append(p['records'][0]),
+        lambda p:p['records'][0].update(arrival=time(0)),lambda p:p['records'][0].update(event_status='verified-actual'),
+        lambda p:p['records'][0].update(departure='2026-02-30T00:00:00Z'),
+        lambda p:p['records'][0]['source'].update(revision='conflicting-revision'),
+    ])
+    def test_chronological_profile_rejects_ambiguous_or_coerced_contracts(change):
+        p=payload([event('ST','S','T',0,10),event('ST2','S','T',20,30)]);change(p)
+>       with pytest.raises(ValueError):run(p)
+                                       ^^^^^^
+
+tests/test_chronological.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': 3, '...reported', 'record': {'id': 'ST2', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+_ test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>7] _
+
+change = <function <lambda> at 0x7fa4601c60c0>
+
+    @pytest.mark.parametrize('change',[
+        lambda p:p['parameters'].update(max_hops=True),lambda p:p['parameters'].update(max_hops=4),
+        lambda p:p['parameters'].update(source_ref='absent'),lambda p:p['records'].append(p['records'][0]),
+        lambda p:p['records'][0].update(arrival=time(0)),lambda p:p['records'][0].update(event_status='verified-actual'),
+        lambda p:p['records'][0].update(departure='2026-02-30T00:00:00Z'),
+        lambda p:p['records'][0]['source'].update(revision='conflicting-revision'),
+    ])
+    def test_chronological_profile_rejects_ambiguous_or_coerced_contracts(change):
+        p=payload([event('ST','S','T',0,10),event('ST2','S','T',20,30)]);change(p)
+>       with pytest.raises(ValueError):run(p)
+                                       ^^^^^^
+
+tests/test_chronological.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'coverage': 'complete', 'parameters': {'end_at': '2026-10-19T00:59:00Z', 'event_status': 'reported', 'max_hops': 3, '...reported', 'record': {'id': 'ST2', 'revision': 'fixture:revision'}, ...}], 'schema': 'wls.read-chronological-input.v1'}
+
+    def run(value):
+>       from wls.read_analysis import chronological_paths
+E       ImportError: cannot import name 'chronological_paths' from 'wls.read_analysis' (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/python/wls/read_analysis.py)
+
+tests/test_chronological.py:11: ImportError
+_ test_registered_chronological_ncp_reopens_native_result_without_new_execution _
+
+    def test_registered_chronological_ncp_reopens_native_result_without_new_execution():
+        from wls.runtime import bind_ncp
+        from wls.ncp import domain_recording,execute,reopen
+        p=payload([event('ST','S','T',0,10)]);registry=bind_ncp();recording=domain_recording(p,['fixture:event-input'],mode='recorded')
+        execution,result=execute(registry,recording,{'revision':0,'channel':'event','interval_s':[0,1]},'wls.read.chronological-paths.v1',p)
+>       assert execution['status']=='completed'
+E       AssertionError: assert 'refused' == 'completed'
+E         
+E         - completed
+E         + refused
+
+tests/test_chronological.py:60: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_chronological.py::test_chronological_paths_preserve_time_states_and_simple_path_histories
+FAILED tests/test_chronological.py::test_simultaneous_overlap_is_not_a_chronological_connection
+FAILED tests/test_chronological.py::test_unknown_times_and_caps_never_become_complete_negative_results
+FAILED tests/test_chronological.py::test_event_status_is_not_silently_promoted_or_mixed
+FAILED tests/test_chronological.py::test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>0]
+FAILED tests/test_chronological.py::test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>1]
+FAILED tests/test_chronological.py::test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>2]
+FAILED tests/test_chronological.py::test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>3]
+FAILED tests/test_chronological.py::test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>4]
+FAILED tests/test_chronological.py::test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>5]
+FAILED tests/test_chronological.py::test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>6]
+FAILED tests/test_chronological.py::test_chronological_profile_rejects_ambiguous_or_coerced_contracts[<lambda>7]
+FAILED tests/test_chronological.py::test_registered_chronological_ncp_reopens_native_result_without_new_execution
+13 failed in 0.33s
+

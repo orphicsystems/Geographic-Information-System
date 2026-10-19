@@ -16,17 +16,17 @@
   "last_implementation_checkpoint": "bacdfdea8ac2c39cb84f59bd1720e03bd0ee1bb8",
   "last_verification": {
     "stages_passed": 9,
-    "python_tests": 304,
-    "node_tests": 267,
-    "shared_d1_wire_cases": 53,
+    "python_tests": 338,
+    "node_tests": 275,
+    "shared_d1_wire_cases": 56,
     "upstream_file_pins": 154,
-    "source_only_reproduction": "pass; exact final 480-file source/input snapshot, all nine stages",
-    "post_reconstruction_runtime_tests": 31,
+    "source_only_reproduction": "pass; exact final 489-file source/input snapshot, all nine stages",
+    "post_reconstruction_runtime_tests": 36,
     "native_cpu_smoke": "Prior historical software-rendered fixture receipt retained; not rerun in this continuation.",
     "browser_walkthrough": "Prior historical Chromium fixture receipt retained; no new browser/inference qualification in this continuation.",
     "whole_order_accepted": false
   },
-  "source_revision": "sha256:46eda225898602c7638544c843ebb6a5795980f675a9412efb8c145056bd4d46",
+  "source_revision": "sha256:c849ae00dc762b6f237bacec86efde70edb448a62ef739d19f899c238e0c2d36",
   "last_checkpoint_at": "2026-10-19T20:28:44.772Z",
-  "last_verified_at": "2026-10-19T20:27:31.572528+00:00"
+  "last_verified_at": "2026-10-19T21:10:04Z"
 }

@@ -6,9 +6,9 @@ from .codec import native_loads
 def invoke(request):
     if set(request) != {'operation','payload'}:raise ValueError('worker-envelope-fields')
     op,p=request['operation'],request['payload']
-    if op in {'wls.read.aggregate.v1','wls.read.temporal-join.v1'}:
-        from .read_analysis import aggregate,temporal_join
-        return (aggregate if op=='wls.read.aggregate.v1' else temporal_join)(p)
+    if op in {'wls.read.aggregate.v1','wls.read.temporal-join.v1','wls.read.chronological-paths.v1'}:
+        from .read_analysis import aggregate,temporal_join,chronological_paths
+        return {'wls.read.aggregate.v1':aggregate,'wls.read.temporal-join.v1':temporal_join,'wls.read.chronological-paths.v1':chronological_paths}[op](p)
     if op=='wls.imagery.absolute-difference.v1':
         from .imagery import difference_candidates
         return difference_candidates(p)

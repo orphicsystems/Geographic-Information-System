@@ -5,6 +5,7 @@ basis. These are reported quantities, not calibrated measurements. Time joins us
 declared half-open UTC intervals; unknown is never an open-ended interval.
 """
 from datetime import datetime
+from collections import deque
 from fractions import Fraction
 import re
 
@@ -90,3 +91,57 @@ def temporal_join(payload):
     return {'schema':'wls.read-temporal-result.v1','coverage':'partial' if unknown or payload['coverage']=='partial' else 'complete','predicate':p['predicate'],
             'input_record_refs':[r['record'] for r in rs],'record_refs':[r['record'] for r in rs if r['record']['id'] in matched],'pairs':pairs,'unknown_refs':unknown,
             'scope':'Declared simultaneous interval overlap; not chronological reachability, causality or source-known time.'}
+
+def chronological_paths(payload):
+    """Enumerate bounded simple scheduled-event paths without arrival dominance.
+
+    Arrival states retain their complete simple-path history. No FIFO or
+    monotonicity claim licenses collapsing two visits to the same node.
+    """
+    fields(payload,('schema','records','parameters','coverage'))
+    if payload['schema']!='wls.read-chronological-input.v1' or payload['coverage'] not in ('complete','partial'):raise ValueError('chronological-profile')
+    rs=payload['records'];p=payload['parameters']
+    if type(rs) is not list or not 1<=len(rs)<=32:raise ValueError('chronological-record-budget')
+    fields(p,('source_ref','target_ref','start_at','end_at','max_hops','event_status'))
+    source,target=identifier(p['source_ref']),identifier(p['target_ref'])
+    start,end=clock(p['start_at']),clock(p['end_at'])
+    if source==target or end<=start or type(p['max_hops']) is not int or not 1<=p['max_hops']<=3 or p['event_status'] not in ('reported','planned','estimated'):raise ValueError('chronological-parameters')
+    by_id={};nodes={};events={};unknown=[]
+    def reference(value):
+        fields(value,('id','revision'));identifier(value['id']);identifier(value['revision']);return value
+    for r in rs:
+        fields(r,('record','source','target','departure','arrival','event_status'))
+        ref=reference(r['record']);a=reference(r['source']);b=reference(r['target'])
+        if ref['id'] in by_id or a['id']==b['id'] or ref['id'] in (a['id'],b['id']) or r['event_status'] not in ('reported','planned','estimated'):raise ValueError('chronological-event-identity')
+        for node in (a,b):
+            if node['id'] in nodes and nodes[node['id']]!=node:raise ValueError('chronological-node-revision')
+            nodes[node['id']]=node
+        by_id[ref['id']]=r
+        departure=None if r['departure'] is None else clock(r['departure'])
+        arrival=None if r['arrival'] is None else clock(r['arrival'])
+        if departure is not None and arrival is not None and arrival<=departure:raise ValueError('chronological-event-time')
+        if r['event_status']!=p['event_status']:continue
+        if departure is None or arrival is None:unknown.append(ref);continue
+        if departure>=start and arrival<end:events.setdefault(a['id'],[]).append((departure,arrival,ref['id']))
+    if source not in nodes or target not in nodes:raise ValueError('chronological-endpoints')
+    if set(by_id)&set(nodes):raise ValueError('chronological-event-node-role')
+    for edges in events.values():edges.sort()
+    queue=deque([(source,start,(),(source,))]);states=1;examined=0;paths=[];omissions=set();matched=set()
+    while queue:
+        node,arrival,path,history=queue.popleft();examined+=1
+        if node==target:
+            if len(paths)>=256:omissions.add('path-budget');continue
+            refs=[by_id[i]['record'] for i in path];matched.update(path)
+            paths.append({'event_refs':refs,'node_refs':[nodes[i] for i in history],'arrival_at':arrival.isoformat().replace('+00:00','Z')});continue
+        for departure,next_arrival,event_id in events.get(node,()):
+            following=by_id[event_id]['target']['id']
+            if departure<arrival or following in history:continue
+            if len(path)>=p['max_hops']:omissions.add('hop-budget');continue
+            if states>=512:omissions.add('state-budget');continue
+            queue.append((following,next_arrival,path+(event_id,),history+(following,)));states+=1
+    ordered=sorted(by_id);paths.sort(key=lambda x:tuple(r['id'] for r in x['event_refs']));unknown.sort(key=lambda r:r['id'])
+    return {'schema':'wls.read-chronological-result.v1','coverage':'partial' if unknown or omissions or payload['coverage']=='partial' else 'complete',
+            'predicate':'chronological-simple-paths','event_status':p['event_status'],'input_record_refs':[by_id[i]['record'] for i in ordered],
+            'record_refs':[by_id[i]['record'] for i in ordered if i in matched],'paths':paths,'unknown_refs':unknown,
+            'omission_reasons':sorted(omissions),'examined_states':examined,
+            'scope':'Declared event times, half-open horizon and simple paths only. No earliest-arrival dominance, physical causality, source-known time or route recommendation is established.'}

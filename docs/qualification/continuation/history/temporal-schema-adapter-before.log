@@ -1,0 +1,61 @@
+✔ owner-resolved NCP sums and interval joins retain native identities; rights/cutoff/input failures refuse (16797.912923ms)
+✔ actual Rust executes resolved DAG, typed paths, filtered corpus and deterministic fusion (48.855318ms)
+✔ native AST refuses unknown parameters, disconnected/forward nodes and widened budgets (111.184655ms)
+✔ argument records and relation allowlists are resolved before native execution (0.98913ms)
+✔ a pruned alternate simple-path history cannot produce a complete negative (15.210327ms)
+✔ native arithmetic reads bind an explicit complete set and cannot total ranked or truncated evidence (80.730175ms)
+✔ native semantic reads require complete normalized vectors and retain relevance separately (70.26589ms)
+✔ native packet stage is terminal, bounded and cannot silently truncate mandatory evidence (98.952587ms)
+✔ native chronological reads preserve partial coverage and exact retained event membership (71.322948ms)
+✖ role-qualified validity precedes Rust features, preserves false-role history and excludes unrelated future roots (4638.842843ms)
+✖ validity metadata binds the native interval and never changes unknown into open (3.587021ms)
+✔ half-open boundaries, unknowns and false-role prerequisites keep distinct meanings (0.942759ms)
+✔ world gates recurse through required roles but do not treat artifacts or policies as world subjects (0.883661ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17531.95257
+
+✖ failing tests:
+
+test at tests/retrieval-temporal-scope.test.mjs:9:1
+✖ role-qualified validity precedes Rust features, preserves false-role history and excludes unrelated future roots (4638.842843ms)
+  AssertionError [ERR_ASSERTION]: {"schema":"wls.retrieval-result.v1","contract_profile_ref":"wls:retrieval-temporal-cpu.v1","request_id":"fixture:role-read","result_id":"retrieval-result:755795bc-c1f4-4add-8e2c-d97bf5af60b4","attempt_id":"retrieval-attempt:9c51ac4e-eb7a-453a-9419-6e37555779eb","normalized_request_ref":"normalized-request:12514d38-427a-4227-bf55-ba8387a80478","operation_status":"unavailable","answer_disposition":"unavailable","branch_results":[],"coverage":{"state":"unavailable","reason_codes":["required-scope-unavailable"]},"budget_usage":{"budget_profile_ref":"wls:interactive.v1","stages":[{"stage":"total-including-queue","elapsed_ms":377.86332500000026,"examined_count":null}]},"outputs":[],"limitations":[],"errors":[{"code":"retrieval-unavailable","stage":"retrieval","message":"The requested scope or a required dependency is unavailable."}],"page":{"ordinal":0,"total":null,"terminal":true}}
+  + actual - expected
+  
+  + 'unavailable'
+  - 'partial'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ab55aa0861cc/World-Logistics-Systems/tests/retrieval-temporal-scope.test.mjs:36:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'unavailable',
+    expected: 'partial',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/retrieval-validity.test.mjs:8:1
+✖ validity metadata binds the native interval and never changes unknown into open (3.587021ms)
+  ZodError: [
+    {
+      "code": "invalid_union",
+      "errors": [],
+      "inclusive": false,
+      "path": [],
+      "message": "Invalid input"
+    }
+  ]
+      at validityDescriptor (file:///workspace/scratch/ab55aa0861cc/World-Logistics-Systems/services/query-api/retrieval-validity.mjs:19:17)
+      at TestContext.<anonymous> (file:///workspace/scratch/ab55aa0861cc/World-Logistics-Systems/tests/retrieval-validity.test.mjs:10:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)

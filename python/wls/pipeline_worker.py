@@ -43,7 +43,7 @@ def invoke(request):
         from .runtime import bind_ncp
         from .ncp import domain_recording, execute
         operation=request['operation']
-        if operation not in ('wls.read.aggregate.v1','wls.read.temporal-join.v1','wls.imagery.absolute-difference.v1','wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1','wls.temporal-features.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1','wls.framemapper.inspect-state.v1','wls.framemapper.inspect-industrial.v1','wls.framemapper.inspect-scenes.v1'):raise ValueError('unsupported-retained-operation')
+        if operation not in ('wls.read.aggregate.v1','wls.read.temporal-join.v1','wls.read.chronological-paths.v1','wls.imagery.absolute-difference.v1','wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1','wls.temporal-features.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1','wls.framemapper.inspect-state.v1','wls.framemapper.inspect-industrial.v1','wls.framemapper.inspect-scenes.v1'):raise ValueError('unsupported-retained-operation')
         payload=request['payload']
         if not request['inputRefs']:raise ValueError('admitted-input-refs-required')
         registry=bind_ncp(cancelled=CANCELLED)

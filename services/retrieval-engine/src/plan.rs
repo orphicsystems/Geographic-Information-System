@@ -173,7 +173,8 @@ pub fn execute(documents: &[Document], graph: &SnapshotGraph, nodes: Vec<Node>) 
                     return Err("ast-analysis-input-output-binding");
                 }
                 let expected_schema=if aggregate {"wls.read-aggregate-result.v1"} else if spatial {"wls.read-spatial-result.v1"} else {"wls.read-temporal-result.v1"};
-                if args.output["schema"]!=expected_schema || args.output["coverage"]!=args.coverage
+                let chronological=!aggregate && !spatial && args.output["schema"]=="wls.read-chronological-result.v1";
+                if (!chronological && args.output["schema"]!=expected_schema) || args.output["coverage"]!=args.coverage
                     || args.output["record_refs"]!=serde_json::to_value(&args.record_refs).map_err(|_|"ast-analysis-output")?
                     || args.output["input_record_refs"]!=serde_json::to_value(&args.input_records).map_err(|_|"ast-analysis-output")? {
                     return Err("ast-analysis-output-contract");

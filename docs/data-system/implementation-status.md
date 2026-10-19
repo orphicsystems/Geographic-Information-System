@@ -120,3 +120,16 @@ result/artifact and reopened cache. No read creates an analytical occurrence or
 canonical admission. This does not qualify every temporal/spatial/model profile,
 genuine source dossier, frontend packet workflow or full D1 criterion. Current
 checks and remaining scope are in ../qualification/continuation/report.md.
+
+### Temporal and evaluation continuation
+
+The additive temporal CPU profile applies role-specific world-validity before
+features and preserves historical prerequisites when their role does not require
+world validity. Unknown/open boundaries and unrelated future roots remain distinct.
+A twenty-first core NCP operation computes bounded declared chronological paths;
+reads reopen it without execution and retain native packet/input identities.
+The offline grouped evaluator enforces the specified case/split/budget contracts
+and keeps unavailable human judgments and measurements explicit. No genuine
+120-question dataset, model quality, physical route, full frontend or release
+acceptance is established. See temporal-profile.md, retrieval-evaluation.md and the
+current continuation report for exact scope and verification.

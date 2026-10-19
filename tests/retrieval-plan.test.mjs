@@ -68,3 +68,10 @@ test('native packet stage is terminal, bounded and cannot silently truncate mand
  const many=Array.from({length:21},(_,i)=>({record:ref('record:'+i),text:'fixture',embedding:null})),plan=[node('seed','ResolveEntity',{record_ids:many.map(d=>d.record.id)}),node('packet','AssemblePacket',{},['seed'])];
  const p=input(plan);p.documents=many;p.snapshot_digest=digest({documents:many,relations,plan});p.relations=[];p.snapshot_digest=digest({documents:many,relations:[],plan});await assert.rejects(kernelBinding().execute(p),/REFUSED/);
 });
+test('native chronological reads preserve partial coverage and exact retained event membership',async()=>{
+ const output={schema:'wls.read-chronological-result.v1',coverage:'partial',input_record_refs:[ref('a'),ref('b')],record_refs:[ref('a')],paths:[],unknown_refs:[ref('b')],omission_reasons:[]};
+ const proof={input_records:output.input_record_refs,record_refs:output.record_refs,coverage:'partial',occurrence_refs:[ref('occurrence:chronological')],result_refs:['result:chronological'],output_digest:digest(output),output};
+ const plan=[node('seed','ResolveEntity',{record_ids:['a','b']}),node('paths','TemporalJoin',proof,['seed'])];
+ const result=await kernelBinding().execute(input(plan));assert.equal(result.plan.status,'partial');assert.equal(result.plan.stages[1].analysis.output.schema,'wls.read-chronological-result.v1');assert.deepEqual(result.generation_candidates.map(r=>r.id),['a']);
+ for(const change of [n=>n.arguments.output.coverage='complete',n=>n.arguments.input_records.pop(),n=>n.kind='Aggregate']){const p=structuredClone(plan);change(p[1]);await assert.rejects(kernelBinding().execute(input(p)),/REFUSED/);}
+});

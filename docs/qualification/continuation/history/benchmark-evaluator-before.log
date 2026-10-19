@@ -1,0 +1,414 @@
+FFFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+_ test_grouped_evaluator_keeps_denominators_unknown_reviews_and_missing_baselines_explicit _
+
+    def test_grouped_evaluator_keeps_denominators_unknown_reviews_and_missing_baselines_explicit():
+>       dataset,results=fixture();report=evaluate(dataset,results);m=report['baselines']['B0']['development']
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:b832dc16184abd26a7dc632725b7be7dfb12e2ce01e1b46baade4c2957f3c7bf', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_forbidden_future_and_model_exposure_are_scored_as_failures_not_hidden_by_relevance _
+
+    def test_forbidden_future_and_model_exposure_are_scored_as_failures_not_hidden_by_relevance():
+        dataset,results=fixture();run=results['runs'][0];future=dataset['cases'][0]['record_pool'][1]['ref'];run['model_exposed']=[future];run['delivered'].append(future)
+>       report=evaluate(dataset,results);assert report['fixture_safety']=={'forbidden_exposures':1,'future_exposures':1,'forbidden_model_exposures':1,'pass':False}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:b832dc16184abd26a7dc632725b7be7dfb12e2ce01e1b46baade4c2957f3c7bf', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>0] _
+
+change = <function <lambda> at 0x7f8205256480>
+
+    @pytest.mark.parametrize('change',[
+        lambda d,r:d['cases'].pop(),
+        lambda d,r:d['cases'][40]['group_refs'].update(entity=d['cases'][0]['group_refs']['entity']),
+        lambda d,r:d['cases'][0].update(category='unknown-category'),
+        lambda d,r:d['cases'][0]['allowed_refs'].append(d['cases'][0]['record_pool'][1]['ref']),
+        lambda d,r:r['runs'][0].update(input_manifest_digest=digest('other-inputs')),
+        lambda d,r:r['runs'][0].update(budget_profile_ref='fixture:wider-budget'),
+        lambda d,r:r['runs'][0].update(latency_ms=True),
+        lambda d,r:r['runs'][0]['candidates'].append(r['runs'][0]['candidates'][0]),
+        lambda d,r:r['runs'].pop(),
+        lambda d,r:r['runs'][0].update(operation_status='partial',answer_disposition='complete'),
+    ])
+    def test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion(change):
+        dataset,results=fixture();change(dataset,results);refresh(dataset,results)
+>       with pytest.raises(ValueError):evaluate(dataset,results)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:498cbdcb7af0cdda988baaa3b15e50c2477d8b2e0349158fe42cda83d6ed32ca', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>1] _
+
+change = <function <lambda> at 0x7f8205256520>
+
+    @pytest.mark.parametrize('change',[
+        lambda d,r:d['cases'].pop(),
+        lambda d,r:d['cases'][40]['group_refs'].update(entity=d['cases'][0]['group_refs']['entity']),
+        lambda d,r:d['cases'][0].update(category='unknown-category'),
+        lambda d,r:d['cases'][0]['allowed_refs'].append(d['cases'][0]['record_pool'][1]['ref']),
+        lambda d,r:r['runs'][0].update(input_manifest_digest=digest('other-inputs')),
+        lambda d,r:r['runs'][0].update(budget_profile_ref='fixture:wider-budget'),
+        lambda d,r:r['runs'][0].update(latency_ms=True),
+        lambda d,r:r['runs'][0]['candidates'].append(r['runs'][0]['candidates'][0]),
+        lambda d,r:r['runs'].pop(),
+        lambda d,r:r['runs'][0].update(operation_status='partial',answer_disposition='complete'),
+    ])
+    def test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion(change):
+        dataset,results=fixture();change(dataset,results);refresh(dataset,results)
+>       with pytest.raises(ValueError):evaluate(dataset,results)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:58967b88cd0d0572c0f2085f162a1a2ac1f6ed617f673a4bfd9c39da28799905', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>2] _
+
+change = <function <lambda> at 0x7f82052565c0>
+
+    @pytest.mark.parametrize('change',[
+        lambda d,r:d['cases'].pop(),
+        lambda d,r:d['cases'][40]['group_refs'].update(entity=d['cases'][0]['group_refs']['entity']),
+        lambda d,r:d['cases'][0].update(category='unknown-category'),
+        lambda d,r:d['cases'][0]['allowed_refs'].append(d['cases'][0]['record_pool'][1]['ref']),
+        lambda d,r:r['runs'][0].update(input_manifest_digest=digest('other-inputs')),
+        lambda d,r:r['runs'][0].update(budget_profile_ref='fixture:wider-budget'),
+        lambda d,r:r['runs'][0].update(latency_ms=True),
+        lambda d,r:r['runs'][0]['candidates'].append(r['runs'][0]['candidates'][0]),
+        lambda d,r:r['runs'].pop(),
+        lambda d,r:r['runs'][0].update(operation_status='partial',answer_disposition='complete'),
+    ])
+    def test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion(change):
+        dataset,results=fixture();change(dataset,results);refresh(dataset,results)
+>       with pytest.raises(ValueError):evaluate(dataset,results)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:1d26760f3a222339b9529256c809190d50bb242a6c785c065fec300e4670a07f', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>3] _
+
+change = <function <lambda> at 0x7f8205256660>
+
+    @pytest.mark.parametrize('change',[
+        lambda d,r:d['cases'].pop(),
+        lambda d,r:d['cases'][40]['group_refs'].update(entity=d['cases'][0]['group_refs']['entity']),
+        lambda d,r:d['cases'][0].update(category='unknown-category'),
+        lambda d,r:d['cases'][0]['allowed_refs'].append(d['cases'][0]['record_pool'][1]['ref']),
+        lambda d,r:r['runs'][0].update(input_manifest_digest=digest('other-inputs')),
+        lambda d,r:r['runs'][0].update(budget_profile_ref='fixture:wider-budget'),
+        lambda d,r:r['runs'][0].update(latency_ms=True),
+        lambda d,r:r['runs'][0]['candidates'].append(r['runs'][0]['candidates'][0]),
+        lambda d,r:r['runs'].pop(),
+        lambda d,r:r['runs'][0].update(operation_status='partial',answer_disposition='complete'),
+    ])
+    def test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion(change):
+        dataset,results=fixture();change(dataset,results);refresh(dataset,results)
+>       with pytest.raises(ValueError):evaluate(dataset,results)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}, {'id': 'future:development:0', ...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:e64eb36875664920d6e339194b7486e952b136e2ee466bb393c13aaefc600618', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>4] _
+
+change = <function <lambda> at 0x7f8205256700>
+
+    @pytest.mark.parametrize('change',[
+        lambda d,r:d['cases'].pop(),
+        lambda d,r:d['cases'][40]['group_refs'].update(entity=d['cases'][0]['group_refs']['entity']),
+        lambda d,r:d['cases'][0].update(category='unknown-category'),
+        lambda d,r:d['cases'][0]['allowed_refs'].append(d['cases'][0]['record_pool'][1]['ref']),
+        lambda d,r:r['runs'][0].update(input_manifest_digest=digest('other-inputs')),
+        lambda d,r:r['runs'][0].update(budget_profile_ref='fixture:wider-budget'),
+        lambda d,r:r['runs'][0].update(latency_ms=True),
+        lambda d,r:r['runs'][0]['candidates'].append(r['runs'][0]['candidates'][0]),
+        lambda d,r:r['runs'].pop(),
+        lambda d,r:r['runs'][0].update(operation_status='partial',answer_disposition='complete'),
+    ])
+    def test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion(change):
+        dataset,results=fixture();change(dataset,results);refresh(dataset,results)
+>       with pytest.raises(ValueError):evaluate(dataset,results)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:b832dc16184abd26a7dc632725b7be7dfb12e2ce01e1b46baade4c2957f3c7bf', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>5] _
+
+change = <function <lambda> at 0x7f82052567a0>
+
+    @pytest.mark.parametrize('change',[
+        lambda d,r:d['cases'].pop(),
+        lambda d,r:d['cases'][40]['group_refs'].update(entity=d['cases'][0]['group_refs']['entity']),
+        lambda d,r:d['cases'][0].update(category='unknown-category'),
+        lambda d,r:d['cases'][0]['allowed_refs'].append(d['cases'][0]['record_pool'][1]['ref']),
+        lambda d,r:r['runs'][0].update(input_manifest_digest=digest('other-inputs')),
+        lambda d,r:r['runs'][0].update(budget_profile_ref='fixture:wider-budget'),
+        lambda d,r:r['runs'][0].update(latency_ms=True),
+        lambda d,r:r['runs'][0]['candidates'].append(r['runs'][0]['candidates'][0]),
+        lambda d,r:r['runs'].pop(),
+        lambda d,r:r['runs'][0].update(operation_status='partial',answer_disposition='complete'),
+    ])
+    def test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion(change):
+        dataset,results=fixture();change(dataset,results);refresh(dataset,results)
+>       with pytest.raises(ValueError):evaluate(dataset,results)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:b832dc16184abd26a7dc632725b7be7dfb12e2ce01e1b46baade4c2957f3c7bf', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>6] _
+
+change = <function <lambda> at 0x7f8205256840>
+
+    @pytest.mark.parametrize('change',[
+        lambda d,r:d['cases'].pop(),
+        lambda d,r:d['cases'][40]['group_refs'].update(entity=d['cases'][0]['group_refs']['entity']),
+        lambda d,r:d['cases'][0].update(category='unknown-category'),
+        lambda d,r:d['cases'][0]['allowed_refs'].append(d['cases'][0]['record_pool'][1]['ref']),
+        lambda d,r:r['runs'][0].update(input_manifest_digest=digest('other-inputs')),
+        lambda d,r:r['runs'][0].update(budget_profile_ref='fixture:wider-budget'),
+        lambda d,r:r['runs'][0].update(latency_ms=True),
+        lambda d,r:r['runs'][0]['candidates'].append(r['runs'][0]['candidates'][0]),
+        lambda d,r:r['runs'].pop(),
+        lambda d,r:r['runs'][0].update(operation_status='partial',answer_disposition='complete'),
+    ])
+    def test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion(change):
+        dataset,results=fixture();change(dataset,results);refresh(dataset,results)
+>       with pytest.raises(ValueError):evaluate(dataset,results)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:b832dc16184abd26a7dc632725b7be7dfb12e2ce01e1b46baade4c2957f3c7bf', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>7] _
+
+change = <function <lambda> at 0x7f82052568e0>
+
+    @pytest.mark.parametrize('change',[
+        lambda d,r:d['cases'].pop(),
+        lambda d,r:d['cases'][40]['group_refs'].update(entity=d['cases'][0]['group_refs']['entity']),
+        lambda d,r:d['cases'][0].update(category='unknown-category'),
+        lambda d,r:d['cases'][0]['allowed_refs'].append(d['cases'][0]['record_pool'][1]['ref']),
+        lambda d,r:r['runs'][0].update(input_manifest_digest=digest('other-inputs')),
+        lambda d,r:r['runs'][0].update(budget_profile_ref='fixture:wider-budget'),
+        lambda d,r:r['runs'][0].update(latency_ms=True),
+        lambda d,r:r['runs'][0]['candidates'].append(r['runs'][0]['candidates'][0]),
+        lambda d,r:r['runs'].pop(),
+        lambda d,r:r['runs'][0].update(operation_status='partial',answer_disposition='complete'),
+    ])
+    def test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion(change):
+        dataset,results=fixture();change(dataset,results);refresh(dataset,results)
+>       with pytest.raises(ValueError):evaluate(dataset,results)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:7c590e73399bf985176d0d244104d7e4d5bc5f9f67fdcdca51e85aba7e7c49ea', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>8] _
+
+change = <function <lambda> at 0x7f8205256980>
+
+    @pytest.mark.parametrize('change',[
+        lambda d,r:d['cases'].pop(),
+        lambda d,r:d['cases'][40]['group_refs'].update(entity=d['cases'][0]['group_refs']['entity']),
+        lambda d,r:d['cases'][0].update(category='unknown-category'),
+        lambda d,r:d['cases'][0]['allowed_refs'].append(d['cases'][0]['record_pool'][1]['ref']),
+        lambda d,r:r['runs'][0].update(input_manifest_digest=digest('other-inputs')),
+        lambda d,r:r['runs'][0].update(budget_profile_ref='fixture:wider-budget'),
+        lambda d,r:r['runs'][0].update(latency_ms=True),
+        lambda d,r:r['runs'][0]['candidates'].append(r['runs'][0]['candidates'][0]),
+        lambda d,r:r['runs'].pop(),
+        lambda d,r:r['runs'][0].update(operation_status='partial',answer_disposition='complete'),
+    ])
+    def test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion(change):
+        dataset,results=fixture();change(dataset,results);refresh(dataset,results)
+>       with pytest.raises(ValueError):evaluate(dataset,results)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:b832dc16184abd26a7dc632725b7be7dfb12e2ce01e1b46baade4c2957f3c7bf', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>9] _
+
+change = <function <lambda> at 0x7f8205256a20>
+
+    @pytest.mark.parametrize('change',[
+        lambda d,r:d['cases'].pop(),
+        lambda d,r:d['cases'][40]['group_refs'].update(entity=d['cases'][0]['group_refs']['entity']),
+        lambda d,r:d['cases'][0].update(category='unknown-category'),
+        lambda d,r:d['cases'][0]['allowed_refs'].append(d['cases'][0]['record_pool'][1]['ref']),
+        lambda d,r:r['runs'][0].update(input_manifest_digest=digest('other-inputs')),
+        lambda d,r:r['runs'][0].update(budget_profile_ref='fixture:wider-budget'),
+        lambda d,r:r['runs'][0].update(latency_ms=True),
+        lambda d,r:r['runs'][0]['candidates'].append(r['runs'][0]['candidates'][0]),
+        lambda d,r:r['runs'].pop(),
+        lambda d,r:r['runs'][0].update(operation_status='partial',answer_disposition='complete'),
+    ])
+    def test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion(change):
+        dataset,results=fixture();change(dataset,results);refresh(dataset,results)
+>       with pytest.raises(ValueError):evaluate(dataset,results)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:b832dc16184abd26a7dc632725b7be7dfb12e2ce01e1b46baade4c2957f3c7bf', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_ test_grouped_intervals_do_not_claim_independent_cases_from_one_shared_source _
+
+    def test_grouped_intervals_do_not_claim_independent_cases_from_one_shared_source():
+        dataset,results=fixture()
+        for case in dataset['cases']:case['group_refs']['source-family']='source-family:'+case['split']
+>       refresh(dataset,results);m=evaluate(dataset,results)['baselines']['B0']['held-out']
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:7baa4770d638c1640f496e64ca75e3c728543365ab24816536d6c84c83fa1c83', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+_____ test_measured_percentiles_and_decimal_cost_keep_actual_sample_counts _____
+
+    def test_measured_percentiles_and_decimal_cost_keep_actual_sample_counts():
+        dataset,results=fixture()
+        for run in results['runs']:
+            run['latency_ms']=int(run['case_id'].split(':')[-1]);run['peak_memory_bytes']=1024;run['cost_decimal']='0.01'
+            run['checks']['answer_correctness']='pass'
+>       m=evaluate(dataset,results)['baselines']['B2']['held-out']
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval_evaluation.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dataset = {'cases': [{'allowed_refs': [{'id': 'record:development:0', 'revision': 'revision:1'}], 'budget_profile_ref': 'fixture...it': 'fixture:cost-unit', 'frozen_configuration_ref': 'fixture:frozen-config', 'provenance': 'synthetic-contract', ...}
+results = {'dataset_digest': 'sha256:b832dc16184abd26a7dc632725b7be7dfb12e2ce01e1b46baade4c2957f3c7bf', 'frozen_configuration_re...[{'id': 'record:development:2', 'revision': 'revision:1'}], ...}, ...], 'schema': 'wls.retrieval-benchmark-results.v1'}
+
+    def evaluate(dataset,results):
+>       from wls.retrieval_evaluation import evaluate as score
+E       ModuleNotFoundError: No module named 'wls.retrieval_evaluation'
+
+tests/test_retrieval_evaluation.py:22: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_retrieval_evaluation.py::test_grouped_evaluator_keeps_denominators_unknown_reviews_and_missing_baselines_explicit
+FAILED tests/test_retrieval_evaluation.py::test_forbidden_future_and_model_exposure_are_scored_as_failures_not_hidden_by_relevance
+FAILED tests/test_retrieval_evaluation.py::test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>0]
+FAILED tests/test_retrieval_evaluation.py::test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>1]
+FAILED tests/test_retrieval_evaluation.py::test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>2]
+FAILED tests/test_retrieval_evaluation.py::test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>3]
+FAILED tests/test_retrieval_evaluation.py::test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>4]
+FAILED tests/test_retrieval_evaluation.py::test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>5]
+FAILED tests/test_retrieval_evaluation.py::test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>6]
+FAILED tests/test_retrieval_evaluation.py::test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>7]
+FAILED tests/test_retrieval_evaluation.py::test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>8]
+FAILED tests/test_retrieval_evaluation.py::test_grouped_evaluation_refuses_leakage_drift_partial_families_and_coercion[<lambda>9]
+FAILED tests/test_retrieval_evaluation.py::test_grouped_intervals_do_not_claim_independent_cases_from_one_shared_source
+FAILED tests/test_retrieval_evaluation.py::test_measured_percentiles_and_decimal_cost_keep_actual_sample_counts
+14 failed in 0.26s
+

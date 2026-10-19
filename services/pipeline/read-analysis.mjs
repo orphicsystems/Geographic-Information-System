@@ -12,7 +12,7 @@ import {parseTime} from '../query-api/query.mjs';
 import {sha} from '../../adapters/persistent-ledger.mjs';
 const basisSchema=z.fromJSONSchema(JSON.parse(readFileSync(new URL('../../contracts/json-schema/wls.quantity-basis.v2.json',import.meta.url),'utf8')));
 const fields=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===[...keys].sort().join(',');
-export const analysisOperations={Aggregate:'wls.read.aggregate.v1',TemporalJoin:'wls.read.temporal-join.v1'};
+export const analysisOperations={Aggregate:'wls.read.aggregate.v1',TemporalJoin:'wls.read.temporal-join.v1',Chronological:'wls.read.chronological-paths.v1'};
 export async function resolveReadAnalysisInput(ledger,{inputRef,product,cutoff}){
  if(!['materials','corridor','procurement'].includes(product)||parseTime(cutoff)>Date.now())throw Error('READ_ANALYSIS_SCOPE');
  const closure=await recordClosure(ledger,[inputRef],cutoff),root=closure.records.get(inputRef);
@@ -41,6 +41,13 @@ export async function resolveReadAnalysisInput(ledger,{inputRef,product,cutoff})
  }
  const records=b.observations.map(id=>{
   const item=closure.records.get(id),o=item&&parseStrict(item.bytes.toString('utf8'));
+  if(request.operation===analysisOperations.Chronological){
+   if(b.basis!==null||item?.row.predicate!=='wls:scientific-artifact'||!fields(o,['schema','record_ref','source_ref','target_ref','departure','arrival','event_status'])||o.schema!=='wls.read-analysis-event.v1')throw Error('READ_ANALYSIS_EVENT');
+   const domain=closure.records.get(o.record_ref),source=closure.records.get(o.source_ref),target=closure.records.get(o.target_ref),inputs=item.row.data.candidate.assertion.metadata.inputRefs??[];
+   if([domain,source,target].some(r=>r?.row.predicate!=='wls:retrieval-node')||[o.record_ref,o.source_ref,o.target_ref].some(ref=>!inputs.includes(ref)))throw Error('READ_ANALYSIS_EVENT_DOMAIN_BINDING');
+   const reference=(ref,r)=>({id:ref,revision:r.row.data.candidate.provenance.artifactDigest});
+   return {record:reference(o.record_ref,domain),source:reference(o.source_ref,source),target:reference(o.target_ref,target),departure:o.departure,arrival:o.arrival,event_status:o.event_status};
+  }
   if(item?.row.predicate!=='wls:scientific-artifact'||!fields(o,['schema','record_ref','quantity','interval'])||o.schema!=='wls.read-analysis-observation.v1')throw Error('READ_ANALYSIS_OBSERVATION');
   const domain=closure.records.get(o.record_ref),m=item.row.data.candidate.assertion.metadata;
   if(domain?.row.predicate!=='wls:retrieval-node'||!m.inputRefs?.includes(o.record_ref))throw Error('READ_ANALYSIS_DOMAIN_BINDING');
@@ -55,7 +62,7 @@ export async function resolveReadAnalysisInput(ledger,{inputRef,product,cutoff})
   if(value.transformationEvidence.some(ref=>!basis.row.data.candidate.assertion.metadata.inputRefs?.includes(ref)||!closure.records.has(ref)))throw Error('READ_ANALYSIS_BASIS_EVIDENCE');
  }
  if(request.operation===analysisOperations.Aggregate&&request.parameters?.method==='sum'&&request.parameters.basis_ref!==b.basis)throw Error('READ_ANALYSIS_BASIS_REQUIRED');
- const payload={schema:'wls.read-analysis-input.v1',records,parameters:request.parameters,coverage:request.coverage};
+ const payload={schema:request.operation===analysisOperations.Chronological?'wls.read-chronological-input.v1':'wls.read-analysis-input.v1',records,parameters:request.parameters,coverage:request.coverage};
  return {payload,request,bindingRefs,guard};
 }
 export async function prepareReadAnalysis(ledger,{inputRef,product,cutoff,authority,conditions,signal}){

@@ -5,7 +5,7 @@ from threading import Lock
 _schema_lock=Lock()
 _registered_schemas=set()
 
-OPERATIONS=('wls.read.aggregate.v1','wls.read.temporal-join.v1','wls.imagery.absolute-difference.v1','wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1',
+OPERATIONS=('wls.read.aggregate.v1','wls.read.temporal-join.v1','wls.read.chronological-paths.v1','wls.imagery.absolute-difference.v1','wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1',
             'wls.temporal-features.v1','bench.evaluate.v1','bench.verify-replay.v1','cbsr.affine-exact.v1',
             'wls.geo.inspect-source.v1','wls.geo.read-features.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1','wls.geo.read-raster-window.v1','wls.spectral-reference.v1','wls.framemapper.inspect-state.v1','wls.framemapper.inspect-industrial.v1','wls.framemapper.inspect-scenes.v1')
 

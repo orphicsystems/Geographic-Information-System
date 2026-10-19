@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wls.retrieval-validity.v1",
+  "type": "object",
+  "properties": {
+    "schema": {"const": "wls.retrieval-validity.v1"},
+    "start": {"type": ["string", "null"], "maxLength": 32},
+    "end": {"type": ["string", "null"], "maxLength": 32},
+    "end_kind": {"enum": ["declared", "declared-open", "unknown"]}
+  },
+  "required": ["schema", "start", "end", "end_kind"],
+  "additionalProperties": false,
+  "oneOf": [
+    {"type": "object", "required": ["end_kind", "end"], "properties": {"end_kind": {"const": "declared"}, "end": {"type": "string"}}},
+    {"type": "object", "required": ["end_kind", "end"], "properties": {"end_kind": {"enum": ["declared-open", "unknown"]}, "end": {"type": "null"}}}
+  ]
+}

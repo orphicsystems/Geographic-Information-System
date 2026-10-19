@@ -1,6 +1,7 @@
 /** Resolve a bounded read AST. Arguments are immutable Ledger documents, not code. */
 import {resolveSemantic} from './retrieval-semantic.mjs';
 import {digest} from '../../contracts/codec.ts';
+import {TEMPORAL_PROFILE} from './retrieval-validity.mjs';
 export const READ_OPERATORS=['ResolveEntity','Filter','Lexical','Expand','Fuse','SelectEvidence','Aggregate','TemporalJoin','SpatialFilter','Semantic','AssemblePacket'];
 const fields=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===[...keys].sort().join(',');
 const text=(s,max=256)=>typeof s==='string'&&s.length>0&&Buffer.byteLength(s)<=max&&!s.includes('\0');
@@ -38,7 +39,9 @@ export function compilePlan(request,frozen,ontology){
   }else if(node.kind==='SpatialFilter'){
    if(!['wls:retrieval-retained-science-ast.v1','wls:retrieval-packet-ast.v1'].includes(request.intent.ast_profile_ref)||node.input_refs.length!==1||!fields(p,['assessments'])||!retained.analysis||retained.analysis.output.assessments.some(a=>!request.analytical_operation_refs.includes(a.operation)))throw Error('ast-retained-spatial-binding');
   }else if(['Aggregate','TemporalJoin'].includes(node.kind)){
-   const operation=node.kind==='Aggregate'?'wls.read.aggregate.v1':'wls.read.temporal-join.v1';
+   const chronological=node.kind==='TemporalJoin'&&retained.analysis?.output.schema==='wls.read-chronological-result.v1';
+   if(chronological&&request.contract_profile_ref!==TEMPORAL_PROFILE)throw Error('ast-chronological-profile');
+   const operation=node.kind==='Aggregate'?'wls.read.aggregate.v1':chronological?'wls.read.chronological-paths.v1':'wls.read.temporal-join.v1';
    if(!['wls:retrieval-retained-science-ast.v1','wls:retrieval-packet-ast.v1'].includes(request.intent.ast_profile_ref)||node.input_refs.length!==1||!fields(p,['occurrence_ref'])||!retained.inputRefs.includes(p.occurrence_ref)||!request.analytical_operation_refs.includes(operation)||!retained.analysis)throw Error('ast-retained-analysis-binding');
    if(node.kind==='Aggregate'){const parent=nodes.find(n=>n.node_id===node.input_refs[0]);if(!parent||!['ResolveEntity','Filter'].includes(parent.kind)||parent.input_refs.length)throw Error('ast-aggregate-complete-explicit-scope-required');}
   }else if(node.kind==='AssemblePacket'){
@@ -51,7 +54,7 @@ export function compilePlan(request,frozen,ontology){
   nodes.push({node_id:node.node_id,input_refs:node.input_refs,kind:node.kind,arguments:resolved??retained.analysis??p});
  }
  if(request.output_kind==='evidence_packet'&&nodes.at(-1)?.kind!=='AssemblePacket')throw Error('ast-packet-required');
- const operations=nodes.flatMap(n=>n.kind==='SpatialFilter'?n.arguments.output.assessments.map(a=>a.operation):n.kind==='Aggregate'?['wls.read.aggregate.v1']:n.kind==='TemporalJoin'?['wls.read.temporal-join.v1']:[]);
+ const operations=nodes.flatMap(n=>n.kind==='SpatialFilter'?n.arguments.output.assessments.map(a=>a.operation):n.kind==='Aggregate'?['wls.read.aggregate.v1']:n.kind==='TemporalJoin'?[n.arguments.output.schema==='wls.read-chronological-result.v1'?'wls.read.chronological-paths.v1':'wls.read.temporal-join.v1']:[]);
  if(new Set(nodes.flatMap(n=>(n.arguments.occurrence_refs??[]).map(r=>r.id))).size>16)throw Error('ast-occurrence-budget');
  if(request.model_profile_ref&&!nodes.some(n=>n.kind==='Semantic'))throw Error('ast-unconsumed-model-profile');
  if(request.analytical_operation_refs.some(r=>!operations.includes(r)))throw Error('ast-unconsumed-operation-scope');

@@ -147,3 +147,25 @@ feature counts above are checkpoint history. Keep every T/F/M criterion open at
 its documented status, the same canonical/execution substrate, current and historical
 rights/purpose gates, no implicit model download and thermal refusal. Independent
 engineering remains; the recurring task should continue.
+
+## Latest temporal and evaluation continuation
+
+Read docs/qualification/continuation/report.md, temporal-profile.md and
+retrieval-evaluation.md (the latter two under docs/data-system). A new explicit
+temporal contract supports role-qualified world validity, current-retained with
+an explicit cutoff and future-append-stable root selection. Chronological paths
+are a separate fixed owner-prepared NCP operation, not interval overlap, physical
+causality or a route recommendation. Reads retain its original occurrence/result
+and input closure without execution. The strict offline grouped evaluator is
+engineering tooling only; no genuine 120-question adjudicated benchmark is supplied.
+All eleven AST tags remain bounded profiles rather than full D1 acceptance.
+
+Continue independently buildable model/index/temporal/spatial and source-adapter
+engineering, genuine dossier/geometry/adjudication workflows, native/browser
+graph/charts/imagery/packet/typed-query/plugin/narrative/accessibility work and the
+full production authentication/storage/recovery/CI/portable/hardware/release matrix.
+Keep the complete original T/F/M/D1 scope and all concrete source/model/label/
+adjudication/hardware inputs visible. Source and model input blocks apply only to
+their own acceptance. Preserve current/historical rights and purpose, immutable
+native identities, exact-scan publication fences, no implicit downloads and thermal
+refusal. Do not call synthetic evaluator labels the required real benchmark.

@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:46eda225898602c7638544c843ebb6a5795980f675a9412efb8c145056bd4d46",
+  "revision": "sha256:c849ae00dc762b6f237bacec86efde70edb448a62ef739d19f899c238e0c2d36",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -920,6 +920,10 @@
       "sha256": "115d7bd73cf02ed7711c3b052eee96060b30937ecb63e30e4e3c2751de041791"
     },
     {
+      "path": "contracts/json-schema/wls.read-chronological-input.v1.json",
+      "sha256": "9d86ba396dcb6c7eb782f1226c886fc8df35d0e0f92ec8ec3aba385a45b468f8"
+    },
+    {
       "path": "contracts/json-schema/wls.retrieval-native-packet-member.v1.json",
       "sha256": "9671b715587c8e283441a0f82fff8e167476d2600aaec63865778cad0f40cc5b"
     },
@@ -930,6 +934,10 @@
     {
       "path": "contracts/json-schema/wls.retrieval-packet-sidecar.v1.json",
       "sha256": "e878575f6e603a4b6c084ebf1d24b917309d13edcd2bc548463a4050f6c9487a"
+    },
+    {
+      "path": "contracts/json-schema/wls.retrieval-validity.v1.json",
+      "sha256": "0e00219f3f29808b4dd305c7cae40edf86e3f5a7617a2f6324887cb4f4d0f3ce"
     },
     {
       "path": "contracts/json-schema/wls.scientific-request.v1.json",
@@ -965,7 +973,7 @@
     },
     {
       "path": "contracts/retrieval/conformance.json",
-      "sha256": "3b9d3bb71ffc842f223a837e2f25d0e960e30a873d4731595f0dddcc4f2099fe"
+      "sha256": "1daae2dc604762d4aa3fe2591e448f235040dd34889d4fdefe17815ff7065ae4"
     },
     {
       "path": "contracts/retrieval/manifests.ts",
@@ -1197,7 +1205,7 @@
     },
     {
       "path": "python/wls/instrument_worker.py",
-      "sha256": "4f9855d26f844da418e99e794cbb112c9bd9174efeb252158951cb012db30299"
+      "sha256": "f269baea191cb85739295ec2492e6cc42e3059e3884b2900ae60a10762526b0c"
     },
     {
       "path": "python/wls/intake.py",
@@ -1217,7 +1225,7 @@
     },
     {
       "path": "python/wls/ncp.py",
-      "sha256": "dff32f1160d3ff72688ae3989e7e74287de00bee1b0e162080ecf42582f3f98b"
+      "sha256": "289d3324fe104f3c8e706afd9eb4d53b50759b6761f84c4d22638fd826d00b50"
     },
     {
       "path": "python/wls/numeric.py",
@@ -1225,7 +1233,7 @@
     },
     {
       "path": "python/wls/pipeline_worker.py",
-      "sha256": "56c4f1b66dfbac26b6676001c65c54fcb0b1a28fa92df9ffc843ba673ebb760c"
+      "sha256": "e27675845f4a2610827e508f044e145ffc77ed6049e22d5457fef43cda91caf3"
     },
     {
       "path": "python/wls/private_package.py",
@@ -1237,7 +1245,7 @@
     },
     {
       "path": "python/wls/read_analysis.py",
-      "sha256": "c5040452ac27fcd254d77ae3a7df82c43a5259e1d260da2ac3579f6be7def9a3"
+      "sha256": "4548c09579f68a2ca5587f6a0aebfcd08e087bc8a650b051cd8f25bb90de04bb"
     },
     {
       "path": "python/wls/retrieval.py",
@@ -1246,6 +1254,10 @@
     {
       "path": "python/wls/retrieval_contract.py",
       "sha256": "bc704424a251b3691c75f11c615a333a854d16986d72c248d61c477b6e70bef2"
+    },
+    {
+      "path": "python/wls/retrieval_evaluation.py",
+      "sha256": "3516320b72e1e31216c536a65f8163f589748d8cb4f5a6399860494f7ebc822b"
     },
     {
       "path": "python/wls/rights.py",
@@ -1357,7 +1369,7 @@
     },
     {
       "path": "services/pipeline/read-analysis.mjs",
-      "sha256": "e03eca1c8daa2f1322fa14aec5a4415bf44989fcf69fd25fdfb4e3b7b7aa70e8"
+      "sha256": "bf7e2020bab0828a4563b0a2ccfa0717f02220daa0004c7e592ba9437a9ae8b3"
     },
     {
       "path": "services/pipeline/runtime.mjs",
@@ -1405,11 +1417,11 @@
     },
     {
       "path": "services/query-api/recorded.mjs",
-      "sha256": "d03f2c2ff671d5ded310d5fcdadd22bd2d5ed1012526003f1722efa121f5b719"
+      "sha256": "faa2c1afca633e0e0581ff2f3a0b0c86d5ea28fec83de0296049b3a1d000681e"
     },
     {
       "path": "services/query-api/retrieval-analysis.mjs",
-      "sha256": "be3507de9209986ebc10f8016e7e0ac7474af888418355cbf6026af2c05adf9a"
+      "sha256": "7f0f387f5cd36d992d92d5e060e2e2f12307b1cbde1e8a2b9136af01f62c0bca"
     },
     {
       "path": "services/query-api/retrieval-cache.mjs",
@@ -1433,15 +1445,19 @@
     },
     {
       "path": "services/query-api/retrieval-plan.mjs",
-      "sha256": "e76686addbcf7f0300ab76c5717e13b8e5e8914784bc6758a4ff1147511ee3e5"
+      "sha256": "6b076df4c61ce7e1b0ac9889fa69e4bd356baf2db6fd3e08acdd8d1f3584d478"
     },
     {
       "path": "services/query-api/retrieval-semantic.mjs",
       "sha256": "af2b55d152dd0cd206d04483e01b4170fefc88ba530619fbf4772a69dd7f34d6"
     },
     {
+      "path": "services/query-api/retrieval-validity.mjs",
+      "sha256": "dbc58fc53a45ec9201a54ec88a05779ea6ca0763e14c11f86fecebde0af2875e"
+    },
+    {
       "path": "services/query-api/retrieval.mjs",
-      "sha256": "91f10052deec7a775d0f67dd29f9ad962ae88eded8b99477bd95b9773ada2f49"
+      "sha256": "fef8b0cb6e2aa95e23cdd4ef89c2c93b951434da3ef72e36696e59acaed883ba"
     },
     {
       "path": "services/query-api/server.mjs",
@@ -1461,7 +1477,7 @@
     },
     {
       "path": "services/retrieval-engine/src/plan.rs",
-      "sha256": "f1b65e02006814046d75dab2f1a34a8552af602f92382b518a5659c271fc4959"
+      "sha256": "167f4889b2bcf6eca209a50a759aaceca8d4baefac9a764768e9e497e6481e5e"
     },
     {
       "path": "services/retrieval-engine/src/ranking.rs",
@@ -1577,7 +1593,7 @@
     },
     {
       "path": "tests/read-analysis-retention.test.mjs",
-      "sha256": "1013eb60c9c2c4be3e6765836fdc00b27ec9556cc5869520dc94a01ab149b0da"
+      "sha256": "e268d076372e04be2c3f8f4fa1017b8dea67c8641122854670c12b6d25cd54e6"
     },
     {
       "path": "tests/read-surface.test.mjs",
@@ -1617,7 +1633,7 @@
     },
     {
       "path": "tests/retrieval-plan.test.mjs",
-      "sha256": "ffcc2bb1d79759849976ad50482a3d39222f947ca351bcdda1488dfb6973f1db"
+      "sha256": "a3e9a99cbbb2fb9e816c1c9dd4fa62de80b2341934acd776cb0f4766f25f19f4"
     },
     {
       "path": "tests/retrieval-scope.test.mjs",
@@ -1628,8 +1644,20 @@
       "sha256": "c88f4e071074e47781896dd20007dd9e4f07f37ebe2037777c55bcf64c9ae8cc"
     },
     {
+      "path": "tests/retrieval-temporal-scope.test.mjs",
+      "sha256": "9f6df36e7f4804898c900663eb79915e4ee3639d313138ab87e17a574e093805"
+    },
+    {
+      "path": "tests/retrieval-validity.test.mjs",
+      "sha256": "c8b79da88f3fa3cdf21a12392267149ee9b15e7f66b14e95671bf1a9e137ad82"
+    },
+    {
       "path": "tests/scientific-retained.test.mjs",
       "sha256": "b39fdf417c3fb5774749411f3a2536ea8bd3629300397f824056bd5349133110"
+    },
+    {
+      "path": "tests/test_chronological.py",
+      "sha256": "42eb224a2e25b4243126177a110f52b8efe8bf457408e8498bec6c697538d9a4"
     },
     {
       "path": "tests/test_contracts.py",
@@ -1702,6 +1730,10 @@
     {
       "path": "tests/test_retrieval_contract.py",
       "sha256": "01c16cccea2f798a9abad703a53da98dea7c46c4db373adc9f20eefe2727e420"
+    },
+    {
+      "path": "tests/test_retrieval_evaluation.py",
+      "sha256": "34e786c91ed546913c816e237afea5ebed4a365ef174db983707600c3b200d1f"
     },
     {
       "path": "tests/test_rights.py",
@@ -1793,7 +1825,7 @@
     },
     {
       "path": "tools/build_retrieval_vectors.py",
-      "sha256": "d75308952f14d7b4cc474131e0fd9442549d17039829642b48a4e71ec56558c8"
+      "sha256": "3fc1d668219813b7ff6926149ee2787d5ce8fb86dd247240b60b90e7fd510742"
     },
     {
       "path": "tools/build_source_registry.py",
@@ -1822,6 +1854,10 @@
     {
       "path": "tools/compose_evidence.mjs",
       "sha256": "05811b2db01324cb1af3aa74a64b2aa7e8b504bd0792f1af89e8b456c7fdb8fc"
+    },
+    {
+      "path": "tools/evaluate_retrieval.py",
+      "sha256": "2dc31878579dda67c79d1e4aaff6247f31d17a00c739be32014e9e4b00021597"
     },
     {
       "path": "tools/execute_scientific.mjs",
@@ -1889,7 +1925,7 @@
     },
     {
       "path": "tools/release_gate.py",
-      "sha256": "4fd32b44e9b36ef13515a300b87ab623284efbc756a7bf10a4537f564d68a61e"
+      "sha256": "7ae17419c8702f0b2ba2e2a6b4c77edad4c75dc57def65041ae77384cef43e5b"
     },
     {
       "path": "tools/run_recorded.mjs",
@@ -1897,7 +1933,7 @@
     },
     {
       "path": "tools/update_closeout_evidence.py",
-      "sha256": "fddb9b71d4391a7538faeeb28a4cfea265f8aa6ef5fe2181406ef6baa53916c5"
+      "sha256": "2b9f24cccb2c972e876d11fae968f40159b872ea49569bbed34f1c920384a239"
     },
     {
       "path": "tools/update_followup_evidence.py",

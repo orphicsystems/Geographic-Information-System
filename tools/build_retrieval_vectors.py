@@ -45,5 +45,8 @@ mutate('negative-budget-consumption',result,lambda v:v['budget_usage']['stages']
 mutate('small-year-utc-profile',request,lambda v:v['temporal_scope'].update(system_cutoff='0001-01-01T00:00:00Z'),True)
 mutate('execution-result-id-collision',result,lambda v:v.update(result_id=v['attempt_id']))
 mutate('cancelled-result-cannot-complete-coverage',complete,lambda v:v.update(operation_status='cancelled',answer_disposition='cancelled'))
+mutate('temporal-profile-valid-at',request,lambda v:v.update(contract_profile_ref='wls:retrieval-temporal-cpu.v1',data_mode='admitted',temporal_scope={'mode':'valid-at-system-as-of','system_cutoff':'2026-10-19T12:00:00Z','effective_at':'2026-10-18T11:00:00Z'}),True)
+mutate('temporal-profile-current-retained',request,lambda v:v.update(contract_profile_ref='wls:retrieval-temporal-cpu.v1',data_mode='admitted',temporal_scope={'mode':'current-retained','system_cutoff':'2026-10-19T12:00:00Z'}),True)
+mutate('retained-chronological-plan',request,lambda v:v.update(contract_profile_ref='wls:retrieval-temporal-cpu.v1',data_mode='admitted',analytical_operation_refs=['wls.read.chronological-paths.v1'],intent={'type':'typed_plan','ast_profile_ref':'wls:retrieval-retained-science-ast.v1','nodes':[{'node_id':'events','kind':'ResolveEntity','input_refs':[],'arguments_ref':'fixture:seed-args'},{'node_id':'paths','kind':'TemporalJoin','input_refs':['events'],'arguments_ref':'fixture:chrono-args'}]}),True)
 vectors.append({'name':'duplicate-wire-key','raw':'{"schema":"wls.retrieval-request.v1","schema":"wls.retrieval-result.v1"}','accept':False})
 (ROOT/'contracts/retrieval/conformance.json').write_text(json.dumps(vectors,ensure_ascii=False,indent=2)+'\n');print(len(vectors),'protocol vectors')

@@ -260,6 +260,21 @@
     "accept": false
   },
   {
+    "name": "temporal-profile-valid-at",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-temporal-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"valid-at-system-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\",\"effective_at\":\"2026-10-18T11:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"admitted\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": true
+  },
+  {
+    "name": "temporal-profile-current-retained",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-temporal-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"text\",\"text\":\"polymer steel\"},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"current-retained\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"admitted\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": true
+  },
+  {
+    "name": "retained-chronological-plan",
+    "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"contract_profile_ref\":\"wls:retrieval-temporal-cpu.v1\",\"request_id\":\"request:fixture\",\"intent\":{\"type\":\"typed_plan\",\"ast_profile_ref\":\"wls:retrieval-retained-science-ast.v1\",\"nodes\":[{\"node_id\":\"events\",\"kind\":\"ResolveEntity\",\"input_refs\":[],\"arguments_ref\":\"fixture:seed-args\"},{\"node_id\":\"paths\",\"kind\":\"TemporalJoin\",\"input_refs\":[\"events\"],\"arguments_ref\":\"fixture:chrono-args\"}]},\"entity_refs\":[],\"relation_type_refs\":[],\"temporal_scope\":{\"mode\":\"system-available-as-of\",\"system_cutoff\":\"2026-10-19T12:00:00Z\"},\"requested_scope\":{\"product\":\"materials\",\"purpose\":\"investigation\",\"action\":\"internal-display\"},\"snapshot_requirement\":{\"type\":\"resolve\"},\"data_mode\":\"admitted\",\"output_kind\":\"structured_result\",\"budget_profile_ref\":\"wls:interactive.v1\",\"analytical_operation_refs\":[\"wls.read.chronological-paths.v1\"],\"branch_policy_ref\":\"wls:baseline.v1\"}",
+    "accept": true
+  },
+  {
     "name": "duplicate-wire-key",
     "raw": "{\"schema\":\"wls.retrieval-request.v1\",\"schema\":\"wls.retrieval-result.v1\"}",
     "accept": false
