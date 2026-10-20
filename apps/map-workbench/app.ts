@@ -29,20 +29,33 @@ let accessGeneration=0,viewRestores=0;
 let timeNavigation:TimeNavigation|undefined,projectionController:AbortController|undefined;
 function stopTime(){timeNavigation?.cancel();projectionController?.abort();}
 function clearTime(){stopTime();timeNavigation?.dispose();timeNavigation=undefined;mapLifecycle?.removeControl('time');timeline=undefined;syncTime();}
+function ensureTime(){
+ // Controls need an authorized committed view, not an idle GeoJSON worker.
+ // A data refresh can temporarily make isStyleLoaded false after syncMap.
+ if(timeNavigation||!projection||!map||!mapLifecycle)return;
+ const {start,end}=timeWindow(projection.cutoff);
+ timeline=new TimeSliderControl({startDate:start,endDate:end,initialDate:end,granularity:'hour',granularities:['hour'],dateFormat:'YYYY-MM-DD HH:mm:ss',autoPlay:false,loop:false,speed:1000,sources:[],className:'wls-availability-timeline'});
+ timeline!.addSource=()=>{throw Error('Source discovery requires a qualified retained projection.');};
+ timeline.loadDates=async()=>{throw Error('Remote date discovery is unavailable.');};
+ timeNavigation=new TimeNavigation(timeline,cutoff=>{(el('cutoff') as HTMLInputElement).value=cutoff;void load(true);},()=>{requestGeneration++;executionPanel?.invalidate();retainedSourcePanel?.invalidate();projectionController?.abort();});mapLifecycle.control('time',timeline);
+}
 function syncTime(reanchor=true){
  el('committed-cutoff').textContent=projection?'Displayed availability cutoff: '+projection.cutoff:'No committed availability view.';
  const select=el('available-times') as HTMLSelectElement;select.replaceChildren();
  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose an exact available record time';select.append(placeholder);select.disabled=!projection;
- if(!projection){timeNavigation?.cancel();return;}
+ if(!projection){timeNavigation?.cancel();el('time-coverage').textContent='No source times are exposed without an available view.';return;}
  const {times,unsupported}=availableTimes(projection.rows,projection.cutoff);
  for(const time of times){const option=document.createElement('option');option.value=time;option.textContent=time;select.append(option);}
  el('time-coverage').textContent='Times belong to the displayed records only; missing revisions remain unknown.'+(unsupported?' '+unsupported+' source times cannot be navigated at this supported precision.':'');
- timeNavigation?.commit(projection.cutoff,reanchor);
+ ensureTime();timeNavigation?.commit(projection.cutoff,reanchor);
 }
-const status=(text:string)=>el('status').textContent=text;
+// Access loss owns the status until a fresh authorized projection is committed.
+// Late local callbacks cannot restore counts or claim the old view remains visible.
+const status=(text:string)=>el('status').textContent=!projection&&accessGeneration>0
+ ?'Access unavailable; load an authorized view to continue.':text;
 function accessFailure(code:string){
  if(!['access-revoked','session-expired-or-absent','asset-session-unavailable'].includes(code))return;
- accessGeneration++;requestGeneration++;projection=null;previous=null;executionPanel?.invalidate('Execution inspection is unavailable after access loss.');retainedSourcePanel?.invalidate('Retained source inspection is unavailable after access loss.');annotationPanel?.sync();clearTime();discardLayerIntent();retrievalEnabled=false;(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';void loadReadRecipes(requestGeneration,null);(el('retrieve') as HTMLButtonElement).disabled=true;clearEvidencePage();renderRows();if(state)state={...state,layers:[],selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','retrieval-details','read-status','analysis','narrative-steps','pinned-annotations'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';syncMap();if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}
+ accessGeneration++;requestGeneration++;projection=null;previous=null;findingsContext=null;status('');executionPanel?.invalidate('Execution inspection is unavailable after access loss.');retainedSourcePanel?.invalidate('Retained source inspection is unavailable after access loss.');annotationPanel?.sync();clearTime();discardLayerIntent();retrievalEnabled=false;(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';void loadReadRecipes(requestGeneration,null);(el('retrieve') as HTMLButtonElement).disabled=true;clearEvidencePage();renderRows();if(state)state={...state,layers:[],selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','retrieval-details','read-status','analysis','narrative-steps','pinned-annotations'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';syncMap();if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}
 }
 async function api(path:string,body?:unknown,timeout=4000,signal?:AbortSignal){
  const access=accessGeneration;
@@ -185,11 +198,7 @@ function startMap(){
   mapLifecycle.listen('error',()=>status('Map unavailable; use the results table and exact evidence inspector.'));
   mapLifecycle.listen('load',()=>{
    layersControl=localLayerControl(status,{intent:requestLayerIntent,describe:describeLayer});mapLifecycle!.control('layers',layersControl,'top-right');
-   const {start,end}=timeWindow(projection?.cutoff??state.cutoff);
-   timeline=new TimeSliderControl({startDate:start,endDate:end,initialDate:end,granularity:'hour',granularities:['hour'],dateFormat:'YYYY-MM-DD HH:mm:ss',autoPlay:false,loop:false,speed:1000,sources:[],className:'wls-availability-timeline'});
-   timeline!.addSource=()=>{throw Error('Source discovery requires a qualified retained projection.');};
-   timeline.loadDates=async()=>{throw Error('Remote date discovery is unavailable.');};
-   timeNavigation=new TimeNavigation(timeline,cutoff=>{(el('cutoff') as HTMLInputElement).value=cutoff;void load(true);},()=>{requestGeneration++;executionPanel?.invalidate();retainedSourcePanel?.invalidate();projectionController?.abort();});mapLifecycle!.control('time',timeline);syncTime();
+   syncTime();
    mapLifecycle!.listen('click',e=>{const id=e.features?.[0]?.properties?.domainId;if(typeof id==='string')void select(id);},'records');syncMap();
   });
  }catch(e){status('Map unavailable · structured results remain available.');}

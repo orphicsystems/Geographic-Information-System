@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:6100d71e467f8d82058d0e10683e95ce1d67e163a7e3eef3b05f7e98b89edfa2",
+  "revision": "sha256:a30e9cc2a885484f6dd6650ab962bede48d91f5fae2844899d1cd31b9b0fe4e2",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -1045,7 +1045,7 @@
     },
     {
       "path": "apps/map-workbench/app.ts",
-      "sha256": "db30b59e2dc8c3db4451c1f8bf26311dad027f7a87324953f753bcf76bb81978"
+      "sha256": "458d8a3e355e352ce08ff592e06211966622e726922f915a48bb88f5614c3c00"
     },
     {
       "path": "apps/map-workbench/execution-panel.ts",
@@ -2609,7 +2609,7 @@
     },
     {
       "path": "tools/browser_retained_source_walkthrough.mjs",
-      "sha256": "8c4313873d926e7b595354aaa691cfb9aaaad7374adfcff433df43168ee3c21a"
+      "sha256": "548a208f9cda4bc3be5f03da81b14eecbd82ba4dfb63b67761876c00f53ecd15"
     },
     {
       "path": "tools/browser_retrieval_walkthrough.mjs",
@@ -2621,7 +2621,7 @@
     },
     {
       "path": "tools/browser_time_walkthrough.mjs",
-      "sha256": "5c628fd2b7a2d3b2974df0cb1e14bb383143db3325cc3be34c4459007f82ac4b"
+      "sha256": "f2b3a988786f13724bf24075aee0997f4c10dcb766db625e438feda6d6567e67"
     },
     {
       "path": "tools/browser_walkthrough.mjs",

@@ -1,0 +1,15 @@
+{
+  "appCommit": "c161a1b3b4c0f6939a1d245087bdfd82be188bfa",
+  "scope": "Original application with added browser regression assertion; unfrozen development, not full qualification.",
+  "files": [
+    {
+      "path": "app.ts.txt",
+      "sha256": "db30b59e2dc8c3db4451c1f8bf26311dad027f7a87324953f753bcf76bb81978"
+    },
+    {
+      "path": "browser-driver.mjs.txt",
+      "sha256": "548a208f9cda4bc3be5f03da81b14eecbd82ba4dfb63b67761876c00f53ecd15"
+    }
+  ],
+  "failure": "ACCESS_LOSS_RETAINED_VIEW_STATUS"
+}

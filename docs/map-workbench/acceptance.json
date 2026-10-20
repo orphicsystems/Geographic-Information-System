@@ -137,9 +137,9 @@
       "task": "M14",
       "title": "Integrate availability-safe time controls",
       "status": "partial",
-      "observed": "Explicit whole-second/millisecond availability events, saved-view v4, exact same-hour record selector, anchored bounded hourly playback, coalesced/cancelled requests and committed-versus-requested labels pass CPU contract and actual Chromium checks. Rights revocation removes time metadata and the slider.",
+      "observed": "Explicit whole-second/millisecond availability events, saved-view v4, exact same-hour record selector, anchored bounded hourly playback, coalesced/cancelled requests and committed-versus-requested labels pass CPU contract and actual Chromium checks. Rights revocation removes time metadata and the slider. Access loss now clears former view/status/time counts and fences late callbacks; a fresh authorized projection restores exactly one working slider. Actual fail-first/corrected CPU browser observations cover delayed saved-view replies and restored navigation.",
       "nextAction": "Role-qualified independent effective interval and current-retained UI; complete revision catalog/unknown-precision matrix, linked native panels and named accessibility/hardware acceptance.",
-      "evidence": "docs/qualification/time-continuation/report.md",
+      "evidence": "docs/qualification/access-loss-status/report.md",
       "dependencies": "M13; MREF-16; M05.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },

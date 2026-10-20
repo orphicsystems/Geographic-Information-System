@@ -1,0 +1,110 @@
+from pathlib import Path
+from datetime import datetime,timezone
+import hashlib,json,re,shutil,subprocess,sys,zipfile
+root=Path('/workspace/World-Logistics-System');out=root/'docs/qualification/access-loss-status';current=root/'docs/qualification/current'
+sys.path[:0]=[str(root/'python'),str(root/'tools')]
+from wls.private_package import source_files,verify
+from audit_orders import audit
+
+def load(p):return json.loads(p.read_text())
+def save(p,v):p.write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n')
+def require(v,m):
+ if not v:raise ValueError(m)
+def artifact(p):return {'path':str(p.relative_to(root)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+def count(p,kind):
+ s=p.read_text()
+ if kind=='python':
+  a=re.findall(r'(?m)^(\d+) passed in [\d.]+s(?: .*)?$',s);require(len(a)==1,'Python totals');return int(a[0])
+ if kind=='rust':
+  a=re.findall(r'test result: ok\. (\d+) passed; (\d+) failed;',s);require(a and all(int(f)==0 for _,f in a),'Rust failures');return sum(int(n) for n,_ in a)
+ def total(k):
+  a=re.findall(r'(?m)^(?:ℹ |# )?'+k+r' (\d+)\s*$',s);require(len(a)==1,'Node total '+k);return int(a[0])
+ n=total('tests');require(total('pass')==n and all(total(k)==0 for k in ['fail','cancelled','skipped','todo']),'Node failures');return n
+manifest=load(root/'docs/qualification/source-manifest.json');revision=Path('/tmp/wls-access-status-source.txt').read_text().strip();require(manifest['revision']==revision and len(manifest['files'])==708,'Frozen source');source_files(root,manifest)
+prior=load(root/'docs/qualification/native-outcomes/qualified/source-manifest.json');old={r['path']:r['sha256'] for r in prior['files']};new={r['path']:r['sha256'] for r in manifest['files']};require(set(old)==set(new),'Source membership drift');changed=sorted(p for p in old if old[p]!=new[p]);require(changed==['apps/map-workbench/app.ts','tools/browser_retained_source_walkthrough.mjs','tools/browser_time_walkthrough.mjs'],'Unexpected source change')
+checks=load(current/'checks.json');require(checks['sourceRevision']==revision and len(checks['checks'])==9 and all(r['status']=='pass' and r['exitCode']==0 for r in checks['checks']),'Nine actual stages')
+counts={k:count(current/(k+'.log'),k) for k in ['python','node','rust']};require(counts=={'python':733,'node':558,'rust':76},'Current full counts')
+clean=load(current/'clean-checkout.json');require(clean['sourceRevision']==revision and clean['passed'] and len(clean['checks'])==5 and all(r['exitCode']==0 for r in clean['checks']),'Offline reconstruction')
+require(count(out/'post-reconstruction-runtime.log','python')==17,'Rebind checks');require((out/'runtime-pins.log').read_text().strip()=='PASS: 212 verbatim upstream file identities','Upstream pins')
+for name,n in [('retained-source-browser',9),('time-browser',5),('execution-browser',2)]:
+ b=load(out/(name+'.json'));require(b['status']=='pass' and b['sourceRevision']==revision and len(b['checks'])==n and b['binarySha256']=='2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779','Browser '+name)
+ require(not b.get('errors') and not b.get('externalRequests') and not b.get('downloads') and not b.get('backendErrors') and all(r.get('expected') is True for r in b.get('httpErrors',[])+b.get('consoleErrors',[])),'Browser boundaries '+name)
+ if name=='retained-source-browser':require(len(b.get('errorResponseObservations',[]))==4,'Actual HTTP error observations')
+ if name=='time-browser':require(b['checks'][-1].get('timeControlRestored')=='pass' and b['checks'][-1].get('restoredControlNavigation')=='pass','Restored control')
+for directory,code in [('regression-before','ACCESS_LOSS_RETAINED_VIEW_STATUS'),('regression-time-control','AUTHORIZED_VIEW_DID_NOT_RESTORE_TIME_CONTROL')]:
+ b=load(out/directory/('retained-source-browser.json' if directory=='regression-before' else 'time-browser.json'));require(b['status']=='fail' and b['failure']==code,'Observed regression')
+archive=root/'local-results'/('wls-private-'+revision[7:19]+'.zip');package=load(current/'private-package.json');require(verify(archive)==package and package['source_revision']==revision and package['release_accepted'] is False,'Archive integrity')
+now=datetime.now(timezone.utc).isoformat();report='docs/qualification/access-loss-status/report.md';verification='docs/qualification/access-loss-status/verification.json'
+(out/'report.md').write_text(f'''# Access-loss status and time-control recovery
+
+Frozen source `{revision}` contains 708 code/input files. Nine actual local stages
+pass: 733 Python / 558 Node / 76 Rust. Same-host source-only offline reconstruction
+passes using preprovisioned hashed wheel/npm/Cargo caches. The 212 unchanged
+upstream identities and 17 runtime rebind checks pass. The private source archive
+is separately verified; hosted CI and portable installed binaries remain unqualified.
+
+Screenshot review of the prior outcome-retention checkpoint found that clearing
+protected rows left the former record count/cutoff in the global status bar.
+The new browser regression failed with ACCESS_LOSS_RETAINED_VIEW_STATUS before
+the fix. Exact app/test inputs, logs, receipt and screenshot remain in
+regression-before. Time-coverage counts are now cleared with the unavailable view.
+The global status remains an explicit access-loss notice while no projection is
+committed after access loss, including late local comparison/camera/poll callbacks.
+A fresh authorized projection can restore ordinary status. This does not grant
+new permissions, alter retained data or request analytical execution.
+
+A second actual browser regression found that rows/status could recover but the
+time control remained removed. Its failure, exact app/test inputs and screenshot
+remain in regression-time-control. Control creation now belongs to a committed
+authorized view and is idempotent across data refresh and initial map loading.
+It does not depend on a GeoJSON worker being idle. Current access loss disposes
+the control; a later authorized view restores one control. Actual Previous
+navigation after recovery commits the expected exact cutoff with no duplicate
+control. Late saved-view responses cannot restore protected rows or status.
+
+Three frozen CPU Chromium walkthroughs pass: nine retained-source observations,
+five exact-time/navigation observations and two native execution inspections.
+These include actual Ledger/NCP source/session revocations, expired asset handles,
+held and malformed denial bodies, late bytes, delayed restore, keyboard navigation,
+permission recovery and the restored slider. Author-created permissions and source
+fixtures remain technical evidence, not genuine source or production-role decisions.
+No physical GPU or named assistive-technology acceptance is claimed.
+
+The only source differences from native-outcomes source `{prior['revision']}`
+are apps/map-workbench/app.ts and the retained-source/time browser drivers.
+The original native execution/replay/retention code and its measurement inputs are
+unchanged. Prior twelve-profile maximum-frame measurements remain explicitly bound
+to that prior source; they are not relabeled as new measurements here. Earlier
+outcome-retention, calendar-chart, timeout and browser-observer evidence remains
+unchanged in docs/qualification/native-outcomes.
+
+All 104 tasks and 32 D1 sections remain tracked. Release remains NO-GO with 83 open
+gates. Independent graph/chart/model/index/production/recovery/release work and
+genuine source/model/benchmark/hardware/accessibility acceptance remain open.
+The saved environment configuration is a draft; this is not a publication claim.
+''')
+ledger=load(root/'docs/task-ledger.json');lines=(root/'docs/task-ledger.md').read_text().splitlines()
+for row in ledger['tasks']:
+ if row['task'] not in ['T07','T37','T38','T42']:continue
+ require(row['status']=='partial','Whole-task acceptance changed')
+ row['workPerformed']+=' Corrected browser access-loss status and time-coverage count clearing; late local callbacks cannot replace the unavailable notice. A fresh authorized view restores exactly one working time control. Fail-first and corrected CPU browser observations preserve late-restore/current-rights behavior; full production, genuine product and named AT acceptance remains open.'
+ row.update(revision=revision,evidence=report,commands='Nine frozen stages, source-only offline reconstruction, 17 runtime rebind checks and three CPU browser walkthroughs: '+verification+'.')
+ for i,line in enumerate(lines):
+  if line.startswith('| '+row['task']+' — '):lines[i]=f'| {row["task"]} — {row["title"]} | partial | {row["workPerformed"]} [evidence](qualification/access-loss-status/report.md) | {row["nextAction"]} |'
+save(root/'docs/task-ledger.json',ledger);(root/'docs/task-ledger.md').write_text('\n'.join(lines)+'\n')
+acceptance=load(root/'docs/map-workbench/acceptance.json')
+for row in acceptance['tasks']:
+ if row['task']=='M14':
+  require(row['status']=='partial','Map acceptance changed');row['observed']+=' Access loss now clears former view/status/time counts and fences late callbacks; a fresh authorized projection restores exactly one working slider. Actual fail-first/corrected CPU browser observations cover delayed saved-view replies and restored navigation.';row['evidence']=report
+save(root/'docs/map-workbench/acceptance.json',acceptance)
+subprocess.run([sys.executable,'tools/audit_orders.py'],cwd=root,check=True);subprocess.run([sys.executable,'tools/release_gate.py'],cwd=root,check=True)
+gate=load(current/'release-gate.json');require(gate['sourceRevision']==revision and gate['releaseDecision']=='no-go' and sum(r['status']=='open' for r in gate['gates'])==83,'Release gate')
+a=audit(root);require(len(a['tasks'])==104 and len(a['d1Sections'])==32 and not a['inventoryIssues'] and not a['allOrdersComplete'],'Inventory')
+qualified=out/'qualified';require(not qualified.exists(),'Preserve qualification history');qualified.mkdir();shutil.copy2(root/'docs/qualification/source-manifest.json',qualified/'source-manifest.json')
+for name in ['checks.json','clean-checkout.json','clean-checkout.log','private-package.json','release-gate.json']+[r['check']+'.log' for r in checks['checks']]:shutil.copy2(current/name,qualified/name)
+receipt={'schema':'wls.access-loss-status-checkpoint.v1','sourceRevision':revision,'sourceFiles':708,'recordedAt':now,'localStages':9,'pythonTests':733,'nodeTests':558,'rustTests':76,'postReconstructionRuntimeTests':17,'upstreamSourcePins':212,'cpuBrowserWalkthroughs':3,'browserObservations':16,'sourceChangesFromPreviousCheckpoint':changed,'priorNativeBoundsSource':prior['revision'],'privateSourcePackage':package,'artifacts':[artifact(p) for p in sorted(out.rglob('*')) if p.is_file() and p.name not in ['verification.json','checkpoint-driver.log','checkpoint-finish-driver.log']],'wholeOrderAccepted':False,'releaseDecision':'no-go','openReleaseGates':83,'taskInventory':104,'d1ReviewSections':32}
+save(out/'verification.json',receipt)
+state=load(root/'tasks/continuation-state.json');state['next_step']='Continue all 104 tasks/32 D1 sections. Native outcome/replay retention and browser access-loss status/time-control recovery are verified. Complete full failed-worker diagnostics and remaining independent temporal/native graph/chart/comparison, source/model/index/production/recovery/release engineering. Read '+verification+'. 83 gates remain open.'
+state['last_draft_checkpoint'].update(source_revision=revision,report=report,verification=verification,python_tests=733,node_tests=558,rust_tests=76,recorded_at=now,scope='Browser access-loss status/count clearing and restoration of exactly one working time control after a fresh authorized view. Full order remains open.');save(root/'tasks/continuation-state.json',state)
+with (root/'tasks/continuation.md').open('a') as f:f.write(f'\n\n## Browser access-loss status and time recovery\n\nRead {report} and verification.json. Frozen source `{revision}`\npasses nine stages (733 Python / 558 Node / 76 Rust), same-host offline reconstruction,\n212 upstream pins, 17 rebind checks and three CPU browser walkthroughs. Two observed\nregressions and exact inputs are preserved. Native execution/retention source is\nunchanged from the prior outcome checkpoint; prior bounds keep their own revision.\nContinue all 104 tasks/32 D1 sections. Release NO-GO; 83 gates remain open.\n')
+source_files(root,manifest);print(json.dumps({'sourceRevision':revision,'counts':counts,'browserObservations':16,'openReleaseGates':83,'package':package}))

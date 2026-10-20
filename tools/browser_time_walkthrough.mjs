@@ -10,13 +10,18 @@ const root=await mkdtemp('/tmp/wls-time-browser-');
 const fixture=JSON.parse(await readFile('fixtures/synthetic/investigations.json','utf8'));
 const exact=['2026-10-18T13:10:00.123Z','2026-10-18T13:10:00.124Z'];
 for(let i=0;i<2;i++){const row=fixture.projection.rows[i];row.availableAt=exact[i];row.assertion.availableAt=exact[i];row.assertion.clocks.usable.value=exact[i];}
+// A valid source offset is deliberately outside the navigation widget's UTC-Z
+// profile. Its actual unsupported count must disappear with the revoked view.
+const offsetRow=fixture.projection.rows.find(r=>r.id==='fixture-row:weather');
+if(!offsetRow)throw Error('CLOCK_VARIANT_FIXTURE_MISSING');
+offsetRow.availableAt=offsetRow.availableAt.replace('Z','+00:00');offsetRow.assertion.availableAt=offsetRow.availableAt;offsetRow.assertion.clocks.usable.value=offsetRow.availableAt;
 const base=fixtureReader(JSON.stringify(fixture));let release,started,aborted,denied=false;
 const gate=new Promise(r=>release=r),start=new Promise(r=>started=r),abort=new Promise(r=>aborted=r);
 const slow='2026-10-18T14:20:00.123Z';
 const reader={...base,query:async(params,signal)=>{if(params.get('cutoff')===slow){signal.addEventListener('abort',aborted,{once:true});started();await gate;return base.query(params);}return base.query(params,signal);},authorizeDelivery:async()=>{if(denied)throw Object.assign(Error('revoked'),{code:'rights-blocked'});}};
 const app=createMapServer(reader,{storageRoot:root});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+app.server.address().port;
-const receipt={schema:'wls.availability-navigation-browser-check.v1',status:'running',scope:'Synthetic fixture clock variants, CPU Chromium and actual slider 1.8.7; no genuine source, physical GPU or named assistive-technology acceptance.',checks:[],externalRequests:[],errors:[],sourceRevision:JSON.parse(await readFile('docs/qualification/source-manifest.json','utf8')).revision};
+const receipt={schema:'wls.availability-navigation-browser-check.v1',status:'running',scope:'Synthetic fixture clock variants, CPU Chromium and actual slider 1.8.7; no genuine source, physical GPU or named assistive-technology acceptance.',checks:[],externalRequests:[],errors:[],sourceRevision:process.env.WLS_DEVELOPMENT_CHECK?'unfrozen-development':JSON.parse(await readFile('docs/qualification/source-manifest.json','utf8')).revision};
 let browser,page;const releases=[];
 const bounded=async promise=>{let timer;try{return await Promise.race([promise,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('HELD_RESPONSE_TIMEOUT')),12000))]);}finally{clearTimeout(timer);}};
 try{
@@ -33,6 +38,7 @@ try{
  };
  await page.goto(origin+'/#bootstrap='+app.bootstrap);await page.locator('#status').filter({hasText:/records ·/}).waitFor();
  await page.getByRole('button',{name:'Previous',exact:true}).waitFor();
+ if(!await page.locator('#time-coverage').textContent().then(t=>t.includes('1 source times cannot be navigated')))throw Error('UNSUPPORTED_CLOCK_COUNT_NOT_EXERCISED');
  const options=await page.locator('#available-times option').evaluateAll(nodes=>nodes.map(n=>n.value));
  if(!exact.every(t=>options.includes(t)))throw Error('SAME_HOUR_RECORD_LOST');
  const waitCommitted=cutoff=>page.locator('#committed-cutoff').filter({hasText:'Displayed availability cutoff: '+cutoff}).waitFor();
@@ -96,7 +102,18 @@ try{
  await page.evaluate(()=>{window.__wlsLateRows=0;new MutationObserver(changes=>{for(const change of changes)window.__wlsLateRows+=change.addedNodes.length;}).observe(document.querySelector('#rows'),{childList:true});});
  const lateResponse=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/saved-view/restore');restoring.release();await lateResponse;await page.waitForTimeout(250);
  if(await page.evaluate(()=>window.__wlsLateRows)>0||await page.locator('#mode').textContent()!=='ACCESS UNAVAILABLE'||await page.locator('#rows tr').count())throw Error('STALE_RESTORE_AFTER_REVOCATION');
- receipt.checks.push({revocationClearsTimes:'pass',revocationRemovesSlider:'pass',lateRestoreAfterRevocation:'pass'});
+ if(await page.locator('#status').textContent()!=='Access unavailable; load an authorized view to continue.'||await page.locator('#time-coverage').textContent()!=='No source times are exposed without an available view.')throw Error('REVOKED_VIEW_STATUS_REAPPEARED');
+ await page.locator('#compare').click();
+ if(await page.locator('#status').textContent()!=='Access unavailable; load an authorized view to continue.')throw Error('LOCAL_CALLBACK_REPLACED_ACCESS_LOSS');
+ receipt.accessLossScreenshot=out+'/access-loss-status.png';await page.screenshot({path:receipt.accessLossScreenshot,fullPage:true});
+ receipt.checks.push({revocationClearsTimes:'pass',revocationRemovesSlider:'pass',lateRestoreAfterRevocation:'pass',statusAndCoverageCleared:'pass',unsupportedClockCountRemoved:'pass',lateStatusSuppressed:'pass'});
+ // A new authorized projection can restore ordinary status; stale callbacks cannot.
+ denied=false;await load(latest);
+ if(!await page.locator('#status').textContent().then(t=>t.includes(' records · '+latest))||await page.locator('#rows tr').count()===0)throw Error('AUTHORIZED_VIEW_DID_NOT_RESTORE_STATUS');
+ if(await page.locator('.wls-availability-timeline').count()!==1)throw Error('AUTHORIZED_VIEW_DID_NOT_RESTORE_TIME_CONTROL');
+ await page.getByRole('button',{name:'Previous',exact:true}).click();await waitCommitted('2026-10-18T16:00:00.000Z');
+ if(await page.locator('.wls-availability-timeline').count()!==1)throw Error('DUPLICATE_RESTORED_TIME_CONTROL');
+ receipt.checks.push({freshAuthorizedProjectionRestoresStatus:'pass',timeControlRestored:'pass',restoredControlNavigation:'pass',oneRestoredControl:'pass'});
  if(receipt.externalRequests.length||receipt.errors.length)throw Error('BROWSER_BOUNDARY_FAILURE');receipt.status='pass';
 }catch(error){receipt.status='fail';receipt.failure=error.message;receipt.visibleStatus=await page?.locator('#status').textContent().catch(()=>null);await page?.screenshot({path:out+'/failed-time-browser.png',fullPage:true}).catch(()=>{});throw error;}
 finally{release();for(const release of releases)release();await browser?.close();await new Promise(r=>app.server.close(r));await rm(root,{recursive:true,force:true});await writeFile(out+'/time-browser.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));}

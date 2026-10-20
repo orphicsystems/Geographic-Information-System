@@ -1,0 +1,14 @@
+{
+  "scope": "Status fix with added actual time-control restoration regression; unfrozen development.",
+  "files": [
+    {
+      "path": "app.ts.txt",
+      "sha256": "14ce0ae3890745292093ee61b71b39e298597eaba6babd22bfa474dadf10ee08"
+    },
+    {
+      "path": "browser-driver.mjs.txt",
+      "sha256": "bcb00225a51127a9f2ca932de2b7e700aa96d796393c5d3abd2e3e6009aec4cb"
+    }
+  ],
+  "failure": "AUTHORIZED_VIEW_DID_NOT_RESTORE_TIME_CONTROL"
+}

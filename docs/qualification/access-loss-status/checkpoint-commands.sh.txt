@@ -1,0 +1,35 @@
+set -e
+cd /workspace/World-Logistics-System
+source /workspace/.wls-tools/activate.sh
+python tools/freeze_source_manifest.py
+python - <<'PY'
+from pathlib import Path
+import json
+manifest=json.loads(Path('docs/qualification/source-manifest.json').read_text())
+assert len(manifest['files'])==708
+Path('/tmp/wls-access-status-source.txt').write_text(manifest['revision']+'\n')
+PY
+python tools/qualify.py > docs/qualification/access-loss-status/qualification-driver.log 2>&1
+python tools/clean_checkout_check.py > docs/qualification/access-loss-status/reconstruction-driver.log 2>&1
+python tools/build_spatial.py > docs/qualification/access-loss-status/rebind-spatial.log 2>&1
+python tools/build_retrieval.py > docs/qualification/access-loss-status/rebind-retrieval.log 2>&1
+node tools/build_framemapper_runtime.mjs > docs/qualification/access-loss-status/rebind-framemapper.log 2>&1
+python -m pytest -q tests/test_pdf_attachments.py tests/test_spatial_ncp.py tests/test_framemapper_ncp.py > docs/qualification/access-loss-status/post-reconstruction-runtime.log 2>&1
+python tools/check_runtime_pins.py > docs/qualification/access-loss-status/runtime-pins.log 2>&1
+export WLS_PLAYWRIGHT_MODULE=/workspace/.wls-tools/browser/node_modules/playwright/index.mjs WLS_CHROMIUM_EXECUTABLE=/usr/bin/chromium WLS_OBSERVATION_DIRECTORY=docs/qualification/access-loss-status
+unset WLS_DEVELOPMENT_CHECK
+node tools/browser_retained_source_walkthrough.mjs > docs/qualification/access-loss-status/retained-source-browser.log 2>&1
+node tools/browser_time_walkthrough.mjs > docs/qualification/access-loss-status/time-browser.log 2>&1
+node tools/browser_execution_walkthrough.mjs > docs/qualification/access-loss-status/execution-browser.log 2>&1
+PYTHONPATH=python python - <<'PY'
+from pathlib import Path
+import json,subprocess,sys
+from wls.private_package import verify
+revision=Path('/tmp/wls-access-status-source.txt').read_text().strip()
+archive='local-results/wls-private-'+revision[7:19]+'.zip'
+with Path('docs/qualification/access-loss-status/package-build.log').open('w') as log:subprocess.run([sys.executable,'tools/build_private_package.py',archive],stdout=log,check=True)
+receipt=verify(archive)
+assert receipt['status']=='pass' and receipt['source_revision']==revision
+Path('docs/qualification/current/private-package.json').write_text(json.dumps(receipt,indent=2)+'\n')
+PY
+python /tmp/wls-finalize-access-status.py > docs/qualification/access-loss-status/checkpoint-finish-driver.log 2>&1

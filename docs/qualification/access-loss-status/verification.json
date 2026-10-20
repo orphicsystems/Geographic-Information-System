@@ -1,0 +1,343 @@
+{
+  "schema": "wls.access-loss-status-checkpoint.v1",
+  "sourceRevision": "sha256:a30e9cc2a885484f6dd6650ab962bede48d91f5fae2844899d1cd31b9b0fe4e2",
+  "sourceFiles": 708,
+  "recordedAt": "2026-10-20T13:50:13.811350+00:00",
+  "localStages": 9,
+  "pythonTests": 733,
+  "nodeTests": 558,
+  "rustTests": 76,
+  "postReconstructionRuntimeTests": 17,
+  "upstreamSourcePins": 212,
+  "cpuBrowserWalkthroughs": 3,
+  "browserObservations": 16,
+  "sourceChangesFromPreviousCheckpoint": [
+    "apps/map-workbench/app.ts",
+    "tools/browser_retained_source_walkthrough.mjs",
+    "tools/browser_time_walkthrough.mjs"
+  ],
+  "priorNativeBoundsSource": "sha256:6100d71e467f8d82058d0e10683e95ce1d67e163a7e3eef3b05f7e98b89edfa2",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:a30e9cc2a885484f6dd6650ab962bede48d91f5fae2844899d1cd31b9b0fe4e2",
+    "files": 714,
+    "archive_digest": "sha256:64a3f4a65ffa4f84a50349daef5a57bfee4e8044078bd7bb86c2a123f7c01bda",
+    "release_accepted": false
+  },
+  "artifacts": [
+    {
+      "path": "docs/qualification/access-loss-status/access-loss-status.png",
+      "sha256": "4cd26572f32bd108df04f9964c8e1c17ff979d6d21d58c4c38f06ee0da03aa32"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/availability-navigation.png",
+      "sha256": "b48e68e9baa0745fc62ece1d8c1e7818b89d9fb084385963ce41c09ab01a5ca5"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/checkpoint-commands.sh.txt",
+      "sha256": "1720dc4d940a99d6e0426d28dbad81b844419f41f5706a64e4d8062a38316d11"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/development/access-loss-status.png",
+      "sha256": "4cd26572f32bd108df04f9964c8e1c17ff979d6d21d58c4c38f06ee0da03aa32"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/development/availability-navigation.png",
+      "sha256": "b48e68e9baa0745fc62ece1d8c1e7818b89d9fb084385963ce41c09ab01a5ca5"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/development/retained-source-browser.json",
+      "sha256": "2e27076a660c09384da5a1b38344df3355c359b170e60ead0d03002d8c4d96dc"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/development/retained-source-forced-colors-390.png",
+      "sha256": "492d55e0709735bb6a5fa1a6c5f0dfeb5c0cd27ecd76c9c15109594c3cddeb44"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/development/retained-source.png",
+      "sha256": "9ee721d14c403a6a4f22ce087dbdfc7f39e7b6fc464e861b884187840cf9a994"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/development/time-browser.json",
+      "sha256": "18be25718ca29ede17f852a85a04ab3f1e83363d0d205d1d523565ba8f285b61"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/execution-browser.json",
+      "sha256": "2cb04e4084c871dd4940a61307c8702c3c708497c12bdf3f792462a885cb5988"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/execution-browser.log",
+      "sha256": "788ccd3ac7200195fd94ffc413de0eac694a1859bd1035711113ad4cc274130c"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/finalization-driver.py.txt",
+      "sha256": "0a73074a885b3c1eca906d4c29e6617395d9ced0f7c7534d21ce34409ef538e6"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/pre-unsupported-clock-check/access-loss-status.png",
+      "sha256": "4cd26572f32bd108df04f9964c8e1c17ff979d6d21d58c4c38f06ee0da03aa32"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/pre-unsupported-clock-check/availability-navigation.png",
+      "sha256": "e9e07aa57cbaf2f6f9177ba33f9a7885ba0c62052fa205f309b85d24f2fd6ca3"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/pre-unsupported-clock-check/retained-source-browser.json",
+      "sha256": "2e27076a660c09384da5a1b38344df3355c359b170e60ead0d03002d8c4d96dc"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/pre-unsupported-clock-check/retained-source-forced-colors-390.png",
+      "sha256": "492d55e0709735bb6a5fa1a6c5f0dfeb5c0cd27ecd76c9c15109594c3cddeb44"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/pre-unsupported-clock-check/retained-source.png",
+      "sha256": "9ee721d14c403a6a4f22ce087dbdfc7f39e7b6fc464e861b884187840cf9a994"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/pre-unsupported-clock-check/time-browser.json",
+      "sha256": "f044a91bd72e6024d7cb250a2e22c2fa2c7e2ae30f847973df9affb3b83e3efe"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/status-only-development/access-loss-status.png",
+      "sha256": "4cd26572f32bd108df04f9964c8e1c17ff979d6d21d58c4c38f06ee0da03aa32"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/status-only-development/availability-navigation.png",
+      "sha256": "e9e07aa57cbaf2f6f9177ba33f9a7885ba0c62052fa205f309b85d24f2fd6ca3"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/status-only-development/retained-source-browser.json",
+      "sha256": "eebc59d70060b52fb52ccf74c3f9832b107c110b0b57499d95c7440bb5a8088f"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/status-only-development/retained-source-forced-colors-390.png",
+      "sha256": "04a3be1876fb3eb4db45c9b6c48c45c0cfbd0ec7d54a0af55a81f4e0765d8c17"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/status-only-development/retained-source.png",
+      "sha256": "9ee721d14c403a6a4f22ce087dbdfc7f39e7b6fc464e861b884187840cf9a994"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/status-only-development/source-browser-development.log",
+      "sha256": "d5a718d9c2bd322990c544e953ddc401b81b38a8aa8e41dbb09f56180f8dfcd0"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/status-only-development/time-browser-development.log",
+      "sha256": "ee6fa38e9f779dccfbf10fcd80a87a4842d326aa3ca89853cdf4fd5d9925efda"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/history/status-only-development/time-browser.json",
+      "sha256": "58b533d493e1656f2eecdb69d7a7d81fdc4abc6361aaf183beca1918046bcd93"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/map-build-development.log",
+      "sha256": "1f449954886e60e3204650a2ef8c035c0d4ff0f9eda9f2b6b1203e2a202e37a1"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/package-build.log",
+      "sha256": "ad14aae22695a243cda1229b03888f35ad1d337c79c9e3301c430dd2514c3bb6"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/post-reconstruction-runtime.log",
+      "sha256": "e79c68aad8b34c3bd370728fb0274621853593dcc56529bc4dc4ef54a5e4f6a6"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualification-driver.log",
+      "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/checks.json",
+      "sha256": "58a96bd87392c7d523e289e18e209495371e4e893af6f5355875fff57517dde3"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/clean-checkout.json",
+      "sha256": "71eea8a8cb879aac6cdc59fd0fa5c8c0e839fcc837b4ad5e9d64f653c93990cc"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/clean-checkout.log",
+      "sha256": "b5c4f42d6a8327e7bf92594899980dda48710228f559c2f8d75448bf1fe5f13a"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/native-build.log",
+      "sha256": "e7a0e788c2f011df0653279f56cd58dcca091a34d28573a86e1b886eaa34b4d9"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/node.log",
+      "sha256": "f4fb37d778f621799b1ae15008f047ebcd3e58ab0200ee35db4e9e7f867ebc1d"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/private-package.json",
+      "sha256": "ad14aae22695a243cda1229b03888f35ad1d337c79c9e3301c430dd2514c3bb6"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/python.log",
+      "sha256": "2b8b23d37e578588b79976a8ad532e2d8025ef8b9f76577a1d6f08e0fa72fb6e"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/release-gate.json",
+      "sha256": "62cb257c66c3a90f50bdf68e6b7135b532a2e6c1afe574e3c857e4e83aa82464"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/retrieval-build.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/rust.log",
+      "sha256": "bed9f931438fd1874e49c412b9caba86ceffc2bc5e16592439bb1dadb429153d"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/source-manifest.json",
+      "sha256": "667cb2ce145304362fee26889f88e536560130da9eeb4fa15f7a47327edf6c62"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/spatial-build.log",
+      "sha256": "60752725ea6f194f20ebc7150276eef9d351f09c52a8c6e784e05f6a10ca45df"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/rebind-retrieval.log",
+      "sha256": "f694a9e074374d315f58b8a63ce849858b1b8708cf56b3d194218605bd2a9d6e"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/rebind-spatial.log",
+      "sha256": "60752725ea6f194f20ebc7150276eef9d351f09c52a8c6e784e05f6a10ca45df"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/reconstruction-driver.log",
+      "sha256": "077c06f88b7295e221a0e26ae70e3b7a1bd4f52e2b0ebf0655f6db7279d89a90"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-before/app.ts.txt",
+      "sha256": "db30b59e2dc8c3db4451c1f8bf26311dad027f7a87324953f753bcf76bb81978"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-before/browser-driver.mjs.txt",
+      "sha256": "548a208f9cda4bc3be5f03da81b14eecbd82ba4dfb63b67761876c00f53ecd15"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-before/driver.log",
+      "sha256": "147027f50ed84c99e5ab9321f467cd28a7dfefbbd4be84d5d2d6a87944ef4625"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-before/failed-retained-source.png",
+      "sha256": "981926a0b5fc81c3b7512d955a38021838aa9bc3efc19e45e3a18f909c3bfd8a"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-before/input-binding.json",
+      "sha256": "1b4ebf89eaad367dce86a5cdc6aa0e61d8bfa48cb9b7d633efd3d0f0eca2a102"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-before/retained-source-browser.json",
+      "sha256": "7e132d8eeede79d7586d189bf6c0bd3cbcf2844007fa36258f51529ea938be05"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-before/retained-source-forced-colors-390.png",
+      "sha256": "9c705792bd182cb57f02891aa6746d3e933e87dec5d195c647031cacf523b76f"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-before/retained-source.png",
+      "sha256": "9ee721d14c403a6a4f22ce087dbdfc7f39e7b6fc464e861b884187840cf9a994"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-time-control/access-loss-status.png",
+      "sha256": "4b5162098248d522290e0b95f32d710ab71274a6e0d321abf5f18f0bd22b1c47"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-time-control/app.ts.txt",
+      "sha256": "14ce0ae3890745292093ee61b71b39e298597eaba6babd22bfa474dadf10ee08"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-time-control/availability-navigation.png",
+      "sha256": "e9e07aa57cbaf2f6f9177ba33f9a7885ba0c62052fa205f309b85d24f2fd6ca3"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-time-control/browser-driver.mjs.txt",
+      "sha256": "bcb00225a51127a9f2ca932de2b7e700aa96d796393c5d3abd2e3e6009aec4cb"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-time-control/driver.log",
+      "sha256": "0191c4ef01ac345f0df621fb8cb245555b2ac26f2476eadcbac7e9e963457770"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-time-control/failed-time-browser.png",
+      "sha256": "0718c58e80b21ece122c69303b1f54ade8117a80a679cc6c84ffb7f60cdab4a3"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-time-control/input-binding.json",
+      "sha256": "219d18d140872f5f6543dbff9186761996e23d7e484f9175776c98ccf10a6842"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/regression-time-control/time-browser.json",
+      "sha256": "5f84d33a53949f9a749dc4ebeac7c2368de6b4be0937938d4516f4af96e8af81"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/report.md",
+      "sha256": "3412693f748cad2d750808add70b7c5a91cf08099810130c407c4cdd82d555c4"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/retained-executions.png",
+      "sha256": "f1c53bb25d3a1aad08c3fce7853ba0c4387b9252e1a2a3c127f85df5df40816e"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/retained-source-browser.json",
+      "sha256": "2e3fdbbcc6a7cd9b75dde7dbbab45a502b79dc914165bf55b390e0d42ff2cb34"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/retained-source-browser.log",
+      "sha256": "36b4af0ee8f7ee03d3f913d1c6bcfa99538109894370155982a134981536c559"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/retained-source-forced-colors-390.png",
+      "sha256": "42aaf71bd321ba4ee996f4146dc8d7022e70a3e5742a7e86942176f0de21eba6"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/retained-source.png",
+      "sha256": "9ee721d14c403a6a4f22ce087dbdfc7f39e7b6fc464e861b884187840cf9a994"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/runtime-pins.log",
+      "sha256": "8209781f08e9964e0e4241e4bd66ae9045e95b2c9877e9dcf5ca535e7fa21a13"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/source-browser-development.log",
+      "sha256": "536147ea251b2af010f31c5ba65de002b45aa6089ebb02f1a0d03cf1a0823583"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/time-browser-development.log",
+      "sha256": "19b4ee2cad69ac10186a6b238a2f37c8319bd0bb3cc0f011704261089f633c18"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/time-browser.json",
+      "sha256": "d40564e3d9ae0947344038a29bff8f78f166c3c3a07d8cb0e8e7bbb611850ab8"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/time-browser.log",
+      "sha256": "0c80c68ed9365c2e103b3ebb26cb9dbdabbbf766255b8d09820f8f28dd82e414"
+    },
+    {
+      "path": "docs/qualification/access-loss-status/typecheck-development.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32
+}

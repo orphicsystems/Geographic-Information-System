@@ -96,7 +96,14 @@ try{
  const selected=entry=>page.locator('#source-choices button[data-source-ordinal="'+(fixture.sources.indexOf(entry)+1)+'"]');
  const show=async entry=>{await selected(entry).click();await page.locator('#source-metadata').filter({hasText:entry.sourceRef}).waitFor();};
  const text=async entry=>{await page.locator('#source-inspect-text').click();await page.locator('#source-status').filter({hasText:'matches the retained byte digest'}).waitFor();check(await page.locator('#source-text').textContent()===entry.data.toString('utf8'),'ORIGINAL_TEXT_CHANGED');};
- const cleared=async message=>check(await page.locator('#source-metadata').textContent()===''&&await page.locator('#source-text').textContent()===''&&await page.locator('#source-choices button').count()===0&&await page.locator('#rows button').count()===0,message);
+ const cleared=async message=>{
+  check(await page.locator('#source-metadata').textContent()===''&&await page.locator('#source-text').textContent()===''&&await page.locator('#source-choices button').count()===0&&await page.locator('#rows button').count()===0,message);
+  check(await page.locator('#status').textContent()==='Access unavailable; load an authorized view to continue.','ACCESS_LOSS_RETAINED_VIEW_STATUS');
+  check(await page.locator('#time-coverage').textContent()==='No source times are exposed without an available view.','ACCESS_LOSS_RETAINED_TIME_COUNTS');
+  await page.locator('#compare').click();
+  check(await page.locator('#status').textContent()==='Access unavailable; load an authorized view to continue.','LATE_STATUS_REPLACED_ACCESS_LOSS');
+ };
+
  const close=async()=>{await bounded(Promise.all(responseTasks));await page.close();await new Promise(r=>app.server.close(r));app=null;};
  const fault403=mode=>{let arrived,release;const seen=new Promise(r=>arrived=r),gate=new Promise(r=>release=r);const fault={mode,used:false,released:false,arrived,gate,seen:()=>bounded(seen),release(){fault.released=true;release();}};json403Fault=fault;releases.push(()=>fault.release());return fault;};
  const holdAuthorization=(skip=0)=>{let arrived,release;const seen=new Promise(r=>arrived=r),gate=new Promise(r=>release=r);const hold={used:false,skip,arrived,gate,seen:()=>bounded(seen),release};authorizationHold=hold;releases.push(release);return hold;};
@@ -130,7 +137,7 @@ try{
  check((await fixture.ledger.list()).length===fixture.before,'INSPECTION_APPENDED_NATIVE_RECORDS');
  receipt.checks.push({lateBytesSuppressed:'pass',cutoffIntentClearsMetadata:'pass',lateDescriptorSuppressed:'pass',rasterMetadataOnly:'pass',noNewAdmissions:'pass'});
  const lateStatus=await hold('/api/spatial-asset-status');await lateStatus.seen();expectedLoss='session';app.resetSession();await page.locator('#mode').filter({hasText:'ACCESS UNAVAILABLE'}).waitFor();lateStatus.release();
- check(await page.locator('#source-metadata').textContent()===''&&await page.locator('#source-text').textContent()===''&&await page.locator('#source-choices button').count()===0,'SESSION_LOSS_REPOPULATED_SOURCE');
+ await cleared('SESSION_LOSS_REPOPULATED_SOURCE');
  await close();
  // Actual authorization completes under a live session, then the controlled
  // BFF wall clock crosses its expiry before the transport's final fence.
@@ -147,7 +154,7 @@ try{
   await held.seen();expectedLoss='asset-session';serverClockOffset=900001;held.release();
   check(await responseCode(await denial)==='asset-session-unavailable','SESSION_FAILURE_CLASSIFICATION');
   await page.locator('#mode').filter({hasText:'ACCESS UNAVAILABLE'}).waitFor();await cleared('ASSET_SESSION_410_RETAINED_PROTECTED_'+kind);
-  receipt.checks.push({assetSessionExpiryAtFinalFence:kind,allProtectedViewsRemoved:'pass',scope:'Actual asset HTTP and native authorization; controlled BFF clock and paused independent state polling.'});
+  receipt.checks.push({assetSessionExpiryAtFinalFence:kind,allProtectedViewsRemoved:'pass',statusAndTimeCountsCleared:'pass',lateLocalStatusSuppressed:'pass',scope:'Actual asset HTTP and native authorization; controlled BFF clock and paused independent state polling.'});
   await close();
  }
  await start();await show(first);await text(first);await pauseStatePolls();expectedLoss='asset-local';

@@ -545,3 +545,13 @@ remain authoritative; cancelled outcome retention has an explicit null result.
 Unknown claims never become invented failures or automatic replay. Full failed
 worker diagnostics remain unavailable. Continue all 104 tasks/32 D1 sections.
 Release NO-GO; 83 gates remain open. Preserve older exact evidence bindings.
+
+
+## Browser access-loss status and time recovery
+
+Read docs/qualification/access-loss-status/report.md and verification.json. Frozen source `sha256:a30e9cc2a885484f6dd6650ab962bede48d91f5fae2844899d1cd31b9b0fe4e2`
+passes nine stages (733 Python / 558 Node / 76 Rust), same-host offline reconstruction,
+212 upstream pins, 17 rebind checks and three CPU browser walkthroughs. Two observed
+regressions and exact inputs are preserved. Native execution/retention source is
+unchanged from the prior outcome checkpoint; prior bounds keep their own revision.
+Continue all 104 tasks/32 D1 sections. Release NO-GO; 83 gates remain open.
