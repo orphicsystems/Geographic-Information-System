@@ -1,0 +1,31 @@
+✔ analysis closed scopes and host budgets refuse before retained access (5.002454ms)
+✔ analysis cancellation retains two bounded slots until outstanding reads return (2.577745ms)
+✔ analysis refuses invalid or oversized original dependencies: bytes (0.989276ms)
+✔ analysis refuses invalid or oversized original dependencies: metadata (1.418518ms)
+✔ analysis refuses invalid or oversized original dependencies: availability (0.953899ms)
+✔ analysis refuses invalid or oversized original dependencies: digest (0.426628ms)
+✔ analysis refuses invalid or oversized original dependencies: count (9.344457ms)
+✔ analysis refuses invalid or oversized original dependencies: inventory (1.250752ms)
+✔ analysis refuses invalid or oversized original dependencies: input-count (1.053901ms)
+✔ analysis HTTP final serialization shares its read deadline: false (29.435655ms)
+✔ analysis HTTP final serialization shares its read deadline: true (5.31209ms)
+✔ original material and reviewed procurement results survive reads and restart without admission (15372.155038ms)
+✔ actual admitted terminal product history is scoped, immutable and read-only across restart (20006.836208ms)
+✔ final delivery fences session and view after authorization: /api/analysis (25.519549ms)
+✔ final delivery fences session and view after authorization: /api/findings (25.495354ms)
+✔ final delivery fences session and view after authorization: /api/executions (21.735928ms)
+✔ final delivery fences session and view after authorization: /api/execution?ref=fixture:occurrence (19.241286ms)
+✔ scientific HTTP shares one deadline through final serialization: false (39.038812ms)
+✔ scientific HTTP shares one deadline through final serialization: true (8.264897ms)
+✔ local reader bindings version scientific pins explicitly and retain closed legacy profiles (3.735194ms)
+✔ scientific pin and request budgets fail before retained reads (5.528178ms)
+✔ scientific capacity stays bounded across awaited cancellation and releases afterward (5.890632ms)
+✔ empty scientific association still requires original projection bytes and current permission (3.162176ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38092.673021

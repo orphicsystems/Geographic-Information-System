@@ -21,7 +21,7 @@ fn hex(v:&Value,prefix:&str,n:usize)->bool{
 }
 // Preserve the original RFC3339 text, including native microseconds/offset.
 // Only admission/cutoff comparisons use milliseconds.
-fn instant(v:&Value,native:bool)->Result<i64,String>{
+pub(crate) fn instant(v:&Value,native:bool)->Result<i64,String>{
  let s=string(v,64)?;if !s.is_ascii()||s.len()<20{return bad();}
  let (base,offset)=if let Some(b)=s.strip_suffix('Z'){(b,0)}else{
   let i=s.len().checked_sub(6).ok_or("scientific_inspection_contract")?;
@@ -227,6 +227,10 @@ impl RetainedScience{
   // UI scheduling can follow a view change before the next poll.
   self.state.sync(view);
   ui.small("Owner-linked retained numerical results. Physical acceptance is not established.");
+  if let Some(s)=&self.state.scope{
+   ui.small(format!("Product: {} · Projection: {} · Input cutoff: {} · View cutoff: {}",
+    s.product,s.projection_ref,s.input_cutoff,s.cutoff));
+  }
   ui.small("Current source access is rechecked on reads and every five seconds while shown; values clear during refresh.");
   if ui.add_enabled(self.state.scope.is_some(),egui::Button::new("Reload scientific results")).clicked(){
    self.read_history();
@@ -241,7 +245,7 @@ impl RetainedScience{
    if entries.is_empty(){ui.label("No scientific results are pinned to this exact investigation.");}
    for e in entries{
     let id=text(e,"occurrenceRef");
-    if ui.push_id(id,|ui|ui.selectable_label(self.state.selected.as_deref()==Some(id),format!("{} · {}",status(e),text(e,"operationId")))).inner.clicked(){selection=Some(id.to_owned());}
+    if ui.push_id(id,|ui|ui.selectable_label(self.state.selected.as_deref()==Some(id),format!("{} · {} · {id}",status(e),text(e,"operationId")))).inner.clicked(){selection=Some(id.to_owned());}
    }
    for l in h["limitations"].as_array().unwrap(){ui.small(l.as_str().unwrap());}
   }

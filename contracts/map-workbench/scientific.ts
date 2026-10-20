@@ -39,13 +39,14 @@ function text(v:unknown,max=256):string{
  return v as string;
 }
 function hash(v:unknown){if(!/^sha256:[0-9a-f]{64}$/.test(text(v)))fail();}
-function instant(v:unknown,native=false):number{
+export function retainedInstant(v:unknown,native=false):number{
  const s=text(v,64),match=s.match(/^(\d{4}-\d\d-\d\d)T(\d\d):(\d\d):(\d\d)(?:\.(\d{1,6}))?(Z|[+-]\d\d:\d\d)$/);
  if(!match||Number(match[1].slice(0,4))<1||!Number.isFinite(Date.parse(s))||!native&&(match[5]?.length??0)>3
   ||Number(match[2])>23||Number(match[3])>59||Number(match[4])>59
   ||new Date(match[1]+'T00:00:00Z').toISOString().slice(0,10)!==match[1])fail();
  return Date.parse(s);
 }
+const instant=retainedInstant;
 function envelope(value:unknown,scope:ScientificScope,detail:boolean){
  jsonWire(value); // Shared 1 MiB/depth/numeric/Unicode ingress bound.
  const v=exact(value,['schema','product','projectionRef','purpose','cutoff','inputCutoff',

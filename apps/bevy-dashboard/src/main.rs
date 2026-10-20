@@ -60,11 +60,12 @@ fn main() -> AppExit {
         .init_resource::<wls_dashboard::findings::FindingsBridge>()
         .init_resource::<wls_dashboard::retrieval_view::RetrievalView>()
         .init_resource::<wls_dashboard::retained_science::RetainedScience>()
+        .init_resource::<wls_dashboard::retained_analysis::RetainedAnalysis>()
         .init_resource::<Bridge>()
         .init_resource::<wls_dashboard::map_bridge::MapBridge>()
         .init_resource::<wls_dashboard::saved_views::SavedViews>()
         .add_systems(Startup, setup)
-        .add_systems(Update, (poll, poll_map, poll_saved, poll_findings, poll_retrieval, poll_scientific, smoke, recorded_smoke))
+        .add_systems(Update, (poll, poll_map, poll_saved, poll_findings, poll_retrieval, poll_scientific, poll_analysis, smoke, recorded_smoke))
         .add_systems(EguiPrimaryContextPass, ui)
         .run()
 }
@@ -78,6 +79,7 @@ fn poll(bridge: Res<Bridge>, mut state: ResMut<Investigation>) {
 }
 fn poll_retrieval(mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>,mut view:ResMut<Investigation>){retrieval.poll(&mut view);}
 fn poll_scientific(mut science:ResMut<wls_dashboard::retained_science::RetainedScience>,view:Res<Investigation>){science.poll(&view);}
+fn poll_analysis(mut analysis:ResMut<wls_dashboard::retained_analysis::RetainedAnalysis>,view:Res<Investigation>){analysis.poll(&view);}
 fn poll_findings(mut bridge:ResMut<wls_dashboard::findings::FindingsBridge>,mut findings:ResMut<wls_dashboard::findings::FindingsState>,mut view:ResMut<Investigation>){bridge.poll(&mut view,&mut findings);}
 fn poll_saved(store:Res<wls_dashboard::saved_views::SavedViews>,bridge:Res<Bridge>,mut state:ResMut<Investigation>,mut controls:ResMut<Controls>,mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>){
     if let Some(response)=store.poll(){match response{
@@ -240,6 +242,7 @@ fn ui(
     findings:Res<wls_dashboard::findings::FindingsState>,
     mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>,
     mut science:ResMut<wls_dashboard::retained_science::RetainedScience>,
+    mut analysis:ResMut<wls_dashboard::retained_analysis::RetainedAnalysis>,
     saved_store: Res<wls_dashboard::saved_views::SavedViews>,
 ) -> Result {
     let ctx = contexts.ctx_mut()?;
@@ -278,6 +281,8 @@ fn ui(
     });
     egui::TopBottomPanel::top("retained_scientific_results").show(ctx,|ui|{
         ui.collapsing("Retained scientific results",|ui|science.draw(ui,&state));
+        let selected=ui.collapsing("Retained product analysis",|ui|analysis.draw(ui,&state)).body_returned.flatten();
+        if let Some(id)=selected{let _=state.select(&id);}
     });
     draw(ctx, &mut state, &mut controls, &bridge,&findings);
     Ok(())

@@ -14,6 +14,7 @@ import {jsonWire} from '../../contracts/json-wire.ts';
 import {validateAssetScope} from '../../contracts/map-workbench/assets.ts';
 import {createRetainedSpatialAssets} from './spatial-assets.mjs';
 import {createRetainedScientificResults} from './scientific-results.mjs';
+import {createRetainedProductAnalysis} from './product-analysis.mjs';
 const fail=(code,message)=>{throw new QueryError(code,message);};
 export async function retainProjection(ledger,{id,occurrenceRef,inputRefs,product,inputCutoff,authority,conditions}){
  const occurrence=await reopenRetained(ledger,occurrenceRef);
@@ -39,6 +40,13 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
  // Object-spread adapters retain these lexical closures and original keys.
  projectionRefs=Object.freeze({...projectionRefs});
  const deliveries=new WeakMap();
+ const productAnalysis=createRetainedProductAnalysis(ledger,{projectionRefs,purpose,
+  async loadProjection(scope,options,readLedger){
+   const {document,rows,guard}=await load(scope.product,scope.cutoff,purpose,{...options,readLedger});
+   const b=boundedRead(readLedger,options);
+   return {document,rows,authorization:await fence(guard,b.ledger,b.check)};
+  },
+ });
  const scientificBackend=createRetainedScientificResults(ledger,{pins:scientificPins,authorizeProjection:authorizeScientificProjection});
  const hasScientificPins=scientificPins.some(pin=>pin.occurrenceRefs.length>0);
  for(const pin of scientificPins){
@@ -300,6 +308,7 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
   },
   async retrievalPacket(frozen,selected,options={}){const guard=deliveries.get(frozen);if(!guard)fail('rights-blocked','Packet is not bound to an authorized projection');if(Object.keys(options).some(k=>!['cutoff','createdAt','signal','deadline','occurrenceRefs'].includes(k))||options.cutoff!==guard.retrievalCutoff)throw Error('PACKET_FROZEN_SCOPE_REQUIRED');await fence(guard);const packet=await assembleNativePacket(ledger,frozen,selected,{product:guard.product,purpose:guard.purpose,...options});guard.packetChecks??=[];if(guard.packetChecks.length>=16)throw Error('PACKET_DELIVERY_BUDGET');guard.packetChecks.push(packet.authorizeBytes);deliveryPermit(await fence(guard));return packet;},
   async authorizeDelivery(value,options={}){
+   if(productAnalysis.has(value))return productAnalysis.authorizeDelivery(value,options);
    if(scientificBackend.has(value))return scientificBackend.authorizeDelivery(value,options);
    const guard=deliveries.get(value);if(!guard)fail('rights-blocked','Delivery is not bound to an authorized read');
    if(guard.kind==='spatial-asset')return authorizeSpatialAsset(guard.scope,guard.descriptor,value,options);
@@ -317,12 +326,7 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
    await deliver(value,guard,b.ledger,b.check);b.check();
    return value;
   },
-  async analysisContext({product,projectionRef,cutoff}){
-   if(projectionRefs[product]!==projectionRef)fail('unavailable','Analysis does not match the pinned product projection');
-   const {document,guard}=await load(product,cutoff),native=await reopenRetained(ledger,document.occurrenceRef),result=native.result;
-   if(native.status!=='completed'||!result||result.execution_id!==document.nativeExecutionId||result.result_id!==document.nativeResultId||result.record_digest!==document.nativeRecordDigest)fail('unavailable','Retained analysis binding failed');
-   return deliver({schema:'wls.analysis-context.v1',product,projectionRef,cutoff,inputCutoff:document.inputCutoff,executionRef:document.occurrenceRef,resultRef:result.result_id,payload:result.data.nativeOutput,coverage:document.coverage,physicalAcceptance:'not-established'},guard);
-  },
+  analysisContext(args,options={}){return productAnalysis.context(args,options);},
   async query(params){
    for(const key of params.keys())if(!['product','cutoff','mode','limit','cursor','snapshot'].includes(key)||params.getAll(key).length!==1)fail('malformed','Unknown or duplicate parameter');
    const product=params.get('product')??'corridor',cutoff=params.get('cutoff');

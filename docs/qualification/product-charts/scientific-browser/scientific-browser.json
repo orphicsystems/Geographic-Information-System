@@ -1,0 +1,26 @@
+{
+  "schema": "wls.scientific-browser-check.v1",
+  "status": "pass",
+  "scope": "Actual Ledger/NCP receipts under authored numerical/permission declarations; CPU Chromium. No physical, production, genuine source-rights or named AT qualification.",
+  "sourceRevision": "sha256:eb926d086db5b1f97e24eda31367ba748ef567bb99380464e43e99a3a4183f43",
+  "checks": [
+    {
+      "allEightNativeOutcomes": "pass",
+      "originalEstimateFullCovarianceAndNulls": "pass",
+      "exactNativeIdentities": "pass",
+      "keyboardSelection": "pass",
+      "lateSelectionSuppressed": "pass"
+    },
+    {
+      "viewChangeInvalidatesHistory": "pass",
+      "noAnalysisOrAdmissionDuringReads": "pass",
+      "independentScientificSourceRevocation": "pass",
+      "revocationFencesLateDetail": "pass"
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "screenshot": "docs/qualification/product-charts/scientific-browser/retained-scientific-results.png"
+}

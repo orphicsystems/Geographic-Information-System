@@ -5,7 +5,9 @@ const reader=fixtureReader(readFileSync(new URL('../fixtures/synthetic/investiga
 test('read MCP dispatch shares projection semantics and refuses authority escalation',()=>{
  const p=read(reader,'wls_projection',{product:'corridor'});assert.equal(p.dataMode,'synthetic-main');
  for(const name of ['execute','admit','fetch','sql','shell','send','export','freight_write'])assert.throws(()=>read(reader,name,{}),/not registered/);
- assert.throws(()=>read(reader,'wls_projection',{url:'https://example.org'}));assert.equal(descriptors().length,10);
+ assert.throws(()=>read(reader,'wls_projection',{url:'https://example.org'}));assert.equal(descriptors().length,11);
+ for(const args of [{execute:'yes'},{purpose:'owner'},{url:'https://example.invalid'}])
+  assert.throws(()=>read(reader,'wls_analysis_context',args),/Bounded read arguments/);
 });
 test('read role and external sharing fail closed',()=>{
  for(const op of ['admission','collection','adjudication','execution','export'])assert.equal(command('read',op).executed,false);

@@ -1,0 +1,6 @@
+framemapper-build pass
+spatial-build pass
+retrieval-build pass
+map-build pass
+python pass
+node fail

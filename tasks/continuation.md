@@ -629,3 +629,13 @@ pins, 17 rebind checks and a private archive. CPU Chromium and llvmpipe native
 walkthroughs inspect eight actual retained outcomes and independent scientific
 source revocation with no inspection analysis/admission. Continue remaining domain
 graph/chart/composition and broader workflows; release NO-GO with 83 open gates.
+
+
+## Retained product chart checkpoint
+
+Read docs/qualification/product-charts/report.md and verification.json. Frozen source `sha256:eb926d086db5b1f97e24eda31367ba748ef567bb99380464e43e99a3a4183f43` passes all nine
+stages (818 Python / 687 Node / 89 Rust), same-host offline reconstruction, 219
+upstream pins, 17 rebind tests and a private archive. CPU Chromium and llvmpipe
+walkthroughs cover concentration/revisions and all eight prior scientific outcomes.
+Continue domain graphs, remaining incident/source-age/results and saved scientific
+state, composition and broader workflows. Release NO-GO; 83 open gates.

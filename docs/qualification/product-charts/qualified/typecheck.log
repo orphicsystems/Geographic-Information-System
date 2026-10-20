@@ -1,0 +1,4 @@
+
+> world-logistics-systems@0.1.0 typecheck
+> tsc --noEmit
+

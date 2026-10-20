@@ -7,6 +7,7 @@ const TOOLS=Object.freeze({
  'wls_findings':{description:'Read scoped retained findings without promoting unknown checks.',allowed:['product']},
  'wls_findings_context':{description:'Read scoped retained finding dimensions for an exact admitted projection and view cutoff; no computation.',allowed:['product','projectionRef','cutoff']},
  'wls_scientific_context':{description:'Inspect owner-linked retained Bench or Recompiler receipts under an exact projection and cutoff; no computation or physical-validity claim.',allowed:['product','projectionRef','cutoff','ref']},
+ 'wls_analysis_context':{description:'Inspect an original retained product analysis for an exact projection and cutoff; no analytical execution or admission.',allowed:['product','projectionRef','cutoff']},
  'wls_evidence':{description:'Inspect exact retained evidence under its display rights.',allowed:['id']}
  ,'wls_measurement_context':{description:'Read scoped clocks, quality, quantity basis and uncertainty for an exact selection or a retained scientific fixture.',allowed:['product','cutoff','id','walkthrough']},
  'wls_retrieval':{description:'Read bounded eligible evidence or a registered read AST under explicit purpose/cutoff; no analytical execution, collection or admission.',allowed:['request']},
@@ -30,9 +31,10 @@ export function read(reader,name,args,{signal}={}){
   return reader[method](args.product);
  }
  if(name==='wls_findings_context'){if(Object.keys(args).sort().join(',')!=='cutoff,product,projectionRef'||typeof reader.findingsContext!=='function')throw new QueryError('unavailable','Scoped findings reader unbound');return reader.findingsContext(args);}
- if(name==='wls_scientific_context'){
-  if(typeof reader.scientificContext!=='function')throw new QueryError('unavailable','Scoped scientific reader unbound');
-  return reader.scientificContext(args,{signal});
+ if(['wls_scientific_context','wls_analysis_context'].includes(name)){
+  const method=name==='wls_scientific_context'?'scientificContext':'analysisContext';
+  if(typeof reader[method]!=='function')throw new QueryError('unavailable','Scoped retained reader unbound');
+  return reader[method](args,{signal});
  }
  if(name==='wls_evidence'){
   if(Object.keys(args).join(',')!=='id')throw new QueryError('malformed','Evidence identity required');

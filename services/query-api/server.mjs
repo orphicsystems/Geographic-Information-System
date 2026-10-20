@@ -42,17 +42,18 @@ export function createServer(reader){
    }
    if(url.pathname==='/v1/projection') return await send(200,await reader.query(url.searchParams));
    if(url.pathname==='/v1/evidence'&&[...url.searchParams.keys()].join(',')==='id') return await send(200,await reader.evidence(url.searchParams.get('id')));
-   if(url.pathname==='/v2/scientific-context'){
-    if(typeof reader.scientificContext!=='function')throw new QueryError('unavailable','Scoped scientific reader unbound');
+   if(['/v2/scientific-context','/v2/analysis-context'].includes(url.pathname)){
+    const scientific=url.pathname==='/v2/scientific-context',method=scientific?'scientificContext':'analysisContext';
+    if(typeof reader[method]!=='function')throw new QueryError('unavailable','Scoped retained reader unbound');
     const args={};for(const[k,v]of url.searchParams){
-     if(Object.hasOwn(args,k)||!['product','cutoff','projectionRef','ref'].includes(k)||Buffer.byteLength(v)>256)
-      throw new QueryError('malformed','Bounded unique scientific arguments required');
+     if(Object.hasOwn(args,k)||!['product','cutoff','projectionRef',...(scientific?['ref']:[])].includes(k)||Buffer.byteLength(v)>256)
+      throw new QueryError('malformed','Bounded unique retained arguments required');
      args[k]=v;
     }
     const abort=new AbortController();req.once('aborted',()=>abort.abort());
     res.once('close',()=>{if(!res.writableEnded)abort.abort();});
     const options={signal:abort.signal,deadline:performance.now()+8000};
-    return await send(200,await reader.scientificContext(args,options),options);
+    return await send(200,await reader[method](args,options),options);
    }
    if(url.pathname==='/v2/findings-context'){
     if(typeof reader.findingsContext!=='function')throw new QueryError('unavailable','Findings context unbound');

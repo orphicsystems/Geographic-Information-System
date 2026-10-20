@@ -49,7 +49,7 @@ export class ScientificPanel{
     :'No scientific results are pinned to this exact investigation.';
    for(const entry of history.entries){
     const li=document.createElement('li'),button=document.createElement('button');
-    button.textContent=scientificStatus(entry)+' · '+entry.operationId;
+    button.textContent=scientificStatus(entry)+' · '+entry.operationId+' · '+entry.occurrenceRef;
     button.dataset.occurrenceRef=entry.occurrenceRef;
     button.onclick=()=>void this.inspect(c,scope,history,entry);li.append(button);this.list.append(li);
    }
@@ -77,6 +77,7 @@ export class ScientificPanel{
    const dl=document.createElement('dl');
    for(const [label,value] of [
     ['Computation',entry.disposition],['Scientific receipt',entry.scientificStatus??'No accepted/held/refused scientific status applies'],
+    ['Product',scope.product],['Projection',scope.projectionRef],['View cutoff',scope.cutoff],
     ['Input cutoff',scope.inputCutoff],['Available at',entry.availableAt],['Admitted at',entry.admittedAt],
     ['Association','Owner-configured link to this investigation'],['Occurrence',entry.occurrenceRef],
     ['Original occurrence hash',entry.occurrenceDigest],['Native result',entry.resultRef??'No result retained'],

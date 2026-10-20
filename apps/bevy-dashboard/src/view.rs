@@ -211,6 +211,13 @@ pub(crate) fn fetch_scientific(scope:&crate::retained_science::Scope,reference:O
  if path.len()>4096{return Err("scientific_request_budget".into());}
  http_read(&path,None,Duration::from_secs(10))
 }
+pub(crate) fn fetch_analysis(scope:&crate::retained_science::Scope)->Result<Value,String>{
+ let encode=|s:&str|s.bytes().map(|b|if b.is_ascii_alphanumeric()||b"-_.~".contains(&b){(b as char).to_string()}else{format!("%{b:02X}")}).collect::<String>();
+ let path=format!("/v2/analysis-context?product={}&projectionRef={}&cutoff={}",
+  encode(&scope.product),encode(&scope.projection_ref),encode(&scope.cutoff));
+ if path.len()>4096{return Err("analysis_request_budget".into());}
+ http_read(&path,None,Duration::from_secs(10))
+}
 fn retrieval_artifact(reference:&str)->Result<Value,String>{
  if reference.is_empty()||reference.len()>256{return Err("retrieval_candidate_ref".into());}
  let encoded=reference.bytes().map(|b|if b.is_ascii_alphanumeric()||b"-_.~".contains(&b){(b as char).to_string()}else{format!("%{b:02X}")}).collect::<String>();

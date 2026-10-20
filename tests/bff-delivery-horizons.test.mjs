@@ -46,6 +46,47 @@ for(const endpoint of ['/api/findings','/api/analysis','/api/executions']){
  });
 }
 
+test('state polling rechecks the original analysis guard and removes it on projection replacement',async t=>{
+ const p=projection('projection:analysis-state'),value={schema:'fixture:analysis',private:'Original scoped outcome'};
+ let refuse=false,checks=0;
+ const reader={query:async()=>p,currentPolicyEpoch:async()=>'unchanged-policy',analysisContext:async()=>value,
+  authorizeDelivery:async(v,options)=>{
+   if(v===value){checks++;assert(options.signal instanceof AbortSignal);assert(Number.isFinite(options.deadline));
+    if(refuse)throw Object.assign(Error('Analysis identity became unavailable'),{code:'rights-blocked'});}
+   return permitted();
+  }};
+ const{send}=await server(t,reader);
+ assert.equal((await send('/api/projection?product=corridor&cutoff='+cutoff)).status,200);
+ assert.equal((await send('/api/analysis')).status,200);const delivered=checks;
+ assert.equal((await send('/api/state')).status,200);assert.equal(checks,delivered+1);
+ assert.equal((await send('/api/projection?product=corridor&cutoff='+cutoff)).status,200);
+ refuse=true;assert.equal((await send('/api/state')).status,200,'The replacement view has no old analysis guard');
+ refuse=false;assert.equal((await send('/api/analysis')).status,200);
+ refuse=true;const denied=await send('/api/state');assert.equal(denied.status,403);
+ assert(!denied.text.includes(value.private));assert(!denied.text.includes(p.id));
+});
+
+test('analysis and state polling budgets start before initial projection authorization',async t=>{
+ let tick=100,phase='idle',deadline,initial=false;
+ t.mock.method(performance,'now',()=>tick);
+ const p=projection('projection:analysis-budget'),value={schema:'fixture:analysis',private:'Bounded original result'};
+ const reader={query:async()=>p,currentPolicyEpoch:async()=>'unchanged-policy',
+  analysisContext:async(_scope,options)=>{
+   assert(initial);assert.equal(options.deadline,deadline);tick+=500;return value;
+  },authorizeDelivery:async(v,options)=>{
+   if(phase!=='idle'){
+    assert(options.signal instanceof AbortSignal);assert.equal(options.deadline,deadline);
+    if(v===p&&!initial){initial=true;tick+=500;}
+    if(phase==='state'&&v===value)tick=deadline;
+   }return permitted();
+  }};
+ const{send}=await server(t,reader);
+ assert.equal((await send('/api/projection?product=corridor&cutoff='+cutoff)).status,200);
+ phase='analysis';deadline=tick+8000;assert.equal((await send('/api/analysis')).status,200);
+ phase='state';initial=false;deadline=tick+4000;const denied=await send('/api/state');
+ assert(initial);assert.equal(denied.status,400);assert(!denied.text.includes(p.id));
+});
+
 for(const restore of [false,true]){
  test('saved view retains an earlier grant bound across later projection checks: '+(restore?'restore':'read'),{timeout:10000},async t=>{
   const p=projection('projection:saved');let calls=0;
