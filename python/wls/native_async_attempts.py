@@ -4,11 +4,15 @@ No upstream source is changed. The only native override observes a successfully
 saved checkpoint; it never writes one. Runtime use requires the separate fixed asynchronous bootstrap profile.
 """
 from copy import deepcopy
+import base64
+from datetime import datetime, timezone
+import re
 
 from .codec import digest, native_loads
 from .native_attempts import (
     NativeAttemptOwner, OPERATION, MAX_ATTEMPTS, _REQUIRED_CODE, _artifact_binding,
     _bytes_descriptor, _file_bytes, _hash, _keys, _same, _safe_root, _fail,
+    _ATTEMPT,
 )
 
 ASYNC_REQUIRED_CODE = _REQUIRED_CODE | frozenset({
@@ -165,6 +169,8 @@ class NativeAsyncAttemptOwner(NativeAttemptOwner):
         self._provider_emitted = True
 
     def execute(self, attempt):
+        if type(attempt) is str and attempt.startswith('replay_'):
+            _fail('native-replay-reserved-attempt')
         if self._dispatch_attempt is not None:
             _fail('native-async-owner-busy')
         self._dispatch_attempt = attempt
@@ -172,5 +178,100 @@ class NativeAsyncAttemptOwner(NativeAttemptOwner):
         self._claim_digest = None
         try:
             return super().execute(attempt)
+        finally:
+            self._dispatch_attempt = None
+
+    def replay(self, attempt, *, intent_ref, intent_file):
+        """Explicit original native replay; canonical intent is checked by Node.
+
+        The worker independently cross-binds original bytes and a reserved,
+        deterministic attempt. It does not claim access to Ledger or that the
+        native RecoveryStore persists a replay-of field.
+        """
+        self._check_live()
+        if self._dispatch_attempt is not None:
+            _fail('native-async-owner-busy')
+        if type(attempt) is not str or not _ATTEMPT.fullmatch(attempt):
+            _fail('native-attempt-id')
+        self._dispatch_attempt = attempt
+        self._claim_emitted = self._provider_emitted = False
+        self._claim_digest = None
+        try:
+            _keys(intent_file, {'sha256', 'sizeBytes', 'bytesBase64'}, 'native-replay-file')
+            if (type(intent_file['sizeBytes']) is not int
+                    or not 0 < intent_file['sizeBytes'] <= 16384
+                    or type(intent_file['bytesBase64']) is not str
+                    or len(intent_file['bytesBase64']) > 4 * ((16384 + 2) // 3)):
+                _fail('native-replay-file-budget')
+            raw = base64.b64decode(intent_file['bytesBase64'], validate=True)
+            if (len(raw) != intent_file['sizeBytes'] or _hash(raw) != intent_file['sha256']
+                    or base64.b64encode(raw).decode() != intent_file['bytesBase64']):
+                _fail('native-replay-original-bytes')
+            body = native_loads(raw.decode('utf-8'))
+            _keys(body, {'schema', 'profile', 'requestId', 'at', 'authority', 'conditions',
+                         'operation', 'ownerScopeDigest', 'hostPolicyDigest',
+                         'originalRetentionRef', 'sourceRefs', 'original', 'limitation'},
+                  'native-replay-intent-fields')
+            if (body['schema'] != 'wls.native-replay-intent.v1'
+                    or body['profile'] != 'wls.native-replay-point-4k.v1'
+                    or type(body['requestId']) is not str
+                    or not re.fullmatch(r'replay-request-[0-9a-f]{32}', body['requestId'])
+                    or body['operation'] != OPERATION
+                    or body['ownerScopeDigest'] != digest(self._scope)
+                    or body['hostPolicyDigest'] != self._policy_digest
+                    or body['sourceRefs'] != self._refs
+                    or attempt != 'replay_' + digest(body)[7:]
+                    or intent_ref != 'wls:ncp-replay-intent:' + attempt
+                    or body['limitation'] != 'Explicit owner replay intent; not an upstream native lineage field, recovery, or a new source-truth claim.'):
+                _fail('native-replay-intent-binding')
+            authority, conditions = body['authority'], body['conditions']
+            if (type(authority) is not str or not authority.strip() or len(authority) > 256
+                    or authority.startswith(('notationsos.', 'wls.'))
+                    or type(conditions) is not list or not 1 <= len(conditions) <= 32
+                    or any(type(c) is not str or not c.strip() or len(c) > 4096 for c in conditions)):
+                _fail('native-replay-author-scope')
+            if (type(body['at']) is not str
+                    or not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?(?:Z|[+-]\d\d:\d\d)', body['at'])
+                    or datetime.fromisoformat(body['at']) > datetime.now(timezone.utc)):
+                _fail('native-replay-intent-time')
+            original = body['original']
+            _keys(original, {'attempt', 'sessionId', 'executionId', 'resultId', 'responseDigest'},
+                  'native-replay-original-fields')
+            prior = self._readback(original['attempt'], reused=True)
+            inspection = prior['inspection']
+            if (prior['nativeState'] != 'finished' or prior['nativeResponse']['status'] != 'completed'
+                    or inspection is None or inspection['retentionEligible'] is not True
+                    or original['attempt'] == attempt
+                    or original['sessionId'] != inspection['sessionId']
+                    or original['executionId'] != inspection['executionId']
+                    or original['resultId'] != inspection['resultId']
+                    or original['responseDigest'] != prior['responseFile']['sha256']
+                    or body['originalRetentionRef'] != 'wls:ncp-attempt:' + inspection['executionId']):
+                _fail('native-replay-original-binding')
+            workspace = native_loads(base64.b64decode(
+                prior['artifacts']['workspace']['bytesBase64'], validate=True).decode('utf-8'))
+            if datetime.fromisoformat(body['at']) < datetime.fromisoformat(workspace['saved_at']):
+                _fail('native-replay-before-original-publication')
+            state, _, _ = self._snapshot()
+            reused = attempt in state['attempts']
+            if not reused:
+                if len(state['attempts']) >= MAX_ATTEMPTS:
+                    _fail('native-attempt-capacity')
+                self._authorization()
+                if self._cancelled is not None and self._cancelled.is_set():
+                    _fail('native-cancelled-before-dispatch')
+                with self._open_host(resume=True) as host:
+                    self._checked_runtime()
+                    _safe_root(self._root, self._root_identity)
+                    result = host.call('net_replay', {
+                        'original_attempt': original['attempt'], 'new_attempt': attempt,
+                    })
+                    if type(result.get('reused_response')) is not bool:
+                        _fail('native-transport-retry-indicator')
+                    reused = result['reused_response']
+            return self._readback(attempt, reused=reused)
+        except BaseException:
+            self._retired = True
+            raise
         finally:
             self._dispatch_attempt = None

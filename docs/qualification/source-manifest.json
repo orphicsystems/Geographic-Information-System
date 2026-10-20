@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:19fb351d1a824815c42e0477249e929595fb5447a2819ce68e07477f1e510cfa",
+  "revision": "sha256:d44a08b16095c672ed3b856f7a985e53873b5a32037ed441fbea5a086b1ee1db",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -1308,6 +1308,14 @@
       "sha256": "ccd9e8e792ca2f864765dcd982a6e5c1fc42e342fdb1f30207e3a02b2e5f9112"
     },
     {
+      "path": "docs/map-workbench/github-review-pins.json",
+      "sha256": "b021d65c07c14fa26a7fca897a5ef52ab39e9427938c2ead7bee30df5ad16bf6"
+    },
+    {
+      "path": "docs/map-workbench/runtime-selection.json",
+      "sha256": "70b02048462d9c34c0734c960665611c570611b92fb7853f9e5c0f09b88c9b8a"
+    },
+    {
       "path": "docs/reference-inventory/vendored-runtime.json",
       "sha256": "6342e586257053ee4c6c762b7c0b94ac26f0b4fc6943381a93a90db9146e1244"
     },
@@ -1613,11 +1621,11 @@
     },
     {
       "path": "python/wls/native_async_attempt_worker.py",
-      "sha256": "f5746e9c36a39770651f10cbf831d7399c2cc76d422d12af5a23cc1c0edaeee9"
+      "sha256": "748c7ae0d37fa8f65aee5de22330a3c64bbe6e0d0cd347cb1f5d02afd35cf100"
     },
     {
       "path": "python/wls/native_async_attempts.py",
-      "sha256": "28b75c884dbabc9000754f1efb42abfb16f135c10e0ef0038125c08283fba3e5"
+      "sha256": "304c8cd352d986bbac20be69ca9326352a351e988db4f8774df93acb7c56039d"
     },
     {
       "path": "python/wls/native_attempt_inspection.py",
@@ -1849,7 +1857,7 @@
     },
     {
       "path": "services/pipeline/native-async-attempts.mjs",
-      "sha256": "1bbc89886f3059772436387152cba66dc197434e2d45dba288b051e81104205e"
+      "sha256": "a43e00b78f468ad8916c63e1c675435ce6f6309a887dabcf41be5d17c8676a38"
     },
     {
       "path": "services/pipeline/native-attempt-process.mjs",
@@ -1857,11 +1865,11 @@
     },
     {
       "path": "services/pipeline/native-attempt-readback.mjs",
-      "sha256": "eee35d7ed85653a4bda24dfcce88747b260b10f31e0ac5a7124771ea20afe914"
+      "sha256": "8aa44b776f229a59b2a58fb184b96b261d91dab8fdc1ed74e552510754ed2fb2"
     },
     {
       "path": "services/pipeline/native-attempt-retention.mjs",
-      "sha256": "d4d5d351379619f51a6760b7f1388bcc28472f679600ddfa11e7cffde2de020c"
+      "sha256": "c4fce04212229f13857318732135f90a7f5b6ba96b4b2cb9a4b726648abe0754"
     },
     {
       "path": "services/pipeline/native-attempt-scope.mjs",
@@ -1873,7 +1881,11 @@
     },
     {
       "path": "services/pipeline/native-owned-process.mjs",
-      "sha256": "d891576536e5287ed10ed9b18cbbe5c91282f0ee7cb14ebf08180160393f218c"
+      "sha256": "868aa1dcf75a67acbea56590a076a0717b4dfc7e26ee59e9241a24a43c76bcef"
+    },
+    {
+      "path": "services/pipeline/native-replay-plan.mjs",
+      "sha256": "9ba18dbd8bb28ed48d6b230ab4d8493089fc4d59764ca878a941510d646dfe2b"
     },
     {
       "path": "services/pipeline/packets.mjs",
@@ -2029,7 +2041,7 @@
     },
     {
       "path": "source-registry/native-async-attempt-owner-profile.json",
-      "sha256": "66b9dc5b449c955570b9e752b4c248fc2a2238ead5b1932d75a7793e27704036"
+      "sha256": "630bbbbb52258815a28f0d44283257d16ff23ce3102ded66b5c6f8a2448f140d"
     },
     {
       "path": "source-registry/native-attempt-owner-profile.json",
@@ -2181,7 +2193,7 @@
     },
     {
       "path": "tests/native-async-attempt-process.test.mjs",
-      "sha256": "9ce8ae57c35f0457ed282244ebd7181ed7a9380af91ccdf761f78acb9674152b"
+      "sha256": "a77bae7cbbd906e52400ddde8ede075e7ff89cd163898f58882a867afb742eba"
     },
     {
       "path": "tests/native-attempt-ledger.test.mjs",
@@ -2198,6 +2210,14 @@
     {
       "path": "tests/native-attempt-readback.test.mjs",
       "sha256": "18ddeb1e6dedb8cf4d8ee3359855a91388986d2c24033f774e08dbf90be23456"
+    },
+    {
+      "path": "tests/native-replay-ledger.test.mjs",
+      "sha256": "d87075a569d61d7c98c94c6d40d9132cc5a994dcfeaf1f1cfe8132cb5b077606"
+    },
+    {
+      "path": "tests/native-replay-plan.test.mjs",
+      "sha256": "01705d335503dc9386e5ec241a265658f18b09b0c586da9e289a975f9e70ad4a"
     },
     {
       "path": "tests/numeric.test.mjs",
@@ -2405,7 +2425,7 @@
     },
     {
       "path": "tests/test_native_async_attempts.py",
-      "sha256": "e69d5d11580d2489fd9648123138a79ac8b1918ebaf8e32b8780b52c2173848e"
+      "sha256": "a5e8cf7b059a185c4d9e9eb0a99aa1d1cc3cc1c834f1f53300665477f8c24b5b"
     },
     {
       "path": "tests/test_native_attempt_worker.py",
@@ -2437,7 +2457,7 @@
     },
     {
       "path": "tests/test_private_package.py",
-      "sha256": "078dbb91e25a330fb0279d3f194b49afbdcd7477577130df6877d1fc12513f38"
+      "sha256": "3aed4d552864f229fa6156ece3666db1486b6289182add05cdd5c6e8f9cf3a7c"
     },
     {
       "path": "tests/test_qualification_lock.py",
@@ -2685,7 +2705,7 @@
     },
     {
       "path": "tools/freeze_source_manifest.py",
-      "sha256": "e08865e7021889edf871b3f77f049a6e84ed64058623325ba858500dc24a6c25"
+      "sha256": "ccbad484d5271413b68336180e097d869835f70419a0f0ba9a349eb5a998c3ab"
     },
     {
       "path": "tools/generate_packet_adapter_contracts.py",

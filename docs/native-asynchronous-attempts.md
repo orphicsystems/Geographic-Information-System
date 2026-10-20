@@ -68,6 +68,8 @@ silently interchanged. Runtime requests never supply or approve code hashes.
 
 Authored controller doubles test control failures and capacity, not native seals
 or genuine rights. Real CLI tests separately exercise original native completion,
-reopen and admission retry. Broad operations, replay lineage, full failed-worker
+reopen and admission retry. Explicit replay of a completed, canonically retained
+original is described in [native-replay.md](native-replay.md). Broad operations,
+recursive/unknown-original replay, full failed-worker
 diagnostics, browser submission, production roles and physical hardware acceptance
 remain open. Qualification receipts record the exact frozen source tested.

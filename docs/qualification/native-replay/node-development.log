@@ -1,0 +1,35 @@
+✔ bounded queue, targeted pending cancellation, original observations and same-attempt handle retry (244.847327ms)
+✔ loss after a native claim is recovery-required, pending work stays unaccepted and no init retry occurs (53.217066ms)
+✔ loss before acknowledgment leaves acceptance unknown, never falsely unaccepted (34.140912ms)
+✔ current source revocation aborts owned work and withholds cached metadata/results (39.428296ms)
+✔ aborting a wait stops only consumption; explicit cancellation targets the owned job (43.484418ms)
+✔ job selectors are snapshotted before awaits and accessors/unknown fields never trigger source reads (40.457941ms)
+✔ actual native async controller returns without awaiting execution and resumes original result after close (1926.002995ms)
+✔ initialization requires a native claim observation and read-only reopen cannot initialize (33.342246ms)
+✔ global asynchronous capacity is two and close waits for actual owned process settlement (102.969751ms)
+✔ queued descriptors expire without claiming native work (36.001731ms)
+✔ finished cache expiry removes only disposable handles and never initiates native work (60.0325ms)
+▶ actual async process delivers original durable claim before final native readback and never accepts twice
+  ✔ claim transport binds policy, original checkpoint bytes, inputs and native unknown response (6.953037ms)
+  ✔ native floating spelling is checked from exact sealed bytes, without JS reserialization (3.8791ms)
+  ✔ dispatch observation is bound to the exact original accepted checkpoint (0.235307ms)
+  ✔ stream keeps exact terminal bytes across every chunk boundary (115.068949ms)
+✔ actual async process delivers original durable claim before final native readback and never accepts twice (1914.377054ms)
+✔ framed transport refuses missing/truncated/duplicate/out-of-order or oversized messages (1.715946ms)
+✔ owner initialization and retry retain separate native actions and immutable candidates (207.500901ms)
+✔ post-native rights refusal withholds readback and blocks another dispatch (21.549074ms)
+✔ busy refuses overlap and close requests owned cancellation without replacement work (17.22594ms)
+✔ invalid native output retires owner and never retries automatically (14.772327ms)
+✔ missing trusted callback permit refuses before a native process (2.123767ms)
+✔ 4097 source bytes refuse before a native process (6.039892ms)
+✔ canonical replay intent precedes original native replay and immutable transport retries cannot execute twice (9022.350794ms)
+✔ replay intent is separate from native identity and keeps one immutable retry key (43.243673ms)
+✔ unknown original work, forged retention, changed authority and unbounded intent refuse (25.040574ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11013.90031

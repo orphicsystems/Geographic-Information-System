@@ -1,0 +1,21 @@
+{
+  "schema": "wls.frozen-input-closure-correction.v1",
+  "priorSourceRevision": "sha256:3210c84dfce14e0a7675dd1a046360c2db5d1267f1578f84d3076dc35400ae24",
+  "recordedAt": "2026-10-20T12:17:07.578174+00:00",
+  "detector": "tests/map-contract.test.mjs reads both metadata files; tools/map_runtime_inventory.mjs consumes review pins to build runtime selection.",
+  "missingFromPriorManifest": [
+    {
+      "path": "docs/map-workbench/github-review-pins.json",
+      "sha256": "b021d65c07c14fa26a7fca897a5ef52ab39e9427938c2ead7bee30df5ad16bf6",
+      "sizeBytes": 30999,
+      "sameBytesInActualReconstruction": true
+    },
+    {
+      "path": "docs/map-workbench/runtime-selection.json",
+      "sha256": "70b02048462d9c34c0734c960665611c570611b92fb7853f9e5c0f09b88c9b8a",
+      "sizeBytes": 9724,
+      "sameBytesInActualReconstruction": true
+    }
+  ],
+  "scope": "Preserved actual metadata for the prior passing tests; source/package freeze must include these qualification inputs before finalizing."
+}

@@ -1,0 +1,12 @@
+/workspace/World-Logistics-System/local-results/clean-checkout-1792498332973275389/.venv 0
+requirements.hashed.lock 0
+--ignore-scripts 0
+tools/check_runtime_pins.py 0
+tools/qualify.py 0
+Traceback (most recent call last):
+  File "/tmp/wls-finalize-native-replay.py", line 24, in <module>
+    require({'docs/map-workbench/github-review-pins.json','docs/map-workbench/runtime-selection.json'} <= {r['path'] for r in manifest['files']},'Map qualification inputs missing from freeze; preserve this snapshot and extend build inputs before finalizing')
+  File "/tmp/wls-finalize-native-replay.py", line 12, in require
+    if not v:raise ValueError(m)
+             ^^^^^^^^^^^^^^^^^^^
+ValueError: Map qualification inputs missing from freeze; preserve this snapshot and extend build inputs before finalizing

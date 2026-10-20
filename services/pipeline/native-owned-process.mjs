@@ -24,9 +24,11 @@ export function ownedNativeProcess(request,{nativeOutputRoot,mode,signal,timeout
   ||Buffer.byteLength(nativeOutputRoot)>4096||nativeOutputRoot.includes('\0')
   ||!['initialize','resume'].includes(mode))
   throw failure('NATIVE_ATTEMPT_PROCESS_SCOPE');
- if(!fields(request,['schema','action','attempt','authorizationValidUntil','configuration'])
+ const actionDescriptor=object(request)?Object.getOwnPropertyDescriptor(request,'action'):null;
+ const replayRequest=protocol==='async'&&actionDescriptor&&'value'in actionDescriptor&&actionDescriptor.value==='replay';
+ if(!fields(request,['schema','action','attempt','authorizationValidUntil','configuration',...(replayRequest?['replay']:[])])
   ||request.schema!==config.schema
-  ||!['execute','reopen'].includes(request.action)
+  ||!(protocol==='async'?['execute','reopen','replay']:['execute','reopen']).includes(request.action)
   ||typeof request.attempt!=='string'||!/^[A-Za-z][A-Za-z0-9_-]{0,79}$/.test(request.attempt)
   ||!fields(request.configuration,['scope','payload','artifactRefs','sourceBytesBase64'])
   ||mode==='initialize'&&request.action!=='execute')

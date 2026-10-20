@@ -1,6 +1,7 @@
 """Original native claims with owned lifecycle observations, not a second journal."""
 from contextlib import closing
 from copy import deepcopy
+from datetime import datetime, timezone
 import base64
 import hashlib
 import io
@@ -47,6 +48,94 @@ def test_observer_inherits_original_native_execution_replay_and_dispatch():
     for name in ['execute', 'replay', 'call', 'validate_plan']:
         assert getattr(observed, name) is getattr(AgentHost, name)
     assert observed._checkpoint is not AgentHost._checkpoint
+
+
+def replay_control(original, config, *, mutate=None):
+    # Authored standalone control bytes. Actual Ledger admission is a separate
+    # Node owner boundary; this fixture never claims to have admitted anything.
+    time.sleep(.002)
+    inspected = original['inspection']
+    body = {
+        'schema': 'wls.native-replay-intent.v1', 'profile': 'wls.native-replay-point-4k.v1',
+        'requestId': 'replay-request-' + '1' * 32,
+        'at': datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00', 'Z'),
+        'authority': 'fixture:replay-owner', 'conditions': ['Authored native replay fixture only.'],
+        'operation': 'wls.geo.inspect-source.v1',
+        'ownerScopeDigest': original['ownerScopeDigest'],
+        'hostPolicyDigest': original['hostPolicyDigest'],
+        'originalRetentionRef': 'wls:ncp-attempt:' + inspected['executionId'],
+        'sourceRefs': config['artifact_refs'],
+        'original': {'attempt': original['attempt'], 'sessionId': inspected['sessionId'],
+                     'executionId': inspected['executionId'], 'resultId': inspected['resultId'],
+                     'responseDigest': original['responseFile']['sha256']},
+        'limitation': 'Explicit owner replay intent; not an upstream native lineage field, recovery, or a new source-truth claim.',
+    }
+    if mutate:
+        mutate(body)
+    attempt = 'replay_' + digest(body)[7:]
+    return attempt, {'intent_ref': 'wls:ncp-replay-intent:' + attempt,
+                     'intent_file': _bytes_descriptor(json.dumps(body, ensure_ascii=False, separators=(',', ':')).encode())}
+
+
+def test_explicit_native_replay_creates_new_identity_and_retry_only_reopens(tmp_path, fixed_async, monkeypatch):
+    config = configuration(); events = []; worker = fixed_async[0]
+    execute = worker.execute; calls = []
+    def counted(*args, **kwargs):
+        calls.append(args[0]); return execute(*args, **kwargs)
+    monkeypatch.setattr(worker, 'execute', counted)
+    with owner(tmp_path / 'replay', fixed_async, events.append, config=config) as running:
+        original = running.execute('one')
+        attempt, control = replay_control(original, config)
+        events.clear()
+        replayed = running.replay(attempt, **control)
+        assert replayed['nativeResponse']['status'] == 'completed'
+        for key in ['sessionId', 'executionId', 'resultId']:
+            assert replayed['inspection'][key] != original['inspection'][key]
+        assert [e['schema'] for e in events] == ['wls.native-attempt-accepted.v1', 'wls.native-attempt-provider-dispatch.v1']
+        assert all(e['attempt'] == attempt for e in events)
+        assert len(calls) == 2
+        events.clear()
+        monkeypatch.setattr(worker, 'execute', lambda *a, **k: pytest.fail('Replay transport retry executed'))
+        again = running.replay(attempt, **control)
+        assert again['reusedResponse'] is True and again['artifacts'] == replayed['artifacts']
+        assert running.reopen('one')['artifacts'] == original['artifacts']
+        assert not events
+        with pytest.raises(ValueError, match='reserved-attempt'):
+            running.execute(attempt)
+        assert running.reopen(attempt)['inspection'] == replayed['inspection']
+
+
+def test_lost_replay_claim_ack_remains_unknown_and_original_stays_literal(tmp_path, fixed_async, monkeypatch):
+    config = configuration(); broken = False; root = tmp_path / 'replay-loss'
+    def emit(frame):
+        if broken:
+            raise BrokenPipeError('authored replay claim delivery loss')
+    with owner(root, fixed_async, emit, config=config) as running:
+        original = running.execute('one'); attempt, control = replay_control(original, config)
+        broken = True
+        monkeypatch.setattr(fixed_async[0], 'execute', lambda *a, **k: pytest.fail('Unacknowledged replay dispatched'))
+        with pytest.raises(BrokenPipeError):
+            running.replay(attempt, **control)
+    with owner(root, fixed_async, lambda f: pytest.fail('Read/retry emitted new claim'), config=config, resume=True) as restored:
+        unknown = restored.replay(attempt, **control)
+        assert unknown['nativeState'] == 'claimed'
+        assert unknown['nativeResponse']['execution_outcome'] == 'unknown'
+        assert unknown['inspection'] is None
+        assert restored.reopen('one')['artifacts'] == original['artifacts']
+
+
+def test_replay_rejects_a_redigested_intent_that_names_different_original_bytes(tmp_path, fixed_async, monkeypatch):
+    config = configuration(); root = tmp_path / 'forged-replay'
+    with owner(root, fixed_async, lambda f: None, config=config) as running:
+        original = running.execute('one')
+        attempt, control = replay_control(original, config, mutate=lambda body: body['original'].update(responseDigest='sha256:' + '0' * 64))
+        monkeypatch.setattr(fixed_async[0], 'execute', lambda *a, **k: pytest.fail('Forged replay dispatched'))
+        with pytest.raises(ValueError, match='original-binding'):
+            running.replay(attempt, **control)
+    with owner(root, fixed_async, lambda f: None, config=config, resume=True) as restored:
+        assert restored.reopen('one')['artifacts'] == original['artifacts']
+        with pytest.raises(ValueError, match='not-found'):
+            restored.reopen(attempt)
 
 
 def test_original_claim_precedes_provider_and_retries_emit_no_new_acceptance(tmp_path, fixed_async, monkeypatch):

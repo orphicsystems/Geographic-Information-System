@@ -10,8 +10,11 @@ import {resolveNativeAttemptScope,recheckNativeAttemptScope,fenceNativeAttemptSc
 import {nativeAsyncAttemptProcess} from './native-async-attempt-process.mjs';
 import {decodeNativeAccepted,decodeNativeProviderDispatch} from './native-async-attempt-readback.mjs';
 import {decodeNativeAsyncAttemptReadback} from './native-attempt-readback.mjs';
-import {retainNativeReadback} from './native-attempt-retention.mjs';
+import {retainNativeReadback,verifyNativeDocument,admitNativeDocument} from './native-attempt-retention.mjs';
 import {parseTime} from '../query-api/query.mjs';
+import {boundedRead} from './read-budget.mjs';
+import {nativeReplayPlan,nativeReplayLineagePlan} from './native-replay-plan.mjs';
+import {sha} from '../../adapters/persistent-ledger.mjs';
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&[Object.prototype,null].includes(Object.getPrototypeOf(v));
 const fields=(v,required,optional=[])=>object(v)&&required.every(k=>Object.hasOwn(v,k))&&Reflect.ownKeys(v).every(k=>typeof k==='string'&&(required.includes(k)||optional.includes(k))&&'value'in Object.getOwnPropertyDescriptor(v,k));
 const clone=v=>parseStrict(jsonWire(v)),failure=code=>Object.assign(Error(code),{code});
@@ -56,11 +59,11 @@ export async function openNativeAttemptController(ledger,options){
  function removeExpired(){
   const now=Date.now();
   for(const [id,job] of jobs)if(job.finished&&(now>=job.expiresAt||performance.now()>=job.expiresMono)){
-   jobs.delete(id);if(attempts.get(job.attempt)===job)attempts.delete(job.attempt);job.readback=null;job.accepted=null;
+   jobs.delete(id);if(attempts.get(job.attempt)===job)attempts.delete(job.attempt);job.readback=null;job.accepted=null;job.replayPlan=null;job.replayIntent=null;job.replay=null;
   }
  }
  function clearProtected(){
-  for(const job of jobs.values()){job.readback=null;job.accepted=null;}
+  for(const job of jobs.values()){job.readback=null;job.accepted=null;job.replayPlan=null;job.replayIntent=null;job.replay=null;}
   active?.controller.abort();
   for(const job of [...queue])finishUnsubmitted(job,'NATIVE_ASYNC_ACCESS_UNAVAILABLE');
  }
@@ -82,6 +85,7 @@ export async function openNativeAttemptController(ledger,options){
   const inspection=job.readback?.value.inspection;
   const value=freeze({schema:'wls.native-job-view.v1',job:job.id,attempt:job.attempt,phase:job.phase,durableAccepted:job.nativeAccepted,cancellationRequested:job.cancelRequested,
    lastObservedCheckpointDigest:job.accepted?.value.checkpointFile.sha256??null,
+   replayIntentRef:job.replayPlan?.intentRef??null,
    nativeState:job.readback?.value.nativeState??null,nativeStatus:job.readback?.value.nativeResponse.status??null,
    nativeDisposition:inspection?.disposition??null,nativeSessionId:inspection?.sessionId??null,nativeExecutionId:inspection?.executionId??null,nativeResultId:inspection?.resultId??null,
    progress:{fraction:null,stage:job.phase},error:job.error,authorization:permit,
@@ -100,15 +104,52 @@ export async function openNativeAttemptController(ledger,options){
   let bytes=[...jobs.values()].reduce((n,j)=>n+(j.readback?.wire.length??0),0);
   for(const job of jobs.values())if(bytes>MAX_CACHE_BYTES&&job.finished&&job.readback){bytes-=job.readback.wire.length;job.readback=null;}
  }
+ async function verifyReplayRecords(plan,action,signal,intent){
+  for(const request of [...plan.originalPlan.records,...plan.records]){
+   const {permit}=await authorize(action,'replay-control-readback',plan.attempt,signal,intent);
+   available();cancelled(signal);deliveryPermit(permit);await verifyNativeDocument(ledger,request);
+  }
+ }
+ async function restoreReplayControl(job){
+  const signal=job.controller.signal;
+  await authorize('reopen','replay-control-read',job.attempt,signal);
+  const intentRef='wls:ncp-replay-intent:'+job.attempt;
+  const retained=await boundedRead(ledger,{signal,deadline:performance.now()+5000}).ledger.read(intentRef);
+  if(retained.bytes.length>16384)throw failure('NATIVE_REPLAY_INTENT_BUDGET');
+  const body=parseStrict(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(retained.bytes));
+  const original=body.original?.attempt;
+  if(job.attempt!=='replay_'+digest(body).slice(7)||typeof original!=='string'
+   ||!/^[A-Za-z][A-Za-z0-9_-]{0,79}$/.test(original)||original.startsWith('replay_'))throw failure('NATIVE_REPLAY_CONTROL_UNAVAILABLE');
+  const {current,permit}=await authorize('reopen','original-native-read',job.attempt,signal,body);
+  live();cancelled(signal);deliveryPermit(permit);job.started=true;job.nativeAccepted=null;job.phase='dispatching';
+  // Both processes in this recovery path are read-only. The existing global
+  // and per-root slot remains held across them; no writer can overlap here.
+  const wire=await nativeAsyncAttemptProcess({schema:'wls.native-async-attempt-request.v1',
+   action:'reopen',attempt:original,authorizationValidUntil:permit.validUntil,configuration:current.configuration},
+   {nativeOutputRoot:fixed.nativeOutputRoot,mode:'resume',signal,timeoutMs:fixed.timeoutMs,
+    onObservation(){throw failure('NATIVE_REPLAY_READ_EMITTED_CLAIM');}});
+  const readback=decodeNativeAsyncAttemptReadback(wire,{attempt:original,nativeScope:pinned.nativeScope,prior:policy});
+  policy=freeze(clone(readback.policy));
+  const receiptRef='wls:ncp-attempt:'+readback.value.inspection?.executionId;
+  await authorize('reopen','original-canonical-read',job.attempt,signal,body);
+  const receipt=await boundedRead(ledger,{signal,deadline:performance.now()+5000}).ledger.read(receiptRef);
+  const value=parseStrict(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(receipt.bytes));
+  const plan=nativeReplayPlan(readback,pinned,value,
+   {requestId:body.requestId,at:body.at,authority:body.authority,conditions:body.conditions},fixed);
+  if(plan.attempt!==job.attempt||plan.intentRef!==intentRef)throw failure('NATIVE_REPLAY_CONTROL_UNAVAILABLE');
+  await verifyReplayRecords(plan,'reopen',signal,plan.body);
+  job.replayPlan=plan;job.replayIntent=freeze(clone(plan.body));
+ }
  async function run(job){
   let original;
   try{
-   const {current,permit}=await authorize(job.action,job.action==='execute'?'dispatch':'native-read',job.attempt,job.controller.signal);
+   if(job.action==='reopen'&&job.attempt.startsWith('replay_'))await restoreReplayControl(job);
+   const {current,permit}=await authorize(job.action,job.action==='reopen'?'native-read':'dispatch',job.attempt,job.controller.signal,job.replayIntent??null);
    live();cancelled(job.controller.signal);deliveryPermit(permit);
    job.phase='dispatching';job.nativeAccepted=null;job.started=true;job.dispatchMode=mode;
-   original=await nativeAsyncAttemptProcess({schema:'wls.native-async-attempt-request.v1',action:job.action,attempt:job.attempt,authorizationValidUntil:permit.validUntil,configuration:current.configuration},{nativeOutputRoot:fixed.nativeOutputRoot,mode:job.dispatchMode,signal:job.controller.signal,timeoutMs:fixed.timeoutMs,onObservation(frame){
+   original=await nativeAsyncAttemptProcess({schema:'wls.native-async-attempt-request.v1',action:job.action,attempt:job.attempt,authorizationValidUntil:permit.validUntil,configuration:current.configuration,...(job.replay?{replay:job.replay}:{})},{nativeOutputRoot:fixed.nativeOutputRoot,mode:job.dispatchMode,signal:job.controller.signal,timeoutMs:fixed.timeoutMs,onObservation(frame){
     if(frame.schema==='wls.native-attempt-accepted.v1'){
-     if(job.action!=='execute'||job.accepted)throw failure('NATIVE_ASYNC_DUPLICATE_CLAIM');
+     if(job.action==='reopen'||job.accepted)throw failure('NATIVE_ASYNC_DUPLICATE_CLAIM');
      job.accepted=decodeNativeAccepted(frame,{attempt:job.attempt,nativeScope:pinned.nativeScope,prior:policy});
      policy=freeze(clone(job.accepted.policy));mode='resume';job.nativeAccepted=true;job.phase='native-claimed';
     }else{
@@ -124,7 +165,7 @@ export async function openNativeAttemptController(ledger,options){
    policy=freeze(clone(readback.policy));mode='resume';job.nativeAccepted=true;
    // Actual native exit/readback wins over a late cancel request. Rights are
    // separately checked for delivery, never used to rewrite the native outcome.
-   await authorize(job.action,'delivery',job.attempt,undefined);
+   await authorize(job.action,'delivery',job.attempt,undefined,job.replayIntent??null);
    job.readback=readback;job.phase='finished';job.error=null;
   }catch(error){
    job.readback=null;
@@ -147,21 +188,27 @@ export async function openNativeAttemptController(ledger,options){
   if(job.finished)return;
   if(active===job)job.controller.abort();else{finishUnsubmitted(job,'NATIVE_ASYNC_CANCELLED_BEFORE_DISPATCH');pump();}
  }
- async function submit(args,action='execute'){
+ async function submit(args,action='execute',replayPlan=null){
   live();removeExpired();
-  if(action==='reopen'&&mode==='initialize')throw failure('NATIVE_ASYNC_INITIALIZE_REQUIRES_EXECUTE');
+  if(action!=='execute'&&mode==='initialize')throw failure('NATIVE_ASYNC_INITIALIZE_REQUIRES_EXECUTE');
   if(!fields(args,['attempt'],['signal'])||typeof args.attempt!=='string'||!/^[A-Za-z][A-Za-z0-9_-]{0,79}$/.test(args.attempt)||args.signal!==undefined&&!(args.signal instanceof AbortSignal))throw failure('NATIVE_ASYNC_ATTEMPT_ARGUMENT');
   cancelled(args.signal);
+  if(action==='execute'&&args.attempt.startsWith('replay_'))throw failure('NATIVE_REPLAY_RESERVED_ATTEMPT');
   const existing=attempts.get(args.attempt);
-  if(existing){if(existing.action!==action)throw failure('NATIVE_ASYNC_ATTEMPT_HANDLE_CONFLICT');const {permit}=await authorize(action,'existing-handle',args.attempt,args.signal);return view(existing,permit);}
+  if(existing){if(existing.action!==action)throw failure('NATIVE_ASYNC_ATTEMPT_HANDLE_CONFLICT');const {permit}=await authorize(action,'existing-handle',args.attempt,args.signal,existing.replayIntent??null);return view(existing,permit);}
   if(queue.length>=MAX_PENDING||jobs.size>=MAX_CACHED_JOBS)throw failure('NATIVE_ASYNC_BACKPRESSURE');
   let resolveDone,resolvePrepared;const done=new Promise(resolve=>resolveDone=resolve),prepared=new Promise(resolve=>resolvePrepared=resolve);
   const job={id:'native-job-'+randomBytes(16).toString('hex'),action,attempt:args.attempt,phase:'authorizing-unaccepted',nativeAccepted:false,cancelRequested:false,error:null,accepted:null,readback:null,dispatchObserved:false,started:false,finished:false,controller:new AbortController(),signal:args.signal??null,abortListener:null,done,resolveDone,prepared,resolvePrepared,expiresAt:Infinity,expiresMono:Infinity};
+  if(replayPlan){
+   const request=replayPlan.records.at(-1),bytes=request.bytes;
+   job.replay=freeze({intentRef:replayPlan.intentRef,intentFile:{sha256:sha(bytes),sizeBytes:bytes.length,bytesBase64:bytes.toString('base64')}});
+   job.replayIntent=freeze(clone(replayPlan.body));job.replayPlan=replayPlan;
+  }
   jobs.set(job.id,job);attempts.set(job.attempt,job);queue.push(job);job.enqueuedMono=performance.now();
   job.queueTimer=setTimeout(()=>{if(active!==job&&!job.finished){finishUnsubmitted(job,'NATIVE_ASYNC_QUEUE_EXPIRED');pump();}},60000);
   job.abortListener=()=>cancelJob(job);job.signal?.addEventListener('abort',job.abortListener,{once:true});if(job.signal?.aborted)cancelJob(job);
   try{
-   const {permit}=await authorize(action,'queue',job.attempt,job.controller.signal);
+   const {permit}=await authorize(action,'queue',job.attempt,job.controller.signal,job.replayIntent??null);
    if(job.finished)return view(job,permit);
    job.phase='queued-unaccepted';pump();return view(job,permit);
   }catch(error){if(!job.finished)finishUnsubmitted(job,'NATIVE_ASYNC_SUBMISSION_UNAVAILABLE');pump();throw error;}
@@ -169,6 +216,42 @@ export async function openNativeAttemptController(ledger,options){
  }
  pump.order=()=>queue[0]?.enqueuedMono??Infinity;
  controllers.add(pump);
+ function replay(args){
+  try{
+   live();
+   if(!fields(args,['job','intent'],['signal'])||!fields(args.intent,['requestId','at','authority','conditions']))throw failure('NATIVE_REPLAY_INTENT');
+   const selector=jobArgs(args,['intent']),intent=freeze(clone(args.intent));
+   requireExecutionAuthor(intent.authority,intent.conditions);
+   if(typeof intent.requestId!=='string'||!/^replay-request-[0-9a-f]{32}$/.test(intent.requestId)
+    ||intent.authority!==fixed.authority||digest(intent.conditions)!==digest(fixed.conditions)
+    ||parseTime(intent.at)>Date.now())throw failure('NATIVE_REPLAY_INTENT');
+   const originalJob=lookup(selector);
+   if(!originalJob.finished||!originalJob.readback)throw failure('NATIVE_ASYNC_RESULT_UNAVAILABLE');
+   if(originalJob.readback.value.nativeState!=='finished'||originalJob.readback.value.nativeResponse.status!=='completed'
+    ||originalJob.readback.value.inspection?.retentionEligible!==true)throw failure('NATIVE_REPLAY_ORIGINAL_NOT_QUALIFIED');
+   if(originalJob.attempt.startsWith('replay_'))throw failure('NATIVE_REPLAY_RECURSIVE_PROFILE_UNAVAILABLE');
+   if(originalJob.preparingReplay)throw failure('NATIVE_REPLAY_PREPARATION_BUSY');
+   if(typeof ledger.admit!=='function')throw failure('NATIVE_ASYNC_RETENTION_LEDGER');
+   const readback=originalJob.readback;originalJob.preparingReplay=true;
+   const task=Promise.resolve().then(async()=>{
+    await authorize('replay','original-retention',originalJob.attempt,selector.signal,intent);
+    const receiptRef='wls:ncp-attempt:'+readback.value.inspection?.executionId;
+    const receipt=await boundedRead(ledger,{signal:selector.signal,deadline:performance.now()+5000}).ledger.read(receiptRef);
+    const value=parseStrict(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(receipt.bytes));
+    const plan=nativeReplayPlan(readback,pinned,value,intent,fixed);
+    for(const request of plan.originalPlan.records){
+     const {permit}=await authorize('replay','original-readback',plan.attempt,selector.signal,plan.body);
+     live();cancelled(selector.signal);deliveryPermit(permit);await verifyNativeDocument(ledger,request);
+    }
+    for(const request of plan.records){
+     const {permit}=await authorize('replay','intent-admission',plan.attempt,selector.signal,plan.body);
+     live();cancelled(selector.signal);deliveryPermit(permit);await admitNativeDocument(ledger,request);
+    }
+    return submit({attempt:plan.attempt,...(selector.signal?{signal:selector.signal}:{})},'replay',plan);
+   });
+   const completed=task.finally(()=>{originalJob.preparingReplay=false;retentions.delete(completed);});retentions.add(completed);return completed;
+  }catch(error){return Promise.reject(error);}
+ }
  function retain(args){
   try{
    available();
@@ -184,7 +267,20 @@ export async function openNativeAttemptController(ledger,options){
    // process/dispatch capability, even after partial admission or cache expiry.
    const task=Promise.resolve().then(async()=>{
     await authorize('retain','before-admission',job.attempt,selector.signal,intent);
-    return retainNativeReadback({ledger,readback,pinned,intent,fixed,attempt:job.attempt,signal:selector.signal,authorize,live:available});
+    if(job.attempt.startsWith('replay_')){
+     if(!job.replayPlan)throw failure('NATIVE_REPLAY_CONTROL_UNAVAILABLE');
+     await verifyReplayRecords(job.replayPlan,'retain',selector.signal,intent);
+    }
+    const retained=await retainNativeReadback({ledger,readback,pinned,intent,fixed,attempt:job.attempt,signal:selector.signal,authorize,live:available});
+    if(!job.replayPlan)return retained;
+    const lineage=nativeReplayLineagePlan(readback,pinned,job.replayPlan,intent,fixed);
+    const {permit}=await authorize('retain','lineage-admission',job.attempt,selector.signal,intent);
+    available();cancelled(selector.signal);deliveryPermit(permit);
+    const admission=await admitNativeDocument(ledger,lineage.request);
+    const delivered=await authorize('retain','delivery',job.attempt,undefined,intent);
+    available();deliveryPermit(delivered.permit);
+    return freeze({...retained,schema:'wls.native-replay-retained.v1',replayLineageRef:lineage.id,
+     lineageAdmission:admission,authorization:delivered.permit});
    });
    const completed=task.finally(()=>{job.retaining=false;retentions.delete(completed);});retentions.add(completed);return completed;
   }catch(error){return Promise.reject(error);}
@@ -192,11 +288,12 @@ export async function openNativeAttemptController(ledger,options){
  return Object.freeze({
   submit:args=>submit(args),
   reopen:args=>submit(args,'reopen'),
+  replay,
   retain,
   async status(args){args=jobArgs(args);const {permit}=await authorize('status','delivery',null,args.signal);const job=lookup(args);return view(job,permit);},
   async wait(args){args=jobArgs(args);await authorize('wait','before-wait',null,args.signal);const job=lookup(args);await waitOnly(job.done,args.signal);const {permit}=await authorize('wait','delivery',job.attempt,args.signal);return view(job,permit);},
-  async inspect(args){args=jobArgs(args);const {permit}=await authorize('inspect','delivery',null,args.signal);const job=lookup(args);if(!job.readback)throw failure('NATIVE_ASYNC_RESULT_UNAVAILABLE');const value=freeze({schema:'wls.native-job-result.v1',job:job.id,attempt:job.attempt,readback:clone(job.readback.value),authorization:permit});available();deliveryPermit(permit);return value;},
+  async inspect(args){args=jobArgs(args);const {permit}=await authorize('inspect','delivery',null,args.signal);const job=lookup(args);if(!job.readback)throw failure('NATIVE_ASYNC_RESULT_UNAVAILABLE');const value=freeze({schema:'wls.native-job-result.v1',job:job.id,attempt:job.attempt,readback:clone(job.readback.value),replayControl:job.replayPlan?{intentRef:job.replayPlan.intentRef,requestRef:job.replayPlan.requestRef,original:clone(job.replayPlan.body.original)}:null,authorization:permit});available();deliveryPermit(permit);return value;},
   async cancel(args){args=jobArgs(args);const {permit}=await authorize('cancel','control',null,args.signal);const job=lookup(args);cancelJob(job);pump();return view(job,permit);},
-  close(){if(closePromise)return closePromise;closed=true;for(const job of [...queue])finishUnsubmitted(job,'NATIVE_ASYNC_OWNER_CLOSED');active?.controller.abort();closePromise=Promise.all([...jobs.values()].flatMap(j=>[j.done,j.prepared]).concat([...retentions].map(p=>p.catch(()=>{})))).then(()=>{for(const job of jobs.values()){job.readback=null;job.accepted=null;}jobs.clear();attempts.clear();controllers.delete(pump);roots.delete(fixed.nativeOutputRoot);notify();});return closePromise;},
+  close(){if(closePromise)return closePromise;closed=true;for(const job of [...queue])finishUnsubmitted(job,'NATIVE_ASYNC_OWNER_CLOSED');active?.controller.abort();closePromise=Promise.all([...jobs.values()].flatMap(j=>[j.done,j.prepared]).concat([...retentions].map(p=>p.catch(()=>{})))).then(()=>{for(const job of jobs.values()){job.readback=null;job.accepted=null;job.replayPlan=null;job.replayIntent=null;job.replay=null;}jobs.clear();attempts.clear();controllers.delete(pump);roots.delete(fixed.nativeOutputRoot);notify();});return closePromise;},
  });
 }

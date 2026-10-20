@@ -1,0 +1,782 @@
+{
+  "schema": "wls.maplibre-github-intake.v1",
+  "repositoryId": 1424870323,
+  "baseline": "602b3ea912b298a6e2216b7c1592d4c1ff5755ea",
+  "source": "GitHub plugin read-only metadata and exact ref lookup",
+  "archiveStatus": "No plugin archives attached; pins are review snapshots, not runtime qualification",
+  "queue": "NET then four Link repositories preserved; names and completion status not present in this workspace; no activation scheduled",
+  "references": [
+    {
+      "name": "maplibre-gl-components",
+      "id": "MREF-01",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-10-07T23:50:15Z",
+      "reviewedHead": "2194fa8d960a849596fcf81011db252d1075581e",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-components/LICENSE",
+          "sha256": "e79a50c62f1c137d93a4fb5e982b5d915d49bf88f7dc3997d77775678bffab77"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-components/package.json",
+          "sha256": "0c3598d1e0cae654a5532603741d11bd1009f21e4da5010b5fdba01db5e00191"
+        }
+      ],
+      "packageVersion": "0.31.2",
+      "peerDependencies": {
+        "@carbonplan/zarr-layer": ">=0.5.0",
+        "@deck.gl/core": ">=9.3.2",
+        "@deck.gl/geo-layers": ">=9.3.2",
+        "@deck.gl/mapbox": ">=9.3.2",
+        "@deck.gl/mesh-layers": ">=9.3.2",
+        "@developmentseed/deck.gl-geotiff": ">=0.7.0",
+        "@dvt3d/maplibre-three-plugin": ">=1.6.0",
+        "@geoman-io/maplibre-geoman-free": ">=0.5.0",
+        "jspdf": ">=4.2.1",
+        "maplibre-gl": ">=5.24.0",
+        "react": ">=19.2.6",
+        "react-dom": ">=19.2.6",
+        "three": ">=0.178.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "candidate narrow adapter; not-enabled until full source/API qualification and programme scheduling"
+    },
+    {
+      "name": "maplibre-gl-earth-engine",
+      "id": "MREF-02",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-10-04T17:19:51Z",
+      "reviewedHead": "b3b9d36d12a430e606fdf21c92661ca37dd590fa",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-earth-engine/LICENSE",
+          "sha256": "8c1ec2eadbee4b5a632b49679a177e02ed980079435a73449045aca3f2e7651e"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-earth-engine/package.json",
+          "sha256": "12bcd0310e150a11116e9dac401331cc8c03990e3da314913d97812cc7932fa5"
+        }
+      ],
+      "packageVersion": "0.4.2",
+      "peerDependencies": {
+        "maplibre-gl": ">=3.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build",
+        "ee:smoke": "DOTENV_CONFIG_PATH=.env node -r dotenv/config ./scripts/ee-smoke.mjs"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "not-enabled; source/access/rights/resource gates remain open"
+    },
+    {
+      "name": "maplibre-gl-extend",
+      "id": "MREF-03",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-09-22T06:45:12Z",
+      "reviewedHead": "3359c3f478b3cf06b04c8dc28c767cb504d3c55a",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-extend/LICENSE",
+          "sha256": "e79a50c62f1c137d93a4fb5e982b5d915d49bf88f7dc3997d77775678bffab77"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-extend/package.json",
+          "sha256": "92c696871261b8bf9d8d4caa763d6046909b26e4609ac0805c555adaf3924928"
+        }
+      ],
+      "packageVersion": "0.1.0",
+      "peerDependencies": {
+        "maplibre-gl": ">=4.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "candidate narrow adapter; not-enabled until full source/API qualification and programme scheduling"
+    },
+    {
+      "name": "maplibre-gl-geo-editor",
+      "id": "MREF-04",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-10-08T00:01:52Z",
+      "reviewedHead": "7d3d6ef249a80587c6207a9ad88ded8105416627",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-geo-editor/LICENSE",
+          "sha256": "8c1ec2eadbee4b5a632b49679a177e02ed980079435a73449045aca3f2e7651e"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-geo-editor/package.json",
+          "sha256": "7a1e41bf7ab047fe9c987e686e1c3d00a8bb5c8eef671dd69735f9fa571b33de"
+        }
+      ],
+      "packageVersion": "0.11.2",
+      "peerDependencies": {
+        "@geoman-io/maplibre-geoman-free": ">=0.9.1 <0.10.0",
+        "maplibre-gl": ">=6.0.0 <7.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "candidate narrow adapter; not-enabled until full source/API qualification and programme scheduling"
+    },
+    {
+      "name": "maplibre-gl-html-widget",
+      "id": "MREF-05",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-09-29T05:09:08Z",
+      "reviewedHead": "093301e431cb291a7874f9f201b59654fb674805",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-html-widget/LICENSE",
+          "sha256": "9a1e6f6d788257f79f202ea804d69f0ceba2f64ee762a657d1c48668083b6752"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-html-widget/package.json",
+          "sha256": "9049d828ec1e96c6d3729ad9c41dba4cedc8d5620e7bf7aed664109e3ea392f7"
+        }
+      ],
+      "packageVersion": "0.1.0",
+      "peerDependencies": {
+        "maplibre-gl": "^5.0.0"
+      },
+      "scripts": {},
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "exclude HTML execution path; prefer structured rendering; ^5 peer requires isolated compatibility decision"
+    },
+    {
+      "name": "maplibre-gl-layer-control",
+      "id": "MREF-06",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-10-07T21:14:35Z",
+      "reviewedHead": "a72c7f2646c3f633eb4595e42e3421a493c69c4a",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-layer-control/LICENSE",
+          "sha256": "8c1ec2eadbee4b5a632b49679a177e02ed980079435a73449045aca3f2e7651e"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-layer-control/package.json",
+          "sha256": "2ae6fa6a16c90cdd9b1a091575280e24cb393923b5e013714a5e610303dee766"
+        }
+      ],
+      "packageVersion": "0.18.2",
+      "peerDependencies": {
+        "maplibre-gl": ">=3.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "candidate narrow adapter; not-enabled until full source/API qualification and programme scheduling"
+    },
+    {
+      "name": "maplibre-gl-layer-manager",
+      "id": "MREF-07",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-07-23T17:09:49Z",
+      "reviewedHead": "edc4013da8bd7d886564f0904493bccd035d3cdc",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-layer-manager/LICENSE",
+          "sha256": "9a1e6f6d788257f79f202ea804d69f0ceba2f64ee762a657d1c48668083b6752"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-layer-manager/package.json",
+          "sha256": "15e832213035459f998cfde8396cc0cf69896712ccc2222adff9dd58dbdd9ab2"
+        }
+      ],
+      "packageVersion": "0.1.0",
+      "peerDependencies": {
+        "maplibre-gl": "^5.0.0"
+      },
+      "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "do not mount as second layer authority; ^5 peer conflicts with v6-only editor"
+    },
+    {
+      "name": "maplibre-gl-lidar",
+      "id": "MREF-08",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-10-17T00:11:19Z",
+      "reviewedHead": "7c1f52909b0a189d7f668e4296fdf16e91c26e7b",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-lidar/LICENSE",
+          "sha256": "e79a50c62f1c137d93a4fb5e982b5d915d49bf88f7dc3997d77775678bffab77"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-lidar/package.json",
+          "sha256": "edf3fb2c969af40fa2eab670f69cd6aa3ab4e5db077b5b36d1d06e3dacdcc48a"
+        }
+      ],
+      "packageVersion": "0.21.0",
+      "peerDependencies": {
+        "maplibre-gl": "^4.5.1 || ^5.0.0 || ^6.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "not-enabled; source/access/rights/resource gates remain open"
+    },
+    {
+      "name": "maplibre-gl-noaa-lidar",
+      "id": "MREF-09",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-06-21T20:12:19Z",
+      "reviewedHead": "bc473b543f01361cab546e98626a84bcaa2cf5cb",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-noaa-lidar/LICENSE",
+          "sha256": "e79a50c62f1c137d93a4fb5e982b5d915d49bf88f7dc3997d77775678bffab77"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-noaa-lidar/package.json",
+          "sha256": "0b1735164b94463c3c6d4f8814b936d1c8807fd3baca72c1e720dbe1c3081e9d"
+        }
+      ],
+      "packageVersion": "0.2.0",
+      "peerDependencies": {
+        "maplibre-gl": ">=3.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "not-enabled; source/access/rights/resource gates remain open"
+    },
+    {
+      "name": "maplibre-gl-planetary-computer",
+      "id": "MREF-10",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-10-10T03:04:08Z",
+      "reviewedHead": "05c58099218055860a5fefa5241ce81d2260cdde",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-planetary-computer/LICENSE",
+          "sha256": "e79a50c62f1c137d93a4fb5e982b5d915d49bf88f7dc3997d77775678bffab77"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-planetary-computer/package.json",
+          "sha256": "1abd198657fd07a0b5b4fc8e862674c88e1f5afcc212219bf308ec8668c8998e"
+        }
+      ],
+      "packageVersion": "0.4.0",
+      "peerDependencies": {
+        "maplibre-gl": ">=3.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "not-enabled; source/access/rights/resource gates remain open"
+    },
+    {
+      "name": "maplibre-gl-plugin-template",
+      "id": "MREF-11",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-08-28T00:48:58Z",
+      "reviewedHead": "148ef74d787aeeb16a3c4d679417825373f4fba3",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-plugin-template/LICENSE",
+          "sha256": "8c1ec2eadbee4b5a632b49679a177e02ed980079435a73449045aca3f2e7651e"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-plugin-template/package.json",
+          "sha256": "6652f1877883fb711af163a117d52aa0aad7581a570fb75a80d1af680496fb3c"
+        }
+      ],
+      "packageVersion": "0.2.2",
+      "peerDependencies": {
+        "maplibre-gl": ">=3.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build && npm run build:dts-cjs",
+        "build:dts-cjs": "node -e \"const fs=require('fs');for(const n of['index','react'])fs.copyFileSync('dist/types/'+n+'.d.ts','dist/types/'+n+'.d.cts')\"",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "development-reference-only; never production runtime"
+    },
+    {
+      "name": "maplibre-gl-splat",
+      "id": "MREF-12",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-10-12T05:55:00Z",
+      "reviewedHead": "e9c8c013c0262ee13df87ef3a7c5316c7c9f7a73",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-splat/LICENSE",
+          "sha256": "0b660623a4f58abf56268880469bc3d9b90222a25a73279bd6ab1e1dc5055274"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-splat/package.json",
+          "sha256": "3fcebdda27a66db6831628ea45908774ba657c18ea57e2b420e946c9ca71349e"
+        }
+      ],
+      "packageVersion": "0.2.9",
+      "peerDependencies": {
+        "maplibre-gl": ">=3.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0",
+        "three": ">=0.178.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build && vite build --mode cjs && tsc -p tsconfig.build.json",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "not-enabled; source/access/rights/resource gates remain open"
+    },
+    {
+      "name": "maplibre-gl-storymaps",
+      "id": "MREF-13",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-10-12T13:45:21Z",
+      "reviewedHead": "fb73b38a7673d95427216059804bf52dbcce76ff",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-storymaps/LICENSE",
+          "sha256": "8c1ec2eadbee4b5a632b49679a177e02ed980079435a73449045aca3f2e7651e"
+        }
+      ],
+      "packageVersion": null,
+      "peerDependencies": {},
+      "scripts": {},
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "not-enabled; source/access/rights/resource gates remain open"
+    },
+    {
+      "name": "maplibre-gl-streetview",
+      "id": "MREF-14",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-09-28T03:17:43Z",
+      "reviewedHead": "57754719c674abeb95a191d9b2d1419e9f87a591",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-streetview/LICENSE",
+          "sha256": "e79a50c62f1c137d93a4fb5e982b5d915d49bf88f7dc3997d77775678bffab77"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-streetview/package.json",
+          "sha256": "f8101451aa84098938097518bc881c3f9500df0d1142502e430e65e3e0452cf6"
+        }
+      ],
+      "packageVersion": "0.8.0",
+      "peerDependencies": {
+        "maplibre-gl": ">=3.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "not-enabled; source/access/rights/resource gates remain open"
+    },
+    {
+      "name": "maplibre-gl-swipe",
+      "id": "MREF-15",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-10-08T00:10:55Z",
+      "reviewedHead": "08d3ce6746408a14aad7d0565e3acbb490978884",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-swipe/LICENSE",
+          "sha256": "e79a50c62f1c137d93a4fb5e982b5d915d49bf88f7dc3997d77775678bffab77"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-swipe/package.json",
+          "sha256": "6f86356ba1c4ebbcb718352f7f54650bc29d8d2ac2f3d8559d4406f6155aa105"
+        }
+      ],
+      "packageVersion": "0.14.0",
+      "peerDependencies": {
+        "maplibre-gl": ">=3.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "candidate narrow adapter; not-enabled until full source/API qualification and programme scheduling"
+    },
+    {
+      "name": "maplibre-gl-time-slider",
+      "id": "MREF-16",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-10-08T00:11:01Z",
+      "reviewedHead": "11ae779f45cbb2ecd77df6436d182797800d5e74",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-time-slider/LICENSE",
+          "sha256": "e79a50c62f1c137d93a4fb5e982b5d915d49bf88f7dc3997d77775678bffab77"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-time-slider/package.json",
+          "sha256": "da6b398adfd33416286f3246030c1f237074e5af15e1ed24b06bf4cf04abe32c"
+        }
+      ],
+      "packageVersion": "1.8.7",
+      "peerDependencies": {
+        "maplibre-gl": ">=5.14.0",
+        "maplibre-gl-raster": ">=0.12.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build && tsc -p tsconfig.build.json",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "candidate narrow adapter; not-enabled until full source/API qualification and programme scheduling"
+    },
+    {
+      "name": "maplibre-gl-typescript-examples",
+      "id": "MREF-17",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-09-11T07:27:20Z",
+      "reviewedHead": "a64d5fd89c4b7b9114d19c6c604acdfb73abaa53",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-typescript-examples/LICENSE",
+          "sha256": "e79a50c62f1c137d93a4fb5e982b5d915d49bf88f7dc3997d77775678bffab77"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-typescript-examples/package.json",
+          "sha256": "58ad87229725cec44ee4753ccecc5bb517158a81915e4a487d21cb4d7a13190a"
+        }
+      ],
+      "packageVersion": "1.0.0",
+      "peerDependencies": {},
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "typecheck": "tsc --noEmit",
+        "preview": "vite preview"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "development-reference-only; never production runtime"
+    },
+    {
+      "name": "maplibre-gl-usgs-lidar",
+      "id": "MREF-18",
+      "private": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "archived": false,
+      "updatedAt": "2026-10-11T12:32:57Z",
+      "reviewedHead": "5266c8461fb05b5d87b9c272fc32b91d1bba4eb1",
+      "archiveStatus": "not-received",
+      "implementationEnabled": false,
+      "reviewedFiles": [
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-usgs-lidar/LICENSE",
+          "sha256": "e79a50c62f1c137d93a4fb5e982b5d915d49bf88f7dc3997d77775678bffab77"
+        },
+        {
+          "path": "docs/map-workbench/reference-review/maplibre-gl-usgs-lidar/package.json",
+          "sha256": "a990ffa4dd229dc901461c5d8c89a767006870a421d4892bb77057ac187f1563"
+        }
+      ],
+      "packageVersion": "0.11.5",
+      "peerDependencies": {
+        "maplibre-gl": ">=3.0.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "build:examples": "vite build --config vite.examples.config.ts",
+        "preview": "vite preview",
+        "test": "vitest --run",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+        "prepublishOnly": "npm run build"
+      },
+      "runtimeQualification": "not-run",
+      "sourceQualification": "manifest/license read only; source archive and APIs not qualified",
+      "selectedExports": [],
+      "enabled": false,
+      "decision": "not-enabled; source/access/rights/resource gates remain open"
+    }
+  ]
+}

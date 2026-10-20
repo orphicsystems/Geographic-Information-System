@@ -63,9 +63,11 @@ class Frames:
 
 
 def invoke(request, *, output_root, mode, emit):
-    _keys(request, {'schema', 'action', 'attempt', 'authorizationValidUntil', 'configuration'})
+    action = request.get('action') if type(request) is dict else None
+    _keys(request, {'schema', 'action', 'attempt', 'authorizationValidUntil', 'configuration'}
+          | ({'replay'} if action == 'replay' else set()))
     if (request['schema'] != 'wls.native-async-attempt-request.v1'
-            or request['action'] not in {'execute', 'reopen'}
+            or request['action'] not in {'execute', 'reopen', 'replay'}
             or mode not in {'initialize', 'resume'}
             or mode == 'initialize' and request['action'] != 'execute'):
         raise ValueError('native-async-action')
@@ -83,7 +85,12 @@ def invoke(request, *, output_root, mode, emit):
         authorization_valid_until=request['authorizationValidUntil'],
         cancelled=CANCELLED, resume=mode == 'resume',
     ) as owner:
-        return (owner.execute(request['attempt']) if request['action'] == 'execute'
+        if action == 'replay':
+            replay = request['replay']
+            _keys(replay, {'intentRef', 'intentFile'})
+            return owner.replay(request['attempt'], intent_ref=replay['intentRef'],
+                                intent_file=replay['intentFile'])
+        return (owner.execute(request['attempt']) if action == 'execute'
                 else owner.reopen(request['attempt']))
 
 

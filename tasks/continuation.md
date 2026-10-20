@@ -519,3 +519,17 @@ only canonical admission. Async/sync profiles have separate 87/85 code pins.
 Continue all 104 tasks/32 D1 sections, explicit replay lineage/full diagnostics
 and remaining independent engineering. No browser submission or production role
 activation. Release NO-GO; 83 gates open. Preserve older exact evidence bindings.
+
+
+## Explicit native replay continuation
+
+Read docs/qualification/native-replay/report.md, verification.json and docs/native-asynchronous-attempts.md.
+Frozen source `sha256:d44a08b16095c672ed3b856f7a985e53873b5a32037ed441fbea5a086b1ee1db`: 703 files, 733 Python / 552 Node / 70 Rust, nine stages,
+212 upstream pins, same-host offline reconstruction, 17 rebind checks, three
+maximum framed native profiles and two CPU browser regressions. Native durable
+claims and original artifacts remain authoritative; ephemeral handles are not a
+journal. Explicit resume/reopen never executes missing work; retention retries
+only canonical admission. Async/sync profiles have separate 87/85 code pins.
+Continue all 104 tasks/32 D1 sections, full failed-worker diagnostics
+and remaining independent engineering. No browser submission or production role
+activation. Release NO-GO; 83 gates open. Preserve older exact evidence bindings.

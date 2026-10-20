@@ -78,3 +78,11 @@ test('framed transport refuses missing/truncated/duplicate/out-of-order or overs
  const parser=nativeAsyncStream(()=>Promise.resolve());assert.throws(()=>parser.push(frames([accepted])),/SYNCHRONOUS/);
  assert.throws(()=>decodeNativeTerminal({...terminal,reply:{...terminal.reply,bytesBase64:'Zh=='}}));
 });
+
+test('replay protocol selection rejects accessors before reading or spawning',()=>{
+ let accessed=false;
+ const request={schema:'wls.native-async-attempt-request.v1',get action(){accessed=true;return 'replay';},
+  attempt:'original',authorizationValidUntil:Date.now()+5000,configuration:config(),replay:{}};
+ assert.throws(()=>nativeAsyncAttemptProcess(request,{nativeOutputRoot:'/tmp/wls-replay-accessor-must-not-start',mode:'resume',onObservation(){}}),/PROCESS_REQUEST/);
+ assert.equal(accessed,false);
+});

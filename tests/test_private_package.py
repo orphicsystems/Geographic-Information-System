@@ -31,7 +31,7 @@ def test_package_refuses_symlinks_and_changed_archive_bytes(tmp_path):
     with pytest.raises(ValueError,match='integrity'):verify(other)
 
 
-def test_runtime_inventory_bytes_change_frozen_revision_and_travel_in_source_package(tmp_path):
+def test_runtime_and_map_metadata_change_frozen_revision_and_travel_in_source_package(tmp_path):
     import subprocess
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
     from freeze_source_manifest import freeze
@@ -42,7 +42,9 @@ def test_runtime_inventory_bytes_change_frozen_revision_and_travel_in_source_pac
     (root / 'apps/example.py').write_text('fixture = True\n')
     (root / 'docs/qualification').mkdir(parents=True)
     names = ['docs/reference-inventory/vendored-runtime.json',
-             'docs/followup/reference-inventory/vendored-runtime.json']
+             'docs/followup/reference-inventory/vendored-runtime.json',
+             'docs/map-workbench/github-review-pins.json',
+             'docs/map-workbench/runtime-selection.json']
     for name in names:
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)

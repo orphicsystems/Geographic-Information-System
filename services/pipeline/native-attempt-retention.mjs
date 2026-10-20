@@ -10,12 +10,23 @@ const equal=(a,b)=>digest(a)===digest(b),clone=v=>parseStrict(jsonWire(v));
 const failure=code=>Object.assign(Error(code),{code});
 function freeze(v){if(v&&typeof v==='object'){for(const x of Object.values(v))freeze(x);Object.freeze(v);}return v;}
 function cancellation(signal){if(signal?.aborted)throw failure('NATIVE_ATTEMPT_CANCELLED');}
-export async function retainNativeReadback({ledger,readback,pinned,intent,fixed,attempt,signal,authorize,live}){
-  const plan=nativeAttemptRetentionPlan(readback,pinned,intent,fixed);
-  const admissions=[];
-  for(const request of plan.records){
-   const {permit}=await authorize('retain','ledger-admission',attempt,signal,intent);
-   live();cancellation(signal);deliveryPermit(permit);
+export async function verifyNativeDocument(ledger,request){
+   const id=request.candidate.recordId;
+   const budget=boundedRead(ledger,{deadline:performance.now()+5000});
+   const retained=await budget.ledger.read(id),data=retained.row.data;
+   if(retained.row.recordId!==id||retained.row.predicate!==request.candidate.assertion.predicate
+    ||!Buffer.isBuffer(retained.bytes)||!retained.bytes.equals(request.bytes)
+    ||!equal(data.candidate,request.candidate)||data.corpusId!==request.corpusId
+    ||data.releaseId!==request.releaseId
+    ||data.ruling?.candidateId!==request.candidate.candidateId
+    ||data.ruling?.recordId!==id||data.ruling?.authority!==request.authority
+    ||data.ruling?.ruledAt!==request.ruledAt
+    ||data.ruling?.outcome!=='ADMITTED_WITH_CONDITIONS'||!Array.isArray(data.ruling.conditions)
+    ||!equal(data.ruling.conditions,request.candidate.conditions))
+    throw failure('NATIVE_ATTEMPT_LEDGER_READBACK');
+   return {recordRef:id,byteDigest:sha(retained.bytes)};
+}
+export async function admitNativeDocument(ledger,request){
    let admitted;
    try{admitted=await ledger.admit(request);}
    catch{throw failure('NATIVE_ATTEMPT_LEDGER_ADMISSION_UNAVAILABLE');}
@@ -29,21 +40,17 @@ export async function retainNativeReadback({ledger,readback,pinned,intent,fixed,
     throw failure('NATIVE_ATTEMPT_LEDGER_ADMISSION_REFUSED');
    // Do not race or cancel an admission transaction. Once it returns, verify its
    // readback before honoring cancellation at the next admission boundary.
-   const budget=boundedRead(ledger,{deadline:performance.now()+5000});
-   const retained=await budget.ledger.read(id),data=retained.row.data;
-   if(retained.row.recordId!==id||retained.row.predicate!==request.candidate.assertion.predicate
-    ||!Buffer.isBuffer(retained.bytes)||!retained.bytes.equals(request.bytes)
-    ||!equal(data.candidate,request.candidate)||data.corpusId!==request.corpusId
-    ||data.releaseId!==request.releaseId
-    ||data.ruling?.candidateId!==request.candidate.candidateId
-    ||data.ruling?.recordId!==id||data.ruling?.authority!==request.authority
-    ||data.ruling?.ruledAt!==request.ruledAt
-    ||data.ruling?.outcome!=='ADMITTED_WITH_CONDITIONS'||!Array.isArray(data.ruling.conditions)
-    ||!equal(data.ruling.conditions,request.candidate.conditions))
-    throw failure('NATIVE_ATTEMPT_LEDGER_READBACK');
-   admissions.push({
-    recordRef:id,byteDigest:sha(retained.bytes),existing:nativeResult.existing.length===1,
-   });
+
+   const verified=await verifyNativeDocument(ledger,request);
+   return {...verified,existing:nativeResult.existing.length===1};
+}
+export async function retainNativeReadback({ledger,readback,pinned,intent,fixed,attempt,signal,authorize,live}){
+  const plan=nativeAttemptRetentionPlan(readback,pinned,intent,fixed);
+  const admissions=[];
+  for(const request of plan.records){
+   const {permit}=await authorize('retain','ledger-admission',attempt,signal,intent);
+   live();cancellation(signal);deliveryPermit(permit);
+   admissions.push(await admitNativeDocument(ledger,request));
   }
   const {permit}=await authorize('retain','delivery',attempt,undefined,intent);
   const result=freeze({

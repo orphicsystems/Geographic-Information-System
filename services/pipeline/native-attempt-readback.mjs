@@ -165,7 +165,7 @@ function decodeReadback(wire,{attempt,nativeScope,prior},provider){
 
 /** Pure construction only. Caller must freshly authorize before every admit,
  * use actual native Ledger admission even for retries, and fence delivery.
- * Retention ALWAYS receives a native reopen readback, never dispatches work.
+ * Retention consumes verified original readback and never dispatches work.
  */
 export function nativeAttemptRetentionPlan(readback,pinned,intent,owner){
  if(!fields(intent,['at','authority','conditions']))

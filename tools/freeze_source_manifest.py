@@ -11,7 +11,9 @@ BUILD_INPUTS = {'Cargo.toml', 'Cargo.lock', 'package.json', 'package-lock.json',
                 'requirements.lock', 'requirements.hashed.lock', 'rust-toolchain.toml',
                 'tsconfig.json', '.node-version', '.python-version',
                 'docs/reference-inventory/vendored-runtime.json',
-                'docs/followup/reference-inventory/vendored-runtime.json'}
+                'docs/followup/reference-inventory/vendored-runtime.json',
+                'docs/map-workbench/github-review-pins.json',
+                'docs/map-workbench/runtime-selection.json'}
 
 
 def freeze(root=ROOT):

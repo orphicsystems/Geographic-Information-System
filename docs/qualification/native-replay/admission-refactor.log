@@ -1,0 +1,25 @@
+✔ bounded queue, targeted pending cancellation, original observations and same-attempt handle retry (242.433933ms)
+✔ loss after a native claim is recovery-required, pending work stays unaccepted and no init retry occurs (51.765372ms)
+✔ loss before acknowledgment leaves acceptance unknown, never falsely unaccepted (25.530132ms)
+✔ current source revocation aborts owned work and withholds cached metadata/results (31.534091ms)
+✔ aborting a wait stops only consumption; explicit cancellation targets the owned job (41.160597ms)
+✔ job selectors are snapshotted before awaits and accessors/unknown fields never trigger source reads (34.423799ms)
+✔ actual native async controller returns without awaiting execution and resumes original result after close (1440.348402ms)
+✔ initialization requires a native claim observation and read-only reopen cannot initialize (21.893057ms)
+✔ global asynchronous capacity is two and close waits for actual owned process settlement (73.001314ms)
+✔ queued descriptors expire without claiming native work (24.5164ms)
+✔ finished cache expiry removes only disposable handles and never initiates native work (28.542387ms)
+✔ owner initialization and retry retain separate native actions and immutable candidates (187.944799ms)
+✔ post-native rights refusal withholds readback and blocks another dispatch (19.852945ms)
+✔ busy refuses overlap and close requests owned cancellation without replacement work (16.551935ms)
+✔ invalid native output retires owner and never retries automatically (13.622013ms)
+✔ missing trusted callback permit refuses before a native process (2.408946ms)
+✔ 4097 source bytes refuse before a native process (5.35306ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2776.784265

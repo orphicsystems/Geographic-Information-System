@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:19fb351d1a824815c42e0477249e929595fb5447a2819ce68e07477f1e510cfa",
+  "sourceRevision": "sha256:d44a08b16095c672ed3b856f7a985e53873b5a32037ed441fbea5a086b1ee1db",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -461,12 +461,12 @@
     {
       "requirement": "M17",
       "status": "open",
-      "reason": "Complete explicit replay lineage, full failed-worker diagnostics, broader scientific profiles, production role/quotas and genuine/native/physical/named AT acceptance."
+      "reason": "Complete full failed-worker diagnostics, broader scientific/replay profiles, production roles/quotas and genuine/native/physical/named AT acceptance."
     },
     {
       "requirement": "M18",
       "status": "open",
-      "reason": "Complete explicit replay lineage, full failed-worker diagnostics, broader scientific profiles, production role/quotas and genuine/native/physical/named AT acceptance."
+      "reason": "Complete full failed-worker diagnostics, broader scientific/replay profiles, production roles/quotas and genuine/native/physical/named AT acceptance."
     },
     {
       "requirement": "M19",

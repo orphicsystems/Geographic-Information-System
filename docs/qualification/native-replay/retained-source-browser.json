@@ -1,0 +1,223 @@
+{
+  "schema": "wls.retained-source-browser.v1",
+  "status": "pass",
+  "sourceRevision": "sha256:d44a08b16095c672ed3b856f7a985e53873b5a32037ed441fbea5a086b1ee1db",
+  "scope": "Actual native Ledger/NCP and CPU Chromium with authored source/rights fixtures. No genuine source, export, physical GPU, production or named AT acceptance.",
+  "checks": [
+    {
+      "actualRetainedPointSource": "pass",
+      "exactOriginalTextAndClocks": "pass",
+      "byteDigest": "pass",
+      "keyboardSelection": "pass",
+      "inertHostileText": "pass",
+      "sameViewSelection": "pass",
+      "noExportControl": "pass"
+    },
+    {
+      "lateBytesSuppressed": "pass",
+      "cutoffIntentClearsMetadata": "pass",
+      "lateDescriptorSuppressed": "pass",
+      "rasterMetadataOnly": "pass",
+      "noNewAdmissions": "pass"
+    },
+    {
+      "assetSessionExpiryAtFinalFence": "descriptor",
+      "allProtectedViewsRemoved": "pass",
+      "scope": "Actual asset HTTP and native authorization; controlled BFF clock and paused independent state polling."
+    },
+    {
+      "assetSessionExpiryAtFinalFence": "status",
+      "allProtectedViewsRemoved": "pass",
+      "scope": "Actual asset HTTP and native authorization; controlled BFF clock and paused independent state polling."
+    },
+    {
+      "assetSessionExpiryAtFinalFence": "bytes",
+      "allProtectedViewsRemoved": "pass",
+      "scope": "Actual asset HTTP and native authorization; controlled BFF clock and paused independent state polling."
+    },
+    {
+      "expiredHandle410RemovesOnlySource": "pass"
+    },
+    {
+      "sessionLossClearsAndFencesLateStatus": "pass",
+      "postHashSourceRevocationClearsAllProtectedViews": "pass",
+      "previouslyLawfulBytesNeverCommitAfterRevocation": "pass",
+      "lawfulOriginalRetained": "pass"
+    },
+    {
+      "actualSource403HeadersClearBeforeHeldJSONBody": "pass"
+    },
+    {
+      "actualSource403ClearsDespiteMalformedJSON": "pass",
+      "allThreeLawfulOriginalsRetained": "pass"
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "expected": true
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 410 (Gone)",
+      "expected": true
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 410 (Gone)",
+      "expected": true
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 410 (Gone)",
+      "expected": true
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 410 (Gone)",
+      "expected": true
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "expected": true
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "expected": true
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "expected": true
+    }
+  ],
+  "httpErrors": [
+    {
+      "path": "/api/state",
+      "status": 400,
+      "code": "session-expired-or-absent",
+      "expected": true
+    },
+    {
+      "path": "/api/spatial-asset",
+      "status": 410,
+      "code": "asset-session-unavailable",
+      "expected": true
+    },
+    {
+      "path": "/api/spatial-asset-status",
+      "status": 410,
+      "code": "asset-session-unavailable",
+      "expected": true
+    },
+    {
+      "path": "/api/spatial-asset-bytes",
+      "status": 410,
+      "code": "asset-session-unavailable",
+      "expected": true
+    },
+    {
+      "path": "/api/spatial-asset-status",
+      "status": 410,
+      "code": "asset-handle-unavailable",
+      "expected": true
+    },
+    {
+      "path": "/api/spatial-asset-status",
+      "status": 403,
+      "code": null,
+      "expected": true
+    },
+    {
+      "path": "/api/spatial-asset-status",
+      "status": 403,
+      "code": null,
+      "expected": true
+    },
+    {
+      "path": "/api/spatial-asset-status",
+      "status": 403,
+      "code": null,
+      "expected": true
+    }
+  ],
+  "externalRequests": [],
+  "downloads": [],
+  "runtimeActions": [
+    "normalize",
+    "normalize",
+    "normalize",
+    "inspect-spatial-source-occurrence",
+    "inspect-product-occurrence",
+    "reopen-retained",
+    "inspect-spatial-source-occurrence",
+    "inspect-spatial-source-occurrence",
+    "inspect-spatial-source-occurrence",
+    "normalize",
+    "normalize",
+    "normalize",
+    "inspect-product-occurrence",
+    "inspect-spatial-source-occurrence",
+    "reopen-retained",
+    "inspect-spatial-source-occurrence",
+    "normalize",
+    "normalize",
+    "normalize",
+    "inspect-spatial-source-occurrence",
+    "inspect-product-occurrence",
+    "reopen-retained",
+    "inspect-spatial-source-occurrence",
+    "normalize",
+    "normalize",
+    "normalize",
+    "inspect-spatial-source-occurrence",
+    "inspect-product-occurrence",
+    "reopen-retained",
+    "normalize",
+    "normalize",
+    "normalize",
+    "inspect-spatial-source-occurrence",
+    "reopen-retained",
+    "inspect-product-occurrence",
+    "normalize",
+    "normalize",
+    "normalize",
+    "inspect-spatial-source-occurrence",
+    "inspect-product-occurrence",
+    "reopen-retained",
+    "normalize",
+    "normalize",
+    "normalize",
+    "inspect-product-occurrence",
+    "inspect-spatial-source-occurrence",
+    "reopen-retained",
+    "normalize",
+    "normalize",
+    "normalize",
+    "inspect-spatial-source-occurrence",
+    "inspect-product-occurrence",
+    "reopen-retained",
+    "normalize",
+    "normalize",
+    "normalize",
+    "inspect-spatial-source-occurrence",
+    "inspect-product-occurrence",
+    "reopen-retained"
+  ],
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "narrowSourceObservation": {
+    "viewport": [
+      390,
+      844
+    ],
+    "forcedColors": true,
+    "reducedMotion": true,
+    "pageWidth": 390,
+    "sourceClientWidth": 350,
+    "sourceScrollWidth": 350,
+    "sourceClientHeight": 320,
+    "sourceScrollHeight": 1066,
+    "inert": true,
+    "keyboardTextScroll": "pass",
+    "scope": "CPU Chromium emulation only; no named assistive technology or physical hardware acceptance."
+  },
+  "narrowScreenshot": "docs/qualification/native-replay/retained-source-forced-colors-390.png",
+  "screenshot": "docs/qualification/native-replay/retained-source.png"
+}
