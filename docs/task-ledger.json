@@ -1,6 +1,6 @@
 {
   "scope": "T01\u2013T48 unchanged",
-  "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+  "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
   "releaseDecision": "no-go",
   "tasks": [
     {
@@ -148,23 +148,24 @@
       "task": "T09",
       "title": "Implement source rights and access registry",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
       "status": "partial",
-      "workPerformed": "Six independent rights gates remain fail-closed; research candidates preserved and actual terms/access probes recorded.",
+      "workPerformed": "Six independent rights gates remain fail-closed; research candidates preserved and actual terms/access probes recorded. Source-pack continuation: exact STB metadata and Seaway terms now bind private create-only review drafts; all six action gates and reviewer/product/purpose scopes remain unqualified. EPA public documentation and a separate terms HTTP 503 receipt are retained.",
       "evidence": "docs/qualification/source-access-attempts.json",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Retain reviewed source-specific terms and qualify each action scope."
+      "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
+      "nextAction": "Research remaining independently available terms and qualify exact source/action/ACL/purpose scopes; do not replace owner decisions with research captures.",
+      "continuationEvidence": "docs/qualification/continuation/report.md"
     },
     {
       "task": "T10",
       "title": "Bind existing Data Intake captures",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
       "status": "partial",
-      "workPerformed": "Native DAF page retention, durable started/outcome attempt receipts, cancellation/partial pagination, opaque checkpoint restart and redacted failure diagnostics tested.",
+      "workPerformed": "Native DAF page retention, durable started/outcome attempt receipts, cancellation/partial pagination, opaque checkpoint restart and redacted failure diagnostics tested. Source-pack continuation: fixed endpoints and bounded normalizers add STB rail, Seaway index, EPA facility and additive TED document-reference profiles. Real source-byte replay is checked through isolated native Ledger/NCP bindings. New research captures are not a completed production DAF/admission chain.",
       "evidence": "docs/qualification/current/python.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Finish production source bindings and owner-qualified access; retained apparatus attempts are not NCP or Ledger admission IDs.",
+      "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
+      "nextAction": "Complete remaining importer/mineral and notice-body/attachment source workflows, qualified production bindings and genuine product captures.",
       "supplementalEvidence": {
         "tasks": [
           "F03",
@@ -172,7 +173,8 @@
         ],
         "register": "docs/followup/acceptance.json",
         "historicalBaseStatusPreserved": true
-      }
+      },
+      "continuationEvidence": "docs/qualification/continuation/report.md"
     },
     {
       "task": "T11",
@@ -197,12 +199,12 @@
       "task": "T12",
       "title": "Harden fetch, parser and worker boundaries",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
       "status": "partial",
-      "workPerformed": "Exact URL, public-address-pinned TLS/no-redirect/body limits and SSRF tests; CPU worker cancellation/time/memory/output policies enforced. Direct source DNS blocked.",
+      "workPerformed": "Exact URL, public-address-pinned TLS/no-redirect/body limits and SSRF tests; CPU worker cancellation/time/memory/output policies enforced. Direct source DNS blocked. Source-pack continuation: bounded row/byte/schema profiles reject duplicate identities, drifting accepted query parameters, malformed values, embedded TED payloads and unsafe document display URIs. Source-backed reference metadata creates no download capability.",
       "evidence": "docs/qualification/current/python.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Qualify source transport, rate/retry policies, hostile document/archive parsing and full boundary matrix.",
+      "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
+      "nextAction": "Finish source rate/retry policies, authorized binary PDF/archive extraction and the full hostile-input/resource matrix.",
       "supplementalEvidence": {
         "tasks": [
           "F09",
@@ -210,7 +212,8 @@
         ],
         "register": "docs/followup/acceptance.json",
         "historicalBaseStatusPreserved": true
-      }
+      },
+      "continuationEvidence": "docs/qualification/continuation/report.md"
     },
     {
       "task": "T13",
@@ -330,23 +333,24 @@
       "task": "T19",
       "title": "Qualify the corridor source pack",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
       "status": "partial",
-      "workPerformed": "Genuine CBSA, ECCC water and surface-weather captures normalize distinct clocks; Ontario 511 documentation sample retains direction/recurrence/planned ends without route promotion.",
+      "workPerformed": "Genuine CBSA, ECCC water and surface-weather captures normalize distinct clocks; Ontario 511 documentation sample retains direction/recurrence/planned ends without route promotion. Source-pack continuation: three genuine CN weekly records and thirty Seaway general-index entries normalize exact support, date-only periods, missingness, explicit pagination and context-only applicability. Native Ledger/NCP restart, purpose and revocation tests pass under fixture authority.",
       "evidence": "docs/qualification/current/python.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Obtain authorized 511 key and rights, implement selected rail/Seaway captures and qualified route mapping; do not count documentation samples as live observations."
+      "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
+      "nextAction": "Qualify rail methodologies and terminal maps, Seaway notice bodies/regional/radio/revision coverage, authorized 511 key/rights, route mapping and the genuine corridor dossier.",
+      "continuationEvidence": "docs/qualification/continuation/report.md"
     },
     {
       "task": "T20",
       "title": "Qualify the materials source pack",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
       "status": "partial",
-      "workPerformed": "Genuine Comtrade, GLEIF and StatCan metadata/series inputs normalize exact values; scalar codes, periods and unqualified classification/units remain separate; suppressed missing values are unknown.",
+      "workPerformed": "Genuine Comtrade, GLEIF and StatCan metadata/series inputs normalize exact values; scalar codes, periods and unqualified classification/units remain separate; suppressed missing values are unknown. Source-pack continuation: forty-eight genuine EPA facility query results preserve distinct FRS IDs, exact JSON spans, accepted name/state scope and transient query IDs. Legal entity, ownership, capability, material and coordinates remain unqualified; forged capability replay refuses.",
       "evidence": "docs/qualification/current/python.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Qualify units/edition/partners, source rights and complete genuine materials dossier; no grade or supplier-stock inference.",
+      "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
+      "nextAction": "Complete importer/mineral adapters, StatCan units/editions/partners and exact source rights; adjudicate EPA/GLEIF/facility/material relationships and complete the genuine materials dossier.",
       "supplementalEvidence": {
         "tasks": [
           "F04",
@@ -356,18 +360,20 @@
         ],
         "register": "docs/followup/acceptance.json",
         "historicalBaseStatusPreserved": true
-      }
+      },
+      "continuationEvidence": "docs/qualification/continuation/report.md"
     },
     {
       "task": "T21",
       "title": "Qualify the procurement source pack",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
       "status": "partial",
-      "workPerformed": "TED eForms 1.13 retains declared change references/reasons, sections, original-language passages and cancellation intent. Ambiguous identities/versions and invalid document-change declarations refuse.",
+      "workPerformed": "TED eForms 1.13 retains declared change references/reasons, sections, original-language passages and cancellation intent. Ambiguous identities/versions and invalid document-change declarations refuse. Source-pack continuation: the separate ted-notice-documents profile retains lot document IDs/languages/restrictions and inert references, with a distinct candidate namespace. Existing ted-notice outputs and historical normalization replay are unchanged.",
       "evidence": "docs/qualification/closeout/report.md",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Qualify genuine revision chains, CanadaBuys access, attachments and complete source rights; structural fixtures do not qualify the source pack."
+      "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
+      "nextAction": "Qualify CanadaBuys, genuine revision chains and authorized attachment bodies/extraction, source rights and original-language product decisions; reference-only fixtures do not satisfy them.",
+      "continuationEvidence": "docs/qualification/continuation/report.md"
     },
     {
       "task": "T22",
@@ -801,19 +807,20 @@
       "task": "T48",
       "title": "Deliver handover and explicit release decision",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
       "status": "partial",
-      "workPerformed": "The complete audit inventories all 104 T/F/M tasks and 32 normative D1 sections, checks missing/duplicate task membership and evidence paths, and replaces the aggregated MapLibre release gate with individual requirements.",
+      "workPerformed": "The complete audit inventories all 104 T/F/M tasks and 32 normative D1 sections, checks missing/duplicate task membership and evidence paths, and replaces the aggregated MapLibre release gate with individual requirements. Source-pack continuation: additional public source bytes, parser and persistence evidence, private rights-review drafts and exact unresolved source/body/rights criteria extend the full T/F/M/D1 order without task promotion.",
       "evidence": "docs/qualification/continuation/report.md",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Continue all unfinished tasks; task membership and file presence do not imply implementation or acceptance. No external input or release decision is fabricated.",
+      "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
+      "nextAction": "Continue every outstanding source/product/UI/imagery/model/evaluation/production/release requirement; the complete order remains unaccepted.",
       "supplementalEvidence": {
         "tasks": [
           "F24"
         ],
         "register": "docs/followup/acceptance.json",
         "historicalBaseStatusPreserved": true
-      }
+      },
+      "continuationEvidence": "docs/qualification/continuation/report.md"
     }
   ],
   "followupAcceptance": "docs/followup/acceptance.json",

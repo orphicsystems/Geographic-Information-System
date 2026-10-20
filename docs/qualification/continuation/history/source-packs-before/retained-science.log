@@ -1,0 +1,34 @@
+✔ persistent native Ledger -> retained genuine source bytes -> NCP -> recorded readback survives restart (9948.492275ms)
+✔ owner-resolved NCP sums and interval joins retain native identities; rights/cutoff/input failures refuse (12317.417816ms)
+✔ atomic retrieval publication survives restart without ranking and reattests delivery (88.305598ms)
+✔ interrupted, missing, corrupted or changed publications never silently rerank (98.316839ms)
+✔ cache preserves signed zero, refuses mutation, and claims once across writers (12.882573ms)
+✔ index-bound retrieval honors exact generations, restart, missing publication and rights before ranking (96.273442ms)
+✔ exact-scan generation is atomically published, deterministic and restart-readable (67.933555ms)
+✔ exact requests refuse absent, uncommitted, changed, cross-principal and corrupt generations (50.175969ms)
+✔ generation build refuses dangling references, duplicates, symlinks and oversized corpora (56.442821ms)
+✔ actual Rust executes resolved DAG, typed paths, filtered corpus and deterministic fusion (59.649991ms)
+✔ native AST refuses unknown parameters, disconnected/forward nodes and widened budgets (123.167551ms)
+✔ argument records and relation allowlists are resolved before native execution (1.514921ms)
+✔ a pruned alternate simple-path history cannot produce a complete negative (19.134183ms)
+✔ native arithmetic reads bind an explicit complete set and cannot total ranked or truncated evidence (106.918917ms)
+✔ native semantic reads require complete normalized vectors and retain relevance separately (79.801817ms)
+✔ semantic profile binds retained model, preprocessing, query and individual document content (2.96796ms)
+✔ semantic profile refuses wrong query text (0.675437ms)
+✔ semantic profile refuses changed document (0.339851ms)
+✔ semantic profile refuses zero vector (0.213201ms)
+✔ semantic profile refuses dimension mismatch (0.304378ms)
+✔ semantic profile refuses different bundle (0.250117ms)
+✔ semantic profile refuses hidden corpus context (0.349166ms)
+✔ semantic profile refuses unqualified WLS training (0.232259ms)
+✔ semantic profile refuses missing source dependency (10.628074ms)
+✔ semantic profile refuses different model (2.502869ms)
+✔ semantic profile refuses duplicate document embedding (0.418049ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13017.333065

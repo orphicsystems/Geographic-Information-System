@@ -289,3 +289,15 @@ def statcan_series(raw,capture):
 
 
 NORMALIZERS.update({'statcan-series':statcan_series})
+
+from .rail_sources import stb_service
+NORMALIZERS.update({'stb-service':stb_service})
+
+from .ted_documents import ted_notice_documents
+NORMALIZERS.update({'ted-notice-documents':ted_notice_documents})
+
+from .seaway_sources import seaway_notices
+NORMALIZERS.update({'seaway-notices':seaway_notices})
+
+from .facility_sources import echo_facilities
+NORMALIZERS.update({'echo-facilities':echo_facilities})

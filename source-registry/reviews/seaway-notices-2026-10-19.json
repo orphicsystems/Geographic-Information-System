@@ -1,0 +1,110 @@
+{
+  "schema": "wls.source-review-draft.v1",
+  "sourceId": "seaway-notices",
+  "status": "evidence-prepared-not-adjudicated",
+  "canonicalAdmission": false,
+  "inputs": [
+    {
+      "sourceId": "seaway-notices",
+      "url": "https://greatlakes-seaway.com/en/news-and-information/notices/seaway-notices/",
+      "artifactDigest": "sha256:d97dcaee7ddd889147d720bbf0ac67dc2e2cbdc7fd30738d18b720dcd8ae876d",
+      "byteLength": 108579,
+      "receivedAt": "2026-10-19T23:43:42.038Z",
+      "captureDigest": "sha256:7e96d444913489c8abc4b8b97e3ccb5ca4d87d3ba6d1559cd335cc182be9d049"
+    },
+    {
+      "sourceId": "seaway-terms",
+      "url": "https://greatlakes-seaway.com/en/privacy-policy/",
+      "artifactDigest": "sha256:ed20bc8a2aa3f93522f6b70acfe799dadc579ccf2a6fc220accc775e4d9ac64b",
+      "byteLength": 96914,
+      "receivedAt": "2026-10-19T23:43:42.153Z",
+      "captureDigest": "sha256:de318b59c8fe5198642ea151dac7bb2d388c7cb24cad9e079afe8ec6cf2281b3"
+    }
+  ],
+  "normalizationDigest": "sha256:ff872a1f04c81095bee31755d244f33a5904df5bb4bafbf7fc77eb45671c3952",
+  "candidateCount": 30,
+  "findings": [
+    {
+      "kind": "site-ownership-terms",
+      "sourceRef": "sha256:ed20bc8a2aa3f93522f6b70acfe799dadc579ccf2a6fc220accc775e4d9ac64b",
+      "locator": {
+        "artifactDigest": "sha256:ed20bc8a2aa3f93522f6b70acfe799dadc579ccf2a6fc220accc775e4d9ac64b",
+        "byteStart": 83328,
+        "byteEnd": 83841,
+        "spanDigest": "sha256:9e6c0f9c21065ff6515ac3071c7fc4af0071d79c26755c6920df3768e595bc78",
+        "exactText": "<p>Information presented on this Web site is considered public information and may be distributed as long as it is not and may not be altered in any way. SLSMC and DOT have the unlimited right to use for any purpose, free of any change, all information submitted to SLSMC or DOT via this site except those submissions made under separate legal contract. SLSMC or DOT shall be free to use, for any purpose, any ideas, concepts, or techniques contained in information provided to SLSMC or DOT through this site.</p>",
+        "jsonPointer": null
+      },
+      "scope": "unchanged-distribution-language; transformation-and-commercial-scope-not-adjudicated"
+    }
+  ],
+  "qualificationDraft": {
+    "sourceId": "seaway-notices",
+    "allowedProducts": [],
+    "allowedPurposes": [],
+    "gates": {
+      "access": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "commercial-use": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "internal-display": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "redistribution": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "retention": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "transformation": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      }
+    }
+  },
+  "missingDecisions": [
+    "Explicit per-action/product/purpose rights decision with retained terms references, reviewer and validity.",
+    "Separate source ACL, owner capture review and Ledger admission."
+  ],
+  "limitations": [
+    "The retained site terms discuss unchanged distribution and proprietary site content; derived product/action scopes still need an explicit rights determination.",
+    "Only index entries are normalized; notice bodies, regional coverage and effective restrictions remain unqualified."
+  ]
+}

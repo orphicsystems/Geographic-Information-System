@@ -1,0 +1,13 @@
+{
+  "schema": "wls.private-repository-checkpoint-preflight.v1",
+  "repositoryId": 1424870323,
+  "repositoryFullName": "notationsystems/World-Logistics-System",
+  "visibility": "private",
+  "expectedHead": "0cbe3457b741157b3d09bec5bbe897409496a6e7",
+  "leaseOwner": "codex-20261019-source-workflows",
+  "leaseUntil": "2026-10-20T00:25:00Z",
+  "checkedAt": "2026-10-20T00:01:03.091984Z",
+  "sourceRevision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+  "writePolicy": "Expected-head fast-forward update; retain all existing remote paths and unrelated content.",
+  "scope": "GitHub metadata/head observed immediately before private source checkpoint; not a source-data or release qualification."
+}

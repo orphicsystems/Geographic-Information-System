@@ -1,48 +1,44 @@
-# Full-order audit and retained investigation restoration — 19 October 2026
+# Source-pack implementation and private qualification — 19 October 2026
 
-Release remains **NO-GO**. All original T01–T48, F01–F24, M01–M32 and D1 obligations remain in scope. [Complete audit](../../order-audit.md) and its JSON counterpart inventory each task and normative D1 review section. Historical read-recipe qualification is preserved in history/2026-10-19-read-recipes-report.md.
+Release remains **NO-GO**. The complete T01–T48, F01–F24, M01–M32 and D1 order remains active. All 104 named tasks and 32 normative D1 review sections are preserved. The preceding full-order/saved-read report and its exact receipts are retained in `history/source-packs-before/`.
 
-## Audit findings and implemented corrections
+## Implemented behavior
 
-- Before this change, a saved browser view could disclose its old projection and selection after restart without checking that saved projection's current rights. The retained failing test is history/saved-view-before.log. Saved-view reads now re-resolve the original product/cutoff and exact projection identity, verify admission/data-mode binding, and recheck current permission before delivering the view or authored notes. Corrupt schemas, unknown fields, unsupported clocks/cameras, mixed scopes and stale generations refuse.
-- A new retained-only retrieval route reopens an existing in-memory or persistent result. Missing/interrupted/corrupted publications remain unavailable; reopening cannot claim a new request or invoke ranking. Native background refresh and next-page requests use that route. This extends the existing cache and authority substrate; it is not another result journal.
-- Browser saved investigations now retain a private title/note, semantic selection/camera/cutoff and the exact successful read request/attempt/snapshot. Server-side plan arguments stay out of discovery/save DTOs. Session IDs, event history, old access attestations and paging capabilities are not saved. Writes use owner-only temporary files, fsync, atomic replacement and directory sync. Native saved files now also use owner-only Unix permissions and directory sync.
-- Restoration is an explicit read action. It uses the original immutable request, checks current purpose and full eligibility, retains the original computation attempt/semantic snapshot/native packet, and issues fresh access and artifact/page capabilities. A missing saved result does not run a replacement search. Query/product changes clear obsolete read and note presentation; polling fences the displayed retained read as well as the projection. Source-linked drafts are not returned under an unrelated or unloaded projection.
-- The actual native Ledger/NCP-to-Rust/BFF test exercises original ECCC response bytes under explicitly technical-fixture rights, reference-only exclusions, saved note/typed-packet restoration, fresh access, restart and revocation without additional admissions or NCP occurrences. This does not qualify genuine product rights or a real analyst decision.
-- The CPU browser walkthrough checks two-page identity, typed/packet reads, private note restoration as inert text, keyboard inspection, product reset and rights clearing. It uses authored UI doubles and actual Rust ranking; native Ledger integration is a separate test. These do not establish AT or physical-GPU qualification.
+- Fixed official-source profiles and genuine response bytes now cover three CN weekly service records, thirty Seaway general-index entries and forty-eight EPA facility-query records. Values/missingness, reported versus analytics fields, season/FRS identities, date-only clocks, transient source-query IDs and incomplete coverage remain separate. Seaway entries and EPA facilities have exact original per-entry byte anchors. No navigation restriction, shipment delay, ownership, supplier capability or current operation is inferred.
+- The additive TED eForms 1.13 document-reference profile retains lot-level IDs, official/unofficial language declarations, restriction metadata and exact source locators. It creates neither attachment content nor fetch authority. Unsafe/credential-bearing reference links are inert, and embedded binary payloads quarantine. The old ted-notice normalizer and old retained rows are unchanged; the new profile has its own candidate namespace.
+- The existing native Ledger/NCP integration checks real response bytes under isolated technical-fixture authority, normalization replay, forged-capability rejection, current/historical purpose gates, revocation, close/restart and immutable computation-free occurrence reopening. No production rights reviewer or owner decision is supplied by these tests.
+- Private create-only rights-review tooling binds exact capture/schema/terms bytes. All six action gates, reviewer, product and purpose remain unqualified. STB portal licence fields are null; Seaway terms contain unchanged-distribution language requiring precise scope review. EPA public service documentation is retained; its separate terms request returned HTTP 503, with no invented body. Official EPA terms were separately inspected as research; this does not turn the failed collector receipt into a successful capture.
 
-- Native `wls.view.v2` files now retain the exact typed/text request, selection, original attempt and semantic snapshot. Restoration first binds the current retained projection and host purpose; only then does a background retained-only read reopen the result. Missing/changed/denied results refuse without a new ranking. Typed bookmarks round-trip through actual files; old v1 saves remain readable. Current selection/projection changes discard obsolete responses. Native graphics/AT qualification is not established by these contract tests.
+See [source profiles](../../source-packs.md), exact `fixtures/recorded-source/*.capture.json` and `source-registry/reviews/`. The source evidence is research/test input, not an operational admitted corpus, independent publisher attestation or a full collection-to-decision acceptance.
 
-The last delivery audit also reproduced a revocation during saved-view persistence: the original route returned metadata after the saved read lost permission. history/save-delivery-before.log retains the failure. A final saved-read authorization check now refuses that delivery, and the regression passes. Native restore now clears the preceding query/results before requesting the saved projection, including old saves with no read bookmark.
+## Observed fixes and recovery
 
-## Task audit result
-
-The audit accounts for **104 named tasks** and **32 normative D1 review sections**, with no missing/duplicate task or missing reference-path findings. The owning ledgers report T: 3 pass, 42 partial, 3 not-run; F: 24 bounded follow-up passes; M: 27 partial and 5 not-enabled. These are historical/scoped statuses, not 27 newly independently accepted tasks. The full D1 acceptance remains open. The previous release checker collapsed M01–M32 into one entry; each now has its own status and remaining action.
-
-File existence verifies traceability only. It does not prove an observed test, reviewer decision, production capability, source permission or completion. Individual MapLibre engineering remains visible in ../../map-workbench/acceptance.json. The full original governing orders remain untouched and their exact hashes are recorded in the audit.
-
-## Remaining work and specific inputs
-
-Independent engineering continues: remaining source/attachment adapters and genuine dossier workflows; full native/browser entity graphs, charts, imagery, layer/plugin lifecycle, ordered narrative revisions and native saved-read host qualification; richer temporal/spatial/eligibility and model/index lifecycle; production storage/authentication/backup/recovery and distribution qualification. All three genuine products remain core scope.
-
-Inputs not supplied as qualified evidence: source-specific reviewed terms/action/admission decisions and the authorized Ontario 511 key; original Globe industrial captures; licensed comparable imagery with masks/preparation provenance, exact offline trained GeoAI constructor/weights/environment and independent labels; genuine entity/decision and 120-question retrieval adjudication with baseline receipts; the owner-provisioned private runner/caches, supported hardware and named assistive-technology observations. These block only their own criteria. The CPU imagery baseline and synthetic evaluator cases are not substitutes.
-
-No public deployment, external message, arbitrary model download, new account, paid service or physical GPU workload occurred. The >=80°C/absent-telemetry refusal remains unchanged. The existing automatic continuation was observed enabled; the exclusive remote lease is held until this checkpoint is verified and released.
+Workspace maintenance left a partial source tree/runtime. All tracked remote bytes were recovered, including original historical screenshots, and the existing hash-locked Python/npm dependencies and pinned worker builds were restored. Verbatim upstream pins remain unchanged. An initial local test could not obtain its OS lock inside the restricted command environment; the authorized isolated test executed with the required local subprocess/lock capability. A test-authored future admission timestamp then correctly hit FUTURE_ADMISSION_REFUSED; the test was corrected to use its actual admission clock. The application guard was preserved. Observed failure notes are retained in source-pack-recovery.json; final raw integration logs are retained separately.
 
 ## Verification
 
-Source/input revision: `sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154` (500 files).
+Frozen source/input revision: `sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73` (527 files).
 
-| Observed check | Result | Receipt |
+| Actual check | Observed result | Receipt |
 |---|---|---|
-| Local builds, typecheck and tests | All 9 stages passed; 341 Python, 284 Node and 70 Rust tests | ../current/checks.json and stage logs |
-| Source-only offline reconstruction | Fresh virtual environment, hash-locked offline dependencies, all 9 stages passed | ../current/clean-checkout.json and log |
-| Original-runtime rebuild and integration | 17 saved-read/BFF/cache/recipe/native-Ledger tests passed after reconstruction | ../current/saved-read-runtime.log |
-| CPU browser | Three product save/restore/source/revision/keyboard checks and retained typed packet/private note/paging/rights checks passed | ../closeout/browser-walkthrough.json; browser-retrieval.json |
-| Upstream identities | 154 pinned upstream files verified | tools/check_runtime_pins.py |
-| Private source package | 503 entries, integrity pass | ../current/private-package.json |
-| Full-order release reconciliation | NO-GO; 83 open gates | ../current/release-gate.json |
+| Full CPU build/typecheck/regression | All 9 stages passed; 408 Python, 286 Node and 70 Rust tests | ../current/checks.json and stage logs |
+| Fresh source-only offline reconstruction | All 9 stages passed from hash-locked wheel/npm/Cargo caches | ../current/clean-checkout.json and clean-checkout.log |
+| Original-runtime worker rebind and retained-read checks | 19 tests passed, including real-source normalization, tamper/purpose/revocation/restart, saved views and exact native packets | ../current/source-pack-post-reconstruction.log; source-runtime-rebind.log |
+| Verbatim upstream identities | 154 file pins passed | tools/check_runtime_pins.py |
+| Supplied core reference archives | All six original SHA-256 pins and required paths match; additional archives not substituted | reference-recovery.json |
+| Private source package integrity | 530 entries; verified digest `sha256:c670ed9e5a669cb42961090e95849ca379a7fd5c773a878feb8924eac7909099` | ../current/private-package.json |
+| Complete-order reconciliation | 104 tasks, 32 normative D1 sections, no inventory issues; NO-GO with 83 open gates | ../../order-audit.json; ../current/release-gate.json |
 
-Archive digest: `sha256:bc8253e01f058f26f11ca4f54fadff9b83555e0bedac4fd803ad2f2cb8a37e13`. This is source integrity on this Linux host using provisioned wheel/npm/Cargo caches, not installed-binary portability or hosted-runner qualification. Browser receipts use Chromium 151.0.7922.34 with SwiftShader CPU. The synthetic product walkthrough initially failed solely because it expected obsolete restore status text; history/browser-status-assertion-before.json retains the observed successful restore and stale assertion. Its corrected assertion and all three product flows passed. Historical receipts remain bound to their own source revisions.
+The offline result qualifies this exact source on this provisioned Linux host. It does not qualify a portable installed binary, approved hosted runner, source licence, genuine dossier or physical hardware. Existing native graphics and CPU-browser receipts remain historical; they were not rerun or relabeled for this source-only continuation. Current full CPU regressions cover the retained-only/saved-read boundaries separately. No physical GPU, trained inference or named assistive-technology qualification is claimed.
 
-The existing hourly continuation was updated to consume the full audit and individual MapLibre ledger and remains enabled. Scheduling metadata supplies no guaranteed next-run time. Every unresolved T/F/M/D1 criterion remains active; this checkpoint does not mark the full order accepted.
+## Complete remaining scope
+
+The owning ledgers and [full audit](../../order-audit.md) retain T: 3 pass / 42 partial / 3 not-run; F: 24 bounded historical passes; M: 27 partial / 5 not-enabled. D1 has 32 open normative review sections. No status is promoted by parser success, file presence or research terms.
+
+Continue authorized source-body/attachment extraction, importer/mineral/facility/material coverage, exact units/editions/partner profiles, reviewed route/entity/ownership/revision links and all three genuine dossiers. General Seaway-index metadata does not close regional/radio/body coverage. A referenced TED document does not close hostile PDF/archive extraction or requirement comparison. The EPA name/state scope does not close legal-entity/material mapping.
+
+The full native/browser graph/chart/imagery and layer/style/plugin lifecycle, ordered revisioned narratives, native saved-read interaction qualification, broader temporal/spatial/model/index profiles, production authentication/PostgreSQL/PostGIS/backup/recovery, approved private CI/portable installation, genuine independent benchmark/decisions, supported hardware/accessibility and release/handover criteria remain active. Preserve retained-only reopening, original request/attempt/snapshot/native packet identities and fresh current-access delivery fences.
+
+Concrete unavailable inputs remain the authorized Ontario 511 key; original Globe industrial captures; licensed comparable imagery, exact offline trained-model/constructor/environment and independently grouped labels; genuine entity/product and 120-question retrieval adjudications with matched baseline receipts; and approved runner/supported hardware/named assistive-technology observations. These block only their corresponding acceptance. Public source terms research and other independent engineering continue. The EPA 503 is transient, not a global blocker.
+
+No public deployment, external business message, new account/credential, paid service, implicit model download or physical-GPU workload occurred. The >=80°C or absent-telemetry refusal and the existing Ledger/Data Intake/NCP authorities remain intact. The full automatic continuation remains appropriate because independently implementable work remains.

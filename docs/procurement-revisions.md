@@ -39,3 +39,12 @@ projection restart and computation-free reopen. The genuine retained TED award
 fixture is a separate parser check. Neither is an accepted genuine amendment-chain
 dossier; CanadaBuys access, qualified genuine revision pairs, attachment processing
 and decision usefulness remain open.
+
+The additive `ted-notice-documents` profile now retains explicit lot-level
+CallForTendersDocumentReference metadata under a distinct candidate namespace.
+It keeps official/unofficial language declarations and source restriction flags,
+quarantines embedded payloads and withholds unsafe or query-bearing display URIs.
+It performs no fetching or attachment-text inference. Existing `ted-notice`
+normalization and native hashes are unchanged. See `source-packs.md` for the exact
+profile and tests; retained attachment bodies and genuine revision acceptance
+remain required.

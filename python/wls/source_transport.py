@@ -21,6 +21,13 @@ class Endpoint:
     body: bytes|None=None
 
 ENDPOINTS={
+    'echo-facilities':Endpoint('https://echodata.epa.gov/echo/echo_rest_services.get_facility_info?output=JSON&p_fn=BASF&p_st=MI','materials','application/json'),
+    'echo-terms':Endpoint('https://www.epa.gov/web-policies-and-procedures/epa-disclaimers','terms','text/html'),
+    'echo-documentation':Endpoint('https://echo.epa.gov/tools/web-services','documentation','text/html'),
+    'stb-service':Endpoint('https://opendata.stb.gov/api/explore/v2.1/catalog/datasets/ep724-public-data/records?where=railroad_mark%3D%22CN%22&order_by=report_period_end_date%20DESC&limit=3','corridor','application/json'),
+    'stb-metadata':Endpoint('https://opendata.stb.gov/api/explore/v2.1/catalog/datasets/ep724-public-data','documentation','application/json'),
+    'seaway-notices':Endpoint('https://greatlakes-seaway.com/en/news-and-information/notices/seaway-notices/','corridor','text/html'),
+    'seaway-terms':Endpoint('https://greatlakes-seaway.com/en/privacy-policy/','terms','text/html'),
     'ontario511-event-doc':Endpoint('https://511on.ca/help/endpoint/event','documentation','text/html'),
     'canadabuys-new':Endpoint('https://canadabuys.canada.ca/opendata/pub/newTenderNotice-nouvelAvisAppelOffres.csv','procurement','text/csv'),
     'canadabuys-dictionary':Endpoint('https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/achatscanada-canadabuys-dd.xml','documentation','application/xml'),
@@ -28,6 +35,7 @@ ENDPOINTS={
     'statcan-metadata':Endpoint('https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata','materials','application/json',b'[{"productId":12100175}]'),
 
     'ted-notice':Endpoint('https://ted.europa.eu/en/notice/674256-2026/xml','procurement','application/xml'),
+    'ted-notice-documents':Endpoint('https://ted.europa.eu/en/notice/674256-2026/xml','procurement','application/xml'),
     'ted-search':Endpoint('https://api.ted.europa.eu/v3/notices/search','procurement','application/json',b'{"query":"publication-date >= 20261001 AND (classification-cpv = 19520000 OR classification-cpv = 24950000)","fields":["publication-number","publication-date","notice-title","notice-type","buyer-name","procedure-identifier","notice-identifier"],"page":1,"limit":3,"scope":"ALL"}'),
     'cbsa-waits':Endpoint('https://www.cbsa-asfc.gc.ca/bwt-taf/menu-eng.html','corridor','text/html'),
     'cbsa-terms':Endpoint('https://www.cbsa-asfc.gc.ca/help-aide/in-ai-eng.html','terms','text/html'),

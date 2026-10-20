@@ -1,0 +1,4 @@
+Built actual Ledger admission and retention harness; database binding required.
+Pinned FrameMapper worker: Node v24.19.0; 10 fixed source files.
+    Finished `dev` profile [unoptimized] target(s) in 0.08s
+    Finished `dev` profile [unoptimized] target(s) in 0.08s

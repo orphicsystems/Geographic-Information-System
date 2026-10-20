@@ -1,0 +1,28 @@
+{
+  "schema": "wls.source-capture.v1",
+  "sourceId": "stb-metadata",
+  "url": "https://opendata.stb.gov/api/explore/v2.1/catalog/datasets/ep724-public-data",
+  "collector": "wls.fixed-managed-https.v1",
+  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+  "requestStartedAt": "2026-10-19T23:43:41.587Z",
+  "receivedAt": "2026-10-19T23:43:41.897Z",
+  "publishedAt": null,
+  "status": "captured",
+  "request": {
+    "method": "GET",
+    "bodyDigest": null,
+    "redirects": "refused",
+    "maximumBytes": 262144,
+    "timeoutSeconds": 15
+  },
+  "canonicalAdmission": false,
+  "byteLength": 17333,
+  "artifactDigest": "sha256:9e4a64f52fa1e6b820f88859b9f3129953edce4733272bae6441751e2cdf189a",
+  "response": {
+    "status": 200,
+    "mediaType": "application/json",
+    "etag": null,
+    "lastModified": null
+  },
+  "qualificationScope": "Public source/schema research capture; no production rights, admission, route mapping or completeness qualification."
+}

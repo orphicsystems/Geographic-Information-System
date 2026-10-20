@@ -1,0 +1,28 @@
+{
+  "schema": "wls.source-capture.v1",
+  "sourceId": "seaway-terms",
+  "url": "https://greatlakes-seaway.com/en/privacy-policy/",
+  "collector": "wls.fixed-managed-https.v1",
+  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+  "requestStartedAt": "2026-10-19T23:43:42.039Z",
+  "receivedAt": "2026-10-19T23:43:42.153Z",
+  "publishedAt": null,
+  "status": "captured",
+  "request": {
+    "method": "GET",
+    "bodyDigest": null,
+    "redirects": "refused",
+    "maximumBytes": 262144,
+    "timeoutSeconds": 15
+  },
+  "canonicalAdmission": false,
+  "byteLength": 96914,
+  "artifactDigest": "sha256:ed20bc8a2aa3f93522f6b70acfe799dadc579ccf2a6fc220accc775e4d9ac64b",
+  "response": {
+    "status": 200,
+    "mediaType": "text/html",
+    "etag": null,
+    "lastModified": "Mon, 19 Oct 2026 23:43:42 GMT"
+  },
+  "qualificationScope": "Public source/schema research capture; no production rights, admission, route mapping or completeness qualification."
+}

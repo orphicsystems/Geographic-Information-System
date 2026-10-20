@@ -1,0 +1,28 @@
+{
+  "schema": "wls.source-capture.v1",
+  "sourceId": "echo-facilities",
+  "url": "https://echodata.epa.gov/echo/echo_rest_services.get_facility_info?output=JSON&p_fn=BASF&p_st=MI",
+  "collector": "wls.fixed-managed-https.v1",
+  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+  "requestStartedAt": "2026-10-19T23:49:09.444Z",
+  "receivedAt": "2026-10-19T23:49:09.941Z",
+  "publishedAt": null,
+  "status": "captured",
+  "request": {
+    "method": "GET",
+    "bodyDigest": null,
+    "redirects": "refused",
+    "maximumBytes": 262144,
+    "timeoutSeconds": 15
+  },
+  "canonicalAdmission": false,
+  "byteLength": 79743,
+  "artifactDigest": "sha256:8224ee2fb8274862708ce6b741dd7269ad340d492a1f09edfea07e4b1f9ff171",
+  "response": {
+    "status": 200,
+    "mediaType": "application/json",
+    "etag": null,
+    "lastModified": null
+  },
+  "qualificationScope": "Public source research capture; no production rights, supplier, ownership or material qualification."
+}

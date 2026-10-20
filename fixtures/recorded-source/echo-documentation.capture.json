@@ -1,0 +1,28 @@
+{
+  "schema": "wls.source-capture.v1",
+  "sourceId": "echo-documentation",
+  "url": "https://echo.epa.gov/tools/web-services",
+  "collector": "wls.fixed-managed-https.v1",
+  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+  "requestStartedAt": "2026-10-19T23:50:38.798Z",
+  "receivedAt": "2026-10-19T23:50:39.085Z",
+  "publishedAt": null,
+  "status": "captured",
+  "request": {
+    "method": "GET",
+    "bodyDigest": null,
+    "redirects": "refused",
+    "maximumBytes": 262144,
+    "timeoutSeconds": 15
+  },
+  "canonicalAdmission": false,
+  "byteLength": 76513,
+  "artifactDigest": "sha256:ab24deb6860d31620ea0382ca0f47f60f93d1f826656987188751a27a81af0e0",
+  "response": {
+    "status": 200,
+    "mediaType": "text/html",
+    "etag": null,
+    "lastModified": null
+  },
+  "qualificationScope": "Public source terms/documentation research; does not grant or adjudicate product action permissions."
+}

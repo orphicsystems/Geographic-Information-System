@@ -1,0 +1,48 @@
+{
+  "schema": "wls.continuation-qualified-source.v1",
+  "sourceRevision": "sha256:9504d81a75770f8c098ab964091e880b304aa5df996eed3a3cf0132e1ad596b0",
+  "sourceFiles": 464,
+  "localStages": 9,
+  "offlineStages": 9,
+  "pythonTests": 284,
+  "nodeTests": 246,
+  "postReconstructionRuntimeTests": 9,
+  "upstreamFilePins": 154,
+  "releaseDecision": "no-go",
+  "wholeOrderAccepted": false,
+  "verifiedAt": "2026-10-19T19:07:14.872511+00:00",
+  "evidence": [
+    {
+      "path": "docs/qualification/current/checks.json",
+      "sha256": "eb7ec7165c761d29b388f95cc83b957f738cd2e3d468effefee186680899f689"
+    },
+    {
+      "path": "docs/qualification/current/clean-checkout.json",
+      "sha256": "26886d4acec2716822b4592e6bd65fc4741db39f6a6f7f43b0283f3dc0f9294c"
+    },
+    {
+      "path": "docs/qualification/current/private-package.json",
+      "sha256": "2a1985a02a666bf82797d3a2a209026d276c1eb09e9ef5f13974a10bf85bd809"
+    },
+    {
+      "path": "docs/qualification/continuation/browser-retrieval.json",
+      "sha256": "269d8c3a8050e61d4161650cff1714aad8601bef0157c07ecd678b73b11e6d6f"
+    },
+    {
+      "path": "docs/qualification/continuation/post-reconstruction-runtime.log",
+      "sha256": "b18f7119a95b54aa90b0199530d46445394e46c37d21c99c623c90b809043f06"
+    },
+    {
+      "path": "docs/qualification/continuation/native-smoke-receipt.json",
+      "sha256": "03e59d86fa753ecadd81d1614c2798c18f31966e0ef67720b9dd32622baeb96d"
+    },
+    {
+      "path": "docs/qualification/continuation/native-component-binding.json",
+      "sha256": "637cda78895ea08e6104e0cb621897950f0f8bc60f7965c3feb1a58cc1d2fb2e"
+    },
+    {
+      "path": "docs/qualification/current/release-gate.json",
+      "sha256": "7c58998d928fa036fb6ab8d74e471f45e12fe6f7149aeb7f206ba0981ec6fdda"
+    }
+  ]
+}

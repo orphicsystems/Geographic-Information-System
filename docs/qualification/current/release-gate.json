@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+  "sourceRevision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -51,12 +51,12 @@
     {
       "requirement": "T09",
       "status": "open",
-      "reason": "Retain reviewed source-specific terms and qualify each action scope."
+      "reason": "Research remaining independently available terms and qualify exact source/action/ACL/purpose scopes; do not replace owner decisions with research captures."
     },
     {
       "requirement": "T10",
       "status": "open",
-      "reason": "Finish production source bindings and owner-qualified access; retained apparatus attempts are not NCP or Ledger admission IDs."
+      "reason": "Complete remaining importer/mineral and notice-body/attachment source workflows, qualified production bindings and genuine product captures."
     },
     {
       "requirement": "T11",
@@ -66,7 +66,7 @@
     {
       "requirement": "T12",
       "status": "open",
-      "reason": "Qualify source transport, rate/retry policies, hostile document/archive parsing and full boundary matrix."
+      "reason": "Finish source rate/retry policies, authorized binary PDF/archive extraction and the full hostile-input/resource matrix."
     },
     {
       "requirement": "T13",
@@ -101,17 +101,17 @@
     {
       "requirement": "T19",
       "status": "open",
-      "reason": "Obtain authorized 511 key and rights, implement selected rail/Seaway captures and qualified route mapping; do not count documentation samples as live observations."
+      "reason": "Qualify rail methodologies and terminal maps, Seaway notice bodies/regional/radio/revision coverage, authorized 511 key/rights, route mapping and the genuine corridor dossier."
     },
     {
       "requirement": "T20",
       "status": "open",
-      "reason": "Qualify units/edition/partners, source rights and complete genuine materials dossier; no grade or supplier-stock inference."
+      "reason": "Complete importer/mineral adapters, StatCan units/editions/partners and exact source rights; adjudicate EPA/GLEIF/facility/material relationships and complete the genuine materials dossier."
     },
     {
       "requirement": "T21",
       "status": "open",
-      "reason": "Qualify genuine revision chains, CanadaBuys access, attachments and complete source rights; structural fixtures do not qualify the source pack."
+      "reason": "Qualify CanadaBuys, genuine revision chains and authorized attachment bodies/extraction, source rights and original-language product decisions; reference-only fixtures do not satisfy them."
     },
     {
       "requirement": "T22",
@@ -246,7 +246,7 @@
     {
       "requirement": "T48",
       "status": "open",
-      "reason": "Continue all unfinished tasks; task membership and file presence do not imply implementation or acceptance. No external input or release decision is fabricated."
+      "reason": "Continue every outstanding source/product/UI/imagery/model/evaluation/production/release requirement; the complete order remains unaccepted."
     },
     {
       "requirement": "F01-F24-membership",

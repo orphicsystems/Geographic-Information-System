@@ -1,0 +1,29 @@
+{
+  "schema": "wls.source-pack-runtime-recovery.v1",
+  "scope": "Observed implementation-runtime recovery, not product/source acceptance",
+  "observations": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/test_source_normalizers.py",
+      "status": "failed-before-restoration",
+      "observedReason": "Pruned virtual environment lacked pytest.__main__ and referencing.exceptions.",
+      "fix": "Recreated the existing virtual environment from its hash-locked wheelhouse; versions unchanged."
+    },
+    {
+      "command": "node --test tests/source-packs-retention.test.mjs",
+      "status": "failed-before-runtime-capability",
+      "observedReason": "LEDGER_OS_LOCK_FAILED in the restricted command environment.",
+      "fix": "Executed the authorized isolated local subprocess/OS-lock test with the required runtime capability; application guards unchanged."
+    },
+    {
+      "command": "node --test tests/source-packs-retention.test.mjs",
+      "status": "failed-test-fixture",
+      "observedReason": "FUTURE_ADMISSION_REFUSED for the test-authored future time.",
+      "fix": "Used the actual fixture admission clock; preserved the refusal in application code."
+    }
+  ],
+  "priorSourceRevision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+  "restoredPrivateHead": "0cbe3457b741157b3d09bec5bbe897409496a6e7",
+  "unrelatedArchives": "User-supplied project_sources archives preserved without modification.",
+  "physicalGpuWorkload": false,
+  "implicitModelDownload": false
+}

@@ -1,48 +1,51 @@
 {
   "schema": "wls.continuation-qualified-source.v1",
-  "sourceRevision": "sha256:9504d81a75770f8c098ab964091e880b304aa5df996eed3a3cf0132e1ad596b0",
-  "sourceFiles": 464,
+  "sourceRevision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+  "sourceFiles": 527,
   "localStages": 9,
   "offlineStages": 9,
-  "pythonTests": 284,
-  "nodeTests": 246,
-  "postReconstructionRuntimeTests": 9,
+  "pythonTests": 408,
+  "nodeTests": 286,
+  "rustTests": 70,
+  "postReconstructionRuntimeTests": 19,
   "upstreamFilePins": 154,
+  "coreReferenceArchivesMatched": 6,
   "releaseDecision": "no-go",
   "wholeOrderAccepted": false,
-  "verifiedAt": "2026-10-19T19:07:14.872511+00:00",
+  "verifiedAt": "2026-10-20T00:00:40.279437Z",
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "openReleaseGates": 83,
+  "browserGraphics": "Historical unchanged receipts retained; not rerun for this source-only extension.",
+  "physicalGpuQualification": false,
   "evidence": [
     {
       "path": "docs/qualification/current/checks.json",
-      "sha256": "eb7ec7165c761d29b388f95cc83b957f738cd2e3d468effefee186680899f689"
+      "sha256": "7cae2d187eb757876c422bc8caa9511bfc56ca97f8a72c20d4aa8bae87d46ba4"
     },
     {
       "path": "docs/qualification/current/clean-checkout.json",
-      "sha256": "26886d4acec2716822b4592e6bd65fc4741db39f6a6f7f43b0283f3dc0f9294c"
+      "sha256": "41dfb32eba377923800da759379d62af5b430263d7f1db97439569a47e3826cd"
     },
     {
       "path": "docs/qualification/current/private-package.json",
-      "sha256": "2a1985a02a666bf82797d3a2a209026d276c1eb09e9ef5f13974a10bf85bd809"
+      "sha256": "b334541a51fb8eab010604b59e56f4787284ef4c1db9a25ea930e9c78c91f9bb"
     },
     {
-      "path": "docs/qualification/continuation/browser-retrieval.json",
-      "sha256": "269d8c3a8050e61d4161650cff1714aad8601bef0157c07ecd678b73b11e6d6f"
-    },
-    {
-      "path": "docs/qualification/continuation/post-reconstruction-runtime.log",
-      "sha256": "b18f7119a95b54aa90b0199530d46445394e46c37d21c99c623c90b809043f06"
-    },
-    {
-      "path": "docs/qualification/continuation/native-smoke-receipt.json",
-      "sha256": "03e59d86fa753ecadd81d1614c2798c18f31966e0ef67720b9dd32622baeb96d"
-    },
-    {
-      "path": "docs/qualification/continuation/native-component-binding.json",
-      "sha256": "637cda78895ea08e6104e0cb621897950f0f8bc60f7965c3feb1a58cc1d2fb2e"
+      "path": "docs/qualification/current/source-pack-post-reconstruction.log",
+      "sha256": "7737292e5d672efb477c532514e5b5b60f7855d76383f343bc7af5be3dc42f9a"
     },
     {
       "path": "docs/qualification/current/release-gate.json",
-      "sha256": "7c58998d928fa036fb6ab8d74e471f45e12fe6f7149aeb7f206ba0981ec6fdda"
+      "sha256": "46736743381e53b5efa5d37884e6d95df358bd19183b279bb8f9ad68c781576d"
+    },
+    {
+      "path": "docs/order-audit.json",
+      "sha256": "b709db82520b9c754600b8555c3b44b43718a6a2140807194be4106230041b0d"
+    },
+    {
+      "path": "docs/qualification/continuation/reference-recovery.json",
+      "sha256": "d34663a0ba97563f9dbb9b759af7bf1b8a8b68e68bd8cb45cc54308c17aaa583"
     }
   ]
 }

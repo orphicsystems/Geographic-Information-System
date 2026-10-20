@@ -35,3 +35,16 @@ sample**, not a live API capture. The exact source documentation page, receipt,
 digest and derivation record are retained. Developer-key acquisition and live
 rights qualification remain blocked. A planned end does not become an observed
 end, and roadway names do not create automatic route mappings.
+
+19 October source-pack continuation adds exact `stb-service` and `stb-metadata`
+responses, the English `seaway-notices` index and `seaway-terms`, plus
+`echo-facilities` and `echo-documentation`. The rail response contains three CN
+weekly records; the Seaway index contains thirty references; the EPA query contains
+forty-eight Michigan/name-filter facility hits. Their captures are research/test
+inputs, not qualified operational source packs. `echo-terms.capture.json` records
+HTTP 503 without invented terms bytes. The individual receipt clocks/digests bind
+these exact responses; no automatic source refresh is performed by tests.
+
+See `docs/source-packs.md` for bounded profiles and remaining gates. No rail delay,
+navigation restriction, supplier capability, ownership link or usable attachment
+content is inferred from these metadata sources.

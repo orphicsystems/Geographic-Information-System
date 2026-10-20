@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+  "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -1081,7 +1081,7 @@
     },
     {
       "path": "fixtures/recorded-source/README.md",
-      "sha256": "c48cbd2c6d5eda57a2f857b4c6b63d46925730f37f650a8b97f064f73ada35b2"
+      "sha256": "e00cb3cd0651479e573a9faf0c62d905af364def60f07830222d3e98662d9bcb"
     },
     {
       "path": "fixtures/recorded-source/canadabuys-dictionary.capture.json",
@@ -1128,12 +1128,48 @@
       "sha256": "5f49b71613baeceeefc26f33de3ae27363567870c248cfefab63e0c85a985876"
     },
     {
+      "path": "fixtures/recorded-source/echo-documentation.capture.json",
+      "sha256": "0b94c078b6a5c7487764b540b057c8eed5eda3ff2f72336c70957b14c3dc8893"
+    },
+    {
+      "path": "fixtures/recorded-source/echo-documentation.raw",
+      "sha256": "ab24deb6860d31620ea0382ca0f47f60f93d1f826656987188751a27a81af0e0"
+    },
+    {
+      "path": "fixtures/recorded-source/echo-facilities.capture.json",
+      "sha256": "2b5a076ece7a54d0f7703c214d2994f413595c1ccf2ec3dc4369beb809e88808"
+    },
+    {
+      "path": "fixtures/recorded-source/echo-facilities.raw",
+      "sha256": "8224ee2fb8274862708ce6b741dd7269ad340d492a1f09edfea07e4b1f9ff171"
+    },
+    {
+      "path": "fixtures/recorded-source/echo-terms.capture.json",
+      "sha256": "650c51fc3c968360c5914d073319eda01adf3cb4fe6b20b66447d61f56dff711"
+    },
+    {
       "path": "fixtures/recorded-source/gleif-identity.capture.json",
       "sha256": "a4627cccf3dbf8990617e1c812c223d06fa3aa2955790040aec73da27b5dacb4"
     },
     {
       "path": "fixtures/recorded-source/gleif-identity.raw",
       "sha256": "36ae37d7f662187d271cb6211f58587f51352d184ad31689e81e3358d2e644a9"
+    },
+    {
+      "path": "fixtures/recorded-source/seaway-notices.capture.json",
+      "sha256": "e41852bef74326c27fffc9f9718abf4d92e3840de0e5683f9fd173c8ccd7b991"
+    },
+    {
+      "path": "fixtures/recorded-source/seaway-notices.raw",
+      "sha256": "d97dcaee7ddd889147d720bbf0ac67dc2e2cbdc7fd30738d18b720dcd8ae876d"
+    },
+    {
+      "path": "fixtures/recorded-source/seaway-terms.capture.json",
+      "sha256": "c95c7c9d25a7dab11417d77c23ce9ca50a3553e7fe774bae989db7aff77ba677"
+    },
+    {
+      "path": "fixtures/recorded-source/seaway-terms.raw",
+      "sha256": "ed20bc8a2aa3f93522f6b70acfe799dadc579ccf2a6fc220accc775e4d9ac64b"
     },
     {
       "path": "fixtures/recorded-source/statcan-metadata.capture.json",
@@ -1150,6 +1186,22 @@
     {
       "path": "fixtures/recorded-source/statcan-series.raw",
       "sha256": "446fca7da7bb74cdf4d370a56cad7d1f00d9a4dbb50eff1c7e5579d4cb89cc4d"
+    },
+    {
+      "path": "fixtures/recorded-source/stb-metadata.capture.json",
+      "sha256": "b6e044ce7f4b7f44caf66bb109244d2ecd73fee62f69efb28bdb5d023fd94101"
+    },
+    {
+      "path": "fixtures/recorded-source/stb-metadata.raw",
+      "sha256": "9e4a64f52fa1e6b820f88859b9f3129953edce4733272bae6441751e2cdf189a"
+    },
+    {
+      "path": "fixtures/recorded-source/stb-service.capture.json",
+      "sha256": "ee41f1700b0faf2800cafccffbe9e2b8ec66ee1034b107a5db07b6b912dc4205"
+    },
+    {
+      "path": "fixtures/recorded-source/stb-service.raw",
+      "sha256": "210d14061cccd7549dae85dd132ddef4094ce4db86b92fb93c3f9e956585b28f"
     },
     {
       "path": "fixtures/recorded-source/ted-notice.capture.json",
@@ -1208,6 +1260,10 @@
       "sha256": "28bbf3a87cda1c34d915ea40df6ea3cd77fb05fc96be114dcff2566af804a466"
     },
     {
+      "path": "python/wls/facility_sources.py",
+      "sha256": "6c9d17af4c339ad125ce935babaea95ea8b889d193837cf99c8062f5b8eed766"
+    },
+    {
       "path": "python/wls/fetch.py",
       "sha256": "a414fee9396e7e222a61189cfdc25941ab419c8f717afba5ecd7efb1bcd6e551"
     },
@@ -1264,6 +1320,10 @@
       "sha256": "85595c8e156746847b6f0bfa80cd35280f08a315b00701ce94c24a9d96c5834c"
     },
     {
+      "path": "python/wls/rail_sources.py",
+      "sha256": "635149192569e46591fd4fb12358083aad31e4d53f069bf8f20a6f56fc3cac02"
+    },
+    {
       "path": "python/wls/read_analysis.py",
       "sha256": "4548c09579f68a2ca5587f6a0aebfcd08e087bc8a650b051cd8f25bb90de04bb"
     },
@@ -1296,12 +1356,20 @@
       "sha256": "e6140eee0730d6789afe26b96b71cbe0880ce06018d56cbd7fb594573d7e7652"
     },
     {
+      "path": "python/wls/seaway_sources.py",
+      "sha256": "e2a37b8c21b7c7f8272a0d0622657899bfaf64e5b0978cb2c2f60ef467aa0c92"
+    },
+    {
       "path": "python/wls/source_normalizers.py",
-      "sha256": "5d2d121e6ecce5458703bf67b1bd24c77f2883aaae81b4ee8c0d2b6d476257f8"
+      "sha256": "2ec6c37b5a6d1161a2078d029a2359ba8473e4379aa38f84ad4d290eaed06118"
+    },
+    {
+      "path": "python/wls/source_review.py",
+      "sha256": "2e713fcd7508835023086adf06774fe50a50c1b3462689953af9ab1d7e77fcba"
     },
     {
       "path": "python/wls/source_transport.py",
-      "sha256": "8b4160ad538de930cb3ea22d60f2d0013f724092b1c7571cf408ef8c914023e3"
+      "sha256": "b49080a79e314da04da148f919c5652fbe40269e2b513139a0f850c689ec44c0"
     },
     {
       "path": "python/wls/spatial.py",
@@ -1310,6 +1378,10 @@
     {
       "path": "python/wls/spectral.py",
       "sha256": "a530e9053e4625821856b039c7ef62596adcf7526fa88269f66a462ad980cb06"
+    },
+    {
+      "path": "python/wls/ted_documents.py",
+      "sha256": "cb89c1f5372e01a29230cf9cd3cdfb1b6043d11b870915d6472b041c71f35094"
     },
     {
       "path": "python/wls/validate.py",
@@ -1520,6 +1592,14 @@
       "sha256": "c48e60c0e710ac8a67ebd963387c91a8013511782a4eaa2c93132a55ab6c5aac"
     },
     {
+      "path": "source-registry/reviews/seaway-notices-2026-10-19.json",
+      "sha256": "28e74a851d89d5c51c0b03a78caff4c377328f7eb670f556c785bc47b9608991"
+    },
+    {
+      "path": "source-registry/reviews/stb-service-2026-10-19.json",
+      "sha256": "9774b0d1d12983eaee29cb5fbb623e0bccffc20348b4653369e806fbfd99485e"
+    },
+    {
       "path": "tests/access-purpose.test.mjs",
       "sha256": "d15cc8c7e4db26751971fbec1d4871998fc1c35a20cdeebc5d2fe0ba009aaa81"
     },
@@ -1692,6 +1772,10 @@
       "sha256": "b39fdf417c3fb5774749411f3a2536ea8bd3629300397f824056bd5349133110"
     },
     {
+      "path": "tests/source-packs-retention.test.mjs",
+      "sha256": "df65cf388b2535fcf2603485a3fef0412fc57ae859c09bcdb0aa8597a32622ba"
+    },
+    {
       "path": "tests/test_chronological.py",
       "sha256": "42eb224a2e25b4243126177a110f52b8efe8bf457408e8498bec6c697538d9a4"
     },
@@ -1702,6 +1786,10 @@
     {
       "path": "tests/test_evidence.py",
       "sha256": "cd874f1b8d41477e6c64039663564c2a1a807b9bcfa0e51c9a0f97872a86bf23"
+    },
+    {
+      "path": "tests/test_facility_sources.py",
+      "sha256": "3e524bb18fda229a4639766682d30b2086d8243f0b6834aa3c11f775a9e586ff"
     },
     {
       "path": "tests/test_fetch.py",
@@ -1756,6 +1844,10 @@
       "sha256": "6937734273eca886c8ef1a68273057fa404b09dc52dca3958124c824913aebc6"
     },
     {
+      "path": "tests/test_rail_sources.py",
+      "sha256": "91c249218572d2bd0da321c8c77897dcb1b9acc96c249e1ed62627ccbe4b1886"
+    },
+    {
       "path": "tests/test_read_analysis.py",
       "sha256": "c8b3fc0aeee72d0577fdc0abb88bfcace6ebefe429fe5121b7aef5c4a3012935"
     },
@@ -1780,8 +1872,16 @@
       "sha256": "1b11febe17fd4e936339be5309d76827b6477d89366cc905f7bf4a83a2b903fd"
     },
     {
+      "path": "tests/test_seaway_sources.py",
+      "sha256": "581cdfc8b4dfc5f17ac3cee61f771cfa5d4718336a258137c1d41ec5226923fc"
+    },
+    {
       "path": "tests/test_source_normalizers.py",
       "sha256": "0332663614e6e6493a699d509033a427ed6412266d69810abcdda49252036229"
+    },
+    {
+      "path": "tests/test_source_review.py",
+      "sha256": "a36459b80f05024b00b226d9e4103fd8ce2e2e6b78023edc594624289cf65557"
     },
     {
       "path": "tests/test_spatial_ncp.py",
@@ -1790,6 +1890,10 @@
     {
       "path": "tests/test_spectral.py",
       "sha256": "b7153d9ef64285068c4d5fc2c321ced59d0875cf6b6e667394eaac4243dca6e1"
+    },
+    {
+      "path": "tests/test_ted_documents.py",
+      "sha256": "9db25b5c27a505a271d671d649f0e947bad246923ce1008ec9d8ae41f47ea061"
     },
     {
       "path": "tests/test_workers.py",
@@ -1950,6 +2054,10 @@
     {
       "path": "tools/prepare_read_analysis.mjs",
       "sha256": "2cfb23a662f851907d2ddfff3942e52e6089d17c49de9ab1ef7d53992809eccc"
+    },
+    {
+      "path": "tools/prepare_source_review.py",
+      "sha256": "9c81212ad164e63a70ba23e92ecf27c9d9a731929cb97326f47702b76eab6b36"
     },
     {
       "path": "tools/qualify.py",

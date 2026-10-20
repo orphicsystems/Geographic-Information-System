@@ -1,0 +1,105 @@
+{
+  "schema": "wls.source-review-draft.v1",
+  "sourceId": "stb-service",
+  "status": "evidence-prepared-not-adjudicated",
+  "canonicalAdmission": false,
+  "inputs": [
+    {
+      "sourceId": "stb-service",
+      "url": "https://opendata.stb.gov/api/explore/v2.1/catalog/datasets/ep724-public-data/records?where=railroad_mark%3D%22CN%22&order_by=report_period_end_date%20DESC&limit=3",
+      "artifactDigest": "sha256:210d14061cccd7549dae85dd132ddef4094ce4db86b92fb93c3f9e956585b28f",
+      "byteLength": 2769,
+      "receivedAt": "2026-10-19T23:43:41.586Z",
+      "captureDigest": "sha256:3b9d0acff788b6d5351d34dc96db64d96df857de496e3918a2649ae038649c32"
+    },
+    {
+      "sourceId": "stb-metadata",
+      "url": "https://opendata.stb.gov/api/explore/v2.1/catalog/datasets/ep724-public-data",
+      "artifactDigest": "sha256:9e4a64f52fa1e6b820f88859b9f3129953edce4733272bae6441751e2cdf189a",
+      "byteLength": 17333,
+      "receivedAt": "2026-10-19T23:43:41.897Z",
+      "captureDigest": "sha256:6c0256b279b12ca6ae5a3e3971e60784fd214bb77aaa7694d34a04345698f31e"
+    }
+  ],
+  "normalizationDigest": "sha256:8806c04dfddde32d9b654ba5b51573f01c374809974b160bc9d61f247d455a80",
+  "candidateCount": 3,
+  "findings": [
+    {
+      "kind": "portal-license-metadata",
+      "declaredLicense": null,
+      "declaredLicenseUrl": null,
+      "sourceRef": "sha256:9e4a64f52fa1e6b820f88859b9f3129953edce4733272bae6441751e2cdf189a",
+      "locator": "/metas/default",
+      "scope": "metadata-only-not-a-permission-verdict"
+    }
+  ],
+  "qualificationDraft": {
+    "sourceId": "stb-service",
+    "allowedProducts": [],
+    "allowedPurposes": [],
+    "gates": {
+      "access": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "commercial-use": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "internal-display": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "redistribution": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "retention": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "transformation": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      }
+    }
+  },
+  "missingDecisions": [
+    "Explicit per-action/product/purpose rights decision with retained terms references, reviewer and validity.",
+    "Separate source ACL, owner capture review and Ledger admission."
+  ],
+  "limitations": [
+    "The portal supplies no licence in the retained metadata. Public reporting status is not a six-action rights qualification.",
+    "Carrier methodologies, route/terminal maps and complete pagination remain unqualified."
+  ]
+}

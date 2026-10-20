@@ -1,0 +1,2 @@
+RECORDED_UI_FIXTURE_READY fixture:ui-projection:40025f52-94bd-403f-a13a-6a5dbdf5b1ea
+RECORDED_SMOKE_PASSED: Ledger/NCP/projection/scoped-findings read; deliberately failed semantics and unknown checks retained. packet="wls:packet:7811a57e2afcd072de5d3296ed19dc3a9ec673d7fc8ed3063db0dd71e3c6a818"

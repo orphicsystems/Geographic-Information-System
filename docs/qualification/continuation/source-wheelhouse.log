@@ -1,0 +1,40 @@
+Collecting attrs==26.1.0 (from -r requirements.hashed.lock (line 1))
+  Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Collecting iniconfig==2.3.1 (from -r requirements.hashed.lock (line 2))
+  Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Collecting jsonschema==4.25.1 (from -r requirements.hashed.lock (line 3))
+  Using cached jsonschema-4.25.1-py3-none-any.whl (90 kB)
+Collecting jsonschema-specifications==2025.9.1 (from -r requirements.hashed.lock (line 4))
+  Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Collecting numpy==2.4.3 (from -r requirements.hashed.lock (line 5))
+  Using cached numpy-2.4.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+Collecting packaging==26.3 (from -r requirements.hashed.lock (line 6))
+  Using cached packaging-26.3-py3-none-any.whl (129 kB)
+Collecting pluggy==1.7.0 (from -r requirements.hashed.lock (line 7))
+  Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Collecting Pygments==2.21.0 (from -r requirements.hashed.lock (line 8))
+  Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Collecting pytest==8.4.2 (from -r requirements.hashed.lock (line 9))
+  Using cached pytest-8.4.2-py3-none-any.whl (365 kB)
+Collecting referencing==0.37.0 (from -r requirements.hashed.lock (line 10))
+  Using cached referencing-0.37.0-py3-none-any.whl (26 kB)
+Collecting rpds-py==2026.9.1 (from -r requirements.hashed.lock (line 11))
+  Using cached rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+Collecting scipy==1.16.3 (from -r requirements.hashed.lock (line 12))
+  Using cached scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (35.7 MB)
+Collecting typing_extensions==4.16.0 (from -r requirements.hashed.lock (line 13))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Saved ./local-results/wheelhouse/attrs-26.1.0-py3-none-any.whl
+Saved ./local-results/wheelhouse/iniconfig-2.3.1-py3-none-any.whl
+Saved ./local-results/wheelhouse/jsonschema-4.25.1-py3-none-any.whl
+Saved ./local-results/wheelhouse/jsonschema_specifications-2025.9.1-py3-none-any.whl
+Saved ./local-results/wheelhouse/numpy-2.4.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved ./local-results/wheelhouse/packaging-26.3-py3-none-any.whl
+Saved ./local-results/wheelhouse/pluggy-1.7.0-py3-none-any.whl
+Saved ./local-results/wheelhouse/pygments-2.21.0-py3-none-any.whl
+Saved ./local-results/wheelhouse/pytest-8.4.2-py3-none-any.whl
+Saved ./local-results/wheelhouse/referencing-0.37.0-py3-none-any.whl
+Saved ./local-results/wheelhouse/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved ./local-results/wheelhouse/scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Saved ./local-results/wheelhouse/typing_extensions-4.16.0-py3-none-any.whl
+Successfully downloaded attrs iniconfig jsonschema jsonschema-specifications numpy packaging pluggy Pygments pytest referencing rpds-py scipy typing_extensions

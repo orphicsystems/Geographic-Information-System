@@ -1,0 +1,46 @@
+{
+  "schema": "wls.recorded-native-ui-qualification.v1",
+  "sourceRevision": "sha256:8a95a4eb05182cf14f09c68c43418a3ec2097b7ddde954263983bfccd6999045",
+  "renderer": "Mesa lavapipe software Vulkan; no physical GPU",
+  "viewport": [
+    1440,
+    900
+  ],
+  "fixture": {
+    "schema": "wls.recorded-ui-smoke.v1",
+    "projectionRef": "fixture:ui-projection:40025f52-94bd-403f-a13a-6a5dbdf5b1ea",
+    "packetRef": "wls:packet:7811a57e2afcd072de5d3296ed19dc3a9ec673d7fc8ed3063db0dd71e3c6a818",
+    "verificationRef": "wls:verification:69249b0237216ae1f5605c2baa3b10549de2ba2c8dda0df5dc549ef8737395da",
+    "executionId": "execution-5c3f5fac010c4bf8bc4cb3b62fbb7ae3",
+    "nativeResultId": "result-523d9eb3073246c69b059b7ae874407e",
+    "viewCutoff": "2026-10-19T15:07:10Z",
+    "scope": "CPU technical UI fixture and fixture scope only. Genuine ECCC bytes do not establish operational rights, physical truth or a complete genuine product."
+  },
+  "checks": [
+    "Recorded native Ledger/NCP/projection/finding identities match",
+    "Seven separate pass/fail/unknown dimensions rendered; semantics deliberately fails",
+    "Unknown checks are not promoted",
+    "Recorded source title/partial coverage and no authored route overlay",
+    "Virtual results, sorting controls and explicit receipt-age column rendered",
+    "Independent Python packet integrity verification passes without provider execution"
+  ],
+  "artifacts": [
+    {
+      "path": "docs/qualification/current/recorded-findings.png",
+      "sha256": "652a854081ccd3486d6a94e924c69a6ceca949d6c56d3807812744bdbb4facfc"
+    },
+    {
+      "path": "docs/qualification/current/recorded-native-smoke.log",
+      "sha256": "73f48aab57583ec320383972931f69a928c06358b54705ab923e6fbb8aae4ed9"
+    },
+    {
+      "path": "docs/qualification/current/recorded-ui-packet.json",
+      "sha256": "4e16c7cab26bf614a7533e4e1ebf031c0b11720de52570ec48e802884c17d433"
+    },
+    {
+      "path": "docs/qualification/current/recorded-ui-offline-verification.json",
+      "sha256": "aaeb400daa7fb994bc22217ccfd5205a67080fe53dad7f02880c7c553167cb62"
+    }
+  ],
+  "scope": "Technical fixture UI only; fixture reviewer terms do not establish publisher permission, source truth, complete genuine product, browser, accessibility or performance acceptance."
+}

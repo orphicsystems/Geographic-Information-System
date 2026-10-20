@@ -1,0 +1,52 @@
+# Additional source-pack profiles
+
+These profiles extend the existing fixed collector, normalization worker and native
+Ledger/NCP path. They do not add an evidence store, journal, execution authority or
+production rights grant. Original normalizers and their retained rows are unchanged.
+
+| Profile | Retained input and implemented behavior | Remaining qualification |
+|---|---|---|
+| `stb-service` | Three CN reports from the official EP 724 portal, with original/analytics values, missing markers, reported and analytics periods, scale and coverage kept separate | Carrier methodology, scale/unit interpretation, route/terminal mapping, pagination and action rights |
+| `seaway-notices` | Thirty entries from the English general-notice index, exact per-entry byte spans, season/notice IDs, displayed dates and PDF references | Notice bodies, regional shipping/radio coverage, reviewed revision links and effective restrictions |
+| `echo-facilities` | Forty-eight EPA facility query results with FRS IDs, reported addresses/codes and exact per-facility JSON byte spans | Legal-entity/ownership/material relationships, code editions, geospatial/temporal interpretation and action rights |
+| `ted-notice-documents` | Additive eForms 1.13 lot-level document references with original-language declarations, restrictions, exact source locators and inert URI handling | Actual authorized attachment acquisition, hostile PDF/archive extraction, genuine amendment pairs and decisions |
+
+All new rows remain candidates until existing Ledger admission. A title is not a
+restriction, weekly carrier context is not a shipment delay, and an EPA name hit
+is not a qualified supplier. Date-only periods remain date-only; no timezone,
+midnight, source-publication instant or WLS availability is invented. EPA query IDs
+remain transient query metadata, separate from FRS facility identity.
+
+The TED extension uses a separate source/profile and candidate namespace. Existing
+`ted-notice` outputs are unchanged, so historical normalization replay does not gain
+new fields or change hashes. References are not downloaded. Credentials, query
+strings, fragments, unsupported schemes and local-address references do not become
+display links. Embedded attachment data is quarantined. Missing bytes are explicit;
+there is no inferred attachment digest or claim that its requirements were read.
+
+`tools/prepare_source_review.py` creates a private, create-only review draft from
+exact retained captures and source evidence. Its six action gates, product/purpose
+scope and reviewer fields remain unqualified. It cannot authorize collection,
+commercial use, redistribution, ACL access or admission. The STB metadata currently
+has null licence fields. The retained Seaway terms discuss unchanged distribution;
+that is recorded for scope review rather than treated as universal transformation
+permission. EPA service documentation was captured; the separate terms transport
+returned HTTP 503 and its failure receipt is retained. Official terms were also
+inspected through the linked primary page, without substituting that browser
+representation for a successful exact-byte collector receipt.
+
+Primary references inspected on 19 October 2026:
+
+- [STB rail service reports](https://www.stb.gov/reports-data/rail-service-data/)
+  and [EP 724 portal metadata](https://opendata.stb.gov/api/explore/v2.1/catalog/datasets/ep724-public-data).
+- [Seaway notices](https://greatlakes-seaway.com/en/news-and-information/notices/seaway-notices/)
+  and [site terms](https://greatlakes-seaway.com/en/privacy-policy/).
+- [EPA ECHO services](https://echo.epa.gov/tools/web-services)
+  and [EPA disclaimers](https://www.epa.gov/web-policies-and-procedures/epa-disclaimers).
+- [TED eForms 1.13 schema, procurement documents §8.3.12](https://docs.ted.europa.eu/eforms/1.13/schema/all-in-one.html).
+
+Tests combine genuine response bytes with expressly authored adversarial mutations.
+The persistent integration uses isolated technical-fixture reviewers/rights, not an
+owner acceptance or production admission. It checks replay tampering, purpose
+denial, restart, immutable NCP reopening and revocation. None of these closes T19,
+T20, T21 or a genuine product dossier.

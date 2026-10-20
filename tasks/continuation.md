@@ -216,3 +216,37 @@ owner-only blockers. The actual 511 credential, missing industrial captures, lic
 model/image/label bundle, independent genuine adjudications, runner and supported
 hardware/AT observations remain specific gates where their evidence is unavailable.
 The full scope is still active. No public release or external communication.
+
+## Latest source-pack continuation
+
+Read `docs/source-packs.md` and the current continuation report. Fixed-source
+collector/normalizer profiles now add three retained CN rail reports, thirty
+Seaway general-index entries and forty-eight EPA facility reports. An additive
+TED document-reference profile preserves the legacy `ted-notice` outputs and
+uses a separate candidate namespace. Exact spans, accepted EPA query scope,
+missingness, date-only clocks, transient source-query identity and source coverage
+are tested through the existing normalization/Ledger/NCP path. Private create-only
+rights-review drafts bind actual STB metadata and Seaway terms, with all action,
+reviewer/product/purpose gates still unqualified. EPA service documentation was
+captured; its separate terms request returned HTTP 503 and remains a transient
+source-specific gap, not a reason to stop independent work.
+
+These are **not** complete source packs or genuine product dossiers. Continue in
+dependency order: authorized notice-body/attachment parsing and reviewed revision
+workflows; remaining importer/mineral/facility/material source adapters and exact
+classification/unit/partner qualification; genuine route/entity/ownership and
+decision evidence. Complete Seaway regional/radio/body coverage and carrier
+methodology before restriction/route claims. A general-index title is not a
+notice body, EPA FRS identity is not GLEIF ownership/capability, and a referenced
+attachment is not collected content or permission to fetch it. Reproduce the
+new review drafts from exact retained inputs; research is not a source-rights grant.
+
+Retain every remaining T/F/M/D1 criterion and previous saved-read/native packet
+invariant. Independently buildable native/browser graph/chart/imagery, layer/style/
+plugin lifecycle, ordered narrative, general temporal/spatial/model/index,
+production storage/authentication/recovery/CI/packaging and release engineering
+continue. The actual 511 credential, original industrial captures, licensed
+image/model/label bundle, genuine independent adjudications/120-question benchmark
+and supported hardware/AT/runner evidence block only their own acceptance. No
+trained model, actual-source rights decision, public release or numerical/physical
+claim is fabricated. The entire order remains active and unaccepted.
