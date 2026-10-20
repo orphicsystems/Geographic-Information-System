@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:950449172537fe10c59cca994d7d06e1495efeed3f5f7cfe49be3bceff251db4",
+  "sourceRevision": "sha256:dc3cb2b748aa3bd3e1ac0a42e7f3e5d3db54057177e0b7ea5930ed18b7354df9",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -191,7 +191,7 @@
     {
       "requirement": "T37",
       "status": "open",
-      "reason": "Complete persisted graph selection, remaining linked graph/chart/imagery/compare interactions and genuine source, hardware and accessibility workflows."
+      "reason": "Complete remaining linked graph/chart/imagery/compare interactions, shared semantic filters/as-of coordination, explicit effective-time adjudication/inference provenance and genuine source, hardware and accessibility workflows."
     },
     {
       "requirement": "T38",

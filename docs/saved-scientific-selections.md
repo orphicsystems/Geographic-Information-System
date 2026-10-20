@@ -7,8 +7,10 @@ summary fields. It contains no numerical output, permission object, executable
 request, replay instruction or new evidence assertion. TypeScript and Rust share
 26 validation and restore cases, including all eight existing numerical outcomes.
 
-Browser saved investigations opt into the closed v5 profile with a required
-`scientific` field that is either this reference or null. v1-v4 remain readable;
+Browser saved investigations introduced the closed v5 profile with a required
+`scientific` field that is either this reference or null. The current v6 profile
+also includes the nullable [original graph selection](saved-graph-selections.md).
+v1-v5 remain readable;
 older profiles cannot acquire new fields. The browser sends only the selected
 occurrence reference. The BFF derives the saved summary from the original history
 and successfully delivered detail for the current session and exact view. A
@@ -41,20 +43,22 @@ preflight; that preflight independently checks all restored dependencies. Other
 access-check failures still clear the
 scientific display.
 
-Native files use the closed v3 profile when a scientific selection is present.
+Native files use closed v3 when only a scientific selection is present, or v4
+when an original graph selection is also present.
 v1/v2 remain supported without scientific fields. Bounded files (16 KiB), strict
 JSON parsing, private directory/file modes and fsync/rename remain in place.
 The saved selection itself is bounded to 8 KiB. Duplicate keys and fields from
 newer profiles are refused before deserialization can discard them.
 
-The native saved-file worker preflights scientific saves and loads with fresh
-retained detail/history, then the exact saved projection snapshot. Detail/history
-HTTP reads each have ten-second client bounds; projection reads have two seconds.
+The native saved-file worker preflights scientific saves and loads with the exact
+saved projection snapshot, then fresh retained detail/history and any graph
+selection. All reads share one ten-second preflight budget; projection reads are
+additionally capped at two seconds. Expired budgets refuse before transport.
 This sequence does not claim a single cross-request authorization transaction.
 It runs off the UI thread with one queued request. A prepared restore expires
 five seconds after preflight and cannot replace a newer view generation. The
-complete projection/receipt selection is validated before swapping the visible
-view. Permission failures clear unavailable content; ordinary failed preflight
+complete projection and both pane selections are validated before swapping any
+visible view or selection. Permission failures clear unavailable content; ordinary failed preflight
 preserves the prior projection. Restored scientific identities remain pinned
 through periodic refresh. Existing five-second refresh clears values while
 checking current access. Retained retrieval restoration remains a separate staged

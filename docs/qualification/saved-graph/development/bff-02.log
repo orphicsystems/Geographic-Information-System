@@ -1,0 +1,38 @@
+✔ private narrative revisions preserve old bytes, ordering and signed zero; stale writers and corruption refuse (79.463713ms)
+✔ narrative state excludes commands, transient sessions, external URLs and unbounded growth (160.07306ms)
+✔ ordered browser steps retain exact products/cutoffs and restore old revisions with a fresh session (138.265188ms)
+✔ recorded narrative reopen calls only retained reads; revocation hides notes and never substitutes data (78.557198ms)
+✔ narrative routes require their feature gate and cannot accept arbitrary saved bodies (14.001233ms)
+✔ explicit narrative update pins new annotation revisions while older steps reopen original bytes (56.892621ms)
+✔ a narrative commit guard blocks head advancement after staging and leaves old bytes intact (4.658078ms)
+✔ saved graph v6 keeps only original fingerprints and closes legacy profiles (143.061206ms)
+✔ save requires a delivered original graph selection and refuses pending selection (74.121952ms)
+✔ fresh sessions reopen exact graph selections and narratives without substituting changed graphs (195.097611ms)
+✔ independent graph source loss refuses reopening and hides private narrative notes (127.652128ms)
+✔ narrative mutation reopens immutable graph once and reauthorizes every file guard (72.814657ms)
+✔ a late graph restore cannot overwrite newer host navigation (43.124931ms)
+✔ a changed graph selection during save preserves the previous saved file (39.02832ms)
+✔ current full graph permission is rechecked after narrow preflight reads (36.727132ms)
+✔ graph restore keeps one deadline through final authorization without a visible commit (44.508363ms)
+✔ session expiry during graph preflight exposes no saved metadata (66.317702ms)
+✔ graph revocation at the file commit guard preserves previous saved bytes (39.674522ms)
+✔ an older state poll cannot apply the replaced full graph guard (24.821364ms)
+✔ saved scientific v5 is inert, exact and closed while v2-v4 remain readable (90.918948ms)
+✔ save requires a delivered selected receipt; null explicitly saves no scientific selection (65.520954ms)
+✔ fresh session restores exact original receipt and narrative; no replacement after changed or missing receipt (147.202381ms)
+✔ scientific source loss independently refuses saved views and hides narrative notes (92.206918ms)
+✔ a late restore cannot overwrite a newer view generation (54.437596ms)
+✔ a changed selection during save leaves the previous saved file intact (37.406327ms)
+✔ current permission is checked again after detail/history preflight (27.742519ms)
+✔ saved restore shares its deadline through the final authorization and never commits on expiry (32.133159ms)
+✔ a session expiring during preflight cannot restore or expose saved metadata (20.552178ms)
+✔ scientific revocation at the file commit guard preserves the previous saved bytes (21.899592ms)
+✔ an older state poll refuses as stale when a newly authorized history replaces its guard (24.457749ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1215.923605

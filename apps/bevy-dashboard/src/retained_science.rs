@@ -212,6 +212,7 @@ impl RetainedScience{
   self.state.history=Some(history);self.state.detail=Some(detail);self.state.wanted=false;
   self.last_checked=Some(Instant::now());Ok(())
  }
+ pub fn clear_saved(&mut self,view:&Investigation){self.state.sync(view);self.state.request(None);self.last_checked=None;}
  pub fn history(&self)->Option<&Value>{self.state.history.as_ref()}
  pub fn detail(&self)->Option<&Value>{self.state.detail.as_ref()}
  pub fn error(&self)->Option<&str>{self.state.error.as_deref()}

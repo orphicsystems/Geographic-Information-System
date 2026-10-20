@@ -32,6 +32,9 @@ impl State{
 }
 fn read(work:&Work)->Read{
  let deadline=Instant::now()+Duration::from_secs(10);
+ read_before(work,deadline)
+}
+fn read_before(work:&Work,deadline:Instant)->Read{
  let graph=domain_graph::validate(crate::view::fetch_graph(&work.scope,None,deadline)?,&work.scope)?;
  let fingerprint=codec::digest(&graph)?;
  if work.expected.as_ref().is_some_and(|e|*e!=fingerprint){return Err("original_graph_changed".into());}
@@ -43,6 +46,12 @@ fn read(work:&Work)->Read{
  }else{None};
  if Instant::now()>=deadline{return Err("graph_request_timeout".into());}Ok((graph,detail))
 }
+pub(crate) fn reopen_saved(saved:&crate::saved_graph::SavedGraph,deadline:Instant)->Result<(Value,Value),String>{
+ saved.validate(&saved.scope.product,&saved.scope.cutoff)?;
+ let work=Work{scope:saved.scope.clone(),view_generation:0,generation:0,reference:Some(saved.record_ref.clone()),expected:Some(saved.graph_digest.clone())};
+ let (graph,detail)=read_before(&work,deadline)?;let detail=detail.ok_or("saved_graph_unavailable")?;
+ saved.verify(&saved.scope,&graph,&detail)?;Ok((graph,detail))
+}
 #[derive(Resource)]
 pub struct RetainedGraph{state:State,tx:SyncSender<Work>,response:Arc<Mutex<Option<Response>>>,active:Option<Work>,last_checked:Option<Instant>}
 impl Default for RetainedGraph{
@@ -53,6 +62,20 @@ impl Default for RetainedGraph{
  }
 }
 impl RetainedGraph{
+ pub fn saved_selection(&mut self,view:&Investigation)->Result<Option<crate::saved_graph::SavedGraph>,String>{
+  self.state.sync(view);if self.state.reference.is_none(){return Ok(None);}
+  let scope=self.state.scope.as_ref().ok_or("saved_graph_unavailable")?;
+  let graph=self.state.graph.as_ref().ok_or("saved_graph_pending_or_unavailable")?;
+  let detail=self.state.detail.as_ref().ok_or("saved_graph_pending_or_unavailable")?;
+  Ok(Some(crate::saved_graph::SavedGraph::pin(scope,graph,detail)?))
+ }
+ pub fn install_saved(&mut self,view:&Investigation,saved:&crate::saved_graph::SavedGraph,graph:Value,detail:Value)->Result<(),String>{
+  let scope=view.projection.as_ref().and_then(Scope::from_projection).filter(|_|!view.loading).ok_or("saved_graph_unavailable")?;
+  saved.verify(&scope,&graph,&detail)?;
+  self.state.sync(view);self.state.reference=Some(saved.record_ref.clone());self.state.expected=Some(saved.graph_digest.clone());self.state.request();
+  self.state.graph=Some(graph);self.state.detail=Some(detail);self.state.wanted=false;self.last_checked=Some(Instant::now());Ok(())
+ }
+ pub fn clear_saved(&mut self,view:&Investigation){self.state.sync(view);self.reload();self.last_checked=None;}
  pub fn value(&self)->Option<&Value>{self.state.graph.as_ref()}
  pub fn detail(&self)->Option<&Value>{self.state.detail.as_ref()}
  pub fn error(&self)->Option<&str>{self.state.error.as_deref()}

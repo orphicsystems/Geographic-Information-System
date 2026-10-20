@@ -1,0 +1,440 @@
+[
+  {
+    "id": "original-source-selection",
+    "valid": true,
+    "restore": true,
+    "patches": []
+  },
+  {
+    "id": "unknown-schema",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "schema"
+        ],
+        "value": "wls.saved-graph-selection.v2"
+      }
+    ]
+  },
+  {
+    "id": "extra-authority",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "permission"
+        ],
+        "value": "granted"
+      }
+    ]
+  },
+  {
+    "id": "extra-source-content",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "content"
+        ],
+        "value": "source"
+      }
+    ]
+  },
+  {
+    "id": "effective-time-is-not-saved-authority",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "effectiveAt"
+        ],
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "missing-purpose",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "purpose"
+        ],
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "empty-purpose",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "purpose"
+        ],
+        "value": ""
+      }
+    ]
+  },
+  {
+    "id": "blank-reference",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "recordRef"
+        ],
+        "value": "﻿"
+      }
+    ]
+  },
+  {
+    "id": "NUL-reference",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "recordRef"
+        ],
+        "value": "record\u0000"
+      }
+    ]
+  },
+  {
+    "id": "oversize-reference",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "recordRef"
+        ],
+        "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    ]
+  },
+  {
+    "id": "oversize-purpose",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "purpose"
+        ],
+        "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    ]
+  },
+  {
+    "id": "invalid-graph-digest",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "graphDigest"
+        ],
+        "value": "sha256:1"
+      }
+    ]
+  },
+  {
+    "id": "uppercase-record-digest",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "recordDigest"
+        ],
+        "value": "sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    ]
+  },
+  {
+    "id": "unknown-product",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "product"
+        ],
+        "value": "any"
+      }
+    ]
+  },
+  {
+    "id": "unsupported-input-precision",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "inputCutoff"
+        ],
+        "value": "2026-10-18T12:00:00.1231Z"
+      }
+    ]
+  },
+  {
+    "id": "future-input-after-display",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "inputCutoff"
+        ],
+        "value": "9999-12-31T23:59:59Z"
+      }
+    ]
+  },
+  {
+    "id": "changed-purpose",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "purpose"
+        ],
+        "value": "different-purpose"
+      }
+    ]
+  },
+  {
+    "id": "changed-original-graph",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "graphDigest"
+        ],
+        "value": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "changed-original-source",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "recordDigest"
+        ],
+        "value": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ]
+  },
+  {
+    "id": "different-record",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "recordRef"
+        ],
+        "value": "fixture:graph:entity"
+      }
+    ]
+  },
+  {
+    "id": "NEL-is-nonblank-but-not-original",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "recordRef"
+        ],
+        "value": ""
+      }
+    ]
+  },
+  {
+    "id": "changed-projection",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "projectionRef"
+        ],
+        "value": "projection:other"
+      }
+    ]
+  },
+  {
+    "id": "changed-input-cutoff",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "inputCutoff"
+        ],
+        "value": "0001-01-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "supported-short-fraction-keeps-original-identity",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "inputCutoff"
+        ],
+        "value": "2026-10-18T12:00:00.12Z"
+      }
+    ]
+  },
+  {
+    "id": "different-view-cutoff",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "scope",
+        "path": [
+          "cutoff"
+        ],
+        "value": "2026-10-18T19:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "different-view-product",
+    "valid": false,
+    "restore": false,
+    "patches": [
+      {
+        "target": "scope",
+        "path": [
+          "product"
+        ],
+        "value": "procurement"
+      }
+    ]
+  },
+  {
+    "id": "changed-graph-disclosure",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "graph",
+        "path": [
+          "limitations",
+          0
+        ],
+        "value": "Changed original disclosure."
+      }
+    ]
+  },
+  {
+    "id": "changed-graph-node",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "graph",
+        "path": [
+          "nodes",
+          0,
+          "text"
+        ],
+        "value": "Different node text"
+      }
+    ]
+  },
+  {
+    "id": "invented-effective-adjudication",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "graph",
+        "path": [
+          "activeAdjudication"
+        ],
+        "value": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "corrupted-original-bytes",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "detail",
+        "path": [
+          "content",
+          "value"
+        ],
+        "value": "Original authored graph source: entity E, facility F and material M. Ownership is disputed in the subsequent review. This text establishes no physical fact.corruption"
+      }
+    ]
+  },
+  {
+    "id": "changed-source-descriptor",
+    "valid": true,
+    "restore": false,
+    "patches": [
+      {
+        "target": "detail",
+        "path": [
+          "record",
+          "digest"
+        ],
+        "value": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    ]
+  }
+]

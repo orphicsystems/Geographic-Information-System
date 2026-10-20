@@ -83,11 +83,11 @@ fn poll_scientific(mut science:ResMut<wls_dashboard::retained_science::RetainedS
 fn poll_graph(mut graph:ResMut<wls_dashboard::retained_graph::RetainedGraph>,view:Res<Investigation>){graph.poll(&view);}
 fn poll_analysis(mut analysis:ResMut<wls_dashboard::retained_analysis::RetainedAnalysis>,view:Res<Investigation>){analysis.poll(&view);}
 fn poll_findings(mut bridge:ResMut<wls_dashboard::findings::FindingsBridge>,mut findings:ResMut<wls_dashboard::findings::FindingsState>,mut view:ResMut<Investigation>){bridge.poll(&mut view,&mut findings);}
-fn poll_saved(store:Res<wls_dashboard::saved_views::SavedViews>,mut state:ResMut<Investigation>,mut controls:ResMut<Controls>,mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>,mut science:ResMut<wls_dashboard::retained_science::RetainedScience>){
+fn poll_saved(store:Res<wls_dashboard::saved_views::SavedViews>,mut state:ResMut<Investigation>,mut controls:ResMut<Controls>,mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>,mut science:ResMut<wls_dashboard::retained_science::RetainedScience>,mut graph:ResMut<wls_dashboard::retained_graph::RetainedGraph>){
  if let Some(response)=store.poll(){
   if let Some(generation)=response.generation{
    if generation!=state.generation{return;}
-   match response.result.and_then(|v|v.ok_or("saved_view_unavailable".into())).and_then(|v|v.commit(&mut state,&mut science,generation)){
+   match response.result.and_then(|v|v.ok_or("saved_view_unavailable".into())).and_then(|v|v.commit(&mut state,&mut science,&mut graph,generation)){
     Ok(view)=>{
      retrieval.selection_changed();retrieval.query.clear();retrieval.selected_recipe=None;
      controls.product=view.product.clone();controls.explicit_cutoff=view.cutoff.clone();controls.saved=Some(view.clone());
@@ -257,7 +257,7 @@ fn ui(
 ) -> Result {
     let ctx = contexts.ctx_mut()?;
     egui::TopBottomPanel::top("persistent_investigation").show(ctx,|ui|{ui.horizontal(|ui|{
-        if ui.button("Save investigation to file").clicked(){match state.saved().and_then(|mut view|{if state.loading{return Err("saved_view_pending".into());}view.read=retrieval.saved_read(&state)?;view.scientific=science.saved_selection(&state)?;if view.scientific.is_some(){view.schema="wls.view.v3".into();}else if view.read.is_some(){view.schema="wls.view.v2".into();}Ok(view)}){Ok(view)=>{if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Save(view)){state.error=Some(error);}},Err(error)=>state.error=Some(error)}}
+        if ui.button("Save investigation to file").clicked(){match state.saved().and_then(|mut view|{if state.loading{return Err("saved_view_pending".into());}view.read=retrieval.saved_read(&state)?;view.scientific=science.saved_selection(&state)?;view.graph=graph.saved_selection(&state)?;if view.graph.is_some(){view.schema="wls.view.v4".into();}else if view.scientific.is_some(){view.schema="wls.view.v3".into();}else if view.read.is_some(){view.schema="wls.view.v2".into();}Ok(view)}){Ok(view)=>{if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Save(view)){state.error=Some(error);}},Err(error)=>state.error=Some(error)}}
         if ui.button("Open saved investigation").clicked(){let generation=state.generation.wrapping_add(1);match saved_store.request(wls_dashboard::saved_views::Request::Load{generation}){Ok(())=>{state.generation=generation;state.loading=true;state.error=None;},Err(error)=>state.error=Some(error)}}
         ui.small("Saved references reopen through the retained projection service; no analysis rerun.");ui.small(format!("Map link: {}",controls.map_status));
     });});

@@ -49,7 +49,7 @@ try{
  receipt.checks.push({authoredStaleStateTransportRefusalIgnored:'pass'});
  receipt.phase='save';await save();
  const original=await readFile(root+'/map/saved-view.json'),saved=JSON.parse(original);
- if(saved.schema!=='wls.map-saved-view.v5'||saved.scientific.entry.occurrenceRef!==entries.accepted.id||'output'in saved.scientific.entry)throw Error('SAVED_ORIGINAL_IDENTITY');
+ if(saved.schema!=='wls.map-saved-view.v6'||saved.graph!==null||saved.scientific.entry.occurrenceRef!==entries.accepted.id||'output'in saved.scientific.entry)throw Error('SAVED_ORIGINAL_IDENTITY');
  let arrive;const arrived=new Promise(r=>arrive=r),gate=new Promise(r=>release=r);let used=false;
  await page.route('**/api/scientific-result?*',async route=>{if(used)return route.fallback();used=true;const response=await route.fetch();arrive();await gate;await route.fulfill({response}).catch(()=>{});});
  await page.locator('#scientific-list button[data-occurrence-ref="'+entries.held.id+'"]').click();await bounded(arrived);

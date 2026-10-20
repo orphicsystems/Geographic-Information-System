@@ -7,6 +7,7 @@ import {request as validateRead} from '../../contracts/retrieval/validate.ts';
 import {validateEvent} from '../../contracts/map-workbench/state.ts';
 import {layerPresentation} from '../../contracts/map-workbench/layer-presentation.ts';
 import {savedScientific} from '../../contracts/map-workbench/saved-scientific.ts';
+import {savedGraph} from '../../contracts/map-workbench/saved-graph.ts';
 const fields=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===[...keys].sort().join(',');
 const text=(v,max=256)=>typeof v==='string'&&v.length>0&&Buffer.byteLength(v)<=max&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v);
 export function narrative(value){
@@ -20,10 +21,11 @@ export function savedInvestigation(value){
   const s=value.state;
   value={schema:'wls.map-saved-view.v2',state:{product:s.product,cutoff:s.cutoff,projectionId:s.projectionId,selectedId:s.selectedId,camera:s.camera},projectionRef:value.projectionRef,dataMode:value.dataMode,readOnly:value.readOnly,narrative:{title:'Saved investigation',note:''},read:null};
  }
- const hasScience=value?.schema==='wls.map-saved-view.v5';
+ const hasGraph=value?.schema==='wls.map-saved-view.v6';
+ const hasScience=hasGraph||value?.schema==='wls.map-saved-view.v5';
  const precise=hasScience||value?.schema==='wls.map-saved-view.v4';
  const hasLayers=precise||value?.schema==='wls.map-saved-view.v3';
- if(!fields(value,['schema','state','projectionRef','dataMode','readOnly','narrative','read',...(hasLayers?['layerPresentation','comparison']:[]),...(hasScience?['scientific']:[])])||!['wls.map-saved-view.v2','wls.map-saved-view.v3','wls.map-saved-view.v4','wls.map-saved-view.v5'].includes(value.schema)||value.readOnly!==true)throw Error('saved-view-fields');
+ if(!fields(value,['schema','state','projectionRef','dataMode','readOnly','narrative','read',...(hasLayers?['layerPresentation','comparison']:[]),...(hasScience?['scientific']:[]),...(hasGraph?['graph']:[])])||!['wls.map-saved-view.v2','wls.map-saved-view.v3','wls.map-saved-view.v4','wls.map-saved-view.v5','wls.map-saved-view.v6'].includes(value.schema)||value.readOnly!==true)throw Error('saved-view-fields');
  const s=value.state;
  if(!fields(s,['product','cutoff','projectionId','selectedId','camera'])||!['materials','corridor','procurement'].includes(s.product)||!text(s.projectionId)||s.selectedId!==null&&!text(s.selectedId)||!['recorded','synthetic-main'].includes(value.dataMode)||(value.dataMode==='recorded'?!text(value.projectionRef):value.projectionRef!==null))throw Error('saved-view-scope');
  const event={schema:'wls.map-event.v1',requestId:'saved:validate',session:'saved:inert',generation:0,capability:'view',origin:'restore'};
@@ -40,6 +42,10 @@ export function savedInvestigation(value){
  if(hasScience&&value.scientific!==null){
   const science=savedScientific(value.scientific,s.product,s.cutoff);
   if(value.dataMode!=='recorded'||science.scope.projectionRef!==value.projectionRef)throw Error('saved-scientific-scope');
+ }
+ if(hasGraph&&value.graph!==null){
+  const graph=savedGraph(value.graph,s.product,s.cutoff);
+  if(value.dataMode!=='recorded'||graph.scope.projectionRef!==value.projectionRef)throw Error('saved-graph-scope');
  }
  if(value.read!==null){
   const r=value.read;

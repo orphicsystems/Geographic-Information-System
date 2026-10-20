@@ -672,3 +672,8 @@ exercise three 100-row product pages, exact selection/support, clock categories
 and access loss. Linked graph/product/time browser regressions pass. Continue
 persisted graph selection, incident/shared-filter/as-of interactions and broader
 engineering/acceptance. Release remains NO-GO with 83 open gates.
+
+
+## Saved original graph checkpoint
+
+Read docs/qualification/saved-graph/report.md and verification.json. Frozen source `sha256:dc3cb2b748aa3bd3e1ac0a42e7f3e5d3db54057177e0b7ea5930ed18b7354df9` passes all nine stages (818 Python / 905 Node / 100 Rust), same-host offline reconstruction, 219 upstream pins, 17 rebind tests and a private archive. CPU graph and scientific browser/native save/reopen/revoked walkthroughs pass, as do graph/time regressions. Continue remaining incident/shared-filter/as-of interactions and broader engineering/acceptance. Release remains NO-GO with 83 open gates.

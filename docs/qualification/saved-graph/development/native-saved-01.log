@@ -1,0 +1,12 @@
+   Compiling wls-dashboard v0.1.0 (/workspace/World-Logistics-System/apps/bevy-dashboard)
+    Finished `test` profile [unoptimized] target(s) in 3.40s
+     Running unittests src/lib.rs (target/debug/deps/wls_dashboard-19a88cdfc26cd739)
+
+running 4 tests
+test saved_views::tests::persistent_references_reopen_and_corrupt_view_refuses ... ok
+test saved_views::tests::native_v2_keeps_exact_typed_request_without_saved_delivery_capabilities ... ok
+test saved_views::tests::native_scientific_file_keeps_inert_identity_and_rejects_legacy_fields_and_duplicate_json ... ok
+test saved_views::tests::scientific_restore_commits_exact_selection_and_rejects_stale_missing_or_substituted_preflight ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 58 filtered out; finished in 0.02s
+

@@ -9,7 +9,7 @@ impl Default for Walk{fn default()->Self{Self{started:Instant::now(),mode:std::e
 fn main()->AppExit{
  App::new().add_plugins(DefaultPlugins.set(WindowPlugin{primary_window:Some(Window{title:"WLS saved scientific investigation · CPU authored fixture".into(),resolution:(1440,1000).into(),..default()}),..default()}))
  .add_plugins(EguiPlugin::default()).init_resource::<Investigation>().init_resource::<Bridge>().init_resource::<RetainedScience>()
- .init_resource::<SavedViews>().init_resource::<Walk>().add_systems(Startup,setup).add_systems(Update,walkthrough)
+ .init_resource::<wls_dashboard::retained_graph::RetainedGraph>().init_resource::<SavedViews>().init_resource::<Walk>().add_systems(Startup,setup).add_systems(Update,walkthrough)
  .add_systems(EguiPrimaryContextPass,ui).run()
 }
 fn setup(mut commands:Commands,bridge:Res<Bridge>,store:Res<SavedViews>,mut view:ResMut<Investigation>,mut w:ResMut<Walk>,adapter:Res<bevy::render::renderer::RenderAdapterInfo>){
@@ -20,13 +20,13 @@ fn setup(mut commands:Commands,bridge:Res<Bridge>,store:Res<SavedViews>,mut view
 fn ui(mut contexts:EguiContexts,mut science:ResMut<RetainedScience>,view:Res<Investigation>)->Result{
  egui::CentralPanel::default().show(contexts.ctx_mut()?,|ui|{ui.heading("Saved scientific investigation");ui.label("Original retained receipt / CPU authored fixture / current access checked");science.draw(ui,&view);});Ok(())
 }
-fn walkthrough(mut commands:Commands,mut w:ResMut<Walk>,bridge:Res<Bridge>,store:Res<SavedViews>,mut view:ResMut<Investigation>,mut science:ResMut<RetainedScience>,mut exit:MessageWriter<AppExit>){
+fn walkthrough(mut commands:Commands,mut w:ResMut<Walk>,bridge:Res<Bridge>,store:Res<SavedViews>,mut view:ResMut<Investigation>,mut science:ResMut<RetainedScience>,mut graph:ResMut<wls_dashboard::retained_graph::RetainedGraph>,mut exit:MessageWriter<AppExit>){
  if w.started.elapsed()>Duration::from_secs(70){eprintln!("SAVED_SCIENCE_NATIVE_FAILED: timeout");exit.write(AppExit::error());return;}
  bridge.poll(&mut view);
  if let Some(response)=store.poll(){
   if let Some(generation)=response.generation{
    if generation!=view.generation{return;}
-   match response.result.and_then(|p|p.ok_or("saved_view_unavailable".into())).and_then(|p|p.commit(&mut view,&mut science,generation)){
+   match response.result.and_then(|p|p.ok_or("saved_view_unavailable".into())).and_then(|p|p.commit(&mut view,&mut science,&mut graph,generation)){
     Ok(saved)=>{
      if w.mode=="revoked"{eprintln!("SAVED_SCIENCE_NATIVE_FAILED: revoked receipt restored");exit.write(AppExit::error());return;}
      let selected=saved.scientific.unwrap();assert_eq!(science.saved_selection(&view).unwrap(),Some(selected.clone()));
@@ -42,7 +42,8 @@ fn walkthrough(mut commands:Commands,mut w:ResMut<Walk>,bridge:Res<Bridge>,store
    Ok(None)=>{
     // Reopen through the saved-file worker before the separate process restart.
     view.generation+=1;view.loading=true;store.request(Request::Load{generation:view.generation}).unwrap();w.phase=3;
-   },_=>{eprintln!("SAVED_SCIENCE_NATIVE_FAILED: save");exit.write(AppExit::error());return;}
+   },Err(error)=>{eprintln!("SAVED_SCIENCE_NATIVE_FAILED: save · {error}");exit.write(AppExit::error());return;},
+   Ok(Some(_))=>{eprintln!("SAVED_SCIENCE_NATIVE_FAILED: unexpected save result");exit.write(AppExit::error());return;}
   }}
  }
  science.poll(&view);

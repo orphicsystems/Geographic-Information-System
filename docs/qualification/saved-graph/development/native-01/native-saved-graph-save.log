@@ -1,0 +1,3 @@
+SAVED_GRAPH_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan
+SAVED_GRAPH_NATIVE_RESTORED: fixture:graph:source · sha256:35a7506121509b3c48a92f141fedc207df3e6619a65cc8c93bc2f09361fbf939
+SAVED_GRAPH_NATIVE_PASSED: exact original graph source restored through production saved worker
