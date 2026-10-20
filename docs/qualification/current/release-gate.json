@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:c171150eaae545125405fc279d2b6dcff4456ff65a3fd6d31b6adecc74d07b17",
+  "sourceRevision": "sha256:2add6b2a4949bfe50fba07d46594f655259e74a81f28fbffd4dbc403c7cdfefd",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -166,7 +166,7 @@
     {
       "requirement": "T32",
       "status": "open",
-      "reason": "Complete registered replay-bundle integration and retained verification findings after prerequisite acceptance."
+      "reason": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review. Keep source/reference qualification distinct from native metric validation and binding-only replay."
     },
     {
       "requirement": "T33",

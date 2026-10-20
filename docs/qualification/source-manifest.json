@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:c171150eaae545125405fc279d2b6dcff4456ff65a3fd6d31b6adecc74d07b17",
+  "revision": "sha256:2add6b2a4949bfe50fba07d46594f655259e74a81f28fbffd4dbc403c7cdfefd",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -138,6 +138,14 @@
     {
       "path": "adapters/vendor/bench/tests/test_contracts.py",
       "sha256": "a25200d05884ac5fd27a2fce3b0f3862c4df6981f8296e429871a83745a3dbda"
+    },
+    {
+      "path": "adapters/vendor/bench/tests/test_evaluation.py",
+      "sha256": "0d6c76e7779ae16e64ea12561dca80494de8aee138c4f8e24f120fe1da485ddd"
+    },
+    {
+      "path": "adapters/vendor/bench/tests/test_replay.py",
+      "sha256": "0499c0c0c4bef8b27291ff9256c6017536bee84166edc39ae08d8c19fee5069e"
     },
     {
       "path": "adapters/vendor/calibration/LICENSE",
@@ -602,6 +610,10 @@
     {
       "path": "adapters/vendor/ncp/src/ciw/dependency_graph.py",
       "sha256": "16911bf82418d68145d41f494c1060013029be6ffdac233debf95a1df9109df5"
+    },
+    {
+      "path": "adapters/vendor/ncp/src/ciw/exchange-runtime.json",
+      "sha256": "2dbf31fcf8c40430f2ea91ada4ca7de7d18008210a6e4f4301ac811ed3262671"
     },
     {
       "path": "adapters/vendor/ncp/src/ciw/exchange.py",
@@ -1333,7 +1345,7 @@
     },
     {
       "path": "docs/reference-inventory/vendored-runtime.json",
-      "sha256": "6342e586257053ee4c6c762b7c0b94ac26f0b4fc6943381a93a90db9146e1244"
+      "sha256": "650f82479d0c15555181fd8fe53f35b607482172cf757ac4c5deb0ebda55f9c9"
     },
     {
       "path": "fixtures/followup/declarations.json",
@@ -1689,7 +1701,7 @@
     },
     {
       "path": "python/wls/pipeline_worker.py",
-      "sha256": "6bd4ef08889141b81c6e76884e993124982f043f081ec432cebeeb60ba2ce42a"
+      "sha256": "bd5652c0c46f0db15feb7764e64879b1496ad5d234a82ccfd7f0c078affb861f"
     },
     {
       "path": "python/wls/private_package.py",
@@ -1713,7 +1725,7 @@
     },
     {
       "path": "python/wls/retained_execution.py",
-      "sha256": "e9bfa485b38a000a8faf2742377a3088046b6ddbe9d8b15620918cabccce430c"
+      "sha256": "ebf2d457b92d8a28e42bbc682aaeda8190cdc371087bd95e086aa947a543ef76"
     },
     {
       "path": "python/wls/retained_spatial.py",
@@ -1856,6 +1868,10 @@
       "sha256": "b7071f56588117de4edaf060316a827a252d824b75dcd10f193b94d4d98e8fb4"
     },
     {
+      "path": "services/pipeline/bench.mjs",
+      "sha256": "397da6efbbd3952826bfe5ee1b95130433cb16336a2767447009087e0870af50"
+    },
+    {
       "path": "services/pipeline/decisions.mjs",
       "sha256": "8ae1f99146a02106b67d4ec12ea876dce43c466061688179b41190c9231133d4"
     },
@@ -1953,7 +1969,7 @@
     },
     {
       "path": "services/pipeline/runtime.mjs",
-      "sha256": "62d69ae6167bd519030e6f353e386a01bb1d1554f98a3b76811160cb8ce48e0b"
+      "sha256": "987aa43ac76e2161c9451475a8b93ef525f74742b468e5eac514fa00a3430e35"
     },
     {
       "path": "services/pipeline/scenes.mjs",
@@ -2089,15 +2105,15 @@
     },
     {
       "path": "source-registry/native-async-attempt-owner-profile.json",
-      "sha256": "4ae4e5d34e637e423e84991a0d74cabd814edd7af703c7ad0c90f38417aabf54"
+      "sha256": "9654c147e718e5f0237ebfe9fde0984e8388126d81349ede1637a65ed6ce54d3"
     },
     {
       "path": "source-registry/native-attempt-owner-profile.json",
-      "sha256": "8474a09906df48dd249fd4d7ea032da5810c7d59b83260a232af6e61d8cd911f"
+      "sha256": "bea151ad07bdc6e9be5cc83293236737e2161607ca598e73c41a948eb21ebb9a"
     },
     {
       "path": "source-registry/native-diagnostic-attempt-owner-profile.json",
-      "sha256": "afd0ee30eb00ee8ae8968953b1f7ca0184263cd173818ea60141153bf2f3f933"
+      "sha256": "dc6059eb60af9b6cfe43e10acdb108a316e6d079726ba7532deda279fd141656"
     },
     {
       "path": "source-registry/pdf-runtime.json",
@@ -2142,6 +2158,10 @@
     {
       "path": "tests/attachment-retention.test.mjs",
       "sha256": "27680382a7e7fb111ab8f82bdbc582d14eead34bfa2f53f739108a22648685f0"
+    },
+    {
+      "path": "tests/bench-retained.test.mjs",
+      "sha256": "535dd1fb4b9563a75b6b3b16b9466fca58791bb2d9013b9c73f26a10597b3215"
     },
     {
       "path": "tests/bff-delivery-horizons.test.mjs",
@@ -2428,6 +2448,10 @@
       "sha256": "0887fa71008656ce3a608efe4d44e9df7c69c54cbf052c8ae4ff8f0af5ed0826"
     },
     {
+      "path": "tests/support/bench_fixture.py",
+      "sha256": "cdcea400ae9a1ae20535b8451872373243b7dc6f8921d89bdf613d58c5d0b89a"
+    },
+    {
       "path": "tests/support/cancel_diagnostic_replay_worker.py",
       "sha256": "955efabf445a7748217bcc951d3db36b4727e47f87cb850cd7b40ae8e4d497f8"
     },
@@ -2474,6 +2498,10 @@
     {
       "path": "tests/test_attachments.py",
       "sha256": "072cdc2138257ac98be58307201a91dacd2f4791ff01c73e5d65ccc8dd733a5b"
+    },
+    {
+      "path": "tests/test_bench_upstream.py",
+      "sha256": "381b22d29ea63e4e42cc309aeb8cac7f8d9d58732fd5d706bd5304a80e80f041"
     },
     {
       "path": "tests/test_chronological.py",
@@ -2582,6 +2610,10 @@
     {
       "path": "tests/test_read_analysis.py",
       "sha256": "c8b3fc0aeee72d0577fdc0abb88bfcace6ebefe429fe5121b7aef5c4a3012935"
+    },
+    {
+      "path": "tests/test_retained_bench.py",
+      "sha256": "e802f4375c7dceff64e150ecac9129dcbf727f4fdcc3c68031bec78f09eeb5f3"
     },
     {
       "path": "tests/test_retained_document_resolver.py",
@@ -2801,7 +2833,7 @@
     },
     {
       "path": "tools/clean_checkout_check.py",
-      "sha256": "ad74bc6bef57bce9f42815e3877381b35a4898a1368f783a156322cb0b186844"
+      "sha256": "53122a6e1972d0e5ff6a1fbb39b22e87f4ee697f837395e89c6e23948c8d8ba3"
     },
     {
       "path": "tools/compose_evidence.mjs",
@@ -2885,7 +2917,7 @@
     },
     {
       "path": "tools/qualify.py",
-      "sha256": "c76b1f020d14fb45ce46a7401a7def693254ab42961ffe44b226b4602551086f"
+      "sha256": "967a10a6db64070564f305fcab14555435f8b4a7572428826ff172fa523d7060"
     },
     {
       "path": "tools/qualify_native_diagnostic_replay.py",

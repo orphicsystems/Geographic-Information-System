@@ -1,0 +1,61 @@
+✖ retained Bench preserves declared metrics, native indeterminate replay, cancellation and read-only recovery (3436.890124ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4083.164934
+
+✖ failing tests:
+
+test at tests/bench-retained.test.mjs:18:1
+✖ retained Bench preserves declared metrics, native indeterminate replay, cancellation and read-only recovery (3436.890124ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [Object: null prototype] {
+  - {
+      applicability: 'local ENU state at the declared epoch',
+      calibration_refs: [
+        'calibration:receiver-7'
+      ],
+      components: [
+  +     [Object: null prototype] {
+  -     {
+          name: 'position',
+          unit: 'm',
+          value: 2
+        },
+  +     [Object: null prototype] {
+  -     {
+          name: 'velocity',
+          unit: 'm/s',
+          value: 0.5
+        }
+      ],
+  +   covariance: [Object: null prototype] {
+  -   covariance: {
+        calibration_refs: [
+          'calibration:receiver-7'
+        ],
+  +     frame: [Object: null prototype] {
+  -     frame: {
+          basis: [
+            'east',
+            'north'
+          ],
+          evaluation_point: [
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/bench-retained.test.mjs:90:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { schema: 'notation.instrument.result-artifact.v1', result_id: 'sha256:1111111111111111111111111111111111111111111111111111111111111111', execution_ref: 'execution:2', input_refs: [ 'observation:batch-1' ], model_refs: [ 'model:constant-velocity-v1' ], calibration_refs: [ 'calibration:receiver-7' ], components: [ [Object], [Object] ], covariance: { status: 'estimated', variables: [Array], units: [Array], matrix: [Array], frame: [Object], method: 'joint-state estimator posterior', source_refs: [Array], calibration_refs: [Array] }, applicability: 'local ENU state at the declared epoch', created_at: '2026-09-20T12:00:02Z' },
+    expected: { schema: 'notation.instrument.result-artifact.v1', result_id: 'sha256:1111111111111111111111111111111111111111111111111111111111111111', execution_ref: 'execution:2', input_refs: [ 'observation:batch-1' ], model_refs: [ 'model:constant-velocity-v1' ], calibration_refs: [ 'calibration:receiver-7' ], components: [ [Object], [Object] ], covariance: { status: 'estimated', variables: [Array], units: [Array], matrix: [Array], frame: [Object], method: 'joint-state estimator posterior', source_refs: [Array], calibration_refs: [Array] }, applicability: 'local ENU state at the declared epoch', created_at: '2026-09-20T12:00:02Z' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

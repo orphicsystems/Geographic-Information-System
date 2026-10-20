@@ -371,9 +371,9 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/current/python.log",
-      "observed": "Actual Bench evaluate_samples and verify_replay_bundle allowlisted worker calls; declared metrics and unavailable truth tested; native bytes retained.",
-      "nextAction": "Complete registered replay-bundle integration and retained verification findings after prerequisite acceptance."
+      "evidence": "docs/qualification/retained-bench/report.md",
+      "observed": "Original Bench validators/evaluate_samples/verify_replay_bundle execute in the bounded native worker. Closed owner-only retained evaluation and replay binding now resolve source/reference/model/calibration dependencies from Ledger, preserve native JSON bytes/identities and unavailable metrics, retain sealed terminal outcomes and reopen without dispatch. All 158 unchanged upstream checks and actual Ledger/NCP permission, corruption, cancellation and recovery checks pass. Numerical replay remains indeterminate without separately configured fresh producers.",
+      "nextAction": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review. Keep source/reference qualification distinct from native metric validation and binding-only replay."
     },
     {
       "task": "T33",

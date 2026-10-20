@@ -929,5 +929,29 @@
     "destination": "adapters/framemapper/upstream/industrialObservationQuality.cases.ts",
     "sha256": "1e22c46c854c18658bfbdd6ece5bcb400a9517228b6618e9a8ced3cf70e71abb",
     "adaptation": "unmodified upstream hermetic positive/refusal cases; test bundle only, excluded from worker imports"
+  },
+  {
+    "component": "bench",
+    "source": "Notations-Estimator-Bench-main/tests/test_replay.py",
+    "destination": "adapters/vendor/bench/tests/test_replay.py",
+    "sha256": "0499c0c0c4bef8b27291ff9256c6017536bee84166edc39ae08d8c19fee5069e",
+    "adaptation": "unmodified source bytes; selected upstream conformance tests and exchange inspector runtime manifest",
+    "reviewedGitRevision": "a50f5eabd808f9672dd411cca4f3d7f1218d63d9"
+  },
+  {
+    "component": "bench",
+    "source": "Notations-Estimator-Bench-main/tests/test_evaluation.py",
+    "destination": "adapters/vendor/bench/tests/test_evaluation.py",
+    "sha256": "0d6c76e7779ae16e64ea12561dca80494de8aee138c4f8e24f120fe1da485ddd",
+    "adaptation": "unmodified source bytes; selected upstream conformance tests and exchange inspector runtime manifest",
+    "reviewedGitRevision": "a50f5eabd808f9672dd411cca4f3d7f1218d63d9"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/exchange-runtime.json",
+    "destination": "adapters/vendor/ncp/src/ciw/exchange-runtime.json",
+    "sha256": "2dbf31fcf8c40430f2ea91ada4ca7de7d18008210a6e4f4301ac811ed3262671",
+    "adaptation": "unmodified source bytes; selected upstream conformance tests and exchange inspector runtime manifest",
+    "reviewedGitRevision": "861e29fa8f78e3f953991ca7f5f62790a3088df7"
   }
 ]

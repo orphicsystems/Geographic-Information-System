@@ -544,12 +544,12 @@
       "task": "T32",
       "title": "Wrap Estimator Bench declared-reference evaluation",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:2add6b2a4949bfe50fba07d46594f655259e74a81f28fbffd4dbc403c7cdfefd",
       "status": "partial",
-      "workPerformed": "Actual Bench evaluate_samples and verify_replay_bundle allowlisted worker calls; declared metrics and unavailable truth tested; native bytes retained.",
-      "evidence": "docs/qualification/current/python.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Complete registered replay-bundle integration and retained verification findings after prerequisite acceptance."
+      "workPerformed": "Original Bench validators/evaluate_samples/verify_replay_bundle execute in the bounded native worker. Closed owner-only retained evaluation and replay binding now resolve source/reference/model/calibration dependencies from Ledger, preserve native JSON bytes/identities and unavailable metrics, retain sealed terminal outcomes and reopen without dispatch. All 158 unchanged upstream checks and actual Ledger/NCP permission, corruption, cancellation and recovery checks pass. Numerical replay remains indeterminate without separately configured fresh producers.",
+      "evidence": "docs/qualification/retained-bench/report.md",
+      "commands": "Nine frozen stages; original 158 Bench checks; actual retained Ledger/NCP boundaries; same-host offline reconstruction; runtime pins/rebind and private archive: docs/qualification/retained-bench/verification.json.",
+      "nextAction": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review. Keep source/reference qualification distinct from native metric validation and binding-only replay."
     },
     {
       "task": "T33",

@@ -18,7 +18,7 @@ from .runtime import ROOT
 
 def invoke(request):
     action=request['action']
-    fields={'normalize':{'action','capture','rawBytesHex'},'analyze':{'action','operation','inputRefs','payload'},'analyze-scientific':{'action','inputRef','request','documents'},'reopen':{'action','execution','result'},'reopen-retained':{'action','occurrence'},'inspect-product-occurrence':{'action','occurrence'},'inspect-spatial-source-occurrence':{'action','occurrence'}}
+    fields={'normalize':{'action','capture','rawBytesHex'},'analyze':{'action','operation','inputRefs','payload'},'analyze-scientific':{'action','inputRef','request','documents'},'reopen':{'action','execution','result'},'reopen-retained':{'action','occurrence'},'inspect-product-occurrence':{'action','occurrence'},'inspect-spatial-source-occurrence':{'action','occurrence'},'inspect-bench-occurrence':{'action','occurrence'}}
     if action not in fields or set(request)!=fields[action]:raise ValueError('pipeline-action-fields')
     if action=='normalize':
         from .source_normalizers import normalize
@@ -46,8 +46,17 @@ def invoke(request):
         from .runtime import bind_ncp
         from .ncp import domain_recording, execute
         operation=request['operation']
-        if operation not in ('wls.attachment.inspect-pdf.v1','wls.attachment.inspect.v1','wls.read.aggregate.v1','wls.read.temporal-join.v1','wls.read.chronological-paths.v1','wls.imagery.absolute-difference.v1','wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1','wls.temporal-features.v1','wls.geo.inspect-source.v1','wls.geo.read-features.v1','wls.geo.read-raster-window.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1','wls.framemapper.inspect-state.v1','wls.framemapper.inspect-industrial.v1','wls.framemapper.inspect-scenes.v1'):raise ValueError('unsupported-retained-operation')
+        if operation not in ('wls.attachment.inspect-pdf.v1','wls.attachment.inspect.v1','wls.read.aggregate.v1','wls.read.temporal-join.v1','wls.read.chronological-paths.v1','wls.imagery.absolute-difference.v1','wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1','wls.temporal-features.v1','wls.geo.inspect-source.v1','wls.geo.read-features.v1','wls.geo.read-raster-window.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1','wls.framemapper.inspect-state.v1','wls.framemapper.inspect-industrial.v1','wls.framemapper.inspect-scenes.v1','bench.evaluate.v1','bench.verify-replay.v1'):raise ValueError('unsupported-retained-operation')
         payload=request['payload']
+        if operation=='bench.verify-replay.v1':
+            if type(payload) is not dict or set(payload)!={'bundleJson'} or type(payload['bundleJson']) is not str:
+                raise ValueError('retained-bench-original-json-required')
+            if len(payload['bundleJson'].encode())>131072:
+                raise ValueError('retained-bench-bundle-budget')
+            payload={'bundle':native_loads(payload['bundleJson'])}
+        if operation.startswith('bench.'):
+            from .retained_execution import validate_bench_payload
+            validate_bench_payload(operation,payload)
         if not request['inputRefs']:raise ValueError('admitted-input-refs-required')
         registry=bind_ncp(cancelled=CANCELLED)
         run=domain_recording(payload,request['inputRefs'],mode='recorded')
@@ -64,6 +73,11 @@ def invoke(request):
         bind_ncp() # Register validators; inspection never executes a worker.
         from .retained_spatial import inspect_spatial_source_occurrence
         return inspect_spatial_source_occurrence(request['occurrence'])
+    if action=='inspect-bench-occurrence':
+        from .runtime import bind_ncp
+        bind_ncp()
+        from .retained_execution import inspect_bench_occurrence
+        return inspect_bench_occurrence(request['occurrence'])
     if action=='reopen-retained':
         occurrence=request['occurrence']
         if occurrence.get('schema') not in {'wls.ncp-domain-occurrence.v1','wls.ncp-retained-occurrence.v1'}:raise ValueError('retained-occurrence-schema')

@@ -586,3 +586,14 @@ passes nine stages (790 Python / 570 Node / 80 Rust), same-host offline reconstr
 212 upstream pins, 17 rebind checks and maximum execute/replay diagnostics. Original
 native replay, null failed results, separate canonical lineage and read-only restart
 remain explicit. Continue all 104 tasks/32 D1 sections; release NO-GO, 83 open gates.
+
+
+## Retained Bench
+
+Read docs/qualification/retained-bench/report.md and verification.json. Frozen source `sha256:2add6b2a4949bfe50fba07d46594f655259e74a81f28fbffd4dbc403c7cdfefd` passes nine stages
+(809 Python / 572 Node / 80 Rust), including all 158 original Bench checks, same-host
+offline reconstruction, 215 upstream pins, 17 rebind checks and maximum diagnostic
+execute/replay bounds. Original native JSON, unavailable metrics, indeterminate
+numerical replay and read-only reopen remain explicit. Continue retained Recompiler
+and all remaining independent work; all 104 tasks/32 D1 sections remain tracked,
+release NO-GO with 83 open gates.

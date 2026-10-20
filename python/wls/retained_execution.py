@@ -22,6 +22,62 @@ def inspect_product_occurrence(occurrence):
                                schema='wls.ncp-domain-occurrence.v1')
 
 
+def inspect_bench_occurrence(occurrence):
+    retained = _inspect_occurrence(occurrence,
+                                   operations=('bench.evaluate.v1','bench.verify-replay.v1'),
+                                   schema='wls.ncp-domain-occurrence.v1')
+    operation = retained['execution']['operation_id']
+    validate_bench_payload(operation, retained['execution']['parameters']['payload'])
+    if operation == 'bench.verify-replay.v1' and retained['result'] is not None:
+        from ciw.exchange import _identity, _validator
+        from .runtime import ROOT
+        output = retained['result']['data']['nativeOutput']
+        # Original pinned CIW schema and identity checks, without an operation,
+        # file import chosen by the request, or fresh numerical replay.
+        validator, _ = _validator(ROOT / 'adapters/vendor/bench')
+        validator.validate_verification_artifact(output)
+        _identity(output, 'verification_id')
+        bundle = retained['execution']['parameters']['payload']['bundle']
+        numerical = [check for check in output.get('checks', [])
+                     if check.get('name') == 'numerical-replay']
+        if (output.get('independent') is not False
+            or output.get('outcome') != 'indeterminate'
+            or output.get('subject_ref') != bundle.get('bundle_digest')
+            or output.get('binding', {}).get('bundle_digest') != bundle.get('bundle_digest')
+            or output.get('verifier_ref') != 'set:replay-binding.v1'
+            or output.get('created_at') != bundle.get('created_at')
+            or len(numerical) != 1 or numerical[0].get('outcome') != 'indeterminate'):
+            raise ValueError('retained-bench-replay-authority')
+    return retained
+
+
+def validate_bench_payload(operation, payload):
+    """Closed retained profile; original core Bench contracts remain unchanged."""
+    if type(payload) is not dict:
+        raise ValueError('retained-bench-payload')
+    if operation == 'bench.evaluate.v1':
+        if (set(payload) != {'samples', 'model_ref'}
+            or type(payload['model_ref']) is not str
+            or not 1 <= len(payload['model_ref']) <= 256 or '\0' in payload['model_ref']
+            or type(payload['samples']) is not list or not 1 <= len(payload['samples']) <= 16):
+            raise ValueError('retained-bench-evaluation-fields')
+        for sample in payload['samples']:
+            if (type(sample) is not dict or 'result' not in sample
+                or set(sample) - {'result', 'truth_components', 'truth_frame',
+                                 'innovation', 'innovation_covariance'}
+                or ('truth_components' in sample) != ('truth_frame' in sample)
+                or ('innovation' in sample) != ('innovation_covariance' in sample)):
+                raise ValueError('retained-bench-sample-fields')
+    elif operation == 'bench.verify-replay.v1':
+        if set(payload) != {'bundle'} or type(payload['bundle']) is not dict:
+            raise ValueError('retained-bench-binding-only')
+    else:
+        raise ValueError('retained-bench-operation')
+    if len(json.dumps(payload, ensure_ascii=False, allow_nan=False,
+                      separators=(',', ':')).encode()) > 131072:
+        raise ValueError('retained-bench-payload-budget')
+
+
 def _validate_native_attempt_runtime(runtime, operation):
     """Closed additive profile; persisted data cannot select providers or code."""
     from .workers import Limits
