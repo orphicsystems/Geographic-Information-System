@@ -2756,5 +2756,89 @@
         ]
       }
     ]
+  },
+  {
+    "id": "procurement-unknown-procedureId",
+    "kind": "procurement",
+    "accept": true,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "identity",
+          1
+        ],
+        "value": ""
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          0,
+          "procedureId"
+        ],
+        "value": null
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          1,
+          "procedureId"
+        ],
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "procurement-unknown-lotId",
+    "kind": "procurement",
+    "accept": true,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "identity",
+          2
+        ],
+        "value": ""
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          0,
+          "lotId"
+        ],
+        "value": null
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          1,
+          "lotId"
+        ],
+        "value": null
+      }
+    ]
   }
 ]

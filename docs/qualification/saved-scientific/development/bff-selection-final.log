@@ -1,0 +1,19 @@
+✔ saved scientific v5 is inert, exact and closed while v2-v4 remain readable (73.568778ms)
+✔ save requires a delivered selected receipt; null explicitly saves no scientific selection (49.787554ms)
+✔ fresh session restores exact original receipt and narrative; no replacement after changed or missing receipt (69.029205ms)
+✔ scientific source loss independently refuses saved views and hides narrative notes (49.948031ms)
+✔ a late restore cannot overwrite a newer view generation (27.876995ms)
+✔ a changed selection during save leaves the previous saved file intact (23.414319ms)
+✔ current permission is checked again after detail/history preflight (31.1029ms)
+✔ saved restore shares its deadline through the final authorization and never commits on expiry (36.74439ms)
+✔ a session expiring during preflight cannot restore or expose saved metadata (53.785871ms)
+✔ scientific revocation at the file commit guard preserves the previous saved bytes (43.094209ms)
+✔ an older state poll refuses as stale when a newly authorized history replaces its guard (33.743241ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 746.665207

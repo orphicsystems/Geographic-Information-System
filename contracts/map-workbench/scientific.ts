@@ -87,6 +87,9 @@ function summary(value:unknown,cutoff:string,detail=false):ScientificSummary{
   ||v.resultRef!==null||v.resultDigest!==null||v.nativeReceiptRef!==null||v.scientificStatus!==null)fail();
  return Object.fromEntries(summaryFields.map(key=>[key,v[key]])) as ScientificSummary;
 }
+export function scientificSummary(value:unknown,cutoff:string):ScientificSummary{
+ jsonWire(value);return summary(value,cutoff);
+}
 export function scientificHistory(value:unknown,scope:ScientificScope):ScientificHistory{
  const v=envelope(value,scope,false);
  if(!Array.isArray(v.entries)||v.entries.length>8)fail();

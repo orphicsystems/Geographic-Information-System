@@ -1,0 +1,43 @@
+✔ saved scientific v5 is inert, exact and closed while v2-v4 remain readable (68.103354ms)
+✔ save requires a delivered selected receipt; null explicitly saves no scientific selection (49.997991ms)
+✔ fresh session restores exact original receipt and narrative; no replacement after changed or missing receipt (79.29994ms)
+✔ scientific source loss independently refuses saved views and hides narrative notes (54.56377ms)
+✔ a late restore cannot overwrite a newer view generation (33.393138ms)
+✔ a changed selection during save leaves the previous saved file intact (25.236746ms)
+✔ current permission is checked again after detail/history preflight (22.621905ms)
+✔ saved restore shares its deadline through the final authorization and never commits on expiry (31.971844ms)
+✔ a session expiring during preflight cannot restore or expose saved metadata (21.351955ms)
+✔ saved scientific shared contract: retained-outcome-0 (6.70905ms)
+✔ saved scientific shared contract: retained-outcome-1 (4.736956ms)
+✔ saved scientific shared contract: retained-outcome-2 (4.158303ms)
+✔ saved scientific shared contract: retained-outcome-3 (2.839421ms)
+✔ saved scientific shared contract: retained-outcome-4 (2.234741ms)
+✔ saved scientific shared contract: retained-outcome-5 (1.818759ms)
+✔ saved scientific shared contract: retained-outcome-6 (2.781947ms)
+✔ saved scientific shared contract: retained-outcome-7 (3.052025ms)
+✔ saved scientific shared contract: wrong-schema (1.42633ms)
+✔ saved scientific shared contract: no-permission-object (1.834611ms)
+✔ saved scientific shared contract: no-native-output-cache (1.400552ms)
+✔ saved scientific shared contract: empty-purpose (1.600537ms)
+✔ saved scientific shared contract: changed-purpose (2.351153ms)
+✔ saved scientific shared contract: changed-projection (2.38346ms)
+✔ saved scientific shared contract: wrong-product (0.925643ms)
+✔ saved scientific shared contract: wrong-view-cutoff (1.333353ms)
+✔ saved scientific shared contract: changed-input-cutoff (2.030009ms)
+✔ saved scientific shared contract: future-input-cutoff (1.334135ms)
+✔ saved scientific shared contract: extra-scope-capability (1.016157ms)
+✔ saved scientific shared contract: changed-original-bytes (2.098831ms)
+✔ saved scientific shared contract: changed-result-digest (1.725942ms)
+✔ saved scientific shared contract: malformed-receipt-identity (1.401133ms)
+✔ saved scientific shared contract: future-admission (1.366522ms)
+✔ saved scientific shared contract: empty-current-history (1.945275ms)
+✔ saved scientific shared contract: changed-current-purpose (2.470668ms)
+✔ saved scientific shared contract: changed-current-output-identity (3.027529ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 647.939522

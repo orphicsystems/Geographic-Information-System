@@ -42,8 +42,8 @@ fn version(v:&Value,cutoff:&str,id:&[Value])->Result<(),String>{
  for k in ["providerId","procedureId","lotId"]{if !v[k].is_null(){string(&v[k],256,true)?;}}
  strings(&v["capabilities"],64,false)?;support(&v["support"])?;
  if instant(&v["availableAt"],false)?>instant(&Value::String(cutoff.into()),false)?
-  ||v["providerId"]!=id[0]||text(v,"procedureId")!=id[1].as_str().unwrap_or("")
-  ||text(v,"lotId")!=id[2].as_str().unwrap_or(""){return bad();}Ok(())
+  ||v["providerId"]!=id[0]||v["procedureId"].as_str().unwrap_or("")!=id[1].as_str().unwrap_or("")
+  ||v["lotId"].as_str().unwrap_or("")!=id[2].as_str().unwrap_or(""){return bad();}Ok(())
 }
 fn hex(v:&Value,prefix:&str)->bool{
  v.as_str().and_then(|s|s.strip_prefix(prefix)).is_some_and(|s|s.len()==32

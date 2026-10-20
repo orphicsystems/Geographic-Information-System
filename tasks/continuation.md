@@ -639,3 +639,14 @@ upstream pins, 17 rebind tests and a private archive. CPU Chromium and llvmpipe
 walkthroughs cover concentration/revisions and all eight prior scientific outcomes.
 Continue domain graphs, remaining incident/source-age/results and saved scientific
 state, composition and broader workflows. Release NO-GO; 83 open gates.
+
+
+## Saved scientific selection checkpoint
+
+Read docs/qualification/saved-scientific/report.md and verification.json. Frozen source `sha256:ae23c60e4e25d90e9dbf44efdf8f4a95006615faac7218d3559a1064815781a3` passes all nine
+stages (818 Python / 726 Node / 92 Rust), same-host offline reconstruction, 219
+upstream pins, 17 rebind tests and a private archive. CPU Chromium and llvmpipe
+walkthroughs check exact saved receipts, session/process restart, source revocation
+and all eight prior scientific outcomes. Continue domain graphs, remaining
+incident/source-age/results, composition and broader workflows. Release NO-GO;
+83 open gates.

@@ -1,12 +1,14 @@
 import {scientificHistory,scientificDetail,scientificStatus,
  type ScientificScope,type ScientificHistory,type ScientificSummary} from '../../contracts/map-workbench/scientific.ts';
 import {jsonWire} from '../../contracts/json-wire.ts';
+import {pinScientific,verifySavedScientific,type SavedScientific} from '../../contracts/map-workbench/saved-scientific.ts';
 type Context={projection:any;product:string;generation:number;access:number};
 type Api=(path:string,body?:unknown,timeout?:number,signal?:AbortSignal)=>Promise<any>;
 
 /** Owner-linked retained receipts. All controls select or reload existing evidence. */
 export class ScientificPanel{
  private enabled=false;private disposed=false;private epoch=0;private controller?:AbortController;
+ private selectedRef:string|null=null;private selected?:SavedScientific;private selectedContext?:Context;
  private button=document.getElementById('scientific-refresh') as HTMLButtonElement;
  private status=document.getElementById('scientific-status')!;
  private list=document.getElementById('scientific-list')!;
@@ -18,11 +20,14 @@ export class ScientificPanel{
  setEnabled(enabled:boolean){this.enabled=enabled;}
  invalidate(message='Scientific results await a committed retained view.'){
   this.epoch++;this.controller?.abort();this.controller=undefined;
+  this.selectedRef=null;this.selected=undefined;this.selectedContext=undefined;
   this.button.disabled=true;this.status.textContent=message;
   this.list.replaceChildren();this.detail.replaceChildren();this.limitations.replaceChildren();
  }
  unavailable(){
+  const selected=this.selectedRef;
   this.invalidate('Current scientific access could not be checked. Reload to inspect the retained results.');
+  this.selectedRef=selected;
   this.button.disabled=!this.enabled||!this.context().projection?.admissionRef||this.disposed;
  }
  private matches(c:Context,epoch:number){
@@ -30,8 +35,15 @@ export class ScientificPanel{
   return !this.disposed&&this.epoch===epoch&&c.projection===now.projection
    &&c.product===now.product&&c.generation===now.generation&&c.access===now.access;
  }
- async refresh(){
+ savedReference():string|null{
+  if(this.selectedRef===null)return null;
+  if(!this.selected||!this.selectedContext||!this.matches(this.selectedContext,this.epoch))
+   throw Error('Selected scientific receipt is still pending or unavailable.');
+  return this.selectedRef;
+ }
+ async refresh(saved?:SavedScientific){
   this.invalidate('Reading owner-linked scientific results…');
+  if(saved)this.selectedRef=saved.entry.occurrenceRef;
   const c=this.context(),epoch=this.epoch;
   if(!this.enabled){this.status.textContent='No owner-linked scientific read capability is configured.';return;}
   if(this.disposed||!c.projection?.admissionRef||!c.projection.inputCutoff){
@@ -51,9 +63,14 @@ export class ScientificPanel{
     const li=document.createElement('li'),button=document.createElement('button');
     button.textContent=scientificStatus(entry)+' · '+entry.operationId+' · '+entry.occurrenceRef;
     button.dataset.occurrenceRef=entry.occurrenceRef;
-    button.onclick=()=>void this.inspect(c,scope,history,entry);li.append(button);this.list.append(li);
+    button.onclick=()=>void this.inspect(c,scope,history,response,entry);li.append(button);this.list.append(li);
    }
    this.limitations.textContent=history.limitations.join(' ');
+   if(saved){
+    const entry=history.entries.find(e=>e.occurrenceRef===saved.entry.occurrenceRef);
+    if(!entry)throw Error('saved-scientific-unavailable');
+    await this.inspect(c,scope,history,response,entry,saved);
+   }
   }catch{
    if(this.matches(c,epoch))this.status.textContent='Scientific results are unavailable at this cutoff or permission scope.';
   }finally{if(this.matches(c,epoch)){this.controller=undefined;this.button.disabled=false;}}
@@ -62,17 +79,20 @@ export class ScientificPanel{
   const section=document.createElement('details'),summary=document.createElement('summary'),pre=document.createElement('pre');
   summary.textContent=label;pre.textContent=jsonWire(value);section.append(summary,pre);this.detail.append(section);
  }
- private async inspect(c:Context,scope:ScientificScope,history:ScientificHistory,selected:ScientificSummary){
+ private async inspect(c:Context,scope:ScientificScope,history:ScientificHistory,historyValue:unknown,selected:ScientificSummary,saved?:SavedScientific){
   if(c.projection!==this.context().projection||c.generation!==this.context().generation
    ||c.access!==this.context().access||this.disposed)return;
   this.controller?.abort();const controller=new AbortController();this.controller=controller;
   const epoch=++this.epoch;this.detail.replaceChildren();this.button.disabled=true;
+  this.selectedRef=selected.occurrenceRef;this.selected=undefined;this.selectedContext=undefined;
   this.status.textContent='Reading the selected retained scientific receipt…';
   try{
    const response=await this.api('/api/scientific-result?'+new URLSearchParams({ref:selected.occurrenceRef}),
     undefined,10000,controller.signal);
    if(!this.matches(c,epoch))return;
    const entry=scientificDetail(response,scope,history.purpose,selected);
+   this.selected=saved?verifySavedScientific(saved,historyValue,response,scope):pinScientific(historyValue,response,scope);
+   this.selectedContext=c;
    this.status.textContent=scientificStatus(entry)+'. Physical acceptance is not established.';
    const dl=document.createElement('dl');
    for(const [label,value] of [

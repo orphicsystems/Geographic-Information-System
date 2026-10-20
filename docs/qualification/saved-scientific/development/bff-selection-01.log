@@ -1,0 +1,15 @@
+✔ saved scientific v5 is inert, exact and closed while v2-v4 remain readable (60.039633ms)
+✔ save requires a delivered selected receipt; null explicitly saves no scientific selection (41.665233ms)
+✔ fresh session restores exact original receipt and narrative; no replacement after changed or missing receipt (64.178271ms)
+✔ scientific source loss independently refuses saved views and hides narrative notes (44.148602ms)
+✔ a late restore cannot overwrite a newer view generation (26.445601ms)
+✔ a changed selection during save leaves the previous saved file intact (23.206439ms)
+✔ current permission is checked again after detail/history preflight (19.408374ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 512.664881

@@ -5,7 +5,7 @@ use serde_json::{Value,json};
 use std::{sync::{Arc,Mutex,mpsc::{SyncSender,sync_channel}},time::{Duration,Instant}};
 use crate::view::{Investigation,text};
 
-const SUMMARY:[&str;16]=["occurrenceRef","occurrenceDigest","profile","inputRef","operationId",
+pub(crate) const SUMMARY:[&str;16]=["occurrenceRef","occurrenceDigest","profile","inputRef","operationId",
  "executionId","executionDigest","nativeStatus","disposition","scientificStatus","resultRef",
  "resultDigest","nativeReceiptRef","createdAt","availableAt","admittedAt"];
 const DETAIL:[&str;5]=["parameters","output","refusal","workerReceipt","physicalAcceptance"];
@@ -41,7 +41,8 @@ pub(crate) fn instant(v:&Value,native:bool)->Result<i64,String>{
  let padded=format!("{fraction:0<3}");let ms=padded[..3].parse::<i64>().map_err(|_|"scientific_inspection_contract")?;
  Ok(whole+ms-offset)
 }
-#[derive(Clone,Debug,PartialEq,Eq)]
+#[derive(Clone,Debug,PartialEq,Eq,serde::Serialize,serde::Deserialize)]
+#[serde(rename_all="camelCase",deny_unknown_fields)]
 pub struct Scope{pub product:String,pub projection_ref:String,pub cutoff:String,pub input_cutoff:String}
 impl Scope{
  pub fn from_projection(p:&Value)->Option<Self>{
@@ -71,7 +72,7 @@ fn envelope(v:&Value,s:&Scope,detail:bool)->Result<(),String>{
  let a=v["limitations"].as_array().ok_or("scientific_inspection_contract")?;
  if a.is_empty()||a.len()>8{return bad();}for x in a{string(x,1024)?;}Ok(())
 }
-fn summary(v:&Value,cutoff:&str,detail:bool)->Result<(),String>{
+pub(crate) fn summary(v:&Value,cutoff:&str,detail:bool)->Result<(),String>{
  let mut keys=SUMMARY.to_vec();if detail{keys.extend(DETAIL);}exact(v,&keys)?;
  for k in ["occurrenceRef","inputRef","operationId","executionId"]{string(&v[k],256)?;}
  for k in ["occurrenceDigest","executionDigest"]{if !hex(&v[k],"sha256:",64){return bad();}}
@@ -137,17 +138,18 @@ pub fn status(e:&Value)->String{
 }
 
 #[derive(Clone,Debug,PartialEq,Eq)]
-struct Work{scope:Scope,view_generation:u64,generation:u64,selected:Option<String>}
+struct Work{scope:Scope,view_generation:u64,generation:u64,selected:Option<String>,expected:Option<crate::saved_scientific::SavedScientific>}
 type Response=(Work,Result<(Value,Option<Value>),String>);
 #[derive(Default)]
 struct State{
  scope:Option<Scope>,view_generation:u64,generation:u64,selected:Option<String>,
  history:Option<Value>,detail:Option<Value>,error:Option<String>,wanted:bool,
+ expected:Option<crate::saved_scientific::SavedScientific>,
 }
 impl State{
  fn invalidate(&mut self){
   self.generation=self.generation.wrapping_add(1);self.history=None;self.detail=None;
-  self.error=None;self.wanted=false;
+  self.error=None;self.wanted=false;self.expected=None;
  }
  fn sync(&mut self,view:&Investigation){
   let scope=if view.loading{None}else{view.projection.as_ref().and_then(Scope::from_projection)};
@@ -159,7 +161,7 @@ impl State{
   self.invalidate();self.selected=selected;self.wanted=self.scope.is_some();
  }
  fn work(&self)->Option<Work>{
-  Some(Work{scope:self.scope.clone()?,view_generation:self.view_generation,generation:self.generation,selected:self.selected.clone()})
+  Some(Work{scope:self.scope.clone()?,view_generation:self.view_generation,generation:self.generation,selected:self.selected.clone(),expected:self.expected.clone()})
  }
  fn accept(&mut self,work:&Work,result:Result<(Value,Option<Value>),String>)->bool{
   if self.work().as_ref()!=Some(work){return false;}
@@ -184,6 +186,7 @@ impl Default for RetainedScience{
     let detail=work.selected.as_deref().map(|r|crate::view::fetch_scientific(&work.scope,Some(r))).transpose()?;
     let history=validate_history(crate::view::fetch_scientific(&work.scope,None)?,&work.scope)?;
     let detail=detail.map(|v|validate_detail(v,&work.scope,&history,work.selected.as_deref().unwrap())).transpose()?;
+    if let Some(expected)=&work.expected{expected.verify(&work.scope,&history,detail.as_ref().ok_or("saved_scientific_unavailable")?)?;}
     Ok((history,detail))
    })();
    if let Ok(mut slot)=output.lock(){*slot=Some((work,result));}
@@ -192,6 +195,23 @@ impl Default for RetainedScience{
  }
 }
 impl RetainedScience{
+ pub fn saved_selection(&mut self,view:&Investigation)->Result<Option<crate::saved_scientific::SavedScientific>,String>{
+  self.state.sync(view);
+  if self.state.selected.is_none(){return Ok(None);}
+  let scope=self.state.scope.as_ref().ok_or("saved_scientific_unavailable")?;
+  let history=self.state.history.as_ref().ok_or("saved_scientific_pending_or_unavailable")?;
+  let detail=self.state.detail.as_ref().ok_or("saved_scientific_pending_or_unavailable")?;
+  Ok(Some(crate::saved_scientific::SavedScientific::pin(scope,history,detail)?))
+ }
+ pub fn install_saved(&mut self,view:&Investigation,saved:&crate::saved_scientific::SavedScientific,history:Value,detail:Value)->Result<(),String>{
+  let scope=view.projection.as_ref().and_then(Scope::from_projection).filter(|_|!view.loading).ok_or("saved_scientific_unavailable")?;
+  saved.verify(&scope,&history,&detail)?;
+  self.state.sync(view);
+  self.state.request(Some(saved.reference().into()));
+  self.state.expected=Some(saved.clone());
+  self.state.history=Some(history);self.state.detail=Some(detail);self.state.wanted=false;
+  self.last_checked=Some(Instant::now());Ok(())
+ }
  pub fn history(&self)->Option<&Value>{self.state.history.as_ref()}
  pub fn detail(&self)->Option<&Value>{self.state.detail.as_ref()}
  pub fn error(&self)->Option<&str>{self.state.error.as_deref()}
@@ -212,7 +232,7 @@ impl RetainedScience{
   // One active request and one coalesced intent, never an accumulating queue.
   if self.active.is_none()&&self.state.history.is_some()
    &&self.last_checked.is_some_and(|t|t.elapsed()>=Duration::from_secs(5)){
-   self.state.request(self.state.selected.clone());
+   let expected=self.state.expected.clone();self.state.request(self.state.selected.clone());self.state.expected=expected;
   }
   if self.active.is_none()&&self.state.wanted{
    if let Some(work)=self.state.work(){

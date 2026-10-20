@@ -179,9 +179,9 @@ async function load(fromTimeline=false){
  }catch(e){if(generation!==requestGeneration||controller.signal.aborted)return;timeNavigation?.cancel();status('View unavailable · '+String(e)+' · previous revision retained.');}
  finally{if(projectionController===controller)projectionController=undefined;}
 }
-async function loadAnalysis(generation:number,binding:any){
+async function loadAnalysis(generation:number,binding:any,savedScientific?:import('../../contracts/map-workbench/saved-scientific.ts').SavedScientific){
  if(generation!==requestGeneration||projection!==binding)return;
- void executionPanel?.refresh();void scientificPanel?.refresh();void retainedSourcePanel?.refresh();
+ void executionPanel?.refresh();void scientificPanel?.refresh(savedScientific);void retainedSourcePanel?.refresh();
  void productCharts?.refresh();
 }
 function startMap(){
@@ -246,7 +246,7 @@ el('read-recipe').onchange=()=>{changedRead();const r=readRecipes.find(r=>r.id==
 el('save').onclick=()=>{timeNavigation?.flush();timeNavigation?.cancel();void enqueue(async()=>{try{
  await flushLayerIntent();
  if(!projection)throw Error('No pinned investigation');
- await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId});status('Saved pinned investigation, private note and retained read references.');
+ await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId,scientificRef:scientificPanel?.savedReference()??null},12000);status('Saved pinned investigation, private note and retained read references.');
 }catch(e){status(String(e));}});};
 async function restoreView(path='/api/saved-view/restore',payload:unknown={},annotationRefs:string[]=[]){stopTime();const generation=++requestGeneration;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();retainedSourcePanel?.invalidate();viewRestores++;return enqueue(async()=>{try{
  if(generation!==requestGeneration)return;
@@ -260,7 +260,7 @@ async function restoreView(path='/api/saved-view/restore',payload:unknown={},ann
  el('retrieval-result').replaceChildren();el('retrieval-details').replaceChildren();
  el('mode').textContent=projection.dataMode==='recorded'?'RECORDED · DOCUMENT ADMISSION · PARTIAL COVERAGE':'SYNTHETIC · NO CANONICAL ADMISSION';el('coverage').textContent=projection.coverage?.reason??'Synthetic fixture coverage; no operational completeness claim.';
  if(value.annotations)renderPinnedAnnotations(el('pinned-annotations'),value.annotations,projection.rows.map((r:any)=>r.id),annotationRefs,id=>void select(id));else clearPinnedAnnotations();
- renderRows();inspect(state.selectedId);syncMap();syncCamera();syncTime();await loadReadRecipes(generation,projection);void loadFindings(generation);void loadAnalysis(generation,projection);
+ renderRows();inspect(state.selectedId);syncMap();syncCamera();syncTime();await loadReadRecipes(generation,projection);void loadFindings(generation);void loadAnalysis(generation,projection,value.saved.scientific??undefined);
  if(value.result&&value.saved.read){const selection=value.saved.read.selection;readAttempt={binding:projection.id,text:JSON.stringify(selection),id:value.result.request_id};
   (el('evidence-query') as HTMLInputElement).value=selection.text??'';
   if(selection.recipeId){const select=el('read-recipe') as HTMLSelectElement;if(!readRecipes.some(r=>r.id===selection.recipeId)){const option=document.createElement('option');option.value=selection.recipeId;option.textContent='Retained template (not currently configured)';select.append(option);}select.value=selection.recipeId;(el('evidence-query') as HTMLInputElement).disabled=true;}
@@ -297,7 +297,7 @@ el('narrative-previous').onclick=()=>{if(narrativeState?.parentRef)void enqueue(
 async function saveNarrativeStep(action:'append'|'replace',index?:number,parentRef=narrativeState?.ref??null){timeNavigation?.flush();timeNavigation?.cancel();return enqueue(async()=>{try{
  await flushLayerIntent();
  if(!projection)throw Error('Select an available investigation first');
- await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId});
+ await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId,scientificRef:scientificPanel?.savedReference()??null},12000);
  renderNarrative(await api('/api/narrative',action==='append'?{action,parentRef,title:(el('narrative-title') as HTMLInputElement).value}:{action,parentRef,index},12000));
 }catch(e){el('narrative-status').textContent='Step could not be saved · '+String(e);}});}
 el('narrative-append').onclick=()=>void saveNarrativeStep('append');
@@ -324,10 +324,10 @@ async function start(){
   retainedSourcePanel?.setEnabled(session.capabilities.includes('retained-spatial-assets'));
   (el('cutoff') as HTMLInputElement).value=state.cutoff;startMap();await load();
   if(session.capabilities.includes('private-narrative')){el('narrative-panel').hidden=false;await loadNarrative();}
-  poll=setInterval(async()=>{if(pollBusy)return;pollBusy=true;
+  poll=setInterval(async()=>{if(pollBusy||viewRestores)return;pollBusy=true;
    const polledProjection=projection,polledGeneration=requestGeneration,polledAccess=accessGeneration;
    try{
-   const current=await api('/api/state');if(projectionController||viewRestores||timeNavigation?.hasPending||current.state.generation<state.generation)return;
+   const current=await api('/api/state',undefined,6000);if(projectionController||viewRestores||timeNavigation?.hasPending||current.state.generation<state.generation)return;
    const newer=current.state.generation>state.generation;
    const missing=!['unloaded','unavailable'].includes(current.state.projectionId)&&(current.state.projectionId!==projection?.id||current.state.product!==state.product);
    if(missing||newer&&current.state.cutoff!==state.cutoff){
@@ -339,8 +339,11 @@ async function start(){
    }
    if(newer){state=current.state;syncCamera();syncMap();inspect(state.selectedId);}await loadFindings(requestGeneration);
   }catch(e){
+   // A separately authorized history replacement makes an older poll obsolete.
+   // Its refused response says nothing about the replacement's permission.
+   if(viewRestores||e instanceof Error&&e.message==='stale-retained-view')return;
    if(polledProjection===projection&&polledGeneration===requestGeneration&&polledAccess===accessGeneration){
-    scientificPanel?.unavailable();productCharts?.unavailable();status('Session disconnected or expired; reopen from the local launcher.');
+    scientificPanel?.unavailable();productCharts?.unavailable();status('Current access could not be checked; reload the investigation.');
    }
   }
   finally{pollBusy=false;}},1500);

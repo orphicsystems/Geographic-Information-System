@@ -1,0 +1,29 @@
+✔ browser and native capabilities stay separate; drafts and saved views cannot admit evidence (142.509598ms)
+✔ draft revisions survive restart and corrupt history refuses without partial recovery (41.93631ms)
+✔ saved views reauthorize their own projection after restart before disclosing identifiers (24.943517ms)
+✔ saved-view schema rejects executable fields, malformed clocks, cross-product reads and session copies (1.720143ms)
+✔ a saved read revoked while its view is persisted is not delivered (22.951995ms)
+✔ private narrative revisions preserve old bytes, ordering and signed zero; stale writers and corruption refuse (69.570329ms)
+✔ narrative state excludes commands, transient sessions, external URLs and unbounded growth (105.190768ms)
+✔ ordered browser steps retain exact products/cutoffs and restore old revisions with a fresh session (112.835725ms)
+✔ recorded narrative reopen calls only retained reads; revocation hides notes and never substitutes data (41.16953ms)
+✔ narrative routes require their feature gate and cannot accept arbitrary saved bodies (14.885588ms)
+✔ explicit narrative update pins new annotation revisions while older steps reopen original bytes (59.287884ms)
+✔ a narrative commit guard blocks head advancement after staging and leaves old bytes intact (4.113557ms)
+✔ saved scientific v5 is inert, exact and closed while v2-v4 remain readable (83.174781ms)
+✔ save requires a delivered selected receipt; null explicitly saves no scientific selection (50.828101ms)
+✔ fresh session restores exact original receipt and narrative; no replacement after changed or missing receipt (81.406096ms)
+✔ scientific source loss independently refuses saved views and hides narrative notes (45.886275ms)
+✔ a late restore cannot overwrite a newer view generation (27.945899ms)
+✔ a changed selection during save leaves the previous saved file intact (22.277873ms)
+✔ current permission is checked again after detail/history preflight (27.082763ms)
+✔ saved restore shares its deadline through the final authorization and never commits on expiry (27.031683ms)
+✔ a session expiring during preflight cannot restore or expose saved metadata (17.913657ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 648.333699

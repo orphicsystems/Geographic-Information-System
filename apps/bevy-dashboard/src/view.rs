@@ -25,6 +25,8 @@ pub struct SavedView {
     pub selected_id: Option<String>,
     #[serde(default,skip_serializing_if="Option::is_none")]
     pub read:Option<crate::saved_read::SavedRead>,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub scientific:Option<crate::saved_scientific::SavedScientific>,
 }
 #[derive(Resource, Default)]
 pub struct Investigation {
@@ -89,11 +91,12 @@ impl Investigation {
             product: p["parameters"][0]["value"].as_str().unwrap_or("").into(),
             selected_id: self.selected_id.clone(),
             read:None,
+            scientific:None,
         })
     }
     pub fn restore(&mut self, saved: SavedView) -> Result<(), String> {
         let current = self.saved()?;
-        if !matches!(saved.schema.as_str(),"wls.view.v1"|"wls.view.v2")
+        if !matches!(saved.schema.as_str(),"wls.view.v1"|"wls.view.v2"|"wls.view.v3")
             || saved.projection_id != current.projection_id
             || saved.release_ref != current.release_ref
             || saved.cutoff != current.cutoff
@@ -198,6 +201,12 @@ pub fn fetch(product: &str, cutoff: &str) -> Result<Value, String> {
         return Err("invalid_view_request".into());
     }
     validate_projection(fetch_read(&format!("/v1/projection?product={product}&cutoff={cutoff}&limit=100"))?)
+}
+pub(crate) fn fetch_saved(view:&SavedView)->Result<Value,String>{
+    if !matches!(view.product.as_str(),"corridor"|"materials"|"procurement")
+        ||crate::results::utc_millis(&view.cutoff).is_none(){return Err("invalid_view_request".into());}
+    let id=view.projection_id.bytes().map(|b|if b.is_ascii_alphanumeric()||b"-_.~".contains(&b){(b as char).to_string()}else{format!("%{b:02X}")}).collect::<String>();
+    validate_projection(fetch_read(&format!("/v1/projection?product={}&cutoff={}&limit=100&snapshot={id}",view.product,view.cutoff))?)
 }
 pub(crate) fn fetch_read(path:&str)->Result<Value,String>{
     if path.len()>4096||path.contains(['\r','\n'])||!(path.starts_with("/v1/projection?")||path.starts_with("/v2/findings-context?")||path.starts_with("/v1/retrieval-artifact?id=")){return Err("invalid_read_route".into());}

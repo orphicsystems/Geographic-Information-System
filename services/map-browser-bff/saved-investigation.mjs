@@ -6,6 +6,7 @@ import {jsonWire} from '../../contracts/json-wire.ts';
 import {request as validateRead} from '../../contracts/retrieval/validate.ts';
 import {validateEvent} from '../../contracts/map-workbench/state.ts';
 import {layerPresentation} from '../../contracts/map-workbench/layer-presentation.ts';
+import {savedScientific} from '../../contracts/map-workbench/saved-scientific.ts';
 const fields=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===[...keys].sort().join(',');
 const text=(v,max=256)=>typeof v==='string'&&v.length>0&&Buffer.byteLength(v)<=max&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v);
 export function narrative(value){
@@ -19,9 +20,10 @@ export function savedInvestigation(value){
   const s=value.state;
   value={schema:'wls.map-saved-view.v2',state:{product:s.product,cutoff:s.cutoff,projectionId:s.projectionId,selectedId:s.selectedId,camera:s.camera},projectionRef:value.projectionRef,dataMode:value.dataMode,readOnly:value.readOnly,narrative:{title:'Saved investigation',note:''},read:null};
  }
- const precise=value?.schema==='wls.map-saved-view.v4';
+ const hasScience=value?.schema==='wls.map-saved-view.v5';
+ const precise=hasScience||value?.schema==='wls.map-saved-view.v4';
  const hasLayers=precise||value?.schema==='wls.map-saved-view.v3';
- if(!fields(value,['schema','state','projectionRef','dataMode','readOnly','narrative','read',...(hasLayers?['layerPresentation','comparison']:[])])||!['wls.map-saved-view.v2','wls.map-saved-view.v3','wls.map-saved-view.v4'].includes(value.schema)||value.readOnly!==true)throw Error('saved-view-fields');
+ if(!fields(value,['schema','state','projectionRef','dataMode','readOnly','narrative','read',...(hasLayers?['layerPresentation','comparison']:[]),...(hasScience?['scientific']:[])])||!['wls.map-saved-view.v2','wls.map-saved-view.v3','wls.map-saved-view.v4','wls.map-saved-view.v5'].includes(value.schema)||value.readOnly!==true)throw Error('saved-view-fields');
  const s=value.state;
  if(!fields(s,['product','cutoff','projectionId','selectedId','camera'])||!['materials','corridor','procurement'].includes(s.product)||!text(s.projectionId)||s.selectedId!==null&&!text(s.selectedId)||!['recorded','synthetic-main'].includes(value.dataMode)||(value.dataMode==='recorded'?!text(value.projectionRef):value.projectionRef!==null))throw Error('saved-view-scope');
  const event={schema:'wls.map-event.v1',requestId:'saved:validate',session:'saved:inert',generation:0,capability:'view',origin:'restore'};
@@ -35,6 +37,10 @@ export function savedInvestigation(value){
   }
  }
  narrative(value.narrative);
+ if(hasScience&&value.scientific!==null){
+  const science=savedScientific(value.scientific,s.product,s.cutoff);
+  if(value.dataMode!=='recorded'||science.scope.projectionRef!==value.projectionRef)throw Error('saved-scientific-scope');
+ }
  if(value.read!==null){
   const r=value.read;
   if(value.dataMode!=='recorded'||!fields(r,['request','selection','attemptId','semanticSnapshot'])||!text(r.attemptId)||!text(r.semanticSnapshot))throw Error('saved-read-fields');
@@ -49,9 +55,9 @@ export function savedInvestigation(value){
 export function publicSaved(value){
  const v=structuredClone(value);if(v.read)delete v.read.request;return v;
 }
-export async function writeSaved(root,value){
+export async function writeSaved(root,value,guard=async()=>{}){
  savedInvestigation(value);await mkdir(root,{recursive:true,mode:0o700});
  const temporary=resolve(root,'saved-view-'+randomUUID()+'.tmp'),destination=resolve(root,'saved-view.json');
- let file;try{file=await open(temporary,'wx',0o600);await file.writeFile(jsonWire(value));await file.sync();await file.close();file=null;await rename(temporary,destination);const directory=await open(root,'r');try{await directory.sync();}finally{await directory.close();}}
+ let file;try{file=await open(temporary,'wx',0o600);await file.writeFile(jsonWire(value));await file.sync();await file.close();file=null;await guard();await rename(temporary,destination);const directory=await open(root,'r');try{await directory.sync();}finally{await directory.close();}}
  finally{if(file)await file.close();await unlink(temporary).catch(e=>{if(e.code!=='ENOENT')throw e;});}
 }

@@ -10,6 +10,7 @@ pub mod scientific;
 pub mod retained_science;
 pub mod product_analysis;
 pub mod retained_analysis;
+pub mod saved_scientific;
 
 pub mod findings;
 pub mod results;
