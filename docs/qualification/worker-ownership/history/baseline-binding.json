@@ -1,0 +1,10 @@
+{
+  "schema": "wls.worker-ownership-baseline-binding.v1",
+  "implementationCommit": "99bf3e2ecde3e067fc644dbe569eb4f44c8a055e",
+  "sourceRevision": "sha256:5d4b47583fa97c91cda0139f93d4e00ba203d52cd0ca72d24be767bf7c990c7e",
+  "harness": "docs/qualification/worker-ownership/history/baseline-harness.py",
+  "harnessSha256": "665fd67fd208d41e9cddcbac0066d3f501f3766782cb637c4b56f255dd0ca2a9",
+  "receipt": "docs/qualification/worker-ownership/history/before.json",
+  "receiptSha256": "1240fc7e2d7a13aaeb8fc6bba8fff408bd97058bcb0a91219c5a07445709fd57",
+  "observation": "Five abnormal cases leave a live nested child before fixture cleanup; normal completion passes. Cleanup leaves no fixture processes."
+}

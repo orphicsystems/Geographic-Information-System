@@ -184,8 +184,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/full-continuation/report.md",
-      "observed": "Registered the separate static PDF operation through unchanged native NCP occurrence ownership and Ledger retention; exact reopen, current rights, native IDs and cancellation are tested.",
+      "evidence": "docs/qualification/worker-ownership/report.md",
+      "observed": "Registered the separate static PDF operation through unchanged native NCP occurrence ownership and Ledger retention; exact reopen, current rights, native IDs and cancellation are tested. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit.",
       "nextAction": "Finish remaining registered families and production scope/recovery acceptance; PDF extraction is not canonical admission or source truth."
     },
     {
@@ -481,8 +481,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/attachments/report.md",
-      "observed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock.",
+      "evidence": "docs/qualification/worker-ownership/report.md",
+      "observed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit.",
       "nextAction": "Finish every matrix disposition and genuine canonical crash/recovery/replay tests."
     },
     {
@@ -1009,9 +1009,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "services/geospatial-worker/src/main.rs",
-      "observed": "Existing bounded RustGIS/geometry worker and NCP routes retained.",
-      "nextAction": "Remaining feature/point-cloud/range operations and corresponding cancellation/backpressure evidence."
+      "evidence": "docs/qualification/worker-ownership/report.md",
+      "observed": "Existing bounded RustGIS/geometry worker routes now have Linux parent-death ownership through nested Rust/FrameMapper workers and the pipeline launcher. Eight actual process-lifetime cases, completion/cancellation race and preexec-refusal tests pass; pre-fix live-child leaks are retained. Full native suites and source reconstruction pass.",
+      "nextAction": "Add owner-only retained feature/raster-source preparation with qualified bounds and original receipts; complete point-cloud/range, cancellation/backpressure, native async-job and production-init/recovery acceptance."
     },
     {
       "task": "M19",

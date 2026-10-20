@@ -256,11 +256,11 @@
       "task": "T15",
       "title": "Register bounded NCP execution contracts",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
+      "revision": "sha256:f302ac1d6dc66b442c68ee07d41366e947637d58ea74d08bb4f89c99cb425b33",
       "status": "partial",
-      "workPerformed": "Registered the separate static PDF operation through unchanged native NCP occurrence ownership and Ledger retention; exact reopen, current rights, native IDs and cancellation are tested.",
-      "evidence": "docs/qualification/full-continuation/report.md",
-      "commands": "See docs/qualification/attachments/verification.json for this draft; previous receipts remain scoped to their original revisions.",
+      "workPerformed": "Registered the separate static PDF operation through unchanged native NCP occurrence ownership and Ledger retention; exact reopen, current rights, native IDs and cancellation are tested. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit.",
+      "evidence": "docs/qualification/worker-ownership/report.md",
+      "commands": "See docs/qualification/worker-ownership/verification.json for exact source, local stages, regression scope and preserved pre-fix leaks; full task acceptance remains open.",
       "nextAction": "Finish remaining registered families and production scope/recovery acceptance; PDF extraction is not canonical admission or source truth.",
       "supplementalEvidence": {
         "tasks": [
@@ -710,11 +710,11 @@
       "task": "T42",
       "title": "Run integrated adversarial, recovery and replay qualification",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
+      "revision": "sha256:f302ac1d6dc66b442c68ee07d41366e947637d58ea74d08bb4f89c99cb425b33",
       "status": "partial",
-      "workPerformed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock.",
-      "evidence": "docs/qualification/attachments/report.md",
-      "commands": "See docs/qualification/attachments/verification.json for this draft; previous receipts remain scoped to their original revisions.",
+      "workPerformed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit.",
+      "evidence": "docs/qualification/worker-ownership/report.md",
+      "commands": "See docs/qualification/worker-ownership/verification.json for exact source, local stages, regression scope and preserved pre-fix leaks; full task acceptance remains open.",
       "nextAction": "Finish every matrix disposition and genuine canonical crash/recovery/replay tests.",
       "supplementalEvidence": {
         "tasks": [

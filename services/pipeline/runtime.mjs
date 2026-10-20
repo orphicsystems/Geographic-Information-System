@@ -28,12 +28,13 @@ export function pipelineCall(request,{signal,timeoutMs=20000,retainedOccurrence=
  if(raw.length>1048576)throw Error('PIPELINE_INPUT_LIMIT');
  if(!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>60000)throw Error('PIPELINE_TIME_LIMIT');
  return new Promise((resolve,reject)=>{
-  const child=spawn(root+'/.venv/bin/python',['-m','wls.pipeline_worker'],{cwd:root,env:{PATH:process.env.PATH,PYTHONPATH:root+'/python',PYTHONHASHSEED:'0'},stdio:['pipe','pipe','pipe'],detached:true});
-  let output=[],size=0,diagnostic=0,failure=null,requestedStop=null,grace=null,ready=false,stopSent=false,handshake='';
-  const stop=reason=>{failure??=reason;try{process.kill(-child.pid,'SIGKILL');}catch{}};
-  const sendStop=()=>{if(ready&&requestedStop&&!stopSent){stopSent=true;try{child.kill('SIGTERM');}catch{}}};
+  const child=spawn(root+'/.venv/bin/python',['-m','wls.pipeline_worker','--owner-pid',String(process.pid)],{cwd:root,env:{PATH:process.env.PATH,PYTHONPATH:root+'/python',PYTHONHASHSEED:'0'},stdio:['pipe','pipe','pipe'],detached:true});
+  let output=[],size=0,diagnostic=0,failure=null,requestedStop=null,grace=null,ready=false,stopSent=false,handshake='',exited=false;
+  const hasExited=()=>exited||child.exitCode!==null||child.signalCode!==null;
+  const stop=reason=>{failure??=reason;if(hasExited())return;try{process.kill(-child.pid,'SIGKILL');}catch{}};
+  const sendStop=()=>{if(!hasExited()&&ready&&requestedStop&&!stopSent){stopSent=true;try{child.kill('SIGTERM');}catch{}}};
   const cooperative=reason=>{
-   if(requestedStop)return;requestedStop=reason;
+   if(hasExited()||requestedStop)return;requestedStop=reason;
    if(!['analyze','analyze-scientific'].includes(request.action))return stop(reason);
    // Keep the native runner alive long enough to seal the cancelled outcome.
    // SIGTERM is handled by its process; its bounded host kills the worker group.
@@ -43,6 +44,7 @@ export function pipelineCall(request,{signal,timeoutMs=20000,retainedOccurrence=
   const abort=()=>cooperative('PIPELINE_CANCELLED');
   const timer=setTimeout(()=>cooperative('PIPELINE_TIME_LIMIT'),timeoutMs);
   signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
+  child.on('exit',()=>{exited=true;clearTimeout(timer);clearTimeout(grace);signal?.removeEventListener('abort',abort);});
   child.stdout.on('data',b=>{size+=b.length;if(size>1048576)stop('PIPELINE_OUTPUT_LIMIT');else output.push(b);});
   child.stderr.on('data',b=>{if(!ready){handshake=(handshake+b.toString('utf8')).slice(0,256);if(handshake.includes('WLS_PIPELINE_READY\n')){ready=true;sendStop();}}diagnostic+=b.length;if(diagnostic>65536)stop('PIPELINE_DIAGNOSTIC_LIMIT');});
   child.on('error',()=>{failure='PIPELINE_START_FAILED';});

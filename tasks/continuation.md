@@ -396,3 +396,24 @@ Next fix nested spatial/FrameMapper worker cancellation ownership: their separat
 process groups can outlive a killed supervisor. Then continue spatial/asset, source
 and genuine dossier, graph/chart/imagery/model/index/production/release work. All
 83 release gates remain open; missing inputs gate only their own acceptance.
+
+
+## Nested worker ownership continuation
+
+Read docs/qualification/worker-ownership/report.md and verification.json. Five
+abnormal cases reproduced live nested children; the exact baseline and cleanup
+observations are retained. Linux parent-death guards now cover WorkerHost children
+and the pipeline launcher, with unreaped-leader group cleanup and actual exit
+outcomes preserved across cancellation races. JavaScript stops signaling at exit.
+Eight lifetime cases, actual CLI owner loss, refusal and deterministic races pass.
+All nine stages, 524 Python / 366 Node / 70 Rust, 154 pins, offline reconstruction,
+17 postchecks and the current retained-execution CPU browser pass for 586 files.
+
+Continue all 104 tasks/32 D1 sections. Next owner-only retained Point-feature and
+single-image TIFF-window preparation through existing RustGIS/NCP and Ledger.
+Use conservative source/window/output bounds for the sealed 1 MiB transport;
+existing overview inheritance is not independently qualified. Resolve complete
+source/parameter/purpose/current/historical access closure and exact original
+worker receipts. Continue M19 assets, full native async jobs, genuine source and
+model workflows, UI/domain/index/production/recovery and all release criteria.
+Production orphan reaping and the other 83 release gates remain open.

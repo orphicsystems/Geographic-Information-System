@@ -3,13 +3,16 @@
 No credentials, arbitrary commands, import paths or fetch URLs are accepted.
 Canonical admission belongs to the caller's native Ledger integration.
 """
+import sys
+if __name__ == '__main__':
+    from .process_ownership import bind_pipeline_owner
+    bind_pipeline_owner(sys.argv[1:])
 import json
 import signal
 from threading import Event
 CANCELLED=Event()
 signal.signal(signal.SIGTERM,lambda *_:CANCELLED.set())
 from pathlib import Path
-import sys
 from .codec import native_loads
 from .runtime import ROOT
 

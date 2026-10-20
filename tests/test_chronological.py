@@ -67,7 +67,7 @@ def test_maximum_path_count_fits_the_actual_sealed_pipeline_transport():
     p=payload([event('SM'+str(i),'S','M',0,10) for i in range(16)]+[event('MT'+str(i),'M','T',20,30) for i in range(16)])
     request={'action':'analyze','operation':'wls.read.chronological-paths.v1','inputRefs':['fixture:declared-input'],'payload':p}
     environment={**os.environ,'PYTHONPATH':str(Path(__file__).resolve().parents[1]/'python')}
-    result=subprocess.run([sys.executable,'-m','wls.pipeline_worker'],input=json.dumps(request),capture_output=True,text=True,env=environment,timeout=15)
+    result=subprocess.run([sys.executable,'-m','wls.pipeline_worker','--owner-pid',str(os.getpid())],input=json.dumps(request),capture_output=True,text=True,env=environment,timeout=15)
     assert result.returncode==0,result.stderr
     assert len(result.stdout.encode())<=1048576
     occurrence=json.loads(result.stdout);assert occurrence['execution']['status']=='completed'

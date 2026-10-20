@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:5d4b47583fa97c91cda0139f93d4e00ba203d52cd0ca72d24be767bf7c990c7e",
+  "revision": "sha256:f302ac1d6dc66b442c68ee07d41366e947637d58ea74d08bb4f89c99cb425b33",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -1373,11 +1373,15 @@
     },
     {
       "path": "python/wls/pipeline_worker.py",
-      "sha256": "ad413b377a651add3f6e26fa42ccad12b6fa2fdef90fccd60f0897c4a960a45d"
+      "sha256": "e9041f677acd48e8c9942a5c925c982f0aa4d7e0a5c5f6df1ff9f9a4ae1d1b25"
     },
     {
       "path": "python/wls/private_package.py",
       "sha256": "92a6d547301daae06b7734b6dc8fee7d3fac59d004c91e3204db0a71a445d45b"
+    },
+    {
+      "path": "python/wls/process_ownership.py",
+      "sha256": "7ad349904e86cd9fc7b40fa2af71623dd812e19fa57dd15a5af900bec010bc02"
     },
     {
       "path": "python/wls/products.py",
@@ -1461,7 +1465,7 @@
     },
     {
       "path": "python/wls/workers.py",
-      "sha256": "e16f1e7324f94aaaa54275d17913bc79223fccd75c0f280435ba02dfc2df0d21"
+      "sha256": "c4e8d342a3aa62e0a2eec818d2a20549ae435039221c766f53140dd14830124f"
     },
     {
       "path": "requirements.hashed.lock",
@@ -1561,7 +1565,7 @@
     },
     {
       "path": "services/pipeline/runtime.mjs",
-      "sha256": "40101d0db62d5fe088bde7485b0a16ab47164d5a8304bfb33e1a04090205581a"
+      "sha256": "894f209e2f8533436adea51c0d8ff86e8658921683e425de134c7fcf6bbb2caf"
     },
     {
       "path": "services/pipeline/scenes.mjs",
@@ -1824,6 +1828,10 @@
       "sha256": "07dc4b65c629e61a7844d735d9d8148ad784e8fc292a7e3f9a2338952a9a6ed8"
     },
     {
+      "path": "tests/pipeline-owner.test.mjs",
+      "sha256": "9aa7a7e9a77aff0365f7809ba329f041a21b09b40e23aa1a5846bac5b7cf039e"
+    },
+    {
       "path": "tests/procurement-retention.test.mjs",
       "sha256": "9059392c2eb856d0615f605bded61c80630bad49235da14f1a445932b269740e"
     },
@@ -1916,6 +1924,14 @@
       "sha256": "df65cf388b2535fcf2603485a3fef0412fc57ae859c09bcdb0aa8597a32622ba"
     },
     {
+      "path": "tests/support/pipeline_owner_harness.py",
+      "sha256": "768a4eee85a7813eac43078892d725332e046054dd3b146d56264d432a56113a"
+    },
+    {
+      "path": "tests/support/worker_ownership_harness.py",
+      "sha256": "29430221009746d6f7628f46d645e9d4b45fed9fd25f5a90a46d090e0e4ccc9a"
+    },
+    {
       "path": "tests/test_attachment_capture.py",
       "sha256": "076fbcc4a67a0a9fe0a27ce3bc79f5120e23914e7ecdde8ab77c1d635d2cab8f"
     },
@@ -1925,7 +1941,7 @@
     },
     {
       "path": "tests/test_chronological.py",
-      "sha256": "42eb224a2e25b4243126177a110f52b8efe8bf457408e8498bec6c697538d9a4"
+      "sha256": "8b2eb240a2e0ec2b68c81f650318e206b44718a69c25070e8856a035b08a5af1"
     },
     {
       "path": "tests/test_contracts.py",
@@ -1986,6 +2002,10 @@
     {
       "path": "tests/test_pdf_attachments.py",
       "sha256": "cbf21b46d22aa0028527b8f6d145e67ce12981d6d22b9de03ad877ed63f7c889"
+    },
+    {
+      "path": "tests/test_pipeline_owner.py",
+      "sha256": "bf93d69abfb18a4d0cc2c20361c7cb7ae8723e91400d40603a8f2183764bf0a9"
     },
     {
       "path": "tests/test_private_package.py",
@@ -2058,6 +2078,14 @@
     {
       "path": "tests/test_ted_documents.py",
       "sha256": "9db25b5c27a505a271d671d649f0e947bad246923ce1008ec9d8ae41f47ea061"
+    },
+    {
+      "path": "tests/test_worker_completion_race.py",
+      "sha256": "4177427bcf6ca22035b60dc29da01c1aaf7c9b2d5ad912426777bfc9b32a8c11"
+    },
+    {
+      "path": "tests/test_worker_ownership.py",
+      "sha256": "859481c3023ac999da2449c995eb864c49528795aef3f7d22b96942c3912c44f"
     },
     {
       "path": "tests/test_workers.py",
