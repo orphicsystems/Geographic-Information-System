@@ -25,7 +25,8 @@ Data Intake (`daf`/SCOUT), Ledger and NCP (`ciw`) retain acquisition, admission 
 execution ownership. Selected unchanged upstream runtimes preserve their namespaces,
 source hashes and notices. No replacement canonical journal is introduced.
 
-- [Current qualification and release decision](docs/qualification/report.md)
+- [Current status index](docs/status/current.md)
+- [Qualification report checkpoint, not the current index](docs/qualification/report.md)
 - [All 48 task dispositions](docs/task-ledger.md)
 - [Private operator and reproduction runbook](docs/operations.md)
 - [Governing work order](docs/work-order.md)

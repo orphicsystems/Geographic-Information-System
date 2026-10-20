@@ -1,0 +1,61 @@
+# Current status index
+
+This is the current status index for World Logistics System. Older qualification reports are checkpoints. Their counts belong to the checkpoint that wrote them.
+
+The machine-readable binding is [current.json](current.json). Release decision: **NO-GO**.
+
+## Branch and commits
+
+- Branch: `cursor/tradewind-profile-status-c7b8`
+- Base: `main` at `b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81` (merge of PR #1)
+- Qualified implementation checkpoint named by the handover: `13207eb4a8481f0f1e8c991a51725c252c7f15bd`
+- Frozen source manifest for that checkpoint: `sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7` (839 files; 818 Python, 1022 Node, 108 Rust in [the review-time verification](../qualification/review-time/verification.json))
+- Handover branch `codex/project-work-order-2026-10-20` is referenced and is not modified by this work
+- Nothing in this index is a CI result
+
+## Pilot
+
+The Chairman of Notation Systems decided on 20 October 2026 that the TRADEWIND pilot is polyethylene, HS 3901, for imports into Canada. That decision is not an audit inference. The versioned profiles are `contracts/materials/product-profiles.v1.json`. The active profile is `tradewind-polyethylene`. Retained HS H6:390210 captures and outputs stay on `polypropylene-historical`.
+
+An HS heading or subheading is not proof of a resin grade or of supplier stock.
+
+## Ledgers
+
+Owning ledgers at this reading: 48 base tasks (3 pass, 42 partial, 3 not-run), 24 follow-up passes, 32 MapLibre tasks (27 partial, 5 not-enabled). **27 of 104** recorded passes. All **32** D1 sections remain open.
+
+T02 and T03 keep historical status `pass` and are marked for re-review in `docs/task-ledger.json`. The T02 pass is not current licensing clearance. The T03 pass is not acceptance of the polyethylene pilot.
+
+The release-gate checkpoint `docs/qualification/current/release-gate.json` has **83 open** and **33 pass** gates (116 rows) for source `sha256:05f0db41…`. That file is a checkpoint.
+
+## Continuation file
+
+`tasks/continuation-state.json` no longer calls `b0b4f81` the implementation checkpoint, and it no longer calls the merged PR #1 work an unmerged draft. The previous draft label is kept as `historicalStatus`. Lease expiry, `active_run`, `automatic_task_id`, and `automatic_schedule` were not changed. The verification counts inside that file (408 Python, 286 Node, 70 Rust) are an older checkpoint.
+
+## Checkpoints
+
+[docs/qualification/report.md](../qualification/report.md) is a checkpoint. The README points at this index. The report's 464/284/246 and 437/251/228 figures stay in that file as historical checkpoint figures.
+
+Other checkpoint paths are listed in `current.json`.
+
+## Local runs
+
+`localRuns` in `current.json` records local commands for a named commit. An empty list means this index does not yet claim a local run. A later entry must name the commit SHA and must set `ci` to false.
+
+## Open execution packages
+
+| Package | Status | Still open |
+|---|---|---|
+| R01 | partial | Genuine polyethylene dossier, drilldown, and replay |
+| R02 | partial | Root licence, AGPL and unlicensed ownership |
+| R03 | partial | Seaway reuse terms and Comtrade redistribution, both UNVERIFIED |
+| R04 | open | Independent CI |
+| R05 | partial | Owner actions in the lease proposal; settings were not changed |
+| R06 | partial | A fresh full-suite receipt for this branch |
+| R07 | open | Shared review-time draft, which is not in this tree |
+| R08 | open | Three genuine investigations |
+| R09 | open | 32 D1 sections |
+| R10 | open | Production storage, security, and recovery |
+| R11 | open | Named assistive technology and supported hosts |
+| R12 | open | Release decision remains NO-GO |
+
+`clients-07`, the handover's uncommitted walkthrough failure, is not in this tree and is not recorded as a pass.

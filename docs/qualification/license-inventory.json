@@ -1,0 +1,107 @@
+{
+  "schema": "wls.license-inventory.v1",
+  "role": "authoritative-byte-checked-inventory",
+  "checkedAgainst": "LICENSE file headings in the vendored trees, or the absence of a LICENSE file",
+  "rootLicense": "not-chosen",
+  "rootLicenseDecision": "owner",
+  "frameMapperAuditNote": "An October 2026 audit called adapters/framemapper/LICENSE AGPL because the GPL text mentions the Affero licence in section 13. The file heading is GNU General Public License version 3. This inventory follows the heading.",
+  "components": [
+    {
+      "name": "FrameMapper",
+      "path": "adapters/framemapper",
+      "licenseFile": "adapters/framemapper/LICENSE",
+      "classification": "GPL-3.0",
+      "vendored": true
+    },
+    {
+      "name": "NCP",
+      "path": "adapters/vendor/ncp",
+      "licenseFile": "adapters/vendor/ncp/LICENSE",
+      "classification": "AGPL-3.0",
+      "vendored": true
+    },
+    {
+      "name": "Recompiler",
+      "path": "adapters/vendor/recompiler",
+      "licenseFile": "adapters/vendor/recompiler/LICENSE",
+      "classification": "AGPL-3.0",
+      "vendored": true
+    },
+    {
+      "name": "Ledger",
+      "path": "adapters/vendor/ledger",
+      "licenseFile": null,
+      "classification": "unlicensed-unknown",
+      "vendored": true
+    },
+    {
+      "name": "SCOUT",
+      "path": "adapters/vendor/data-intake/vendor/scout-retrieval-agent",
+      "licenseFile": null,
+      "classification": "unlicensed-unknown",
+      "vendored": true
+    },
+    {
+      "name": "Data Intake",
+      "path": "adapters/vendor/data-intake",
+      "licenseFile": "adapters/vendor/data-intake/LICENSE",
+      "classification": "Apache-2.0",
+      "vendored": true,
+      "note": "The Apache grant is the Data Intake LICENSE. It does not license the nested SCOUT tree."
+    },
+    {
+      "name": "Estimator Bench",
+      "path": "adapters/vendor/bench",
+      "licenseFile": "adapters/vendor/bench/LICENSE",
+      "classification": "Apache-2.0",
+      "vendored": true
+    },
+    {
+      "name": "RustGIS geometry",
+      "path": "adapters/rustgis-geom",
+      "licenseFile": "adapters/rustgis-geom/LICENSE",
+      "classification": "Apache-2.0",
+      "vendored": true
+    },
+    {
+      "name": "RustGIS COG",
+      "path": "adapters/vendor/rustgis-cog",
+      "licenseFile": "adapters/vendor/rustgis-cog/LICENSE",
+      "classification": "Apache-2.0",
+      "vendored": true
+    },
+    {
+      "name": "Surface",
+      "path": "adapters/vendor/surface",
+      "licenseFile": "adapters/vendor/surface/LICENSE",
+      "classification": "MPL-2.0",
+      "vendored": true
+    },
+    {
+      "name": "Calibration",
+      "path": "adapters/vendor/calibration",
+      "licenseFile": "adapters/vendor/calibration/LICENSE",
+      "classification": "MPL-2.0",
+      "vendored": true
+    },
+    {
+      "name": "Clocksync",
+      "path": "adapters/vendor/clocksync",
+      "licenseFile": "adapters/vendor/clocksync/LICENSE",
+      "classification": "MPL-2.0",
+      "vendored": true
+    },
+    {
+      "name": "Metrology",
+      "path": "adapters/vendor/metrology",
+      "licenseFile": "adapters/vendor/metrology/LICENSE",
+      "classification": "MIT",
+      "vendored": true
+    }
+  ],
+  "wheelPins": {
+    "requirements.hashed.lock": 14,
+    "wheelhouse.json": 13,
+    "note": "pypdf is a lock pin and is not an entry in docs/qualification/current/wheelhouse.json."
+  }
+}

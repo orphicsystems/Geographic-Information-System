@@ -1,0 +1,146 @@
+{
+  "schema": "wls.current-status-index.v1",
+  "role": "current-status-index",
+  "releaseDecision": "no-go",
+  "branch": "cursor/tradewind-profile-status-c7b8",
+  "baseBranch": "main",
+  "baseCommit": "b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81",
+  "indexCommit": null,
+  "ciClaimed": false,
+  "handoverBranch": "codex/project-work-order-2026-10-20",
+  "handoverBranchPolicy": "referenced, not modified",
+  "pilotDecision": {
+    "authority": "Chairman, Notation Systems",
+    "decidedOn": "2026-10-20",
+    "statement": "The TRADEWIND pilot is polyethylene, HS 3901, for imports into Canada.",
+    "basis": "Chairman decision. Not an audit inference.",
+    "profile": "contracts/materials/product-profiles.v1.json",
+    "activePilotProfileId": "tradewind-polyethylene"
+  },
+  "frozenManifest": {
+    "role": "checkpoint",
+    "sourceRevision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
+    "implementationCheckpoint": "13207eb4a8481f0f1e8c991a51725c252c7f15bd",
+    "mergedAs": "b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81",
+    "report": "docs/qualification/review-time/report.md",
+    "verification": "docs/qualification/review-time/verification.json",
+    "sourceFiles": 839,
+    "localStages": 9,
+    "pythonTests": 818,
+    "nodeTests": 1022,
+    "rustTests": 108,
+    "note": "These counts belong to that frozen checkpoint. They are not this branch's test results and they are not CI."
+  },
+  "releaseGateCheckpoint": {
+    "role": "checkpoint",
+    "path": "docs/qualification/current/release-gate.json",
+    "sourceRevision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
+    "openGates": 83,
+    "passGates": 33,
+    "totalGates": 116
+  },
+  "ledgerCounts": {
+    "tasks": 104,
+    "recordedPasses": 27,
+    "d1ReviewSections": 32,
+    "d1Open": 32,
+    "note": "Recorded passes are owning-ledger status values. T02 and T03 remain pass and require re-review. This is not effort, acceptance, or CI.",
+    "byFamily": {
+      "T": {"pass": 3, "partial": 42, "not-run": 3},
+      "F": {"pass": 24},
+      "M": {"partial": 27, "not-enabled": 5}
+    }
+  },
+  "reReview": [
+    {
+      "task": "T02",
+      "ledger": "docs/task-ledger.json",
+      "historicalStatus": "pass",
+      "topic": "licensing",
+      "currentAcceptance": false
+    },
+    {
+      "task": "T03",
+      "ledger": "docs/task-ledger.json",
+      "historicalStatus": "pass",
+      "topic": "pilot-scope",
+      "currentAcceptance": false
+    }
+  ],
+  "continuationState": {
+    "path": "tasks/continuation-state.json",
+    "lastImplementationCheckpoint": "13207eb4a8481f0f1e8c991a51725c252c7f15bd",
+    "implementationOnMain": "b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81",
+    "draftStatus": "merged",
+    "draftHistoricalStatus": "unmerged-review-draft",
+    "leaseAndScheduleUntouched": true,
+    "olderVerification": {
+      "role": "checkpoint",
+      "pythonTests": 408,
+      "nodeTests": 286,
+      "rustTests": 70,
+      "note": "These continuation-file counts are an earlier checkpoint. They are not the review-time freeze and not this branch."
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "docs/qualification/report.md",
+      "role": "checkpoint",
+      "note": "README now points here only as a checkpoint. Its 464/284/246 and 437/251/228 figures stay in that file as the figures of the checkpoints that wrote them."
+    },
+    {
+      "path": "docs/qualification/review-time/report.md",
+      "role": "checkpoint"
+    },
+    {
+      "path": "docs/qualification/review-time/verification.json",
+      "role": "checkpoint"
+    },
+    {
+      "path": "docs/qualification/current/release-gate.json",
+      "role": "checkpoint"
+    },
+    {
+      "path": "docs/qualification/ci-status.md",
+      "role": "checkpoint",
+      "note": "No workflow run is claimed."
+    },
+    {
+      "path": "tasks/continuation-state.json",
+      "role": "administrative-checkpoint",
+      "note": "Lease and schedule fields were not edited. Checkpoint identity and the merged-draft label were corrected."
+    }
+  ],
+  "historicalPolypropyleneCodeFiles": [
+    "tools/product_chart_fixture.mjs",
+    "tests/test_source_normalizers.py",
+    "tests/decisions.test.mjs",
+    "fixtures/recorded-source/README.md",
+    "fixtures/recorded-source/comtrade-preview.capture.json",
+    "fixtures/recorded-source/comtrade-preview.raw",
+    "contracts/golden-vectors/product-analysis-corpus.json",
+    "docs/qualification/product-charts/development/analysis-reads-02.log"
+  ],
+  "failures": [
+    {
+      "id": "clients-07",
+      "status": "not-in-this-tree",
+      "note": "The handover describes an uncommitted shared-review-time failure. Those paths are not on main at b8276d7. This branch does not reproduce that run and does not call it passed."
+    }
+  ],
+  "localRuns": [],
+  "executionPackages": [
+    {"id": "R01", "status": "partial", "remaining": "Genuine polyethylene dossier, native and browser drilldown, and exact replay are still open."},
+    {"id": "R02", "status": "partial", "remaining": "Root licence is not chosen. AGPL and unlicensed component ownership is an owner decision. Distribution stays blocked where rights are unknown."},
+    {"id": "R03", "status": "partial", "remaining": "Seaway reuse terms remain UNVERIFIED. Comtrade redistribution remains UNVERIFIED. The remediation plan is not executed."},
+    {"id": "R04", "status": "open", "remaining": "No independent CI run, run URL, or self-hosted runner result is claimed."},
+    {"id": "R05", "status": "partial", "remaining": "Proposal only. Credential scope, the hourly schedule, commit identity, and any GitHub Pro upgrade remain owner actions."},
+    {"id": "R06", "status": "partial", "remaining": "This index is the current status page. It does not replace a fresh full-suite receipt for this branch."},
+    {"id": "R07", "status": "open", "remaining": "The shared review-time draft is not in this tree."},
+    {"id": "R08", "status": "open", "remaining": "Three genuine source-to-decision investigations are not accepted."},
+    {"id": "R09", "status": "open", "remaining": "All 32 D1 review sections remain open."},
+    {"id": "R10", "status": "open", "remaining": "Production storage, security, and recovery are not qualified."},
+    {"id": "R11", "status": "open", "remaining": "Named assistive technology and supported-host acceptance are absent."},
+    {"id": "R12", "status": "open", "remaining": "Release remains NO-GO."}
+  ]
+}
