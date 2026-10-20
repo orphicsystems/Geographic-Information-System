@@ -151,8 +151,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/full-continuation/report.md",
-      "observed": "Added bounded per-origin starts/retry policy and an additive pinned static PDF extraction worker. All installed parser source files are checked; active/external/form/object-stream/incremental/malformed/bomb inputs quarantine. Existing text/ZIP behavior remains compatible.",
+      "evidence": "docs/qualification/native-attempts/report.md",
+      "observed": "Added bounded per-origin starts/retry policy and an additive pinned static PDF extraction worker. All installed parser source files are checked; active/external/form/object-stream/incremental/malformed/bomb inputs quarantine. Existing text/ZIP behavior remains compatible. Added early bounded native-recovery checkpoint/artifact preflight and fixed owner-process input/output/diagnostic/deadline/settlement checks; broader parser/production boundary criteria remain open.",
       "nextAction": "Qualify genuine source document families, broader archive/PDF cases, production shared rate policy and the remaining boundary matrix."
     },
     {
@@ -184,8 +184,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/spatial-source/report.md",
-      "observed": "Registered the separate static PDF operation through unchanged native NCP occurrence ownership and Ledger retention; exact reopen, current rights, native IDs and cancellation are tested. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit. Owner-only retained Point/TIFF source preparation now binds exact admitted request/source references, purpose and historical/current access to the existing NCP operations. Native inspection validates original identities, recording and nested bytes without execution; terminal retention, cancellation and delivery fences pass.",
+      "evidence": "docs/qualification/native-attempts/report.md",
+      "observed": "Registered the separate static PDF operation through unchanged native NCP occurrence ownership and Ledger retention; exact reopen, current rights, native IDs and cancellation are tested. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit. Owner-only retained Point/TIFF source preparation now binds exact admitted request/source references, purpose and historical/current access to the existing NCP operations. Native inspection validates original identities, recording and nested bytes without execution; terminal retention, cancellation and delivery fences pass. Added a one-operation owner-only native accepted-attempt bridge with a reviewed fixed code/resource profile, original Session artifacts, conservative interrupted-claim recovery and no browser execution route.",
       "nextAction": "Finish remaining registered families and production scope/recovery acceptance; PDF extraction is not canonical admission or source truth."
     },
     {
@@ -459,8 +459,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/current/node.log",
-      "observed": "Privileged controls disabled, read-role refusal and exact recipient/content-digest export preview implemented; no sender exists.",
+      "evidence": "docs/qualification/native-attempts/report.md",
+      "observed": "Privileged controls disabled, read-role refusal and exact recipient/content-digest export preview implemented; no sender exists. Added native accepted-attempt deduplication/reopen and separate immutable-intent canonical artifact retention. Partial admission retries never execute; production roles, asynchronous lifecycle and replay lineage remain open.",
       "nextAction": "Finish retained attempt/outcome audit and command idempotency under explicit roles."
     },
     {
@@ -481,8 +481,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/retained-source-ui/report.md",
-      "observed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit. Reproduced and fixed four mid-read expiry/scheduled-revocation races with unchanged policy epochs. Common fences now return a finite validity horizon, rechecked by retained spatial delivery; compound browser/source authorizations remain in the next integration scope. Finite grant/redistribution expiry bounds now propagate through recorded/retrieval/packet/comparison/BFF/HTTP/MCP handler reads. Asset concurrency covers all source/view IO, final serialization checks earliest bounds, invalidation aborts unfinished responses and permits remain owned until settlement. Existing CPU browser flows are rechecked; production security and later MCP SDK wire scheduling remain outside this claim. Retained-source UI now fences descriptor, byte, hash and status completion by exact view/session/access lifetimes. Five frozen CPU browser receipts cover actual source denial, all three asset-session 410 boundaries, local handle expiry, held/malformed 403 bodies and narrow forced-colors keyboard inspection. Historical development failures remain retained; broader recovery/security/physical/AT acceptance remains open.",
+      "evidence": "docs/qualification/native-attempts/report.md",
+      "observed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit. Reproduced and fixed four mid-read expiry/scheduled-revocation races with unchanged policy epochs. Common fences now return a finite validity horizon, rechecked by retained spatial delivery; compound browser/source authorizations remain in the next integration scope. Finite grant/redistribution expiry bounds now propagate through recorded/retrieval/packet/comparison/BFF/HTTP/MCP handler reads. Asset concurrency covers all source/view IO, final serialization checks earliest bounds, invalidation aborts unfinished responses and permits remain owned until settlement. Existing CPU browser flows are rechecked; production security and later MCP SDK wire scheduling remain outside this claim. Retained-source UI now fences descriptor, byte, hash and status completion by exact view/session/access lifetimes. Five frozen CPU browser receipts cover actual source denial, all three asset-session 410 boundaries, local handle expiry, held/malformed 403 bodies and narrow forced-colors keyboard inspection. Historical development failures remain retained; broader recovery/security/physical/AT acceptance remains open. Added actual native retry/restart, checkpoint failure/unknown outcome, max 4 KiB content, artifact substitution, lock/root, expiry, canonical admission retry and subprocess ownership regressions. Two current CPU browser walkthroughs pass; full genuine/production/physical/AT criteria remain open.",
       "nextAction": "Finish every matrix disposition and genuine canonical crash/recovery/replay tests."
     },
     {
@@ -492,8 +492,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/closeout/report.md",
-      "observed": "Create-only deterministic private source packaging verifies the exact source manifest, retains notices and rejects traversal, symlinks, modified bytes and changed archive membership. Local qualification binds its source before/after execution.",
+      "evidence": "docs/qualification/native-attempts/report.md",
+      "observed": "Create-only deterministic private source packaging verifies the exact source manifest, retains notices and rejects traversal, symlinks, modified bytes and changed archive membership. Local qualification binds its source before/after execution. Runtime and follow-up source inventory metadata now participates in the source freeze and private archive; a mutation regression invalidates the original revision/bytes. Hosted runner, portable installed binaries and deployment license qualification remain open.",
       "nextAction": "Qualify the approved hosted runner, portable installed binaries, deployment licenses and the remaining release matrix."
     },
     {
@@ -998,9 +998,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "docs/qualification/execution-continuation/report.md",
-      "observed": "Bounded admitted terminal history/detail for the three existing product operation families; original NCP seals, exact product/input/review/purpose scope, worker receipts and current access independently validated. Actual completed/failed/cancelled Ledger/NCP browser checks, signed-zero display, no-admission/restart/cancellation/session/view/revocation tests and frozen-source qualification pass.",
-      "nextAction": "Extend the existing native NCP substrate for authorized asynchronous submission, transport deduplication, live statuses, explicit replay and cancellation races; qualify production roles and remaining native/genuine/hardware/AT criteria. Browser submission remains disabled."
+      "evidence": "docs/qualification/native-attempts/report.md",
+      "observed": "Owner-only native accepted attempts now preserve original recovery/Session identities and bytes, same-attempt deduplication, unknown interrupted claims and separately retryable canonical retention. Fixed code/resource/source scope and current rights are checked; no browser submission or asynchronous queue is enabled.",
+      "nextAction": "Extend the existing native authority for asynchronous acceptance/status/targeted cancellation, backpressure and explicit replay lineage; complete failed-worker diagnostics, production roles and native/genuine/physical/AT acceptance."
     },
     {
       "task": "M18",
@@ -1009,9 +1009,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "docs/qualification/spatial-source/report.md",
-      "observed": "Existing RustGIS/NCP source operations now have owner-only retained Point and single-image Gray8 TIFF preparation. Exact source/request/purpose/access bindings, original sealed bytes, no-execution native inspection, independent subset/pixel validation, maximum transport and cancellation/delivery races pass. Earlier worker ownership evidence is preserved.",
-      "nextAction": "Complete native queued execution/backpressure, point-cloud/decompression/range profiles, production-init/recovery and genuine product acceptance; continue M19 bounded retained asset delivery."
+      "evidence": "docs/qualification/native-attempts/report.md",
+      "observed": "Bounded retained spatial work now has an owner-only Point accepted-attempt profile (4096 original bytes), original native readback and admission-only retry. Busy overlap refuses rather than queues. Existing synchronous Point/TIFF routes and source inspection remain intact.",
+      "nextAction": "Complete native asynchronous backpressure/controller lifecycle, generic raster/point-cloud/decompression/range profiles, production init/recovery and genuine product acceptance."
     },
     {
       "task": "M19",

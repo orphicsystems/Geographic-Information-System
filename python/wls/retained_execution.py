@@ -22,8 +22,40 @@ def inspect_product_occurrence(occurrence):
                                schema='wls.ncp-domain-occurrence.v1')
 
 
-def _inspect_occurrence(occurrence, *, operations, schema):
+def _validate_native_attempt_runtime(runtime, operation):
+    """Closed additive profile; persisted data cannot select providers or code."""
+    from .workers import Limits
+    names = {'provider', 'codeDigest', 'operationId', 'isolation', 'resourcePolicy',
+             'ownerScopeDigest', 'nativeCommit', 'adapterCodeDigest'}
+    if (type(runtime) is not dict or set(runtime) != names
+        or operation != 'wls.geo.inspect-source.v1'
+        or runtime['provider'] != 'wls.native-attempt-point-4k-worker.v1'
+        or runtime['operationId'] != operation
+        or runtime['isolation'] != 'cpu/subprocess/resource-limits'
+        or runtime['nativeCommit'] != '861e29fa8f78e3f953991ca7f5f62790a3088df7'
+        or any(type(runtime[key]) is not str or not re.fullmatch(r'sha256:[0-9a-f]{64}', runtime[key])
+               for key in ('codeDigest', 'ownerScopeDigest', 'adapterCodeDigest'))):
+        raise ValueError('native-attempt-runtime-binding')
+    policy = runtime['resourcePolicy']
+    if (type(policy) is not dict
+        or set(policy) != {'input_bytes', 'output_bytes', 'memory_bytes', 'cpu_seconds', 'wall_seconds'}
+        or any(type(policy[key]) is not int
+               for key in ('input_bytes', 'output_bytes', 'memory_bytes', 'cpu_seconds'))
+        or type(policy['wall_seconds']) not in (int, float)
+        or not math.isfinite(policy['wall_seconds'])):
+        raise ValueError('native-attempt-resource-policy')
+    Limits(**policy)
+
+
+def _inspect_occurrence(occurrence, *, operations, schema, _profile='legacy'):
     """Shared read validation; only fixed, scoped wrappers select the contract."""
+    if _profile not in {'legacy', 'native-attempt-point'}:
+        raise ValueError('occurrence-inspector-profile')
+    if _profile == 'native-attempt-point' and (
+        tuple(operations) != ('wls.geo.inspect-source.v1',)
+        or schema != 'wls.ncp-native-attempt-occurrence.v1'
+    ):
+        raise ValueError('native-attempt-inspector-scope')
     from ciw.instruments import validate_run
     from ciw.core.identities import validate_evidence_identity
     from ciw.operations.runner import validate_execution
@@ -51,7 +83,9 @@ def _inspect_occurrence(occurrence, *, operations, schema):
     if execution['selection_revision'] != 0 or execution['channel'] != 'event' or execution['interval_s'] != [0, 1]:
         raise ValueError('product-selection-binding')
     runtime = execution.get('runtime')
-    if runtime is not None and (
+    if _profile == 'native-attempt-point':
+        _validate_native_attempt_runtime(runtime, execution['operation_id'])
+    elif runtime is not None and (
         not isinstance(runtime,dict) or set(runtime) != {'provider','codeDigest','operationId','isolation'}
         or runtime['provider'] != 'wls.process-worker.v1'
         or runtime['operationId'] != execution['operation_id']
@@ -67,7 +101,12 @@ def _inspect_occurrence(occurrence, *, operations, schema):
         for field in ('evidence_id', 'run_id'):
             if result.get(field) != execution[field]:
                 raise ValueError('product-result-source-binding')
-        if result.get('recording_file') != 'retained://caller-recording':
+        recording_file = 'retained://caller-recording'
+        if _profile == 'native-attempt-point':
+            from ciw.session import _recording_file, _validate_saved_result
+            recording_file = _recording_file(run)
+            _validate_saved_result(result, run, 0, recording_file)
+        if result.get('recording_file') != recording_file:
             raise ValueError('product-result-recording-binding')
         validate_role(execution['operation_id'], result['role'])
         validate_payload(execution['operation_id'], result['data'], run, parameters,
@@ -91,6 +130,8 @@ def _inspect_occurrence(occurrence, *, operations, schema):
             or type(policy['wall_seconds']) not in (int,float)):
             raise ValueError('product-resource-policy')
         Limits(**policy)
+        if _profile == 'native-attempt-point' and digest(policy) != digest(runtime['resourcePolicy']):
+            raise ValueError('native-attempt-runtime-resource-binding')
         request = {'operation':execution['operation_id'],'payload':parameters['payload']}
         if len(json.dumps(request,allow_nan=False,ensure_ascii=False).encode())>policy['input_bytes']:
             raise ValueError('product-worker-input-budget')

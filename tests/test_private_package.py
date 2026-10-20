@@ -29,3 +29,36 @@ def test_package_refuses_symlinks_and_changed_archive_bytes(tmp_path):
     with zipfile.ZipFile(other,'x') as out:
         for n,b in contents.items():out.writestr(n,b)
     with pytest.raises(ValueError,match='integrity'):verify(other)
+
+
+def test_runtime_inventory_bytes_change_frozen_revision_and_travel_in_source_package(tmp_path):
+    import subprocess
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+    from freeze_source_manifest import freeze
+    root = tmp_path / 'checkout'
+    root.mkdir()
+    subprocess.run(['git', 'init', '--quiet', str(root)], check=True)
+    (root / 'apps').mkdir()
+    (root / 'apps/example.py').write_text('fixture = True\n')
+    (root / 'docs/qualification').mkdir(parents=True)
+    names = ['docs/reference-inventory/vendored-runtime.json',
+             'docs/followup/reference-inventory/vendored-runtime.json']
+    for name in names:
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('[{"fixture": "original selection metadata"}]\n')
+    manifest = freeze(root)
+    for name in names:
+        assert name in {entry['path'] for entry in manifest['files']}
+        (root / name).write_text('[{"fixture": "changed runtime selection metadata"}]\n')
+        with pytest.raises(ValueError, match='source-integrity'):
+            source_files(root, manifest)
+        changed = freeze(root)
+        assert changed['revision'] != manifest['revision']
+        manifest = changed
+    archive = tmp_path / 'source.zip'
+    receipt = build(root, manifest, archive)
+    assert receipt['source_revision'] == manifest['revision']
+    with zipfile.ZipFile(archive) as packaged:
+        for name in names:
+            assert packaged.read(name) == (root / name).read_bytes()

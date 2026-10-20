@@ -9,7 +9,9 @@ PREFIXES = ('adapters/', 'apps/', 'contracts/', 'fixtures/', 'python/', 'service
             'source-registry/', 'tests/', 'tools/', '.github/')
 BUILD_INPUTS = {'Cargo.toml', 'Cargo.lock', 'package.json', 'package-lock.json',
                 'requirements.lock', 'requirements.hashed.lock', 'rust-toolchain.toml',
-                'tsconfig.json', '.node-version', '.python-version'}
+                'tsconfig.json', '.node-version', '.python-version',
+                'docs/reference-inventory/vendored-runtime.json',
+                'docs/followup/reference-inventory/vendored-runtime.json'}
 
 
 def freeze(root=ROOT):

@@ -1,0 +1,43 @@
+..........F...F......................................................... [ 74%]
+.........................                                                [100%]
+=================================== FAILURES ===================================
+_______________ test_native_writer_lock_and_replaced_root_refuse _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-41/test_native_writer_lock_and_re0')
+fixed = (<wls.workers.WorkerHost object at 0x7f592abb7860>, (CodePin(name='ncp/src/ciw/__init__.py', path=PosixPath('/workspac...rc/ciw/adapters/registry.py'), sha256='sha256:00a40f54a76653d9b8955666d2e9db33d63cf01e1485d97eb3fa56b32d2617a7'), ...))
+
+    def test_native_writer_lock_and_replaced_root_refuse(tmp_path, fixed):
+        from ciw.agent_recovery import RecoveryStore
+        root = tmp_path / 'lock'
+        with owner(root, fixed) as running:
+>           with RecoveryStore(root, resume=True):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: 'RecoveryStore' object does not support the context manager protocol
+
+tests/test_native_attempts.py:235: TypeError
+_ test_rehashed_native_workspace_selection_substitution_is_independently_refused _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-41/test_rehashed_native_workspace0')
+fixed = (<wls.workers.WorkerHost object at 0x7f591baf7c20>, (CodePin(name='ncp/src/ciw/__init__.py', path=PosixPath('/workspac...rc/ciw/adapters/registry.py'), sha256='sha256:00a40f54a76653d9b8955666d2e9db33d63cf01e1485d97eb3fa56b32d2617a7'), ...))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f592abb4620>
+
+    def test_rehashed_native_workspace_selection_substitution_is_independently_refused(
+            tmp_path, fixed, monkeypatch):
+        from ciw.agent_recovery import RecoveryStore
+        root = tmp_path / 'resealed-workspace'
+        with owner(root, fixed) as running:
+            first = running.execute('one')
+        old_key = first['artifacts']['workspace']['binding']['artifact_id']
+        workspace = native_loads(raw_file(first['artifacts']['workspace']).decode())
+        workspace['selection']['interval_s'] = [0, 0.5]
+        changed_raw = (json.dumps(workspace, indent=2) + '\n').encode()
+        new_key = 'a-' + hashlib.sha256(changed_raw).hexdigest()
+>       with RecoveryStore(root, resume=True) as store:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'RecoveryStore' object does not support the context manager protocol
+
+tests/test_native_attempts.py:310: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_native_attempts.py::test_native_writer_lock_and_replaced_root_refuse
+FAILED tests/test_native_attempts.py::test_rehashed_native_workspace_selection_substitution_is_independently_refused
+2 failed, 95 passed in 14.63s

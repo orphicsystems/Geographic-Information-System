@@ -1,0 +1,933 @@
+[
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/LICENSE",
+    "destination": "adapters/vendor/ncp/LICENSE",
+    "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/__init__.py",
+    "destination": "adapters/vendor/ncp/src/ciw/__init__.py",
+    "sha256": "15173e8fbf8d1900cbd0ad936632f394a8bea0c8c1d364aa6f760983895aad39",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/instruments.py",
+    "destination": "adapters/vendor/ncp/src/ciw/instruments.py",
+    "sha256": "7ad54cf9e253034764e9285e0f1bab647442a058ca4fc9a81c6c20428ef6dd68",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/numerical_contracts.py",
+    "destination": "adapters/vendor/ncp/src/ciw/numerical_contracts.py",
+    "sha256": "641148081ae2a9a497352615dfadb707f08c8e11a7f1fb5e3a52b23d32778ba0",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/adapters/__init__.py",
+    "destination": "adapters/vendor/ncp/src/ciw/adapters/__init__.py",
+    "sha256": "6a3a54f5d80278f9209d48e8ab42c64479477c1ff87dcc09aa9c7ad3223dab80",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/adapters/protocol.py",
+    "destination": "adapters/vendor/ncp/src/ciw/adapters/protocol.py",
+    "sha256": "b42237492057b2e19b8ded693c24cd780ff0620184e863ad5453397b13d7a303",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/adapters/registry.py",
+    "destination": "adapters/vendor/ncp/src/ciw/adapters/registry.py",
+    "sha256": "00a40f54a76653d9b8955666d2e9db33d63cf01e1485d97eb3fa56b32d2617a7",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/adapters/oscillator.py",
+    "destination": "adapters/vendor/ncp/src/ciw/adapters/oscillator.py",
+    "sha256": "cfecc515dcc113b9981296e95153fd9b072ec4d6ee190354cb27956ed0317da1",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/core/__init__.py",
+    "destination": "adapters/vendor/ncp/src/ciw/core/__init__.py",
+    "sha256": "0afdbf9fb7e52dbcc16988d90e2ce188bd9d398ffd2d3f578ad3b018e2730090",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/core/records.py",
+    "destination": "adapters/vendor/ncp/src/ciw/core/records.py",
+    "sha256": "07147c30fca044ec8b488a8d63bbcb8c561cd763c976810dfd7ab3a68369e7e9",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/core/identities.py",
+    "destination": "adapters/vendor/ncp/src/ciw/core/identities.py",
+    "sha256": "c746d6ecf24723ea9b3481895bb12094e98fff6bd821acd229eb0f5f13e9ead9",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/core/covariance.py",
+    "destination": "adapters/vendor/ncp/src/ciw/core/covariance.py",
+    "sha256": "12151b40d863ccce85d60d2a94169587094d2468cd032cdc405d3d19985e9730",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/operations/__init__.py",
+    "destination": "adapters/vendor/ncp/src/ciw/operations/__init__.py",
+    "sha256": "f0620989f4d979f683d4dace91fa62811a65d71c2ffcd823b5a766f0dcba2be2",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/operations/registry.py",
+    "destination": "adapters/vendor/ncp/src/ciw/operations/registry.py",
+    "sha256": "08d5d130d893ff9abb1acff5b02ee458f6e2f14e0cb088c720a8619f4c569c3a",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/operations/runner.py",
+    "destination": "adapters/vendor/ncp/src/ciw/operations/runner.py",
+    "sha256": "a8bf4367a21491484f9aa969933032101cdc8622b4fc2573b5b6d07dfda1f530",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/operations/schemas.py",
+    "destination": "adapters/vendor/ncp/src/ciw/operations/schemas.py",
+    "sha256": "b861547e3d68104bf72d857eacde7fb99983c1e811f765ea3c3a26ad18ea19ae",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/adapters/covariance_records.py",
+    "destination": "adapters/vendor/ncp/src/ciw/adapters/covariance_records.py",
+    "sha256": "da96b95ee65d10b9af101f626fc12c1423b373202342f1c36400204ebc72fb06",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/adapters/subprocess.py",
+    "destination": "adapters/vendor/ncp/src/ciw/adapters/subprocess.py",
+    "sha256": "06e5d30990324e4e059e2191f2f3a0e6ba8d8ce847b196b0e05927811b4ef257",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/agent_api.py",
+    "destination": "adapters/vendor/ncp/src/ciw/agent_api.py",
+    "sha256": "0c5a0bef295254ebdbcae18a07de1e556cdd2640c8d57752a2e8a9566fd5e85c",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/agent_recovery.py",
+    "destination": "adapters/vendor/ncp/src/ciw/agent_recovery.py",
+    "sha256": "740a7e94dddb6caf50ddea93164333bd603c0dbbd38355ac211cff4157b329e1",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/agent_tools.py",
+    "destination": "adapters/vendor/ncp/src/ciw/agent_tools.py",
+    "sha256": "8040bd0084745f8c4369a945d9bc4904008ecbb88378aeeeda3266ada6e7c6e1",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/atmosphere_comparison_contract.py",
+    "destination": "adapters/vendor/ncp/src/ciw/atmosphere_comparison_contract.py",
+    "sha256": "402ce2e1b54c5d48ee894e494655dabe7ce1341b9f9bba1d8e61568af634d744",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/atmosphere_comparison_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/atmosphere_comparison_workflow.py",
+    "sha256": "f8d98e1063eaf854ee89023e3ea52a9e7992c599cf27e6c22ae2339c7b2c37e2",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/atmosphere_contract.py",
+    "destination": "adapters/vendor/ncp/src/ciw/atmosphere_contract.py",
+    "sha256": "8d5e39e1316d85b37f5c693b935734aba8b173de6b445957f77a1a9616624a05",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/atmosphere_moist_contract.py",
+    "destination": "adapters/vendor/ncp/src/ciw/atmosphere_moist_contract.py",
+    "sha256": "e0f2aa25473f6fac060e8e5d84a1b02f8cb98c7395f374e26ddd7630a19520f6",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/atmosphere_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/atmosphere_workflow.py",
+    "sha256": "3158e72fa9a348c994820d18639898e29361e18e983c774700cd648f5a370e16",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/calibration_status.py",
+    "destination": "adapters/vendor/ncp/src/ciw/calibration_status.py",
+    "sha256": "9837dbc44e37ac339a81d5aa14e2dbf0cf4dcf0b62e8660e5b7a2d705f31cd8b",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/candidate_evidence.py",
+    "destination": "adapters/vendor/ncp/src/ciw/candidate_evidence.py",
+    "sha256": "584490f09f99c829553566c72669eb3260cace177fcdbbb57f2e35fef5c76725",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/check_suite.py",
+    "destination": "adapters/vendor/ncp/src/ciw/check_suite.py",
+    "sha256": "c86c8a323c33dff0aab5d09d7d00d71d4aedfe858fc846df9ee251c402c1d101",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/control_checks.py",
+    "destination": "adapters/vendor/ncp/src/ciw/control_checks.py",
+    "sha256": "137940cbedf8f0f6aa87734d372cb1d67ff2876cf1ae303abd4a437ef2007ff4",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/control_contracts.py",
+    "destination": "adapters/vendor/ncp/src/ciw/control_contracts.py",
+    "sha256": "abbf4350e784efbc580318739a57e8e1a0a5e8f1d5dd8edb2b7b6a7385528a00",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/control_plane.py",
+    "destination": "adapters/vendor/ncp/src/ciw/control_plane.py",
+    "sha256": "694d245b8f3297091d89addce2d6a2e25f004509fa0395f5caebc73997ba3541",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/correction_journal.py",
+    "destination": "adapters/vendor/ncp/src/ciw/correction_journal.py",
+    "sha256": "1840bafb4f7e4c3afc19f420ac84d7fa4145c06b1e6a434ad9ed22799dc1ff6a",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/covariance_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/covariance_workflow.py",
+    "sha256": "82cbb41f7293e936d8d6d98147821a2258aaaa584e65d98add32bb19a1805a23",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/data_compute_bridge.py",
+    "destination": "adapters/vendor/ncp/src/ciw/data_compute_bridge.py",
+    "sha256": "e9fcdcc8c1476b23665686342f00b707b3c832ca56deb49c7ca2f7b0824cf173",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/data_manufacturing_bridge.py",
+    "destination": "adapters/vendor/ncp/src/ciw/data_manufacturing_bridge.py",
+    "sha256": "f6065d39ae282643104f3b521d8e6b81981ca22c22553c3116e8164a218b1cea",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/data_rank_bridge.py",
+    "destination": "adapters/vendor/ncp/src/ciw/data_rank_bridge.py",
+    "sha256": "885fdf9be44a3942a337e20c897f740f2ec13de542b345ba18a9df4090533852",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/data_runtime.py",
+    "destination": "adapters/vendor/ncp/src/ciw/data_runtime.py",
+    "sha256": "43784edfaac4d375bf93aeaa5537f89a4983c72649132064242e0b62028115b0",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/data_sources.py",
+    "destination": "adapters/vendor/ncp/src/ciw/data_sources.py",
+    "sha256": "0919898dc09abfdc4ee31a74bb6d3f11f043ceeed5f58a17e5c2a93407150a60",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/data_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/data_workflow.py",
+    "sha256": "fec3668f2726c042917e7bc8448d5efd8eebf219615b4815a750b71da83a10d3",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/dependency_graph.py",
+    "destination": "adapters/vendor/ncp/src/ciw/dependency_graph.py",
+    "sha256": "16911bf82418d68145d41f494c1060013029be6ffdac233debf95a1df9109df5",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/exchange.py",
+    "destination": "adapters/vendor/ncp/src/ciw/exchange.py",
+    "sha256": "34dbce3bd326ea8450d9cc1b2b659c1068da2c395f33a56670b24df47c3bff88",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/filesystem_paths.py",
+    "destination": "adapters/vendor/ncp/src/ciw/filesystem_paths.py",
+    "sha256": "bfbb25ae6c503febd7684664318fead0bd874e77366b0ca7068de749c058ea73",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/fluid_contract.py",
+    "destination": "adapters/vendor/ncp/src/ciw/fluid_contract.py",
+    "sha256": "f671226368865724908236ddf1e59f564597abd080e3c039659210894f5ad49b",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/fluid_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/fluid_workflow.py",
+    "sha256": "4e1f1f36619f86db8b25e659924d064d6b215fb27abf79c6585ab1a52f746261",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/gltf_reference.py",
+    "destination": "adapters/vendor/ncp/src/ciw/gltf_reference.py",
+    "sha256": "6a0faf382e0700f28956696725dc4c7336e08a83a0eb4b311ae772ae5a4ceb0d",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/gltf_reference_runtime.py",
+    "destination": "adapters/vendor/ncp/src/ciw/gltf_reference_runtime.py",
+    "sha256": "7bca40465968269ce34926cb4727f4cf01a2599df84a0da96c4aea32ba62dc14",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/hoomd_contract.py",
+    "destination": "adapters/vendor/ncp/src/ciw/hoomd_contract.py",
+    "sha256": "53490293b06809896add7d5f2b47d34d78306e1058dfcd2d2a20ecd7ddcdc100",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/hoomd_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/hoomd_workflow.py",
+    "sha256": "496d35bb7504e920acd484edd87b3968a8bdb611d0f34dd22854b3f46d26fd29",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/impact_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/impact_workflow.py",
+    "sha256": "3f5f1a56ea0f6cc99592d3a102bd783f288e1462420c053920903e68ad014683",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/investigation.py",
+    "destination": "adapters/vendor/ncp/src/ciw/investigation.py",
+    "sha256": "03978de81b677d57e65ec2321400ef18eb40b8e81c1d6846071685a4286ffa2a",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/irrigation_contract.py",
+    "destination": "adapters/vendor/ncp/src/ciw/irrigation_contract.py",
+    "sha256": "dc9bded8063da7dd0fdbb4a6f7a70377347bb6148765be77a76aa0f3cffe22f4",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/irrigation_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/irrigation_workflow.py",
+    "sha256": "b0a673b6f8471dc987ca69bbea771d5994f113f6fcc6201ba7582e21378abb8f",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/leakage_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/leakage_workflow.py",
+    "sha256": "13010dd7eb130bd012271efe1fc6dddbc90ea30882d0eb9535a955c8a64d6a8f",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/legibility.py",
+    "destination": "adapters/vendor/ncp/src/ciw/legibility.py",
+    "sha256": "a035b058df589dd992fa58a5e66332d827932be319060f35a0fc1300eb025987",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/legibility_runtime.py",
+    "destination": "adapters/vendor/ncp/src/ciw/legibility_runtime.py",
+    "sha256": "75fe2e62bc38aa4509bc945e52d3322c0135bf173f888bb97b407cd63e228a22",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/legibility_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/legibility_workflow.py",
+    "sha256": "3abd9f9037a54bb98236db814df33ce5d6b78d7f7f8c361a2af88e22e34b7063",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/manufacturing_contracts.py",
+    "destination": "adapters/vendor/ncp/src/ciw/manufacturing_contracts.py",
+    "sha256": "4cd383447fd4794d2e1548b28ee25c6900bd475d001809c5307483236fe9ffa8",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/numerical_runtime.py",
+    "destination": "adapters/vendor/ncp/src/ciw/numerical_runtime.py",
+    "sha256": "d9e4bb46e431fdc5e9922085e22d3fd2ac3eea180a03506eed9f352927028aa7",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/numerical_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/numerical_workflow.py",
+    "sha256": "40fc4d4056ce4068dc98090266696767f19c3d88c07dfd5cf48c0fc0014aab64",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/polymer_contract.py",
+    "destination": "adapters/vendor/ncp/src/ciw/polymer_contract.py",
+    "sha256": "f589a1a75d62655e24757a1d4d1092e7eaead5728d818aeaf343732b8a8e10cc",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/polymer_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/polymer_workflow.py",
+    "sha256": "c91788637e956a30ea1b2e0689e837c1aec9095004fb3644d40225398bf16f84",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/procedural_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/procedural_workflow.py",
+    "sha256": "d656aa70c35fab1b6b5d3b37eb0727e87fa975be0ace0a9c9253b87fb7fc0ffb",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/product_study.py",
+    "destination": "adapters/vendor/ncp/src/ciw/product_study.py",
+    "sha256": "20d0ef268e312cc08dcfe0e8063603c37b593403ffa8361cf4c4301ad25c610d",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/product_study_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/product_study_workflow.py",
+    "sha256": "bd6cfd0c138b31401e8abdb615eb05f80a2ef9ece4d97a59a20104d784c21e8b",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/session.py",
+    "destination": "adapters/vendor/ncp/src/ciw/session.py",
+    "sha256": "7b464449e182b454178cd661a37c128b5411746c829805d70cdbe01ff4577cde",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/system_runtime.py",
+    "destination": "adapters/vendor/ncp/src/ciw/system_runtime.py",
+    "sha256": "81c6f4de0543ec64979c80bd64d0e1d0471536698627dbbae9825b10f5b60009",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/system_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/system_workflow.py",
+    "sha256": "cf0dfb6313074fe04d03b7777ba44a2cf24df7f9796a503afb49e0b7b21b8cb2",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/telemetry.py",
+    "destination": "adapters/vendor/ncp/src/ciw/telemetry.py",
+    "sha256": "95e102fb6f14bdcbc3a339ba74f0cab537ccabbb83f5f98d4bc76e3127d2b60e",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/temperature_contract.py",
+    "destination": "adapters/vendor/ncp/src/ciw/temperature_contract.py",
+    "sha256": "d695b057ebfc3597da5257658005a8510bbe265ecc7b040c4bf306a2eec040ce",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/temperature_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/temperature_workflow.py",
+    "sha256": "c7978c4edbdfb2b0ddac2d8de8e57dff0d72f7b06b52e6b0c077332df6d65c14",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/weather_contract.py",
+    "destination": "adapters/vendor/ncp/src/ciw/weather_contract.py",
+    "sha256": "b4ebf170a2f22852cf24c680dcaff9d9961197a9e4a1c8079aa719fc631d807e",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/weather_workflow.py",
+    "destination": "adapters/vendor/ncp/src/ciw/weather_workflow.py",
+    "sha256": "dce2fda2fd6221c700d4557de1a2b6914bbd6c35d4bf750063e2ecc8fc615b49",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ncp",
+    "source": "Notations-Control-Protocol-pinned/src/ciw/workbench.py",
+    "destination": "adapters/vendor/ncp/src/ciw/workbench.py",
+    "sha256": "393d3e931e917cb54fd49ac0d8bc3f60f1bf826fa1b8719bf4644463f9529004",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/LICENSE",
+    "destination": "adapters/vendor/data-intake/LICENSE",
+    "sha256": "44ee6937c3736ac3e355bf1d980d171d74ba49d3cda10bb1b7c1d5d2d7e6c885",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/__init__.py",
+    "destination": "adapters/vendor/data-intake/daf/__init__.py",
+    "sha256": "d55124850c6d5fff548c7cbfa819c971c5e83322a82a65d1144fa65b970962c1",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/_vendor.py",
+    "destination": "adapters/vendor/data-intake/daf/_vendor.py",
+    "sha256": "130173e6d79b44b4aaab8bb3333d7355415da9ce597f79e12bb1e29a8e0e3e20",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/orchestration/__init__.py",
+    "destination": "adapters/vendor/data-intake/daf/orchestration/__init__.py",
+    "sha256": "5690456112fe55ecfd8362cb8bd7d00812fe54c9183b120792d9a7554e17dda1",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/orchestration/adapter_registry.py",
+    "destination": "adapters/vendor/data-intake/daf/orchestration/adapter_registry.py",
+    "sha256": "0ae4e98f4e40cfd253b06d16933d16ada9a5906adfaf723acbfb88b6ebb62f00",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/orchestration/source_registry.py",
+    "destination": "adapters/vendor/data-intake/daf/orchestration/source_registry.py",
+    "sha256": "8bdc7d8a76ca81b3ba2a8de506d80f71a14c7fbcccb803bd13668b55f7ee6d5f",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/orchestration/orchestrator.py",
+    "destination": "adapters/vendor/data-intake/daf/orchestration/orchestrator.py",
+    "sha256": "e88d74234f021162702e4519bff3ad6a38fcfac0607f937d9735a0c5fa8057dc",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/orchestration/request.py",
+    "destination": "adapters/vendor/data-intake/daf/orchestration/request.py",
+    "sha256": "0282bc8d42126dbb6daf40d05f32c9dd9ed03a56c8bc4471c7ba58c1672e55b9",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/orchestration/result.py",
+    "destination": "adapters/vendor/data-intake/daf/orchestration/result.py",
+    "sha256": "0081af4d7e8ba4eb03f1104b6873b686232bd2caa9fb320851547892c6cd3b13",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/catalog/__init__.py",
+    "destination": "adapters/vendor/data-intake/daf/catalog/__init__.py",
+    "sha256": "26a251d418e2634731ae480690a4d75c8b743cbdd681eb5461ef68c4f64c3f93",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/catalog/checkpoint.py",
+    "destination": "adapters/vendor/data-intake/daf/catalog/checkpoint.py",
+    "sha256": "005bb8ac843695ee61a2bdc8d3c46eb677230bc3ffeb7a5ed82f97560e517867",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/catalog/plan.py",
+    "destination": "adapters/vendor/data-intake/daf/catalog/plan.py",
+    "sha256": "f096706ec1c53fe0252e5eb819cbae85f9318e13b60bdd9bff90cd11a7286e43",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/scheduling/__init__.py",
+    "destination": "adapters/vendor/data-intake/daf/scheduling/__init__.py",
+    "sha256": "78345f4a1fc913ed5471ed74df22c9d0b474bfed0361a3d9cd088a6f065368e0",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/scheduling/runner.py",
+    "destination": "adapters/vendor/data-intake/daf/scheduling/runner.py",
+    "sha256": "e6912a7ff4b5b4f695d7395db2691c7aef3f8077a02169d86ca353f399c5c277",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/storage/artifact_store.py",
+    "destination": "adapters/vendor/data-intake/daf/storage/artifact_store.py",
+    "sha256": "6d8f6ab5bb44de285c05517a09056295eb8b789c39e6b411afe253419e5b19b7",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/storage/identity.py",
+    "destination": "adapters/vendor/data-intake/daf/storage/identity.py",
+    "sha256": "cfd9d17b6d799d0ce419014c9b7eb1ffaa41825cd0f3c387741dec62de0fcb01",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/storage/metadata_index.py",
+    "destination": "adapters/vendor/data-intake/daf/storage/metadata_index.py",
+    "sha256": "8fbbfe72c98cbd374cca9c9d85dbcb1f0eae74abab991f5270d15329365de57e",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/storage/blob_store.py",
+    "destination": "adapters/vendor/data-intake/daf/storage/blob_store.py",
+    "sha256": "fc58a4274dc093c9c7b20be0652802c14ed634232998d15989cafa4fd4f60f0c",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/storage/evidence_store.py",
+    "destination": "adapters/vendor/data-intake/daf/storage/evidence_store.py",
+    "sha256": "543df9a546ed9267c53d5ca81aa11d5945a13bb6a1d08beeed89b62e3f5c0e79",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/storage/frozen_mapping.py",
+    "destination": "adapters/vendor/data-intake/daf/storage/frozen_mapping.py",
+    "sha256": "b10ea4a7815ee1353c7a4fefdc3328b43e464645023428ff005d7fb7618c8857",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/storage/filesystem_store.py",
+    "destination": "adapters/vendor/data-intake/daf/storage/filesystem_store.py",
+    "sha256": "57d7c6abdcc2080233bbacc795a5ab36a51812404ea9c2cabd1bb9752d892944",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/storage/durable_pool.py",
+    "destination": "adapters/vendor/data-intake/daf/storage/durable_pool.py",
+    "sha256": "6b5c33fd0958a0e23a019c31378ecba71e3d550bd39cbdb3ce8822a184e26b3a",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/storage/__init__.py",
+    "destination": "adapters/vendor/data-intake/daf/storage/__init__.py",
+    "sha256": "c4327eea5b185c5249efbc46fbf6eac22fc9744889fac2349b9674be68090e86",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/daf/storage/serialization.py",
+    "destination": "adapters/vendor/data-intake/daf/storage/serialization.py",
+    "sha256": "0f839df0162fc7309d9f9203b77c40c4b882792ea924d42dd2bab79ec3ededf4",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/fixtures.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/scout/fixtures.py",
+    "sha256": "e047ec020027b4b1f77ae214a3a96d3761217cd095558a5419235eb8c7390544",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/interface.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/scout/interface.py",
+    "sha256": "10cb4205c6fc3bfcddc65014e75e7b0b16530cd055c2e746cc5d12447ed77067",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/pipeline.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/scout/pipeline.py",
+    "sha256": "25111ac5a3bfe5b8d7a9a9ed4a806554d8fafb61314f29a94d5050f1151f3b91",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/extraction.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/scout/extraction.py",
+    "sha256": "948a770f5e3abc064b2131e73d34beea8106b5826811c9420e541c202527c6fb",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/adapters.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/scout/adapters.py",
+    "sha256": "91567191dab5ddea955c4ee6c8e54ac0269d147ef9e4163ea416f09287e3de49",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/scout/__init__.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/scout/__init__.py",
+    "sha256": "522326d2a4c8295531183d1abe313e197df8c7b61552305249f0aee1590b8fb4",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/trust_graph.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/evidence/trust_graph.py",
+    "sha256": "dc48cfe5c8652d2b2dfd0496d6066d7c7cd8e234aa9fdd7d2afb093b4caba092",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/metrics.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/evidence/metrics.py",
+    "sha256": "393f3ecbff5ea3d646696e2f13f5d25ad877e7229214fa9ab34968e02435bba4",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/identity.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/evidence/identity.py",
+    "sha256": "aaefc964c75f65cf910c00b22dd1fe228bbf9bbdc61cbddeb67528a231e16d35",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/admission.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/evidence/admission.py",
+    "sha256": "5b125c55c7100e0c515bbdb59bb080da9d901403d25022c5ab2358eee4300b30",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/pool.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/evidence/pool.py",
+    "sha256": "3341c85160427636dc377a33b1a820c57369fe8ff211dd3508e526b47a6dd57a",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/quarantine.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/evidence/quarantine.py",
+    "sha256": "3acea1f652741240733fcb84abb91247cfc085203425a5fcbe67037952736343",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/provenance.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/evidence/provenance.py",
+    "sha256": "516cc88dfe3a10b5ec5e9465a0ffcdb389acddd483d6e843b2c02a2f6f16f773",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/types.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/evidence/types.py",
+    "sha256": "4c60db02e94db319dc170e07a8b2025256e4f29c4437b403ff8e5117134b94ee",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/__init__.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/evidence/__init__.py",
+    "sha256": "50a17b0a60f939b43842e1d3ccdfc884ded0b904768c4bca6586475607a2798f",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/fep_interface.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/evidence/fep_interface.py",
+    "sha256": "db2c2878982bc8752891f8770f827d963ca630f3b1c97f63dc8fefb6655f735a",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "data-intake",
+    "source": "Notations-Data-Intake-pinned/vendor/scout-retrieval-agent/evidence/classes.py",
+    "destination": "adapters/vendor/data-intake/vendor/scout-retrieval-agent/evidence/classes.py",
+    "sha256": "31abc1c189d8f0b7f2060d0ec9d80bf559c4c09defc4708ae47a9f939fb5de02",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "bench",
+    "source": "Notations-Estimator-Bench-main/LICENSE",
+    "destination": "adapters/vendor/bench/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "bench",
+    "source": "Notations-Estimator-Bench-main/state_estimation_testbed/replay.py",
+    "destination": "adapters/vendor/bench/state_estimation_testbed/replay.py",
+    "sha256": "584a8b69e16f849ea4e6ab0c839bd844853d787a282108247ab9c3d3301d5c26",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "bench",
+    "source": "Notations-Estimator-Bench-main/state_estimation_testbed/contracts.py",
+    "destination": "adapters/vendor/bench/state_estimation_testbed/contracts.py",
+    "sha256": "2385537daa6147ef2475d17bd75c026fe187077b90841515a9e9378e0246ae54",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "bench",
+    "source": "Notations-Estimator-Bench-main/state_estimation_testbed/evaluation.py",
+    "destination": "adapters/vendor/bench/state_estimation_testbed/evaluation.py",
+    "sha256": "97cd8c796c2fce99e2b36410f5439e63857a663a32c09617a34190840ca9a767",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "bench",
+    "source": "Notations-Estimator-Bench-main/state_estimation_testbed/__init__.py",
+    "destination": "adapters/vendor/bench/state_estimation_testbed/__init__.py",
+    "sha256": "de919bc90a20510f22ea881144ece966c4f963a9874a181e0a9dcfb3d0e3924e",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "bench",
+    "source": "Notations-Estimator-Bench-main/tests/test_contracts.py",
+    "destination": "adapters/vendor/bench/tests/test_contracts.py",
+    "sha256": "a25200d05884ac5fd27a2fce3b0f3862c4df6981f8296e429871a83745a3dbda",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "recompiler",
+    "source": "Notations-State-Recompiler-main/LICENSE",
+    "destination": "adapters/vendor/recompiler/LICENSE",
+    "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "recompiler",
+    "source": "Notations-State-Recompiler-main/src/cbsr/__init__.py",
+    "destination": "adapters/vendor/recompiler/src/cbsr/__init__.py",
+    "sha256": "5c2ef2a43aa28abf88a9ba6a28e9e440fec25500168e4b19cfb3baa5f510f66d",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "recompiler",
+    "source": "Notations-State-Recompiler-main/src/cbsr/affine.py",
+    "destination": "adapters/vendor/recompiler/src/cbsr/affine.py",
+    "sha256": "f7e0340f8df2340e576813c817e12136c102fa2d81eff85b98b8810e0e8c89dd",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "recompiler",
+    "source": "Notations-State-Recompiler-main/examples/affine_exact.json",
+    "destination": "adapters/vendor/recompiler/examples/affine_exact.json",
+    "sha256": "0e6aded4e77631b9216ed7c0913b1aeb3d4b3244cd954955b7699a1916131492",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ledger",
+    "source": "Notations-State-Ledger-claude-payload-os-frontend-cm3d22/src/db/admitRecords.ts",
+    "destination": "adapters/vendor/ledger/src/db/admitRecords.ts",
+    "sha256": "2ee6defb584fd8b4345e26ad1a18068b47c208b2a3948bfdaf87530a5887a805",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ledger",
+    "source": "Notations-State-Ledger-claude-payload-os-frontend-cm3d22/src/db/schema.ts",
+    "destination": "adapters/vendor/ledger/src/db/schema.ts",
+    "sha256": "02e3c4425519d8f0fb030f5d66ccf1dd9678d71c18ec86dbc761298ca2c255f4",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ledger",
+    "source": "Notations-State-Ledger-claude-payload-os-frontend-cm3d22/src/db/recordStorage.ts",
+    "destination": "adapters/vendor/ledger/src/db/recordStorage.ts",
+    "sha256": "cf7ae3a197cd37d367c35004e02533391a42b8369a83d5ef66530801797d701a",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ledger",
+    "source": "Notations-State-Ledger-claude-payload-os-frontend-cm3d22/src/data-os/local-files.ts",
+    "destination": "adapters/vendor/ledger/src/data-os/local-files.ts",
+    "sha256": "9839ec4aef4e8f30e80d679984d8d7780d440552eb513f43d2ab4c91b8a50eca",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ledger",
+    "source": "Notations-State-Ledger-claude-payload-os-frontend-cm3d22/src/domain/admission.ts",
+    "destination": "adapters/vendor/ledger/src/domain/admission.ts",
+    "sha256": "ac2450f62eff43f1dbacf9bd4e7cbd817a349cc6507ac83b91dc03256c97d080",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "ledger",
+    "source": "Notations-State-Ledger-claude-payload-os-frontend-cm3d22/src/fixtures/digest.ts",
+    "destination": "adapters/vendor/ledger/src/fixtures/digest.ts",
+    "sha256": "f02e4bfb47d2b32f7e58399ebd4d9147124b7fb07e022a6c88e528698d104423",
+    "adaptation": "unmodified source bytes; selected runtime subset"
+  },
+  {
+    "component": "framemapper",
+    "source": "Notations-FrameMapper-RunTime-claude-osiris-physical-economy-7o9g2w/src/lib/economy/types.ts",
+    "destination": "adapters/framemapper/upstream/types.ts",
+    "sha256": "701736f5c4f5cfb3cc3ab1a6aa6bb5846670c46e37b15350cab5ee77add69f7d",
+    "adaptation": "unmodified source bytes; selected pure schema/referential/magnitude rules only"
+  },
+  {
+    "component": "framemapper",
+    "source": "Notations-FrameMapper-RunTime-claude-osiris-physical-economy-7o9g2w/src/lib/economy/industrialObservationQuality.cases.ts",
+    "destination": "adapters/framemapper/upstream/industrialObservationQuality.cases.ts",
+    "sha256": "1e22c46c854c18658bfbdd6ece5bcb400a9517228b6618e9a8ced3cf70e71abb",
+    "adaptation": "unmodified upstream hermetic positive/refusal cases; test bundle only, excluded from worker imports"
+  }
+]

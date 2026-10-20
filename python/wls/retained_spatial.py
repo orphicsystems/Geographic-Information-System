@@ -27,6 +27,11 @@ def _fields(value, names):
 def inspect_spatial_source_occurrence(occurrence):
     inspected = _inspect_occurrence(
         occurrence, operations=SOURCE_OPERATIONS, schema='wls.ncp-retained-occurrence.v1')
+    return _inspect_spatial_source_bindings(inspected)
+
+
+def _inspect_spatial_source_bindings(inspected):
+    """Shared semantic checks after a fixed native envelope profile is inspected."""
     execution = inspected['execution']
     payload = execution['parameters']['payload']
     refs = inspected['recording']['metadata']['provenance']['artifactRefs']

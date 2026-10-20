@@ -1,0 +1,22 @@
+{
+  "schema": "wls.post-reconstruction-runtime-binding.v1",
+  "sourceRevision": "sha256:ca4d4502cf416bc043e06786bac27ef70687595a7b10f4019241024d4437dd8b",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_pdf_attachments.py",
+    "tests/test_spatial_ncp.py",
+    "tests/test_framemapper_ncp.py"
+  ],
+  "exitCode": 0,
+  "log": {
+    "path": "docs/qualification/native-attempts/post-reconstruction-runtime.log",
+    "sha256": "fd5641e901b68234c583f79dd57d6292aa8ef653a791889c7baa16f22bfd207e"
+  },
+  "pins": {
+    "path": "docs/qualification/native-attempts/runtime-pins.log",
+    "sha256": "8209781f08e9964e0e4241e4bd66ae9045e95b2c9877e9dcf5ca535e7fa21a13"
+  }
+}

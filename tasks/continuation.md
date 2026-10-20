@@ -483,3 +483,25 @@ source/domain/UI/model/index/production/recovery/release engineering.
 M19/T25/T42 remain partial.
 83 release gates remain open and release remains NO-GO. Missing owner inputs
 block only their own criteria; keep progressing on independent engineering.
+
+
+## Native accepted-attempt continuation
+
+Read docs/qualification/native-attempts/report.md, verification.json and docs/native-accepted-attempts.md.
+Frozen source `sha256:ca4d4502cf416bc043e06786bac27ef70687595a7b10f4019241024d4437dd8b` has 685 files; nine stages pass with 720 Python / 531
+Node / 70 Rust, 212 upstream pins, same-host source-only offline reconstruction,
+17 post-rebind checks, three actual maximum 4096-byte native profiles and two
+frozen CPU browsers. Original recovery/Session artifacts and native clocks/IDs
+remain unchanged; unknown claims never automatically rerun. Retention reopens
+original bytes and retries the same explicit Ledger intent without execution.
+Owner-only synchronous profile: one operation, eight attempts, no browser submit.
+The fixed 85-file code profile refuses changed sources; never auto-regenerate it
+to bypass a mismatch or reset an existing native output root to initialize.
+
+Continue all 104 tasks/32 D1 sections. Native asynchronous acceptance/status/
+targeted cancellation/backpressure and explicit replay lineage remain open; use
+existing native authorities, never an alternate durable job journal. Continue
+independent role-qualified temporal views, native graph/chart/comparison linkage,
+genuine source/model/dossier and index/production/recovery/release engineering.
+Whole-task statuses remain partial and release NO-GO with 83 open gates. Missing
+owner inputs gate only their own criteria. Preserve all earlier source bindings.

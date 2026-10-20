@@ -1,0 +1,35 @@
+✔ actual native completion and partial canonical retention retry preserve original artifacts without execution (6477.581168ms)
+✔ owner initialization and retry retain separate native actions and immutable candidates (153.068255ms)
+✔ post-native rights refusal withholds readback and blocks another dispatch (14.653152ms)
+✔ busy refuses overlap and close requests owned cancellation without replacement work (14.320393ms)
+✔ invalid native output retires owner and never retries automatically (11.57822ms)
+✔ missing trusted callback permit refuses before a native process (1.279201ms)
+✔ 4097 source bytes refuse before a native process (3.654945ms)
+✔ abort before readiness waits for the installed handler and preserves actual native reply (5.712533ms)
+✔ actual exit wins a late abort; success still waits for pipe close (2.466628ms)
+✔ hard deadline termination keeps ownership until actual child settlement (2.185699ms)
+▶ output and diagnostic limits kill only the owned live group and withhold bytes
+  ✔ stdout (1.409463ms)
+  ✔ stderr (1.056534ms)
+✔ output and diagnostic limits kill only the owned live group and withhold bytes (3.115682ms)
+✔ malformed first readiness bytes cannot authorize cooperative stop (1.535879ms)
+✔ bounded drain failure never signals a reaped process group (0.935857ms)
+▶ an error from a live owned child waits for actual exit; failed spawn needs no PID
+  ✔ live child (0.953793ms)
+  ✔ failed spawn (0.983787ms)
+✔ an error from a live owned child waits for actual exit; failed spawn needs no PID (2.737236ms)
+✔ transport keeps original artifact spelling and separate reuse status (6.270133ms)
+✔ transport refuses noncanonical base64 and byte-hash substitution (2.472216ms)
+✔ original response file cannot be replaced by retry-modified response (1.873696ms)
+✔ claimed unknown cannot take a terminal file as checkpoint authority (3.113179ms)
+✔ frozen runtime differs when fixed resource policy changes (1.240705ms)
+✔ retention preserves exact native bytes and explicit immutable intent (8.76979ms)
+✔ native microseconds never round behind an earlier millisecond intent (6.14611ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8793.173461
