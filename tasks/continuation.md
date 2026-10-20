@@ -650,3 +650,14 @@ walkthroughs check exact saved receipts, session/process restart, source revocat
 and all eight prior scientific outcomes. Continue domain graphs, remaining
 incident/source-age/results, composition and broader workflows. Release NO-GO;
 83 open gates.
+
+
+## Retained domain graph checkpoint
+
+Read docs/qualification/domain-graphs/report.md and verification.json. Frozen source `sha256:0ec417a514585b076c6d94a4553e48cecef7dfd761ee12bd08b5cf91d7909e02` passes all nine
+stages (818 Python / 812 Node / 94 Rust), same-host offline reconstruction, 219
+upstream pins, 17 rebind tests and a private archive. CPU browser/native graph
+walkthroughs exercise original review/source identity and independent revocation.
+Saved scientific browser/native restart checks also pass. Continue remaining
+incident/source-age/results, persisted graph selection, explicit effective-time
+adjudication/inference provenance and broader workflows. Release NO-GO; 83 gates.

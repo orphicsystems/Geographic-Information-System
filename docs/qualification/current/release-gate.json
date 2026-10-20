@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:ae23c60e4e25d90e9dbf44efdf8f4a95006615faac7218d3559a1064815781a3",
+  "sourceRevision": "sha256:0ec417a514585b076c6d94a4553e48cecef7dfd761ee12bd08b5cf91d7909e02",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -186,12 +186,12 @@
     {
       "requirement": "T36",
       "status": "open",
-      "reason": "Complete full native entity/facility/material graphs, concentration/revision charts, genuine geometry and approved large-data qualification."
+      "reason": "Complete explicit world-effective graph adjudication/inference provenance, incident/source-age/results workflows, genuine geometry and approved large-data qualification."
     },
     {
       "requirement": "T37",
       "status": "open",
-      "reason": "Complete genuine product/native graph/chart/imagery/compare workflows, rights-aware media and all remaining linked interactions."
+      "reason": "Complete persisted graph selection, remaining linked graph/chart/imagery/compare interactions and genuine source, hardware and accessibility workflows."
     },
     {
       "requirement": "T38",

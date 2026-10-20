@@ -1,0 +1,5 @@
+DOMAIN_GRAPH_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan
+DOMAIN_GRAPH_NATIVE_INSPECTED: materials fixture:graph:source
+DOMAIN_GRAPH_NATIVE_INSPECTED: procurement fixture:graph:source
+DOMAIN_GRAPH_NATIVE_READY_FOR_REVOCATION
+DOMAIN_GRAPH_NATIVE_PASSED: original graph and selected bytes in two product scopes; independent source revocation cleared both

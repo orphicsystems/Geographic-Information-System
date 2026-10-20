@@ -1,0 +1,24 @@
+✔ browser graph inspection requires its full delivered original graph and retains that broad guard (86.02878ms)
+✔ graph read and every delivery fence share one bounded deadline (17.795913ms)
+✔ late graph response cannot overwrite a newly committed view (19.011033ms)
+✔ late record response cannot overwrite a newly delivered graph selection (24.810697ms)
+✔ graph-specific rights loss between record read and delivery removes the retained view (24.735161ms)
+✔ saved scientific v5 is inert, exact and closed while v2-v4 remain readable (76.700474ms)
+✔ save requires a delivered selected receipt; null explicitly saves no scientific selection (55.859899ms)
+✔ fresh session restores exact original receipt and narrative; no replacement after changed or missing receipt (97.991961ms)
+✔ scientific source loss independently refuses saved views and hides narrative notes (62.097096ms)
+✔ a late restore cannot overwrite a newer view generation (31.550732ms)
+✔ a changed selection during save leaves the previous saved file intact (28.691445ms)
+✔ current permission is checked again after detail/history preflight (33.27176ms)
+✔ saved restore shares its deadline through the final authorization and never commits on expiry (39.134482ms)
+✔ a session expiring during preflight cannot restore or expose saved metadata (29.347702ms)
+✔ scientific revocation at the file commit guard preserves the previous saved bytes (22.490776ms)
+✔ an older state poll refuses as stale when a newly authorized history replaces its guard (24.579591ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 783.920407

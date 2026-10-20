@@ -227,6 +227,14 @@ pub(crate) fn fetch_analysis(scope:&crate::retained_science::Scope)->Result<Valu
  if path.len()>4096{return Err("analysis_request_budget".into());}
  http_read(&path,None,Duration::from_secs(10))
 }
+pub(crate) fn fetch_graph(scope:&crate::retained_science::Scope,reference:Option<&str>,deadline:std::time::Instant)->Result<Value,String>{
+ let encode=|s:&str|s.bytes().map(|b|if b.is_ascii_alphanumeric()||b"-_.~".contains(&b){(b as char).to_string()}else{format!("%{b:02X}")}).collect::<String>();
+ let mut path=format!("/v2/domain-context?product={}&projectionRef={}&cutoff={}",encode(&scope.product),encode(&scope.projection_ref),encode(&scope.cutoff));
+ if let Some(r)=reference{path.push_str("&ref=");path.push_str(&encode(r));}
+ if path.len()>4096{return Err("graph_request_budget".into());}
+ let timeout=deadline.checked_duration_since(std::time::Instant::now()).filter(|d|!d.is_zero()).ok_or("graph_request_timeout")?;
+ http_read(&path,None,timeout)
+}
 fn retrieval_artifact(reference:&str)->Result<Value,String>{
  if reference.is_empty()||reference.len()>256{return Err("retrieval_candidate_ref".into());}
  let encoded=reference.bytes().map(|b|if b.is_ascii_alphanumeric()||b"-_.~".contains(&b){(b as char).to_string()}else{format!("%{b:02X}")}).collect::<String>();

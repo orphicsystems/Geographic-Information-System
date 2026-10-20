@@ -1,0 +1,9 @@
+✔ native Ledger graph reads preserve original records across restart and refuse independent source revocation (10572.341911ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11313.361346

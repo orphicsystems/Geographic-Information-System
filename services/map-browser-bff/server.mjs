@@ -18,6 +18,7 @@ import {savedInvestigation,publicSaved,narrative,writeSaved} from './saved-inves
 import {readNarrative,reviseNarrative} from './narratives.mjs';
 import {layerRegistry,projectionBinding,currentPresentation,authorizePair} from './layers.mjs';
 import {mapTime} from '../../contracts/map-workbench/time.ts';
+import {domainGraph,graphRecord,verifyGraphContent} from '../../contracts/map-workbench/domain-graph.ts';
 import {scientificHistory,scientificDetail} from '../../contracts/map-workbench/scientific.ts';
 import {pinScientific,verifySavedScientific} from '../../contracts/map-workbench/saved-scientific.ts';
 import {AnnotationStore} from './annotations.mjs';
@@ -146,7 +147,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
  const restoreSaved=(session,{saved,projection:p,comparisonProjection:comparison,result,scientific})=>{
   const layers=layerRegistry(p,comparison??null,saved.layerPresentation??null);
   assetTransport?.invalidateAll();
-  for(const s of sessions.values()){s.analysisGuard=null;s.scientificHistory=null;s.scientificSelection=null;s.scientificSequence=(s.scientificSequence??0)+1;}
+  for(const s of sessions.values()){s.graphGuard=null;s.graphSequence=(s.graphSequence??0)+1;s.analysisGuard=null;s.scientificHistory=null;s.scientificSelection=null;s.scientificSequence=(s.scientificSequence??0)+1;}
   projection=p;comparisonProjection=comparison??null;domainIds=p.rows.map(r=>r.id);session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=saved.read;session.readGuard=result;
   state={...state,...saved.state,generation:state.generation+1,selectedId:saved.state.selectedId,selectionOrigin:'restore',staleSelection:saved.state.selectedId!==null&&!domainIds.includes(saved.state.selectedId)};
   state.layers=layers;
@@ -204,7 +205,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    if(req.headers.host!==`127.0.0.1:${port}`)throw Error('host-refused');
    if(!req.url?.startsWith('/')||req.url.startsWith('//')||req.url.length>4096)throw Error('request-target-refused');
    const url=new URL(req.url,origin);
-   const inspectionDeadline=['/api/scientific-results','/api/scientific-result','/api/analysis'].includes(url.pathname)
+   const inspectionDeadline=['/api/scientific-results','/api/scientific-result','/api/analysis','/api/domain-graph','/api/domain-record'].includes(url.pathname)
     ?performance.now()+8000:url.pathname==='/api/state'?performance.now()+4000:
      ['/api/saved-view','/api/saved-view/restore','/api/narrative','/api/narrative/restore'].includes(url.pathname)?performance.now()+10000:undefined;
    const savedOptions={signal:requestAbort.signal,deadline:inspectionDeadline};
@@ -218,7 +219,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(req.headers.origin!==origin||bootUsed||!equal(req.headers['x-wls-bootstrap'],bootstrap)||sessions.size>=1)throw Error('bootstrap-refused');
     const input=await body(req);if(Object.keys(input).join(',')!=='client'||input.client!=='map-workbench')throw Error('client-refused');
     bootUsed=true;const sessionToken=token();sessions.set(sessionToken,{expiresAt:clock()+sessionTtlMs,requests:0,mutations:0,retrievalRefs:new Set(),retrievalTokens:new Map()});
-    return send(200,{sessionToken,expiresAt:clock()+sessionTtlMs,capabilities:['view','draft-annotation','saved-view',...(enableNarratives&&storageRoot?['private-narrative']:[]),...(retrievalPurpose&&typeof reader.retrieval==='function'?['retrieval-read']:[]),...(typeof reader.findingsContext==='function'?['scoped-findings']:[]),...(spatialAssets?['retained-spatial-assets']:[]),...(reader.hasScientificPins===true&&typeof reader.scientificContext==='function'?['retained-scientific-results']:[])],state});
+    return send(200,{sessionToken,expiresAt:clock()+sessionTtlMs,capabilities:['view','draft-annotation','saved-view',...(enableNarratives&&storageRoot?['private-narrative']:[]),...(retrievalPurpose&&typeof reader.retrieval==='function'?['retrieval-read']:[]),...(typeof reader.findingsContext==='function'?['scoped-findings']:[]),...(spatialAssets?['retained-spatial-assets']:[]),...(reader.hasDomainGraphPins===true&&typeof reader.domainContext==='function'?['retained-domain-graph']:[]),...(reader.hasScientificPins===true&&typeof reader.scientificContext==='function'?['retained-scientific-results']:[])],state});
    }
    const native=['/native/event','/native/state'].includes(url.pathname);
    if(native){if(req.headers.origin||!equal(req.headers['x-wls-native'],nativeCapability))throw Error('native-capability-refused');}
@@ -274,7 +275,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     await restoreAnnotations();const session=sessions.get(req.headers['x-wls-session']);
     const options={signal:requestAbort.signal,deadline:inspectionDeadline};
     if(session.readGuard)authorization.add(await reader.authorizeDelivery?.(session.readGuard,options));
-    for(const key of ['scientificHistory','analysisGuard']){
+    for(const key of ['scientificHistory','analysisGuard','graphGuard']){
      const h=session[key];if(!h)continue;
      if(h.binding!==projection||h.comparison!==comparisonProjection||h.product!==state.product||h.binding.cutoff!==state.cutoff){
       session[key]=null;
@@ -305,7 +306,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(requestedGeneration!==state.generation)throw Error('stale-query-generation');
     assetTransport?.invalidateAll();
     projection=data;comparisonProjection=comparison;domainIds=data.rows.map(r=>r.id);
-    for(const session of sessions.values()){session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=null;session.readGuard=null;session.analysisGuard=null;session.scientificHistory=null;session.scientificSelection=null;session.scientificSequence=(session.scientificSequence??0)+1;}
+    for(const session of sessions.values()){session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=null;session.readGuard=null;session.graphGuard=null;session.graphSequence=(session.graphSequence??0)+1;session.analysisGuard=null;session.scientificHistory=null;session.scientificSelection=null;session.scientificSequence=(session.scientificSequence??0)+1;}
     state={...state,generation:state.generation+1,product:url.searchParams.get('product')??'corridor',lastEvent:{origin:'web',action:'projection-load',requestId:'projection:'+data.id},projectionId:data.id,cutoff:data.cutoff,staleSelection:state.selectedId!==null&&!domainIds.includes(state.selectedId)};
     state.layers=layers;
     return send(200,{projection,comparisonProjection,state});
@@ -326,6 +327,31 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(projection===binding&&comparisonProjection===comparison&&state.product===product
      &&state.cutoff===binding.cutoff&&sessions.get(req.headers['x-wls-session'])===session)
      session.analysisGuard={value,binding,comparison,product};
+    return sent;
+   }
+   if(req.method==='GET'&&['/api/domain-graph','/api/domain-record'].includes(url.pathname)){
+    const detail=url.pathname==='/api/domain-record';
+    if(detail?[...url.searchParams.keys()].join(',')!=='ref':url.search)throw Error('graph-inspection-query');
+    const ref=detail?url.searchParams.get('ref'):null;
+    if(detail&&(typeof ref!=='string'||!ref.trim()||Buffer.byteLength(ref)>256||ref.includes('\0')))throw Error('graph-inspection-reference');
+    if(reader.hasDomainGraphPins!==true||!projection?.admissionRef||!projection.inputCutoff
+     ||typeof reader.domainContext!=='function'||typeof reader.authorizeDelivery!=='function')throw Error('graph-inspection-unavailable');
+    const session=requestSession,binding=projection,product=state.product,comparison=comparisonProjection,deadline=inspectionDeadline;
+    const options={signal:requestAbort.signal,deadline},scope={product,projectionRef:binding.admissionRef,cutoff:binding.cutoff,inputCutoff:binding.inputCutoff};
+    const original=detail?session.graphGuard:null;
+    if(detail&&(!original||original.binding!==binding||original.comparison!==comparison||original.product!==product
+     ||!original.value.records.some(r=>r.id===ref)))throw Error('graph-history-required');
+    const sequence=(session.graphSequence??0)+1;session.graphSequence=sequence;
+    const current=()=>{if(sequence!==session.graphSequence||detail&&session.graphGuard!==original)throw Error('stale-graph-selection');};
+    if(original)authorization.add(await reader.authorizeDelivery(original.value,options));
+    const value=await reader.domainContext({product,projectionRef:binding.admissionRef,cutoff:binding.cutoff,...(detail?{ref}:{})},options);
+    if(detail){graphRecord(value,scope,original.value,ref);await verifyGraphContent(value);}else domainGraph(value,scope);
+    current();if(original)authorization.add(await reader.authorizeDelivery(original.value,options));
+    const sent=await deliverInspection(value,binding,product,comparison,deadline,current);
+    // The complete original graph remains the guard after selecting any narrower record.
+    if(!detail&&sequence===session.graphSequence&&projection===binding&&comparisonProjection===comparison
+     &&state.cutoff===binding.cutoff&&sessions.get(req.headers['x-wls-session'])===session)
+     session.graphGuard={value,binding,comparison,product};
     return sent;
    }
    if(req.method==='GET'&&['/api/executions','/api/execution'].includes(url.pathname)){
@@ -525,7 +551,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     }
    }
    throw Error('route-or-capability-not-registered');
-  }catch(error){if(res.headersSent||res.destroyed){if(!res.writableFinished)res.destroy();return;}if(error.code==='rights-blocked'){assetTransport?.invalidateAll();projection=null;comparisonProjection=null;domainIds=[];for(const s of sessions.values()){s.retrievalRefs.clear();s.retrievalTokens.clear();s.savedRead=null;s.readGuard=null;s.narrativeGuards=[];s.analysisGuard=null;s.scientificHistory=null;s.scientificSelection=null;s.scientificSequence=(s.scientificSequence??0)+1;}state={...state,layers:[],projectionId:'unavailable',selectedId:null,staleSelection:true,generation:state.generation+1};return send(403,{schema:'wls.map-error.v1',status:'refused',code:'access-revoked',retryable:false});}send(error instanceof AssetTransportError?error.status:400,{schema:'wls.map-error.v1',status:'refused',code:error.message?.match(/^[a-z][a-z0-9_-]{0,80}$/)?error.message:'request-unavailable',retryable:false});}
+  }catch(error){if(res.headersSent||res.destroyed){if(!res.writableFinished)res.destroy();return;}if(error.code==='rights-blocked'){assetTransport?.invalidateAll();projection=null;comparisonProjection=null;domainIds=[];for(const s of sessions.values()){s.retrievalRefs.clear();s.retrievalTokens.clear();s.savedRead=null;s.readGuard=null;s.narrativeGuards=[];s.graphGuard=null;s.graphSequence=(s.graphSequence??0)+1;s.analysisGuard=null;s.scientificHistory=null;s.scientificSelection=null;s.scientificSequence=(s.scientificSequence??0)+1;}state={...state,layers:[],projectionId:'unavailable',selectedId:null,staleSelection:true,generation:state.generation+1};return send(403,{schema:'wls.map-error.v1',status:'refused',code:'access-revoked',retryable:false});}send(error instanceof AssetTransportError?error.status:400,{schema:'wls.map-error.v1',status:'refused',code:error.message?.match(/^[a-z][a-z0-9_-]{0,80}$/)?error.message:'request-unavailable',retryable:false});}
  });
  server.once('close',()=>assetTransport?.close());
  return {server,bootstrap,nativeCapability,resetSession(){assetTransport?.invalidateAll();sessions.clear();state={...state,session:token(),generation:state.generation+1,seen:[]};},state:()=>structuredClone(state)};

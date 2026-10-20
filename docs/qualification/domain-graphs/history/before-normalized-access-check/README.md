@@ -1,0 +1,1 @@
+Qualification was deliberately stopped before publication to add an explicit normalized-source access gate. Five stages passed, including 818 Python tests. The running Node stage was interrupted and is not a pass. Later stages/walkthroughs/reconstruction were not run for this source. The corrected source is qualified separately.

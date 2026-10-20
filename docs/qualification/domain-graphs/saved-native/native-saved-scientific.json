@@ -1,0 +1,67 @@
+{
+  "schema": "wls.saved-scientific-native-check.v1",
+  "status": "pass",
+  "scope": "Actual Ledger/NCP and native HTTP inspection with authored numerical/permission declarations and Xvfb/lavapipe software rendering. No physical GPU, production, genuine source rights or named AT qualification.",
+  "sourceRevision": "sha256:0ec417a514585b076c6d94a4553e48cecef7dfd761ee12bd08b5cf91d7909e02",
+  "binarySha256": "b6fce5348668b1a420f65523244b6bffaf91cee37c58e9e6fb262c37c2fef93d",
+  "xvfbSha256": "14e8ec7d8209bbaf105f9ade27a80b65f01709346690d18fbadb6116ada34912",
+  "softwareIcdSha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+  "processes": [
+    {
+      "mode": "save",
+      "status": "pass",
+      "softwareAdapter": "SAVED_SCIENCE_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan",
+      "screenshot": "/workspace/World-Logistics-System/docs/qualification/domain-graphs/saved-native/native-saved-scientific-save.png",
+      "screenshotSha256": "1d8269d91a733c62076954573f19a1f70301bf3f676dad5f001aec756f102544"
+    },
+    {
+      "mode": "reopen",
+      "status": "pass",
+      "softwareAdapter": "SAVED_SCIENCE_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan",
+      "screenshot": "/workspace/World-Logistics-System/docs/qualification/domain-graphs/saved-native/native-saved-scientific-reopen.png",
+      "screenshotSha256": "913c3ef667a65384550dc00e94f759615ccbe727f50bf91ed8073b785fd00006"
+    },
+    {
+      "mode": "revoked",
+      "status": "pass",
+      "softwareAdapter": "SAVED_SCIENCE_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan"
+    }
+  ],
+  "savedSelection": {
+    "schema": "wls.saved-scientific-selection.v1",
+    "scope": {
+      "product": "corridor",
+      "projectionRef": "fixture:ui-product:projection",
+      "cutoff": "2026-10-20T19:43:34.023Z",
+      "inputCutoff": "2026-10-19T00:00:00Z"
+    },
+    "purpose": "fixture:scientific-interface",
+    "entry": {
+      "admittedAt": "2026-10-20T19:43:27.310Z",
+      "availableAt": "2026-10-20T19:43:27.310Z",
+      "createdAt": "2026-10-20T19:43:26.971212+00:00",
+      "disposition": "completed",
+      "executionDigest": "sha256:f2fc0a97ebeea0b3e9b152b06f8270456c2f5c2b52828da1b80b877fe3429af1",
+      "executionId": "execution-7afbec6edf64436794729367cf9cbdb2",
+      "inputRef": "fixture:ui-affine:accepted:input",
+      "nativeReceiptRef": "sha256:bf2071bf30d8c99c5b1dd1703c889155577e7dda4e995d6a12e3ef6e742bec56",
+      "nativeStatus": "completed",
+      "occurrenceDigest": "sha256:cadd8da41ab98e7300b9a952ddc9a50594100fb866e46211e570935f8ac71f9f",
+      "occurrenceRef": "wls:ncp:execution-7afbec6edf64436794729367cf9cbdb2",
+      "operationId": "cbsr.affine-exact.v1",
+      "profile": "wls.retained-affine.v1",
+      "resultDigest": "sha256:38b0cbbd86c285af94b9e53b10cef14b2abdbe10517d469a586745daf516f2bf",
+      "resultRef": "result-a63d1d1eeb5646bd88b04ff25dcf9671",
+      "scientificStatus": "accepted"
+    }
+  },
+  "savedFileSha256": "2391982a718262fade3bf3b36a3d41eb0fa849f501c0e899013a41dcc5b59c50",
+  "checks": {
+    "separateProcessReopen": "pass",
+    "sameOriginalReceipt": "pass",
+    "privateFileUnchanged": "pass",
+    "pendingSaveRefused": "pass",
+    "scientificSourceRevoked": "pass",
+    "noReadTimeAnalysisOrAdmission": "pass"
+  }
+}

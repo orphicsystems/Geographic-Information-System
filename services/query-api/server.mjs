@@ -42,11 +42,11 @@ export function createServer(reader){
    }
    if(url.pathname==='/v1/projection') return await send(200,await reader.query(url.searchParams));
    if(url.pathname==='/v1/evidence'&&[...url.searchParams.keys()].join(',')==='id') return await send(200,await reader.evidence(url.searchParams.get('id')));
-   if(['/v2/scientific-context','/v2/analysis-context'].includes(url.pathname)){
-    const scientific=url.pathname==='/v2/scientific-context',method=scientific?'scientificContext':'analysisContext';
+   if(['/v2/scientific-context','/v2/analysis-context','/v2/domain-context'].includes(url.pathname)){
+    const method={'/v2/scientific-context':'scientificContext','/v2/analysis-context':'analysisContext','/v2/domain-context':'domainContext'}[url.pathname];
     if(typeof reader[method]!=='function')throw new QueryError('unavailable','Scoped retained reader unbound');
     const args={};for(const[k,v]of url.searchParams){
-     if(Object.hasOwn(args,k)||!['product','cutoff','projectionRef',...(scientific?['ref']:[])].includes(k)||Buffer.byteLength(v)>256)
+     if(Object.hasOwn(args,k)||!['product','cutoff','projectionRef',...(method!=='analysisContext'?['ref']:[])].includes(k)||Buffer.byteLength(v)>256)
       throw new QueryError('malformed','Bounded unique retained arguments required');
      args[k]=v;
     }

@@ -42,3 +42,5 @@ section[aria-label='Revisioned geometry annotations'] button{margin:3px 3px 3px 
 .graph-paths summary:focus-visible{outline:3px solid #dd7900;outline-offset:3px}
 .graph-path-steps{display:none}
 @media(max-width:600px){.graph-paths table{display:none}.graph-path-steps{display:block;padding-left:24px}.graph-path-steps li{padding:0 8px;border-bottom:1px solid #91a5ad}.graph-path-steps dt{font-size:13px}.graph-path-steps dd{font-size:13px}}
+
+.domain-graph-drawing{display:block;width:100%;max-width:720px;background:#f4f8f8;border:1px solid #b8c9cc;border-radius:6px}.domain-graph-drawing text{font-size:14px;fill:#17343c}#domain-graph button{margin:3px;overflow-wrap:anywhere}#domain-graph [aria-pressed="true"]{outline:3px solid #146c76}#domain-graph pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:28rem;overflow:auto}#domain-graph [aria-label="Original graph record"]:focus{outline:2px solid #146c76}
