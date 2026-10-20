@@ -1,0 +1,52 @@
+........................................................................ [ 45%]
+...............................F........................................ [ 91%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+___________ test_verification_receipt_passes_existing_ciw_inspector ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-82/test_verification_receipt_pass0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5a75107f80>
+
+    @pytest.mark.skipif(not os.environ.get("SET_CIW_REPO"), reason="optional existing CIW exchange inspector")
+    def test_verification_receipt_passes_existing_ciw_inspector(tmp_path, monkeypatch):
+        monkeypatch.syspath_prepend(str(Path(os.environ["SET_CIW_REPO"]) / "src"))
+        from ciw.exchange import inspect_exchange
+        value = bundle()
+        receipt = verify_replay_bundle(value, replay_results=replay(value))
+        path = tmp_path / "verification.json"
+        path.write_bytes(canonical_bytes(receipt))
+>       report = inspect_exchange([path], validator_repo=Path(__file__).parents[1])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+adapters/vendor/bench/tests/test_replay.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+adapters/vendor/ncp/src/ciw/exchange.py:151: in inspect_exchange
+    validator, manifest = _validator(Path(validator_repo))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+adapters/vendor/ncp/src/ciw/exchange.py:80: in _validator
+    manifest = json.loads(resources.files("ciw").joinpath("exchange-runtime.json").read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/World-Logistics-System/adapters/vendor/ncp/src/ciw/exchange-runtime.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/World-Logistics-System/adapters/vendor/ncp/src/ciw/exchange-runtime.json'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ============================
+FAILED adapters/vendor/bench/tests/test_replay.py::test_verification_receipt_passes_existing_ciw_inspector
+1 failed, 157 passed in 0.23s

@@ -19,11 +19,11 @@ test('one layer registry preserves rights and source refs; annotations conflict 
  assert.throws(()=>assetFrame('EPSG:4326/lon-lat','NAVD88','m','WGS84-ellipsoid'));
  assert.throws(()=>assetFrame('EPSG:4326/lon-lat',null,'m',null));
 });
-test('18 immutable review snapshots remain separate from the three selected runtime controls',()=>{
+test('18 immutable review snapshots remain separate from the four selected runtime controls',()=>{
  const pins=JSON.parse(readFileSync(new URL('../docs/map-workbench/github-review-pins.json',import.meta.url),'utf8'));
  assert.equal(pins.references.length,18);assert.ok(pins.references.every(p=>p.implementationEnabled===false&&/^[a-f0-9]{40}$/.test(p.reviewedHead)));
  const runtime=JSON.parse(readFileSync(new URL('../docs/map-workbench/runtime-selection.json',import.meta.url),'utf8'));
- assert.deepEqual(runtime.references.filter(r=>r.enabled).map(r=>r.name).sort(),['maplibre-gl-layer-control','maplibre-gl-swipe','maplibre-gl-time-slider']);
+ assert.deepEqual(runtime.references.filter(r=>r.enabled).map(r=>r.name).sort(),['maplibre-gl-geo-editor','maplibre-gl-layer-control','maplibre-gl-swipe','maplibre-gl-time-slider']);
  const app=readFileSync(new URL('../apps/map-workbench/app.ts',import.meta.url),'utf8');
  for(const ref of runtime.references)if(!ref.enabled)assert.ok(!app.includes("from '"+ref.name+"'"));
 });

@@ -1,0 +1,17 @@
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/findings (47.115926ms)
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/analysis (13.044625ms)
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/executions (8.318569ms)
+✔ state polling rechecks the original analysis guard and removes it on projection replacement (17.63181ms)
+✔ analysis and state polling budgets start before initial projection authorization (10.556898ms)
+✔ saved view retains an earlier grant bound across later projection checks: read (9.023528ms)
+✔ saved view retains an earlier grant bound across later projection checks: restore (6.589732ms)
+✔ final response fence checks rights after synchronous session-clock preparation (8.089963ms)
+✔ an expired earlier narrative step is hidden while independently permitted steps survive (17.089536ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.359195

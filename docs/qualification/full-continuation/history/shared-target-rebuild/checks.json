@@ -1,0 +1,72 @@
+{
+  "schema": "wls.local-qualification.v1",
+  "sourceRevision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "checks": [
+    {
+      "check": "framemapper-build",
+      "command": [
+        "node",
+        "tools/build_framemapper_runtime.mjs"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.2657501050002793
+    },
+    {
+      "check": "spatial-build",
+      "command": [
+        "/workspace/World-Logistics-System/.venv/bin/python",
+        "tools/build_spatial.py"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.16465698899992276
+    },
+    {
+      "check": "retrieval-build",
+      "command": [
+        "/workspace/World-Logistics-System/.venv/bin/python",
+        "tools/build_retrieval.py"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.16438884999979564
+    },
+    {
+      "check": "map-build",
+      "command": [
+        "node",
+        "tools/build_map_workbench.mjs"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.2198184279995985
+    },
+    {
+      "check": "python",
+      "command": [
+        "/workspace/World-Logistics-System/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 28.22218093399988
+    },
+    {
+      "check": "node",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "status": "blocked",
+      "reason": "KeyboardInterrupt",
+      "elapsedSeconds": 65.90361565299963
+    }
+  ],
+  "scope": "CPU offline tests and build; no genuine-source, inference, hosted CI or physical GPU qualification"
+}

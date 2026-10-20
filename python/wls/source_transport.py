@@ -10,6 +10,8 @@ import hashlib
 import socket
 import ssl
 import time
+import threading
+from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPSHandler, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
 
@@ -28,6 +30,9 @@ ENDPOINTS={
     'stb-metadata':Endpoint('https://opendata.stb.gov/api/explore/v2.1/catalog/datasets/ep724-public-data','documentation','application/json'),
     'seaway-notices':Endpoint('https://greatlakes-seaway.com/en/news-and-information/notices/seaway-notices/','corridor','text/html'),
     'seaway-terms':Endpoint('https://greatlakes-seaway.com/en/privacy-policy/','terms','text/html'),
+    'seaway-notice-2026-4':Endpoint('https://greatlakes-seaway.com/wp-content/uploads/2026/03/notice20260323_en.pdf','corridor','application/pdf'),
+    'seaway-notice-2026-5':Endpoint('https://greatlakes-seaway.com/wp-content/uploads/2026/04/notice20260402a_en.pdf','corridor','application/pdf'),
+    'seaway-notice-2026-6':Endpoint('https://greatlakes-seaway.com/wp-content/uploads/2026/04/notice20260402b_en.pdf','corridor','application/pdf'),
     'ontario511-event-doc':Endpoint('https://511on.ca/help/endpoint/event','documentation','text/html'),
     'canadabuys-new':Endpoint('https://canadabuys.canada.ca/opendata/pub/newTenderNotice-nouvelAvisAppelOffres.csv','procurement','text/csv'),
     'canadabuys-dictionary':Endpoint('https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/achatscanada-canadabuys-dd.xml','documentation','application/xml'),
@@ -89,17 +94,84 @@ def capture(source_id, *, max_bytes=1048576, timeout=15, opener=None):
             if len(data)>max_bytes:raise ValueError('capture-byte-limit')
         if time.monotonic()>deadline:raise TimeoutError('total-capture-deadline')
         if not data:raise ValueError('empty-document')
-        bytes(data).decode('utf-8',errors='strict')
+        if media not in ('application/pdf','application/zip'):
+            bytes(data).decode('utf-8',errors='strict')
         manifest.update(status='captured',receivedAt=now(),byteLength=len(data),artifactDigest='sha256:'+hashlib.sha256(data).hexdigest(),
                         response={'status':200,'mediaType':media,'etag':response.headers.get('ETag'),'lastModified':response.headers.get('Last-Modified')})
         return manifest,bytes(data)
     except HTTPError as error:
         manifest.update(status='source-unavailable',httpStatus=error.code,diagnostic='http-status:'+str(error.code))
+        retry_after=error.headers.get('Retry-After','') if error.headers else ''
+        # Only bounded delta-seconds; never retain an untrusted header verbatim.
+        if retry_after.isascii() and retry_after.isdecimal() and len(retry_after)<=4:
+            manifest['retryAfterSeconds']=min(int(retry_after),3600)
+        error.close()
     except (URLError,TimeoutError,socket.timeout,ValueError,OSError) as error:
         # URL/proxy credentials and raw exception strings never enter receipts.
-        diagnostic=str(error) if isinstance(error,ValueError) else type(error).__name__
+        code=str(error).split(':',1)[0] if isinstance(error,ValueError) else type(error).__name__
+        diagnostic=code if code in {'non-document-response','unexpected-response-url','encoded-response-refused',
+            'unexpected-media-type','capture-byte-limit','empty-document','TimeoutError','URLError','OSError'} else type(error).__name__
         manifest.update(diagnostic=diagnostic)
     finally:
         if response:response.close()
     manifest['finishedAt']=now()
     return manifest,None
+
+
+class OriginBudget:
+    """Process-local scheduling for the fixed source registry, not a journal.
+
+    Production distributed scheduling must supply its own shared limiter. This
+    instance serializes starts per origin and bounds wait/cancellation locally.
+    """
+    def __init__(self, interval=1.0, clock=time.monotonic):
+        if not 0 < interval <= 60:raise ValueError('source-rate-interval')
+        self.interval,self.clock,self.next_start,self.lock=interval,clock,{},threading.Lock()
+
+    def reserve(self, source_id):
+        if source_id not in ENDPOINTS:raise ValueError('unregistered-source')
+        origin=urlsplit(ENDPOINTS[source_id].url).netloc
+        with self.lock:
+            now=self.clock();at=max(now,self.next_start.get(origin,now))
+            self.next_start[origin]=at+self.interval
+            return max(0,at-now)
+
+
+ORIGIN_BUDGET=OriginBudget()
+
+
+def capture_with_retry(source_id, *, max_bytes=1048576, attempts=3, total_seconds=30,
+                       cancelled=None, limiter=ORIGIN_BUDGET, clock=time.monotonic,
+                       wait=None, transport=capture):
+    """Bounded owner collector policy; each HTTP attempt retains its own receipt.
+
+    No redirect following, response-supplied URLs, automatic credential changes,
+    or silent success after cancellation. Retry-After beyond budget refuses.
+    """
+    if (source_id not in ENDPOINTS or type(attempts) is not int or not 1<=attempts<=3
+            or not 0<total_seconds<=45 or not 1<=max_bytes<=1048576):
+        raise ValueError('source-retry-policy')
+    cancelled=cancelled or threading.Event()
+    wait=wait or cancelled.wait
+    start=clock();receipts=[];delay=0;raw=None;status='failed'
+    for index in range(attempts):
+        if cancelled.is_set():status='cancelled';break
+        delay=max(delay,limiter.reserve(source_id))
+        if clock()-start+delay>=total_seconds:status='rate-budget-exhausted';break
+        if delay and wait(delay) or cancelled.is_set():status='cancelled';break
+        remaining=total_seconds-(clock()-start)
+        if remaining<=0:status='time-budget-exhausted';break
+        receipt,body=transport(source_id,max_bytes=max_bytes,timeout=min(15,remaining))
+        receipts.append(receipt)
+        if cancelled.is_set():status='cancelled';break
+        if clock()-start>total_seconds:status='time-budget-exhausted';break
+        if body is not None and receipt.get('status')=='captured':raw=body;status='captured';break
+        # Parsing, media, origin, byte and permission failures are never retried.
+        transient=receipt.get('httpStatus') in (429,502,503,504) or receipt.get('diagnostic') in ('TimeoutError','URLError')
+        if not transient:status=receipt.get('status','failed');break
+        delay=max(2**index,receipt.get('retryAfterSeconds',0))
+        status='retry-budget-exhausted'
+    return {'schema':'wls.source-capture-series.v1','sourceId':source_id,'status':status,
+        'attempts':receipts,'maximumAttempts':attempts,'totalBudgetSeconds':total_seconds,
+        'elapsedSeconds':clock()-start,'canonicalAdmission':False,
+        'rateScope':'process-local-origin-starts; not a distributed production limiter'},raw

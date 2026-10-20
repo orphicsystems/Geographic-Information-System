@@ -1,0 +1,326 @@
+{
+  "schema": "wls.native-attempt-checkpoint.v1",
+  "sourceRevision": "sha256:ca4d4502cf416bc043e06786bac27ef70687595a7b10f4019241024d4437dd8b",
+  "sourceFiles": 685,
+  "recordedAt": "2026-10-20T11:12:28.534250+00:00",
+  "localStages": 9,
+  "pythonTests": 720,
+  "nodeTests": 531,
+  "rustTests": 70,
+  "upstreamSourcePins": 212,
+  "fixedOwnerCodePins": 85,
+  "postReconstructionRuntimeTests": 17,
+  "maximumObserved": {
+    "wireBytes": 232213,
+    "nativeArtifactBytes": 84037,
+    "nestedStringCharacters": 23792,
+    "jsonDepth": 13
+  },
+  "targetedDevelopment": {
+    "pythonChecks": 199,
+    "nodeChecks": 25,
+    "artifacts": [
+      {
+        "path": "docs/qualification/native-attempts/python-development.log",
+        "sha256": "5dbbb35df39993fbe1bb6103ea3bedf42687983ddb26aa50270efa972f6ee4da"
+      },
+      {
+        "path": "docs/qualification/native-attempts/python-fixed.log",
+        "sha256": "f16334f3aeb66f7d5ca42c71a18ab89cf5d6ac7eec9fb793ecd7ad6377ef7b53"
+      },
+      {
+        "path": "docs/qualification/native-attempts/python-preflight-fixed.log",
+        "sha256": "901d40c5669b1422c56b81203917003216d158c0618e43418e48d426fda99fee"
+      },
+      {
+        "path": "docs/qualification/native-attempts/node-development.log",
+        "sha256": "f834ff0bd24c96946b8f93e4e20173ed01b36720390558776d599e43b37fac0a"
+      },
+      {
+        "path": "docs/qualification/native-attempts/node-fixed.log",
+        "sha256": "f966864828b7468abc40db1947e2b7eafd98db649dd9c42c178ff338a2d87819"
+      }
+    ]
+  },
+  "browserReceipts": [
+    {
+      "path": "docs/qualification/native-attempts/retained-source-browser.json",
+      "sha256": "620f6988ba1c3931339b04f77efa4910d9178859defd9db93e01ab21f6650925"
+    },
+    {
+      "path": "docs/qualification/native-attempts/retained-source.png",
+      "sha256": "9ee721d14c403a6a4f22ce087dbdfc7f39e7b6fc464e861b884187840cf9a994"
+    },
+    {
+      "path": "docs/qualification/native-attempts/retained-source-forced-colors-390.png",
+      "sha256": "31d6a569ecc30d793ed4951100301c30bcdf561f5619a8402ea1dbe19163da69"
+    },
+    {
+      "path": "docs/qualification/native-attempts/execution-browser.json",
+      "sha256": "56798e6b3d964e3761e61ee077e7bde678ceef5fa88e6db3aa07e5a675d67301"
+    },
+    {
+      "path": "docs/qualification/native-attempts/retained-executions.png",
+      "sha256": "6430c8683feb2605047ff28bc45a1a8716bf5b301f56a096a6c57e4a3cfcbf4e"
+    }
+  ],
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:ca4d4502cf416bc043e06786bac27ef70687595a7b10f4019241024d4437dd8b",
+    "files": 691,
+    "archive_digest": "sha256:321a51b2ddb393e9cbc8692ed0d64c44085cef0b1556c1fb8f3ca5b6cd0c5b6d",
+    "release_accepted": false,
+    "zipMembersIncludingManifest": 692
+  },
+  "artifacts": [
+    {
+      "path": "docs/qualification/native-attempts/qualified/checks.json",
+      "sha256": "ded4ea73fcb3720b47184effd808cf1c6d83c5cd535612e29d6272f9ffda95b4"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/clean-checkout.json",
+      "sha256": "4f28889d2b62bcb5e46e9dbaedbcade550139e7a57842ce821386a8ba6f45012"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/clean-checkout.log",
+      "sha256": "b5c4f42d6a8327e7bf92594899980dda48710228f559c2f8d75448bf1fe5f13a"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/native-build.log",
+      "sha256": "8a10254974bbd1a52574924f2ba6e2e78269a27b8d61c996e00c4498f15edb56"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/node.log",
+      "sha256": "5383efd0d87cc2c947583dbb8d34ee162c3b64b8b4dee6ea41a3d2bff0aac6f7"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/private-package.json",
+      "sha256": "df48ca07c72789d661eecf66b3ef59bc800c5996094744c5ad5870a56657d460"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/python.log",
+      "sha256": "f6017bff4d897788e8140dd7342026202c9f3217497dbd1d022a0a522702a973"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/release-gate.json",
+      "sha256": "cec31ad464c7d6fd09012f8629fb7abcd3d3d7707fba1fdb9a049303aefff1eb"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/retrieval-build.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/rust.log",
+      "sha256": "255c1a690fa6cc9ea00eb93a90309af72125d6526bee55eeffb6131201ae4e66"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/source-manifest.json",
+      "sha256": "4bce4107edbb65f8a701445b3053b995c8c66f4fd57e75767db5afcbe3565473"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/spatial-build.log",
+      "sha256": "fcce12e8e9a3743502ec98eb1888a43a32489c10219b715f931aa40675ed5311"
+    },
+    {
+      "path": "docs/qualification/native-attempts/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/native-attempts/bounds.json",
+      "sha256": "5004e6210f704da168bea780fddd1c19c5559c4d9d71419a30dc825f46d6ab65"
+    },
+    {
+      "path": "docs/qualification/native-attempts/bounds-driver.log",
+      "sha256": "21435ed2777e5e2f0b8c8c6b0bf971d2245f36d1b3b537bd54e7774103691786"
+    },
+    {
+      "path": "docs/qualification/native-attempts/post-reconstruction-runtime.log",
+      "sha256": "fd5641e901b68234c583f79dd57d6292aa8ef653a791889c7baa16f22bfd207e"
+    },
+    {
+      "path": "docs/qualification/native-attempts/post-reconstruction-runtime.json",
+      "sha256": "1422c95debe3bc56a89e5286090c3850af0bf0b1a6e4a8e8338c919352cabe74"
+    },
+    {
+      "path": "docs/qualification/native-attempts/runtime-pins.log",
+      "sha256": "8209781f08e9964e0e4241e4bd66ae9045e95b2c9877e9dcf5ca535e7fa21a13"
+    },
+    {
+      "path": "docs/qualification/native-attempts/rebind-spatial.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/native-attempts/rebind-retrieval.log",
+      "sha256": "3fe980a0f9709b0a2d093ea2a65202e1e589d4893ac71be4272c165923b9e527"
+    },
+    {
+      "path": "docs/qualification/native-attempts/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    }
+  ],
+  "runtimeInputFreezeCorrection": {
+    "priorSourceRevision": "sha256:4b6763314aea667f442caebbf6824423f183abdddd2a6391501285d995257f59",
+    "developmentRegression": {
+      "path": "docs/qualification/native-attempts/runtime-input-freeze-development.log",
+      "sha256": "6a840c9afb8c0e0e613d2f47dddba1dbba0efc79f3d678114250febb27d74362"
+    },
+    "artifacts": [
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/bounds-driver.log",
+        "sha256": "a26154d68aee2fba036b05731e992c107b3d5ff57b74de413945395dcda9d37b"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/bounds.json",
+        "sha256": "2a64e74dd4a6f0a9164c77dfc54701d4d34a5e263137678cc5b9cc6df873e97c"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/checks.json",
+        "sha256": "c2e0b909a6b5fac817c6d90aafd52e92b8fb57571c67f484cbdbafb090b842e8"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/clean-checkout.json",
+        "sha256": "0080e7ede60990df7ec1917a4f7e59ca93e9dcabf07ad5c9ce849df89ef2e642"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/clean-checkout.log",
+        "sha256": "b5c4f42d6a8327e7bf92594899980dda48710228f559c2f8d75448bf1fe5f13a"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/docs/followup/reference-inventory/vendored-runtime.json",
+        "sha256": "ccd9e8e792ca2f864765dcd982a6e5c1fc42e342fdb1f30207e3a02b2e5f9112"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/docs/reference-inventory/vendored-runtime.json",
+        "sha256": "6342e586257053ee4c6c762b7c0b94ac26f0b4fc6943381a93a90db9146e1244"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/execution-browser-driver.log",
+        "sha256": "904bbf1bb964d6a38031ea4a4804e01dac4080721523d841cebc089071902517"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/execution-browser.json",
+        "sha256": "c8d1a576d35f40c6ae5b0cb06061e9ff1e577625a54b44e1d365479093b6f7bd"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/framemapper-build.log",
+        "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/frozen-evidence-driver.log",
+        "sha256": "64d150dd0ddf2486e0140597dc680a97492c2f4d03b44a1924224e8e3827436b"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/map-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/native-build.log",
+        "sha256": "f694a9e074374d315f58b8a63ce849858b1b8708cf56b3d194218605bd2a9d6e"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/node.log",
+        "sha256": "f242195d8917756e065e2a081f550a1f30e256a145056bbed3560f310849e133"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/package-driver.log",
+        "sha256": "c60c27909f53346f90f5889b37ffceab1ec847c63d5e008b0de836c5ce6fa2a1"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/post-reconstruction-runtime.json",
+        "sha256": "8267f84c3c350c82d0f0755af3b6bab8120e7f5916e4c6c9cd1602dcacf1479e"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/post-reconstruction-runtime.log",
+        "sha256": "3e736c9353e55836eacae81d93b82c85bc70217dbe8a6fde3c196a4d08d6d4cf"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/private-package.json",
+        "sha256": "c60c27909f53346f90f5889b37ffceab1ec847c63d5e008b0de836c5ce6fa2a1"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/python.log",
+        "sha256": "24119b1675523c0d11ceb0c908bd078b63ac9f0ffe06fac4b30214d1638c8214"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/qualification-driver.log",
+        "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/rebind-framemapper.log",
+        "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/rebind-retrieval.log",
+        "sha256": "3fe980a0f9709b0a2d093ea2a65202e1e589d4893ac71be4272c165923b9e527"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/rebind-spatial.log",
+        "sha256": "60752725ea6f194f20ebc7150276eef9d351f09c52a8c6e784e05f6a10ca45df"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/reconstruction-driver.log",
+        "sha256": "c77daa964f40aa8a72537fdcded6fd65dc6d2ecff106cb7cf2d0a81ad54e3be2"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/retained-executions.png",
+        "sha256": "52b78cc3b1becfb6aba7851f4b3fad082cbf09f4fde370cd9b982e0471b0a3f1"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/retained-source-browser-driver.log",
+        "sha256": "fce585c4e305c5aa33c78486d327f884f647fe3a8b5faf490c1af5ba76baf95c"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/retained-source-browser.json",
+        "sha256": "b54a86941ac936b6ff485b455686a8916699f6db5181605f864838e8d30bd184"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/retained-source-forced-colors-390.png",
+        "sha256": "a07d70958529718afca61c32cce87e980b0b4c3f122dc406fd656479a2425d4b"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/retained-source.png",
+        "sha256": "9ee721d14c403a6a4f22ce087dbdfc7f39e7b6fc464e861b884187840cf9a994"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/retrieval-build.log",
+        "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/runtime-pins.log",
+        "sha256": "8209781f08e9964e0e4241e4bd66ae9045e95b2c9877e9dcf5ca535e7fa21a13"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/rust.log",
+        "sha256": "0d7287718bf484b6a16634096a490ea275a9a4bfb4b967d5c9e79330973472a4"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/source-manifest.json",
+        "sha256": "a9cd2a9c143c152b5399a5d15c863fcdad11704e1642a938f1790d414568aff0"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/spatial-build.log",
+        "sha256": "6a981e4e2a0c9af6dead9afee0224555ade213f42082f62ec9b38c4d1fc0dd36"
+      },
+      {
+        "path": "docs/qualification/native-attempts/history/before-runtime-input-freeze/typecheck.log",
+        "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+      }
+    ]
+  },
+  "sourceOnlyOfflineReproduction": "pass; same Linux host and preprovisioned hashed wheel/npm/Cargo caches",
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "scope": "Synchronous owner-only native accepted attempts and original-byte recovery/retention. No asynchronous queue/live statuses/browser submit, new replay lineage, complete failed-worker diagnostics, genuine source/model, production, physical hardware or named AT acceptance."
+}

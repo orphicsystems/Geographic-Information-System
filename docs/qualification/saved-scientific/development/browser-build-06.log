@@ -1,0 +1,4 @@
+
+> world-logistics-systems@0.1.0 build:map
+> node tools/build_map_workbench.mjs
+

@@ -1,0 +1,21 @@
+{
+  "sourceRevision": "sha256:19fb351d1a824815c42e0477249e929595fb5447a2819ce68e07477f1e510cfa",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_pdf_attachments.py",
+    "tests/test_spatial_ncp.py",
+    "tests/test_framemapper_ncp.py"
+  ],
+  "exitCode": 0,
+  "log": {
+    "path": "docs/qualification/native-async-attempts/post-reconstruction-runtime.log",
+    "sha256": "85859473370bc212c0a4a47e79039956e03fad5437f09cb5e54b9031e0050735"
+  },
+  "pins": {
+    "path": "docs/qualification/native-async-attempts/runtime-pins.log",
+    "sha256": "8209781f08e9964e0e4241e4bd66ae9045e95b2c9877e9dcf5ca535e7fa21a13"
+  }
+}

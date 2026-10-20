@@ -1,0 +1,27 @@
+EVENT_REQUEST 1792469597892 set-cutoff 1 {"cutoff":"2026-10-18T17:00:00Z","mode":"system-available-as-of"}
+CONSOLE_ERROR Failed to load resource: the server responded with a status of 400 (Bad Request) {"url":"http://127.0.0.1:44305/favicon.ico","line":0,"column":0,"lineNumber":0,"columnNumber":0}
+VIEW_RESPONSE 1792469597893 http://127.0.0.1:44305/api/state 200 0 undefined
+VIEW_RESPONSE 1792469597920 http://127.0.0.1:44305/api/event 200 1 undefined
+VIEW_RESPONSE 1792469597925 http://127.0.0.1:44305/api/projection?product=corridor&cutoff=2026-10-18T17%3A00%3A00Z&limit=100 200 2 undefined
+VIEW_RESPONSE 1792469598956 http://127.0.0.1:44305/api/saved-view 200 undefined undefined
+VIEW_RESPONSE 1792469599104 http://127.0.0.1:44305/api/saved-view/restore 200 3 undefined
+VIEW_RESPONSE 1792469599419 http://127.0.0.1:44305/api/state 200 3 undefined
+EVENT_REQUEST 1792469599491 set-cutoff 4 {"cutoff":"2026-10-18T17:00:00Z","mode":"system-available-as-of"}
+VIEW_RESPONSE 1792469599492 http://127.0.0.1:44305/api/state 200 3 undefined
+VIEW_RESPONSE 1792469599506 http://127.0.0.1:44305/api/event 200 4 undefined
+VIEW_RESPONSE 1792469599524 http://127.0.0.1:44305/api/projection?product=materials&cutoff=2026-10-18T17%3A00%3A00Z&limit=100 200 5 undefined
+EVENT_REQUEST 1792469599640 set-cutoff 6 {"cutoff":"2026-10-18T17:00:00Z","mode":"system-available-as-of"}
+VIEW_RESPONSE 1792469599649 http://127.0.0.1:44305/api/state 200 5 undefined
+VIEW_RESPONSE 1792469599657 http://127.0.0.1:44305/api/event 200 6 undefined
+VIEW_RESPONSE 1792469599671 http://127.0.0.1:44305/api/projection?product=corridor&cutoff=2026-10-18T17%3A00%3A00Z&limit=100 200 7 undefined
+HTTP_STATUS http://127.0.0.1:44305/api/retrieval 403
+CONSOLE_ERROR Failed to load resource: the server responded with a status of 403 (Forbidden) {"url":"http://127.0.0.1:44305/api/retrieval","line":0,"column":0,"lineNumber":0,"columnNumber":0}
+HTTP_FAILURE http://127.0.0.1:44305/api/retrieval 403 {"schema":"wls.map-error.v1","status":"refused","code":"access-revoked","retryable":false}
+file:///tmp/wls-browser-retrieval-diagnostic.mjs:65
+ if(errors.length||external.length)throw Error('BROWSER_CONSOLE_OR_EXTERNAL_REQUEST');receipt.status='pass';
+                                         ^
+
+Error: BROWSER_CONSOLE_OR_EXTERNAL_REQUEST
+    at file:///tmp/wls-browser-retrieval-diagnostic.mjs:65:42
+
+Node.js v24.19.0

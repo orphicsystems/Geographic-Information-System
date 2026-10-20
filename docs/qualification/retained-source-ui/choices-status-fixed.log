@@ -1,0 +1,46 @@
+✔ configured choices expose only opaque selectors and do not qualify source access (14.622165ms)
+✔ empty configured choices remain empty and do not discover retained records (1.007543ms)
+✔ choice quota is global across sessions and repeated listing consumes no extra entries (4.345707ms)
+✔ choice refresh preserves fixed expiry and monotonic expiry survives wall rollback (3.343231ms)
+✔ a shorter view horizon replaces choices without reusing their later advertised expiry (3.62061ms)
+✔ choice lookup binds actual session and every view scope field before source resolution (4.865242ms)
+✔ a choice that expires during a held resolver cannot create an undisclosed handle (57.022287ms)
+✔ a choice that is replaced during a held resolver cannot create an undisclosed handle (46.956293ms)
+✔ a replaced choice cannot retire a previously issued handle while its resolver is held (3.031733ms)
+✔ list expiry during the final synchronous context check is 410 rather than rights revocation (1.773251ms)
+✔ choice issuance uses one permit and can proceed beside one unfinished status response (3.00959ms)
+✔ status reauthorizes without resolving, reading bytes, or changing immutable handle expiry (3.993629ms)
+✔ status does not touch byte-cache LRU or create a cache hit (22.195213ms)
+✔ status lookup refuses another session or comparison before authorization (2.387605ms)
+✔ status cannot use an earlier byte-cache grant after current source access is refused (2.432351ms)
+✔ two status responses retain shared capacity through finish and explicit invalidation (3.543507ms)
+✔ new handles are clipped by rights and shorter reissue retires the old advertised expiry (3.551247ms)
+✔ status with a newly shorter rights horizon retires the handle with 410 and does not renew it (2.991174ms)
+✔ status cannot commit when its handle expires during authorization (1.796845ms)
+✔ session invalidation discards opaque choices before resolution (0.75467ms)
+✔ all invalidation discards opaque choices before resolution (0.534817ms)
+✔ close invalidation discards opaque choices before resolution (0.477283ms)
+✔ spatial assets default to no owner pins, including explicit empty occurrence lists (4.13695ms)
+✔ the owner-pin capability is readonly and survives a lexical reader wrapper (0.76104ms)
+✔ owner pins require a trusted view callback and a closed bounded schema (1.139848ms)
+✔ owner pin and occurrence quotas are enforced before any read (2.714126ms)
+✔ recorded readers reject pins outside their exact projection, product or purpose (0.961155ms)
+✔ an omitted or unpinned occurrence never reaches view authorization or Ledger (3.854605ms)
+✔ backend owner pins snapshot configuration and bind the complete owner scope (1.050477ms)
+✔ lookalike recorded projections cannot replace original query object identity (0.954285ms)
+✔ empty frozen object shape is not an opaque delivery authorization (2.153009ms)
+✔ backend resolve rejects malformed host options before authorization or reads (3.992497ms)
+✔ expired deadlines and aborted reads stop before the trusted view callback (1.543266ms)
+✔ reader asset adapters reject malformed options before checking opaque bindings (0.832015ms)
+✔ trusted view reads consume the backend aggregate budget before underlying read 257 (34.959253ms)
+✔ choice associations use only exact primary pins and preserve private configuration order (1.865006ms)
+✔ choice listing intersects an earlier view grant after a later successful fence (1.239034ms)
+✔ a failed final view fence returns no configured association list (0.671899ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 673.190586

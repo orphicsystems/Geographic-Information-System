@@ -1,0 +1,72 @@
+{
+  "schema": "wls.native-retention-migration-fixture.v1",
+  "baselineCommit": "4a06c8fa4626751fe3c8b534c2b5147c849eb519",
+  "baselineSourceRevision": "sha256:d44a08b16095c672ed3b856f7a985e53873b5a32037ed441fbea5a086b1ee1db",
+  "scope": "Authored transport/control fixture; preserves pre-outcome canonical retention contract, not genuine native seals or rights.",
+  "receiptId": "wls:ncp-attempt:execution-7692c3ad3540bb803c020b3aee66cd88",
+  "records": [
+    {
+      "id": "wls:ncp-attempt:execution-7692c3ad3540bb803c020b3aee66cd88:source",
+      "byteDigest": "sha256:702e660ee05b50a31e0e76eb89537ed440cf1a04f5256cf9d471c1cee910b9fb",
+      "candidateDigest": "sha256:4a68c75bdebeccf949502c6bbb3ee418a51cd3d070c15bf6592cb1baf6720a12",
+      "releaseId": "wls:release:73615ff57b5dcc7e7c5f24b0f4232f48b270aaccfedd45b86666a2c1eb3885b9",
+      "corpusId": "wls:documents",
+      "authority": "fixture:async-controller-owner",
+      "ruledAt": "2026-10-20T01:00:00Z"
+    },
+    {
+      "id": "wls:ncp-attempt:execution-7692c3ad3540bb803c020b3aee66cd88:input-experiment",
+      "byteDigest": "sha256:b3d7cb54c118ba5bc0d5cd16e5134a0450587cd3a72664c6bec097fc4a2a971b",
+      "candidateDigest": "sha256:08ee881c829c42577dc81559939cf0197ed27e000faa363dc61d870eb1fa6820",
+      "releaseId": "wls:release:73615ff57b5dcc7e7c5f24b0f4232f48b270aaccfedd45b86666a2c1eb3885b9",
+      "corpusId": "wls:documents",
+      "authority": "fixture:async-controller-owner",
+      "ruledAt": "2026-10-20T01:00:00Z"
+    },
+    {
+      "id": "wls:ncp-attempt:execution-7692c3ad3540bb803c020b3aee66cd88:output-experiment",
+      "byteDigest": "sha256:b3d7cb54c118ba5bc0d5cd16e5134a0450587cd3a72664c6bec097fc4a2a971b",
+      "candidateDigest": "sha256:9bb6cf625512de47276b674ff670ad9a05cb438713b8a628953111efc3211d30",
+      "releaseId": "wls:release:73615ff57b5dcc7e7c5f24b0f4232f48b270aaccfedd45b86666a2c1eb3885b9",
+      "corpusId": "wls:documents",
+      "authority": "fixture:async-controller-owner",
+      "ruledAt": "2026-10-20T01:00:00Z"
+    },
+    {
+      "id": "wls:ncp-attempt:execution-7692c3ad3540bb803c020b3aee66cd88:graph-run",
+      "byteDigest": "sha256:695feea8a7b13626bfc2be291aa94d99bbc0f0f6b97790ed9daba043bc26b9fb",
+      "candidateDigest": "sha256:5816616c8e3816dd9df5be6cefd0f0a1595f692f40e9766459e20eade11dad90",
+      "releaseId": "wls:release:73615ff57b5dcc7e7c5f24b0f4232f48b270aaccfedd45b86666a2c1eb3885b9",
+      "corpusId": "wls:documents",
+      "authority": "fixture:async-controller-owner",
+      "ruledAt": "2026-10-20T01:00:00Z"
+    },
+    {
+      "id": "wls:ncp-attempt:execution-7692c3ad3540bb803c020b3aee66cd88:workspace",
+      "byteDigest": "sha256:6894685dc881dd3679e84bdff30bdd849bf3ce0d87247a936db28cb8cdb62aaa",
+      "candidateDigest": "sha256:77c169ab8279c08869988bdbe99bdcf5b33a3e23c84962f731bef347720c0ca4",
+      "releaseId": "wls:release:73615ff57b5dcc7e7c5f24b0f4232f48b270aaccfedd45b86666a2c1eb3885b9",
+      "corpusId": "wls:documents",
+      "authority": "fixture:async-controller-owner",
+      "ruledAt": "2026-10-20T01:00:00Z"
+    },
+    {
+      "id": "wls:ncp-attempt:execution-7692c3ad3540bb803c020b3aee66cd88:response",
+      "byteDigest": "sha256:0bf3cd33fdd5d29ae2d526ced7ae138e022fdd2aa5a7a456b500a0f83fe3f871",
+      "candidateDigest": "sha256:67af80a016827acbb242d0c3e33850c648114d5b62f076d6982ebbd7d7ab10d0",
+      "releaseId": "wls:release:73615ff57b5dcc7e7c5f24b0f4232f48b270aaccfedd45b86666a2c1eb3885b9",
+      "corpusId": "wls:documents",
+      "authority": "fixture:async-controller-owner",
+      "ruledAt": "2026-10-20T01:00:00Z"
+    },
+    {
+      "id": "wls:ncp-attempt:execution-7692c3ad3540bb803c020b3aee66cd88",
+      "byteDigest": "sha256:3e70e65d6ca7946811a6c9550f9813bb080abbf1f3eb0013daa951baf212428a",
+      "candidateDigest": "sha256:040dbffd209d6979cc9c1dda5ae4e68b6ac0dd7d51a0fc3770cebebff51821b5",
+      "releaseId": "wls:release:73615ff57b5dcc7e7c5f24b0f4232f48b270aaccfedd45b86666a2c1eb3885b9",
+      "corpusId": "wls:documents",
+      "authority": "fixture:async-controller-owner",
+      "ruledAt": "2026-10-20T01:00:00Z"
+    }
+  ]
+}

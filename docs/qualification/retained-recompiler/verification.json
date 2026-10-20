@@ -1,0 +1,227 @@
+{
+  "schema": "wls.retained-recompiler-checkpoint.v1",
+  "sourceRevision": "sha256:50075d736804168d5aeed4b3e18baac8f8f6af4b5c76bbf6db71d92670de1cd5",
+  "sourceFiles": 752,
+  "recordedAt": "2026-10-20T16:42:12.473437+00:00",
+  "localStages": 9,
+  "pythonTests": 818,
+  "nodeTests": 574,
+  "rustTests": 80,
+  "originalRecompilerKernelChecks": 70,
+  "originalCrossInstrumentChecks": 4,
+  "postReconstructionRuntimeTests": 17,
+  "upstreamSourcePins": 219,
+  "maximumNativeAttempts": 8,
+  "maximumReplayAttempts": 7,
+  "sourceChangesFromPreviousCheckpoint": {
+    "added": [
+      "adapters/vendor/recompiler/src/cbsr/__main__.py",
+      "adapters/vendor/recompiler/tests/test_affine.py",
+      "adapters/vendor/recompiler/tests/test_cross_instrument.py",
+      "adapters/vendor/recompiler/validation/cross-instrument-pins.json",
+      "services/pipeline/affine.mjs",
+      "tests/affine-retained.test.mjs",
+      "tests/support/affine_fixture.py",
+      "tests/test_recompiler_upstream.py",
+      "tests/test_retained_affine.py"
+    ],
+    "changed": [
+      "docs/reference-inventory/vendored-runtime.json",
+      "python/wls/pipeline_worker.py",
+      "python/wls/retained_execution.py",
+      "services/pipeline/runtime.mjs",
+      "source-registry/native-async-attempt-owner-profile.json",
+      "source-registry/native-attempt-owner-profile.json",
+      "source-registry/native-diagnostic-attempt-owner-profile.json",
+      "tools/qualify.py"
+    ]
+  },
+  "previousSourceRevision": "sha256:2add6b2a4949bfe50fba07d46594f655259e74a81f28fbffd4dbc403c7cdfefd",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:50075d736804168d5aeed4b3e18baac8f8f6af4b5c76bbf6db71d92670de1cd5",
+    "files": 758,
+    "archive_digest": "sha256:d039ad6dad5f2a257e4b6c2ca94316596060c63b71f015afaab9b6b4c5e8249e",
+    "release_accepted": false
+  },
+  "artifacts": [
+    {
+      "path": "docs/qualification/retained-recompiler/contract.md",
+      "sha256": "a64132abd82e8ba5bbd056f6034be1ddfda0dfecab06476f4ecd77ccc1d2fe51"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/development/README.md",
+      "sha256": "7318f1edf32a55a4cfc88f02b53f31bba4bee299a0355cab800288fd439d8f63"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/development/node-final.log",
+      "sha256": "49319844dacc8ca5f51410feda915d2f85a1aec4e6f480976062d753b1ecefd3"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/development/node-initial.log",
+      "sha256": "ba9e6dd339a3d96a768403438fde6475a913e50a3a289585ee7b9e200c95c0ce"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/development/original-full-suite.log",
+      "sha256": "5f7d719c063616c0b7c19e7292b0f25c1fd29203b459265db4789b46ed725062"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/development/python-final.log",
+      "sha256": "fb6585b70547dda5957d4f1acf6f5e6b2bf649c9170c059e8fe7e329fed7f280"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/development/python-initial.log",
+      "sha256": "835397cace4782daddb1dbf948f29383ae680a2c31a63dd8c3e0f05f1fc1b8c6"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/development/read-guards-final.log",
+      "sha256": "0827aef88ad9b65335b0afd21607c90b72e47670ee559e377fd1b4768a63cc5a"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/development/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/github-intake-review.json",
+      "sha256": "a7c9e44586f9c4df5fd02b5323ce53cd1da97cdbdd44b43f5bd2d46f8576dd48"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/history/prior-code-profiles/native-async-attempt-owner-profile.json",
+      "sha256": "9654c147e718e5f0237ebfe9fde0984e8388126d81349ede1637a65ed6ce54d3"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/history/prior-code-profiles/native-attempt-owner-profile.json",
+      "sha256": "bea151ad07bdc6e9be5cc83293236737e2161607ca598e73c41a948eb21ebb9a"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/history/prior-code-profiles/native-diagnostic-attempt-owner-profile.json",
+      "sha256": "dc6059eb60af9b6cfe43e10acdb108a316e6d079726ba7532deda279fd141656"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/maximum-bounds.json",
+      "sha256": "88d53911707261bcc21790612537512d5b630e3d8ee4ed9dcfea64b00ea92b37"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/maximum-bounds.log",
+      "sha256": "3cc67e04fe6c3fa769019bcfc070b9db7b179f4f5740fb67cfda08bd4f8b36ce"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/maximum-replay-bounds.json",
+      "sha256": "51a14d3c3f34e492d2274e5938b92c880905e10c4d60864c68cd8a7a882dd378"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/maximum-replay-bounds.log",
+      "sha256": "51c188af06f4d439caa1be35e1af40dc9c7eceff54241129c70ec8c27bc65874"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/original-compatibility.json",
+      "sha256": "79fe407d75708dd833e08ea7433c89089aa3ec629b37f566fd7deb67e95a18d2"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/package-build.log",
+      "sha256": "dbf26ace064ffa4b0815197c21aa69a560225654eeebaa5a6291bddb02099fbe"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/post-reconstruction-runtime.log",
+      "sha256": "f7362daa2dc1740768fcedc746ee7386a9a8ad8bbc319d890d6546ffec57c6d9"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/profile-review.json",
+      "sha256": "7e92a98eba3e39ceffc3a8771b8a533959c80d406c1e44d81a09319a09e6d2bc"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualification-driver.log",
+      "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/checks.json",
+      "sha256": "3b092ce713ee998a94e084186b8568d644557378ca7f9932be3ab45727d38166"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/clean-checkout.json",
+      "sha256": "29cede882724fb0ef90a742a4540112015467e862894a42f69a0c94c0a684c53"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/clean-checkout.log",
+      "sha256": "fdd49b1290df8c3935476739544156f36f2919a3f4195bc6060078ae04741c99"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/native-build.log",
+      "sha256": "8a10254974bbd1a52574924f2ba6e2e78269a27b8d61c996e00c4498f15edb56"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/node.log",
+      "sha256": "3d08cf3de099f479cdbbdda2b1544d7fe53076e8758c0a17cd367b5e3dcf32b6"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/private-package.json",
+      "sha256": "dbf26ace064ffa4b0815197c21aa69a560225654eeebaa5a6291bddb02099fbe"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/python.log",
+      "sha256": "459f7a50dc779749e22662d2369c846f2b72bc53f67eb62450b2c14b6dc0ac1f"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/release-gate.json",
+      "sha256": "03ad56a02f6bfa9f1ef110d2c1a0d2fc2f190cd2fb75310447514f1d4d768fc2"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/retrieval-build.log",
+      "sha256": "4b395c9c76c7f7fb5221d30df7320c7a2387ff3842c426dbee6a59a54b5cffab"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/rust.log",
+      "sha256": "64e3de45d27004f9b5aa201d20c22646734f8e9a273f19e549e2b9bbf6dd85ff"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/source-manifest.json",
+      "sha256": "7ae5d4afb1a0377b6fb255739316bf328cff3a1d69f7bc1a18c29b54f3a4a625"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/spatial-build.log",
+      "sha256": "fcce12e8e9a3743502ec98eb1888a43a32489c10219b715f931aa40675ed5311"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/rebind-retrieval.log",
+      "sha256": "3fe980a0f9709b0a2d093ea2a65202e1e589d4893ac71be4272c165923b9e527"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/rebind-spatial.log",
+      "sha256": "3fe980a0f9709b0a2d093ea2a65202e1e589d4893ac71be4272c165923b9e527"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/reconstruction-driver.log",
+      "sha256": "58fcc9bef468fd209053eb8e7517a96adbba2492964ac1d160eee6a1e5c9a2ba"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/report.md",
+      "sha256": "b4525054e06d12ea932216cbad4f7e98a90a608a48acbfe317745a53b72408ef"
+    },
+    {
+      "path": "docs/qualification/retained-recompiler/runtime-pins.log",
+      "sha256": "c7e0f0c51b27b7fc84aaaf983b4fb439e954632339e5316f387a66780746679c"
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32
+}

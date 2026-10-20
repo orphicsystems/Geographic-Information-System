@@ -1,0 +1,19 @@
+START rebind-spatial.log
+FINISH rebind-spatial.log 0
+START rebind-retrieval.log
+FINISH rebind-retrieval.log 0
+START rebind-framemapper.log
+FINISH rebind-framemapper.log 0
+START post-reconstruction-runtime.log
+FINISH post-reconstruction-runtime.log 0
+START runtime-pins.log
+FINISH runtime-pins.log 0
+START bounds-driver.log
+FINISH bounds-driver.log 0
+START retained-source-browser-driver.log
+FINISH retained-source-browser-driver.log 0
+START execution-browser-driver.log
+FINISH execution-browser-driver.log 0
+START package-driver.log
+FINISH package-driver.log 0
+{"schema": "wls.private-package-check.v1", "status": "pass", "source_revision": "sha256:4b6763314aea667f442caebbf6824423f183abdddd2a6391501285d995257f59", "files": 689, "archive_digest": "sha256:13955ab14e8ae25904b4ae8dac26bfe916c45a5636d41c105107b953832c1322", "release_accepted": false}

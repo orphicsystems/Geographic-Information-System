@@ -1,0 +1,58 @@
+{
+  "schema": "wls.review-time-native-check.v1",
+  "status": "pass",
+  "scope": "Actual Ledger and native HTTP inspection with authored graph source/permission declarations and Xvfb/lavapipe software rendering. No physical GPU, production, genuine source rights or named AT qualification.",
+  "sourceRevision": "unfrozen-development",
+  "binarySha256": "c1f16408070a0024ab51fe2c62544f1217e912701afe452b2e78cb63f709b1d0",
+  "xvfbSha256": "14e8ec7d8209bbaf105f9ade27a80b65f01709346690d18fbadb6116ada34912",
+  "softwareIcdSha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+  "processes": [
+    {
+      "mode": "save",
+      "status": "pass",
+      "softwareAdapter": "REVIEW_TIME_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan",
+      "screenshot": "/workspace/World-Logistics-System/docs/qualification/review-time/development/native-01/native-review-time-save.png",
+      "screenshotSha256": "0d777b7e06b7e21aa03bfc1f644f08d1fe6a0b22d3f9c1276373ce791fa612b5"
+    },
+    {
+      "mode": "reopen",
+      "status": "pass",
+      "softwareAdapter": "REVIEW_TIME_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan",
+      "screenshot": "/workspace/World-Logistics-System/docs/qualification/review-time/development/native-01/native-review-time-reopen.png",
+      "screenshotSha256": "0d777b7e06b7e21aa03bfc1f644f08d1fe6a0b22d3f9c1276373ce791fa612b5"
+    },
+    {
+      "mode": "revoked",
+      "status": "pass",
+      "softwareAdapter": "REVIEW_TIME_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan"
+    }
+  ],
+  "savedSelection": {
+    "schema": "wls.saved-graph-selection.v2",
+    "scope": {
+      "product": "materials",
+      "projectionRef": "fixture:chart:materials:projection",
+      "cutoff": "2026-10-20T21:53:28.386Z",
+      "inputCutoff": "2026-10-19T00:20:00Z"
+    },
+    "purpose": "fixture:product-charts",
+    "graphDigest": "sha256:4c74fbba1a5a62e58a2918d871a6736e676c054b0d29da5e728607a9228413b2",
+    "recordRef": "fixture:graph:source",
+    "recordDigest": "sha256:eb060af41b534477ab7ab2d5a1f448891f43e8b5917844e3003c12ba96ebe338",
+    "review": {
+      "schema": "wls.original-review-time.v1",
+      "effectiveAt": "2026-10-19T08:00:00.125-04:00"
+    }
+  },
+  "savedFileSha256": "39f4e4da15a9f8faa9061c17cb6151f11479f3d16cf9c9edc31d7d0de9f64e4a",
+  "checks": {
+    "selectionMethod": "programmatic end-to-end; actual pointer and input controls tested separately",
+    "exactReviewTimeAcrossRestarts": "pass",
+    "separateProcessReopen": "pass",
+    "sameOriginalGraphAndSource": "pass",
+    "privateFileUnchanged": "pass",
+    "pendingSaveRefused": "pass",
+    "graphSourceRevoked": "pass",
+    "noReadTimeAnalysisOrAdmission": "pass"
+  }
+}

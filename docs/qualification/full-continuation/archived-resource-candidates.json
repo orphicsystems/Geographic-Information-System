@@ -1,0 +1,56 @@
+[
+  {
+    "archive": "Argus-master.zip",
+    "archiveSha256": "8388a9e6ca7f7e16391acdf09b38dfa69a440928ccd572a99608a8fe80bd8fc0",
+    "modelOrGeospatialFiles": [],
+    "inspection": "Filename/size metadata only; a bundled asset does not establish model, imagery, label or use-rights qualification."
+  },
+  {
+    "archive": "Notations-FrameMapper-RunTime-claude-osiris-physical-economy-7o9g2w.zip",
+    "archiveSha256": "0451f076215083eaade9718f9981a49ebab5915006786ab8f1d779f0e78707d4",
+    "modelOrGeospatialFiles": [],
+    "inspection": "Filename/size metadata only; a bundled asset does not establish model, imagery, label or use-rights qualification."
+  },
+  {
+    "archive": "geoai-main.zip",
+    "archiveSha256": "f0fc989ceb3ce17ecac70df944784211459e2c1c939b3752908ec3582b116adf",
+    "modelOrGeospatialFiles": [],
+    "inspection": "Filename/size metadata only; a bundled asset does not establish model, imagery, label or use-rights qualification."
+  },
+  {
+    "archive": "RustGIS-main.zip",
+    "archiveSha256": "ba416b79c9ec62428d0a08bdab5a04fc2ed222a194bdd3bae5973999ad63782e",
+    "modelOrGeospatialFiles": [],
+    "inspection": "Filename/size metadata only; a bundled asset does not establish model, imagery, label or use-rights qualification."
+  },
+  {
+    "archive": "geolibre-rust-main.zip",
+    "archiveSha256": "7711a6e9435adfa99e60164a082f60fe3aced0f813633f10534c795b1464a650",
+    "modelOrGeospatialFiles": [
+      {
+        "path": "geolibre-rust-main/examples/sample.tif",
+        "bytes": 3751,
+        "compressedBytes": 2090
+      }
+    ],
+    "inspection": "Filename/size metadata only; a bundled asset does not establish model, imagery, label or use-rights qualification."
+  },
+  {
+    "archive": "Notations-Surface-RunTime-main.zip",
+    "archiveSha256": "36141c1a2cd11b0002d3d3ce946f70d496a05ae59833d20a7e7ec771fdd4c782",
+    "modelOrGeospatialFiles": [],
+    "inspection": "Filename/size metadata only; a bundled asset does not establish model, imagery, label or use-rights qualification."
+  },
+  {
+    "archive": "Notations-State-Recompiler-main.zip",
+    "archiveSha256": "283e6aa4e68d6169618b50e02eb2bb8672a1a94bf9b8a5b30c3004a8ea3df37a",
+    "modelOrGeospatialFiles": [],
+    "inspection": "Filename/size metadata only; a bundled asset does not establish model, imagery, label or use-rights qualification."
+  },
+  {
+    "archive": "Notations-Calibration-Runtime-main.zip",
+    "archiveSha256": "bb24b6232b84a0f429b8e8038166869d186509e135136d1ac698980e4feddc42",
+    "modelOrGeospatialFiles": [],
+    "inspection": "Filename/size metadata only; a bundled asset does not establish model, imagery, label or use-rights qualification."
+  }
+]

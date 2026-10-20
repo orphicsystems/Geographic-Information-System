@@ -1,0 +1,35 @@
+{
+  "schema": "wls.geometry-editor-lifecycle.v1",
+  "status": "pass",
+  "sourceRevision": "unfrozen-development",
+  "scope": "Actual selected editor, CPU Chromium, authored geometry; no physical GPU or named AT acceptance.",
+  "errors": [],
+  "externalRequests": [],
+  "browser": "154.0.8037.57",
+  "result": {
+    "observations": [
+      {
+        "cycle": 0,
+        "rapidDrawEditCancel": "pass",
+        "hostPaintPreserved": "pass",
+        "resourcesRemoved": "pass",
+        "pendingInitializationCancelled": "pass"
+      },
+      {
+        "cycle": 1,
+        "rapidDrawEditCancel": "pass",
+        "hostPaintPreserved": "pass",
+        "resourcesRemoved": "pass",
+        "pendingInitializationCancelled": "pass"
+      },
+      {
+        "cycle": 2,
+        "rapidDrawEditCancel": "pass",
+        "hostPaintPreserved": "pass",
+        "resourcesRemoved": "pass",
+        "pendingInitializationCancelled": "pass"
+      }
+    ],
+    "errors": []
+  }
+}

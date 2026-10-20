@@ -1,0 +1,23 @@
+START rebind-spatial.log
+FINISH rebind-spatial.log 0
+START rebind-retrieval.log
+FINISH rebind-retrieval.log 0
+START rebind-framemapper.log
+FINISH rebind-framemapper.log 0
+START post-reconstruction-runtime.log
+FINISH post-reconstruction-runtime.log 0
+START runtime-pins.log
+FINISH runtime-pins.log 0
+START source-panel-lifecycle-driver.log
+FINISH source-panel-lifecycle-driver.log 0
+START retained-source-browser-driver.log
+FINISH retained-source-browser-driver.log 0
+START execution-browser-driver.log
+FINISH execution-browser-driver.log 0
+START retrieval-wrapper-driver.log
+FINISH retrieval-wrapper-driver.log 0
+START narrative-browser-driver.log
+FINISH narrative-browser-driver.log 0
+START package-driver.log
+FINISH package-driver.log 0
+{"sourceRevision": "sha256:29c4420d1020f42ab6aa2e032574e6a9ea8498a8f9fbfde189d6227cf108f395", "package": {"schema": "wls.private-package-check.v1", "status": "pass", "source_revision": "sha256:29c4420d1020f42ab6aa2e032574e6a9ea8498a8f9fbfde189d6227cf108f395", "files": 616, "archive_digest": "sha256:22518d0b43899617b37bb85761df5fd4ab43f49a9c0e880418c109e49c2842e9", "release_accepted": false}}

@@ -1,0 +1,50 @@
+[
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/README.md",
+    "sha256": "094e9bb8c2e2ff3bf6c63c9e6a2f8face763e44e5abc76604fcc4f9f09a4b81f"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/inputs/services/pipeline/native-async-attempts.mjs",
+    "sha256": "323565ada27087e1c3d4d12f56bf6f54304322b30419795ea12a69cbc14d3f1d"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/inputs/tests/native-diagnostic-controller.test.mjs",
+    "sha256": "33f4e88a0c27e8d851b3cb676369f9cb0fefbb61ae55b0a8c6722add11c05d4e"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/checks.json",
+    "sha256": "d3b9490ba631e37d51b85d3dcdb703cb80ccb71cbb5f00cef5f2e5ababea2346"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/framemapper-build.log",
+    "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/map-build.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/node.log",
+    "sha256": "29c8ef7ac812067841ea8f1d5c6c45ee4352835c7dd8a529a9902d30c75a2b1c"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/python.log",
+    "sha256": "a4e6e89147466f7a0da59b5b3cc75aa90f0c6b53e3c7b2082b9d366b136935a1"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/retrieval-build.log",
+    "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/spatial-build.log",
+    "sha256": "60752725ea6f194f20ebc7150276eef9d351f09c52a8c6e784e05f6a10ca45df"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/qualification-driver.log",
+    "sha256": "0da73447ea8f9543da058dd67009fae0819dc34a94487eb86f2f9a2563762e3d"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/source-manifest.json",
+    "sha256": "d3b5db919fabfc5200da849aaff109175145f535fa8418f4b6d8d516ff662643"
+  }
+]

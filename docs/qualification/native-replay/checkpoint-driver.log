@@ -1,0 +1,8 @@
+/workspace/World-Logistics-System/local-results/clean-checkout-1792499010723234568/.venv 0
+requirements.hashed.lock 0
+--ignore-scripts 0
+tools/check_runtime_pins.py 0
+tools/qualify.py 0
+{"tasks": 104, "d1Sections": 32, "counts": {"T": {"pass": 3, "partial": 42, "not-run": 3}, "F": {"pass": 24}, "M": {"partial": 27, "not-enabled": 5}}, "issues": [], "allOrdersComplete": false}
+{"releaseDecision": "no-go", "open": 83, "sourceRevision": "sha256:d44a08b16095c672ed3b856f7a985e53873b5a32037ed441fbea5a086b1ee1db"}
+{"sourceRevision": "sha256:d44a08b16095c672ed3b856f7a985e53873b5a32037ed441fbea5a086b1ee1db", "counts": {"python": 733, "node": 552, "rust": 70}, "maximumObserved": {"wireBytes": 232507, "framedBytes": 321935, "claimFrameBytes": 11286, "terminalFrameBytes": 310185}, "openReleaseGates": 83}

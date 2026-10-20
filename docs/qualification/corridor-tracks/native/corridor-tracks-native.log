@@ -1,0 +1,4 @@
+CORRIDOR_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan
+CORRIDOR_NATIVE_INSPECTED: wls:candidate:ba089b2f429c641de3d2f08b2f6f7c542226232e40497de267914493a5c246ff:0
+CORRIDOR_NATIVE_READY_FOR_REVOCATION
+CORRIDOR_NATIVE_PASSED: original clocks, exact selected support and source revocation

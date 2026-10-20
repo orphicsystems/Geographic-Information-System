@@ -1,0 +1,583 @@
+{
+  "schema": "wls.native-replay-bounds-check.v1",
+  "status": "pass",
+  "sourceRevision": "sha256:3210c84dfce14e0a7675dd1a046360c2db5d1267f1578f84d3076dc35400ae24",
+  "sourceFiles": 701,
+  "recordedAt": "2026-10-20T12:16:44.672432+00:00",
+  "scope": "Actual pinned NCP/WorkerHost original-byte execution/replay with authored Point inputs and standalone replay control bytes. No Ledger source-rights decision, admitted replay intent, genuine source, production or physical-hardware acceptance. Actual native Ledger replay integration is separately tested.",
+  "profiles": [
+    {
+      "profile": "maximum-features",
+      "phase": "original",
+      "attempt": "original",
+      "ownerScope": {
+        "inputRef": "fixture:native-request",
+        "sourceRef": "fixture:native-source",
+        "sourceDigest": "sha256:363515e75b2a09006dce0276cf37cfdabaddeaa5913a379557b232d84667d79f",
+        "product": "corridor",
+        "purpose": "fixture-native-point-inspection",
+        "cutoff": "2020-01-01T01:00:00Z",
+        "inputClosureDigest": "sha256:30d018148a912aadde557fc0d758f16533995e2172154aa57d285dc3e30e50c2"
+      },
+      "sourceBytes": 4096,
+      "sourceSha256": "sha256:363515e75b2a09006dce0276cf37cfdabaddeaa5913a379557b232d84667d79f",
+      "features": 16,
+      "selectedFields": 4,
+      "framedPath": "local-results/native-replay-bounds-1792498604672163280/maximum-features-original-frames.ndjson",
+      "framedSha256": "sha256:795f5b3cc6b1489b9d7ae34fcb8beeec4e0673050e218014aee8b33883b3ed58",
+      "framedBytes": 318446,
+      "frameBytes": [
+        8140,
+        401,
+        309905
+      ],
+      "wireBytes": 232297,
+      "wireSha256": "sha256:819654d15b294f7b232bebf66193122eb2bdf03b58f2277dd1832709aefe6f46",
+      "nativeInspection": {
+        "schema": "wls.native-attempt-source-inspection.v1",
+        "operation": "wls.geo.inspect-source.v1",
+        "sessionId": "session-c2278b41166143749dde72b51be8f9c0",
+        "executionId": "execution-450b6a7c0e2c4569ac087ad32da91ecb",
+        "resultId": "result-f6a3344fd20342f6864a83049d5fa6a2",
+        "recordingFile": "recording-9159cd79982ad3659f8500a39e8956ea2f2b8264c8fb0c5a41693d6ee23a69df.json",
+        "disposition": "completed",
+        "retentionEligible": true
+      },
+      "originalNativeInspection": null,
+      "runtime": {
+        "provider": "wls.native-attempt-point-4k-async-worker.v1",
+        "codeDigest": "sha256:5c620075bb0839f65bc078aad3f0ab3fdf676480b5fbc53932497a372338f1e0",
+        "operationId": "wls.geo.inspect-source.v1",
+        "isolation": "cpu/subprocess/resource-limits",
+        "resourcePolicy": {
+          "input_bytes": 1048576,
+          "output_bytes": 1048576,
+          "memory_bytes": 1073741824,
+          "cpu_seconds": 10,
+          "wall_seconds": 15
+        },
+        "ownerScopeDigest": "sha256:0054f52c38a987b494f10ac394fe64c949362d8c420492134123fa1dc29289d7",
+        "nativeCommit": "861e29fa8f78e3f953991ca7f5f62790a3088df7",
+        "adapterCodeDigest": "sha256:e7d528ce164ce7a8b1d31e8ddbe157054ffc794bb27d238aad6f5e229e679e27"
+      },
+      "artifacts": [
+        {
+          "role": "input-source",
+          "sizeBytes": 915,
+          "sha256": "sha256:9159cd79982ad3659f8500a39e8956ea2f2b8264c8fb0c5a41693d6ee23a69df"
+        },
+        {
+          "role": "input-inspection",
+          "sizeBytes": 3406,
+          "sha256": "sha256:973738c3610e13ea540b710d701c2cc0e8224db90de683270145727376988791"
+        },
+        {
+          "role": "experiment",
+          "sizeBytes": 9086,
+          "sha256": "sha256:8a390f19f2ab883c3beb95f91096b0873d42d4432a066916913ce7d5e22f438f"
+        },
+        {
+          "role": "graph-run",
+          "sizeBytes": 84068,
+          "sha256": "sha256:41c2ad9a92747e671d76ea16ca4b72419a51b8d533209482745238786af1204a"
+        },
+        {
+          "role": "workspace",
+          "sizeBytes": 72116,
+          "sha256": "sha256:acbba40f68fcbb63d4109567d5f118df91ce19cf99396643da95e257d9c8b853"
+        },
+        {
+          "role": "response",
+          "sizeBytes": 1333,
+          "sha256": "sha256:9491f1aa4b58c576d4bafe3aaef8d2211ceb498c98b8a82807f6d5ce69a52a06"
+        }
+      ],
+      "maxStringCharacters": 18572,
+      "maxStringUtf8Bytes": 18572,
+      "maxDepth": 13,
+      "nodeFramedReadback": "pass"
+    },
+    {
+      "profile": "maximum-features",
+      "phase": "replay",
+      "attempt": "replay_a22829fac8acc5402a3ce64589e8e31147c225777c1ea3d6bb1eb1f6767b9f86",
+      "ownerScope": {
+        "inputRef": "fixture:native-request",
+        "sourceRef": "fixture:native-source",
+        "sourceDigest": "sha256:363515e75b2a09006dce0276cf37cfdabaddeaa5913a379557b232d84667d79f",
+        "product": "corridor",
+        "purpose": "fixture-native-point-inspection",
+        "cutoff": "2020-01-01T01:00:00Z",
+        "inputClosureDigest": "sha256:30d018148a912aadde557fc0d758f16533995e2172154aa57d285dc3e30e50c2"
+      },
+      "sourceBytes": 4096,
+      "sourceSha256": "sha256:363515e75b2a09006dce0276cf37cfdabaddeaa5913a379557b232d84667d79f",
+      "features": 16,
+      "selectedFields": 4,
+      "framedPath": "local-results/native-replay-bounds-1792498604672163280/maximum-features-replay-frames.ndjson",
+      "framedSha256": "sha256:4fff4f1de854c8a3b2d6e54ff362ebf2f6426467365ccb2f62b7c8710656340d",
+      "framedBytes": 321935,
+      "frameBytes": [
+        11286,
+        464,
+        310185
+      ],
+      "wireBytes": 232507,
+      "wireSha256": "sha256:11364a24df06bfd8575cf5113d801a131e31a38d553cb939aa72f5df16796ee3",
+      "nativeInspection": {
+        "schema": "wls.native-attempt-source-inspection.v1",
+        "operation": "wls.geo.inspect-source.v1",
+        "sessionId": "session-a1cce08a13f044e39e0f3bee03797d8e",
+        "executionId": "execution-98649a55d3714bb380ebabe5eae55cf7",
+        "resultId": "result-3f57ae489f0d48a3bbd5ffef8bc57237",
+        "recordingFile": "recording-9159cd79982ad3659f8500a39e8956ea2f2b8264c8fb0c5a41693d6ee23a69df.json",
+        "disposition": "completed",
+        "retentionEligible": true
+      },
+      "originalNativeInspection": {
+        "schema": "wls.native-attempt-source-inspection.v1",
+        "operation": "wls.geo.inspect-source.v1",
+        "sessionId": "session-c2278b41166143749dde72b51be8f9c0",
+        "executionId": "execution-450b6a7c0e2c4569ac087ad32da91ecb",
+        "resultId": "result-f6a3344fd20342f6864a83049d5fa6a2",
+        "recordingFile": "recording-9159cd79982ad3659f8500a39e8956ea2f2b8264c8fb0c5a41693d6ee23a69df.json",
+        "disposition": "completed",
+        "retentionEligible": true
+      },
+      "runtime": {
+        "provider": "wls.native-attempt-point-4k-async-worker.v1",
+        "codeDigest": "sha256:5c620075bb0839f65bc078aad3f0ab3fdf676480b5fbc53932497a372338f1e0",
+        "operationId": "wls.geo.inspect-source.v1",
+        "isolation": "cpu/subprocess/resource-limits",
+        "resourcePolicy": {
+          "input_bytes": 1048576,
+          "output_bytes": 1048576,
+          "memory_bytes": 1073741824,
+          "cpu_seconds": 10,
+          "wall_seconds": 15
+        },
+        "ownerScopeDigest": "sha256:0054f52c38a987b494f10ac394fe64c949362d8c420492134123fa1dc29289d7",
+        "nativeCommit": "861e29fa8f78e3f953991ca7f5f62790a3088df7",
+        "adapterCodeDigest": "sha256:e7d528ce164ce7a8b1d31e8ddbe157054ffc794bb27d238aad6f5e229e679e27"
+      },
+      "artifacts": [
+        {
+          "role": "input-source",
+          "sizeBytes": 915,
+          "sha256": "sha256:9159cd79982ad3659f8500a39e8956ea2f2b8264c8fb0c5a41693d6ee23a69df"
+        },
+        {
+          "role": "input-inspection",
+          "sizeBytes": 3406,
+          "sha256": "sha256:973738c3610e13ea540b710d701c2cc0e8224db90de683270145727376988791"
+        },
+        {
+          "role": "experiment",
+          "sizeBytes": 9086,
+          "sha256": "sha256:8a390f19f2ab883c3beb95f91096b0873d42d4432a066916913ce7d5e22f438f"
+        },
+        {
+          "role": "graph-run",
+          "sizeBytes": 84068,
+          "sha256": "sha256:60bb34bc91ee8b0f1b874b169e0420d74ecffd495bf6323b43b72f483af8d454"
+        },
+        {
+          "role": "workspace",
+          "sizeBytes": 72116,
+          "sha256": "sha256:e179ee8c72cafb11230cc44d1210d17ddb7ccda86e70d4ce730573bc43f6126d"
+        },
+        {
+          "role": "response",
+          "sizeBytes": 1396,
+          "sha256": "sha256:0b7f1492c9a5d5c70e56777ca583b6d9f206b6acf81f5c15d43291898a01830b"
+        }
+      ],
+      "maxStringCharacters": 18572,
+      "maxStringUtf8Bytes": 18572,
+      "maxDepth": 13,
+      "nodeFramedReadback": "pass"
+    },
+    {
+      "profile": "controls",
+      "phase": "original",
+      "attempt": "original",
+      "ownerScope": {
+        "inputRef": "fixture:native-request",
+        "sourceRef": "fixture:native-source",
+        "sourceDigest": "sha256:f507310ae5e5d05762a120c80b5dd0c721a7e2ff0042f5e4a79444df2879783a",
+        "product": "corridor",
+        "purpose": "fixture-native-point-inspection",
+        "cutoff": "2020-01-01T01:00:00Z",
+        "inputClosureDigest": "sha256:30d018148a912aadde557fc0d758f16533995e2172154aa57d285dc3e30e50c2"
+      },
+      "sourceBytes": 4096,
+      "sourceSha256": "sha256:f507310ae5e5d05762a120c80b5dd0c721a7e2ff0042f5e4a79444df2879783a",
+      "features": 1,
+      "selectedFields": 8,
+      "framedPath": "local-results/native-replay-bounds-1792498604672163280/controls-original-frames.ndjson",
+      "framedSha256": "sha256:0b6fee308d9ae87e374b0f97ea26770c1375853f0b823f5b9a05e058ad5b6e72",
+      "framedBytes": 278294,
+      "frameBytes": [
+        8140,
+        401,
+        269753
+      ],
+      "wireBytes": 202185,
+      "wireSha256": "sha256:4b4536e6b3d821587595cf5ce91bbddc250b864b9f6c7b772c5cab85aae6f398",
+      "nativeInspection": {
+        "schema": "wls.native-attempt-source-inspection.v1",
+        "operation": "wls.geo.inspect-source.v1",
+        "sessionId": "session-d60463af8dfa4ccb8706f5a9008a445a",
+        "executionId": "execution-90937d83a07a4ebdb9a933117d1a0dca",
+        "resultId": "result-f598f0e76fbc4082b16e7f50015d0464",
+        "recordingFile": "recording-20197aa3284ec45967638751f013eb5773351fdc4a8e75f8990bcf25bd5b8c92.json",
+        "disposition": "completed",
+        "retentionEligible": true
+      },
+      "originalNativeInspection": null,
+      "runtime": {
+        "provider": "wls.native-attempt-point-4k-async-worker.v1",
+        "codeDigest": "sha256:5c620075bb0839f65bc078aad3f0ab3fdf676480b5fbc53932497a372338f1e0",
+        "operationId": "wls.geo.inspect-source.v1",
+        "isolation": "cpu/subprocess/resource-limits",
+        "resourcePolicy": {
+          "input_bytes": 1048576,
+          "output_bytes": 1048576,
+          "memory_bytes": 1073741824,
+          "cpu_seconds": 10,
+          "wall_seconds": 15
+        },
+        "ownerScopeDigest": "sha256:7310f6bd2b7d827a8681dadf1d65853ec7d3cddde0af4fb6ac06ca112c99abc9",
+        "nativeCommit": "861e29fa8f78e3f953991ca7f5f62790a3088df7",
+        "adapterCodeDigest": "sha256:e7d528ce164ce7a8b1d31e8ddbe157054ffc794bb27d238aad6f5e229e679e27"
+      },
+      "artifacts": [
+        {
+          "role": "input-source",
+          "sizeBytes": 915,
+          "sha256": "sha256:20197aa3284ec45967638751f013eb5773351fdc4a8e75f8990bcf25bd5b8c92"
+        },
+        {
+          "role": "input-inspection",
+          "sizeBytes": 4298,
+          "sha256": "sha256:ed357555a4d2d2fb6798dca035c1bc676d62b8c20f87ad328b1831d1d3f3b03d"
+        },
+        {
+          "role": "experiment",
+          "sizeBytes": 5213,
+          "sha256": "sha256:ae47739847a9d82ca6c72ea58006dac0bf41a8129f28230205083fa98ca0799c"
+        },
+        {
+          "role": "graph-run",
+          "sizeBytes": 71197,
+          "sha256": "sha256:06e18ff23e49e40e78bcdd0816b15449b53b22303712e7fcb924d4384b7396a3"
+        },
+        {
+          "role": "workspace",
+          "sizeBytes": 65384,
+          "sha256": "sha256:55dbdddb4b21ccd5940b5b5740bf1424b3b21c637679bf2ced19e74fe6ec1a89"
+        },
+        {
+          "role": "response",
+          "sizeBytes": 1333,
+          "sha256": "sha256:1b6e6e5e138d14c6589a945237e1896636a600e9ca8ff243a854a9d4c96028e1"
+        }
+      ],
+      "maxStringCharacters": 23792,
+      "maxStringUtf8Bytes": 23792,
+      "maxDepth": 13,
+      "nodeFramedReadback": "pass"
+    },
+    {
+      "profile": "controls",
+      "phase": "replay",
+      "attempt": "replay_6bc883986e3feaef4ec610acf03a6a3d7a0d57fcedc3d850da4770acd8f96950",
+      "ownerScope": {
+        "inputRef": "fixture:native-request",
+        "sourceRef": "fixture:native-source",
+        "sourceDigest": "sha256:f507310ae5e5d05762a120c80b5dd0c721a7e2ff0042f5e4a79444df2879783a",
+        "product": "corridor",
+        "purpose": "fixture-native-point-inspection",
+        "cutoff": "2020-01-01T01:00:00Z",
+        "inputClosureDigest": "sha256:30d018148a912aadde557fc0d758f16533995e2172154aa57d285dc3e30e50c2"
+      },
+      "sourceBytes": 4096,
+      "sourceSha256": "sha256:f507310ae5e5d05762a120c80b5dd0c721a7e2ff0042f5e4a79444df2879783a",
+      "features": 1,
+      "selectedFields": 8,
+      "framedPath": "local-results/native-replay-bounds-1792498604672163280/controls-replay-frames.ndjson",
+      "framedSha256": "sha256:1a97446cbf38b077867aa555e1b6803fc6d7483fd10a0c4cfdb0a9010dc808f2",
+      "framedBytes": 281779,
+      "frameBytes": [
+        11286,
+        464,
+        270029
+      ],
+      "wireBytes": 202391,
+      "wireSha256": "sha256:ad6674e9a70071ba3d97d556acd6f22277415e513747dabfff50252f3656eb91",
+      "nativeInspection": {
+        "schema": "wls.native-attempt-source-inspection.v1",
+        "operation": "wls.geo.inspect-source.v1",
+        "sessionId": "session-2ecce4661c6f4609a42212f80bfddad9",
+        "executionId": "execution-8a41a19bd6d1470e93d62a252723882e",
+        "resultId": "result-296a66ee1be14145b73049af8e3ee477",
+        "recordingFile": "recording-20197aa3284ec45967638751f013eb5773351fdc4a8e75f8990bcf25bd5b8c92.json",
+        "disposition": "completed",
+        "retentionEligible": true
+      },
+      "originalNativeInspection": {
+        "schema": "wls.native-attempt-source-inspection.v1",
+        "operation": "wls.geo.inspect-source.v1",
+        "sessionId": "session-d60463af8dfa4ccb8706f5a9008a445a",
+        "executionId": "execution-90937d83a07a4ebdb9a933117d1a0dca",
+        "resultId": "result-f598f0e76fbc4082b16e7f50015d0464",
+        "recordingFile": "recording-20197aa3284ec45967638751f013eb5773351fdc4a8e75f8990bcf25bd5b8c92.json",
+        "disposition": "completed",
+        "retentionEligible": true
+      },
+      "runtime": {
+        "provider": "wls.native-attempt-point-4k-async-worker.v1",
+        "codeDigest": "sha256:5c620075bb0839f65bc078aad3f0ab3fdf676480b5fbc53932497a372338f1e0",
+        "operationId": "wls.geo.inspect-source.v1",
+        "isolation": "cpu/subprocess/resource-limits",
+        "resourcePolicy": {
+          "input_bytes": 1048576,
+          "output_bytes": 1048576,
+          "memory_bytes": 1073741824,
+          "cpu_seconds": 10,
+          "wall_seconds": 15
+        },
+        "ownerScopeDigest": "sha256:7310f6bd2b7d827a8681dadf1d65853ec7d3cddde0af4fb6ac06ca112c99abc9",
+        "nativeCommit": "861e29fa8f78e3f953991ca7f5f62790a3088df7",
+        "adapterCodeDigest": "sha256:e7d528ce164ce7a8b1d31e8ddbe157054ffc794bb27d238aad6f5e229e679e27"
+      },
+      "artifacts": [
+        {
+          "role": "input-source",
+          "sizeBytes": 915,
+          "sha256": "sha256:20197aa3284ec45967638751f013eb5773351fdc4a8e75f8990bcf25bd5b8c92"
+        },
+        {
+          "role": "input-inspection",
+          "sizeBytes": 4298,
+          "sha256": "sha256:ed357555a4d2d2fb6798dca035c1bc676d62b8c20f87ad328b1831d1d3f3b03d"
+        },
+        {
+          "role": "experiment",
+          "sizeBytes": 5213,
+          "sha256": "sha256:ae47739847a9d82ca6c72ea58006dac0bf41a8129f28230205083fa98ca0799c"
+        },
+        {
+          "role": "graph-run",
+          "sizeBytes": 71196,
+          "sha256": "sha256:c2a6c3809f3e02d95193ecc62fa59bded261ac8c3805a66d83ae6ff81088a33d"
+        },
+        {
+          "role": "workspace",
+          "sizeBytes": 65383,
+          "sha256": "sha256:119aaa29aac7968bb9194e0b5c187cf18c12eefaca300f8beceaf4b1e35c4953"
+        },
+        {
+          "role": "response",
+          "sizeBytes": 1396,
+          "sha256": "sha256:574a45092e33aaf97e306442c107d9917810acc05cbf4c604bf0369e114fbf9b"
+        }
+      ],
+      "maxStringCharacters": 23792,
+      "maxStringUtf8Bytes": 23792,
+      "maxDepth": 13,
+      "nodeFramedReadback": "pass"
+    },
+    {
+      "profile": "multibyte",
+      "phase": "original",
+      "attempt": "original",
+      "ownerScope": {
+        "inputRef": "fixture:native-request",
+        "sourceRef": "fixture:native-source",
+        "sourceDigest": "sha256:e5b32e0d799e98102c52513b701b6f9aac6b86e72555e875b3fe334fe321c835",
+        "product": "corridor",
+        "purpose": "fixture-native-point-inspection",
+        "cutoff": "2020-01-01T01:00:00Z",
+        "inputClosureDigest": "sha256:30d018148a912aadde557fc0d758f16533995e2172154aa57d285dc3e30e50c2"
+      },
+      "sourceBytes": 4096,
+      "sourceSha256": "sha256:e5b32e0d799e98102c52513b701b6f9aac6b86e72555e875b3fe334fe321c835",
+      "features": 1,
+      "selectedFields": 8,
+      "framedPath": "local-results/native-replay-bounds-1792498604672163280/multibyte-original-frames.ndjson",
+      "framedSha256": "sha256:f7b624b2d31c523c4e21c0a96665334e8ecf0a8db2658b02779d8a5a1b2c3f0a",
+      "framedBytes": 172366,
+      "frameBytes": [
+        8140,
+        401,
+        163825
+      ],
+      "wireBytes": 122737,
+      "wireSha256": "sha256:c9bc7d3f088b0b9a160fd795775d23b7c4f805a64c4dcbbd5d7727c25a259eff",
+      "nativeInspection": {
+        "schema": "wls.native-attempt-source-inspection.v1",
+        "operation": "wls.geo.inspect-source.v1",
+        "sessionId": "session-0021ec6f72894486836f1e9e50f4b114",
+        "executionId": "execution-9bd3a209017d43d28af3397b5ce4e66f",
+        "resultId": "result-0a9c7eacf5bf492793548d82fa696974",
+        "recordingFile": "recording-5f056883f5ae8b23caa6d6ca2dd00ce45d594615701363d376bbc529366989d3.json",
+        "disposition": "completed",
+        "retentionEligible": true
+      },
+      "originalNativeInspection": null,
+      "runtime": {
+        "provider": "wls.native-attempt-point-4k-async-worker.v1",
+        "codeDigest": "sha256:5c620075bb0839f65bc078aad3f0ab3fdf676480b5fbc53932497a372338f1e0",
+        "operationId": "wls.geo.inspect-source.v1",
+        "isolation": "cpu/subprocess/resource-limits",
+        "resourcePolicy": {
+          "input_bytes": 1048576,
+          "output_bytes": 1048576,
+          "memory_bytes": 1073741824,
+          "cpu_seconds": 10,
+          "wall_seconds": 15
+        },
+        "ownerScopeDigest": "sha256:b6fa92199e6b1a67f723d6dac85b54aab40a8c845dc5e0f25ef77714fd4a29b1",
+        "nativeCommit": "861e29fa8f78e3f953991ca7f5f62790a3088df7",
+        "adapterCodeDigest": "sha256:e7d528ce164ce7a8b1d31e8ddbe157054ffc794bb27d238aad6f5e229e679e27"
+      },
+      "artifacts": [
+        {
+          "role": "input-source",
+          "sizeBytes": 915,
+          "sha256": "sha256:5f056883f5ae8b23caa6d6ca2dd00ce45d594615701363d376bbc529366989d3"
+        },
+        {
+          "role": "input-inspection",
+          "sizeBytes": 2954,
+          "sha256": "sha256:196827914f041ffe2fb8b90313a54f8c69c62c76a4131efb6853b6a6cebd698e"
+        },
+        {
+          "role": "experiment",
+          "sizeBytes": 3869,
+          "sha256": "sha256:c8be56b317d04ae874815664bff2cdb5445d67724197b508ab3d732e494d1b8d"
+        },
+        {
+          "role": "graph-run",
+          "sizeBytes": 42077,
+          "sha256": "sha256:1f4026fc7bac44ce37d51426214ca213e6df448e384fae8e65145d5dd0588d5a"
+        },
+        {
+          "role": "workspace",
+          "sizeBytes": 37608,
+          "sha256": "sha256:252441d9c56af1fe5be6f31f8717aa3d3d552e4fb243dc1e0451cfcdb57e9e80"
+        },
+        {
+          "role": "response",
+          "sizeBytes": 1333,
+          "sha256": "sha256:36c638eaafe7f140918196d80e227fe53f95f5c75a17fcf2b8903ccbfcfb17cb"
+        }
+      ],
+      "maxStringCharacters": 10352,
+      "maxStringUtf8Bytes": 10352,
+      "maxDepth": 13,
+      "nodeFramedReadback": "pass"
+    },
+    {
+      "profile": "multibyte",
+      "phase": "replay",
+      "attempt": "replay_f53b0d30781ab00c7df9f23e0e0e6802fa9dd94d047df8129b732b79c85c7e65",
+      "ownerScope": {
+        "inputRef": "fixture:native-request",
+        "sourceRef": "fixture:native-source",
+        "sourceDigest": "sha256:e5b32e0d799e98102c52513b701b6f9aac6b86e72555e875b3fe334fe321c835",
+        "product": "corridor",
+        "purpose": "fixture-native-point-inspection",
+        "cutoff": "2020-01-01T01:00:00Z",
+        "inputClosureDigest": "sha256:30d018148a912aadde557fc0d758f16533995e2172154aa57d285dc3e30e50c2"
+      },
+      "sourceBytes": 4096,
+      "sourceSha256": "sha256:e5b32e0d799e98102c52513b701b6f9aac6b86e72555e875b3fe334fe321c835",
+      "features": 1,
+      "selectedFields": 8,
+      "framedPath": "local-results/native-replay-bounds-1792498604672163280/multibyte-replay-frames.ndjson",
+      "framedSha256": "sha256:59b21d021adf7ed061d1482b4529a639bb79ad34c123d45578ead2fd2093a922",
+      "framedBytes": 175855,
+      "frameBytes": [
+        11286,
+        464,
+        164105
+      ],
+      "wireBytes": 122947,
+      "wireSha256": "sha256:d51802e558471b9cd696f98811b6165d1bccce467027973cc0ac675f62afd768",
+      "nativeInspection": {
+        "schema": "wls.native-attempt-source-inspection.v1",
+        "operation": "wls.geo.inspect-source.v1",
+        "sessionId": "session-f802e3cded9f45a5b890f3c6af1cf91a",
+        "executionId": "execution-94c5870181634ca58114c010361e1d87",
+        "resultId": "result-de98656597b5485d8d60495788524f46",
+        "recordingFile": "recording-5f056883f5ae8b23caa6d6ca2dd00ce45d594615701363d376bbc529366989d3.json",
+        "disposition": "completed",
+        "retentionEligible": true
+      },
+      "originalNativeInspection": {
+        "schema": "wls.native-attempt-source-inspection.v1",
+        "operation": "wls.geo.inspect-source.v1",
+        "sessionId": "session-0021ec6f72894486836f1e9e50f4b114",
+        "executionId": "execution-9bd3a209017d43d28af3397b5ce4e66f",
+        "resultId": "result-0a9c7eacf5bf492793548d82fa696974",
+        "recordingFile": "recording-5f056883f5ae8b23caa6d6ca2dd00ce45d594615701363d376bbc529366989d3.json",
+        "disposition": "completed",
+        "retentionEligible": true
+      },
+      "runtime": {
+        "provider": "wls.native-attempt-point-4k-async-worker.v1",
+        "codeDigest": "sha256:5c620075bb0839f65bc078aad3f0ab3fdf676480b5fbc53932497a372338f1e0",
+        "operationId": "wls.geo.inspect-source.v1",
+        "isolation": "cpu/subprocess/resource-limits",
+        "resourcePolicy": {
+          "input_bytes": 1048576,
+          "output_bytes": 1048576,
+          "memory_bytes": 1073741824,
+          "cpu_seconds": 10,
+          "wall_seconds": 15
+        },
+        "ownerScopeDigest": "sha256:b6fa92199e6b1a67f723d6dac85b54aab40a8c845dc5e0f25ef77714fd4a29b1",
+        "nativeCommit": "861e29fa8f78e3f953991ca7f5f62790a3088df7",
+        "adapterCodeDigest": "sha256:e7d528ce164ce7a8b1d31e8ddbe157054ffc794bb27d238aad6f5e229e679e27"
+      },
+      "artifacts": [
+        {
+          "role": "input-source",
+          "sizeBytes": 915,
+          "sha256": "sha256:5f056883f5ae8b23caa6d6ca2dd00ce45d594615701363d376bbc529366989d3"
+        },
+        {
+          "role": "input-inspection",
+          "sizeBytes": 2954,
+          "sha256": "sha256:196827914f041ffe2fb8b90313a54f8c69c62c76a4131efb6853b6a6cebd698e"
+        },
+        {
+          "role": "experiment",
+          "sizeBytes": 3869,
+          "sha256": "sha256:c8be56b317d04ae874815664bff2cdb5445d67724197b508ab3d732e494d1b8d"
+        },
+        {
+          "role": "graph-run",
+          "sizeBytes": 42076,
+          "sha256": "sha256:733ca158122598040a3de5eb093eb4a314252b120a66e8cf82aba19ab299ce3e"
+        },
+        {
+          "role": "workspace",
+          "sizeBytes": 37607,
+          "sha256": "sha256:a82906faef10ce7bf45dc15acc1724f2019ab6db6167ba89c3407dd403a1753f"
+        },
+        {
+          "role": "response",
+          "sizeBytes": 1396,
+          "sha256": "sha256:ea60348a3a6e194fbb14a92e7221ab9ac9cac25fd2a75d684809c176bdaaa85f"
+        }
+      ],
+      "maxStringCharacters": 10352,
+      "maxStringUtf8Bytes": 10352,
+      "maxDepth": 13,
+      "nodeFramedReadback": "pass"
+    }
+  ]
+}

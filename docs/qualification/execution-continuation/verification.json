@@ -1,0 +1,130 @@
+{
+  "schema": "wls.retained-execution-checkpoint.v1",
+  "sourceRevision": "sha256:5d4b47583fa97c91cda0139f93d4e00ba203d52cd0ca72d24be767bf7c990c7e",
+  "sourceFiles": 579,
+  "recordedAt": "2026-10-20T03:05:13.029143+00:00",
+  "localStages": 9,
+  "pythonTests": 477,
+  "nodeTests": 359,
+  "rustTests": 70,
+  "upstreamSourcePins": 154,
+  "postReconstructionRuntimeTests": 17,
+  "sourceOnlyOfflineReproduction": "pass; same Linux host and preprovisioned hashed wheel/npm/Cargo caches",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:5d4b47583fa97c91cda0139f93d4e00ba203d52cd0ca72d24be767bf7c990c7e",
+    "files": 585,
+    "archive_digest": "sha256:7fd58fb544fb4d72799ac4e40c8ffc7f3ce4b8196c44eaf5d123a2a5c1439da7",
+    "release_accepted": false,
+    "zipMembersIncludingManifest": 586
+  },
+  "browser": "Seven actual Chromium 154 CPU SwiftShader harnesses: retained execution, geometry editor, editor lifecycle, narrative, layer, time and map lifecycle. No external requests.",
+  "artifacts": [
+    {
+      "path": "docs/qualification/execution-continuation/qualified/checks.json",
+      "sha256": "ad0dd747b984ddf94c54e632d44152a20776672660963403bdde92bbfd3041cc"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/clean-checkout.json",
+      "sha256": "fa185f3126a5ec685788ccda6602a0f9c3e4c323c65892b4374d48050f9e7d0c"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/clean-checkout.log",
+      "sha256": "bdc1c4230f22256730eb504ee63c12b0313f4f617e0f40af257e1e4252c9ed77"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/native-build.log",
+      "sha256": "bd78efc584786aedeff4a2938ba22269233ac68fe183a1ecbdd47ccc783b7a43"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/node.log",
+      "sha256": "82bba78a2941cee2196e1741e56085baa2f6572bd935106c7acb77399ddbba8f"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/private-package.json",
+      "sha256": "d21d6d201539f99ae6c4ac3796db0ab40bc874d183c161a4c597859c825e545c"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/python.log",
+      "sha256": "46445f7b5ddf437c5e96a246a076e5332b0d3680c0ee4b550ece3586febeccd2"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/release-gate.json",
+      "sha256": "dac1a34e82f001d7082e27e6a64798a33e44d0e4aa05f9d9d800731142d95039"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/retrieval-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/rust.log",
+      "sha256": "b9b57d671c62bd01ce0f9e719352c934e7d8abd788d6f5e2735d7aa9d41cd5ed"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/spatial-build.log",
+      "sha256": "fcce12e8e9a3743502ec98eb1888a43a32489c10219b715f931aa40675ed5311"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/execution-browser.json",
+      "sha256": "e2a81a73c8540eb9c6c6e20fefc9fd8172e1f3a5bac24c8e1f1d0d6a75a23a81"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/geometry-browser.json",
+      "sha256": "d2f3de8f6fda9cc3c5e6d0d7d2e8c0f51d84046dc3fe8f25315f9490ef18b3b0"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/geometry-lifecycle.json",
+      "sha256": "9280e7d61e4a739ae88888c48ca2d55a17e166bbbb6d4f30048f0e75f82f0cd3"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/narrative-browser.json",
+      "sha256": "11ead0b5f502dc33599e58cb1d1d44bb858ea01c5a66c148a767ab6950d1acd3"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/layer-browser.json",
+      "sha256": "f7dc61e5de4be660627450ee07a64f5d5da0d782a6349400e4587ca44a18f194"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/time-browser.json",
+      "sha256": "a58b5aa2be8eb5c9c2c7cca476c789127e719becba409d92a3f71d70fa0bab56"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/map-lifecycle-browser.json",
+      "sha256": "9dee917f79ed7f3c44a8817a147157c3d8164725467955651d4d433619378d9f"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/post-reconstruction-runtime.log",
+      "sha256": "784d94248a8c4ad9e91a7e492544014c93b4d60eefbc3a987d6e45ff888ca3d1"
+    },
+    {
+      "path": "docs/qualification/execution-continuation/runtime-pins.log",
+      "sha256": "89128a7b6ee274773bd39da58b314e2476fc6e22be38276756c93215c464989c"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/qualification/execution-continuation/retained-executions.png",
+      "sha256": "c37f6afc831ef58d8e76f19ca84a060c3f145b7ba0b11b77ec53c89fdde5fe86",
+      "visuallyInspected": true
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "scope": "Bounded authored CPU engineering. Asynchronous native jobs, full native workflows, genuine products/rights, licensed images/trained models, independent benchmarks, production/hosted CI and physical hardware/assistive technology remain unaccepted."
+}

@@ -1,0 +1,12 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForResponse: Timeout 15000ms exceeded while waiting for event "response"
+    at layerAck (/workspace/World-Logistics-System/tools/browser_layer_walkthrough.mjs:35:26)
+    at /workspace/World-Logistics-System/tools/browser_layer_walkthrough.mjs:36:10 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.19.0

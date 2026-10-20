@@ -1,0 +1,75 @@
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/findings (50.679792ms)
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/analysis (11.717855ms)
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/executions (8.346356ms)
+✔ saved view retains an earlier grant bound across later projection checks: read (10.012926ms)
+✔ saved view retains an earlier grant bound across later projection checks: restore (7.593328ms)
+✔ final response fence checks rights after synchronous session-clock preparation (7.360776ms)
+✔ an expired earlier narrative step is hidden while independently permitted steps survive (15.033432ms)
+✔ HTTP checks the returned access horizon after serialization: true (30.146129ms)
+✔ HTTP checks the returned access horizon after serialization: false (11.150841ms)
+✔ MCP checks the returned access horizon after serialization: true (13.881607ms)
+✔ MCP checks the returned access horizon after serialization: false (2.204542ms)
+✔ packet context carries the first source grant across a later authored-grant read (17.736477ms)
+✔ included packet source redistribution expiry survives later context awaits (6.000325ms)
+✔ included packet authored redistribution expiry survives later context awaits (4.803155ms)
+✔ recorded packet attachment returns the original earliest current permit (4.362286ms)
+✔ native packet byte checks expose redistribution expiry synchronously (4.450977ms)
+✔ browser and native capabilities stay separate; drafts and saved views cannot admit evidence (114.120692ms)
+✔ draft revisions survive restart and corrupt history refuses without partial recovery (28.313294ms)
+✔ saved views reauthorize their own projection after restart before disclosing identifiers (17.778829ms)
+✔ saved-view schema rejects executable fields, malformed clocks, cross-product reads and session copies (1.843571ms)
+✔ a saved read revoked while its view is persisted is not delivered (16.243852ms)
+✔ presentation changes preserve immutable host provenance and reject stale scopes or injected authority (4.068594ms)
+✔ saved layer presentation and exact comparison survive restart without substituting a later loaded view (97.868247ms)
+✔ comparison policy revocation removes both layers and refuses saved historical scope (27.874839ms)
+✔ recorded pair requires a stable policy epoch and saved comparison metadata cannot cross scope (1.24401ms)
+✖ browser retrieval binds host purpose and pinned projection, limits artifact reads and rejects authority fields (41.737419ms)
+✔ private narrative revisions preserve old bytes, ordering and signed zero; stale writers and corruption refuse (45.785313ms)
+✔ narrative state excludes commands, transient sessions, external URLs and unbounded growth (95.69429ms)
+✔ ordered browser steps retain exact products/cutoffs and restore old revisions with a fresh session (92.139641ms)
+✔ recorded narrative reopen calls only retained reads; revocation hides notes and never substitutes data (41.681065ms)
+✔ narrative routes require their feature gate and cannot accept arbitrary saved bodies (14.42046ms)
+✔ explicit narrative update pins new annotation revisions while older steps reopen original bytes (51.26414ms)
+✔ a narrative commit guard blocks head advancement after staging and leaves old bytes intact (6.404599ms)
+✔ actual admitted terminal product history is scoped, immutable and read-only across restart (19245.092639ms)
+✔ final delivery fences session and view after authorization: /api/analysis (28.971072ms)
+✔ final delivery fences session and view after authorization: /api/findings (19.559546ms)
+✔ final delivery fences session and view after authorization: /api/executions (17.070925ms)
+✔ final delivery fences session and view after authorization: /api/execution?ref=fixture:occurrence (22.115096ms)
+✔ native recorded decisions -> FrameMapper -> scoped findings -> reference-only packet -> restart and current revocation (4782.42393ms)
+✔ fully permitted packet preserves native result bytes; closure refuses cycles, late dependencies and invalid group reviews (3504.889167ms)
+✔ atomic retrieval publication survives restart without ranking and reattests delivery (44.467482ms)
+✔ interrupted, missing, corrupted or changed publications never silently rerank (81.572917ms)
+✔ cache preserves signed zero, refuses mutation, and claims once across writers (5.445953ms)
+✔ index-bound retrieval honors exact generations, restart, missing publication and rights before ranking (70.263964ms)
+✔ retained-only reopen cannot create a ranking or claim when the saved result is absent (20.318077ms)
+✔ opaque candidate pages reopen after restart without reranking and recheck current rights (42.952839ms)
+✔ an unknown page cannot start ranking or become a new request identity (2.244483ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 46
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32891.536218
+
+✖ failing tests:
+
+test at tests/map-retrieval.test.mjs:4:1
+✖ browser retrieval binds host purpose and pinned projection, limits artifact reads and rejects authority fields (41.737419ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  400 !== 200
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/map-retrieval.test.mjs:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

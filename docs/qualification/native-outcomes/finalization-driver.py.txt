@@ -1,0 +1,158 @@
+from pathlib import Path
+from datetime import datetime, timezone
+import hashlib,json,re,shutil,subprocess,sys,zipfile
+root=Path('/workspace/World-Logistics-System');out=root/'docs/qualification/native-outcomes';current=root/'docs/qualification/current'
+sys.path[:0]=[str(root/'python'),str(root/'tools')]
+from wls.private_package import source_files,verify
+from audit_orders import audit
+revision='sha256:6100d71e467f8d82058d0e10683e95ce1d67e163a7e3eef3b05f7e98b89edfa2'
+def load(p):return json.loads(p.read_text())
+def save(p,v):p.write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n')
+def require(v,m):
+ if not v:raise ValueError(m)
+def artifact(p):return {'path':str(p.relative_to(root)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+def count(p,kind):
+ text=p.read_text()
+ if kind=='python':
+  rows=re.findall(r'(?m)^(\d+) passed in [\d.]+s(?: .*)?$',text);require(len(rows)==1,'Python summary');return int(rows[0])
+ if kind=='rust':
+  rows=re.findall(r'test result: ok\. (\d+) passed; (\d+) failed;',text);require(rows and all(int(f)==0 for _,f in rows),'Rust summary');return sum(int(n) for n,_ in rows)
+ def total(k):
+  rows=re.findall(r'(?m)^(?:ℹ |# )?'+k+r' (\d+)\s*$',text);require(len(rows)==1,'Node summary '+k);return int(rows[0])
+ n=total('tests');require(total('pass')==n and all(total(k)==0 for k in ['fail','cancelled','skipped','todo']),'Node failed');return n
+manifest=load(root/'docs/qualification/source-manifest.json');require(manifest['revision']==revision and len(manifest['files'])==708,'Source revision');source_files(root,manifest)
+checks=load(current/'checks.json');require(checks['sourceRevision']==revision and len(checks['checks'])==9 and all(r['status']=='pass' and r['exitCode']==0 for r in checks['checks']),'Nine stages')
+counts={k:count(current/(k+'.log'),k) for k in ['python','node','rust']};require(counts=={'python':733,'node':558,'rust':76},'Full counts '+str(counts))
+clean=load(current/'clean-checkout.json');require(clean['sourceRevision']==revision and clean['passed'] and len(clean['checks'])==5 and all(r['exitCode']==0 for r in clean['checks']),'Reconstruction')
+require(count(out/'targeted-final.log','node')==33,'Targeted Node checks')
+require(count(out/'calendar-development.log','rust')==6,'Calendar regression')
+require(count(out/'post-reconstruction-runtime.log','python')==17,'Rebind')
+require((out/'runtime-pins.log').read_text().strip()=='PASS: 212 verbatim upstream file identities','Pins')
+save(out/'post-reconstruction-runtime.json',{'sourceRevision':revision,'command':['python','-m','pytest','-q','tests/test_pdf_attachments.py','tests/test_spatial_ncp.py','tests/test_framemapper_ncp.py'],'exitCode':0,'log':artifact(out/'post-reconstruction-runtime.log'),'pins':artifact(out/'runtime-pins.log')})
+bounds=load(out/'bounds.json');require({(r['profile'],r['phase']) for r in bounds['profiles']}=={(n,p) for n in ['maximum-features','controls','multibyte'] for p in ['original','replay','cancelled-original','cancelled-replay']},'Maximum profile coverage')
+require(bounds['status']=='pass' and bounds['sourceRevision']==revision and len(bounds['profiles'])==12,'Bounds')
+for r in bounds['profiles']:
+ cancelled=r['phase'].startswith('cancelled-')
+ require(r.get('nodeFramedReadback')=='pass' and r['sourceBytes']==4096 and r['wireBytes']<=524288 and r['framedBytes']<=1048576 and len(r['frameBytes'])==(2 if cancelled else 3) and r['frameBytes'][0]<=131072 and r['frameBytes'][-1]<=750000 and r['nativeInspection']['retentionEligible'] is (not cancelled),'Frame limits')
+ require(r['retentionPlan']['records']==7,'Original retention construction')
+ if cancelled:require(r['nativeInspection']['resultId'] is None and r['nativeInspection']['disposition']=='cancelled','Actual cancellation')
+ else:require(r['frameBytes'][1]<=16384,'Provider frame')
+for n in ['retained-source-browser','execution-browser']:
+ b=load(out/(n+'.json'));require(b['sourceRevision']==revision and b['status']=='pass' and b['binarySha256']=='2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779' and not b.get('errors') and not b.get('externalRequests') and not b.get('backendErrors'),'Browser '+n)
+ require(not b.get('downloads') and all(r.get('expected') is True for r in b.get('consoleErrors',[])+b.get('httpErrors',[])) and len(b.get('checks',[]))==(9 if n=='retained-source-browser' else 2),'Browser observations '+n)
+ if n=='retained-source-browser':require(len(b.get('errorResponseObservations',[]))==4 and all(r['status']==410 and len(r['bodySha256'])==64 for r in b['errorResponseObservations']),'Correlated actual 410 emissions')
+package=load(current/'private-package.json');archive=root/'local-results/wls-private-6100d71e467f.zip';require(verify(archive)==package and package['source_revision']==revision and package['status']=='pass' and package['release_accepted'] is False,'Archive')
+with zipfile.ZipFile(archive) as z:
+ require(json.loads(z.read('PRIVATE-PACKAGE-MANIFEST.json'))['source_files']==manifest['files'],'Archive membership')
+ for r in manifest['files']:require(hashlib.sha256(z.read(r['path'])).hexdigest()==r['sha256'],'Archive bytes')
+history=load(out/'history/before-qualification-budget-update/checks.json')
+require(history['sourceRevision']=='sha256:458ad74fcbff7dc4783351e9535e5a5f10ed7c8696c02bc03cb7e507f5596440' and len(history['checks'])==6 and history['checks'][-1]['reason']=='TimeoutExpired','Observed budget timeout')
+now=datetime.now(timezone.utc).isoformat();report='docs/qualification/native-outcomes/report.md';verification='docs/qualification/native-outcomes/verification.json'
+(out/'report.md').write_text(f'''# Original native outcome retention qualification
+
+Frozen source `{revision}` contains 708 code/input files. All nine stages pass:
+733 Python / 558 Node / 76 Rust. Same-host source-only offline reconstruction
+passes using preprovisioned hashed Python wheels and npm/Cargo caches; 212 verbatim
+upstream identities and 17 runtime rebind checks pass. This evidence does not
+qualify hosted CI, portable binaries, production roles or genuine source decisions.
+
+Trusted synchronous and asynchronous owners now expose explicit retainOutcome for
+finished, incomplete native attempts with original session/execution IDs and no
+result. They preserve six original documents (source, input/output experiment,
+graph, workspace and response) plus a typed outcome-retention receipt. Unknown
+claims, missing native identities/artifacts and successful results refuse this
+path. Retention and recovery never execute. Original native clocks, seals and
+identities remain unchanged. Successful retention retains its prior seven record
+identities, byte hashes and semantic digests, checked against a recorded baseline.
+
+A cancelled replay has separately typed canonical outcome lineage linking its
+original completed retained attempt, immutable guard/intent, new native execution
+and null result. Current source rights and finite owner permits precede each
+admission and delivery. Partial admissions retry the identical retention intent;
+close waits for admitted transactions to settle. The same canonical Ledger owns
+all retention; no replacement execution journal or automatic replay is introduced.
+
+33 targeted Node checks include actual pinned native Ledger/NCP cancellations,
+byte preservation, partial seven-document and final-lineage admission failures,
+retry, restart and rights revocation. A test-only owner sets the same cancellation
+Event synchronously at the original durable claim, before provider dispatch.
+These are real sealed native refusal records generated with authored fixture
+inputs; they do not measure worker execution or physical cancellation latency.
+A standalone construction fixture also verifies owner-specific authorization and
+unchanged completed-retention migration vectors.
+
+Twelve actual maximum 4096-byte source profiles cover completed and cancelled
+original/replay attempts across maximum features, escaped controls and multibyte
+text. Native frames decode and cross-bind in Node; six original document sizes
+and seven-record retention construction are measured. Cancelled runs have an
+accepted frame and terminal response, with no provider-dispatch observation.
+Standalone replay control bytes in these size measurements are authored and do
+not imply canonical admission. Separate integration tests provide that evidence.
+Two frozen CPU Chromium retained-source/execution inspection regressions pass.
+
+The first full run passed the first five stages, including 733 Python tests,
+then exceeded the 180-second Node qualification-runner budget. Its exact source,
+partial logs and blocked receipt remain under history/before-qualification-budget-update.
+The sole correction increased the full Node suite budget to 240 seconds; the
+scientific worker/resource limits were unchanged. This 708-file frozen revision
+reran and passed all nine stages and same-host offline reconstruction.
+
+Original failed WorkerHost receipts and raw diagnostics are unavailable in the
+current native refusal contract. The outcome receipt explicitly records those
+facts as unavailable and does not infer invocation from a refusal label. Broader
+failure families and full bounded failed-worker diagnostic capture remain open.
+A subsequent browser walkthrough at source b8566f468c48 passed its first four
+observations before Chromium lost the error body after application access removal
+aborted the request. Its exact full qualification, offline reconstruction, twelve
+bounds, failed browser receipt, screenshot and source archive receipt are preserved
+under history/before-browser-response-observation-fix. The browser observer now
+correlates actual browser HTTP status/header with the original server emission for
+410 classification, retaining body hashes and explicit observation scope. It does
+not delay or weaken application access removal, and does not claim CDP retained a
+body after abortion. Closing a page waits for pending observation tasks to settle.
+The corrected snapshot reruns all nine stages, reconstruction, bounds and browsers.
+
+The native availability chart also now groups full UTC dates and hours, correcting
+an hour-only grouping that combined records from distinct dates. Unknown,
+unsupported and after-cutoff clocks remain distinct; no empty hours or timestamps
+are invented. Every count exposes the shown-row denominator. Bounded record
+buttons select the original ID shared by map, table and inspector. Six targeted
+Rust tests cover calendar/millisecond boundaries, clocks, bounds, stale generations
+and actual CPU UI date/cutoff/denominator labels. Read docs/native-availability-chart.md.
+No physical/native-renderer screenshot or named AT acceptance is claimed here.
+
+The fixed async/sync profiles retain 87/85 code pins. Read docs/native-outcome-retention.md.
+No browser job submission, production roles, genuine models/benchmarks, physical
+hardware or named assistive-technology acceptance is claimed. All 104 tasks and
+32 D1 sections remain tracked; release remains NO-GO with 83 open gates. The
+verified private source archive is recorded separately. Environment configuration
+remains a saved draft, not a published or fresh-machine installation.
+''')
+ledger=load(root/'docs/task-ledger.json');lines=(root/'docs/task-ledger.md').read_text().splitlines()
+for row in ledger['tasks']:
+ if row['task'] not in ['T15','T36','T38','T40','T42','T43']:continue
+ require(row['status']=='partial','Acceptance changed')
+ row['workPerformed']+=(' Added explicit original non-success outcome retention and separately typed replay outcome lineage, preserving original native documents and null result, with current-rights fencing, partial admission retry, restart and unchanged successful-retention vectors. Full failed-worker diagnostics and production roles remain open.' if row['task']!='T43' else ' Reproduced the 708-file outcome-retention snapshot from same-host offline caches; preserved an observed 180-second Node suite timeout, then qualified with a 240-second suite-only budget and unchanged worker limits. Hosted CI and portable distribution remain open.')
+ if row['task'] in ['T36','T38']:
+  row['workPerformed']=row['workPerformed'].removesuffix(' Added explicit original non-success outcome retention and separately typed replay outcome lineage, preserving original native documents and null result, with current-rights fencing, partial admission retry, restart and unchanged successful-retention vectors. Full failed-worker diagnostics and production roles remain open.')+' Corrected native availability chart grouping to full UTC dates/hours with explicit shown-row denominators and unknown/unsupported/after-cutoff groups; original-ID buttons link selection and stale generations preserve the shown chart. Six CPU calendar/UI semantic regressions pass; full graph/chart/product/physical/AT acceptance remains open.'
+ row.update(revision=revision,evidence=report,commands='Nine frozen stages, 33 targeted Node checks, same-host offline reconstruction, 17 rebind checks, twelve maximum framed native profiles and two CPU browser regressions: '+verification+'.')
+ for i,line in enumerate(lines):
+  if line.startswith('| '+row['task']+' — '):lines[i]=f'| {row["task"]} — {row["title"]} | partial | {row["workPerformed"]} [evidence](qualification/native-outcomes/report.md) | {row["nextAction"]} |'
+save(root/'docs/task-ledger.json',ledger);(root/'docs/task-ledger.md').write_text('\n'.join(lines)+'\n')
+acceptance=load(root/'docs/map-workbench/acceptance.json')
+for row in acceptance['tasks']:
+ if row['task'] in ['M17','M18']:
+  require(row['status']=='partial','Map acceptance changed');row.update(observed='Owner-only bounded Point jobs now retain original non-successful native outcomes and separately typed replay outcome lineage, preserving native identities, clocks and bytes with an explicit null result. Actual native Ledger/NCP cancellation tests cover partial retry, restart and revocation; successful-retention vectors remain unchanged. No browser submission is enabled.',nextAction='Complete full failed-worker diagnostics, broader scientific/replay profiles, production roles/quotas and genuine/native/physical/named AT acceptance.',evidence=report)
+save(root/'docs/map-workbench/acceptance.json',acceptance)
+subprocess.run([sys.executable,'tools/audit_orders.py'],cwd=root,check=True);subprocess.run([sys.executable,'tools/release_gate.py'],cwd=root,check=True)
+gate=load(current/'release-gate.json');require(gate['sourceRevision']==revision and gate['releaseDecision']=='no-go' and sum(r['status']=='open' for r in gate['gates'])==83,'Release gate')
+a=audit(root);require(len(a['tasks'])==104 and len(a['d1Sections'])==32 and not a['inventoryIssues'] and not a['allOrdersComplete'],'Scope')
+qualified=out/'qualified';require(not qualified.exists(),'Do not overwrite qualification history');qualified.mkdir()
+shutil.copy2(root/'docs/qualification/source-manifest.json',qualified/'source-manifest.json')
+for name in ['checks.json','clean-checkout.json','clean-checkout.log','private-package.json','release-gate.json']+[r['check']+'.log' for r in checks['checks']]:shutil.copy2(current/name,qualified/name)
+receipt={'schema':'wls.native-outcomes-checkpoint.v1','sourceRevision':revision,'sourceFiles':708,'recordedAt':now,'localStages':9,'pythonTests':733,'nodeTests':558,'rustTests':76,'upstreamSourcePins':212,'fixedAsyncCodePins':87,'fixedSynchronousCodePins':85,'postReconstructionRuntimeTests':17,'maximumProfiles':12,'targetedNodeChecks':33,'targetedCalendarRustChecks':6,'maximumObserved':{'wireBytes':max(r['wireBytes'] for r in bounds['profiles']),'framedBytes':max(r['framedBytes'] for r in bounds['profiles']),'claimFrameBytes':max(r['frameBytes'][0] for r in bounds['profiles']),'terminalFrameBytes':max(r['frameBytes'][-1] for r in bounds['profiles'])},'privateSourcePackage':package,'artifacts':[artifact(p) for p in sorted(out.rglob('*')) if p.is_file() and p.name not in ['verification.json','checkpoint-driver.log','checkpoint-finish-driver.log']],'sourceOnlyOfflineReproduction':'pass; same Linux host and preprovisioned hashed wheel/npm/Cargo caches','wholeOrderAccepted':False,'releaseDecision':'no-go','openReleaseGates':83,'taskInventory':104,'d1ReviewSections':32}
+save(out/'verification.json',receipt)
+state=load(root/'tasks/continuation-state.json');state['next_step']='Continue all 104 tasks/32 D1 sections. Native async lifecycle, completed-original replay lineage and non-success outcome retention are verified; complete full failed-worker diagnostics and independent role-qualified temporal/native graph/chart/comparison, source/model/index/production/recovery/release engineering. Read '+verification+'. 83 release gates remain open.'
+state['last_draft_checkpoint'].update(source_revision=revision,report=report,verification=verification,python_tests=733,node_tests=558,rust_tests=76,recorded_at=now,scope='Original native non-success outcome retention and canonical replay outcome lineage, preserving completed-retention vectors. Calendar availability grouping is corrected. Full order remains open.');save(root/'tasks/continuation-state.json',state)
+with (root/'tasks/continuation.md').open('a') as f:f.write(f'\n\n## Original native outcome retention continuation\n\nRead {report}, verification.json and docs/native-outcome-retention.md.\nFrozen source `{revision}`: 708 files, 733 Python / 558 Node / 76 Rust, nine stages,\n212 upstream pins, same-host offline reconstruction, 17 rebind checks, twelve\nmaximum framed profiles and two CPU browser regressions. Native original bytes\nremain authoritative; cancelled outcome retention has an explicit null result.\nUnknown claims never become invented failures or automatic replay. Full failed\nworker diagnostics remain unavailable. Continue all 104 tasks/32 D1 sections.\nRelease NO-GO; 83 gates remain open. Preserve older exact evidence bindings.\n')
+source_files(root,manifest);print(json.dumps({'sourceRevision':revision,'counts':counts,'maximumObserved':receipt['maximumObserved'],'openReleaseGates':83}))

@@ -1,0 +1,52 @@
+from pathlib import Path
+from datetime import datetime,timezone
+import base64,hashlib,json,runpy,sys,time,io
+root=Path('/workspace/World-Logistics-System');sys.path.insert(0,str(root/'python'));sys.path.insert(0,str(root/'adapters/vendor/ncp/src'))
+from wls.private_package import source_files
+from wls.native_attempts import encode_native_attempt_reply,_bytes_descriptor
+from wls.native_async_attempts import NativeAsyncAttemptOwner,ASYNC_REQUIRED_CODE
+from wls.native_async_attempt_worker import Frames
+from wls.native_attempt_worker import _load_profile
+from wls.runtime import host
+from wls.codec import native_loads
+manifest=json.loads((root/'docs/qualification/source-manifest.json').read_text())
+assert manifest['revision']=='sha256:19fb351d1a824815c42e0477249e929595fb5447a2819ce68e07477f1e510cfa'
+source_files(root,manifest)
+fixture=runpy.run_path(str(root/'tests/test_native_attempts.py'))['configuration']
+pins,limits=_load_profile('native-async-attempt-owner-profile.json',ASYNC_REQUIRED_CODE);worker=host(limits)
+working=root/'local-results'/('native-async-attempt-bounds-'+str(time.time_ns()));working.mkdir()
+receipt={'schema':'wls.native-async-attempt-bounds-check.v1','status':'running','sourceRevision':manifest['revision'],'sourceFiles':len(manifest['files']),'recordedAt':datetime.now(timezone.utc).isoformat(),'scope':'Actual pinned NCP/WorkerHost original-byte execution with authored Point inputs and constructor scope only. No Ledger source-rights decision, genuine source, production or physical-hardware acceptance.','profiles':[]}
+try:
+ for mode in [None,'controls','multibyte']:
+  name=mode or 'maximum-features';config=fixture(maximum=True,string_profile=mode)
+  stream=io.BytesIO();frames=Frames(stream)
+  with NativeAsyncAttemptOwner(worker,emit=frames.emit,**config,output_root=working/name,code_pins=pins,authorization_valid_until=int(time.time()*1000)+60000) as owner:
+   result=owner.execute('maximum')
+  assert result['nativeState']=='finished' and result['nativeResponse']['status']=='completed'
+  wire=encode_native_attempt_reply(result);assert len(wire)<=524288
+  frames.emit({'schema':'wls.native-attempt-terminal.v1','reply':_bytes_descriptor(wire)})
+  framed=stream.getvalue();lines=framed.splitlines();assert len(lines)==3 and len(framed)<=1048576
+  (working/(name+'-frames.ndjson')).write_bytes(framed)
+  metrics={'maxStringCharacters':0,'maxStringUtf8Bytes':0,'maxDepth':0};artifacts=[]
+  def walk(v,depth=0):
+   metrics['maxDepth']=max(metrics['maxDepth'],depth);assert depth<=24
+   if isinstance(v,str):
+    metrics['maxStringCharacters']=max(metrics['maxStringCharacters'],len(v));metrics['maxStringUtf8Bytes']=max(metrics['maxStringUtf8Bytes'],len(v.encode()))
+    assert len(v)<=65536
+   elif isinstance(v,list):
+    for x in v:walk(x,depth+1)
+   elif isinstance(v,dict):
+    for k,x in v.items():walk(k,depth+1);walk(x,depth+1)
+  for role,descriptor in [('input-'+k,v) for k,v in result['inputs'].items()]+list(result['artifacts'].items())+[('response',result['responseFile'])]:
+   raw=base64.b64decode(descriptor['bytesBase64'],validate=True);digest='sha256:'+hashlib.sha256(raw).hexdigest()
+   assert len(raw)==descriptor['sizeBytes']<=1048576 and digest==descriptor['sha256']
+   walk(native_loads(raw.decode()))
+   artifacts.append({'role':role,'sizeBytes':len(raw),'sha256':digest})
+  wirepath=working/(name+'-readback.json');wirepath.write_bytes(wire)
+  receipt['profiles'].append({'profile':name,'sourceBytes':len(config['source_bytes']),'sourceSha256':config['owner_scope']['sourceDigest'],'features':len(config['payload']['payload']['source']['features']),'selectedFields':len(config['payload']['payload']['fields']),'ownerScope':config['owner_scope'],'framedPath':str((working/(name+'-frames.ndjson')).relative_to(root)),'framedSha256':'sha256:'+hashlib.sha256(framed).hexdigest(),'framedBytes':len(framed),'frameBytes':[len(x)+1 for x in lines],'wireBytes':len(wire),'wireSha256':'sha256:'+hashlib.sha256(wire).hexdigest(),'nativeInspection':result['inspection'],'runtime':result['runtime'],'artifacts':artifacts,**metrics})
+ source_files(root,manifest);receipt['status']='pass'
+except Exception as error:
+ receipt['status']='fail';receipt['failure']=str(error);raise
+finally:
+ (root/'docs/qualification/native-async-attempts/bounds.json').write_text(json.dumps(receipt,indent=2)+'\n')
+ print(json.dumps({'status':receipt['status'],'sourceRevision':receipt['sourceRevision'],'profiles':[{k:v for k,v in row.items() if k in ['profile','sourceBytes','features','selectedFields','wireBytes','maxStringCharacters','maxStringUtf8Bytes','maxDepth']} for row in receipt['profiles']]}))

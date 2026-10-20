@@ -1,0 +1,7 @@
+{
+  "sourceRevision": "sha256:a573c251fe32597c83b6555d892fa787d54ba003aa9939627e6c3f71c1df7acd",
+  "nodePassed": 477,
+  "nodeFailed": 2,
+  "cause": "Existing tests inject revocation/session expiry at the fifth authorization callback. The single-view fence now checks once plus its final policy epoch rather than calling the same authorizer twice, so that fifth call occurs after lawful publication. Replace callback-count triggers with actual staged-file/lock observation to test the intended publication boundary.",
+  "productionDefectEstablished": false
+}

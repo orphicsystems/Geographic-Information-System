@@ -1,0 +1,70 @@
+✔ bounded queue, targeted pending cancellation, original observations and same-attempt handle retry (228.620044ms)
+✔ loss after a native claim is recovery-required, pending work stays unaccepted and no init retry occurs (37.989534ms)
+✔ loss before acknowledgment leaves acceptance unknown, never falsely unaccepted (28.174713ms)
+✔ current source revocation aborts owned work and withholds cached metadata/results (25.852754ms)
+✔ aborting a wait stops only consumption; explicit cancellation targets the owned job (36.541862ms)
+✔ job selectors are snapshotted before awaits and accessors/unknown fields never trigger source reads (38.122519ms)
+✖ actual native async controller returns without awaiting execution and resumes original result after close (1411.863565ms)
+✔ initialization requires a native claim observation and read-only reopen cannot initialize (24.643769ms)
+✔ global asynchronous capacity is two and close waits for actual owned process settlement (71.225397ms)
+▶ actual async process delivers original durable claim before final native readback and never accepts twice
+  ✔ claim transport binds policy, original checkpoint bytes, inputs and native unknown response (5.589159ms)
+  ✔ native floating spelling is checked from exact sealed bytes, without JS reserialization (2.18007ms)
+  ✔ dispatch observation is bound to the exact original accepted checkpoint (0.2171ms)
+  ✔ stream keeps exact terminal bytes across every chunk boundary (108.426585ms)
+✔ actual async process delivers original durable claim before final native readback and never accepts twice (1571.689368ms)
+✔ framed transport refuses missing/truncated/duplicate/out-of-order or oversized messages (1.583552ms)
+✔ owner initialization and retry retain separate native actions and immutable candidates (186.177405ms)
+✔ post-native rights refusal withholds readback and blocks another dispatch (16.169357ms)
+✔ busy refuses overlap and close requests owned cancellation without replacement work (13.705379ms)
+✔ invalid native output retires owner and never retries automatically (7.771492ms)
+✔ missing trusted callback permit refuses before a native process (1.396295ms)
+✔ 4097 source bytes refuse before a native process (3.070651ms)
+✔ abort before readiness waits for the installed handler and preserves actual native reply (7.750462ms)
+✔ actual exit wins a late abort; success still waits for pipe close (2.123166ms)
+✔ hard deadline termination keeps ownership until actual child settlement (3.044963ms)
+▶ output and diagnostic limits kill only the owned live group and withhold bytes
+  ✔ stdout (1.532046ms)
+  ✔ stderr (1.917483ms)
+✔ output and diagnostic limits kill only the owned live group and withhold bytes (4.287502ms)
+✔ malformed first readiness bytes cannot authorize cooperative stop (1.576561ms)
+✔ bounded drain failure never signals a reaped process group (1.186116ms)
+▶ an error from a live owned child waits for actual exit; failed spawn needs no PID
+  ✔ live child (1.277742ms)
+  ✔ failed spawn (1.099849ms)
+✔ an error from a live owned child waits for actual exit; failed spawn needs no PID (2.934781ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 31
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2572.077373
+
+✖ failing tests:
+
+test at tests/native-async-attempt-controller.test.mjs:71:1
+✖ actual native async controller returns without awaiting execution and resumes original result after close (1411.863565ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /LEDGER_ADMISSION_UNAVAILABLE/. Input:
+  
+  'Error: NATIVE_ATTEMPT_RETENTION_BEFORE_PUBLICATION'
+  
+      at async TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/native-async-attempt-controller.test.mjs:92:2)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: NATIVE_ATTEMPT_RETENTION_BEFORE_PUBLICATION
+        at nativeAttemptRetentionPlan (file:///workspace/World-Logistics-System/services/pipeline/native-attempt-readback.mjs:186:9)
+        at retainNativeReadback (file:///workspace/World-Logistics-System/services/pipeline/native-attempt-retention.mjs:14:14)
+        at file:///workspace/World-Logistics-System/services/pipeline/native-async-attempts.mjs:187:12
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/native-async-attempt-controller.test.mjs:92:2)
+        at async Test.run (node:internal/test_runner/test:1389:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:960:7),
+    expected: /LEDGER_ADMISSION_UNAVAILABLE/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

@@ -5,6 +5,7 @@ import {retainDocument,reopenRetained,eligible} from './runtime.mjs';
 import {recordClosure,closureGuard,assertGuard,describeLineage,refs} from './lineage.mjs';
 import {policyEpoch} from './access.mjs';
 import {parseTime} from '../query-api/query.mjs';
+import {deliveryPermit} from './delivery-permit.mjs';
 const maxWire=1048576;
 function qualification(item){if(item?.row.predicate!=='wls:rights-qualification')throw Error('PACKET_QUALIFICATION_REQUIRED');return parseStrict(item.bytes.toString('utf8'));}
 async function packetScope(ledger,closure,ref,product,at){
@@ -68,16 +69,23 @@ export async function retainRecordedPacket(ledger,{targetRefs,verificationRefs=[
  const body={schema:'wls.recorded-evidence-packet.v1',product,inputCutoff,viewCutoff,targetRefs,verificationRefs,correctionRefs,authoredQualificationRef,createdAt:at,policyEpochAtBuild:guard.epoch,executionBindings,
   manifest,artifactsHex,lineage:describeLineage(closure,roots,viewCutoff),externalDelivery:false,physicalTruthAttested:false,
   limitations:['Offline integrity is not physical truth, publisher authentication or trusted time. Excluded bytes cannot be reconstructed from this packet; retained references identify required separately authorized artifacts. Reopening never replays analysis.']};
- const packet={...body,packetDigest:digest(body)};verifyRecordedPacket(packet);await currentPacketBytes(closure,packet,auth);await assertGuard(ledger,guard);await assertGuard(ledger,auth.guard);
- const id='wls:packet:'+packet.packetDigest.slice(7);
- return retainDocument(ledger,{id,kind:'wls:recorded-evidence-packet',bytes:Buffer.from(JSON.stringify(packet)),metadata:{inputRefs:roots,product,inputCutoff,viewCutoff},publishedAt:at,capturedAt:at,availableAt:at,ruledAt:at,authority,conditions,rightsDecision:'PERMITTED'});
+ const packet={...body,packetDigest:digest(body)};verifyRecordedPacket(packet);
+ const permit=deliveryPermit(currentPacketBytes(closure,packet,auth),await assertGuard(ledger,guard),await assertGuard(ledger,auth.guard));
+ const id='wls:packet:'+packet.packetDigest.slice(7),bytes=Buffer.from(JSON.stringify(packet));deliveryPermit(permit);
+ return retainDocument(ledger,{id,kind:'wls:recorded-evidence-packet',bytes,metadata:{inputRefs:roots,product,inputCutoff,viewCutoff},publishedAt:at,capturedAt:at,availableAt:at,ruledAt:at,authority,conditions,rightsDecision:'PERMITTED'});
 }
-async function currentPacketBytes(closure,packet,auth){
- const at=Date.now();
+function currentPacketBytes(closure,packet,auth){
+ let validUntil=Number.MAX_SAFE_INTEGER;
+ const check=q=>{
+  if(!eligible(q,q.sourceId,packet.product,'redistribution',Date.now()))throw Error('PACKET_CURRENT_REDISTRIBUTION_BLOCKED');
+  validUntil=Math.min(validUntil,parseTime(q.gates.redistribution.expiresAt));
+ };
  for(const e of packet.manifest)if(e.included){
-  if(!auth.q.recordRefs.includes(e.id)||!eligible(auth.q,auth.q.sourceId,packet.product,'redistribution',at))throw Error('PACKET_CURRENT_REDISTRIBUTION_BLOCKED');
-  for(const ref of e.sourceQualificationRefs){const q=qualification(closure.records.get(ref));if(!eligible(q,q.sourceId,packet.product,'redistribution',at))throw Error('PACKET_CURRENT_REDISTRIBUTION_BLOCKED');}
+  if(!auth.q.recordRefs.includes(e.id))throw Error('PACKET_CURRENT_REDISTRIBUTION_BLOCKED');
+  check(auth.q);
+  for(const ref of e.sourceQualificationRefs)check(qualification(closure.records.get(ref)));
  }
+ return deliveryPermit({validUntil});
 }
 export async function recordedPacketContext(ledger,id){
  const r=await ledger.read(id);if(r.row.predicate!=='wls:recorded-evidence-packet')throw Error('PACKET_RECORD_REQUIRED');const packet=parseStrict(r.bytes.toString('utf8'));verifyRecordedPacket(packet);
@@ -88,11 +96,11 @@ export async function recordedPacketContext(ledger,id){
  if(closure.records.size!==packet.manifest.length)throw Error('PACKET_REOPEN_MEMBERSHIP');
  const bindings=sourceBindings(closure);
  for(const e of packet.manifest){const item=closure.records.get(e.id);if(!item||sha(item.bytes)!==e.digest||item.bytes.length!==e.sizeBytes||item.row.predicate!==e.kind||digest([...bindings.get(e.id)].sort())!==digest(e.sourceQualificationRefs)||item.row.data.candidate.knownAt!==e.availableAt||item.row.data.ruling.ruledAt!==e.admittedAt)throw Error('PACKET_REOPEN_BINDING');}
- await assertGuard(ledger,guard);await assertGuard(ledger,auth.guard);
- return {packet,closure,auth,packetRecord:r,authorizeContext:async()=>{await assertGuard(ledger,guard);await assertGuard(ledger,auth.guard);}};
+ const authorizeContext=async()=>deliveryPermit(await assertGuard(ledger,guard),await assertGuard(ledger,auth.guard));
+ await authorizeContext();return {packet,closure,auth,packetRecord:r,authorizeContext};
 }
 export async function reopenRecordedPacket(ledger,id){
  const context=await recordedPacketContext(ledger,id),{packet,closure,auth}=context;
- const authorizeDelivery=async()=>{await currentPacketBytes(closure,packet,auth);await context.authorizeContext();};
+ const authorizeDelivery=async()=>deliveryPermit(currentPacketBytes(closure,packet,auth),await context.authorizeContext());
  await authorizeDelivery();return {packet,authorizeDelivery};
 }

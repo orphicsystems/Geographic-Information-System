@@ -1,0 +1,58 @@
+.....FF..........................................................        [100%]
+=================================== FAILURES ===================================
+__ test_stopped_process_streams_are_read_after_owned_group_cleanup[cancelled] __
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-70/test_stopped_process_streams_a0')
+stop = 'cancelled'
+
+    @pytest.mark.parametrize('stop',['cancelled','time-limited'])
+    def test_stopped_process_streams_are_read_after_owned_group_cleanup(tmp_path,stop):
+        ready=tmp_path/'ready'
+        code=r'''import os,sys,time
+    from pathlib import Path
+    os.write(1,b"before-stop\\x00");os.write(2,b"stderr\\xff")
+    Path(sys.argv[1]).write_text(str(os.getpid()))
+    while True:time.sleep(.01)
+    '''
+        class Cancellation:
+            def is_set(self):return stop=='cancelled' and ready.exists()
+        captured=host(code,limits=Limits(wall_seconds=.3),args=[ready]).execute_diagnostic('fixture.diagnostics.v1',{},Cancellation())
+        assert captured.receipt['status']==stop
+        assert captured.receipt['exitCode']==-signal.SIGKILL
+>       assert captured.stdout==b'before-stop\x00' and captured.stderr==b'stderr\xff'
+E       AssertionError: assert (b'before-stop\\x00' == b'before-stop\x00'
+E         
+E         At index 11 diff: b'\\' != b'\x00'
+E         Use -v to get more diff)
+
+tests/test_worker_diagnostics.py:69: AssertionError
+_ test_stopped_process_streams_are_read_after_owned_group_cleanup[time-limited] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-70/test_stopped_process_streams_a1')
+stop = 'time-limited'
+
+    @pytest.mark.parametrize('stop',['cancelled','time-limited'])
+    def test_stopped_process_streams_are_read_after_owned_group_cleanup(tmp_path,stop):
+        ready=tmp_path/'ready'
+        code=r'''import os,sys,time
+    from pathlib import Path
+    os.write(1,b"before-stop\\x00");os.write(2,b"stderr\\xff")
+    Path(sys.argv[1]).write_text(str(os.getpid()))
+    while True:time.sleep(.01)
+    '''
+        class Cancellation:
+            def is_set(self):return stop=='cancelled' and ready.exists()
+        captured=host(code,limits=Limits(wall_seconds=.3),args=[ready]).execute_diagnostic('fixture.diagnostics.v1',{},Cancellation())
+        assert captured.receipt['status']==stop
+        assert captured.receipt['exitCode']==-signal.SIGKILL
+>       assert captured.stdout==b'before-stop\x00' and captured.stderr==b'stderr\xff'
+E       AssertionError: assert (b'before-stop\\x00' == b'before-stop\x00'
+E         
+E         At index 11 diff: b'\\' != b'\x00'
+E         Use -v to get more diff)
+
+tests/test_worker_diagnostics.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_worker_diagnostics.py::test_stopped_process_streams_are_read_after_owned_group_cleanup[cancelled]
+FAILED tests/test_worker_diagnostics.py::test_stopped_process_streams_are_read_after_owned_group_cleanup[time-limited]
+2 failed, 63 passed in 10.52s

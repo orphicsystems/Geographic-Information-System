@@ -18,7 +18,10 @@ with (ROOT/'docs/qualification/current/clean-checkout.log').open('w') as log:
   started=time.monotonic()
   try:
    with subprocess.Popen(command,cwd=DEST,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True) as process:
-    try:code=process.wait(timeout=300 if command[-1]=='tools/qualify.py' else 180)
+    # Prior Python/Node stages totalled 326 s; retained Bench adds measured
+    # native work (4 s Python / 15 s Node), before builds. Keep eight minutes
+    # for all nine stages; individual operation/worker caps stay unchanged.
+    try:code=process.wait(timeout=480 if command[-1]=='tools/qualify.py' else 180)
     except subprocess.TimeoutExpired:
      try:os.killpg(process.pid,signal.SIGTERM)
      except ProcessLookupError:pass

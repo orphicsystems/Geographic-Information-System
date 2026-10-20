@@ -1,0 +1,667 @@
+[
+  {
+    "id": "bounded-history",
+    "kind": "history",
+    "index": 0,
+    "accept": true,
+    "patches": []
+  },
+  {
+    "id": "native-detail-0",
+    "kind": "detail",
+    "index": 0,
+    "accept": true,
+    "patches": []
+  },
+  {
+    "id": "native-detail-1",
+    "kind": "detail",
+    "index": 1,
+    "accept": true,
+    "patches": []
+  },
+  {
+    "id": "native-detail-2",
+    "kind": "detail",
+    "index": 2,
+    "accept": true,
+    "patches": []
+  },
+  {
+    "id": "native-detail-3",
+    "kind": "detail",
+    "index": 3,
+    "accept": true,
+    "patches": []
+  },
+  {
+    "id": "native-detail-4",
+    "kind": "detail",
+    "index": 4,
+    "accept": true,
+    "patches": []
+  },
+  {
+    "id": "native-detail-5",
+    "kind": "detail",
+    "index": 5,
+    "accept": true,
+    "patches": []
+  },
+  {
+    "id": "native-detail-6",
+    "kind": "detail",
+    "index": 6,
+    "accept": true,
+    "patches": []
+  },
+  {
+    "id": "native-detail-7",
+    "kind": "detail",
+    "index": 7,
+    "accept": true,
+    "patches": []
+  },
+  {
+    "id": "empty-pins",
+    "kind": "history",
+    "index": 0,
+    "accept": true,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entries"
+        ],
+        "value": []
+      }
+    ]
+  },
+  {
+    "id": "wrong-product",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "product"
+        ],
+        "value": "materials"
+      }
+    ]
+  },
+  {
+    "id": "wrong-projection",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "projectionRef"
+        ],
+        "value": "fixture:other"
+      }
+    ]
+  },
+  {
+    "id": "wrong-cutoff",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "cutoff"
+        ],
+        "value": "2026-10-19T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "purpose-not-text",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "purpose"
+        ],
+        "value": {}
+      }
+    ]
+  },
+  {
+    "id": "derived-link-invented",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "association"
+        ],
+        "value": "mathematically-derived"
+      }
+    ]
+  },
+  {
+    "id": "extra-command",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "execute"
+        ],
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "larger-budget",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "limits",
+          "wallMs"
+        ],
+        "value": 8001
+      }
+    ]
+  },
+  {
+    "id": "no-limitations",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "limitations"
+        ],
+        "value": []
+      }
+    ]
+  },
+  {
+    "id": "future-availability",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entries",
+          0,
+          "availableAt"
+        ],
+        "value": "2031-01-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "invalid-calendar",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entries",
+          0,
+          "createdAt"
+        ],
+        "value": "2026-02-30T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "unknown-clock",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entries",
+          0,
+          "createdAt"
+        ],
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "completed-without-result",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entries",
+          0,
+          "resultRef"
+        ],
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "cancelled-with-acceptance",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entries",
+          4,
+          "scientificStatus"
+        ],
+        "value": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "bench-with-scientific-acceptance",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entries",
+          5,
+          "scientificStatus"
+        ],
+        "value": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "wrong-operation",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entries",
+          0,
+          "operationId"
+        ],
+        "value": "execute-anything"
+      }
+    ]
+  },
+  {
+    "id": "unbound-occurrence",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entries",
+          0,
+          "occurrenceRef"
+        ],
+        "value": "wls:ncp:execution-00000000000000000000000000000000"
+      }
+    ]
+  },
+  {
+    "id": "unknown-disposition",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entries",
+          0,
+          "disposition"
+        ],
+        "value": "scientifically-proved"
+      }
+    ]
+  },
+  {
+    "id": "wrong-selection",
+    "kind": "detail",
+    "index": 0,
+    "accept": false,
+    "patches": [],
+    "selectedIndex": 1
+  },
+  {
+    "id": "different-purpose",
+    "kind": "detail",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "purpose"
+        ],
+        "value": "different-purpose"
+      }
+    ]
+  },
+  {
+    "id": "forged-physical-acceptance",
+    "kind": "detail",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "physicalAcceptance"
+        ],
+        "value": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "forged-physical-claim",
+    "kind": "detail",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "output",
+          "claims",
+          "physical_validity"
+        ],
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "forged-stronger-source-binding",
+    "kind": "detail",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "output",
+          "source_binding_verification"
+        ],
+        "value": "independently-verified"
+      }
+    ]
+  },
+  {
+    "id": "accepted-without-correction",
+    "kind": "detail",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "output",
+          "correction"
+        ],
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "held-with-reconciliation",
+    "kind": "detail",
+    "index": 1,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "output",
+          "reconciled"
+        ],
+        "value": {
+          "estimate": [
+            60,
+            40
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "refused-with-result",
+    "kind": "detail",
+    "index": 3,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "output"
+        ],
+        "value": {}
+      }
+    ]
+  },
+  {
+    "id": "refused-with-worker-receipt",
+    "kind": "detail",
+    "index": 4,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "workerReceipt"
+        ],
+        "value": {}
+      }
+    ]
+  },
+  {
+    "id": "bench-overclaim",
+    "kind": "detail",
+    "index": 5,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "output",
+          "claim_scope"
+        ],
+        "value": "physical-truth"
+      }
+    ]
+  },
+  {
+    "id": "replay-independent",
+    "kind": "detail",
+    "index": 7,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "output",
+          "independent"
+        ],
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "replay-success-invented",
+    "kind": "detail",
+    "index": 7,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "output",
+          "outcome"
+        ],
+        "value": "pass"
+      }
+    ]
+  },
+  {
+    "id": "missing-state-units",
+    "kind": "detail",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "output",
+          "request",
+          "state_units"
+        ],
+        "value": []
+      }
+    ]
+  },
+  {
+    "id": "wrong-detail-identity",
+    "kind": "detail",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "executionDigest"
+        ],
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  },
+  {
+    "id": "extra-detail-field",
+    "kind": "detail",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "confidence"
+        ],
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "native-microsecond-offset",
+    "kind": "detail",
+    "index": 0,
+    "accept": true,
+    "patches": [
+      {
+        "target": "history",
+        "path": [
+          "entries",
+          0,
+          "createdAt"
+        ],
+        "value": "2026-10-19T01:30:00.123456+01:30"
+      },
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "createdAt"
+        ],
+        "value": "2026-10-19T01:30:00.123456+01:30"
+      }
+    ]
+  },
+  {
+    "id": "year-zero",
+    "kind": "detail",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "history",
+        "path": [
+          "entries",
+          0,
+          "createdAt"
+        ],
+        "value": "0000-01-01T00:00:00Z"
+      },
+      {
+        "target": "value",
+        "path": [
+          "entry",
+          "createdAt"
+        ],
+        "value": "0000-01-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "admission-microseconds-refused",
+    "kind": "history",
+    "index": 0,
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "entries",
+          0,
+          "admittedAt"
+        ],
+        "value": "2026-10-19T01:30:00.123456Z"
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "schema": "wls.map-lifecycle-browser-check.v1",
+  "sourceRevision": "sha256:bf95d03d7be475605a5131f30bcda7dd764ba943103f7a31b71ee0d21898f991",
+  "status": "fail",
+  "scope": "Development-only CPU SwiftShader MapLibre and selected controls. Authored points; no real source, physical GPU, performance or assistive-technology qualification.",
+  "externalRequests": [],
+  "errors": [],
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "failure": "page.evaluate: Error: VISIBILITY_LOST\n    at check (http://127.0.0.1:32769/probe.js:36366:21)\n    at window.run (http://127.0.0.1:32769/probe.js:36410:7)\n    at async <anonymous>:396:30"
+}

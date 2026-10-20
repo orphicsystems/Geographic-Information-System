@@ -1,0 +1,13 @@
+{
+  "schema": "wls.layer-registry-browser-check.v1",
+  "status": "fail",
+  "scope": "Authored synthetic CPU Chromium interaction, not genuine source, physical GPU or named assistive-technology acceptance.",
+  "checks": [],
+  "externalRequests": [],
+  "errors": [],
+  "sourceRevision": "sha256:d99897db774bbe58898abbcca958c14736006d35fa86b72db68f886d94eeb572",
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "failure": "page.waitForFunction: Timeout 15000ms exceeded.",
+  "visibleStatus": "Restored the pinned investigation. Retained reads reopened without ranking or analytical replay."
+}

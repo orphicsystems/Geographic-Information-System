@@ -1,0 +1,65 @@
+{
+  "schema": "wls.clean-checkout-check.v1",
+  "sourceRevision": "sha256:dc3cb2b748aa3bd3e1ac0a42e7f3e5d3db54057177e0b7ea5930ed18b7354df9",
+  "checks": [
+    {
+      "command": [
+        "/workspace/World-Logistics-System/.venv/bin/python",
+        "-m",
+        "venv",
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792530132155457109/.venv"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.819602597010089
+    },
+    {
+      "command": [
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792530132155457109/.venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--require-hashes",
+        "--find-links",
+        "/workspace/World-Logistics-System/local-results/wheelhouse",
+        "-r",
+        "requirements.hashed.lock"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 6.283705773996189
+    },
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.8771310329902917
+    },
+    {
+      "command": [
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792530132155457109/.venv/bin/python",
+        "tools/check_runtime_pins.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.03196755200042389
+    },
+    {
+      "command": [
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792530132155457109/.venv/bin/python",
+        "tools/qualify.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 353.7959474329982
+    }
+  ],
+  "passed": true,
+  "cacheAssumptions": [
+    "Preprovisioned hashed Linux/Python3.12 wheelhouse",
+    "npm package cache",
+    "Cargo source/build cache"
+  ],
+  "scope": "Source-only offline checkout on this Linux host; not a portable package or hosted runner qualification."
+}

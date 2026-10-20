@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/wls-finalize-saved-graph.py", line 56, in <module>
+    if 'screenshotSha256' in value:require(hashlib.sha256((root/Path(value['screenshot'])).read_bytes()).hexdigest()==value['screenshotSha256'],name+' screenshot')
+                                                                     ~~~~~^^^^^^^^^^^^^^
+KeyError: 'screenshot'

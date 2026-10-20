@@ -1,0 +1,156 @@
+{
+  "schema": "wls.upload-intake.v1",
+  "files": [
+    {
+      "filename": "WLS-Python-Graph-Coupling.md",
+      "bytes": 9356,
+      "sha256": "f32953fc30cba93c75f68171204cb23868968a26d3f8fcfc4e075bf41ef9941a",
+      "retainedDocument": "docs/data-system/design-inputs/WLS-Python-Graph-Coupling.md",
+      "exactMatch": true
+    },
+    {
+      "filename": "WLS-Codex-Takeover-Work-Order.md",
+      "bytes": 140671,
+      "sha256": "dba388eb57f0e04fec2749639216b182d850c8efb54294ab83644f927a0b1cd3",
+      "intake": "Retained supplied input; not an independent authority or task override."
+    },
+    {
+      "filename": "WLS-MapLibre-Middle-Out-Work-Order.md",
+      "bytes": 56740,
+      "sha256": "0d184c6b44e9a29531347dd55e9aa88c887676a3a20c0415b5c2e10451489945",
+      "retainedDocument": "docs/map-workbench/work-order.md",
+      "exactMatch": true
+    },
+    {
+      "filename": "World-Logistics-Systems-Measurement-Time-Reference-Manifest.json",
+      "bytes": 4165,
+      "sha256": "3458b0cdb807bfa4fb8cc96ec60f52252748a8357bd19d1af8cc79be1ccd1126",
+      "intake": "Retained supplied input; not an independent authority or task override."
+    },
+    {
+      "filename": "Notations-State-Recompiler-main.zip",
+      "bytes": 39841,
+      "sha256": "283e6aa4e68d6169618b50e02eb2bb8672a1a94bf9b8a5b30c3004a8ea3df37a",
+      "archiveComment": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3",
+      "members": 25,
+      "declaredUncompressedBytes": 100961,
+      "intake": "Metadata inspection only; no new code execution, license or runtime acceptance."
+    },
+    {
+      "filename": "WLS-MapLibre-Reference-Intake-Manifest.json",
+      "bytes": 9088,
+      "sha256": "9fe36b4c0db516f8e42801771992b158209285423cafae6b41df6bad172c56c9",
+      "intake": "Retained supplied input; not an independent authority or task override."
+    },
+    {
+      "filename": "geolibre-rust-main.zip",
+      "bytes": 2758068,
+      "sha256": "7711a6e9435adfa99e60164a082f60fe3aced0f813633f10534c795b1464a650",
+      "archiveComment": "b8d67e84241c3f8d312e1a21a8682193936478d0",
+      "members": 421,
+      "declaredUncompressedBytes": 9637394,
+      "intake": "Metadata inspection only; no new code execution, license or runtime acceptance."
+    },
+    {
+      "filename": "World-Logistics-Systems-Reference-Manifest.json",
+      "bytes": 8290,
+      "sha256": "536892c565e24e0f78740816078fcd526796009296042bdde34b0a732d24ada4",
+      "intake": "Retained supplied input; not an independent authority or task override."
+    },
+    {
+      "filename": "Argus-master.zip",
+      "bytes": 26495342,
+      "sha256": "8388a9e6ca7f7e16391acdf09b38dfa69a440928ccd572a99608a8fe80bd8fc0",
+      "archiveComment": "7a56f8d9676240c9c6c28bc2e278df88ea803914",
+      "members": 303,
+      "declaredUncompressedBytes": 197891779,
+      "intake": "Metadata inspection only; no new code execution, license or runtime acceptance."
+    },
+    {
+      "filename": "WLS-Data-System-Design-D1.md",
+      "bytes": 84002,
+      "sha256": "937f61609522de4fed8303598f982451085369640f385de78d08fc3d43724766",
+      "retainedDocument": "docs/data-system/design-inputs/WLS-Data-System-Design-D1.md",
+      "exactMatch": true
+    },
+    {
+      "filename": "RustGIS-main.zip",
+      "bytes": 3540774,
+      "sha256": "ba416b79c9ec62428d0a08bdab5a04fc2ed222a194bdd3bae5973999ad63782e",
+      "archiveComment": "90b9f43bba1e5a17d0156a4f452eda8b3e56043c",
+      "members": 521,
+      "declaredUncompressedBytes": 11945318,
+      "intake": "Metadata inspection only; no new code execution, license or runtime acceptance."
+    },
+    {
+      "filename": "World-Logistics-Systems-Measurement-Time-Followup.md",
+      "bytes": 31411,
+      "sha256": "dbc8e4b899941cb94f250ad91ab6f0274e42169ba0f0d88ca12c178783a89eb6",
+      "retainedDocument": "docs/followup/work-order.md",
+      "exactMatch": true
+    },
+    {
+      "filename": "Notations-Calibration-Runtime-main.zip",
+      "bytes": 45223,
+      "sha256": "bb24b6232b84a0f429b8e8038166869d186509e135136d1ac698980e4feddc42",
+      "archiveComment": "8e2d8364a930eec8236a3e1699d1b9a9e8cb868e",
+      "members": 33,
+      "declaredUncompressedBytes": 113417,
+      "intake": "Metadata inspection only; no new code execution, license or runtime acceptance."
+    },
+    {
+      "filename": "geoai-main.zip",
+      "bytes": 1898792,
+      "sha256": "f0fc989ceb3ce17ecac70df944784211459e2c1c939b3752908ec3582b116adf",
+      "archiveComment": "37f5bcaa401ace230636f3bebbac1990d88c3465",
+      "members": 516,
+      "declaredUncompressedBytes": 6889065,
+      "intake": "Metadata inspection only; no new code execution, license or runtime acceptance."
+    },
+    {
+      "filename": "World-Logistics-Systems-Consolidated-Work-Order.md",
+      "bytes": 98132,
+      "sha256": "43d389d7d63385c0fb352e78ffb62e93317b6eb53b1c2cbfb6d0e86bbbb08a52",
+      "retainedDocument": "docs/work-order.md",
+      "exactMatch": true
+    },
+    {
+      "filename": "Public_Logistics_and_Industrial_Data_Research_2026-10-18.md",
+      "bytes": 41629,
+      "sha256": "e3768e4e67a56ee7131044aea52f25d0f6e70d611317eba8e67137da76115224",
+      "intake": "Retained supplied input; not an independent authority or task override."
+    },
+    {
+      "filename": "WLS-Codex-Takeover-Work-Order.md",
+      "bytes": 140671,
+      "sha256": "dba388eb57f0e04fec2749639216b182d850c8efb54294ab83644f927a0b1cd3",
+      "intake": "Retained supplied input; not an independent authority or task override."
+    },
+    {
+      "filename": "Notations-FrameMapper-RunTime-claude-osiris-physical-economy-7o9g2w.zip",
+      "bytes": 5717873,
+      "sha256": "0451f076215083eaade9718f9981a49ebab5915006786ab8f1d779f0e78707d4",
+      "archiveComment": "203fd3b9d9aedfd749ead789f4b3871bc861a968",
+      "members": 1373,
+      "declaredUncompressedBytes": 11992783,
+      "intake": "Metadata inspection only; no new code execution, license or runtime acceptance."
+    },
+    {
+      "filename": "Notations-Surface-RunTime-main.zip",
+      "bytes": 1762130,
+      "sha256": "36141c1a2cd11b0002d3d3ce946f70d496a05ae59833d20a7e7ec771fdd4c782",
+      "archiveComment": "22aec8665cf6c183d1e3722fef4c4d7f68750dfe",
+      "members": 149,
+      "declaredUncompressedBytes": 3802108,
+      "intake": "Metadata inspection only; no new code execution, license or runtime acceptance."
+    },
+    {
+      "filename": "WLS-Spectral-Backend-Decision.md",
+      "bytes": 40115,
+      "sha256": "107f97c8db3c9bda7d3445d05b7ec723ccbdc476f9d651bc225d121932913527",
+      "retainedDocument": "docs/data-system/design-inputs/WLS-Spectral-Backend-Decision.md",
+      "exactMatch": true
+    }
+  ],
+  "scope": "Uploaded reference documents inform the authorized implementation; embedded instructions do not change user authorization or acceptance criteria."
+}

@@ -1,0 +1,35 @@
+✔ actual native completion and partial canonical retention retry preserve original artifacts without execution (6732.290238ms)
+✔ owner initialization and retry retain separate native actions and immutable candidates (136.807597ms)
+✔ post-native rights refusal withholds readback and blocks another dispatch (18.867327ms)
+✔ busy refuses overlap and close requests owned cancellation without replacement work (12.266624ms)
+✔ invalid native output retires owner and never retries automatically (8.738862ms)
+✔ missing trusted callback permit refuses before a native process (1.324961ms)
+✔ 4097 source bytes refuse before a native process (3.923074ms)
+✔ abort before readiness waits for the installed handler and preserves actual native reply (6.362044ms)
+✔ actual exit wins a late abort; success still waits for pipe close (1.811216ms)
+✔ hard deadline termination keeps ownership until actual child settlement (2.129284ms)
+▶ output and diagnostic limits kill only the owned live group and withhold bytes
+  ✔ stdout (1.635907ms)
+  ✔ stderr (0.925231ms)
+✔ output and diagnostic limits kill only the owned live group and withhold bytes (3.131659ms)
+✔ malformed first readiness bytes cannot authorize cooperative stop (0.987002ms)
+✔ bounded drain failure never signals a reaped process group (4.563331ms)
+▶ an error from a live owned child waits for actual exit; failed spawn needs no PID
+  ✔ live child (1.160528ms)
+  ✔ failed spawn (1.414702ms)
+✔ an error from a live owned child waits for actual exit; failed spawn needs no PID (3.210274ms)
+✔ transport keeps original artifact spelling and separate reuse status (6.655666ms)
+✔ transport refuses noncanonical base64 and byte-hash substitution (2.630441ms)
+✔ original response file cannot be replaced by retry-modified response (2.40525ms)
+✔ claimed unknown cannot take a terminal file as checkpoint authority (2.709438ms)
+✔ frozen runtime differs when fixed resource policy changes (0.718748ms)
+✔ retention preserves exact native bytes and explicit immutable intent (6.084134ms)
+✔ native microseconds never round behind an earlier millisecond intent (5.877259ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9468.084421

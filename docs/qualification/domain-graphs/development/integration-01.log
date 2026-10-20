@@ -1,0 +1,57 @@
+✖ native Ledger graph reads preserve original records across restart and refuse independent source revocation (7457.762865ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8179.08438
+
+✖ failing tests:
+
+test at tests/domain-graph-integration.test.mjs:9:1
+✖ native Ledger graph reads preserve original records across restart and refuse independent source revocation (7457.762865ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      domainRefs: [],
+      graphPins: [
+  +     [Object: null prototype] {
+  -     {
+          inputCutoff: '2026-10-19T00:20:00Z',
+          nodeRefs: [
+            'fixture:graph:entity',
+            'fixture:graph:facility',
+            'fixture:graph:material',
+  ...
+        },
+  +     [Object: null prototype] {
+  -     {
+          inputCutoff: '2026-10-19T00:20:00Z',
+          nodeRefs: [
+            'fixture:graph:entity',
+            'fixture:graph:facility',
+            'fixture:graph:material',
+  ...
+      ],
+  +   projectionRefs: [Object: null prototype] {
+  -   projectionRefs: {
+        materials: 'fixture:chart:materials:projection',
+        procurement: 'fixture:chart:procurement:projection'
+      },
+      purpose: 'fixture:product-charts',
+      scientificPins: [],
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/domain-graph-integration.test.mjs:23:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { domainRefs: [], graphPins: [ [Object], [Object] ], projectionRefs: { materials: 'fixture:chart:materials:projection', procurement: 'fixture:chart:procurement:projection' }, purpose: 'fixture:product-charts', scientificPins: [], spatialAssetPins: [] },
+    expected: { domainRefs: [], graphPins: [ [Object], [Object] ], projectionRefs: { materials: 'fixture:chart:materials:projection', procurement: 'fixture:chart:procurement:projection' }, purpose: 'fixture:product-charts', scientificPins: [], spatialAssetPins: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

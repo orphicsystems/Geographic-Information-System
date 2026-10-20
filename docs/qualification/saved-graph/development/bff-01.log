@@ -1,0 +1,19 @@
+✔ saved graph v6 keeps only original fingerprints and closes legacy profiles (97.769815ms)
+✔ save requires a delivered original graph selection and refuses pending selection (60.860383ms)
+✔ fresh sessions reopen exact graph selections and narratives without substituting changed graphs (149.791285ms)
+✔ independent graph source loss refuses reopening and hides private narrative notes (102.896014ms)
+✔ a late graph restore cannot overwrite newer host navigation (37.883044ms)
+✔ a changed graph selection during save preserves the previous saved file (28.996244ms)
+✔ current full graph permission is rechecked after narrow preflight reads (37.256838ms)
+✔ graph restore keeps one deadline through final authorization without a visible commit (44.856143ms)
+✔ session expiry during graph preflight exposes no saved metadata (34.247371ms)
+✔ graph revocation at the file commit guard preserves previous saved bytes (30.199832ms)
+✔ an older state poll cannot apply the replaced full graph guard (22.254391ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 879.880833

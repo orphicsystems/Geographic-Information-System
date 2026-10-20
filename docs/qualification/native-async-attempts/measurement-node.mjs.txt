@@ -1,0 +1,18 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const root='/workspace/World-Logistics-System';
+const {digest}=await import(root+'/contracts/codec.ts');
+const {nativeAsyncStream}=await import(root+'/services/pipeline/native-async-attempt-stream.mjs');
+const {decodeNativeAccepted,decodeNativeProviderDispatch}=await import(root+'/services/pipeline/native-async-attempt-readback.mjs');
+const {decodeNativeAsyncAttemptReadback}=await import(root+'/services/pipeline/native-attempt-readback.mjs');
+const path=root+'/docs/qualification/native-async-attempts/bounds.json',receipt=JSON.parse(await readFile(path));
+for(const row of receipt.profiles){
+ const bytes=await readFile(root+'/'+row.framedPath);assert.equal(bytes.length,row.framedBytes);assert.equal('sha256:'+createHash('sha256').update(bytes).digest('hex'),row.framedSha256);
+ let accepted,dispatch=false;
+ const stream=nativeAsyncStream(frame=>{if(frame.schema==='wls.native-attempt-accepted.v1')accepted=decodeNativeAccepted(frame,{attempt:'maximum',nativeScope:row.ownerScope});else{decodeNativeProviderDispatch(frame,accepted);dispatch=true;}});
+ for(let offset=0;offset<bytes.length;offset+=8191)stream.push(bytes.subarray(offset,offset+8191));
+ const result=decodeNativeAsyncAttemptReadback(stream.finish(),{attempt:'maximum',nativeScope:row.ownerScope,prior:accepted.policy});
+ assert.equal(dispatch,true);assert.equal(result.value.inspection.retentionEligible,true);assert.equal(result.wire.length,row.wireBytes);assert.equal(digest(result.value.inspection),digest(row.nativeInspection));row.nodeFramedReadback='pass';
+}
+await writeFile(path,JSON.stringify(receipt,null,2)+'\n');console.log('PASS: three maximum native frames decoded and cross-bound in Node');

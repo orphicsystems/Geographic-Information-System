@@ -1,0 +1,14 @@
+    Checking wls-dashboard v0.1.0 (/workspace/World-Logistics-System/apps/bevy-dashboard)
+error: expected one of `.`, `;`, `?`, `else`, or an operator, found `,`
+  --> apps/bevy-dashboard/src/corridor_tracks.rs:32:66
+   |
+32 |  let boundary=instant(&Value::String(input_cutoff.into()),false)?,dispatch=instant(&p["dispatchAt"],false)?;
+   |                                                                  ^ expected one of `.`, `;`, `?`, `else`, or an operator
+
+error: expected one of `.`, `;`, `?`, `else`, or an operator, found `,`
+  --> apps/bevy-dashboard/src/corridor_tracks.rs:62:49
+   |
+62 |  let applicable=refs(&p["applicableRefs"],2048)?,possible=refs(&p["possibleMatchRefs"],2048)?;
+   |                                                 ^ expected one of `.`, `;`, `?`, `else`, or an operator
+
+error: could not compile `wls-dashboard` (lib) due to 2 previous errors

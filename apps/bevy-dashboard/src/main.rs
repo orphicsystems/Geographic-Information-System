@@ -15,11 +15,11 @@ struct Controls {
     science: bool,
     science_selected: usize,
     explicit_cutoff: String,
-    pending_restore: bool,
     map_status:String,
     inspector_findings:bool,
     results_sort:wls_dashboard::results::Sort,
     results_descending:bool,
+    results_filter:String,
 }
 impl Default for Controls {
     fn default() -> Self {
@@ -35,11 +35,11 @@ impl Default for Controls {
             science: false,
             science_selected: 0,
             explicit_cutoff: std::env::var("WLS_VIEW_CUTOFF").unwrap_or_default(),
-            pending_restore: false,
             map_status:"disabled".into(),
             inspector_findings:false,
             results_sort:Default::default(),
             results_descending:false,
+            results_filter:String::new(),
         }
     }
 }
@@ -59,11 +59,14 @@ fn main() -> AppExit {
         .init_resource::<wls_dashboard::findings::FindingsState>()
         .init_resource::<wls_dashboard::findings::FindingsBridge>()
         .init_resource::<wls_dashboard::retrieval_view::RetrievalView>()
+        .init_resource::<wls_dashboard::retained_science::RetainedScience>()
+        .init_resource::<wls_dashboard::retained_analysis::RetainedAnalysis>()
+        .init_resource::<wls_dashboard::retained_graph::RetainedGraph>()
         .init_resource::<Bridge>()
         .init_resource::<wls_dashboard::map_bridge::MapBridge>()
         .init_resource::<wls_dashboard::saved_views::SavedViews>()
         .add_systems(Startup, setup)
-        .add_systems(Update, (poll, poll_map, poll_saved, poll_findings, poll_retrieval, smoke, recorded_smoke))
+        .add_systems(Update, (poll, poll_map, poll_saved, poll_findings, poll_retrieval, poll_scientific, poll_analysis, poll_graph, smoke, recorded_smoke))
         .add_systems(EguiPrimaryContextPass, ui)
         .run()
 }
@@ -76,13 +79,23 @@ fn poll(bridge: Res<Bridge>, mut state: ResMut<Investigation>) {
     bridge.poll(&mut state);
 }
 fn poll_retrieval(mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>,mut view:ResMut<Investigation>){retrieval.poll(&mut view);}
+fn poll_scientific(mut science:ResMut<wls_dashboard::retained_science::RetainedScience>,view:Res<Investigation>){science.poll(&view);}
+fn poll_graph(mut graph:ResMut<wls_dashboard::retained_graph::RetainedGraph>,view:Res<Investigation>){graph.poll(&view);}
+fn poll_analysis(mut analysis:ResMut<wls_dashboard::retained_analysis::RetainedAnalysis>,view:Res<Investigation>){analysis.poll(&view);}
 fn poll_findings(mut bridge:ResMut<wls_dashboard::findings::FindingsBridge>,mut findings:ResMut<wls_dashboard::findings::FindingsState>,mut view:ResMut<Investigation>){bridge.poll(&mut view,&mut findings);}
-fn poll_saved(store:Res<wls_dashboard::saved_views::SavedViews>,bridge:Res<Bridge>,mut state:ResMut<Investigation>,mut controls:ResMut<Controls>,mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>){
-    if let Some(response)=store.poll(){match response{
-        Ok(Some(view))=>{retrieval.selection_changed();retrieval.query.clear();retrieval.selected_recipe=None;controls.product=view.product.clone();controls.explicit_cutoff=view.cutoff.clone();controls.saved=Some(view.clone());controls.pending_restore=true;bridge.request(&mut state,&view.product,&view.cutoff);},
-        Ok(None)=>{},Err(error)=>state.error=Some(error)
-    }}
-    if controls.pending_restore&&!state.loading{controls.pending_restore=false;if let Some(view)=controls.saved.clone(){let saved_read=view.read.clone();match state.restore(view){Err(error)=>state.error=Some(error),Ok(())=>if let Some(read)=saved_read{if let Err(error)=retrieval.restore_saved(read,&state){state.error=Some(error);}}}}}
+fn poll_saved(store:Res<wls_dashboard::saved_views::SavedViews>,mut state:ResMut<Investigation>,mut controls:ResMut<Controls>,mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>,mut science:ResMut<wls_dashboard::retained_science::RetainedScience>,mut graph:ResMut<wls_dashboard::retained_graph::RetainedGraph>){
+ if let Some(response)=store.poll(){
+  if let Some(generation)=response.generation{
+   if generation!=state.generation{return;}
+   match response.result.and_then(|v|v.ok_or("saved_view_unavailable".into())).and_then(|v|v.commit(&mut state,&mut science,&mut graph,generation)){
+    Ok(view)=>{
+     retrieval.selection_changed();retrieval.query.clear();retrieval.selected_recipe=None;
+     controls.product=view.product.clone();controls.explicit_cutoff=view.cutoff.clone();controls.saved=Some(view.clone());
+     if let Some(read)=view.read{if let Err(error)=retrieval.restore_saved(read,&state){state.error=Some(error);}}
+    },Err(error)=>state.accept(generation,Err(error)),
+   }
+  }else if let Err(error)=response.result{state.error=Some(error);}
+ }
 }
 fn poll_map(
     link: Res<wls_dashboard::map_bridge::MapBridge>,
@@ -237,12 +250,15 @@ fn ui(
     bridge: Res<Bridge>,
     findings:Res<wls_dashboard::findings::FindingsState>,
     mut retrieval:ResMut<wls_dashboard::retrieval_view::RetrievalView>,
+    mut science:ResMut<wls_dashboard::retained_science::RetainedScience>,
+    mut analysis:ResMut<wls_dashboard::retained_analysis::RetainedAnalysis>,
+    mut graph:ResMut<wls_dashboard::retained_graph::RetainedGraph>,
     saved_store: Res<wls_dashboard::saved_views::SavedViews>,
 ) -> Result {
     let ctx = contexts.ctx_mut()?;
     egui::TopBottomPanel::top("persistent_investigation").show(ctx,|ui|{ui.horizontal(|ui|{
-        if ui.button("Save investigation to file").clicked(){match state.saved().and_then(|mut view|{view.read=retrieval.saved_read(&state)?;if view.read.is_some(){view.schema="wls.view.v2".into();}Ok(view)}){Ok(view)=>{if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Save(view)){state.error=Some(error);}},Err(error)=>state.error=Some(error)}}
-        if ui.button("Open saved investigation").clicked(){if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Load){state.error=Some(error);}}
+        if ui.button("Save investigation to file").clicked(){match state.saved().and_then(|mut view|{if state.loading{return Err("saved_view_pending".into());}view.read=retrieval.saved_read(&state)?;view.scientific=science.saved_selection(&state)?;view.graph=graph.saved_selection(&state)?;if let Some(graph)=&view.graph{view.schema=if graph.review.is_some(){"wls.view.v5"}else{"wls.view.v4"}.into();}else if view.scientific.is_some(){view.schema="wls.view.v3".into();}else if view.read.is_some(){view.schema="wls.view.v2".into();}Ok(view)}){Ok(view)=>{if let Err(error)=saved_store.request(wls_dashboard::saved_views::Request::Save(view)){state.error=Some(error);}},Err(error)=>state.error=Some(error)}}
+        if ui.button("Open saved investigation").clicked(){let generation=state.generation.wrapping_add(1);match saved_store.request(wls_dashboard::saved_views::Request::Load{generation}){Ok(())=>{state.generation=generation;state.loading=true;state.error=None;},Err(error)=>state.error=Some(error)}}
         ui.small("Saved references reopen through the retained projection service; no analysis rerun.");ui.small(format!("Map link: {}",controls.map_status));
     });});
     egui::TopBottomPanel::top("retained_retrieval").show(ctx,|ui|{
@@ -261,8 +277,23 @@ fn ui(
             if retrieval.loading{ui.label("Reading or refreshing current permission…");}
             if ui.add_enabled(retrieval.can_next_page(),egui::Button::new("Next evidence page")).clicked(){retrieval.next_page();}
             if let Some(error)=&retrieval.error{ui.label(format!("Unavailable: {error}"));}
-            if let Some(result)=&retrieval.result{egui::ScrollArea::vertical().id_salt("retrieval-detail").max_height(300.0).show(ui,|ui|{wls_dashboard::retrieval_view::draw_result(ui,result);});}
+            let mut navigation=std::mem::take(&mut retrieval.graph_navigation);
+            if let Some(result)=&retrieval.result{
+                // Parse/validate paths on the read worker. A frame renders only
+                // a fixed sixteen-path page from the committed read response.
+                egui::ScrollArea::vertical().id_salt("retrieval-detail").max_height(300.0).show(ui,|ui|{
+                    wls_dashboard::retrieval_view::draw_result(ui,result);
+                    wls_dashboard::graph_paths::draw(ui,retrieval.graph_paths.as_ref(),&mut navigation);
+                });
+            }
+            retrieval.graph_navigation=navigation;
         });
+    });
+    egui::TopBottomPanel::top("retained_scientific_results").show(ctx,|ui|{
+        ui.collapsing("Retained scientific results",|ui|science.draw(ui,&state));
+        ui.collapsing("Retained domain graph",|ui|graph.draw(ui,&state));
+        let selected=ui.collapsing("Retained product analysis",|ui|analysis.draw(ui,&state)).body_returned.flatten();
+        if let Some(id)=selected{let _=state.select(&id);}
     });
     draw(ctx, &mut state, &mut controls, &bridge,&findings);
     Ok(())
@@ -356,10 +387,12 @@ fn draw(
             && !rows.is_empty()
         {
             let cutoff=projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("");
-            let order=wls_dashboard::results::row_order(rows,controls.results_sort,controls.results_descending,cutoff);
-            let index=order.iter().position(|&i|rows[i]["id"].as_str()==state.selected_id.as_deref());
-            let next=match index{None=>0,Some(i) if ctx.input(|i|i.key_pressed(egui::Key::ArrowDown))=>(i+1).min(order.len()-1),Some(i)=>i.saturating_sub(1)};
-            let _=state.select(text(&rows[order[next]],"id"));
+            let order=wls_dashboard::results::display_order(rows,controls.results_sort,controls.results_descending,cutoff,&controls.results_filter).unwrap_or_default();
+            if !order.is_empty(){
+                let index=order.iter().position(|&i|rows[i]["id"].as_str()==state.selected_id.as_deref());
+                let next=match index{None=>0,Some(i) if ctx.input(|i|i.key_pressed(egui::Key::ArrowDown))=>(i+1).min(order.len()-1),Some(i)=>i.saturating_sub(1)};
+                let _=state.select(text(&rows[order[next]],"id"));
+            }
         }
     }
     egui::SidePanel::right("evidence").min_width(360.0).default_width(420.0).show(ctx,|ui|{
@@ -467,26 +500,14 @@ fn draw(
                 });
             }
             ui.collapsing("Availability chart / structured alternative",|ui|{
-                ui.small("Count of shown records by usable UTC hour; denominator = shown records. This is not source coverage or physical activity.");
-                let mut hours=std::collections::BTreeMap::<String,usize>::new();
-                for row in rows{let hour=text(row,"availableAt").get(11..13).unwrap_or("unknown").to_owned();*hours.entry(hour).or_default()+=1;}
-                for (hour,count) in hours{ui.horizontal(|ui|{ui.label(format!("{hour}:00 UTC · {count} records"));ui.add(egui::ProgressBar::new(count as f32/rows.len().max(1) as f32).desired_width(150.0));});}
+                let cutoff=projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("");
+                wls_dashboard::availability::draw(ui,rows,cutoff,state);
             });
-            ui.add_space(8.0);ui.strong(format!("{} available records · selection links map, table and evidence",rows.len()));
+            ui.add_space(8.0);
             let cutoff=projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("");
-            ui.horizontal(|ui|{ui.label("Sort results");for(sort,label)in wls_dashboard::results::Sort::ALL{ui.selectable_value(&mut controls.results_sort,sort,label);}ui.checkbox(&mut controls.results_descending,"Descending");});
-            ui.small("Receipt age is measured from received UTC to shown cutoff. Unknown or after-cutoff clocks are not freshness claims and sort last.");
-            let order=wls_dashboard::results::row_order(rows,controls.results_sort,controls.results_descending,cutoff);
-            let width=ui.available_width();let column=[(width-400.0).max(80.0),70.0,180.0,120.0];
-            ui.horizontal(|ui|{for(i,(_,label))in wls_dashboard::results::Sort::ALL.iter().enumerate(){ui.add_sized([column[i],20.0],egui::Label::new(*label));}});
-            egui::ScrollArea::vertical().id_salt("results-scroll").max_height(300.0).show_rows(ui,20.0,order.len(),|ui,range|{
-                for visible in range{let row=&rows[order[visible]];ui.push_id(text(row,"id"),|ui|{ui.horizontal(|ui|{
-                    if ui.add_sized([column[0],20.0],egui::Button::selectable(row["id"].as_str()==state.selected_id.as_deref(),text(row,"title")).truncate()).on_hover_text(text(row,"title")).clicked(){let _=state.select(text(row,"id"));}
-                    ui.add_sized([column[1],20.0],egui::Label::new(text(row,"status")).truncate());
-                    ui.add_sized([column[2],20.0],egui::Label::new(text(row,"availableAt")).truncate());
-                    ui.add_sized([column[3],20.0],egui::Label::new(wls_dashboard::results::receipt_age_label(row,cutoff)).truncate());
-                });});}
-            });
+            let more=projection.as_ref().is_some_and(|p|!p["nextCursor"].is_null());
+            if let Some(id)=wls_dashboard::results::draw(ui,rows,cutoff,more,state.selected_id.as_deref(),
+                &mut controls.results_sort,&mut controls.results_descending,&mut controls.results_filter){let _=state.select(&id);}
             if rows.is_empty(){ui.label("EMPTY AT THIS CUTOFF · This is not evidence that conditions were normal or demand was absent.");}
         }else{ui.label("No projection loaded. Start the local fixture service, then choose Refresh. A disconnected service is never replaced with invented live data.");}
     });

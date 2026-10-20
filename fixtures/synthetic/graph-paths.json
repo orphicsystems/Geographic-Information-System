@@ -1,0 +1,1238 @@
+{
+  "schema": "wls.graph-path-view-vectors.v1",
+  "scope": "Author-created presentation conformance only; no source or relationship adjudication.",
+  "cases": [
+    {
+      "name": "literal partial paths preserve same ID with different revisions",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": true
+    },
+    {
+      "name": "artifact substitution",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "other",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "snapshot substitution",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "other",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "candidate substitution",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "other",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "path manifest substitution",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "other",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "mixed graph and plan",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          },
+          "graph": {
+            "status": "complete",
+            "witnesses": []
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "missing profile",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "unknown stage disposition",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "accepted",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "duplicate stages",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "seed",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "unknown path field",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1,
+                    "adjudicated": true
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "edge length mismatch",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "unknown record field",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1",
+                        "truth": true
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "exact revision cycle",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "invalid state",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 65536
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "multibyte reference bound",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "zero hop path",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "complete",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "seed",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [],
+                    "state": 0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": true
+    },
+    {
+      "name": "empty partial graph",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-kernel-result.v1",
+          "snapshot_ref": "snapshot:graph",
+          "graph": {
+            "status": "partial",
+            "witnesses": []
+          }
+        }
+      },
+      "accepted": true
+    },
+    {
+      "name": "page absence is distinct",
+      "result": {
+        "outputs": [
+          {
+            "ref": "candidates:graph"
+          }
+        ],
+        "candidate_manifest_ref": "candidates:graph",
+        "evidence_paths_ref": "candidates:graph",
+        "semantic_snapshot_ref": "snapshot:graph"
+      },
+      "artifact": {
+        "schema": "wls.retrieval-artifact.v1",
+        "id": "candidates:graph",
+        "value": {
+          "schema": "wls.retrieval-page.v1",
+          "snapshot_ref": "snapshot:graph",
+          "plan": {
+            "status": "partial",
+            "stages": [
+              {
+                "node_id": "seed",
+                "status": "complete",
+                "evidence_paths": []
+              },
+              {
+                "node_id": "expand",
+                "status": "partial",
+                "evidence_paths": [
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:a-b",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 1
+                  },
+                  {
+                    "records": [
+                      {
+                        "id": "record:a",
+                        "revision": "revision:1"
+                      },
+                      {
+                        "id": "record:a",
+                        "revision": "revision:2"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge:revision",
+                        "revision": "revision:1"
+                      }
+                    ],
+                    "state": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "accepted": true
+    }
+  ]
+}

@@ -1,0 +1,2844 @@
+[
+  {
+    "id": "materials-retained",
+    "kind": "materials",
+    "accept": true,
+    "patches": []
+  },
+  {
+    "id": "materials-wrong-product",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "product"
+        ],
+        "value": "corridor"
+      }
+    ]
+  },
+  {
+    "id": "materials-wrong-projection",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "projectionRef"
+        ],
+        "value": "fixture:other"
+      }
+    ]
+  },
+  {
+    "id": "materials-wrong-cutoff",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "cutoff"
+        ],
+        "value": "2026-10-18T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "materials-physical-overclaim",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "physicalAcceptance"
+        ],
+        "value": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "materials-unknown-field",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "execute"
+        ],
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "materials-bad-execution",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "executionRef"
+        ],
+        "value": "fixture:run"
+      }
+    ]
+  },
+  {
+    "id": "materials-bad-result",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "resultRef"
+        ],
+        "value": "result-xxx"
+      }
+    ]
+  },
+  {
+    "id": "materials-future-input",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "inputCutoff"
+        ],
+        "value": "2031-01-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "procurement-retained",
+    "kind": "procurement",
+    "accept": true,
+    "patches": []
+  },
+  {
+    "id": "procurement-wrong-product",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "product"
+        ],
+        "value": "corridor"
+      }
+    ]
+  },
+  {
+    "id": "procurement-wrong-projection",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "projectionRef"
+        ],
+        "value": "fixture:other"
+      }
+    ]
+  },
+  {
+    "id": "procurement-wrong-cutoff",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "cutoff"
+        ],
+        "value": "2026-10-18T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "procurement-physical-overclaim",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "physicalAcceptance"
+        ],
+        "value": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "procurement-unknown-field",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "execute"
+        ],
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "procurement-bad-execution",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "executionRef"
+        ],
+        "value": "fixture:run"
+      }
+    ]
+  },
+  {
+    "id": "procurement-bad-result",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "resultRef"
+        ],
+        "value": "result-xxx"
+      }
+    ]
+  },
+  {
+    "id": "procurement-future-input",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "inputCutoff"
+        ],
+        "value": "2031-01-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "materials-negative-share",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions",
+          0,
+          "share"
+        ],
+        "value": "-1/2"
+      }
+    ]
+  },
+  {
+    "id": "materials-over-one-share",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions",
+          0,
+          "share"
+        ],
+        "value": "4/3"
+      }
+    ]
+  },
+  {
+    "id": "materials-bad-denominator",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions",
+          0,
+          "share"
+        ],
+        "value": "2/0"
+      }
+    ]
+  },
+  {
+    "id": "materials-leading-zero",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions",
+          0,
+          "share"
+        ],
+        "value": "02/3"
+      }
+    ]
+  },
+  {
+    "id": "materials-decimal-share",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions",
+          0,
+          "share"
+        ],
+        "value": "0.5"
+      }
+    ]
+  },
+  {
+    "id": "materials-numeric-share",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions",
+          0,
+          "share"
+        ],
+        "value": 0.5
+      }
+    ]
+  },
+  {
+    "id": "materials-bad-total",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "observedTotal"
+        ],
+        "value": "NaN"
+      }
+    ]
+  },
+  {
+    "id": "materials-bad-hhi",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "hhi"
+        ],
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "id": "materials-wrong-denominator",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "denominator"
+        ],
+        "value": "world total"
+      }
+    ]
+  },
+  {
+    "id": "materials-unbound-unresolved",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "unresolved"
+        ],
+        "value": [
+          "fixture:unknown"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "materials-duplicate-inputs",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "inputRefs"
+        ],
+        "value": [
+          "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:0",
+          "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:0"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "materials-unavailable-not-zero",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "observedTotal"
+        ],
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "materials-missing-share",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions",
+          0,
+          "share"
+        ],
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "materials-duplicate-regions",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions"
+        ],
+        "value": [
+          {
+            "region": "comtrade:partner:1",
+            "value": "60",
+            "share": "2/3"
+          },
+          {
+            "region": "comtrade:partner:1",
+            "value": "60",
+            "share": "2/3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "materials-region-budget",
+    "kind": "materials",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions"
+        ],
+        "value": [
+          {
+            "region": "r:0",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:1",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:2",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:3",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:4",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:5",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:6",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:7",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:8",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:9",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:10",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:11",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:12",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:13",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:14",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:15",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:16",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:17",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:18",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:19",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:20",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:21",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:22",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:23",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:24",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:25",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:26",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:27",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:28",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:29",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:30",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:31",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:32",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:33",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:34",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:35",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:36",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:37",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:38",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:39",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:40",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:41",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:42",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:43",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:44",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:45",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:46",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:47",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:48",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:49",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:50",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:51",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:52",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:53",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:54",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:55",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:56",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:57",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:58",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:59",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:60",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:61",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:62",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:63",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:64",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:65",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:66",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:67",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:68",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:69",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:70",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:71",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:72",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:73",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:74",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:75",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:76",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:77",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:78",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:79",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:80",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:81",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:82",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:83",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:84",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:85",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:86",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:87",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:88",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:89",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:90",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:91",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:92",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:93",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:94",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:95",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:96",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:97",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:98",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:99",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:100",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:101",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:102",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:103",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:104",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:105",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:106",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:107",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:108",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:109",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:110",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:111",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:112",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:113",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:114",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:115",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:116",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:117",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:118",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:119",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:120",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:121",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:122",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:123",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:124",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:125",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:126",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:127",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:128",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:129",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:130",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:131",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:132",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:133",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:134",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:135",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:136",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:137",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:138",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:139",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:140",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:141",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:142",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:143",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:144",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:145",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:146",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:147",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:148",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:149",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:150",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:151",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:152",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:153",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:154",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:155",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:156",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:157",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:158",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:159",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:160",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:161",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:162",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:163",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:164",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:165",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:166",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:167",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:168",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:169",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:170",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:171",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:172",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:173",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:174",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:175",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:176",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:177",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:178",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:179",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:180",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:181",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:182",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:183",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:184",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:185",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:186",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:187",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:188",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:189",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:190",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:191",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:192",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:193",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:194",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:195",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:196",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:197",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:198",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:199",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:200",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:201",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:202",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:203",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:204",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:205",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:206",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:207",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:208",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:209",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:210",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:211",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:212",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:213",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:214",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:215",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:216",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:217",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:218",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:219",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:220",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:221",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:222",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:223",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:224",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:225",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:226",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:227",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:228",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:229",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:230",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:231",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:232",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:233",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:234",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:235",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:236",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:237",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:238",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:239",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:240",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:241",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:242",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:243",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:244",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:245",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:246",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:247",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:248",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:249",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:250",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:251",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:252",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:253",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:254",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:255",
+            "value": "1",
+            "share": "1/257"
+          },
+          {
+            "region": "r:256",
+            "value": "1",
+            "share": "1/257"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "materials-large-exact-share",
+    "kind": "materials",
+    "accept": true,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions",
+          0,
+          "share"
+        ],
+        "value": "12345678901234567/23456789012345678"
+      }
+    ]
+  },
+  {
+    "id": "materials-no-observations",
+    "kind": "materials",
+    "accept": true,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions"
+        ],
+        "value": []
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "observedTotal"
+        ],
+        "value": null
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "hhi"
+        ],
+        "value": null
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "coverage"
+        ],
+        "value": "unavailable"
+      }
+    ]
+  },
+  {
+    "id": "materials-zero-total",
+    "kind": "materials",
+    "accept": true,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "regions"
+        ],
+        "value": [
+          {
+            "region": "fixture:zero",
+            "value": "0",
+            "share": null
+          }
+        ]
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "observedTotal"
+        ],
+        "value": "0"
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "hhi"
+        ],
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "procurement-actionable-type",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "actionable"
+        ],
+        "value": "false"
+      }
+    ]
+  },
+  {
+    "id": "procurement-future-revision",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          0,
+          "availableAt"
+        ],
+        "value": "2030-01-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "procurement-wrong-provider",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          0,
+          "providerId"
+        ],
+        "value": "other"
+      }
+    ]
+  },
+  {
+    "id": "procurement-wrong-lot",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          0,
+          "lotId"
+        ],
+        "value": "other"
+      }
+    ]
+  },
+  {
+    "id": "procurement-missing-support",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          0,
+          "support"
+        ],
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "procurement-unknown-diff",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "diff",
+          0,
+          "field"
+        ],
+        "value": "translatedText"
+      }
+    ]
+  },
+  {
+    "id": "revision-gap-retained",
+    "kind": "procurement",
+    "accept": true,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities"
+        ],
+        "value": [
+          {
+            "identity": [
+              "ted",
+              "fixture-procedure",
+              "LOT-0001"
+            ],
+            "versions": [
+              {
+                "id": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+                "sourceId": "ted-notice",
+                "sourceUrl": "https://example.invalid/authored-chart-fixture",
+                "publisherPublishedAt": null,
+                "eventAt": null,
+                "receivedAt": "2026-10-19T00:00:00Z",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "canonicalAdmission": true,
+                "dependencies": [
+                  {
+                    "id": "fixture:chart:procurement:0:raw",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "fixture:chart:procurement:rights",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  }
+                ],
+                "evidenceStatus": "source-reported-candidate",
+                "product": "procurement",
+                "kind": "original-language-eforms-lot",
+                "providerId": "ted",
+                "procedureId": "fixture-procedure",
+                "lotId": "LOT-0001",
+                "noticeId": "fixture-new",
+                "noticeVersion": "01",
+                "noticeType": "cn-standard",
+                "originalLanguage": "FRA",
+                "issuedAt": null,
+                "capabilities": [],
+                "capabilityMapRef": "wls:cpv-screening.v1",
+                "classificationCodes": [],
+                "specification": "Feuille polym\u00e8re 3 mm",
+                "descriptions": [
+                  {
+                    "language": "FRA",
+                    "text": "Feuille polym\u00e8re 3 mm"
+                  }
+                ],
+                "deadline": "2026-11-01T12:00:00Z",
+                "status": "open",
+                "supersedes": null,
+                "changedNoticeIdentifier": null,
+                "changeReasonCode": null,
+                "declaredChanges": [],
+                "latitude": null,
+                "longitude": null,
+                "support": [
+                  {
+                    "artifactDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "byteStart": 0,
+                    "byteEnd": 1260,
+                    "spanDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ],
+                "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+                "limitations": [
+                  "Document issuance is not TED publication time.",
+                  "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+                  "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+                  "Revision links require an explicit retained relationship decision."
+                ],
+                "admissionRef": "fixture:chart:procurement:0:rows",
+                "qualificationRef": "fixture:chart:procurement:rights",
+                "projectedStatus": "superseded"
+              },
+              {
+                "id": "wls:candidate:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c:0",
+                "sourceId": "ted-notice",
+                "sourceUrl": "https://example.invalid/authored-chart-fixture",
+                "publisherPublishedAt": null,
+                "eventAt": null,
+                "receivedAt": "2026-10-19T00:00:00Z",
+                "availableAt": "2026-10-19T00:10:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "canonicalAdmission": true,
+                "dependencies": [
+                  {
+                    "id": "fixture:chart:procurement:1:raw",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "fixture:chart:procurement:rights",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b",
+                    "availableAt": "2026-10-19T00:10:00Z",
+                    "admittedAt": "2026-10-19T00:10:00Z"
+                  }
+                ],
+                "evidenceStatus": "source-reported-candidate",
+                "product": "procurement",
+                "kind": "original-language-eforms-lot",
+                "providerId": "ted",
+                "procedureId": "fixture-procedure",
+                "lotId": "LOT-0001",
+                "noticeId": "fixture-new",
+                "noticeVersion": "01",
+                "noticeType": "cn-standard",
+                "originalLanguage": "FRA",
+                "issuedAt": null,
+                "capabilities": [],
+                "capabilityMapRef": "wls:cpv-screening.v1",
+                "classificationCodes": [],
+                "specification": "Feuille polym\u00e8re 3 mm",
+                "descriptions": [
+                  {
+                    "language": "FRA",
+                    "text": "Feuille polym\u00e8re 3 mm"
+                  }
+                ],
+                "deadline": "2026-11-01T12:00:00Z",
+                "status": "cancelled",
+                "supersedes": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+                "changedNoticeIdentifier": "fixture-previous-01",
+                "changeReasonCode": "cancel",
+                "declaredChanges": [
+                  {
+                    "sections": [
+                      "LOT-0001"
+                    ],
+                    "descriptions": [
+                      {
+                        "language": "FRA",
+                        "text": "\u00c9paisseur corrig\u00e9e"
+                      }
+                    ],
+                    "procurementDocumentsChanged": null,
+                    "procurementDocumentsChangeDateOriginal": null
+                  }
+                ],
+                "latitude": null,
+                "longitude": null,
+                "support": [
+                  {
+                    "artifactDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "byteStart": 0,
+                    "byteEnd": 1842,
+                    "spanDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><ext:UBLExtensions><ext:UBLExtension><ext:ExtensionContent><efext:EformsExtension><efac:Changes><efbc:ChangedNoticeIdentifier>fixture-previous-01</efbc:ChangedNoticeIdentifier><efac:Change><efbc:ChangeDescription languageID=\"FRA\">\u00c9paisseur corrig\u00e9e</efbc:ChangeDescription><efac:ChangedSection><efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier></efac:ChangedSection></efac:Change><efac:ChangeReason><cbc:ReasonCode>cancel</cbc:ReasonCode></efac:ChangeReason></efac:Changes></efext:EformsExtension></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ],
+                "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+                "limitations": [
+                  "Document issuance is not TED publication time.",
+                  "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+                  "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+                  "Revision links require an explicit retained relationship decision."
+                ],
+                "admissionRef": "fixture:chart:procurement:1:rows",
+                "qualificationRef": "fixture:chart:procurement:rights",
+                "sourceAvailableAt": "2026-10-19T00:00:00Z",
+                "revisionDecisionRefs": [
+                  "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b"
+                ]
+              }
+            ],
+            "status": "revision-gap",
+            "actionable": false,
+            "diff": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "revision-gap-overclaim",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities"
+        ],
+        "value": [
+          {
+            "identity": [
+              "ted",
+              "fixture-procedure",
+              "LOT-0001"
+            ],
+            "versions": [
+              {
+                "id": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+                "sourceId": "ted-notice",
+                "sourceUrl": "https://example.invalid/authored-chart-fixture",
+                "publisherPublishedAt": null,
+                "eventAt": null,
+                "receivedAt": "2026-10-19T00:00:00Z",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "canonicalAdmission": true,
+                "dependencies": [
+                  {
+                    "id": "fixture:chart:procurement:0:raw",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "fixture:chart:procurement:rights",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  }
+                ],
+                "evidenceStatus": "source-reported-candidate",
+                "product": "procurement",
+                "kind": "original-language-eforms-lot",
+                "providerId": "ted",
+                "procedureId": "fixture-procedure",
+                "lotId": "LOT-0001",
+                "noticeId": "fixture-new",
+                "noticeVersion": "01",
+                "noticeType": "cn-standard",
+                "originalLanguage": "FRA",
+                "issuedAt": null,
+                "capabilities": [],
+                "capabilityMapRef": "wls:cpv-screening.v1",
+                "classificationCodes": [],
+                "specification": "Feuille polym\u00e8re 3 mm",
+                "descriptions": [
+                  {
+                    "language": "FRA",
+                    "text": "Feuille polym\u00e8re 3 mm"
+                  }
+                ],
+                "deadline": "2026-11-01T12:00:00Z",
+                "status": "open",
+                "supersedes": null,
+                "changedNoticeIdentifier": null,
+                "changeReasonCode": null,
+                "declaredChanges": [],
+                "latitude": null,
+                "longitude": null,
+                "support": [
+                  {
+                    "artifactDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "byteStart": 0,
+                    "byteEnd": 1260,
+                    "spanDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ],
+                "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+                "limitations": [
+                  "Document issuance is not TED publication time.",
+                  "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+                  "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+                  "Revision links require an explicit retained relationship decision."
+                ],
+                "admissionRef": "fixture:chart:procurement:0:rows",
+                "qualificationRef": "fixture:chart:procurement:rights",
+                "projectedStatus": "superseded"
+              },
+              {
+                "id": "wls:candidate:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c:0",
+                "sourceId": "ted-notice",
+                "sourceUrl": "https://example.invalid/authored-chart-fixture",
+                "publisherPublishedAt": null,
+                "eventAt": null,
+                "receivedAt": "2026-10-19T00:00:00Z",
+                "availableAt": "2026-10-19T00:10:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "canonicalAdmission": true,
+                "dependencies": [
+                  {
+                    "id": "fixture:chart:procurement:1:raw",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "fixture:chart:procurement:rights",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b",
+                    "availableAt": "2026-10-19T00:10:00Z",
+                    "admittedAt": "2026-10-19T00:10:00Z"
+                  }
+                ],
+                "evidenceStatus": "source-reported-candidate",
+                "product": "procurement",
+                "kind": "original-language-eforms-lot",
+                "providerId": "ted",
+                "procedureId": "fixture-procedure",
+                "lotId": "LOT-0001",
+                "noticeId": "fixture-new",
+                "noticeVersion": "01",
+                "noticeType": "cn-standard",
+                "originalLanguage": "FRA",
+                "issuedAt": null,
+                "capabilities": [],
+                "capabilityMapRef": "wls:cpv-screening.v1",
+                "classificationCodes": [],
+                "specification": "Feuille polym\u00e8re 3 mm",
+                "descriptions": [
+                  {
+                    "language": "FRA",
+                    "text": "Feuille polym\u00e8re 3 mm"
+                  }
+                ],
+                "deadline": "2026-11-01T12:00:00Z",
+                "status": "cancelled",
+                "supersedes": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+                "changedNoticeIdentifier": "fixture-previous-01",
+                "changeReasonCode": "cancel",
+                "declaredChanges": [
+                  {
+                    "sections": [
+                      "LOT-0001"
+                    ],
+                    "descriptions": [
+                      {
+                        "language": "FRA",
+                        "text": "\u00c9paisseur corrig\u00e9e"
+                      }
+                    ],
+                    "procurementDocumentsChanged": null,
+                    "procurementDocumentsChangeDateOriginal": null
+                  }
+                ],
+                "latitude": null,
+                "longitude": null,
+                "support": [
+                  {
+                    "artifactDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "byteStart": 0,
+                    "byteEnd": 1842,
+                    "spanDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><ext:UBLExtensions><ext:UBLExtension><ext:ExtensionContent><efext:EformsExtension><efac:Changes><efbc:ChangedNoticeIdentifier>fixture-previous-01</efbc:ChangedNoticeIdentifier><efac:Change><efbc:ChangeDescription languageID=\"FRA\">\u00c9paisseur corrig\u00e9e</efbc:ChangeDescription><efac:ChangedSection><efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier></efac:ChangedSection></efac:Change><efac:ChangeReason><cbc:ReasonCode>cancel</cbc:ReasonCode></efac:ChangeReason></efac:Changes></efext:EformsExtension></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ],
+                "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+                "limitations": [
+                  "Document issuance is not TED publication time.",
+                  "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+                  "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+                  "Revision links require an explicit retained relationship decision."
+                ],
+                "admissionRef": "fixture:chart:procurement:1:rows",
+                "qualificationRef": "fixture:chart:procurement:rights",
+                "sourceAvailableAt": "2026-10-19T00:00:00Z",
+                "revisionDecisionRefs": [
+                  "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b"
+                ]
+              }
+            ],
+            "status": "revision-gap",
+            "actionable": true,
+            "diff": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "revision-conflict-retained",
+    "kind": "procurement",
+    "accept": true,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities"
+        ],
+        "value": [
+          {
+            "identity": [
+              "ted",
+              "fixture-procedure",
+              "LOT-0001"
+            ],
+            "versions": [
+              {
+                "id": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+                "sourceId": "ted-notice",
+                "sourceUrl": "https://example.invalid/authored-chart-fixture",
+                "publisherPublishedAt": null,
+                "eventAt": null,
+                "receivedAt": "2026-10-19T00:00:00Z",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "canonicalAdmission": true,
+                "dependencies": [
+                  {
+                    "id": "fixture:chart:procurement:0:raw",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "fixture:chart:procurement:rights",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  }
+                ],
+                "evidenceStatus": "source-reported-candidate",
+                "product": "procurement",
+                "kind": "original-language-eforms-lot",
+                "providerId": "ted",
+                "procedureId": "fixture-procedure",
+                "lotId": "LOT-0001",
+                "noticeId": "fixture-new",
+                "noticeVersion": "01",
+                "noticeType": "cn-standard",
+                "originalLanguage": "FRA",
+                "issuedAt": null,
+                "capabilities": [],
+                "capabilityMapRef": "wls:cpv-screening.v1",
+                "classificationCodes": [],
+                "specification": "Feuille polym\u00e8re 3 mm",
+                "descriptions": [
+                  {
+                    "language": "FRA",
+                    "text": "Feuille polym\u00e8re 3 mm"
+                  }
+                ],
+                "deadline": "2026-11-01T12:00:00Z",
+                "status": "open",
+                "supersedes": null,
+                "changedNoticeIdentifier": null,
+                "changeReasonCode": null,
+                "declaredChanges": [],
+                "latitude": null,
+                "longitude": null,
+                "support": [
+                  {
+                    "artifactDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "byteStart": 0,
+                    "byteEnd": 1260,
+                    "spanDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ],
+                "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+                "limitations": [
+                  "Document issuance is not TED publication time.",
+                  "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+                  "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+                  "Revision links require an explicit retained relationship decision."
+                ],
+                "admissionRef": "fixture:chart:procurement:0:rows",
+                "qualificationRef": "fixture:chart:procurement:rights",
+                "projectedStatus": "superseded"
+              },
+              {
+                "id": "wls:candidate:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c:0",
+                "sourceId": "ted-notice",
+                "sourceUrl": "https://example.invalid/authored-chart-fixture",
+                "publisherPublishedAt": null,
+                "eventAt": null,
+                "receivedAt": "2026-10-19T00:00:00Z",
+                "availableAt": "2026-10-19T00:10:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "canonicalAdmission": true,
+                "dependencies": [
+                  {
+                    "id": "fixture:chart:procurement:1:raw",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "fixture:chart:procurement:rights",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b",
+                    "availableAt": "2026-10-19T00:10:00Z",
+                    "admittedAt": "2026-10-19T00:10:00Z"
+                  }
+                ],
+                "evidenceStatus": "source-reported-candidate",
+                "product": "procurement",
+                "kind": "original-language-eforms-lot",
+                "providerId": "ted",
+                "procedureId": "fixture-procedure",
+                "lotId": "LOT-0001",
+                "noticeId": "fixture-new",
+                "noticeVersion": "01",
+                "noticeType": "cn-standard",
+                "originalLanguage": "FRA",
+                "issuedAt": null,
+                "capabilities": [],
+                "capabilityMapRef": "wls:cpv-screening.v1",
+                "classificationCodes": [],
+                "specification": "Feuille polym\u00e8re 3 mm",
+                "descriptions": [
+                  {
+                    "language": "FRA",
+                    "text": "Feuille polym\u00e8re 3 mm"
+                  }
+                ],
+                "deadline": "2026-11-01T12:00:00Z",
+                "status": "cancelled",
+                "supersedes": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+                "changedNoticeIdentifier": "fixture-previous-01",
+                "changeReasonCode": "cancel",
+                "declaredChanges": [
+                  {
+                    "sections": [
+                      "LOT-0001"
+                    ],
+                    "descriptions": [
+                      {
+                        "language": "FRA",
+                        "text": "\u00c9paisseur corrig\u00e9e"
+                      }
+                    ],
+                    "procurementDocumentsChanged": null,
+                    "procurementDocumentsChangeDateOriginal": null
+                  }
+                ],
+                "latitude": null,
+                "longitude": null,
+                "support": [
+                  {
+                    "artifactDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "byteStart": 0,
+                    "byteEnd": 1842,
+                    "spanDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><ext:UBLExtensions><ext:UBLExtension><ext:ExtensionContent><efext:EformsExtension><efac:Changes><efbc:ChangedNoticeIdentifier>fixture-previous-01</efbc:ChangedNoticeIdentifier><efac:Change><efbc:ChangeDescription languageID=\"FRA\">\u00c9paisseur corrig\u00e9e</efbc:ChangeDescription><efac:ChangedSection><efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier></efac:ChangedSection></efac:Change><efac:ChangeReason><cbc:ReasonCode>cancel</cbc:ReasonCode></efac:ChangeReason></efac:Changes></efext:EformsExtension></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ],
+                "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+                "limitations": [
+                  "Document issuance is not TED publication time.",
+                  "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+                  "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+                  "Revision links require an explicit retained relationship decision."
+                ],
+                "admissionRef": "fixture:chart:procurement:1:rows",
+                "qualificationRef": "fixture:chart:procurement:rights",
+                "sourceAvailableAt": "2026-10-19T00:00:00Z",
+                "revisionDecisionRefs": [
+                  "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b"
+                ]
+              }
+            ],
+            "status": "revision-conflict",
+            "actionable": false,
+            "diff": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "revision-conflict-overclaim",
+    "kind": "procurement",
+    "accept": false,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities"
+        ],
+        "value": [
+          {
+            "identity": [
+              "ted",
+              "fixture-procedure",
+              "LOT-0001"
+            ],
+            "versions": [
+              {
+                "id": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+                "sourceId": "ted-notice",
+                "sourceUrl": "https://example.invalid/authored-chart-fixture",
+                "publisherPublishedAt": null,
+                "eventAt": null,
+                "receivedAt": "2026-10-19T00:00:00Z",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "canonicalAdmission": true,
+                "dependencies": [
+                  {
+                    "id": "fixture:chart:procurement:0:raw",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "fixture:chart:procurement:rights",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  }
+                ],
+                "evidenceStatus": "source-reported-candidate",
+                "product": "procurement",
+                "kind": "original-language-eforms-lot",
+                "providerId": "ted",
+                "procedureId": "fixture-procedure",
+                "lotId": "LOT-0001",
+                "noticeId": "fixture-new",
+                "noticeVersion": "01",
+                "noticeType": "cn-standard",
+                "originalLanguage": "FRA",
+                "issuedAt": null,
+                "capabilities": [],
+                "capabilityMapRef": "wls:cpv-screening.v1",
+                "classificationCodes": [],
+                "specification": "Feuille polym\u00e8re 3 mm",
+                "descriptions": [
+                  {
+                    "language": "FRA",
+                    "text": "Feuille polym\u00e8re 3 mm"
+                  }
+                ],
+                "deadline": "2026-11-01T12:00:00Z",
+                "status": "open",
+                "supersedes": null,
+                "changedNoticeIdentifier": null,
+                "changeReasonCode": null,
+                "declaredChanges": [],
+                "latitude": null,
+                "longitude": null,
+                "support": [
+                  {
+                    "artifactDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "byteStart": 0,
+                    "byteEnd": 1260,
+                    "spanDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ],
+                "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+                "limitations": [
+                  "Document issuance is not TED publication time.",
+                  "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+                  "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+                  "Revision links require an explicit retained relationship decision."
+                ],
+                "admissionRef": "fixture:chart:procurement:0:rows",
+                "qualificationRef": "fixture:chart:procurement:rights",
+                "projectedStatus": "superseded"
+              },
+              {
+                "id": "wls:candidate:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c:0",
+                "sourceId": "ted-notice",
+                "sourceUrl": "https://example.invalid/authored-chart-fixture",
+                "publisherPublishedAt": null,
+                "eventAt": null,
+                "receivedAt": "2026-10-19T00:00:00Z",
+                "availableAt": "2026-10-19T00:10:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "canonicalAdmission": true,
+                "dependencies": [
+                  {
+                    "id": "fixture:chart:procurement:1:raw",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "fixture:chart:procurement:rights",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b",
+                    "availableAt": "2026-10-19T00:10:00Z",
+                    "admittedAt": "2026-10-19T00:10:00Z"
+                  }
+                ],
+                "evidenceStatus": "source-reported-candidate",
+                "product": "procurement",
+                "kind": "original-language-eforms-lot",
+                "providerId": "ted",
+                "procedureId": "fixture-procedure",
+                "lotId": "LOT-0001",
+                "noticeId": "fixture-new",
+                "noticeVersion": "01",
+                "noticeType": "cn-standard",
+                "originalLanguage": "FRA",
+                "issuedAt": null,
+                "capabilities": [],
+                "capabilityMapRef": "wls:cpv-screening.v1",
+                "classificationCodes": [],
+                "specification": "Feuille polym\u00e8re 3 mm",
+                "descriptions": [
+                  {
+                    "language": "FRA",
+                    "text": "Feuille polym\u00e8re 3 mm"
+                  }
+                ],
+                "deadline": "2026-11-01T12:00:00Z",
+                "status": "cancelled",
+                "supersedes": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+                "changedNoticeIdentifier": "fixture-previous-01",
+                "changeReasonCode": "cancel",
+                "declaredChanges": [
+                  {
+                    "sections": [
+                      "LOT-0001"
+                    ],
+                    "descriptions": [
+                      {
+                        "language": "FRA",
+                        "text": "\u00c9paisseur corrig\u00e9e"
+                      }
+                    ],
+                    "procurementDocumentsChanged": null,
+                    "procurementDocumentsChangeDateOriginal": null
+                  }
+                ],
+                "latitude": null,
+                "longitude": null,
+                "support": [
+                  {
+                    "artifactDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "byteStart": 0,
+                    "byteEnd": 1842,
+                    "spanDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><ext:UBLExtensions><ext:UBLExtension><ext:ExtensionContent><efext:EformsExtension><efac:Changes><efbc:ChangedNoticeIdentifier>fixture-previous-01</efbc:ChangedNoticeIdentifier><efac:Change><efbc:ChangeDescription languageID=\"FRA\">\u00c9paisseur corrig\u00e9e</efbc:ChangeDescription><efac:ChangedSection><efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier></efac:ChangedSection></efac:Change><efac:ChangeReason><cbc:ReasonCode>cancel</cbc:ReasonCode></efac:ChangeReason></efac:Changes></efext:EformsExtension></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ],
+                "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+                "limitations": [
+                  "Document issuance is not TED publication time.",
+                  "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+                  "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+                  "Revision links require an explicit retained relationship decision."
+                ],
+                "admissionRef": "fixture:chart:procurement:1:rows",
+                "qualificationRef": "fixture:chart:procurement:rights",
+                "sourceAvailableAt": "2026-10-19T00:00:00Z",
+                "revisionDecisionRefs": [
+                  "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b"
+                ]
+              }
+            ],
+            "status": "revision-conflict",
+            "actionable": true,
+            "diff": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "procurement-unknown-procedureId",
+    "kind": "procurement",
+    "accept": true,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "identity",
+          1
+        ],
+        "value": ""
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          0,
+          "procedureId"
+        ],
+        "value": null
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          1,
+          "procedureId"
+        ],
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "procurement-unknown-lotId",
+    "kind": "procurement",
+    "accept": true,
+    "patches": [
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "identity",
+          2
+        ],
+        "value": ""
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          0,
+          "lotId"
+        ],
+        "value": null
+      },
+      {
+        "target": "value",
+        "path": [
+          "payload",
+          "opportunities",
+          0,
+          "versions",
+          1,
+          "lotId"
+        ],
+        "value": null
+      }
+    ]
+  }
+]

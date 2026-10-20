@@ -1,0 +1,21 @@
+✔ browser and native capabilities stay separate; drafts and saved views cannot admit evidence (165.317308ms)
+✔ draft revisions survive restart and corrupt history refuses without partial recovery (32.609504ms)
+✔ saved views reauthorize their own projection after restart before disclosing identifiers (17.955198ms)
+✔ saved-view schema rejects executable fields, malformed clocks, cross-product reads and session copies (1.523946ms)
+✔ a saved read revoked while its view is persisted is not delivered (16.594835ms)
+✔ browser retrieval binds host purpose and pinned projection, limits artifact reads and rejects authority fields (99.626916ms)
+✔ private narrative revisions preserve old bytes, ordering and signed zero; stale writers and corruption refuse (71.938119ms)
+✔ narrative state excludes commands, transient sessions, external URLs and unbounded growth (128.339302ms)
+✔ ordered browser steps retain exact products/cutoffs and restore old revisions with a fresh session (105.661579ms)
+✔ recorded narrative reopen calls only retained reads; revocation hides notes and never substitutes data (41.999916ms)
+✔ narrative routes require their feature gate and cannot accept arbitrary saved bodies (11.182509ms)
+✔ explicit narrative update pins new annotation revisions while older steps reopen original bytes (57.754498ms)
+✔ a narrative commit guard blocks head advancement after staging and leaves old bytes intact (6.215258ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 720.66496

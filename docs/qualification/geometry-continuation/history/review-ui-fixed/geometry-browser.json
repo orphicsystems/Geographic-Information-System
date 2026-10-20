@@ -1,0 +1,35 @@
+{
+  "schema": "wls.geometry-editor-browser-check.v1",
+  "status": "pass",
+  "scope": "Synthetic authored CPU Chromium; selected GeoEditor 0.11.2 and Geoman 0.9.1. No surveyed, genuine-source, physical GPU or named AT acceptance.",
+  "checks": [
+    {
+      "cancelNoMutation": "pass"
+    },
+    {
+      "coordinateKeyboardSave": "pass",
+      "parentHistory": "pass",
+      "revertNewRevision": "pass"
+    },
+    {
+      "selfIntersectionRefused": "pass"
+    },
+    {
+      "actualEditorMarker": "pass"
+    },
+    {
+      "historyLoadIsolation": "pass",
+      "pendingSaveInputsFrozen": "pass",
+      "coordinateOrderPreserved": "pass"
+    },
+    {
+      "revocationClearsDraft": "pass"
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "sourceRevision": "unfrozen-development",
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "screenshot": "docs/qualification/geometry-continuation/history/review-ui-fixed/geometry-editor.png"
+}

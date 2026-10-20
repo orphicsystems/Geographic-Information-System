@@ -1,0 +1,7 @@
+Observed initial browser build failure during annotation inspection implementation:
+Command: npm run build:map
+Could not resolve "node:crypto" from contracts/codec.ts.
+The browser renderer had imported the server-only annotation digest constructor.
+Corrected boundary: the BFF verifies content digests; the browser validates the
+closed display shape and the exact annotation references selected by the step.
+No alternative digest codec or Node polyfill was introduced.

@@ -1,0 +1,9 @@
+   Compiling wls-dashboard v0.1.0 (/workspace/World-Logistics-System/apps/bevy-dashboard)
+    Finished `test` profile [unoptimized] target(s) in 3.40s
+     Running unittests src/lib.rs (target/debug/deps/wls_dashboard-19a88cdfc26cd739)
+
+running 1 test
+test corridor_tracks::tests::shared_original_corridor_cases_use_serde_and_strict_http_codec ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 65 filtered out; finished in 0.75s
+

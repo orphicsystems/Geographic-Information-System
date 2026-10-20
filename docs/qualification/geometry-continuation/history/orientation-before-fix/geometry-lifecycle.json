@@ -1,0 +1,10 @@
+{
+  "schema": "wls.geometry-editor-lifecycle.v1",
+  "status": "fail",
+  "sourceRevision": "unfrozen-development",
+  "scope": "Actual selected editor, CPU Chromium, authored geometry; no physical GPU or named AT acceptance.",
+  "errors": [],
+  "externalRequests": [],
+  "browser": "154.0.8037.57",
+  "failure": "page.evaluate: Error: IMPORTED_LINE_DIRECTION_CHANGED\n    at check (http://127.0.0.1:46753/probe.js:76480:18)\n    at window.run (http://127.0.0.1:46753/probe.js:76547:5)\n    at async <anonymous>:396:30"
+}

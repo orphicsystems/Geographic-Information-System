@@ -1,0 +1,44 @@
+{
+  "schema": "wls.geometry-editor-lifecycle.v1",
+  "status": "pass",
+  "sourceRevision": "sha256:5d4b47583fa97c91cda0139f93d4e00ba203d52cd0ca72d24be767bf7c990c7e",
+  "scope": "Actual selected editor, CPU Chromium, authored geometry; no physical GPU or named AT acceptance.",
+  "errors": [],
+  "externalRequests": [],
+  "browser": "154.0.8037.57",
+  "result": {
+    "observations": [
+      {
+        "cycle": 0,
+        "rapidDrawEditCancel": "pass",
+        "heldModeCancellation": "pass",
+        "lineOrderPreserved": "pass",
+        "worldCopyPoint": "pass",
+        "hostPaintPreserved": "pass",
+        "resourcesRemoved": "pass",
+        "pendingInitializationCancelled": "pass"
+      },
+      {
+        "cycle": 1,
+        "rapidDrawEditCancel": "pass",
+        "heldModeCancellation": "pass",
+        "lineOrderPreserved": "pass",
+        "worldCopyPoint": "pass",
+        "hostPaintPreserved": "pass",
+        "resourcesRemoved": "pass",
+        "pendingInitializationCancelled": "pass"
+      },
+      {
+        "cycle": 2,
+        "rapidDrawEditCancel": "pass",
+        "heldModeCancellation": "pass",
+        "lineOrderPreserved": "pass",
+        "worldCopyPoint": "pass",
+        "hostPaintPreserved": "pass",
+        "resourcesRemoved": "pass",
+        "pendingInitializationCancelled": "pass"
+      }
+    ],
+    "errors": []
+  }
+}

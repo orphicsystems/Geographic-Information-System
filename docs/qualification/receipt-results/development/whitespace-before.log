@@ -1,0 +1,27 @@
+   Compiling wls-dashboard v0.1.0 (/workspace/World-Logistics-System/apps/bevy-dashboard)
+    Finished `test` profile [unoptimized] target(s) in 2.12s
+     Running unittests src/lib.rs (target/debug/deps/wls_dashboard-19a88cdfc26cd739)
+
+running 4 tests
+test results::tests::receipt_age_uses_received_clock_and_real_calendar_without_fill ... ok
+test results::tests::sorting_is_stable_by_domain_id_and_unknown_age_never_becomes_fresh ... ok
+test results::tests::virtualized_widget_selects_exact_row_and_filter_does_not_replace_it ... ok
+test results::tests::shared_receipt_result_vectors_preserve_clocks_order_and_page_scope ... FAILED
+
+failures:
+
+---- results::tests::shared_receipt_result_vectors_preserve_clocks_order_and_page_scope stdout ----
+
+thread 'results::tests::shared_receipt_result_vectors_preserve_clocks_order_and_page_scope' panicked at apps/bevy-dashboard/src/results.rs:134:5:
+assertion `left == right` failed: "ECMAScript whitespace recordFalse"
+  left: Array [String("white:2"), String("white:1"), String("white:3"), String("white:5"), String("white:6"), String("white:4"), String("white:0")]
+ right: Array [String("white:2"), String("white:0"), String("white:3"), String("white:5"), String("white:6"), String("white:1"), String("white:4")]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    results::tests::shared_receipt_result_vectors_preserve_clocks_order_and_page_scope
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p wls-dashboard --lib`

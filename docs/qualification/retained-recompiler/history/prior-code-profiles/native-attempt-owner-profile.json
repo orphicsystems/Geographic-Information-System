@@ -1,0 +1,354 @@
+{
+  "schema": "wls.native-attempt-owner-profile.v1",
+  "profile": "wls.native-attempt-point-4k.v1",
+  "nativeCommit": "861e29fa8f78e3f953991ca7f5f62790a3088df7",
+  "resourcePolicy": {
+    "input_bytes": 1048576,
+    "output_bytes": 1048576,
+    "memory_bytes": 1073741824,
+    "cpu_seconds": 10,
+    "wall_seconds": 15
+  },
+  "files": [
+    {
+      "name": "ncp/src/ciw/__init__.py",
+      "sha256": "sha256:15173e8fbf8d1900cbd0ad936632f394a8bea0c8c1d364aa6f760983895aad39"
+    },
+    {
+      "name": "ncp/src/ciw/adapters/__init__.py",
+      "sha256": "sha256:6a3a54f5d80278f9209d48e8ab42c64479477c1ff87dcc09aa9c7ad3223dab80"
+    },
+    {
+      "name": "ncp/src/ciw/adapters/covariance_records.py",
+      "sha256": "sha256:da96b95ee65d10b9af101f626fc12c1423b373202342f1c36400204ebc72fb06"
+    },
+    {
+      "name": "ncp/src/ciw/adapters/oscillator.py",
+      "sha256": "sha256:cfecc515dcc113b9981296e95153fd9b072ec4d6ee190354cb27956ed0317da1"
+    },
+    {
+      "name": "ncp/src/ciw/adapters/protocol.py",
+      "sha256": "sha256:b42237492057b2e19b8ded693c24cd780ff0620184e863ad5453397b13d7a303"
+    },
+    {
+      "name": "ncp/src/ciw/adapters/registry.py",
+      "sha256": "sha256:00a40f54a76653d9b8955666d2e9db33d63cf01e1485d97eb3fa56b32d2617a7"
+    },
+    {
+      "name": "ncp/src/ciw/adapters/subprocess.py",
+      "sha256": "sha256:06e5d30990324e4e059e2191f2f3a0e6ba8d8ce847b196b0e05927811b4ef257"
+    },
+    {
+      "name": "ncp/src/ciw/agent_api.py",
+      "sha256": "sha256:0c5a0bef295254ebdbcae18a07de1e556cdd2640c8d57752a2e8a9566fd5e85c"
+    },
+    {
+      "name": "ncp/src/ciw/agent_recovery.py",
+      "sha256": "sha256:740a7e94dddb6caf50ddea93164333bd603c0dbbd38355ac211cff4157b329e1"
+    },
+    {
+      "name": "ncp/src/ciw/agent_tools.py",
+      "sha256": "sha256:8040bd0084745f8c4369a945d9bc4904008ecbb88378aeeeda3266ada6e7c6e1"
+    },
+    {
+      "name": "ncp/src/ciw/atmosphere_comparison_contract.py",
+      "sha256": "sha256:402ce2e1b54c5d48ee894e494655dabe7ce1341b9f9bba1d8e61568af634d744"
+    },
+    {
+      "name": "ncp/src/ciw/atmosphere_comparison_workflow.py",
+      "sha256": "sha256:f8d98e1063eaf854ee89023e3ea52a9e7992c599cf27e6c22ae2339c7b2c37e2"
+    },
+    {
+      "name": "ncp/src/ciw/atmosphere_contract.py",
+      "sha256": "sha256:8d5e39e1316d85b37f5c693b935734aba8b173de6b445957f77a1a9616624a05"
+    },
+    {
+      "name": "ncp/src/ciw/atmosphere_moist_contract.py",
+      "sha256": "sha256:e0f2aa25473f6fac060e8e5d84a1b02f8cb98c7395f374e26ddd7630a19520f6"
+    },
+    {
+      "name": "ncp/src/ciw/atmosphere_workflow.py",
+      "sha256": "sha256:3158e72fa9a348c994820d18639898e29361e18e983c774700cd648f5a370e16"
+    },
+    {
+      "name": "ncp/src/ciw/calibration_status.py",
+      "sha256": "sha256:9837dbc44e37ac339a81d5aa14e2dbf0cf4dcf0b62e8660e5b7a2d705f31cd8b"
+    },
+    {
+      "name": "ncp/src/ciw/candidate_evidence.py",
+      "sha256": "sha256:584490f09f99c829553566c72669eb3260cace177fcdbbb57f2e35fef5c76725"
+    },
+    {
+      "name": "ncp/src/ciw/check_suite.py",
+      "sha256": "sha256:c86c8a323c33dff0aab5d09d7d00d71d4aedfe858fc846df9ee251c402c1d101"
+    },
+    {
+      "name": "ncp/src/ciw/control_checks.py",
+      "sha256": "sha256:137940cbedf8f0f6aa87734d372cb1d67ff2876cf1ae303abd4a437ef2007ff4"
+    },
+    {
+      "name": "ncp/src/ciw/control_contracts.py",
+      "sha256": "sha256:abbf4350e784efbc580318739a57e8e1a0a5e8f1d5dd8edb2b7b6a7385528a00"
+    },
+    {
+      "name": "ncp/src/ciw/control_plane.py",
+      "sha256": "sha256:694d245b8f3297091d89addce2d6a2e25f004509fa0395f5caebc73997ba3541"
+    },
+    {
+      "name": "ncp/src/ciw/core/__init__.py",
+      "sha256": "sha256:0afdbf9fb7e52dbcc16988d90e2ce188bd9d398ffd2d3f578ad3b018e2730090"
+    },
+    {
+      "name": "ncp/src/ciw/core/covariance.py",
+      "sha256": "sha256:12151b40d863ccce85d60d2a94169587094d2468cd032cdc405d3d19985e9730"
+    },
+    {
+      "name": "ncp/src/ciw/core/identities.py",
+      "sha256": "sha256:c746d6ecf24723ea9b3481895bb12094e98fff6bd821acd229eb0f5f13e9ead9"
+    },
+    {
+      "name": "ncp/src/ciw/core/records.py",
+      "sha256": "sha256:07147c30fca044ec8b488a8d63bbcb8c561cd763c976810dfd7ab3a68369e7e9"
+    },
+    {
+      "name": "ncp/src/ciw/correction_journal.py",
+      "sha256": "sha256:1840bafb4f7e4c3afc19f420ac84d7fa4145c06b1e6a434ad9ed22799dc1ff6a"
+    },
+    {
+      "name": "ncp/src/ciw/covariance_workflow.py",
+      "sha256": "sha256:82cbb41f7293e936d8d6d98147821a2258aaaa584e65d98add32bb19a1805a23"
+    },
+    {
+      "name": "ncp/src/ciw/data_compute_bridge.py",
+      "sha256": "sha256:e9fcdcc8c1476b23665686342f00b707b3c832ca56deb49c7ca2f7b0824cf173"
+    },
+    {
+      "name": "ncp/src/ciw/data_manufacturing_bridge.py",
+      "sha256": "sha256:f6065d39ae282643104f3b521d8e6b81981ca22c22553c3116e8164a218b1cea"
+    },
+    {
+      "name": "ncp/src/ciw/data_rank_bridge.py",
+      "sha256": "sha256:885fdf9be44a3942a337e20c897f740f2ec13de542b345ba18a9df4090533852"
+    },
+    {
+      "name": "ncp/src/ciw/data_runtime.py",
+      "sha256": "sha256:43784edfaac4d375bf93aeaa5537f89a4983c72649132064242e0b62028115b0"
+    },
+    {
+      "name": "ncp/src/ciw/data_sources.py",
+      "sha256": "sha256:0919898dc09abfdc4ee31a74bb6d3f11f043ceeed5f58a17e5c2a93407150a60"
+    },
+    {
+      "name": "ncp/src/ciw/data_workflow.py",
+      "sha256": "sha256:fec3668f2726c042917e7bc8448d5efd8eebf219615b4815a750b71da83a10d3"
+    },
+    {
+      "name": "ncp/src/ciw/dependency_graph.py",
+      "sha256": "sha256:16911bf82418d68145d41f494c1060013029be6ffdac233debf95a1df9109df5"
+    },
+    {
+      "name": "ncp/src/ciw/exchange.py",
+      "sha256": "sha256:34dbce3bd326ea8450d9cc1b2b659c1068da2c395f33a56670b24df47c3bff88"
+    },
+    {
+      "name": "ncp/src/ciw/filesystem_paths.py",
+      "sha256": "sha256:bfbb25ae6c503febd7684664318fead0bd874e77366b0ca7068de749c058ea73"
+    },
+    {
+      "name": "ncp/src/ciw/fluid_contract.py",
+      "sha256": "sha256:f671226368865724908236ddf1e59f564597abd080e3c039659210894f5ad49b"
+    },
+    {
+      "name": "ncp/src/ciw/fluid_workflow.py",
+      "sha256": "sha256:4e1f1f36619f86db8b25e659924d064d6b215fb27abf79c6585ab1a52f746261"
+    },
+    {
+      "name": "ncp/src/ciw/gltf_reference.py",
+      "sha256": "sha256:6a0faf382e0700f28956696725dc4c7336e08a83a0eb4b311ae772ae5a4ceb0d"
+    },
+    {
+      "name": "ncp/src/ciw/gltf_reference_runtime.py",
+      "sha256": "sha256:7bca40465968269ce34926cb4727f4cf01a2599df84a0da96c4aea32ba62dc14"
+    },
+    {
+      "name": "ncp/src/ciw/hoomd_contract.py",
+      "sha256": "sha256:53490293b06809896add7d5f2b47d34d78306e1058dfcd2d2a20ecd7ddcdc100"
+    },
+    {
+      "name": "ncp/src/ciw/hoomd_workflow.py",
+      "sha256": "sha256:496d35bb7504e920acd484edd87b3968a8bdb611d0f34dd22854b3f46d26fd29"
+    },
+    {
+      "name": "ncp/src/ciw/impact_workflow.py",
+      "sha256": "sha256:3f5f1a56ea0f6cc99592d3a102bd783f288e1462420c053920903e68ad014683"
+    },
+    {
+      "name": "ncp/src/ciw/instruments.py",
+      "sha256": "sha256:7ad54cf9e253034764e9285e0f1bab647442a058ca4fc9a81c6c20428ef6dd68"
+    },
+    {
+      "name": "ncp/src/ciw/investigation.py",
+      "sha256": "sha256:03978de81b677d57e65ec2321400ef18eb40b8e81c1d6846071685a4286ffa2a"
+    },
+    {
+      "name": "ncp/src/ciw/irrigation_contract.py",
+      "sha256": "sha256:dc9bded8063da7dd0fdbb4a6f7a70377347bb6148765be77a76aa0f3cffe22f4"
+    },
+    {
+      "name": "ncp/src/ciw/irrigation_workflow.py",
+      "sha256": "sha256:b0a673b6f8471dc987ca69bbea771d5994f113f6fcc6201ba7582e21378abb8f"
+    },
+    {
+      "name": "ncp/src/ciw/leakage_workflow.py",
+      "sha256": "sha256:13010dd7eb130bd012271efe1fc6dddbc90ea30882d0eb9535a955c8a64d6a8f"
+    },
+    {
+      "name": "ncp/src/ciw/legibility.py",
+      "sha256": "sha256:a035b058df589dd992fa58a5e66332d827932be319060f35a0fc1300eb025987"
+    },
+    {
+      "name": "ncp/src/ciw/legibility_runtime.py",
+      "sha256": "sha256:75fe2e62bc38aa4509bc945e52d3322c0135bf173f888bb97b407cd63e228a22"
+    },
+    {
+      "name": "ncp/src/ciw/legibility_workflow.py",
+      "sha256": "sha256:3abd9f9037a54bb98236db814df33ce5d6b78d7f7f8c361a2af88e22e34b7063"
+    },
+    {
+      "name": "ncp/src/ciw/manufacturing_contracts.py",
+      "sha256": "sha256:4cd383447fd4794d2e1548b28ee25c6900bd475d001809c5307483236fe9ffa8"
+    },
+    {
+      "name": "ncp/src/ciw/numerical_contracts.py",
+      "sha256": "sha256:641148081ae2a9a497352615dfadb707f08c8e11a7f1fb5e3a52b23d32778ba0"
+    },
+    {
+      "name": "ncp/src/ciw/numerical_runtime.py",
+      "sha256": "sha256:d9e4bb46e431fdc5e9922085e22d3fd2ac3eea180a03506eed9f352927028aa7"
+    },
+    {
+      "name": "ncp/src/ciw/numerical_workflow.py",
+      "sha256": "sha256:40fc4d4056ce4068dc98090266696767f19c3d88c07dfd5cf48c0fc0014aab64"
+    },
+    {
+      "name": "ncp/src/ciw/operations/__init__.py",
+      "sha256": "sha256:f0620989f4d979f683d4dace91fa62811a65d71c2ffcd823b5a766f0dcba2be2"
+    },
+    {
+      "name": "ncp/src/ciw/operations/registry.py",
+      "sha256": "sha256:08d5d130d893ff9abb1acff5b02ee458f6e2f14e0cb088c720a8619f4c569c3a"
+    },
+    {
+      "name": "ncp/src/ciw/operations/runner.py",
+      "sha256": "sha256:a8bf4367a21491484f9aa969933032101cdc8622b4fc2573b5b6d07dfda1f530"
+    },
+    {
+      "name": "ncp/src/ciw/operations/schemas.py",
+      "sha256": "sha256:b861547e3d68104bf72d857eacde7fb99983c1e811f765ea3c3a26ad18ea19ae"
+    },
+    {
+      "name": "ncp/src/ciw/polymer_contract.py",
+      "sha256": "sha256:f589a1a75d62655e24757a1d4d1092e7eaead5728d818aeaf343732b8a8e10cc"
+    },
+    {
+      "name": "ncp/src/ciw/polymer_workflow.py",
+      "sha256": "sha256:c91788637e956a30ea1b2e0689e837c1aec9095004fb3644d40225398bf16f84"
+    },
+    {
+      "name": "ncp/src/ciw/procedural_workflow.py",
+      "sha256": "sha256:d656aa70c35fab1b6b5d3b37eb0727e87fa975be0ace0a9c9253b87fb7fc0ffb"
+    },
+    {
+      "name": "ncp/src/ciw/product_study.py",
+      "sha256": "sha256:20d0ef268e312cc08dcfe0e8063603c37b593403ffa8361cf4c4301ad25c610d"
+    },
+    {
+      "name": "ncp/src/ciw/product_study_workflow.py",
+      "sha256": "sha256:bd6cfd0c138b31401e8abdb615eb05f80a2ef9ece4d97a59a20104d784c21e8b"
+    },
+    {
+      "name": "ncp/src/ciw/session.py",
+      "sha256": "sha256:7b464449e182b454178cd661a37c128b5411746c829805d70cdbe01ff4577cde"
+    },
+    {
+      "name": "ncp/src/ciw/system_runtime.py",
+      "sha256": "sha256:81c6f4de0543ec64979c80bd64d0e1d0471536698627dbbae9825b10f5b60009"
+    },
+    {
+      "name": "ncp/src/ciw/system_workflow.py",
+      "sha256": "sha256:cf0dfb6313074fe04d03b7777ba44a2cf24df7f9796a503afb49e0b7b21b8cb2"
+    },
+    {
+      "name": "ncp/src/ciw/telemetry.py",
+      "sha256": "sha256:95e102fb6f14bdcbc3a339ba74f0cab537ccabbb83f5f98d4bc76e3127d2b60e"
+    },
+    {
+      "name": "ncp/src/ciw/temperature_contract.py",
+      "sha256": "sha256:d695b057ebfc3597da5257658005a8510bbe265ecc7b040c4bf306a2eec040ce"
+    },
+    {
+      "name": "ncp/src/ciw/temperature_workflow.py",
+      "sha256": "sha256:c7978c4edbdfb2b0ddac2d8de8e57dff0d72f7b06b52e6b0c077332df6d65c14"
+    },
+    {
+      "name": "ncp/src/ciw/weather_contract.py",
+      "sha256": "sha256:b4ebf170a2f22852cf24c680dcaff9d9961197a9e4a1c8079aa719fc631d807e"
+    },
+    {
+      "name": "ncp/src/ciw/weather_workflow.py",
+      "sha256": "sha256:dce2fda2fd6221c700d4557de1a2b6914bbd6c35d4bf750063e2ecc8fc615b49"
+    },
+    {
+      "name": "ncp/src/ciw/workbench.py",
+      "sha256": "sha256:393d3e931e917cb54fd49ac0d8bc3f60f1bf826fa1b8719bf4644463f9529004"
+    },
+    {
+      "name": "wls/codec.py",
+      "sha256": "sha256:248ba323cb56050465107690f10e4b7e269903b4e97e4f854966a71735adf475"
+    },
+    {
+      "name": "wls/instrument_worker.py",
+      "sha256": "sha256:70730e84c14ba30d0a43e165949339b7d3afc753420ae3af5698398636916c8e"
+    },
+    {
+      "name": "wls/native_attempt_inspection.py",
+      "sha256": "sha256:364e8f3656de3f1f5c6e6323e934bb8251cd90941b30855f11cad66583698aa3"
+    },
+    {
+      "name": "wls/native_attempt_worker.py",
+      "sha256": "sha256:72a35a8f5c4a42584cd572bb74011e0ee8db14be5f4bd2f1f585b3ba75d7df0f"
+    },
+    {
+      "name": "wls/native_attempts.py",
+      "sha256": "sha256:9fcb671e5ff340a4a162ad32dd5ebe1017e9ae9376248babee8bb2cf4b7f0016"
+    },
+    {
+      "name": "wls/ncp.py",
+      "sha256": "sha256:53b572898fb77c2e88648f6952d10437e0751c6db294f9ee476502b17fd296bf"
+    },
+    {
+      "name": "wls/process_ownership.py",
+      "sha256": "sha256:7ad349904e86cd9fc7b40fa2af71623dd812e19fa57dd15a5af900bec010bc02"
+    },
+    {
+      "name": "wls/retained_execution.py",
+      "sha256": "sha256:ebf2d457b92d8a28e42bbc682aaeda8190cdc371087bd95e086aa947a543ef76"
+    },
+    {
+      "name": "wls/retained_spatial.py",
+      "sha256": "sha256:1823dc8a89c98a1a90db2d4b3c14b7ca6f0069c3d5365ebe3862786b2dd75816"
+    },
+    {
+      "name": "wls/runtime.py",
+      "sha256": "sha256:ca101e648f7532c22fd2cb3a52eea4e866ed8ed2417baf062da68fa76b325760"
+    },
+    {
+      "name": "wls/spatial.py",
+      "sha256": "sha256:76e3d622ee89d8e3597103d1c5e3fb422b65223628ce75bbf276853c4653f4fb"
+    },
+    {
+      "name": "wls/workers.py",
+      "sha256": "sha256:75d9eadfb3ac2fd26456cde204112d40c25030e25e292a3539a579d32a18e31e"
+    }
+  ]
+}

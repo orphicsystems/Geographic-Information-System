@@ -1,0 +1,126 @@
+{
+  "schema": "wls.worker-ownership-checkpoint.v1",
+  "sourceRevision": "sha256:f302ac1d6dc66b442c68ee07d41366e947637d58ea74d08bb4f89c99cb425b33",
+  "sourceFiles": 586,
+  "recordedAt": "2026-10-20T03:20:22.510051+00:00",
+  "localStages": 9,
+  "pythonTests": 524,
+  "nodeTests": 366,
+  "rustTests": 70,
+  "upstreamSourcePins": 154,
+  "postReconstructionRuntimeTests": 17,
+  "sourceOnlyOfflineReproduction": "pass; same Linux host and preprovisioned hashed wheel/npm/Cargo caches",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:f302ac1d6dc66b442c68ee07d41366e947637d58ea74d08bb4f89c99cb425b33",
+    "files": 592,
+    "archive_digest": "sha256:ff07d2a30e0528124550c949e436aa33871cc32e228dd6ac459b3eb8bb46cc14",
+    "release_accepted": false,
+    "zipMembersIncludingManifest": 593
+  },
+  "browser": "Actual Chromium 154 CPU SwiftShader retained-execution walkthrough against the current worker runtime. No external requests. Earlier seven-workflow UI qualification remains bound to its own source revision.",
+  "artifacts": [
+    {
+      "path": "docs/qualification/worker-ownership/qualified/checks.json",
+      "sha256": "567dc2e639ec6c7693783bbba309b0e7744132e010364f43665660deb70cafc2"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/clean-checkout.json",
+      "sha256": "c447390a912dee99d40cbed3858a6b276f6065098dbb923729588dc1125dec43"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/clean-checkout.log",
+      "sha256": "bdc1c4230f22256730eb504ee63c12b0313f4f617e0f40af257e1e4252c9ed77"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/native-build.log",
+      "sha256": "6a981e4e2a0c9af6dead9afee0224555ade213f42082f62ec9b38c4d1fc0dd36"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/node.log",
+      "sha256": "08a6550c53e9f59211174a4e44f76a8575cd42aec03ff1005ccb82b48ca8a475"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/private-package.json",
+      "sha256": "e2e9791a46280f43199db40e3da84d08070700de06d1afd3f96c49e8393c1b49"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/python.log",
+      "sha256": "9f4c56a1255604c7ee5d46c12b2d720924c27e2ba159157de95282e5075d4df1"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/release-gate.json",
+      "sha256": "c3077235e54ec53bffbe5971609ac56d7127ccadba506acdf22ec277ad5c8148"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/retrieval-build.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/rust.log",
+      "sha256": "9258b1a3aabb5b35c1e856e29ba8565b0775bf44c7963b885e31c004e6c0be65"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/spatial-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/execution-browser.json",
+      "sha256": "466583fdc3a7027f616eb2e64a151e6934f3163d980f7916580e8c0fc9ae26ee"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/post-reconstruction-runtime.log",
+      "sha256": "fa2e80ffc25e553e0a4ba03ba246353adcc0ec82bb952cf02dd6eccb05633387"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/runtime-pins.log",
+      "sha256": "89128a7b6ee274773bd39da58b314e2476fc6e22be38276756c93215c464989c"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/targeted-python.log",
+      "sha256": "205a5d1e656c751b0a95a1b274f4eb04669f69b7e9f5d6dd426dd0a0681773c7"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/targeted-node.log",
+      "sha256": "f8e47a288e6d984ed9d87b0f965cc309fbb48fce5a8f145214b5ba4f63c3b74c"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/history/before.json",
+      "sha256": "1240fc7e2d7a13aaeb8fc6bba8fff408bd97058bcb0a91219c5a07445709fd57"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/history/baseline-binding.json",
+      "sha256": "f14b39627bafb00dad834ad47cf9fe4527919a1806dee39a48263855d99f5bf2"
+    },
+    {
+      "path": "docs/qualification/worker-ownership/history/guard-fixed.json",
+      "sha256": "305eadcd65cdb1700f9306c61af2c0fd08d6d4cd422dcc91baca2c6b89a893ce"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/qualification/worker-ownership/retained-executions.png",
+      "sha256": "5d5703c706336f878d9f18a5f86bb243f0ee7d91c7df9c62c7cbce9e332a89ee",
+      "visuallyInspected": true
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "scope": "Fixed trusted Linux CPU worker ownership. Production orphan reaping, native async-job lifecycle, retained spatial/assets, genuine source/model/benchmark, physical hardware and AT acceptance remain open."
+}

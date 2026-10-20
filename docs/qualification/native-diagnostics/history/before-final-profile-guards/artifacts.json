@@ -1,0 +1,106 @@
+[
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/README.md",
+    "sha256": "613c77ea710a626ed8ced7d61798726b0115b447c6e6c92ddd0e0914f0c73640"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/checks.json",
+    "sha256": "d845c1775e18e2ce978a9d5980fc589f77468bf75750490028167911477d846d"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/clean-checkout.json",
+    "sha256": "57bf05acdb6246360f6276cf1914acedb054bc939808bcdf6edcb199d87c124f"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/clean-checkout.log",
+    "sha256": "b5c4f42d6a8327e7bf92594899980dda48710228f559c2f8d75448bf1fe5f13a"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/framemapper-build.log",
+    "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/map-build.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/native-build.log",
+    "sha256": "8a10254974bbd1a52574924f2ba6e2e78269a27b8d61c996e00c4498f15edb56"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/node.log",
+    "sha256": "4f868d517d8c522eb5bbd0a9cfb9f00a9013c68cb0c3c687890ade4400dac3d2"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/python.log",
+    "sha256": "c976c48eaa91e31ea7959d00398e97deb66c91a788f2b71240f51f3a4fb9b9d1"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/retrieval-build.log",
+    "sha256": "fcce12e8e9a3743502ec98eb1888a43a32489c10219b715f931aa40675ed5311"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/rust.log",
+    "sha256": "bac647868a8c69285f565ebe59bb56ed002bd0945aed4f41712789de8041076f"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/spatial-build.log",
+    "sha256": "fcce12e8e9a3743502ec98eb1888a43a32489c10219b715f931aa40675ed5311"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/typecheck.log",
+    "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/inputs/services/pipeline/native-attempt-readback.mjs",
+    "sha256": "37266801bca5e683dd9ffb5f9f7755b187735fa00e4f9ef91552368ad39205e7"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/inputs/services/pipeline/native-worker-diagnostics.mjs",
+    "sha256": "e54b43f529f8f2a7484d6da4055d082d723925cc9a47e1150c545477df0df761"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/inputs/tests/native-diagnostic-attempts.test.mjs",
+    "sha256": "7cafe68e0c1e779046ed0ce4f942061423199c3ef614f8a898fa30930691721e"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/inputs/tools/qualify_native_diagnostics.py",
+    "sha256": "f2abe52038c9a9be96755e6611c77bec7d289d220a08598e272b5ecfb29a2336"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/maximum-bounds.log",
+    "sha256": "321cf9680fad11fc4a538f076716519ee77a5e052f41739eea0f11f75a75b22c"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/post-reconstruction-runtime.log",
+    "sha256": "635e7e91865efe75923676ea88d59906987bfb4ddb61bd6d60fda6016e9da5dc"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/qualification-driver.log",
+    "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/rebind-framemapper.log",
+    "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/rebind-retrieval.log",
+    "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/rebind-spatial.log",
+    "sha256": "4b395c9c76c7f7fb5221d30df7320c7a2387ff3842c426dbee6a59a54b5cffab"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/reconstruction-driver.log",
+    "sha256": "9460cc7348bb58667eb07a13d325ec379666f38b352dcc283f7d8d29aaba0ace"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/runtime-pins.log",
+    "sha256": "8209781f08e9964e0e4241e4bd66ae9045e95b2c9877e9dcf5ca535e7fa21a13"
+  },
+  {
+    "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/source-manifest.json",
+    "sha256": "2b49e3ac4023a7afc39fb99c8d9c363d7b4e758099b2a5a2f88a2393d873e9b6"
+  }
+]

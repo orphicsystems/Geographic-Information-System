@@ -1,0 +1,141 @@
+{
+  "schema": "wls.retained-spatial-assets-checkpoint.v1",
+  "sourceRevision": "sha256:8b0f589c1ffe1350932e0643ab06d9cc8f95e1a76d1dd54d6c8caf637ca8b08d",
+  "sourceFiles": 604,
+  "recordedAt": "2026-10-20T04:22:10.610663+00:00",
+  "localStages": 9,
+  "pythonTests": 617,
+  "nodeTests": 479,
+  "rustTests": 70,
+  "upstreamSourcePins": 154,
+  "postReconstructionRuntimeTests": 17,
+  "sourceOnlyOfflineReproduction": "pass; same Linux host and preprovisioned hashed wheel/npm/Cargo caches",
+  "targeted": {
+    "transportAndSender": 54,
+    "ownerBindingAndAggregateBudget": 13,
+    "actualRetainedIntegration": 12
+  },
+  "browserReceipts": [
+    {
+      "path": "docs/qualification/spatial-assets/execution-browser.json",
+      "sha256": "155709211d19c4315ac055913d8d2d12ea9360eed812a4a6d84b4b3939957a77"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/browser-retrieval-binding.json",
+      "sha256": "9a4aedf05d66f8208f76aa3a657aa9d7066ea34fc66f87d30095093284b791e6"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/browser-retrieval.json",
+      "sha256": "4e9024a45d2ba21adee0aa0fc9a1322bd56f70069e655d2871e1ad0039878989"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/narrative-browser.json",
+      "sha256": "3a29209131f54749d9dc4f9d4c0eee076a4b5024d8ef3b57a0d35ef7fb9b58d3"
+    }
+  ],
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:8b0f589c1ffe1350932e0643ab06d9cc8f95e1a76d1dd54d6c8caf637ca8b08d",
+    "files": 610,
+    "archive_digest": "sha256:264ce92e9904b21324520d4cb9f76f2b022972b77af8ff72609f111512678cc6",
+    "release_accepted": false,
+    "zipMembersIncludingManifest": 611
+  },
+  "artifacts": [
+    {
+      "path": "docs/qualification/spatial-assets/qualified/checks.json",
+      "sha256": "dfd3174bab7c64290e343041315fb332b210a54651ab44360c88cd73d8f551ca"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/clean-checkout.json",
+      "sha256": "4f0ee8c0efc8b1f31cdead85c865d360d1361adcda19a6e62e1efcef6dce6118"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/clean-checkout.log",
+      "sha256": "bdc1c4230f22256730eb504ee63c12b0313f4f617e0f40af257e1e4252c9ed77"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/native-build.log",
+      "sha256": "1b06c206522a9ad6653edd56b1bb9e19254f4cd592480fbc8b10cbddc2b994e9"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/node.log",
+      "sha256": "069cf83ac2b8ab7170811e7bd78f602edd49e858479b4019d9d8cdf00462cd27"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/private-package.json",
+      "sha256": "22d19f6c9886036f2d9d6330ae26a61ac99ea9bef59397e5d4ee07c201ba0203"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/python.log",
+      "sha256": "61492e4cc7a69a6b5c72c8aa1b55f127aefcce10724d929467fa1fcff6cc1d87"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/release-gate.json",
+      "sha256": "90972d5e731889819fa1384e2864e29daad4ae752935999e2403e94e18a0514f"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/retrieval-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/rust.log",
+      "sha256": "d1f8507eefaf34189b344a9c52ed3ff9c28c4c6bfc2bede03a5a18876afe5b25"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/source-manifest.json",
+      "sha256": "9da327d990d3174634ee83f90f40ce40856e7a0a754ae594ca7cb772f55d7f20"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/spatial-build.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/transport-lifecycle-fixed.log",
+      "sha256": "05d3bcae3b0ea6eeece9ace482f5e37439063c764990bfe7a1429298cc9a8719"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/bindings-fixed.log",
+      "sha256": "26e73f37b6a69bdae7580111eb7ae944e3ee1d468a03fb1382a7fd08b16a2d3e"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/retained-integration-development.log",
+      "sha256": "50281a16ee5a94c73230eb23f15c6d6a473c91a6460ffb7fef0b58daa726f6cb"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/post-reconstruction-runtime.log",
+      "sha256": "3dc5e1f049e7f25258aab2e2be2fea6847b190a851b57f0a4ab851e9145b8433"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/runtime-pins.log",
+      "sha256": "89128a7b6ee274773bd39da58b314e2476fc6e22be38276756c93215c464989c"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/annotation-staging-fixed.log",
+      "sha256": "18d4ae989d88ee4c2305aa66b517a6cb1b0e3c4ffd4a457aaa128b6614fbb412"
+    },
+    {
+      "path": "docs/qualification/spatial-assets/event-queue-regression-development.json",
+      "sha256": "ef37faf86e84ef91df63d4e20223082d27e8c0c405bf9958b95f28cf45b1c57c"
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "scope": "Original retained source transport and compound delivery horizons. No asset UI/rendering/export grant, generic raster/decompression, production or physical/AT acceptance. Browser receipts exercise existing execution/retrieval/narrative workflows on CPU, not new asset rendering. MCP evidence fences handler return; SDK transport scheduling is separate."
+}

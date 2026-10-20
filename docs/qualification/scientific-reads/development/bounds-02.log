@@ -1,0 +1,12 @@
+✔ local reader bindings version scientific pins explicitly and retain closed legacy profiles (11.148977ms)
+✔ scientific pin and request budgets fail before retained reads (9.929139ms)
+✔ scientific capacity stays bounded across awaited cancellation and releases afterward (4.620703ms)
+✔ empty scientific association still requires original projection bytes and current permission (2.697507ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 667.998238

@@ -1,0 +1,44 @@
+✔ bounded queue, targeted pending cancellation, original observations and same-attempt handle retry (171.859094ms)
+✔ loss after a native claim is recovery-required, pending work stays unaccepted and no init retry occurs (43.857214ms)
+✔ loss before acknowledgment leaves acceptance unknown, never falsely unaccepted (30.168466ms)
+✔ current source revocation aborts owned work and withholds cached metadata/results (31.855632ms)
+✖ aborting a wait stops only consumption; explicit cancellation targets the owned job (23.267502ms)
+✔ job selectors are snapshotted before awaits and accessors/unknown fields never trigger source reads (33.370143ms)
+✔ actual native async controller returns without awaiting execution and resumes original result after close (1420.161478ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2399.400375
+
+✖ failing tests:
+
+test at tests/native-async-attempt-controller.test.mjs:52:1
+✖ aborting a wait stops only consumption; explicit cancellation targets the owned job (23.267502ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /WAIT_CANCELLED|NATIVE_ASYNC_CANCELLED/. Input:
+  
+  'Error: cancelled'
+  
+      at async TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/native-async-attempt-controller.test.mjs:56:17)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: cancelled
+        at check (file:///workspace/World-Logistics-System/services/pipeline/read-budget.mjs:5:28)
+        at invoke (file:///workspace/World-Logistics-System/services/pipeline/read-budget.mjs:8:86)
+        at async Object.read (file:///workspace/World-Logistics-System/services/pipeline/spatial-source.mjs:74:15)
+        at async visit (file:///workspace/World-Logistics-System/services/pipeline/lineage.mjs:26:14)
+        at async recordClosure (file:///workspace/World-Logistics-System/services/pipeline/lineage.mjs:31:29)
+        at async resolveRetainedSpatialSource (file:///workspace/World-Logistics-System/services/pipeline/spatial-source.mjs:271:16)
+        at async resolveNativeAttemptScope (file:///workspace/World-Logistics-System/services/pipeline/native-attempt-scope.mjs:42:17)
+        at async recheckNativeAttemptScope (file:///workspace/World-Logistics-System/services/pipeline/native-attempt-scope.mjs:119:16)
+        at async authorize (file:///workspace/World-Logistics-System/services/pipeline/native-async-attempts.mjs:69:18)
+        at async Object.wait (file:///workspace/World-Logistics-System/services/pipeline/native-async-attempts.mjs:167:39),
+    expected: /WAIT_CANCELLED|NATIVE_ASYNC_CANCELLED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

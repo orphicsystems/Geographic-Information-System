@@ -8,7 +8,7 @@ export function attachRecordedPackets(reader,ledger,{packetRefs}){
  async function load(product){
   if(!Object.hasOwn(pinned,product))throw new QueryError('unavailable','No pinned retained packet for this product');
   try{const r=await reopenRecordedPacket(ledger,pinned[product]);if(r.packet.product!==product)throw Error('PACKET_PRODUCT_BINDING');return r;}
-  catch(error){if(/CURRENT_ACCESS|REDISTRIBUTION|AUTHORED_SCOPE/.test(error.message))throw new QueryError('rights-blocked','Current packet permission is unavailable or changed');throw new QueryError('unavailable','Pinned retained packet is unavailable');}
+  catch(error){if(error.code==='rights-blocked'||/CURRENT_ACCESS|REDISTRIBUTION|AUTHORED_SCOPE/.test(error.message))throw new QueryError('rights-blocked','Current packet permission is unavailable or changed');throw new QueryError('unavailable','Pinned retained packet is unavailable');}
  }
  const service={
   async dossier(product){const r=await load(product);guards.set(r.packet,r.authorizeDelivery);return r.packet;},
@@ -23,7 +23,7 @@ export function attachRecordedPackets(reader,ledger,{packetRefs}){
    if(!['corridor','materials','procurement'].includes(product)||typeof projectionRef!=='string'||!projectionRef||projectionRef.length>256)throw new QueryError('malformed','Explicit findings scope required');
    const boundary=parseTime(cutoff);if(!pinned[product])throw new QueryError('unavailable','No pinned findings for this product');
    let c;
-   try{c=await recordedPacketContext(ledger,pinned[product]);}catch(error){if(/CURRENT_ACCESS|AUTHORED_SCOPE/.test(error.message))throw new QueryError('rights-blocked','Current findings permission is unavailable or changed');throw new QueryError('unavailable','Pinned findings unavailable');}
+   try{c=await recordedPacketContext(ledger,pinned[product]);}catch(error){if(error.code==='rights-blocked'||/CURRENT_ACCESS|AUTHORED_SCOPE/.test(error.message))throw new QueryError('rights-blocked','Current findings permission is unavailable or changed');throw new QueryError('unavailable','Pinned findings unavailable');}
    const {packet:p,closure,auth}=c;
    if(p.product!==product||!closure.records.has(projectionRef)||closure.records.get(projectionRef).row.predicate!=='wls:recorded-projection'||Math.max(parseTime(c.packetRecord.row.data.candidate.knownAt),parseTime(c.packetRecord.row.data.ruling.ruledAt))>boundary)throw new QueryError('unavailable','Findings are not bound to this available projection');
    const reports=[];
@@ -36,10 +36,10 @@ export function attachRecordedPackets(reader,ledger,{packetRefs}){
    }
    const value={schema:'wls.findings-context.v1',product,projectionRef,cutoff,packetRef:pinned[product],reports,physicalTruthAttested:false,
     limitations:['Checks apply only to their named target references and stated scope. Integrity is not truth; availability is not trusted time. Internal display does not grant redistribution.']};
-   const check=async()=>{try{await c.authorizeContext();}catch{throw new QueryError('rights-blocked','Current findings permission is unavailable or changed');}};
+   const check=async()=>{try{return await c.authorizeContext();}catch{throw new QueryError('rights-blocked','Current findings permission is unavailable or changed');}};
    await check();guards.set(value,check);return value;
   },
-  async authorizeDelivery(value){if(guards.has(value)){try{return await guards.get(value)();}catch{throw new QueryError('rights-blocked','Current packet permission is unavailable or changed');}}if(baseAuthorize)return baseAuthorize(value);throw new QueryError('rights-blocked','Unbound packet delivery');}
+  async authorizeDelivery(value,options){if(guards.has(value)){try{return await guards.get(value)();}catch{throw new QueryError('rights-blocked','Current packet permission is unavailable or changed');}}if(baseAuthorize)return baseAuthorize(value,options);throw new QueryError('rights-blocked','Unbound packet delivery');}
  };
  return Object.assign(reader,service);
 }

@@ -1,0 +1,20 @@
+✔ spatial assets default to no owner pins, including explicit empty occurrence lists (5.172563ms)
+✔ the owner-pin capability is readonly and survives a lexical reader wrapper (0.809031ms)
+✔ owner pins require a trusted view callback and a closed bounded schema (1.616088ms)
+✔ owner pin and occurrence quotas are enforced before any read (2.675237ms)
+✔ recorded readers reject pins outside their exact projection, product or purpose (0.838254ms)
+✔ an omitted or unpinned occurrence never reaches view authorization or Ledger (3.755887ms)
+✔ backend owner pins snapshot configuration and bind the complete owner scope (1.017587ms)
+✔ lookalike recorded projections cannot replace original query object identity (0.542459ms)
+✔ empty frozen object shape is not an opaque delivery authorization (1.996829ms)
+✔ backend resolve rejects malformed host options before authorization or reads (2.707659ms)
+✔ expired deadlines and aborted reads stop before the trusted view callback (1.442863ms)
+✔ reader asset adapters reject malformed options before checking opaque bindings (0.763023ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 746.433704

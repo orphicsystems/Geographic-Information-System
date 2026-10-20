@@ -1,0 +1,41 @@
+✔ bounded queue, targeted pending cancellation, original observations and same-attempt handle retry (266.045293ms)
+✔ loss after a native claim is recovery-required, pending work stays unaccepted and no init retry occurs (64.491412ms)
+✔ loss before acknowledgment leaves acceptance unknown, never falsely unaccepted (33.361293ms)
+✔ current source revocation aborts owned work and withholds cached metadata/results (35.816108ms)
+✔ aborting a wait stops only consumption; explicit cancellation targets the owned job (51.906846ms)
+✔ job selectors are snapshotted before awaits and accessors/unknown fields never trigger source reads (45.472392ms)
+✔ actual native async controller returns without awaiting execution and resumes original result after close (2089.690446ms)
+✔ initialization requires a native claim observation and read-only reopen cannot initialize (65.146071ms)
+✔ global asynchronous capacity is two and close waits for actual owned process settlement (195.931406ms)
+✔ queued descriptors expire without claiming native work (28.41539ms)
+✔ finished cache expiry removes only disposable handles and never initiates native work (45.671487ms)
+✔ owner initialization and retry retain separate native actions and immutable candidates (204.697618ms)
+✔ synchronous outcome retention stays read-only and uses its own authorization action (103.09274ms)
+✔ post-native rights refusal withholds readback and blocks another dispatch (20.326693ms)
+✔ busy refuses overlap and close requests owned cancellation without replacement work (17.753636ms)
+✔ invalid native output retires owner and never retries automatically (22.967392ms)
+✔ missing trusted callback permit refuses before a native process (1.501ms)
+✔ 4097 source bytes refuse before a native process (5.127833ms)
+✔ transport keeps original artifact spelling and separate reuse status (9.33331ms)
+✔ transport refuses noncanonical base64 and byte-hash substitution (6.407633ms)
+✔ original response file cannot be replaced by retry-modified response (2.042347ms)
+✔ claimed unknown cannot take a terminal file as checkpoint authority (3.136437ms)
+✔ frozen runtime differs when fixed resource policy changes (1.408183ms)
+✔ retention preserves exact native bytes and explicit immutable intent (10.724588ms)
+✔ native microseconds never round behind an earlier millisecond intent (7.462967ms)
+✔ original cancelled native outcome retains exact bytes and missing diagnostics through partial admission and restart (6430.469672ms)
+✔ cancelled replay retains non-success lineage without a result or reexecution (12441.768152ms)
+✔ completed canonical retention keeps all seven pre-outcome migration identities and bytes (49.769025ms)
+✔ non-success retention preserves original artifacts, null result and explicit missing diagnostics (17.837889ms)
+✔ unknown claims, missing native identities and contradictory result claims cannot mint an outcome (10.792147ms)
+✔ canonical replay intent precedes original native replay and immutable transport retries cannot execute twice (17185.539248ms)
+✔ replay intent is separate from native identity and keeps one immutable retry key (90.726552ms)
+✔ unknown original work, forged retention, changed authority and unbounded intent refuse (28.189257ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20699.803361

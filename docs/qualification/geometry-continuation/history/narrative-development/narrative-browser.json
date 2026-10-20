@@ -1,0 +1,37 @@
+{
+  "schema": "wls.private-narrative-browser-check.v1",
+  "status": "pass",
+  "scope": "Authored synthetic browser interaction on CPU SwiftShader; not genuine dossier, native GUI, physical GPU or assistive-technology acceptance. This preliminary run preceded source freeze; the manifest present at launch referred to the earlier time checkpoint and does not qualify these edited bytes.",
+  "checks": [
+    {
+      "product": "corridor",
+      "keyboardSave": "pass",
+      "sourceSelection": "pass"
+    },
+    {
+      "product": "procurement",
+      "keyboardSave": "pass",
+      "sourceSelection": "pass"
+    },
+    {
+      "explicitUpdate": "pass",
+      "pinnedAnnotationHistory": "pass",
+      "linkedEvidenceSelection": "pass"
+    },
+    {
+      "reorder": "pass",
+      "previousRevision": "pass",
+      "exactStepRestore": "pass",
+      "inertNote": "pass"
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "sourceRevision": "unfrozen-development",
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "screenshot": "docs/qualification/geometry-continuation/history/narrative-development/narrative-browser.png",
+  "narrativeScreenshot": "docs/qualification/geometry-continuation/history/narrative-development/narrative-panel.png",
+  "annotationScreenshot": "docs/qualification/geometry-continuation/history/narrative-development/pinned-annotation.png",
+  "unfrozenManifestAtRun": "sha256:b2c8ac1b589c3a103512c8a789fc0bee0ef37095b5dafa2efec1b58213a63b44"
+}

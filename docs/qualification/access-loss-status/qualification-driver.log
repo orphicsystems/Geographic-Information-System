@@ -1,0 +1,9 @@
+framemapper-build pass
+spatial-build pass
+retrieval-build pass
+map-build pass
+python pass
+node pass
+typecheck pass
+rust pass
+native-build pass

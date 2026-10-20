@@ -1,0 +1,12 @@
+✔ shared native/browser path vectors preserve revisions and reject scope/shape substitutions (3.109709ms)
+✔ path presentation enforces kernel bounds before rendering without truncating valid maxima (49.774134ms)
+✔ actual Rust reverse traversal and bounded partial frontier remain literal in the path inspector (23.840599ms)
+✔ read presentation preserves exact revisions, byte exclusions, source locators and separate NCP identities (3.302883ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 195.785652

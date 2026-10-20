@@ -1,0 +1,3 @@
+sha256:950449172537fe10c59cca994d7d06e1495efeed3f5f7cfe49be3bceff251db4 810 code/input files
+Frozen inputs: 810
+{"schema": "wls.private-package-check.v1", "status": "pass", "source_revision": "sha256:950449172537fe10c59cca994d7d06e1495efeed3f5f7cfe49be3bceff251db4", "files": 816, "archive_digest": "sha256:9274cd74be139e42921408fc68a52bebf31689335df27dcf3b8d54ef3e189bfe", "release_accepted": false}

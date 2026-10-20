@@ -13,20 +13,31 @@ import {compilePlan,validateDomain,ontologyProfile} from './retrieval-plan.mjs';
 import {PACKET_ADAPTER,validatePacketSidecar} from './retrieval-packet.mjs';
 import {TEMPORAL_PROFILE} from './retrieval-validity.mjs';
 import {PAGED_PROFILE,preparePages,selectPage} from './retrieval-pages.mjs';
-const hostRecipe=['./retrieval.mjs','./recorded.mjs','./query.mjs','./retrieval-plan.mjs','./retrieval-pages.mjs','./retrieval-index.mjs','./retrieval-analysis.mjs','./retrieval-semantic.mjs','./retrieval-packet.mjs','./retrieval-validity.mjs','../../contracts/json-schema/wls.retrieval-validity.v1.json','../../contracts/json-schema/wls.read-chronological-input.v1.json','../../contracts/json-schema/wls.retrieval-native-packet-member.v1.json','../../contracts/json-schema/wls.retrieval-packet-mapping.v1.json','../../contracts/json-schema/wls.retrieval-packet-sidecar.v1.json','../pipeline/read-analysis.mjs','../pipeline/lineage.mjs','../../contracts/codec.ts','../../contracts/json-wire.ts','../../contracts/measurement.ts','../../contracts/json-schema/wls.quantity-basis.v2.json','../pipeline/procurement.mjs','../pipeline/decisions.mjs','../pipeline/access.mjs','../pipeline/runtime.mjs','../../contracts/retrieval/validate.ts','../../contracts/retrieval/manifests.ts'].map(path=>({path,sha256:createHash('sha256').update(readFileSync(new URL(path,import.meta.url))).digest('hex')}));
+import {deliveryPermit} from '../pipeline/delivery-permit.mjs';
+const hostRecipe=['./retrieval.mjs','./recorded.mjs','./query.mjs','./retrieval-plan.mjs','./retrieval-pages.mjs','./retrieval-index.mjs','./retrieval-analysis.mjs','./retrieval-semantic.mjs','./retrieval-packet.mjs','./retrieval-validity.mjs','../../contracts/json-schema/wls.retrieval-validity.v1.json','../../contracts/json-schema/wls.read-chronological-input.v1.json','../../contracts/json-schema/wls.retrieval-native-packet-member.v1.json','../../contracts/json-schema/wls.retrieval-packet-mapping.v1.json','../../contracts/json-schema/wls.retrieval-packet-sidecar.v1.json','../pipeline/read-analysis.mjs','../pipeline/lineage.mjs','../../contracts/codec.ts','../../contracts/json-wire.ts','../../contracts/measurement.ts','../../contracts/json-schema/wls.quantity-basis.v2.json','../pipeline/procurement.mjs','../pipeline/decisions.mjs','../pipeline/access.mjs','../pipeline/delivery-permit.mjs','../pipeline/runtime.mjs','../../contracts/retrieval/validate.ts','../../contracts/retrieval/manifests.ts'].map(path=>({path,sha256:createHash('sha256').update(readFileSync(new URL(path,import.meta.url))).digest('hex')}));
 const hostRecipeDigest=digest(hostRecipe);
 export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegistryRef,cache=null,index=null}){
  if(!principalRef||!ontologyRef||!roleRegistryRef||typeof reader.frozenRetrieval!=='function')throw Error('EXPLICIT_RETRIEVAL_BINDINGS_REQUIRED');
  const baseAuthorize=reader.authorizeDelivery.bind(reader),requests=new Map(),artifacts=new Map(),guards=new WeakMap(),indexGuards=new WeakMap();let pending=0,tail=Promise.resolve();
  const id=kind=>kind+':'+randomUUID();
  const artifact=(kind,value,guard,owned)=>{const ref=id(kind);if(Buffer.byteLength(JSON.stringify(value))>1048576)throw Error('artifact-budget');artifacts.set(ref,{value:structuredClone(value),guard});owned.push(ref);return ref;};
- const check=async guard=>{if(guard!==null){await baseAuthorize(guard);const binding=indexGuards.get(guard);if(binding){try{await index.resolve(binding.context,indexCorpus(guard),{exact:binding.generationRef});}catch{throw new QueryError('unavailable','Pinned index generation is unavailable');}await baseAuthorize(guard);}}};
+ const check=async(guard,options)=>{
+  if(guard===null)return deliveryPermit(); // Request metadata without retained evidence.
+  const first=deliveryPermit(await baseAuthorize(guard,options));
+  const binding=indexGuards.get(guard);
+  if(binding){
+   try{await index.resolve(binding.context,indexCorpus(guard),{exact:binding.generationRef});}
+   catch{throw new QueryError('unavailable','Pinned index generation is unavailable');}
+   return deliveryPermit(first,await baseAuthorize(guard,options));
+  }
+  return deliveryPermit(first);
+ };
  const cacheBindings={principalRef,ontologyRef,roleRegistryRef};
  // Access epochs are current serving facts, not historical content identity.
  const closure=f=>digest({documents:f.documents,relations:f.relations,domainNodes:f.domainNodes??[],records:f.records,prerequisites:f.prerequisites,coverage:f.coverage,projectionRef:f.guardProjectionRef});
  const indexCorpus=f=>({documents:f.documents,relations:f.relations,domainNodes:f.domainNodes??[]});
  const indexContext=(f,r,snapshotRef)=>({principalRef,product:r.requested_scope.product,purpose:r.requested_scope.purpose,policyEpoch:f.currentAccessEpoch,snapshotRef,recipeDigest:hostRecipeDigest});
- const checkIndex=async(f,r,snapshotRef,exact)=>{if(!index)throw Error('index-generation-unavailable');await baseAuthorize(f);const context=indexContext(f,r,snapshotRef),result=await index.resolve(context,indexCorpus(f),{...(exact?{exact}:{})});await baseAuthorize(f);indexGuards.set(f,{context,generationRef:result.generationRef});return result;};
+ const checkIndex=async(f,r,snapshotRef,exact)=>{if(!index)throw Error('index-generation-unavailable');const first=deliveryPermit(await baseAuthorize(f));const context=indexContext(f,r,snapshotRef),result=await index.resolve(context,indexCorpus(f),{...(exact?{exact}:{})});deliveryPermit(first,await baseAuthorize(f));indexGuards.set(f,{context,generationRef:result.generationRef});return result;};
  const freeze=(r,options)=>reader.frozenRetrieval(r.requested_scope.product,r.temporal_scope.system_cutoff,[ontologyRef,roleRegistryRef],r.requested_scope,{argumentRefs:r.intent.type==='typed_plan'?[...new Set(r.intent.nodes.map(n=>n.arguments_ref))]:[],temporalScope:r.temporal_scope,contractProfile:r.contract_profile_ref,...options});
  const attestation=(guard,snapshot,scope,owned)=>artifact('current-access-attestation',{schema:'wls.current-access-attestation.v1',semantic_snapshot_ref:snapshot,principal_ref:principalRef,authorization_epoch:guard.currentAccessEpoch,scope,checked_at:new Date().toISOString(),verdict:'allow'},guard,owned);
  function profile(r){
@@ -57,7 +68,7 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
   if(fresh.evidence_packet_adapter){fresh.evidence_packet_adapter.retrieval_sidecar_ref=packetSidecar(fresh,guard,entry.owned);entry.transient.push(fresh.evidence_packet_adapter.retrieval_sidecar_ref);}
   if(fresh.exposure_manifest_ref!==result.exposure_manifest_ref)entry.transient.push(fresh.exposure_manifest_ref);
   while(entry.transient.length>64){const old=entry.transient.shift();artifacts.delete(old);entry.owned.splice(entry.owned.indexOf(old),1);}
-  guards.set(fresh,guard);await check(guard);readResult(JSON.stringify(fresh));return fresh;
+  guards.set(fresh,guard);const permit=await check(guard);readResult(JSON.stringify(fresh));deliveryPermit(permit);return fresh;
  }
  const service={
   async reopenRetrieval(raw,{signal}={}){return service.retrieval(raw,{signal,retainedOnly:true});},
@@ -174,8 +185,8 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
    while(requests.size>32){const [key,old]=requests.entries().next().value;for(const ref of old.owned)artifacts.delete(ref);requests.delete(key);}
    return delivery(await entry.promise,entry,r,requestDigest,token);
   },
-  async retrievalArtifact(ref){const entry=artifacts.get(ref);if(!entry)throw new QueryError('unavailable','Pinned retrieval artifact is unavailable');await check(entry.guard);const value={schema:'wls.retrieval-artifact.v1',id:ref,content_digest:digest(entry.value),value:structuredClone(entry.value)};guards.set(value,entry.guard);return value;},
-  async authorizeDelivery(value){if(guards.has(value))return check(guards.get(value));if(value?.schema==='wls.retrieval-result.v1'&&value.outputs.length===0)return;return baseAuthorize(value);}
+  async retrievalArtifact(ref){const entry=artifacts.get(ref);if(!entry)throw new QueryError('unavailable','Pinned retrieval artifact is unavailable');const permit=await check(entry.guard);const value={schema:'wls.retrieval-artifact.v1',id:ref,content_digest:digest(entry.value),value:structuredClone(entry.value)};guards.set(value,entry.guard);deliveryPermit(permit);return value;},
+  async authorizeDelivery(value,options){if(guards.has(value))return check(guards.get(value),options);if(value?.schema==='wls.retrieval-result.v1'&&value.outputs.length===0)return deliveryPermit();return baseAuthorize(value,options);}
  };
  return Object.assign(reader,service);
 }

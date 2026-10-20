@@ -1,0 +1,269 @@
+{
+  "schema": "wls.graph-path-inspection-checkpoint.v1",
+  "sourceRevision": "sha256:f80ab3d84e2ad73d9408029dd0b9bd34cba45f613b8ea475b7add3d6b23cf5db",
+  "sourceFiles": 714,
+  "recordedAt": "2026-10-20T14:11:21.569263+00:00",
+  "localStages": 9,
+  "pythonTests": 733,
+  "nodeTests": 561,
+  "rustTests": 80,
+  "postReconstructionRuntimeTests": 17,
+  "upstreamSourcePins": 212,
+  "sharedPathVectors": 18,
+  "cpuBrowserWalkthroughs": 2,
+  "browserObservations": 11,
+  "sourceChangesFromPreviousCheckpoint": {
+    "added": [
+      "apps/bevy-dashboard/src/graph_paths.rs",
+      "apps/map-workbench/graph-paths.ts",
+      "contracts/retrieval/graph-paths.ts",
+      "fixtures/synthetic/graph-paths.json",
+      "tests/graph-paths.test.mjs",
+      "tools/browser_graph_paths_walkthrough.mjs"
+    ],
+    "changed": [
+      "apps/bevy-dashboard/src/lib.rs",
+      "apps/bevy-dashboard/src/main.rs",
+      "apps/bevy-dashboard/src/retrieval_view.rs",
+      "apps/map-workbench/retrieval-details.ts",
+      "apps/map-workbench/style.css",
+      "tools/browser_retrieval_walkthrough.mjs"
+    ]
+  },
+  "previousSourceRevision": "sha256:a30e9cc2a885484f6dd6650ab962bede48d91f5fae2844899d1cd31b9b0fe4e2",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:f80ab3d84e2ad73d9408029dd0b9bd34cba45f613b8ea475b7add3d6b23cf5db",
+    "files": 720,
+    "archive_digest": "sha256:267f9533c9333c4a64784017a0395ea378d6f043ef7532a1e8931080284915cc",
+    "release_accepted": false
+  },
+  "artifacts": [
+    {
+      "path": "docs/qualification/graph-paths/browser-read-recipes.png",
+      "sha256": "8bb0cb3f62cfff200ce16f143510d988ab46d4aeb7ae1c93f8e00d91fab8b1a1"
+    },
+    {
+      "path": "docs/qualification/graph-paths/browser-retrieval.json",
+      "sha256": "4c9838ad3f356f5534ef09e25412600a7ce9ad4786c9a3c5f848d0a388e839ab"
+    },
+    {
+      "path": "docs/qualification/graph-paths/checkpoint-commands.sh.txt",
+      "sha256": "3c6a768a8bf960a9bb07caf263afaae702b6595f0e3eb2af693e13433a60b855"
+    },
+    {
+      "path": "docs/qualification/graph-paths/development/browser-driver.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/graph-paths/development/browser-read-recipes.png",
+      "sha256": "8bb0cb3f62cfff200ce16f143510d988ab46d4aeb7ae1c93f8e00d91fab8b1a1"
+    },
+    {
+      "path": "docs/qualification/graph-paths/development/browser-retrieval.json",
+      "sha256": "aea50d3685e29e72f1a531265fb77347c6c77a4e38c7c7a3a8cd4334b0e83e75"
+    },
+    {
+      "path": "docs/qualification/graph-paths/development/graph-paths-browser.json",
+      "sha256": "b6fb8e095e0ad25adf623c40e31c07d1a709ebcc50daa1b4420ceeba0fb3f57c"
+    },
+    {
+      "path": "docs/qualification/graph-paths/development/graph-paths-forced-colors.png",
+      "sha256": "10d14ba8eec435328d0b4c4c957ebe3cbaab4011a15aeca7dce73076bf300075"
+    },
+    {
+      "path": "docs/qualification/graph-paths/development/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/graph-paths/development/node-paths.log",
+      "sha256": "1d819f010dd2d9315ba305ed703b2ae2908d9a7d6917308bcb3529a6fe011803"
+    },
+    {
+      "path": "docs/qualification/graph-paths/development/retrieval-browser-driver.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/graph-paths/development/rust-lifecycle.log",
+      "sha256": "cbb6ceb762a3b32062ee962fe273313a86333a4c659937f336cf0d32d983b695"
+    },
+    {
+      "path": "docs/qualification/graph-paths/development/rust-paths.log",
+      "sha256": "8a1f4fa43434d632862a80fc338e08d7eb5b9db5e371d3f8c51ba2934ddcb5d4"
+    },
+    {
+      "path": "docs/qualification/graph-paths/development/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/graph-paths/finalization-driver.py.txt",
+      "sha256": "8900060b2b22339206981daf2b919c10653376deaae882ce4ba740caa5d7391f"
+    },
+    {
+      "path": "docs/qualification/graph-paths/graph-browser-driver.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/graph-paths/graph-paths-browser.json",
+      "sha256": "67890e532446f2d27204ad6d5b8a7ed74151949844e9b6acd8656f117b39d77e"
+    },
+    {
+      "path": "docs/qualification/graph-paths/graph-paths-forced-colors.png",
+      "sha256": "8013e32157ab6ffbed20fc6700c6b4ffbc717112f8913574729fd0250c73618c"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/identified-missing-fixture-analysis/browser-driver.log",
+      "sha256": "02425c44f8bce5ee85893f7c1a7acb81351277a517b2d931986a1ecaa3a88847"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/identified-missing-fixture-analysis/browser-driver.mjs.txt",
+      "sha256": "f0bca9aa867098c4bfb7269ec9860fa2078cb44d4d4cf3152be9de58ebe6e9bc"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/identified-missing-fixture-analysis/graph-paths-browser.json",
+      "sha256": "c27d20d75b45b54fe3d409eee4bcb1dfa01a0bb888cd383bb995d2bc9e3503a5"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/initial-console-observation/browser-driver.log",
+      "sha256": "11a2477e146b525f46f2f7e60dd8c4b28389c2c49221240dd447b0e1d0fd09f9"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/initial-console-observation/browser-driver.mjs.txt",
+      "sha256": "bbb961f63f21e995fc12b31912cfbb106ca338f5fa8986a4029225d218469afd"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/initial-console-observation/graph-paths-browser.json",
+      "sha256": "c41b8f0a8078a8c2e80f34390fda8d4001bd599315c5e91cac10bbff0ba624f9"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/initial-console-observation/graph-paths-forced-colors.png",
+      "sha256": "81e8afdfec238ac9898e4b1249b017f1c23f4dab34c5e0e4af9c0439db9f9392"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/initial-console-observation/inputs/apps/map-workbench/graph-paths.ts.txt",
+      "sha256": "7838f297e4daeebe7f84acae9352b15ec373c725f07b0d33f02fbd4b2e7474d7"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/initial-console-observation/inputs/apps/map-workbench/retrieval-details.ts.txt",
+      "sha256": "a24375fae07953e32b9f8be4d5f527a2830867b0542868c5ffba1cbd8de7c631"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/initial-console-observation/inputs/apps/map-workbench/style.css.txt",
+      "sha256": "38078d7c9e81eae0abe245a6fe81db4293ee478826d1970523562a76ed2301e9"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/initial-console-observation/inputs/contracts/retrieval/graph-paths.ts.txt",
+      "sha256": "59be309da8b473dc3afe785963123bbf4984854e27462ea991a17a5c23c5844b"
+    },
+    {
+      "path": "docs/qualification/graph-paths/history/initial-console-observation/inputs.json",
+      "sha256": "3eb6ca7b725e1b371ce028c27d276dc66b98c1e3aced13f5e59d9bacb924347c"
+    },
+    {
+      "path": "docs/qualification/graph-paths/package-build.log",
+      "sha256": "0885ca9efe91879a7b52bd7a45f425ef652fa2456a62eff5eabe93cd74f60a1a"
+    },
+    {
+      "path": "docs/qualification/graph-paths/post-reconstruction-runtime.log",
+      "sha256": "26cff529bb03df292f5adda35c7b589d708bde827f6dfb2e0d7a98b0c329ca04"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualification-driver.log",
+      "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/checks.json",
+      "sha256": "b98f13c5d778aa87527496da8a32f23ecfa56ff7bd05cf4df137899d587ef354"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/clean-checkout.json",
+      "sha256": "b0aefcb91c8fb9d7821c43493008cb5b215b2f3c91c2bae7dbfa87f0f00c9310"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/clean-checkout.log",
+      "sha256": "b5c4f42d6a8327e7bf92594899980dda48710228f559c2f8d75448bf1fe5f13a"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/native-build.log",
+      "sha256": "191fd4e4f95816576f9551850bd8d44dbdadbfe881a42d94d88faf0a0b71c84a"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/node.log",
+      "sha256": "09ccd4b01820a06ab976bf11ec51d1e51c97cd3e8b273fb736f8b4dc84b0b79c"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/private-package.json",
+      "sha256": "0885ca9efe91879a7b52bd7a45f425ef652fa2456a62eff5eabe93cd74f60a1a"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/python.log",
+      "sha256": "3ec136b4c473a9666d39a4d1959c18fad5d92235bb7f5fec124a02ce2123eb13"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/release-gate.json",
+      "sha256": "4522c297a4ba0e40e83e70efcc90c9bbf36efd941009c83d4f83c6d9ea17707e"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/retrieval-build.log",
+      "sha256": "60752725ea6f194f20ebc7150276eef9d351f09c52a8c6e784e05f6a10ca45df"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/rust.log",
+      "sha256": "5bf9cfbec1b285548026df99ab983dd756f4eb7676ebee250463fdc7091ed94f"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/source-manifest.json",
+      "sha256": "7bf7e1ded7c157cec7166eec3031822eac3f07fdc1d5998471d0cbdc9dbcd6c3"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/spatial-build.log",
+      "sha256": "6a981e4e2a0c9af6dead9afee0224555ade213f42082f62ec9b38c4d1fc0dd36"
+    },
+    {
+      "path": "docs/qualification/graph-paths/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/graph-paths/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/graph-paths/rebind-retrieval.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/graph-paths/rebind-spatial.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/graph-paths/reconstruction-driver.log",
+      "sha256": "deac5a88fd72c40a6c90f9bf0b7cb722017b2c5d35574971531cd716ea08b620"
+    },
+    {
+      "path": "docs/qualification/graph-paths/report.md",
+      "sha256": "f1c05bd7ba7964754dbecaca8ea922e2f3f76a102ff53ccf52d1802daf191f87"
+    },
+    {
+      "path": "docs/qualification/graph-paths/retrieval-browser-driver.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/graph-paths/runtime-pins.log",
+      "sha256": "8209781f08e9964e0e4241e4bd66ae9045e95b2c9877e9dcf5ca535e7fa21a13"
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32
+}

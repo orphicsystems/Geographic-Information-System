@@ -1,0 +1,24 @@
+✔ bounded queue, targeted pending cancellation, original observations and same-attempt handle retry (186.085313ms)
+✔ loss after a native claim is recovery-required, pending work stays unaccepted and no init retry occurs (47.095153ms)
+✔ loss before acknowledgment leaves acceptance unknown, never falsely unaccepted (23.364505ms)
+✔ current source revocation aborts owned work and withholds cached metadata/results (27.013628ms)
+✔ aborting a wait stops only consumption; explicit cancellation targets the owned job (37.686083ms)
+✔ job selectors are snapshotted before awaits and accessors/unknown fields never trigger source reads (31.484611ms)
+✔ actual native async controller returns without awaiting execution and resumes original result after close (1501.773979ms)
+✔ initialization requires a native claim observation and read-only reopen cannot initialize (22.471ms)
+✔ global asynchronous capacity is two and close waits for actual owned process settlement (70.723131ms)
+✔ queued descriptors expire without claiming native work (26.551407ms)
+✔ finished cache expiry removes only disposable handles and never initiates native work (27.316724ms)
+✔ diagnostic reads share legacy global capacity and serialize within their native root (1717.593852ms)
+✔ revocation during an owned diagnostic read withholds bytes and clears cached result (1594.783657ms)
+✔ all four original stream parts are verified before partial canonical admission and same-intent retry (2244.811898ms)
+✔ completed raw reads retain their two global slots through delivery and close waits for them (1725.321196ms)
+✔ native cancelled diagnostics retain exact bytes through partial canonical admission, retry, restart and revocation (9078.344921ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20302.893192

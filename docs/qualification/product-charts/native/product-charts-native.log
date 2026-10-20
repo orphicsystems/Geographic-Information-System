@@ -1,0 +1,5 @@
+PRODUCT_CHART_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan
+PRODUCT_CHART_NATIVE_INSPECTED: materials wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:0
+PRODUCT_CHART_NATIVE_INSPECTED: procurement wls:candidate:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c:0
+PRODUCT_CHART_NATIVE_READY_FOR_REVOCATION
+PRODUCT_CHART_NATIVE_PASSED: two original retained products; source revocation cleared analysis

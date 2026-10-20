@@ -42,5 +42,155 @@
     "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"camera\",\"payload\":{\"longitude\":-0.0,\"latitude\":43.0,\"zoom\":4}}",
     "valid": true,
     "digest": "sha256:3b7d7ccf01e2336d95fe3073cb3d28c0b4b60cf9459c13b122c0c0fdb00e0330"
+  },
+  {
+    "name": "layer-presentation",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": true,
+    "digest": "sha256:e779f9ddbcba86584abf7b39abe0410a2bdde48ab91026ef98c41fdf2a7b812b"
+  },
+  {
+    "name": "layer-v1-profile-refused",
+    "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-profile-command-refused",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"camera\",\"payload\":{\"longitude\":0,\"latitude\":0,\"zoom\":1}}",
+    "valid": false
+  },
+  {
+    "name": "layer-rights-injection",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1,\"rightsRef\":\"forged\"},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-duplicate-id",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1},{\"id\":\"records\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-duplicate-order",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":1}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-boolean-opacity",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":true,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-negative-opacity",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":-0.01,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-order-beyond-profile",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":2},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-hidden-source-injection",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0},{\"id\":\"arbitrary-source\",\"visible\":true,\"opacity\":1,\"order\":2}]}}",
+    "valid": false
+  },
+  {
+    "name": "precise-time-milliseconds",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2026-10-18T17:00:00.123Z\",\"mode\":\"system-available-as-of\"}}",
+    "valid": true,
+    "digest": "sha256:720ce4ab6d7917c00851a0aef0833081cc2317af13eb2aaf12bded4da4355e6f"
+  },
+  {
+    "name": "precise-time-whole",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2026-10-18T17:00:00Z\",\"mode\":\"system-available-as-of\"}}",
+    "valid": true,
+    "digest": "sha256:6095e09410901f699033d4499bc3cc302705f1c3d3a04d3aa6f8b0d045016ea9"
+  },
+  {
+    "name": "precise-time-explicit-zero",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2026-10-18T17:00:00.000Z\",\"mode\":\"system-available-as-of\"}}",
+    "valid": true,
+    "digest": "sha256:fad91ff08df35bcf8474fc024af3f4463254c02f2b29aa07ba686769021ee41a"
+  },
+  {
+    "name": "precise-time-leap",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2024-02-29T23:59:59.999Z\",\"mode\":\"system-available-as-of\"}}",
+    "valid": true,
+    "digest": "sha256:57fe1c3d2f12566561d408c15eeae31e4d3242d58076e814dc45863c4e91a46b"
+  },
+  {
+    "name": "precise-time-short-fraction",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2026-10-18T17:00:00.1Z\",\"mode\":\"system-available-as-of\"}}",
+    "valid": false
+  },
+  {
+    "name": "precise-time-fine-fraction",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2026-10-18T17:00:00.1234Z\",\"mode\":\"system-available-as-of\"}}",
+    "valid": false
+  },
+  {
+    "name": "precise-time-invalid-day",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2026-02-29T17:00:00.123Z\",\"mode\":\"system-available-as-of\"}}",
+    "valid": false
+  },
+  {
+    "name": "precise-time-year-zero",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"0000-01-01T00:00:00.000Z\",\"mode\":\"system-available-as-of\"}}",
+    "valid": false
+  },
+  {
+    "name": "precise-time-offset",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2026-10-18T17:00:00.123+00:00\",\"mode\":\"system-available-as-of\"}}",
+    "valid": false
+  },
+  {
+    "name": "precise-time-leap-second",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2026-10-18T17:00:60.123Z\",\"mode\":\"system-available-as-of\"}}",
+    "valid": false
+  },
+  {
+    "name": "precise-time-utf8",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"é026-10-18T17:00:00.12Z\",\"mode\":\"system-available-as-of\"}}",
+    "valid": false
+  },
+  {
+    "name": "precise-time-legacy-refuses-milliseconds",
+    "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2026-10-18T17:00:00.123Z\",\"mode\":\"system-available-as-of\"}}",
+    "valid": false
+  },
+  {
+    "name": "precise-time-camera-refused",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"camera\",\"payload\":{\"longitude\":0,\"latitude\":0,\"zoom\":1}}",
+    "valid": false
+  },
+  {
+    "name": "precise-time-world-mode-refused",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2026-10-18T17:00:00.123Z\",\"mode\":\"valid-at-system-as-of\"}}",
+    "valid": false
+  },
+  {
+    "name": "precise-time-authority-field-refused",
+    "raw": "{\"schema\":\"wls.map-time-event.v1\",\"requestId\":\"fixture:time\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"set-cutoff\",\"payload\":{\"cutoff\":\"2026-10-18T17:00:00.123Z\",\"mode\":\"system-available-as-of\",\"knownAt\":\"2026-10-18T17:00:00.123Z\"}}",
+    "valid": false
+  },
+  {
+    "name": "array-schema-wls.map-event.v1",
+    "raw": "{\"schema\":[\"wls.map-event.v1\"],\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"select\",\"payload\":{\"domainId\":\"domain:one\",\"projectionId\":\"projection:one\"}}",
+    "valid": false
+  },
+  {
+    "name": "array-schema-wls.map-time-event.v1",
+    "raw": "{\"schema\":[\"wls.map-time-event.v1\"],\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"select\",\"payload\":{\"domainId\":\"domain:one\",\"projectionId\":\"projection:one\"}}",
+    "valid": false
+  },
+  {
+    "name": "array-schema-wls.map-layer-event.v1",
+    "raw": "{\"schema\":[\"wls.map-layer-event.v1\"],\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"select\",\"payload\":{\"domainId\":\"domain:one\",\"projectionId\":\"projection:one\"}}",
+    "valid": false
+  },
+  {
+    "name": "array-origin-refused",
+    "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":[\"web\"],\"action\":\"select\",\"payload\":{\"domainId\":\"domain:one\",\"projectionId\":\"projection:one\"}}",
+    "valid": false
   }
 ]

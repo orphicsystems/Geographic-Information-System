@@ -1,0 +1,43 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [Object: null prototype] {
+- {
+    disposition: 'completed',
+    executionId: 'execution-87b469c8cf694ee7bbcdbe719756eacb',
+    operation: 'wls.geo.inspect-source.v1',
+    recordingFile: 'recording-9159cd79982ad3659f8500a39e8956ea2f2b8264c8fb0c5a41693d6ee23a69df.json',
+    resultId: 'result-f64e50629e414357b7b2dd30d43d1ec2',
+
+    at file:///tmp/wls-check-native-async-bounds.mjs:15:145 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Object: null prototype] {
+    schema: 'wls.native-attempt-source-inspection.v1',
+    operation: 'wls.geo.inspect-source.v1',
+    sessionId: 'session-9c09578742914aedafb6197daeeb4ca6',
+    executionId: 'execution-87b469c8cf694ee7bbcdbe719756eacb',
+    resultId: 'result-f64e50629e414357b7b2dd30d43d1ec2',
+    recordingFile: 'recording-9159cd79982ad3659f8500a39e8956ea2f2b8264c8fb0c5a41693d6ee23a69df.json',
+    disposition: 'completed',
+    retentionEligible: true
+  },
+  expected: {
+    schema: 'wls.native-attempt-source-inspection.v1',
+    operation: 'wls.geo.inspect-source.v1',
+    sessionId: 'session-9c09578742914aedafb6197daeeb4ca6',
+    executionId: 'execution-87b469c8cf694ee7bbcdbe719756eacb',
+    resultId: 'result-f64e50629e414357b7b2dd30d43d1ec2',
+    recordingFile: 'recording-9159cd79982ad3659f8500a39e8956ea2f2b8264c8fb0c5a41693d6ee23a69df.json',
+    disposition: 'completed',
+    retentionEligible: true
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

@@ -1,0 +1,69 @@
+{
+  "schema": "wls.availability-navigation-checkpoint.v1",
+  "sourceRevision": "sha256:b2c8ac1b589c3a103512c8a789fc0bee0ef37095b5dafa2efec1b58213a63b44",
+  "sourceFiles": 561,
+  "recordedAt": "2026-10-20T02:20:42.946324+00:00",
+  "localStages": 9,
+  "pythonTests": 473,
+  "nodeTests": 342,
+  "rustTests": 70,
+  "upstreamSourcePins": 154,
+  "postReconstructionRuntimeTests": 17,
+  "sourceOnlyOfflineReproduction": "pass; same host and preprovisioned hashed wheel/npm/Cargo caches",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:b2c8ac1b589c3a103512c8a789fc0bee0ef37095b5dafa2efec1b58213a63b44",
+    "files": 565,
+    "archive_digest": "sha256:8a7fdd9d51a6850f3f1b7b7c56502ed82f3aef83b55955c4374f5da2dc74bc19",
+    "release_accepted": false
+  },
+  "browser": "Chromium154 CPU SwiftShader: actual time slider, response ordering, access revocation, layer state/comparison and pinned narrative history; no external requests",
+  "artifacts": [
+    {
+      "path": "docs/qualification/current/checks.json",
+      "sha256": "0357740a8106dda5a067739f15c063fb283e33c82812dfb7b6bc5b4c20c46e4f"
+    },
+    {
+      "path": "docs/qualification/current/clean-checkout.json",
+      "sha256": "acb17dfdff24a61cc240c3ac210fc9c4f172db38ed85cec78007b58b8fa13cb9"
+    },
+    {
+      "path": "docs/qualification/current/private-package.json",
+      "sha256": "3df7da3eec229453b4153e9597de3e17de4322e134a3c9413e2a75aade48698f"
+    },
+    {
+      "path": "docs/qualification/current/release-gate.json",
+      "sha256": "3313b9588738a00a4d77c9ff3abd793eb784c4597054fca9adc9085fcf712a44"
+    },
+    {
+      "path": "docs/qualification/time-continuation/time-browser.json",
+      "sha256": "44f7a64dd3aa9182bcbbd5146c795e4c5bc936026b58e0ca6a48efc72d4b4876"
+    },
+    {
+      "path": "docs/qualification/time-continuation/layer-browser.json",
+      "sha256": "215b08a7f44eb55d414e9d08640a1778b988e11e19859f8c05180787ee62934b"
+    },
+    {
+      "path": "docs/qualification/time-continuation/narrative-browser.json",
+      "sha256": "66ce450212117c6a87677eee950d33301832e14c65fa18b14e7ce39690929403"
+    },
+    {
+      "path": "docs/qualification/time-continuation/post-reconstruction-runtime.log",
+      "sha256": "13aa58df66d673296497191390f92fde8c07f91b9ed7c86112431dc91fe0f1c4"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/qualification/time-continuation/availability-navigation.png",
+      "sha256": "ead4c69e814a87840ac35b72aed39240999711de19bc496aafca8f11f7f5d918",
+      "visuallyInspected": true
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "scope": "Bounded private CPU engineering. World-validity/current-retained UI, broader asset and native variants, genuine products/rights, trained models, independent benchmarks, production/hosted CI and physical hardware/AT remain unaccepted."
+}

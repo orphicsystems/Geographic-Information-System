@@ -1,0 +1,6 @@
+{
+  "schema": "wls.browser-view-event-failure.v1",
+  "sourceRevision": "sha256:710f03ce780d83203babb211596b44214a5dc5d6a0798f978e4786f88c1e878e",
+  "scope": "All nine local stages and same-host reconstruction passed; execution/narrative CPU browser passed. Retrieval functional assertions passed but console failure included unchanged camera events around access revocation producing stale_generation 400, plus the implicit favicon request. Diagnostic copies added logging only; original frozen harness receipt retained. Protected view cleared; no authorization bypass observed.",
+  "productionDefectEstablished": true
+}

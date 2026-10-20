@@ -1,0 +1,21 @@
+✔ cooperative cancellation retains a sealed native NCP occurrence (1356.255991ms)
+✔ pipeline exit ends timeout and abort ownership before buffered output closes (4.668772ms)
+✔ cooperative cancellation grace ends at exit while its sealed response drains (1.350427ms)
+✔ a buffered readiness handshake cannot deliver a queued stop after exit (0.874527ms)
+✔ late oversized stdout still refuses delivery without signaling after exit (1.348695ms)
+✔ late oversized stderr still refuses delivery without signaling after exit (0.837973ms)
+✔ known exitCode prevents group signaling before the exit event is dispatched (1.305982ms)
+✔ known signalCode prevents group signaling before the exit event is dispatched (1.180058ms)
+✔ actual admitted terminal product history is scoped, immutable and read-only across restart (20790.121535ms)
+✔ final delivery fences session and view after authorization: /api/analysis (26.709219ms)
+✔ final delivery fences session and view after authorization: /api/findings (18.862819ms)
+✔ final delivery fences session and view after authorization: /api/executions (18.47363ms)
+✔ final delivery fences session and view after authorization: /api/execution?ref=fixture:occurrence (17.436363ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23939.001456

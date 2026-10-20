@@ -1,0 +1,24 @@
+   Compiling wls-dashboard v0.1.0 (/workspace/World-Logistics-System/apps/bevy-dashboard)
+    Finished `test` profile [unoptimized] target(s) in 3.10s
+     Running unittests src/lib.rs (target/debug/deps/wls_dashboard-19a88cdfc26cd739)
+
+running 1 test
+test review_time::tests::shared_review_time_cases_preserve_original_graph_and_scoped_testimony ... FAILED
+
+failures:
+
+---- review_time::tests::shared_review_time_cases_preserve_original_graph_and_scoped_testimony stdout ----
+
+thread 'review_time::tests::shared_review_time_cases_preserve_original_graph_and_scoped_testimony' panicked at apps/bevy-dashboard/src/review_time.rs:64:6:
+assertion `left == right` failed: "explicit-eligible-successor-removes-open-predecessor"
+  left: Object {"relations": Array [Object {"relationRef": String("fixture:graph:owner"), "scopes": Array [Object {"scopeKey": String("fixture:graph:ownership"), "status": String("accepted-testimony")}]}, Object {"relationRef": String("fixture:graph:capability"), "scopes": Array []}], "scopes": Array [Object {"eligibleRefs": Array [String("wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a")], "headRefs": Array [String("wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a")], "omittedPredecessorRefs": Array [], "pinnedRefs": Array [String("wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339"), String("wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a")], "scopeKey": String("fixture:graph:ownership"), "status": String("accepted-testimony")}]}
+ right: Object {"relations": Array [Object {"relationRef": String("fixture:graph:owner"), "scopes": Array [Object {"scopeKey": String("fixture:graph:ownership"), "status": String("rejected-testimony")}]}, Object {"relationRef": String("fixture:graph:capability"), "scopes": Array []}], "scopes": Array [Object {"eligibleRefs": Array [String("wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339"), String("wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a")], "headRefs": Array [String("wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339")], "omittedPredecessorRefs": Array [], "pinnedRefs": Array [String("wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339"), String("wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a")], "scopeKey": String("fixture:graph:ownership"), "status": String("rejected-testimony")}]}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    review_time::tests::shared_review_time_cases_preserve_original_graph_and_scoped_testimony
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 67 filtered out; finished in 0.09s
+
+error: test failed, to rerun pass `-p wls-dashboard --lib`

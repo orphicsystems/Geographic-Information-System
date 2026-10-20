@@ -1,0 +1,30 @@
+✔ graph preserves exact original typed records and review intervals without active adjudication (29.432849ms)
+✔ graph record inspection returns original text or bytes and explicitly refuses oversized content (27.718766ms)
+✔ owner graph pins are immutable and cannot widen public request authority (7.084834ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:owner',v=>v.source_ref='fixture:absent') (2.932359ms)
+✔ malformed or substituted graph semantics refuse: f=>f.docs.get('fixture:owner').row.data.candidate.assertion.metadata.inputRefs=['fixture:source'] (2.482506ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:owner',v=>v.effective_to=at) (2.711864ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:owner',v=>v.relation_type='fixture:same-looking-owner') (2.480353ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:accepted',v=>v.value.subjectId='fixture:material') (2.431871ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:accepted',v=>v.physicalTruthAttested=true) (2.236314ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:rejected',v=>v.scopeKey='fixture:different') (2.437921ms)
+✔ malformed or substituted graph semantics refuse: f=>f.docs.get('fixture:entity').row.data.candidate.knownAt='2026-10-19T02:00:00Z' (0.792998ms)
+✔ malformed or substituted graph semantics refuse: f=>f.docs.get('fixture:source').bytes[0]^=1 (0.864383ms)
+✔ malformed or substituted graph semantics refuse: f=>f.docs.get('fixture:source').row.data.candidate.assertion.metadata.inputRefs=['fixture:entity'] (0.963359ms)
+✔ independent graph record permission is required: f=>delete f.docs.get('fixture:entity').row.data.candidate.assertion.metadata.accessBinding (0.893336ms)
+✔ independent graph record permission is required: f=>f.mutate('fixture:rights',q=>q.recordRefs=q.recordRefs.filter(id=>id!=='fixture:entity')) (1.068905ms)
+✔ independent graph record permission is required: f=>f.mutate('fixture:rights',q=>q.allowedPurposes=['fixture:other']) (1.673124ms)
+✔ independent graph record permission is required: f=>f.mutate('fixture:rights',q=>q.gates.access.state='denied') (1.287946ms)
+✔ independent graph record permission is required: f=>f.mutate('fixture:rights',q=>q.gates['internal-display'].expiresAt='2026-10-19T00:30:00Z') (1.061823ms)
+✔ independent graph record permission is required: f=>f.revoke() (3.117071ms)
+✔ original graph guard detects later metadata changes and independent revocation (14.853436ms)
+✔ empty graph still checks original projection bytes and current permission (1.743138ms)
+✔ graph cancellation and two-request capacity remain bounded across awaited reads (16.047334ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 784.31112

@@ -1,3 +1,5 @@
+Current continuation: [PDF, fixed capture, private narratives and actual map lifecycle](full-continuation/report.md). Earlier sections below retain their original scope.
+
 # Current validated extension
 
 The final 464-file source/input snapshot passes all nine local and clean offline stages: **284 Python tests and 246 Node tests**. Bounded Rust read plans, Ledger source scopes, retained paging, MCP delivery, reviewed procurement and private source packaging are qualified at the scopes in the [current continuation report](continuation/report.md). CPU browser tests and unchanged native software-rendering evidence remain separate from genuine products and hardware. **Release remains NO-GO; the full order is unfinished.**

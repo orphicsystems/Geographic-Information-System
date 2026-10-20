@@ -1,0 +1,21 @@
+{
+  "schema": "wls.source-capture.v1",
+  "sourceId": "importers-faq",
+  "url": "https://ised-isde.canada.ca/site/ised/en/canadian-importers-database/frequently-asked-questions",
+  "collector": "wls.fixed-managed-https.v1",
+  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+  "requestStartedAt": "2026-10-20T01:37:24.249Z",
+  "receivedAt": null,
+  "publishedAt": null,
+  "status": "failed",
+  "request": {
+    "method": "GET",
+    "bodyDigest": null,
+    "redirects": "refused",
+    "maximumBytes": 262144,
+    "timeoutSeconds": 15
+  },
+  "canonicalAdmission": false,
+  "diagnostic": "URLError",
+  "finishedAt": "2026-10-20T01:37:24.270Z"
+}

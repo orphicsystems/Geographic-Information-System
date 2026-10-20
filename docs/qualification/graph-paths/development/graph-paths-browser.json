@@ -1,0 +1,60 @@
+{
+  "schema": "wls.graph-path-browser-check.v1",
+  "status": "pass",
+  "sourceRevision": "unfrozen-development",
+  "scope": "Author-created read/rights doubles and actual Rust typed graph kernel; not native Ledger, genuine relationship, production, physical GPU or named assistive-technology acceptance.",
+  "checks": [
+    {
+      "actualRustReversePaths": "pass",
+      "partialFrontier": "pass",
+      "exactRecordAndEdgeRevisions": "pass",
+      "keyboardDisclosure": "pass",
+      "inertHostileIdentity": "pass",
+      "shown": 16,
+      "total": 21
+    },
+    {
+      "localPaginationNoKernelCall": "pass",
+      "terminalPageKeyboardFocus": "pass",
+      "emptyStageNotRelationshipAbsence": "pass",
+      "stageSelectionResetsPage": "pass"
+    },
+    {
+      "narrowForcedColors": "pass",
+      "dimensions": {
+        "client": 350,
+        "scroll": 350,
+        "page": 390,
+        "viewport": 390
+      },
+      "scope": "CPU emulation; no physical or named AT acceptance."
+    },
+    {
+      "lateAuthorizedArtifactAfterReadChange": "suppressed"
+    },
+    {
+      "accessLossClearsPaths": "pass",
+      "lateAuthorizedArtifactAfterRevocation": "suppressed",
+      "kernelCalls": 1
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "expected": true
+    }
+  ],
+  "httpErrors": [
+    {
+      "path": "/api/state",
+      "status": 403,
+      "expected": true
+    }
+  ],
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "screenshot": "docs/qualification/graph-paths/development/graph-paths-forced-colors.png",
+  "kernelCalls": 1
+}

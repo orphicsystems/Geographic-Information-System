@@ -1,0 +1,18 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const root='/workspace/World-Logistics-System';
+const {digest}=await import(root+'/contracts/codec.ts');
+const {nativeAsyncStream}=await import(root+'/services/pipeline/native-async-attempt-stream.mjs');
+const {decodeNativeAccepted,decodeNativeProviderDispatch}=await import(root+'/services/pipeline/native-async-attempt-readback.mjs');
+const {nativeAttemptRetentionPlan,nativeAttemptOutcomeRetentionPlan,decodeNativeAsyncAttemptReadback}=await import(root+'/services/pipeline/native-attempt-readback.mjs');
+const path=root+'/docs/qualification/native-outcomes/bounds.json',receipt=JSON.parse(await readFile(path));
+for(const row of receipt.profiles){
+ const bytes=await readFile(root+'/'+row.framedPath);assert.equal(bytes.length,row.framedBytes);assert.equal('sha256:'+createHash('sha256').update(bytes).digest('hex'),row.framedSha256);
+ let accepted,dispatch=false;
+ const stream=nativeAsyncStream(frame=>{if(frame.schema==='wls.native-attempt-accepted.v1')accepted=decodeNativeAccepted(frame,{attempt:row.attempt,nativeScope:row.ownerScope});else{decodeNativeProviderDispatch(frame,accepted);dispatch=true;}});
+ for(let offset=0;offset<bytes.length;offset+=8191)stream.push(bytes.subarray(offset,offset+8191));
+ const result=decodeNativeAsyncAttemptReadback(stream.finish(),{attempt:row.attempt,nativeScope:row.ownerScope,prior:accepted.policy});
+ const cancelled=row.phase.startsWith('cancelled-');assert.equal(dispatch,!cancelled);assert.equal(result.value.inspection.retentionEligible,!cancelled);assert.equal(result.wire.length,row.wireBytes);assert.equal(digest(result.value.inspection),digest(row.nativeInspection));const pinned={nativeScope:row.ownerScope,configuration:{artifactRefs:[row.ownerScope.inputRef,row.ownerScope.sourceRef]}};const owner={authority:'fixture:outcome-bounds',conditions:['Authored maximum source/retention construction only; no actual canonical admission.']};const intent={at:new Date().toISOString(),authority:owner.authority,conditions:owner.conditions};const plan=(cancelled?nativeAttemptOutcomeRetentionPlan:nativeAttemptRetentionPlan)(result,pinned,intent,owner);assert.equal(plan.records.length,7);assert(plan.records.every(r=>r.bytes.length<=1048576));row.retentionPlan={records:plan.records.length,totalOriginalBytes:plan.records.slice(0,6).reduce((n,r)=>n+r.bytes.length,0),receiptBytes:plan.records.at(-1).bytes.length,receiptId:plan.receiptId};row.nodeFramedReadback='pass';
+}
+await writeFile(path,JSON.stringify(receipt,null,2)+'\n');console.log('PASS: twelve maximum completed/cancelled original/replay native frames decoded and cross-bound in Node');

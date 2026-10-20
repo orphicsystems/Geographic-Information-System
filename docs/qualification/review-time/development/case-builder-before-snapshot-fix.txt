@@ -1,0 +1,105 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const root='/workspace/World-Logistics-System';
+const corpus=JSON.parse(await readFile(root+'/contracts/golden-vectors/domain-graph-display-corpus.json','utf8'));
+const base=corpus.graph,[first,second]=base.reviewHistory.map(r=>r.id),[owner,capability]=base.relations.map(r=>r.id),key=base.reviewHistory[0].scopeKey;
+const order=(a,b)=>Buffer.compare(Buffer.from(a),Buffer.from(b));
+const descriptor=['id','kind','digest','availableAt','admittedAt','inputRefs','sourceId'];
+const clone=()=>structuredClone(base),cases=[];
+function repair(g){
+ const records=new Map(g.records.map(r=>[r.id,r]));
+ for(const e of g.relations)e.reviewRefs=g.reviewHistory.filter(r=>r.relationRefs.includes(e.id)).map(r=>r.id);
+ for(const r of g.reviewHistory){
+  r.inputRefs=[...r.evidenceRefs,...r.supersedesRefs];records.set(r.id,Object.fromEntries(descriptor.map(k=>[k,r[k]])));
+  g.dependencies=g.dependencies.filter(e=>e.from!==r.id);
+  g.dependencies.push(...r.inputRefs.map(to=>({from:r.id,to,role:'document-input'})));
+ }
+ for(const r of [...g.nodes,...g.relations])records.set(r.id,Object.fromEntries(descriptor.map(k=>[k,r[k]])));
+ const seen=new Set();function visit(id){if(seen.has(id))return;seen.add(id);for(const e of g.dependencies)if(e.from===id)visit(e.to);}
+ for(const r of [...g.nodes,...g.relations,...g.reviewHistory])visit(r.id);
+ g.records=[...records.values()].filter(r=>seen.has(r.id));g.dependencies=g.dependencies.filter(e=>seen.has(e.from)&&seen.has(e.to));
+ return g;
+}
+// Expected eligibility/head sets and verdicts are authored explicitly below;
+// this builder only fills original identities and encodes graph patches.
+function expected(g,entries){
+ const byId=new Map(g.reviewHistory.map(r=>[r.id,r]));
+ const scopes=entries.map(([scopeKey,eligibleRefs,headRefs,status,omittedPredecessorRefs=[]])=>({scopeKey,
+  pinnedRefs:g.reviewHistory.filter(r=>r.scopeKey===scopeKey).map(r=>r.id).sort(order),
+  eligibleRefs:[...eligibleRefs].sort(order),headRefs:[...headRefs].sort(order),status,omittedPredecessorRefs:[...omittedPredecessorRefs].sort(order)})).sort((a,b)=>order(a.scopeKey,b.scopeKey));
+ const relations=g.relations.map(e=>({relationRef:e.id,scopes:[...new Set(e.reviewRefs.map(id=>byId.get(id).scopeKey))].sort(order).map(scopeKey=>{
+  const entry=entries.find(r=>r[0]===scopeKey);return {scopeKey,status:entry[5]?.[e.id]??entry[3]};
+ })}));return {scopes,relations};
+}
+function add(id,time,g,entries,accept=true,scope=corpus.scope){
+ const patches=[];for(const k of Object.keys(base))if(JSON.stringify(g[k])!==JSON.stringify(base[k]))patches.push({target:'graph',path:[k],value:g[k]});
+ for(const k of Object.keys(scope))if(scope[k]!==corpus.scope[k])patches.push({target:'scope',path:[k],value:scope[k]});
+ cases.push({id,effectiveAt:time,patches,accept,...(accept?{expected:expected(g,entries)}:{})});
+}
+const accepted=[[key,[first],[first],'accepted-testimony']],rejected=[[key,[second],[second],'rejected-testimony']],none=[[key,[],[],'no-effective-pinned-review']];
+add('before-first-review','2026-10-18T23:59:59.999Z',clone(),none);
+add('inclusive-first-start','2026-10-19T00:00:00Z',clone(),accepted);
+add('later-available-successor-is-not-yet-effective','2026-10-19T01:00:00Z',clone(),accepted);
+add('exclusive-first-end-minus-one-ms','2026-10-19T11:59:59.999Z',clone(),accepted);
+add('exclusive-first-end','2026-10-19T12:00:00Z',clone(),rejected);
+add('equivalent-offset-keeps-original-label','2026-10-19T08:00:00-04:00',clone(),rejected);
+add('future-authored-testimony-is-not-physical-prediction','2030-01-01T00:00:00Z',clone(),rejected);
+{
+ const g=clone();g.reviewHistory[0].effectiveTo=null;repair(g);
+ add('explicit-eligible-successor-removes-open-predecessor','2026-10-19T12:00:00Z',g,[[key,[first,second],[second],'rejected-testimony']]);
+ g.reviewHistory[1].effectiveFrom='2026-10-20T12:00:00Z';
+ add('ineligible-successor-does-not-remove-predecessor','2026-10-19T12:00:00Z',g,accepted);
+}
+{
+ const g=clone();g.reviewHistory=g.reviewHistory.slice(1);repair(g);
+ add('unpinned-predecessor-remains-disclosed','2026-10-19T12:00:00Z',g,[[key,[second],[second],'rejected-testimony',[first]]]);
+}
+{
+ const g=clone();g.reviewHistory=g.reviewHistory.slice(0,1);repair(g);
+ add('missing-later-pinned-review-does-not-extend-earlier-end','2026-10-19T12:00:00Z',g,none);
+ add('single-pinned-review-is-still-incomplete-history','2026-10-19T11:00:00Z',g,accepted);
+}
+{
+ const g=clone();g.reviewHistory[0].effectiveTo=null;g.reviewHistory[1].supersedesRefs=[];repair(g);
+ add('conflicting-effective-heads','2026-10-19T12:00:00Z',g,[[key,[first,second],[first,second],'conflicting-pinned-reviews']]);
+ g.reviewHistory[1].status='accepted';
+ add('matching-verdicts-do-not-merge-independent-heads','2026-10-19T12:00:00Z',g,[[key,[first,second],[first,second],'conflicting-pinned-reviews']]);
+ g.reviewHistory[1].scopeKey='fixture:graph:other';g.reviewHistory[1].status='rejected';
+ add('independent-review-scopes-remain-separate','2026-10-19T12:00:00Z',g,[...accepted,['fixture:graph:other',[second],[second],'rejected-testimony']]);
+}
+{
+ const g=clone();g.reviewHistory[0].effectiveTo=null;
+ g.reviewHistory[1].evidenceRefs=[capability];g.reviewHistory[1].relationRefs=[capability];repair(g);
+ add('successor-on-other-relation-removes-old-testimony','2026-10-19T12:00:00Z',g,[[key,[first,second],[second],'rejected-testimony',[],{[owner]:'active-scope-head-for-another-relation'}]]);
+ add('future-other-relation-does-not-replace-current-scope-head','2026-10-19T11:00:00Z',g,[[key,[first],[first],'accepted-testimony',[],{[capability]:'active-scope-head-for-another-relation'}]]);
+}
+{
+ const g=clone();g.reviewHistory[0].effectiveTo='2026-10-19T12:00:00.125Z';g.reviewHistory[1].effectiveFrom='2026-10-19T12:00:00.125Z';
+ add('exact-millisecond-before-boundary','2026-10-19T12:00:00.124Z',g,accepted);
+ add('exact-millisecond-at-boundary','2026-10-19T08:00:00.125-04:00',g,rejected);
+}
+{
+ const g=clone();g.reviewHistory=[];repair(g);add('no-pinned-review-is-not-a-negative','2026-10-19T12:00:00Z',g,[]);
+}
+for(const [id,time]of [['missing-time',null],['numeric-time',1792411200000],['empty-time',''],['blank-time',' '],['calendar-invalid','2026-02-29T12:00:00Z'],['leap-second','2026-10-19T12:00:60Z'],['sub-millisecond','2026-10-19T12:00:00.0001Z'],['naive-time','2026-10-19T12:00:00'],['surrounding-whitespace',' 2026-10-19T12:00:00Z']])add(id,time,clone(),[],false);
+{
+ const g=clone();g.reviewHistory[1].scopeKey='fixture:other';add('predecessor-scope-mismatch','2026-10-19T12:00:00Z',g,[],false);
+}
+{
+ const g=clone();g.reviewHistory[0].physicalTruthAttested=true;add('physical-truth-promotion-refused','2026-10-19T12:00:00Z',g,[],false);
+}
+{
+ const g=clone();g.effectiveAt='2026-10-19T12:00:00Z';add('original-graph-clock-cannot-be-repurposed','2026-10-19T12:00:00Z',g,[],false);
+}
+{
+ const g=clone();add('other-availability-scope-refused','2026-10-19T12:00:00Z',g,[],false,{...corpus.scope,cutoff:'2026-10-20T00:00:00Z'});
+}
+{
+ const g=clone();g.reviewHistory=[];const entries=[];
+ for(let i=0;i<32;i++){
+  const r=structuredClone(base.reviewHistory[0]);r.id='fixture:review:'+String(i).padStart(2,'0');r.scopeKey='fixture:scope:'+String(i).padStart(2,'0');
+  r.effectiveTo=null;g.reviewHistory.push(r);entries.push([r.scopeKey,[r.id],[r.id],'accepted-testimony']);
+ }repair(g);add('maximum-pinned-review-roots','2026-10-19T12:00:00Z',g,entries);
+ const r=structuredClone(g.reviewHistory[0]);r.id='fixture:review:32';r.scopeKey='fixture:scope:32';g.reviewHistory.push(r);repair(g);
+ add('excessive-pinned-review-roots-refused','2026-10-19T12:00:00Z',g,[],false);
+}
+await writeFile(root+'/contracts/golden-vectors/review-time-cases.json',JSON.stringify(cases,null,2)+'\n');console.log(cases.length+' authored shared cases');

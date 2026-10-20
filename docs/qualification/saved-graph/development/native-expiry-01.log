@@ -1,0 +1,9 @@
+   Compiling wls-dashboard v0.1.0 (/workspace/World-Logistics-System/apps/bevy-dashboard)
+error[E0063]: missing field `release_ref` in initializer of `view::SavedView`
+   --> apps/bevy-dashboard/src/view.rs:418:19
+    |
+418 | ...   let saved=super::SavedView{schema:"wls.view.v1".into(),product:scope.product.clone(),cutoff:scope.cutoff.clone(),projection_id:scop...
+    |                 ^^^^^^^^^^^^^^^^ missing `release_ref`
+
+For more information about this error, try `rustc --explain E0063`.
+error: could not compile `wls-dashboard` (lib test) due to 1 previous error

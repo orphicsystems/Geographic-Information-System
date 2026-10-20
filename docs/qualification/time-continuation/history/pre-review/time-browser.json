@@ -1,0 +1,31 @@
+{
+  "schema": "wls.availability-navigation-browser-check.v1",
+  "status": "pass",
+  "scope": "Synthetic fixture clock variants, CPU Chromium and actual slider 1.8.7; no genuine source, physical GPU or named assistive-technology acceptance.",
+  "checks": [
+    {
+      "sameHourRecords": "pass",
+      "exactAvailabilitySelection": "pass",
+      "hourlyAnchor": "pass",
+      "rapidCoalescing": "pass",
+      "savedPrecisionAndRestore": "pass",
+      "playbackBound": "pass"
+    },
+    {
+      "previousCommittedLabel": "pass",
+      "supersededGetCancelled": "pass",
+      "lateReaderCannotCommit": "pass",
+      "explicitZeroPrecision": "pass"
+    },
+    {
+      "revocationClearsTimes": "pass",
+      "revocationRemovesSlider": "pass"
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "sourceRevision": "sha256:42b1c1aa3cb58cd4d2c3abbd35628095e2c5c1ddbb0a8470cc554c27d5f96e36",
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "screenshot": "docs/qualification/time-continuation/availability-navigation.png"
+}

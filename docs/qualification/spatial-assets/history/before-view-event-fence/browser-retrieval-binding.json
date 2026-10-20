@@ -1,0 +1,26 @@
+{
+  "schema": "wls.browser-retrieval-snapshot-binding.v1",
+  "sourceRevision": "sha256:710f03ce780d83203babb211596b44214a5dc5d6a0798f978e4786f88c1e878e",
+  "sourceFiles": 604,
+  "startedAt": "2026-10-20T04:10:18.251533+00:00",
+  "recordedAt": "2026-10-20T04:10:22.834247+00:00",
+  "status": "fail",
+  "command": [
+    "node",
+    "tools/browser_retrieval_walkthrough.mjs"
+  ],
+  "exitCode": 1,
+  "scriptSha256": "1d76f551859c610d4e79a38d7334a64020b1d0bc8c7aaf0c75d597873089f42c",
+  "browserExecutable": "/usr/bin/chromium",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "browserVersion": "Chromium 154.0.8037.57 built on Debian GNU/Linux 13 (trixie)",
+  "receipt": {
+    "path": "docs/qualification/spatial-assets/browser-retrieval.json",
+    "sha256": "2d59c0e0d474ab675feb1ed3e6b65b3ac335fe462980b25a770f2eb3b5176da1"
+  },
+  "screenshot": {
+    "path": "docs/qualification/spatial-assets/browser-read-recipes.png",
+    "sha256": "3e0a3e251d91ad84c77080b78f0fa67f56904d240e2806089fb0ea8a326e318a"
+  },
+  "scope": "Unmodified frozen harness executed on this snapshot; original receipt/screenshot copied from its fixed output directory, then earlier historical files restored. Legacy receipt screenshot path names its original output location. CPU authored UI doubles plus actual Rust ranking; not native Ledger, production, physical GPU or named AT acceptance."
+}

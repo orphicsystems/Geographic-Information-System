@@ -1,0 +1,16 @@
+   Compiling wls-dashboard v0.1.0 (/workspace/World-Logistics-System/apps/bevy-dashboard)
+    Finished `test` profile [unoptimized] target(s) in 3.10s
+     Running unittests src/lib.rs (target/debug/deps/wls_dashboard-19a88cdfc26cd739)
+
+running 8 tests
+test review_time::tests::actual_review_widget_links_exact_head_and_relationship ... ok
+test retained_graph::tests::review_intent_survives_reads_but_not_new_views_and_cannot_save_without_original_selection ... ok
+test retained_graph::tests::actual_review_input_apply_clear_and_pending_save_controls ... ok
+test scientific::tests::preview_rejects_schema_coercion_duplicates_and_wgs84 ... ok
+test scientific::tests::retained_store_and_preview_resolve_without_workers ... ok
+test saved_views::tests::review_time_profile_is_closed_and_both_panes_restore_atomically ... ok
+test saved_graph::tests::shared_saved_review_time_cases_and_duplicate_fields ... ok
+test review_time::tests::shared_review_time_cases_preserve_original_graph_and_scoped_testimony ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 65 filtered out; finished in 0.33s
+

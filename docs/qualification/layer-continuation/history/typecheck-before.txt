@@ -1,0 +1,1 @@
+Initial typecheck observed TS18047 at app.ts:83-85: pendingLayers is possibly null. Replaced optional-chain comparison with an explicit null guard before mutation. No runtime validation was removed.

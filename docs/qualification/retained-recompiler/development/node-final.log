@@ -1,0 +1,12 @@
+✔ retained affine declarations preserve native receipts, refusal distinctions and original-byte restart (16468.579936ms)
+✔ affine capacity refuses excess work and abort releases both owner slots (1.240357ms)
+✔ retained Bench preserves declared metrics, native indeterminate replay, cancellation and read-only recovery (11509.781233ms)
+✔ Bench capacity is bounded before owner callbacks and is released on cancellation (1.157786ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29248.295724

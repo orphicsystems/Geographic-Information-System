@@ -1,0 +1,23 @@
+{
+  "schema": "wls.private-narrative-browser-check.v1",
+  "status": "fail",
+  "scope": "Authored synthetic browser interaction on CPU SwiftShader; not genuine dossier, native GUI, physical GPU or assistive-technology acceptance.",
+  "checks": [
+    {
+      "product": "corridor",
+      "keyboardSave": "pass",
+      "sourceSelection": "pass"
+    },
+    {
+      "product": "procurement",
+      "keyboardSave": "pass",
+      "sourceSelection": "pass"
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "sourceRevision": "sha256:6cc941f0adf26d9870767ec7b58e109aba5b376a18da68c27427f6fb47db7ceb",
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "failure": "ANNOTATION_REVISION_SUBSTITUTION"
+}

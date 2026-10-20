@@ -1,0 +1,46 @@
+{
+  "schema": "wls.receipt-results-browser-check.v1",
+  "status": "pass",
+  "scope": "Authored 100-row product pages, clock anomalies, CPU Chromium and production browser/BFF. No genuine sources, freshness, independent source coverage, physical hardware or named AT qualification.",
+  "sourceRevision": "sha256:950449172537fe10c59cca994d7d06e1495efeed3f5f7cfe49be3bceff251db4",
+  "checks": [
+    {
+      "corridorKeyboardWindowAndExactSupport": "pass",
+      "filterPreservesSelection": "pass",
+      "pageScopedReceiptGroups": "pass",
+      "unknownLastDescending": "pass"
+    },
+    {
+      "materialsKeyboardWindowAndExactSupport": "pass",
+      "filterPreservesSelection": "pass",
+      "pageScopedReceiptGroups": "pass",
+      "unknownLastDescending": "pass"
+    },
+    {
+      "procurementKeyboardWindowAndExactSupport": "pass",
+      "filterPreservesSelection": "pass",
+      "pageScopedReceiptGroups": "pass",
+      "unknownLastDescending": "pass"
+    },
+    {
+      "forcedColorsMobileContained": "pass",
+      "keyboardHorizontalColumns": "pass",
+      "lateOldCutoffIgnored": "pass",
+      "sourceAccessLossClearsRowsAndAgeCounts": "pass"
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "screenshots": [
+    {
+      "path": "docs/qualification/receipt-results/browser/receipt-results.png",
+      "sha256": "cec8d700a7a8ee33716497a9de836b681416adbe9bf16bc047a8c4bf28bd6e17"
+    },
+    {
+      "path": "docs/qualification/receipt-results/browser/receipt-results-forced-colors-390.png",
+      "sha256": "9381eeca1a7106d83989a6069e383e5da48dc53fabbee3f944729c8d326d3d26"
+    }
+  ]
+}

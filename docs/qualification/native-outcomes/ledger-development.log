@@ -1,0 +1,31 @@
+✔ bounded queue, targeted pending cancellation, original observations and same-attempt handle retry (311.081938ms)
+✔ loss after a native claim is recovery-required, pending work stays unaccepted and no init retry occurs (68.448278ms)
+✔ loss before acknowledgment leaves acceptance unknown, never falsely unaccepted (46.723258ms)
+✔ current source revocation aborts owned work and withholds cached metadata/results (44.876149ms)
+✔ aborting a wait stops only consumption; explicit cancellation targets the owned job (54.043135ms)
+✔ job selectors are snapshotted before awaits and accessors/unknown fields never trigger source reads (51.0573ms)
+✔ actual native async controller returns without awaiting execution and resumes original result after close (2128.209257ms)
+✔ initialization requires a native claim observation and read-only reopen cannot initialize (29.817416ms)
+✔ global asynchronous capacity is two and close waits for actual owned process settlement (114.938088ms)
+✔ queued descriptors expire without claiming native work (35.545509ms)
+✔ finished cache expiry removes only disposable handles and never initiates native work (61.24998ms)
+✔ owner initialization and retry retain separate native actions and immutable candidates (219.501748ms)
+✔ post-native rights refusal withholds readback and blocks another dispatch (27.710256ms)
+✔ busy refuses overlap and close requests owned cancellation without replacement work (21.034178ms)
+✔ invalid native output retires owner and never retries automatically (15.424589ms)
+✔ missing trusted callback permit refuses before a native process (2.082996ms)
+✔ 4097 source bytes refuse before a native process (5.778747ms)
+✔ original cancelled native outcome retains exact bytes and missing diagnostics through partial admission and restart (6798.13217ms)
+✔ cancelled replay retains non-success lineage without a result or reexecution (13554.398609ms)
+✔ completed canonical retention keeps all seven pre-outcome migration identities and bytes (53.457463ms)
+✔ non-success retention preserves original artifacts, null result and explicit missing diagnostics (18.388903ms)
+✔ unknown claims, missing native identities and contradictory result claims cannot mint an outcome (10.219506ms)
+✔ canonical replay intent precedes original native replay and immutable transport retries cannot execute twice (18041.92555ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21529.205659

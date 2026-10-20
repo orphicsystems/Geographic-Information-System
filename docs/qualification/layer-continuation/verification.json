@@ -1,0 +1,89 @@
+{
+  "schema": "wls.layer-presentation-checkpoint.v1",
+  "sourceRevision": "sha256:0a50ec670b7d3d296f4bcbdb1d32ad64691f32764114680687b709fe43dc29c0",
+  "sourceFiles": 557,
+  "recordedAt": "2026-10-20T01:57:27.817815+00:00",
+  "localStages": 9,
+  "pythonTests": 473,
+  "nodeTests": 319,
+  "rustTests": 70,
+  "upstreamSourcePins": 154,
+  "postReconstructionRuntimeTests": 17,
+  "sourceOnlyOfflineReproduction": "pass; same host and preprovisioned hashed wheel/npm/Cargo caches",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:0a50ec670b7d3d296f4bcbdb1d32ad64691f32764114680687b709fe43dc29c0",
+    "files": 561,
+    "archive_digest": "sha256:eb56c5e4554396a3ee72272a385f88e252d0c77877ec0af5bb4865a34a62047d",
+    "release_accepted": false
+  },
+  "browser": "Chromium154 CPU SwiftShader: actual layer control/host saved state, exact comparison, comparison revocation, Escape/focus, three-map lifecycle and ordered narrative history; no external requests",
+  "artifacts": [
+    {
+      "path": "docs/qualification/current/checks.json",
+      "sha256": "1377e3acec245d85f783bf8bf8b458bc54d797e4b41f454da0ae85f63be4c246"
+    },
+    {
+      "path": "docs/qualification/current/clean-checkout.json",
+      "sha256": "f5057bf0c9583a689a49493dbdb984c6211a982a9097597f7491911481aaddac"
+    },
+    {
+      "path": "docs/qualification/current/private-package.json",
+      "sha256": "79d70c7f87d317eef3c4aaa9d0d115d4f9b084b63b936b8bfeeb54d2630e98b9"
+    },
+    {
+      "path": "docs/qualification/current/release-gate.json",
+      "sha256": "b97c0183f12cfd31f1dbba8dab1e0dda669931e35f0f46137bf119c2ecba5e14"
+    },
+    {
+      "path": "docs/qualification/layer-continuation/layer-browser.json",
+      "sha256": "7b3a0e8b1a9c175071cd2b1eb27d82be8ca4a37d249afe82cd1644819c3836a6"
+    },
+    {
+      "path": "docs/qualification/layer-continuation/map-lifecycle-browser.json",
+      "sha256": "e3c086d1edab201d7531e35865938859664077f3f08faf9bccfdca6c3229cf99"
+    },
+    {
+      "path": "docs/qualification/layer-continuation/narrative-browser.json",
+      "sha256": "cd097f85a5d97bc2c18a6eccf4fe4be71f94eeb9a2b7b41e7cc3dbe45284c6bc"
+    },
+    {
+      "path": "docs/qualification/layer-continuation/post-reconstruction-runtime.log",
+      "sha256": "bc75c65961051c77d2c273df259432f4bc1105b07d21d5a5c2cc0a2bb89fbda9"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/qualification/layer-continuation/layer-panel.png",
+      "sha256": "1e6179e89d745aa377e4f4f053c244e83ca0492257bdf4817cee77eecfa90780",
+      "visuallyInspected": true
+    },
+    {
+      "path": "docs/qualification/layer-continuation/layer-source-panel.png",
+      "sha256": "c39b19cbf6e4629d280ae6e28bb80a85394844f567dd2432a154285c118dcd35",
+      "visuallyInspected": false
+    },
+    {
+      "path": "docs/qualification/layer-continuation/narrative-browser.png",
+      "sha256": "2537eacf6805388cb57fc71ba119f7c6ba60128a173eb49564d8b16361e977bf",
+      "visuallyInspected": false
+    },
+    {
+      "path": "docs/qualification/layer-continuation/narrative-panel.png",
+      "sha256": "431367273b895e5e0ae249c2e73dcecda1f14540ce3160ed4b0873a0be96c4e8",
+      "visuallyInspected": false
+    },
+    {
+      "path": "docs/qualification/layer-continuation/pinned-annotation.png",
+      "sha256": "fb0254d2994266315ac669e658dcfa772ae5ee3a3c9bc05b25cb5aed816b2718",
+      "visuallyInspected": false
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "scope": "Fixed two-layer private CPU engineering. Broader asset families, genuine products/rights, trained models, independent benchmarks, production/hosted CI and physical hardware/AT remain unaccepted."
+}

@@ -1,0 +1,22 @@
+✔ actual native completion and partial canonical retention retry preserve original artifacts without execution (6104.163598ms)
+✔ owner initialization and retry retain separate native actions and immutable candidates (143.606538ms)
+✔ post-native rights refusal withholds readback and blocks another dispatch (16.606815ms)
+✔ busy refuses overlap and close requests owned cancellation without replacement work (9.863169ms)
+✔ invalid native output retires owner and never retries automatically (9.426881ms)
+✔ missing trusted callback permit refuses before a native process (1.245994ms)
+✔ 4097 source bytes refuse before a native process (3.126222ms)
+✔ transport keeps original artifact spelling and separate reuse status (6.19537ms)
+✔ transport refuses noncanonical base64 and byte-hash substitution (2.495484ms)
+✔ original response file cannot be replaced by retry-modified response (1.802083ms)
+✔ claimed unknown cannot take a terminal file as checkpoint authority (3.1044ms)
+✔ frozen runtime differs when fixed resource policy changes (0.843121ms)
+✔ retention preserves exact native bytes and explicit immutable intent (7.919547ms)
+✔ native microseconds never round behind an earlier millisecond intent (6.122903ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7995.964055

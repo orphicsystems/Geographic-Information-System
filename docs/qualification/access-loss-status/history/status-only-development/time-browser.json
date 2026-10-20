@@ -1,0 +1,43 @@
+{
+  "schema": "wls.availability-navigation-browser-check.v1",
+  "status": "pass",
+  "scope": "Synthetic fixture clock variants, CPU Chromium and actual slider 1.8.7; no genuine source, physical GPU or named assistive-technology acceptance.",
+  "checks": [
+    {
+      "queuedCancellation": "pass",
+      "newerIntentDuringReanchor": "pass",
+      "lostCommittedResponseRecovery": "pass"
+    },
+    {
+      "sameHourRecords": "pass",
+      "exactAvailabilitySelection": "pass",
+      "hourlyAnchor": "pass",
+      "rapidCoalescing": "pass",
+      "savedPrecisionAndRestore": "pass",
+      "playbackBound": "pass"
+    },
+    {
+      "previousCommittedLabel": "pass",
+      "supersededGetCancelled": "pass",
+      "lateReaderCannotCommit": "pass",
+      "explicitZeroPrecision": "pass"
+    },
+    {
+      "revocationClearsTimes": "pass",
+      "revocationRemovesSlider": "pass",
+      "lateRestoreAfterRevocation": "pass",
+      "statusAndCoverageCleared": "pass",
+      "lateStatusSuppressed": "pass"
+    },
+    {
+      "freshAuthorizedProjectionRestoresStatus": "pass"
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "sourceRevision": "unfrozen-development",
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "screenshot": "docs/qualification/access-loss-status/development/availability-navigation.png",
+  "accessLossScreenshot": "docs/qualification/access-loss-status/development/access-loss-status.png"
+}

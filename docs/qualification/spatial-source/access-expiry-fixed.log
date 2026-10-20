@@ -1,0 +1,31 @@
+✔ an earlier qualification cannot expire while a later qualification is being read (16.088935ms)
+ℹ {"lists":3,"reads":["fixture:q-a","fixture:q-b"],"now":1792497600500,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ required access permission is included in the final delivery expiry bound (1.937572ms)
+ℹ {"lists":3,"reads":["fixture:q-a","fixture:q-b"],"now":1792497600500,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ a grant expiring during the final awaited policy epoch scan refuses delivery (1.102894ms)
+ℹ {"lists":3,"reads":["fixture:q-a"],"now":1792497600500,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ an already retained scheduled revocation becoming active during final scan refuses delivery (1.067561ms)
+ℹ {"lists":3,"reads":["fixture:scheduled-revocation","fixture:q-a"],"now":1792497600500,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ already effective revocations remain blocked (0.860977ms)
+ℹ {"lists":2,"reads":["fixture:active-revocation"],"now":1792497600000,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ grant expiry is exclusive at the exact current instant (0.997578ms)
+ℹ {"lists":2,"reads":["fixture:q-a"],"now":1792497600000,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ healthy fence returns the earliest relevant permission expiry as epoch milliseconds (2.158528ms)
+ℹ {"lists":3,"reads":["fixture:q-a","fixture:q-b"],"now":1792497600000,"epochUnchanged":true,"returned":{"validUntil":1792497600500}}
+✔ healthy fence horizon stops at a relevant retained scheduled revocation (1.171344ms)
+ℹ {"lists":3,"reads":["fixture:scheduled-revocation","fixture:q-a"],"now":1792497600000,"epochUnchanged":true,"returned":{"validUntil":1792497600500}}
+✔ unrelated grant expiries and scheduled revocations do not shorten the serving horizon (1.615909ms)
+ℹ {"lists":3,"reads":["fixture:unrelated-revocation","fixture:q-a"],"now":1792497600000,"epochUnchanged":true,"returned":{"validUntil":1792497660000}}
+✔ empty dependency sets return the explicit finite no-expiry sentinel (0.925412ms)
+ℹ {"lists":3,"reads":["fixture:active-unrelated-revocation"],"now":1792497600000,"epochUnchanged":true,"returned":{"validUntil":9007199254740991}}
+✔ purpose grants are explicit, typed and exact; legacy profiles assert no scoped grant (1.096053ms)
+✔ mid-scan cancellation stops procurement review and current rights reads at the awaited boundary (10.334413ms)
+✔ expired deadline performs no read and no alternate write interface is provided (0.295064ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 701.487431

@@ -1,0 +1,951 @@
+{
+  "scope": "Authored structural source fixtures; no genuine publisher or production qualification.",
+  "materials": {
+    "scope": {
+      "product": "materials",
+      "projectionRef": "fixture:chart:materials:projection",
+      "cutoff": "2026-10-20T18:03:28.837Z",
+      "inputCutoff": "2026-10-19T00:20:00Z"
+    },
+    "value": {
+      "schema": "wls.analysis-context.v1",
+      "product": "materials",
+      "projectionRef": "fixture:chart:materials:projection",
+      "cutoff": "2026-10-20T18:03:28.837Z",
+      "inputCutoff": "2026-10-19T00:20:00Z",
+      "executionRef": "wls:ncp:execution-d8cf489ab2954f9baec4751ba1a04411",
+      "resultRef": "result-425d722f8c8846d2aca6af886f9eec66",
+      "payload": {
+        "schema": "wls.material-exposure.v1",
+        "material": "polypropylene-base-polymer",
+        "classification": "H6:390210",
+        "period": "2025",
+        "unit": "USD",
+        "observedTotal": "90",
+        "coverage": "partial",
+        "denominator": "sum of unsuppressed selected regional values",
+        "regions": [
+          {
+            "region": "comtrade:partner:1",
+            "value": "60",
+            "share": "2/3"
+          },
+          {
+            "region": "comtrade:partner:2",
+            "value": "30",
+            "share": "1/3"
+          }
+        ],
+        "hhi": "5/9",
+        "unresolved": [
+          "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:2"
+        ],
+        "inputRefs": [
+          "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:0",
+          "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:1",
+          "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:2"
+        ],
+        "limitations": [
+          "Aggregate regional trade is not shipment visibility or supplier qualification.",
+          "Suppressed or unresolved coverage is excluded from the observed denominator."
+        ]
+      },
+      "coverage": {
+        "state": "partial",
+        "reason": "Only explicitly retained source captures are present; absent sources are gaps."
+      },
+      "physicalAcceptance": "not-established"
+    },
+    "projection": {
+      "schemaId": "wls.ProjectionEnvelope.v2",
+      "schemaVersion": "2.0.0",
+      "id": "recorded-projection:62c8dc1b15cc17dc443f4bb7e6f666adc4880bcadddc4b75c1b5038097f8e8f0",
+      "dataMode": "recorded",
+      "canonicalAdmission": true,
+      "admissionRef": "fixture:chart:materials:projection",
+      "releaseRef": "wls:release:e9c9f13d214d6656aabe7fed4dfec8c9fe6ed0a07b0845171f7e540d0e1d38a7",
+      "cutoff": "2026-10-20T18:03:28.837Z",
+      "inputCutoff": "2026-10-19T00:20:00Z",
+      "queryMode": "system-available-as-of",
+      "availableAt": "2026-10-20T18:03:26.460Z",
+      "executionRef": "wls:ncp:execution-d8cf489ab2954f9baec4751ba1a04411",
+      "inputRefs": [
+        "fixture:chart:materials:0:rows"
+      ],
+      "coverage": {
+        "state": "partial",
+        "reason": "Only explicitly retained source captures are present; absent sources are gaps."
+      },
+      "limitations": [
+        "Canonical admission of documented capture/normalization/execution records is not independent authentication or physical-truth acceptance."
+      ],
+      "rows": [
+        {
+          "id": "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:0",
+          "sourceId": "comtrade-preview",
+          "sourceUrl": "https://example.invalid/authored-chart-fixture",
+          "publisherPublishedAt": null,
+          "eventAt": null,
+          "receivedAt": "2026-10-19T00:00:00Z",
+          "availableAt": "2026-10-19T00:00:00Z",
+          "admittedAt": "2026-10-19T00:00:00Z",
+          "canonicalAdmission": true,
+          "dependencies": [
+            {
+              "id": "fixture:chart:materials:0:raw",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z"
+            },
+            {
+              "id": "fixture:chart:materials:rights",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z"
+            }
+          ],
+          "evidenceStatus": "source-reported-candidate",
+          "product": "materials",
+          "kind": "trade-aggregate",
+          "material": "polypropylene-base-polymer",
+          "classification": "H6:390210",
+          "period": "2025",
+          "frequency": "A",
+          "unit": "USD",
+          "value": "60",
+          "region": "comtrade:partner:1",
+          "partnerCode": "1",
+          "reporterCode": "124",
+          "suppressed": false,
+          "aggregate": false,
+          "reported": true,
+          "netWeight": {
+            "value": null,
+            "unit": "kg",
+            "estimated": null
+          },
+          "support": [
+            {
+              "artifactDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+              "byteStart": 0,
+              "byteEnd": 606,
+              "spanDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+              "exactText": "{\"data\":[{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":1,\"primaryValue\":60,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":2,\"primaryValue\":30,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":3,\"primaryValue\":null,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true}]}",
+              "jsonPointer": "/data/0"
+            }
+          ],
+          "latitude": null,
+          "longitude": null,
+          "summary": "Canada imports, H6 390210, 2025: 60 USD",
+          "limitations": [
+            "World total is not a regional breakdown or concentration denominator.",
+            "HS base polymer is not reinforced-compound grade or supplier capability.",
+            "Preview coverage and publisher publication time remain unqualified."
+          ],
+          "admissionRef": "fixture:chart:materials:0:rows",
+          "qualificationRef": "fixture:chart:materials:rights",
+          "assertion": {
+            "value": "Canada imports, H6 390210, 2025: 60 USD",
+            "availableAt": "2026-10-19T00:00:00Z",
+            "clocks": {
+              "usable": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "publication": {
+                "value": null
+              },
+              "event": {
+                "value": null
+              },
+              "received": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "admitted": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "effectiveStart": {
+                "value": null
+              },
+              "effectiveEnd": {
+                "value": null
+              },
+              "correctionLearned": {
+                "value": null
+              },
+              "trustedTimestamp": {
+                "value": null
+              }
+            },
+            "support": [
+              {
+                "artifactDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+                "byteStart": 0,
+                "byteEnd": 606,
+                "spanDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+                "exactText": "{\"data\":[{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":1,\"primaryValue\":60,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":2,\"primaryValue\":30,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":3,\"primaryValue\":null,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true}]}",
+                "jsonPointer": "/data/0",
+                "digest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+                "artifactRef": "fixture:chart:materials:0:rows"
+              }
+            ]
+          }
+        },
+        {
+          "id": "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:1",
+          "sourceId": "comtrade-preview",
+          "sourceUrl": "https://example.invalid/authored-chart-fixture",
+          "publisherPublishedAt": null,
+          "eventAt": null,
+          "receivedAt": "2026-10-19T00:00:00Z",
+          "availableAt": "2026-10-19T00:00:00Z",
+          "admittedAt": "2026-10-19T00:00:00Z",
+          "canonicalAdmission": true,
+          "dependencies": [
+            {
+              "id": "fixture:chart:materials:0:raw",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z"
+            },
+            {
+              "id": "fixture:chart:materials:rights",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z"
+            }
+          ],
+          "evidenceStatus": "source-reported-candidate",
+          "product": "materials",
+          "kind": "trade-aggregate",
+          "material": "polypropylene-base-polymer",
+          "classification": "H6:390210",
+          "period": "2025",
+          "frequency": "A",
+          "unit": "USD",
+          "value": "30",
+          "region": "comtrade:partner:2",
+          "partnerCode": "2",
+          "reporterCode": "124",
+          "suppressed": false,
+          "aggregate": false,
+          "reported": true,
+          "netWeight": {
+            "value": null,
+            "unit": "kg",
+            "estimated": null
+          },
+          "support": [
+            {
+              "artifactDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+              "byteStart": 0,
+              "byteEnd": 606,
+              "spanDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+              "exactText": "{\"data\":[{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":1,\"primaryValue\":60,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":2,\"primaryValue\":30,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":3,\"primaryValue\":null,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true}]}",
+              "jsonPointer": "/data/1"
+            }
+          ],
+          "latitude": null,
+          "longitude": null,
+          "summary": "Canada imports, H6 390210, 2025: 30 USD",
+          "limitations": [
+            "World total is not a regional breakdown or concentration denominator.",
+            "HS base polymer is not reinforced-compound grade or supplier capability.",
+            "Preview coverage and publisher publication time remain unqualified."
+          ],
+          "admissionRef": "fixture:chart:materials:0:rows",
+          "qualificationRef": "fixture:chart:materials:rights",
+          "assertion": {
+            "value": "Canada imports, H6 390210, 2025: 30 USD",
+            "availableAt": "2026-10-19T00:00:00Z",
+            "clocks": {
+              "usable": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "publication": {
+                "value": null
+              },
+              "event": {
+                "value": null
+              },
+              "received": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "admitted": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "effectiveStart": {
+                "value": null
+              },
+              "effectiveEnd": {
+                "value": null
+              },
+              "correctionLearned": {
+                "value": null
+              },
+              "trustedTimestamp": {
+                "value": null
+              }
+            },
+            "support": [
+              {
+                "artifactDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+                "byteStart": 0,
+                "byteEnd": 606,
+                "spanDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+                "exactText": "{\"data\":[{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":1,\"primaryValue\":60,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":2,\"primaryValue\":30,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":3,\"primaryValue\":null,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true}]}",
+                "jsonPointer": "/data/1",
+                "digest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+                "artifactRef": "fixture:chart:materials:0:rows"
+              }
+            ]
+          }
+        },
+        {
+          "id": "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:2",
+          "sourceId": "comtrade-preview",
+          "sourceUrl": "https://example.invalid/authored-chart-fixture",
+          "publisherPublishedAt": null,
+          "eventAt": null,
+          "receivedAt": "2026-10-19T00:00:00Z",
+          "availableAt": "2026-10-19T00:00:00Z",
+          "admittedAt": "2026-10-19T00:00:00Z",
+          "canonicalAdmission": true,
+          "dependencies": [
+            {
+              "id": "fixture:chart:materials:0:raw",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z"
+            },
+            {
+              "id": "fixture:chart:materials:rights",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z"
+            }
+          ],
+          "evidenceStatus": "source-reported-candidate",
+          "product": "materials",
+          "kind": "trade-aggregate",
+          "material": "polypropylene-base-polymer",
+          "classification": "H6:390210",
+          "period": "2025",
+          "frequency": "A",
+          "unit": "USD",
+          "value": null,
+          "region": "comtrade:partner:3",
+          "partnerCode": "3",
+          "reporterCode": "124",
+          "suppressed": true,
+          "aggregate": false,
+          "reported": true,
+          "netWeight": {
+            "value": null,
+            "unit": "kg",
+            "estimated": null
+          },
+          "support": [
+            {
+              "artifactDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+              "byteStart": 0,
+              "byteEnd": 606,
+              "spanDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+              "exactText": "{\"data\":[{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":1,\"primaryValue\":60,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":2,\"primaryValue\":30,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":3,\"primaryValue\":null,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true}]}",
+              "jsonPointer": "/data/2"
+            }
+          ],
+          "latitude": null,
+          "longitude": null,
+          "summary": "Canada imports, H6 390210, 2025: None USD",
+          "limitations": [
+            "World total is not a regional breakdown or concentration denominator.",
+            "HS base polymer is not reinforced-compound grade or supplier capability.",
+            "Preview coverage and publisher publication time remain unqualified."
+          ],
+          "admissionRef": "fixture:chart:materials:0:rows",
+          "qualificationRef": "fixture:chart:materials:rights",
+          "assertion": {
+            "value": "Canada imports, H6 390210, 2025: None USD",
+            "availableAt": "2026-10-19T00:00:00Z",
+            "clocks": {
+              "usable": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "publication": {
+                "value": null
+              },
+              "event": {
+                "value": null
+              },
+              "received": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "admitted": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "effectiveStart": {
+                "value": null
+              },
+              "effectiveEnd": {
+                "value": null
+              },
+              "correctionLearned": {
+                "value": null
+              },
+              "trustedTimestamp": {
+                "value": null
+              }
+            },
+            "support": [
+              {
+                "artifactDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+                "byteStart": 0,
+                "byteEnd": 606,
+                "spanDigest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+                "exactText": "{\"data\":[{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":1,\"primaryValue\":60,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":2,\"primaryValue\":30,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true},{\"flowCode\":\"M\",\"reporterCode\":124,\"cmdCode\":\"390210\",\"classificationCode\":\"H6\",\"period\":\"2025\",\"freqCode\":\"A\",\"partnerCode\":3,\"primaryValue\":null,\"netWgt\":null,\"isAggregate\":false,\"isReported\":true}]}",
+                "jsonPointer": "/data/2",
+                "digest": "sha256:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b",
+                "artifactRef": "fixture:chart:materials:0:rows"
+              }
+            ]
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "product",
+          "value": "materials"
+        }
+      ],
+      "nextCursor": null,
+      "outputRefs": [
+        "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:0",
+        "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:1",
+        "wls:candidate:1971c96155446d145b49ed5a7e3f8abda1e5bfc94f057ecb14b64f45a5d6330b:2"
+      ]
+    }
+  },
+  "procurement": {
+    "scope": {
+      "product": "procurement",
+      "projectionRef": "fixture:chart:procurement:projection",
+      "cutoff": "2026-10-20T18:03:28.837Z",
+      "inputCutoff": "2026-10-19T00:20:00Z"
+    },
+    "value": {
+      "schema": "wls.analysis-context.v1",
+      "product": "procurement",
+      "projectionRef": "fixture:chart:procurement:projection",
+      "cutoff": "2026-10-20T18:03:28.837Z",
+      "inputCutoff": "2026-10-19T00:20:00Z",
+      "executionRef": "wls:ncp:execution-c7c286be849349caba7487c6e5c09e88",
+      "resultRef": "result-f93ec8db54384ed8a969ff221d37e603",
+      "payload": {
+        "schema": "wls.procurement-revisions.v1",
+        "cutoff": "2026-10-19T00:20:00Z",
+        "opportunities": [
+          {
+            "identity": [
+              "ted",
+              "fixture-procedure",
+              "LOT-0001"
+            ],
+            "status": "cancelled",
+            "versions": [
+              {
+                "id": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+                "sourceId": "ted-notice",
+                "sourceUrl": "https://example.invalid/authored-chart-fixture",
+                "publisherPublishedAt": null,
+                "eventAt": null,
+                "receivedAt": "2026-10-19T00:00:00Z",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "canonicalAdmission": true,
+                "dependencies": [
+                  {
+                    "id": "fixture:chart:procurement:0:raw",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "fixture:chart:procurement:rights",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  }
+                ],
+                "evidenceStatus": "source-reported-candidate",
+                "product": "procurement",
+                "kind": "original-language-eforms-lot",
+                "providerId": "ted",
+                "procedureId": "fixture-procedure",
+                "lotId": "LOT-0001",
+                "noticeId": "fixture-new",
+                "noticeVersion": "01",
+                "noticeType": "cn-standard",
+                "originalLanguage": "FRA",
+                "issuedAt": null,
+                "capabilities": [],
+                "capabilityMapRef": "wls:cpv-screening.v1",
+                "classificationCodes": [],
+                "specification": "Feuille polym\u00e8re 3 mm",
+                "descriptions": [
+                  {
+                    "language": "FRA",
+                    "text": "Feuille polym\u00e8re 3 mm"
+                  }
+                ],
+                "deadline": "2026-11-01T12:00:00Z",
+                "status": "open",
+                "supersedes": null,
+                "changedNoticeIdentifier": null,
+                "changeReasonCode": null,
+                "declaredChanges": [],
+                "latitude": null,
+                "longitude": null,
+                "support": [
+                  {
+                    "artifactDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "byteStart": 0,
+                    "byteEnd": 1260,
+                    "spanDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ],
+                "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+                "limitations": [
+                  "Document issuance is not TED publication time.",
+                  "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+                  "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+                  "Revision links require an explicit retained relationship decision."
+                ],
+                "admissionRef": "fixture:chart:procurement:0:rows",
+                "qualificationRef": "fixture:chart:procurement:rights",
+                "projectedStatus": "superseded"
+              },
+              {
+                "id": "wls:candidate:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c:0",
+                "sourceId": "ted-notice",
+                "sourceUrl": "https://example.invalid/authored-chart-fixture",
+                "publisherPublishedAt": null,
+                "eventAt": null,
+                "receivedAt": "2026-10-19T00:00:00Z",
+                "availableAt": "2026-10-19T00:10:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "canonicalAdmission": true,
+                "dependencies": [
+                  {
+                    "id": "fixture:chart:procurement:1:raw",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "fixture:chart:procurement:rights",
+                    "availableAt": "2026-10-19T00:00:00Z",
+                    "admittedAt": "2026-10-19T00:00:00Z"
+                  },
+                  {
+                    "id": "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b",
+                    "availableAt": "2026-10-19T00:10:00Z",
+                    "admittedAt": "2026-10-19T00:10:00Z"
+                  }
+                ],
+                "evidenceStatus": "source-reported-candidate",
+                "product": "procurement",
+                "kind": "original-language-eforms-lot",
+                "providerId": "ted",
+                "procedureId": "fixture-procedure",
+                "lotId": "LOT-0001",
+                "noticeId": "fixture-new",
+                "noticeVersion": "01",
+                "noticeType": "cn-standard",
+                "originalLanguage": "FRA",
+                "issuedAt": null,
+                "capabilities": [],
+                "capabilityMapRef": "wls:cpv-screening.v1",
+                "classificationCodes": [],
+                "specification": "Feuille polym\u00e8re 3 mm",
+                "descriptions": [
+                  {
+                    "language": "FRA",
+                    "text": "Feuille polym\u00e8re 3 mm"
+                  }
+                ],
+                "deadline": "2026-11-01T12:00:00Z",
+                "status": "cancelled",
+                "supersedes": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+                "changedNoticeIdentifier": "fixture-previous-01",
+                "changeReasonCode": "cancel",
+                "declaredChanges": [
+                  {
+                    "sections": [
+                      "LOT-0001"
+                    ],
+                    "descriptions": [
+                      {
+                        "language": "FRA",
+                        "text": "\u00c9paisseur corrig\u00e9e"
+                      }
+                    ],
+                    "procurementDocumentsChanged": null,
+                    "procurementDocumentsChangeDateOriginal": null
+                  }
+                ],
+                "latitude": null,
+                "longitude": null,
+                "support": [
+                  {
+                    "artifactDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "byteStart": 0,
+                    "byteEnd": 1842,
+                    "spanDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><ext:UBLExtensions><ext:UBLExtension><ext:ExtensionContent><efext:EformsExtension><efac:Changes><efbc:ChangedNoticeIdentifier>fixture-previous-01</efbc:ChangedNoticeIdentifier><efac:Change><efbc:ChangeDescription languageID=\"FRA\">\u00c9paisseur corrig\u00e9e</efbc:ChangeDescription><efac:ChangedSection><efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier></efac:ChangedSection></efac:Change><efac:ChangeReason><cbc:ReasonCode>cancel</cbc:ReasonCode></efac:ChangeReason></efac:Changes></efext:EformsExtension></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ],
+                "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+                "limitations": [
+                  "Document issuance is not TED publication time.",
+                  "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+                  "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+                  "Revision links require an explicit retained relationship decision."
+                ],
+                "admissionRef": "fixture:chart:procurement:1:rows",
+                "qualificationRef": "fixture:chart:procurement:rights",
+                "sourceAvailableAt": "2026-10-19T00:00:00Z",
+                "revisionDecisionRefs": [
+                  "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b"
+                ]
+              }
+            ],
+            "actionable": false,
+            "matchedCapabilities": [],
+            "diff": [
+              {
+                "field": "status",
+                "old": "open",
+                "new": "cancelled",
+                "oldSupport": [
+                  {
+                    "artifactDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "byteStart": 0,
+                    "byteEnd": 1260,
+                    "spanDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ],
+                "newSupport": [
+                  {
+                    "artifactDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "byteStart": 0,
+                    "byteEnd": 1842,
+                    "spanDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                    "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><ext:UBLExtensions><ext:UBLExtension><ext:ExtensionContent><efext:EformsExtension><efac:Changes><efbc:ChangedNoticeIdentifier>fixture-previous-01</efbc:ChangedNoticeIdentifier><efac:Change><efbc:ChangeDescription languageID=\"FRA\">\u00c9paisseur corrig\u00e9e</efbc:ChangeDescription><efac:ChangedSection><efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier></efac:ChangedSection></efac:Change><efac:ChangeReason><cbc:ReasonCode>cancel</cbc:ReasonCode></efac:ChangeReason></efac:Changes></efext:EformsExtension></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                    "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "Capability overlap is not win probability or a bid instruction."
+            ]
+          }
+        ]
+      },
+      "coverage": {
+        "state": "partial",
+        "reason": "Only explicitly retained source captures are present; absent sources are gaps."
+      },
+      "physicalAcceptance": "not-established"
+    },
+    "projection": {
+      "schemaId": "wls.ProjectionEnvelope.v2",
+      "schemaVersion": "2.0.0",
+      "id": "recorded-projection:b4215cab0c02fc9df5f448ff26ab8feaf0521dbf7f238cc77e0a62137ea4a7dd",
+      "dataMode": "recorded",
+      "canonicalAdmission": true,
+      "admissionRef": "fixture:chart:procurement:projection",
+      "releaseRef": "wls:release:779f6f2427dbf5a55e5b53db61ecf007c499c5ce7a3382c2569e9f55a8ac15f6",
+      "cutoff": "2026-10-20T18:03:28.837Z",
+      "inputCutoff": "2026-10-19T00:20:00Z",
+      "queryMode": "system-available-as-of",
+      "availableAt": "2026-10-20T18:03:28.823Z",
+      "executionRef": "wls:ncp:execution-c7c286be849349caba7487c6e5c09e88",
+      "inputRefs": [
+        "fixture:chart:procurement:0:rows",
+        "fixture:chart:procurement:1:rows"
+      ],
+      "coverage": {
+        "state": "partial",
+        "reason": "Only explicitly retained source captures are present; absent sources are gaps."
+      },
+      "limitations": [
+        "Canonical admission of documented capture/normalization/execution records is not independent authentication or physical-truth acceptance."
+      ],
+      "rows": [
+        {
+          "id": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+          "sourceId": "ted-notice",
+          "sourceUrl": "https://example.invalid/authored-chart-fixture",
+          "publisherPublishedAt": null,
+          "eventAt": null,
+          "receivedAt": "2026-10-19T00:00:00Z",
+          "availableAt": "2026-10-19T00:00:00Z",
+          "admittedAt": "2026-10-19T00:00:00Z",
+          "canonicalAdmission": true,
+          "dependencies": [
+            {
+              "id": "fixture:chart:procurement:0:raw",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z"
+            },
+            {
+              "id": "fixture:chart:procurement:rights",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z"
+            }
+          ],
+          "evidenceStatus": "source-reported-candidate",
+          "product": "procurement",
+          "kind": "original-language-eforms-lot",
+          "providerId": "ted",
+          "procedureId": "fixture-procedure",
+          "lotId": "LOT-0001",
+          "noticeId": "fixture-new",
+          "noticeVersion": "01",
+          "noticeType": "cn-standard",
+          "originalLanguage": "FRA",
+          "issuedAt": null,
+          "capabilities": [],
+          "capabilityMapRef": "wls:cpv-screening.v1",
+          "classificationCodes": [],
+          "specification": "Feuille polym\u00e8re 3 mm",
+          "descriptions": [
+            {
+              "language": "FRA",
+              "text": "Feuille polym\u00e8re 3 mm"
+            }
+          ],
+          "deadline": "2026-11-01T12:00:00Z",
+          "status": "open",
+          "supersedes": null,
+          "changedNoticeIdentifier": null,
+          "changeReasonCode": null,
+          "declaredChanges": [],
+          "latitude": null,
+          "longitude": null,
+          "support": [
+            {
+              "artifactDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+              "byteStart": 0,
+              "byteEnd": 1260,
+              "spanDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+              "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+              "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+            }
+          ],
+          "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+          "limitations": [
+            "Document issuance is not TED publication time.",
+            "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+            "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+            "Revision links require an explicit retained relationship decision."
+          ],
+          "admissionRef": "fixture:chart:procurement:0:rows",
+          "qualificationRef": "fixture:chart:procurement:rights",
+          "assertion": {
+            "value": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+            "availableAt": "2026-10-19T00:00:00Z",
+            "clocks": {
+              "usable": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "publication": {
+                "value": null
+              },
+              "event": {
+                "value": null
+              },
+              "received": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "admitted": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "effectiveStart": {
+                "value": null
+              },
+              "effectiveEnd": {
+                "value": null
+              },
+              "correctionLearned": {
+                "value": null
+              },
+              "trustedTimestamp": {
+                "value": null
+              }
+            },
+            "support": [
+              {
+                "artifactDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                "byteStart": 0,
+                "byteEnd": 1260,
+                "spanDigest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001",
+                "digest": "sha256:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087",
+                "artifactRef": "fixture:chart:procurement:0:rows"
+              }
+            ]
+          }
+        },
+        {
+          "id": "wls:candidate:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c:0",
+          "sourceId": "ted-notice",
+          "sourceUrl": "https://example.invalid/authored-chart-fixture",
+          "publisherPublishedAt": null,
+          "eventAt": null,
+          "receivedAt": "2026-10-19T00:00:00Z",
+          "availableAt": "2026-10-19T00:10:00Z",
+          "admittedAt": "2026-10-19T00:00:00Z",
+          "canonicalAdmission": true,
+          "dependencies": [
+            {
+              "id": "fixture:chart:procurement:1:raw",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z"
+            },
+            {
+              "id": "fixture:chart:procurement:rights",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z"
+            },
+            {
+              "id": "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b",
+              "availableAt": "2026-10-19T00:10:00Z",
+              "admittedAt": "2026-10-19T00:10:00Z"
+            }
+          ],
+          "evidenceStatus": "source-reported-candidate",
+          "product": "procurement",
+          "kind": "original-language-eforms-lot",
+          "providerId": "ted",
+          "procedureId": "fixture-procedure",
+          "lotId": "LOT-0001",
+          "noticeId": "fixture-new",
+          "noticeVersion": "01",
+          "noticeType": "cn-standard",
+          "originalLanguage": "FRA",
+          "issuedAt": null,
+          "capabilities": [],
+          "capabilityMapRef": "wls:cpv-screening.v1",
+          "classificationCodes": [],
+          "specification": "Feuille polym\u00e8re 3 mm",
+          "descriptions": [
+            {
+              "language": "FRA",
+              "text": "Feuille polym\u00e8re 3 mm"
+            }
+          ],
+          "deadline": "2026-11-01T12:00:00Z",
+          "status": "cancelled",
+          "supersedes": "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+          "changedNoticeIdentifier": "fixture-previous-01",
+          "changeReasonCode": "cancel",
+          "declaredChanges": [
+            {
+              "sections": [
+                "LOT-0001"
+              ],
+              "descriptions": [
+                {
+                  "language": "FRA",
+                  "text": "\u00c9paisseur corrig\u00e9e"
+                }
+              ],
+              "procurementDocumentsChanged": null,
+              "procurementDocumentsChangeDateOriginal": null
+            }
+          ],
+          "latitude": null,
+          "longitude": null,
+          "support": [
+            {
+              "artifactDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+              "byteStart": 0,
+              "byteEnd": 1842,
+              "spanDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+              "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><ext:UBLExtensions><ext:UBLExtension><ext:ExtensionContent><efext:EformsExtension><efac:Changes><efbc:ChangedNoticeIdentifier>fixture-previous-01</efbc:ChangedNoticeIdentifier><efac:Change><efbc:ChangeDescription languageID=\"FRA\">\u00c9paisseur corrig\u00e9e</efbc:ChangeDescription><efac:ChangedSection><efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier></efac:ChangedSection></efac:Change><efac:ChangeReason><cbc:ReasonCode>cancel</cbc:ReasonCode></efac:ChangeReason></efac:Changes></efext:EformsExtension></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+              "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001"
+            }
+          ],
+          "summary": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+          "limitations": [
+            "Document issuance is not TED publication time.",
+            "Unsigned downloaded XML does not independently authenticate an official signed notice.",
+            "CPV screening is a category match, not buyer acceptance or supplier qualification.",
+            "Revision links require an explicit retained relationship decision."
+          ],
+          "admissionRef": "fixture:chart:procurement:1:rows",
+          "qualificationRef": "fixture:chart:procurement:rights",
+          "sourceAvailableAt": "2026-10-19T00:00:00Z",
+          "revisionDecisionRefs": [
+            "wls:decision:f295383ec1bc74578a1c94477670c7676a795d675eab97921c2be10b4a96aa0b"
+          ],
+          "assertion": {
+            "value": "TED fixture-new / LOT-0001: Feuille polym\u00e8re 3 mm",
+            "availableAt": "2026-10-19T00:10:00Z",
+            "clocks": {
+              "usable": {
+                "value": "2026-10-19T00:10:00Z"
+              },
+              "publication": {
+                "value": null
+              },
+              "event": {
+                "value": null
+              },
+              "received": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "admitted": {
+                "value": "2026-10-19T00:00:00Z"
+              },
+              "effectiveStart": {
+                "value": null
+              },
+              "effectiveEnd": {
+                "value": null
+              },
+              "correctionLearned": {
+                "value": null
+              },
+              "trustedTimestamp": {
+                "value": null
+              }
+            },
+            "support": [
+              {
+                "artifactDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                "byteStart": 0,
+                "byteEnd": 1842,
+                "spanDigest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                "exactText": "<ContractNotice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:ext=\"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2\" xmlns:efext=\"http://data.europa.eu/p27/eforms-ubl-extensions/1\" xmlns:efac=\"http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1\" xmlns:efbc=\"http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1\"><ext:UBLExtensions><ext:UBLExtension><ext:ExtensionContent><efext:EformsExtension><efac:Changes><efbc:ChangedNoticeIdentifier>fixture-previous-01</efbc:ChangedNoticeIdentifier><efac:Change><efbc:ChangeDescription languageID=\"FRA\">\u00c9paisseur corrig\u00e9e</efbc:ChangeDescription><efac:ChangedSection><efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier></efac:ChangedSection></efac:Change><efac:ChangeReason><cbc:ReasonCode>cancel</cbc:ReasonCode></efac:ChangeReason></efac:Changes></efext:EformsExtension></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions><cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID><cbc:ID>fixture-new</cbc:ID><cbc:ContractFolderID>fixture-procedure</cbc:ContractFolderID><cbc:VersionID>01</cbc:VersionID><cbc:NoticeTypeCode>cn-standard</cbc:NoticeTypeCode><cbc:NoticeLanguageCode>FRA</cbc:NoticeLanguageCode><cac:ProcurementProjectLot><cbc:ID>LOT-0001</cbc:ID><cac:ProcurementProject><cbc:Description languageID=\"FRA\">Feuille polym\u00e8re 3 mm</cbc:Description></cac:ProcurementProject><cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2026-11-01Z</cbc:EndDate><cbc:EndTime>12:00:00Z</cbc:EndTime></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess></cac:ProcurementProjectLot></ContractNotice>",
+                "jsonPointer": "UBL:ProcurementProjectLot/LOT-0001",
+                "digest": "sha256:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c",
+                "artifactRef": "fixture:chart:procurement:1:rows"
+              }
+            ]
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "product",
+          "value": "procurement"
+        }
+      ],
+      "nextCursor": null,
+      "outputRefs": [
+        "wls:candidate:39d468f213a489b0d76a386b477c81bff7d5cf17d643fdfe313b4b009c19d087:0",
+        "wls:candidate:238e3ef3c2632692bc78a2d7eea75487989628d2d2281b7b0ac59d94c771422c:0"
+      ]
+    }
+  }
+}

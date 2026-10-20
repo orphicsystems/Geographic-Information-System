@@ -1,0 +1,398 @@
+{
+  "schema": "wls.source-review-draft.v1",
+  "sourceId": "statcan-series",
+  "status": "evidence-prepared-not-adjudicated",
+  "canonicalAdmission": false,
+  "inputs": [
+    {
+      "sourceId": "statcan-series",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromCubePidCoordAndLatestNPeriods",
+      "artifactDigest": "sha256:446fca7da7bb74cdf4d370a56cad7d1f00d9a4dbb50eff1c7e5579d4cb89cc4d",
+      "byteLength": 620,
+      "receivedAt": "2026-10-19T12:24:12.623Z",
+      "captureDigest": "sha256:ef9d52f5ef29453cc7ac63952b9250afa01a95aaee4b910e621f631b16f71e41"
+    },
+    {
+      "sourceId": "statcan-metadata",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata",
+      "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+      "byteLength": 19522,
+      "receivedAt": "2026-10-19T12:23:17.304Z",
+      "captureDigest": "sha256:0f39946c8e97f203bbe5ba17aa1af7bcd10126a6a33784c6c8a2b884b1569a43"
+    }
+  ],
+  "normalizationDigest": "sha256:3e2cd282a476e54d1dec21a66b9645b1f8d19dcfa46942b55a103e5b866a9c58",
+  "candidateCount": 2,
+  "findings": [
+    {
+      "kind": "statcan-coordinate-metadata",
+      "tableId": "12100175",
+      "coordinate": "7.1.6.1.0.0.0.0.0.0",
+      "vectorId": "1567087949",
+      "dimensions": [
+        {
+          "position": "1",
+          "nameEn": "Geography",
+          "nameFr": "Géographie",
+          "hasUom": false,
+          "memberId": "7",
+          "memberNameEn": "Ontario",
+          "memberNameFr": "Ontario",
+          "classificationCode": "35",
+          "classificationTypeCode": "1",
+          "vintage": "2021",
+          "memberUomCode": null,
+          "unitLabel": null,
+          "dimensionNameSupport": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 784,
+            "byteEnd": 795,
+            "spanDigest": "sha256:3172f377215d53aec0833189882f1ea801e5f9b740e3da21676bc1482876cc6e",
+            "exactText": "\"Geography\"",
+            "jsonPointer": "/0/object/dimension/0/dimensionNameEn"
+          },
+          "memberSupport": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 2166,
+            "byteEnd": 2368,
+            "spanDigest": "sha256:38c5682eb882e5d0e362de1c4493ba252bcdba12627603b1dab14f95f65a6b2d",
+            "exactText": "{\"memberId\":7,\"parentMemberId\":1,\"memberNameEn\":\"Ontario\",\"memberNameFr\":\"Ontario\",\"classificationCode\":\"35\",\"classificationTypeCode\":\"1\",\"geoLevel\":2,\"vintage\":2021,\"terminated\":0,\"memberUomCode\":null}",
+            "jsonPointer": "/0/object/dimension/0/member/6"
+          }
+        },
+        {
+          "position": "2",
+          "nameEn": "Trade",
+          "nameFr": "Commerce",
+          "hasUom": true,
+          "memberId": "1",
+          "memberNameEn": "Import",
+          "memberNameFr": "Importations",
+          "classificationCode": null,
+          "classificationTypeCode": null,
+          "vintage": null,
+          "memberUomCode": "81",
+          "unitLabel": null,
+          "dimensionNameSupport": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 4177,
+            "byteEnd": 4184,
+            "spanDigest": "sha256:387e75d8cfaf047f2bdb53bfe4f499f1afd1f176d0b259dda1c87c7efd522988",
+            "exactText": "\"Trade\"",
+            "jsonPointer": "/0/object/dimension/1/dimensionNameEn"
+          },
+          "memberSupport": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 4238,
+            "byteEnd": 4449,
+            "spanDigest": "sha256:03fab9e78765c3406a1630b70755a44dd1d991b4325f27342bb5f80f1fcc43bc",
+            "exactText": "{\"memberId\":1,\"parentMemberId\":null,\"memberNameEn\":\"Import\",\"memberNameFr\":\"Importations\",\"classificationCode\":null,\"classificationTypeCode\":null,\"geoLevel\":null,\"vintage\":null,\"terminated\":0,\"memberUomCode\":81}",
+            "jsonPointer": "/0/object/dimension/1/member/0"
+          }
+        },
+        {
+          "position": "3",
+          "nameEn": "North American Product Classification System (NAPCS)",
+          "nameFr": "Système de classification des produits de l'Amérique du Nord (SCPAN)",
+          "hasUom": false,
+          "memberId": "6",
+          "memberNameEn": "Basic and industrial chemical, plastic and rubber products",
+          "memberNameFr": "Produits chimiques de base et industriels, produits en plastique et en caoutchouc",
+          "classificationCode": "C15",
+          "classificationTypeCode": "20",
+          "vintage": null,
+          "memberUomCode": null,
+          "unitLabel": null,
+          "dimensionNameSupport": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 4945,
+            "byteEnd": 4999,
+            "spanDigest": "sha256:406bbe7075c61521feef3b6b3f62e5a22fe5aafc027ab4808b799bd2a77c0464",
+            "exactText": "\"North American Product Classification System (NAPCS)\"",
+            "jsonPointer": "/0/object/dimension/2/dimensionNameEn"
+          },
+          "memberSupport": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 6471,
+            "byteEnd": 6803,
+            "spanDigest": "sha256:5ba4bdd20573b6e5de37e31bdd35364aaccea4842e22870ad9e5523cf5fa0248",
+            "exactText": "{\"memberId\":6,\"parentMemberId\":1,\"memberNameEn\":\"Basic and industrial chemical, plastic and rubber products\",\"memberNameFr\":\"Produits chimiques de base et industriels, produits en plastique et en caoutchouc\",\"classificationCode\":\"C15\",\"classificationTypeCode\":\"20\",\"geoLevel\":null,\"vintage\":null,\"terminated\":0,\"memberUomCode\":null}",
+            "jsonPointer": "/0/object/dimension/2/member/5"
+          }
+        },
+        {
+          "position": "4",
+          "nameEn": "Principal trading partners",
+          "nameFr": "Principaux partenaires commerciaux",
+          "hasUom": false,
+          "memberId": "1",
+          "memberNameEn": "All countries",
+          "memberNameFr": "Tous les pays",
+          "classificationCode": null,
+          "classificationTypeCode": null,
+          "vintage": null,
+          "memberUomCode": null,
+          "unitLabel": null,
+          "dimensionNameSupport": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 9072,
+            "byteEnd": 9100,
+            "spanDigest": "sha256:e168da8e2c64d2c723168464cca5d2ce4055be1abc861263367f6b59567505f1",
+            "exactText": "\"Principal trading partners\"",
+            "jsonPointer": "/0/object/dimension/3/dimensionNameEn"
+          },
+          "memberSupport": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 9181,
+            "byteEnd": 9402,
+            "spanDigest": "sha256:5f272c154eee61dfa4374e4caa8ee6786d76e3fe7a3d38f37c3e21008430f057",
+            "exactText": "{\"memberId\":1,\"parentMemberId\":null,\"memberNameEn\":\"All countries\",\"memberNameFr\":\"Tous les pays\",\"classificationCode\":null,\"classificationTypeCode\":null,\"geoLevel\":null,\"vintage\":null,\"terminated\":0,\"memberUomCode\":null}",
+            "jsonPointer": "/0/object/dimension/3/member/0"
+          }
+        }
+      ],
+      "footnotes": [
+        {
+          "footnoteId": "1",
+          "dimensionPositionId": "0",
+          "memberId": "0",
+          "textEn": "This cube replaces archived cube 12-10-0119-01.",
+          "textFr": "Ce cube remplace le cube archivé 12-10-0119-01.",
+          "support": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 15314,
+            "byteEnd": 15520,
+            "spanDigest": "sha256:0e0670f84e12dc533e5365f1a3017f3c83e834703027d990b4beee4f0e43e075",
+            "exactText": "{\"footnoteId\":1,\"footnotesEn\":\"This cube replaces archived cube 12-10-0119-01.\",\"footnotesFr\":\"Ce cube remplace le cube archivé 12-10-0119-01.\",\"link\":{\"footnoteId\":1,\"dimensionPositionId\":0,\"memberId\":0}}",
+            "jsonPointer": "/0/object/footnote/0"
+          },
+          "rendering": "inert-source-text-no-link-following"
+        },
+        {
+          "footnoteId": "2",
+          "dimensionPositionId": "0",
+          "memberId": "0",
+          "textEn": "For more information related to the North American Product Classification System (NAPCS) 2022, please use the following <a href=\"http://www.statcan.gc.ca/eng/subjects/standard/napcs/2022/index\" rel=\"external noopener noreferrer\" target=\"_blank\">hyperlink (opens new window)</a>.",
+          "textFr": "Pour plus d'information concernant le Système de classification des produits de l'Amérique du Nord (SCPAN) 2022, s'il vous plaît vous rendre à l'<a href=\"http://www.statcan.gc.ca/fra/sujets/norme/scpan/2022/index\" rel=\"external noopener noreferrer\" target=\"_blank\">adresse internet suivante (ouvre une nouvelle fenêtre)</a>.",
+          "support": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 15521,
+            "byteEnd": 16251,
+            "spanDigest": "sha256:4412aada02706e80b33f7f1984e8c2ad289e780d9aa59b1140f5db06a04b1cc5",
+            "exactText": "{\"footnoteId\":2,\"footnotesEn\":\"For more information related to the North American Product Classification System (NAPCS) 2022, please use the following <a href=\\\"http://www.statcan.gc.ca/eng/subjects/standard/napcs/2022/index\\\" rel=\\\"external noopener noreferrer\\\" target=\\\"_blank\\\">hyperlink (opens new window)</a>.\",\"footnotesFr\":\"Pour plus d'information concernant le Système de classification des produits de l'Amérique du Nord (SCPAN) 2022, s'il vous plaît vous rendre à l'<a href=\\\"http://www.statcan.gc.ca/fra/sujets/norme/scpan/2022/index\\\" rel=\\\"external noopener noreferrer\\\" target=\\\"_blank\\\">adresse internet suivante (ouvre une nouvelle fenêtre)</a>.\",\"link\":{\"footnoteId\":2,\"dimensionPositionId\":0,\"memberId\":0}}",
+            "jsonPointer": "/0/object/footnote/1"
+          },
+          "rendering": "inert-source-text-no-link-following"
+        },
+        {
+          "footnoteId": "3",
+          "dimensionPositionId": "0",
+          "memberId": "0",
+          "textEn": "Domestic exports are goods grown, produced, extracted, or manufactured in Canada, including goods of foreign origin that have been materially transformed in Canada.",
+          "textFr": "Les exportations nationales comprennent les biens cultivés, produits, extraits ou fabriqués au Canada, y compris les produits d'origines étrangères qui ont été sensiblement transformés au Canada.",
+          "support": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 16252,
+            "byteEnd": 16729,
+            "spanDigest": "sha256:2f7ce7f6c5924bd9aa54be301cebdf18668d79e93c6b90203e52edf7bd4a0ce0",
+            "exactText": "{\"footnoteId\":3,\"footnotesEn\":\"Domestic exports are goods grown, produced, extracted, or manufactured in Canada, including goods of foreign origin that have been materially transformed in Canada.\",\"footnotesFr\":\"Les exportations nationales comprennent les biens cultivés, produits, extraits ou fabriqués au Canada, y compris les produits d'origines étrangères qui ont été sensiblement transformés au Canada.\",\"link\":{\"footnoteId\":3,\"dimensionPositionId\":0,\"memberId\":0}}",
+            "jsonPointer": "/0/object/footnote/2"
+          },
+          "rendering": "inert-source-text-no-link-following"
+        },
+        {
+          "footnoteId": "4",
+          "dimensionPositionId": "0",
+          "memberId": "0",
+          "textEn": "Imports are goods that have entered the country by crossing territorial boundaries. Imports in this table are based on the province of clearance concept, which is the Canadian province (or territory) where the goods cleared customs. This may not always be the province (or territory) in which the goods are consumed.",
+          "textFr": "Les importations comprennent les produits qui sont entrés au Canada après y avoir franchi la frontière territoriale. Les importations dans ce tableau sont basées sur le concept de la province de dédouanement, donc la province (ou le territoire) canadien(ne) où les biens ont été dédouanés. Cela peut ne pas être la province (ou le territoire) où le bien a été consommé.",
+          "support": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 16730,
+            "byteEnd": 17541,
+            "spanDigest": "sha256:3e3ad0e63d2d601f32592bcf69825502b20fd2e132adf3afc39c76c66cff0ed9",
+            "exactText": "{\"footnoteId\":4,\"footnotesEn\":\"Imports are goods that have entered the country by crossing territorial boundaries. Imports in this table are based on the province of clearance concept, which is the Canadian province (or territory) where the goods cleared customs. This may not always be the province (or territory) in which the goods are consumed.\",\"footnotesFr\":\"Les importations comprennent les produits qui sont entrés au Canada après y avoir franchi la frontière territoriale. Les importations dans ce tableau sont basées sur le concept de la province de dédouanement, donc la province (ou le territoire) canadien(ne) où les biens ont été dédouanés. Cela peut ne pas être la province (ou le territoire) où le bien a été consommé.\",\"link\":{\"footnoteId\":4,\"dimensionPositionId\":0,\"memberId\":0}}",
+            "jsonPointer": "/0/object/footnote/3"
+          },
+          "rendering": "inert-source-text-no-link-following"
+        },
+        {
+          "footnoteId": "5",
+          "dimensionPositionId": "0",
+          "memberId": "0",
+          "textEn": "Re-exports are goods of foreign origin which are exported in either the same condition in which they were originally imported into Canada, or after undergoing some minor operations (for example: blending, packaging, bottling, cleaning and sorting) which leave them essentially unchanged. Re-exports are only available at the Canada level.",
+          "textFr": "Les réexportations sont des biens d'origine étrangère qui ont été importés au Canada dans un premier temps et qui ont été exportés par la suite, soit dans le même état dans lequel ils ont été importés, soit après avoir subi des modifications mineures (par exemple : mélange, conditionnement, embouteillage, nettoyage, tri). Les réexportations ne sont disponibles qu'à l'échelle canadienne.",
+          "support": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 17542,
+            "byteEnd": 18399,
+            "spanDigest": "sha256:6aa01c5136deed0e4324310df2e62fe81ea7627d345c1aa3ef04348e8a1f030e",
+            "exactText": "{\"footnoteId\":5,\"footnotesEn\":\"Re-exports are goods of foreign origin which are exported in either the same condition in which they were originally imported into Canada, or after undergoing some minor operations (for example: blending, packaging, bottling, cleaning and sorting) which leave them essentially unchanged. Re-exports are only available at the Canada level.\",\"footnotesFr\":\"Les réexportations sont des biens d'origine étrangère qui ont été importés au Canada dans un premier temps et qui ont été exportés par la suite, soit dans le même état dans lequel ils ont été importés, soit après avoir subi des modifications mineures (par exemple : mélange, conditionnement, embouteillage, nettoyage, tri). Les réexportations ne sont disponibles qu'à l'échelle canadienne.\",\"link\":{\"footnoteId\":5,\"dimensionPositionId\":0,\"memberId\":0}}",
+            "jsonPointer": "/0/object/footnote/4"
+          },
+          "rendering": "inert-source-text-no-link-following"
+        },
+        {
+          "footnoteId": "6",
+          "dimensionPositionId": "0",
+          "memberId": "0",
+          "textEn": "The category \"Other countries\" consists of countries not identified as principal trading partners.",
+          "textFr": "La catégorie « Autres pays » comprend les pays non identifiés comme des principaux partenaires commerciaux.",
+          "support": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 18400,
+            "byteEnd": 18722,
+            "spanDigest": "sha256:59dfdc728076da658b95a06daed4d3acf2b1acc9f1bf277080f7cfb940801146",
+            "exactText": "{\"footnoteId\":6,\"footnotesEn\":\"The category \\\"Other countries\\\" consists of countries not identified as principal trading partners.\",\"footnotesFr\":\"La catégorie « Autres pays » comprend les pays non identifiés comme des principaux partenaires commerciaux.\",\"link\":{\"footnoteId\":6,\"dimensionPositionId\":0,\"memberId\":0}}",
+            "jsonPointer": "/0/object/footnote/5"
+          },
+          "rendering": "inert-source-text-no-link-following"
+        },
+        {
+          "footnoteId": "2",
+          "dimensionPositionId": "3",
+          "memberId": "0",
+          "textEn": "For more information related to the North American Product Classification System (NAPCS) 2022, please use the following <a href=\"http://www.statcan.gc.ca/eng/subjects/standard/napcs/2022/index\" rel=\"external noopener noreferrer\" target=\"_blank\">hyperlink (opens new window)</a>.",
+          "textFr": "Pour plus d'information concernant le Système de classification des produits de l'Amérique du Nord (SCPAN) 2022, s'il vous plaît vous rendre à l'<a href=\"http://www.statcan.gc.ca/fra/sujets/norme/scpan/2022/index\" rel=\"external noopener noreferrer\" target=\"_blank\">adresse internet suivante (ouvre une nouvelle fenêtre)</a>.",
+          "support": {
+            "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+            "byteStart": 18723,
+            "byteEnd": 19453,
+            "spanDigest": "sha256:8397adfb598b0a74b34bef4bca1ee38102a4b69f5df8154d5703737b4f738f8b",
+            "exactText": "{\"footnoteId\":2,\"footnotesEn\":\"For more information related to the North American Product Classification System (NAPCS) 2022, please use the following <a href=\\\"http://www.statcan.gc.ca/eng/subjects/standard/napcs/2022/index\\\" rel=\\\"external noopener noreferrer\\\" target=\\\"_blank\\\">hyperlink (opens new window)</a>.\",\"footnotesFr\":\"Pour plus d'information concernant le Système de classification des produits de l'Amérique du Nord (SCPAN) 2022, s'il vous plaît vous rendre à l'<a href=\\\"http://www.statcan.gc.ca/fra/sujets/norme/scpan/2022/index\\\" rel=\\\"external noopener noreferrer\\\" target=\\\"_blank\\\">adresse internet suivante (ouvre une nouvelle fenêtre)</a>.\",\"link\":{\"footnoteId\":2,\"dimensionPositionId\":3,\"memberId\":0}}",
+            "jsonPointer": "/0/object/footnote/6"
+          },
+          "rendering": "inert-source-text-no-link-following"
+        }
+      ],
+      "seriesIdentitySupport": [
+        {
+          "artifactDigest": "sha256:446fca7da7bb74cdf4d370a56cad7d1f00d9a4dbb50eff1c7e5579d4cb89cc4d",
+          "byteStart": 66,
+          "byteEnd": 74,
+          "spanDigest": "sha256:f08440112fb8af5f162738548d6e09430a116f1dcc06b0acdabedb99f8a1140e",
+          "exactText": "12100175",
+          "jsonPointer": "/0/object/productId"
+        },
+        {
+          "artifactDigest": "sha256:446fca7da7bb74cdf4d370a56cad7d1f00d9a4dbb50eff1c7e5579d4cb89cc4d",
+          "byteStart": 88,
+          "byteEnd": 109,
+          "spanDigest": "sha256:e04f283ae03389c2bcc2effebcda57b3d10f4c5e636e0396aa50eaac4d56ff23",
+          "exactText": "\"7.1.6.1.0.0.0.0.0.0\"",
+          "jsonPointer": "/0/object/coordinate"
+        },
+        {
+          "artifactDigest": "sha256:446fca7da7bb74cdf4d370a56cad7d1f00d9a4dbb50eff1c7e5579d4cb89cc4d",
+          "byteStart": 121,
+          "byteEnd": 131,
+          "spanDigest": "sha256:1e53e06592214b2a599cf257e902d29f25fad46152c3d7558d755bb67576a630",
+          "exactText": "1567087949",
+          "jsonPointer": "/0/object/vectorId"
+        }
+      ],
+      "metadataTableSupport": {
+        "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+        "byteStart": 66,
+        "byteEnd": 76,
+        "spanDigest": "sha256:44ede8f0f4d647dc777b50911a2b7d9391f26474c5ed3237159e3a79a11bb619",
+        "exactText": "\"12100175\"",
+        "jsonPointer": "/0/object/productId"
+      },
+      "frequencyCode": "6",
+      "scalarFactorCodes": [
+        "3"
+      ],
+      "decimals": [
+        "0"
+      ],
+      "metadataReleaseRepresentation": "2026-10-06T08:30",
+      "metadataReleaseSupport": {
+        "artifactDigest": "sha256:b1638f3b9031f51340c0825331230112766d9e52b34017b62fbfb4d26461d9db",
+        "byteStart": 455,
+        "byteEnd": 473,
+        "spanDigest": "sha256:7f012c1fbb61a5c019cde46c597b9e972ad2a431c1bd909161229772c1f3e310",
+        "exactText": "\"2026-10-06T08:30\"",
+        "jsonPointer": "/0/object/releaseTime"
+      },
+      "publicationInstant": null,
+      "unitQualified": false,
+      "classificationQualified": false,
+      "partnerBreakdownQualified": false,
+      "canonicalAdmission": false,
+      "scope": "retained-source-declarations-only; no-unit-map-crosswalk-partner-analysis-or-rights-grant"
+    }
+  ],
+  "qualificationDraft": {
+    "sourceId": "statcan-series",
+    "allowedProducts": [],
+    "allowedPurposes": [],
+    "gates": {
+      "access": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "commercial-use": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "internal-display": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "redistribution": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "retention": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      },
+      "transformation": {
+        "state": "unknown",
+        "reviewedTermsRef": null,
+        "reviewer": null,
+        "rightsVersion": null,
+        "reviewedAt": null,
+        "effectiveFrom": null,
+        "expiresAt": null
+      }
+    }
+  },
+  "missingDecisions": [
+    "Explicit per-action/product/purpose rights decision with retained terms references, reviewer and validity.",
+    "Separate source ACL, owner capture review and Ledger admission."
+  ],
+  "limitations": [
+    "Source unit codes remain unmapped; no currency, scalar conversion or qualified unit is inferred.",
+    "The selected broad chemical/plastic/rubber member and source NAPCS footnotes are not a reviewed edition crosswalk or material grade.",
+    "All countries is an aggregate, not a partner breakdown or concentration denominator.",
+    "Province of import clearance is not necessarily province of consumption; retain the original footnote.",
+    "Offsetless source release text is not a publication instant. Metadata does not confer action-specific rights or admission."
+  ]
+}

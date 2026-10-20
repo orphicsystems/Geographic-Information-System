@@ -1,0 +1,246 @@
+{
+  "schema": "wls.retained-bench-checkpoint.v1",
+  "sourceRevision": "sha256:2add6b2a4949bfe50fba07d46594f655259e74a81f28fbffd4dbc403c7cdfefd",
+  "sourceFiles": 743,
+  "recordedAt": "2026-10-20T16:14:49.160129+00:00",
+  "localStages": 9,
+  "pythonTests": 809,
+  "nodeTests": 572,
+  "rustTests": 80,
+  "originalBenchChecks": 158,
+  "postReconstructionRuntimeTests": 17,
+  "upstreamSourcePins": 215,
+  "maximumNativeAttempts": 8,
+  "maximumReplayAttempts": 7,
+  "sourceChangesFromPreviousCheckpoint": {
+    "added": [
+      "adapters/vendor/bench/tests/test_evaluation.py",
+      "adapters/vendor/bench/tests/test_replay.py",
+      "adapters/vendor/ncp/src/ciw/exchange-runtime.json",
+      "services/pipeline/bench.mjs",
+      "tests/bench-retained.test.mjs",
+      "tests/support/bench_fixture.py",
+      "tests/test_bench_upstream.py",
+      "tests/test_retained_bench.py"
+    ],
+    "changed": [
+      "docs/reference-inventory/vendored-runtime.json",
+      "python/wls/pipeline_worker.py",
+      "python/wls/retained_execution.py",
+      "services/pipeline/runtime.mjs",
+      "source-registry/native-async-attempt-owner-profile.json",
+      "source-registry/native-attempt-owner-profile.json",
+      "source-registry/native-diagnostic-attempt-owner-profile.json",
+      "tools/clean_checkout_check.py",
+      "tools/qualify.py"
+    ]
+  },
+  "previousSourceRevision": "sha256:c171150eaae545125405fc279d2b6dcff4456ff65a3fd6d31b6adecc74d07b17",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:2add6b2a4949bfe50fba07d46594f655259e74a81f28fbffd4dbc403c7cdfefd",
+    "files": 749,
+    "archive_digest": "sha256:ece08b2901c81e551e68b281d54c065af64ec7eee13d8736a56bd5973ef47f02",
+    "release_accepted": false
+  },
+  "artifacts": [
+    {
+      "path": "docs/qualification/retained-bench/contract.md",
+      "sha256": "41aedef7db1457e634eb4151ca6183b6998b21b81e0b5d8709452c44e1e3780a"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/README.md",
+      "sha256": "36809ec7915260f9b2614ac093c83419b3b0723f1c4c28d5387fd77bc1ca4bb0"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/python-bridge-1.log",
+      "sha256": "7ffad672fbe8617de2dbf61f067c1457c5a8ab955bb70fe7925e1a071b6b4d19"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/python-bridge-final.log",
+      "sha256": "d13d69ecbc1c50b3b59a46aa134c70d7cd2c08d01e82a044bfb136d428dd3f9c"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/retained-bridge-2.log",
+      "sha256": "1e4426bd0077e2d285f2388ef4524fc6addda9a207d7be4656fddd71fb8c61a9"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/retained-bridge-3.log",
+      "sha256": "3769bb3bc852f0a08b84ab704972c8c66a2b619b2d2faad8fc2b876fc1f59df8"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/retained-bridge-4.log",
+      "sha256": "2e925799f137efb01ded4c8c1343f110c0454aabf3ae7566e38178a0ceefc530"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/retained-bridge-5.log",
+      "sha256": "5e96e7ab37dc87821849a4d0f6217f2b12c05caffb8e161b36e3036ff78725d5"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/retained-bridge-final.log",
+      "sha256": "d813ffd11c94a1854564019c9c2293031465342040c829ec87eae9698e062fbd"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/retained-bridge-initial.log",
+      "sha256": "7b44153d4b2304e7d36584bd81af38e17b2b26443744283d45c895bb6a910dfc"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/retained-closure-final.log",
+      "sha256": "71ba8bb4c64f79e3fa85bf9b17fadc42df2deb366ad06c373f02fd6159742b95"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/upstream-before-manifest.log",
+      "sha256": "7b06faaf0f0f8d05cc57fc507ce3a3ecf806db6815e878a85c47876b7f229e6d"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/upstream-harness.log",
+      "sha256": "b336bfbb42d8a55315e2f7350d4a6528e0fd95453f81c1e21f96f9ae7c5d2932"
+    },
+    {
+      "path": "docs/qualification/retained-bench/development/upstream-with-manifest.log",
+      "sha256": "1c65be5a6a95b3af82160bb06ce0425fc076af7e3662d7e3df79c58ea0cf0116"
+    },
+    {
+      "path": "docs/qualification/retained-bench/github-intake-review.json",
+      "sha256": "6470d43256ade65d772f690f14013971153669490f38054ed12cdf9a11fdcecb"
+    },
+    {
+      "path": "docs/qualification/retained-bench/history/prior-code-profiles/native-async-attempt-owner-profile.json",
+      "sha256": "4ae4e5d34e637e423e84991a0d74cabd814edd7af703c7ad0c90f38417aabf54"
+    },
+    {
+      "path": "docs/qualification/retained-bench/history/prior-code-profiles/native-attempt-owner-profile.json",
+      "sha256": "8474a09906df48dd249fd4d7ea032da5810c7d59b83260a232af6e61d8cd911f"
+    },
+    {
+      "path": "docs/qualification/retained-bench/history/prior-code-profiles/native-diagnostic-attempt-owner-profile.json",
+      "sha256": "afd0ee30eb00ee8ae8968953b1f7ca0184263cd173818ea60141153bf2f3f933"
+    },
+    {
+      "path": "docs/qualification/retained-bench/maximum-bounds.json",
+      "sha256": "e92a29ca1de9b966a6c6cdad68c6b5f10510c4c41187bc34c27288644bdd26fe"
+    },
+    {
+      "path": "docs/qualification/retained-bench/maximum-bounds.log",
+      "sha256": "81308985b28a21eae814da809365f21f1b52a5649c2ea4d6f392dcd61a79efad"
+    },
+    {
+      "path": "docs/qualification/retained-bench/maximum-replay-bounds.json",
+      "sha256": "d300f7adf2ef27fd67bf87de466f0fe40ad8ddd5fa5bfa84f9944daa7b59aa04"
+    },
+    {
+      "path": "docs/qualification/retained-bench/maximum-replay-bounds.log",
+      "sha256": "56a967c294d389af9d11674a5ed19d282c7b8fa93db38bc8b9fbf279404f4519"
+    },
+    {
+      "path": "docs/qualification/retained-bench/package-build.log",
+      "sha256": "d7ffe4cfc4f31973f4215295ff40425fd5567bfb2f2af816c2ab007ba517045a"
+    },
+    {
+      "path": "docs/qualification/retained-bench/post-reconstruction-runtime.log",
+      "sha256": "bba2c5ba918fd3c5386acfdd48bfbf5d603b0ed61fe5c7c1bde62a5670d2beed"
+    },
+    {
+      "path": "docs/qualification/retained-bench/profile-review.json",
+      "sha256": "7e92a98eba3e39ceffc3a8771b8a533959c80d406c1e44d81a09319a09e6d2bc"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualification-driver.log",
+      "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/checks.json",
+      "sha256": "7035aad4f1fe9ba5d0691b5ef69e7e82d071059f66df983e18fb816b57679c70"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/clean-checkout.json",
+      "sha256": "97aa959b537a32264f0744feeda759b14107f32c1a01af5692d7145730271067"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/clean-checkout.log",
+      "sha256": "6be89b0b9f0e2c3c86f40445b88c16189d96892b810bc19a5858599ea6d38000"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/native-build.log",
+      "sha256": "0c27bed0ddbb48eea172769617d880c7f83b7e6a6ba04e5bc4679bea741f1fb2"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/node.log",
+      "sha256": "4464deaff77ae4e466cd870bff01b3915036a0f7d6be60f9585f699d5dad35ff"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/private-package.json",
+      "sha256": "d7ffe4cfc4f31973f4215295ff40425fd5567bfb2f2af816c2ab007ba517045a"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/python.log",
+      "sha256": "f97686456a46d97a39f42db416c6c3bb06abc60b774fb6e3d83aae0b426b8344"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/release-gate.json",
+      "sha256": "d5153e0d0eac0bab1974b3cfe54d870205af3f5aeeea18c655297e128dcac802"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/retrieval-build.log",
+      "sha256": "4b395c9c76c7f7fb5221d30df7320c7a2387ff3842c426dbee6a59a54b5cffab"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/rust.log",
+      "sha256": "88f7dcceb7ae5c41f58153268e34905f435ece28207ed45446e410d927abb205"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/source-manifest.json",
+      "sha256": "6014350a33611d791a34951781f4614d4ca1d04cd4d216fec3f85efd57e5395c"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/spatial-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/retained-bench/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/retained-bench/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/retained-bench/rebind-retrieval.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/retained-bench/rebind-spatial.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/retained-bench/reconstruction-driver.log",
+      "sha256": "609845a43771a1c89a2d0329cb7a6a2d8d7c10f8454b49713bfbada9f67878c6"
+    },
+    {
+      "path": "docs/qualification/retained-bench/report.md",
+      "sha256": "8426ee732afa49527560bfe6d60f42d3b51ff306985659dd2999d2464d93018f"
+    },
+    {
+      "path": "docs/qualification/retained-bench/runtime-pins.log",
+      "sha256": "9a45f1d9b393e164d0691a3e2d0773e664646562c7503746b72dd683cf4bf7f4"
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32
+}

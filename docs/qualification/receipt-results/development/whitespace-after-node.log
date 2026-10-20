@@ -1,0 +1,46 @@
+✔ shared receipt results: record ascending (3.202356ms)
+✔ shared receipt results: record descending (0.510091ms)
+✔ shared receipt results: status ascending (3.705687ms)
+✔ shared receipt results: status descending (0.514287ms)
+✔ shared receipt results: usable ascending (0.487237ms)
+✔ shared receipt results: usable descending (0.636057ms)
+✔ shared receipt results: receipt-age ascending (0.53633ms)
+✔ shared receipt results: receipt-age descending (0.511995ms)
+✔ shared receipt results: filtered exact labels and ids (0.446988ms)
+✔ shared receipt results: no match preserves empty result (0.486267ms)
+✔ shared receipt results: case insensitive query (0.330567ms)
+✔ shared receipt results: empty page (0.15647ms)
+✔ shared receipt results: missing received clock (0.10816ms)
+✔ shared receipt results: unsupported receipt 2026-10-20T12:00:00.12Z (0.205062ms)
+✔ shared receipt results: unsupported receipt 2026-02-30T12:00:00Z (0.267815ms)
+✔ shared receipt results: unsupported receipt 0000-01-01T00:00:00Z (0.156892ms)
+✔ shared receipt results: unsupported receipt 7 (0.132365ms)
+✔ shared receipt results: unsupported receipt 2026-10-20T12:00:00.1251Z (0.222617ms)
+✔ shared receipt results: Gregorian century leap (0.134629ms)
+✔ shared receipt results: Gregorian nonleap century (0.097293ms)
+✔ shared receipt results: supported extreme years without overflow (0.139595ms)
+✔ shared receipt results: UTF8 exact identity tie order (0.118905ms)
+✔ shared receipt results: UTF8 labels (0.089392ms)
+✔ shared receipt results: maximum page (3.595545ms)
+✔ shared receipt results: duplicate original identity (0.291529ms)
+✔ shared receipt results: too many rows (0.281094ms)
+✔ shared receipt results: unknown sort mode (0.064124ms)
+✔ shared receipt results: unsupported cutoff precision (0.077624ms)
+✔ shared receipt results: bounded query bytes (0.066938ms)
+✔ shared receipt results: empty record identity (0.059278ms)
+✔ shared receipt results: NUL record identity (0.120618ms)
+✔ shared receipt results: ECMAScript whitespace recordFalse (0.193214ms)
+✔ shared receipt results: ECMAScript whitespace recordTrue (0.167537ms)
+✔ shared receipt results: ECMAScript whitespace statusFalse (0.196109ms)
+✔ shared receipt results: ECMAScript whitespace statusTrue (0.173876ms)
+✔ shared receipt results: Fallback whitespace filter (0.198923ms)
+✔ shared receipt results: NEL is nonblank original identity (0.119195ms)
+✔ shared receipt results: BOM is blank original identity (0.16328ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.685851

@@ -26,7 +26,9 @@
     "zod": "4.4.3"
   },
   "dependencies": {
+    "@geoman-io/maplibre-geoman-free": "0.9.1",
     "maplibre-gl": "6.15.0",
+    "maplibre-gl-geo-editor": "0.11.2",
     "maplibre-gl-layer-control": "0.18.2",
     "maplibre-gl-swipe": "0.14.0",
     "maplibre-gl-time-slider": "1.8.7"

@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+  "sourceRevision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -56,7 +56,7 @@
     {
       "requirement": "T10",
       "status": "open",
-      "reason": "Complete remaining importer/mineral and notice-body/attachment source workflows, qualified production bindings and genuine product captures."
+      "reason": "Finish genuine source terms/actions, authorized captures and source-specific revisions; binary capture does not admit or interpret a notice."
     },
     {
       "requirement": "T11",
@@ -66,7 +66,7 @@
     {
       "requirement": "T12",
       "status": "open",
-      "reason": "Finish source rate/retry policies, authorized binary PDF/archive extraction and the full hostile-input/resource matrix."
+      "reason": "Qualify genuine source document families, broader archive/PDF cases, production shared rate policy and the remaining boundary matrix."
     },
     {
       "requirement": "T13",
@@ -81,7 +81,7 @@
     {
       "requirement": "T15",
       "status": "open",
-      "reason": "Complete selected trained GeoAI, remaining operation families, production execution roles and the unsealed termination/resource matrix."
+      "reason": "Complete broader required worker/scientific families, failure/replay and production role/quota qualification, genuine product evidence and remaining whole-task acceptance."
     },
     {
       "requirement": "T16",
@@ -166,12 +166,12 @@
     {
       "requirement": "T32",
       "status": "open",
-      "reason": "Complete registered replay-bundle integration and retained verification findings after prerequisite acceptance."
+      "reason": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review. Keep source/reference qualification distinct from native metric validation and binding-only replay."
     },
     {
       "requirement": "T33",
       "status": "open",
-      "reason": "Complete full wrapper adversarial/dimensional/covariance policy composition under admitted evidence."
+      "reason": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review; compose only eligible declared states with qualified constraints and compatible units/frames. No physical action or stronger verification claim follows from numerical acceptance."
     },
     {
       "requirement": "T34",
@@ -186,12 +186,12 @@
     {
       "requirement": "T36",
       "status": "open",
-      "reason": "Complete full native entity/facility/material graphs, concentration/revision charts, genuine geometry and approved large-data qualification."
+      "reason": "Complete shared semantic filter/as-of coordination, full physical effective-time graph semantics/inference provenance, genuine geometry and approved large-data qualification."
     },
     {
       "requirement": "T37",
       "status": "open",
-      "reason": "Finish native saved-read graphics/interaction qualification, ordered narrative revisions, genuine product/scenario/imagery comparisons and supported-host qualification."
+      "reason": "Complete remaining linked graph/chart/imagery/compare interactions, shared semantic filters/as-of coordination, explicit effective-time adjudication/inference provenance and genuine source, hardware and accessibility workflows."
     },
     {
       "requirement": "T38",
@@ -246,7 +246,7 @@
     {
       "requirement": "T48",
       "status": "open",
-      "reason": "Continue every outstanding source/product/UI/imagery/model/evaluation/production/release requirement; the complete order remains unaccepted."
+      "reason": "Continue all original T/F/M/D1 criteria: source rights and genuine dossiers, remaining native/browser/plugin/model/index/production/recovery/distribution work and independent benchmark/hardware/AT evidence."
     },
     {
       "requirement": "F01-F24-membership",
@@ -401,12 +401,12 @@
     {
       "requirement": "M05",
       "status": "open",
-      "reason": "Effective interval, complete playback/cancellation and linked panels across all workflows."
+      "reason": "Independent qualified effective interval/current-retained semantics, complete linked native panel and preview/committed state across all workflows."
     },
     {
       "requirement": "M06",
       "status": "open",
-      "reason": "Bind actual plugin visibility/order/opacity to the single registry; full editing and rollback."
+      "reason": "Extend the fixed point registry to qualified grouped/style/asset families; complete broader annotation editing, geometry conflicts and rollback workflows."
     },
     {
       "requirement": "M07",
@@ -431,7 +431,7 @@
     {
       "requirement": "M11",
       "status": "open",
-      "reason": "Dedicated lifecycle harness: repeated attach/detach, style reload, pending requests and resource accounting."
+      "reason": "Finish selected plugin capability/resource/memory matrix, broader layer families and actual host/accessibility acceptance."
     },
     {
       "requirement": "M12",
@@ -441,12 +441,12 @@
     {
       "requirement": "M13",
       "status": "open",
-      "reason": "Wire mounted control intents to authoritative layer registry; style reload/order/opacity persistence."
+      "reason": "Extend the same control/registry to each separately qualified asset family and grouped style/legend workflow; complete source-specific rights/frame metadata and named accessibility/memory acceptance."
     },
     {
       "requirement": "M14",
       "status": "open",
-      "reason": "Separate effective interval, bounded playback and full cancellation/gap/precision behavior."
+      "reason": "Role-qualified independent effective interval and current-retained UI; complete revision catalog/unknown-precision matrix, linked native panels and named accessibility/hardware acceptance."
     },
     {
       "requirement": "M15",
@@ -456,22 +456,22 @@
     {
       "requirement": "M16",
       "status": "open",
-      "reason": "Edit/cancel/revert, bounded polygon/line geometry and complete history UI."
+      "reason": "Complete remaining linked-native workflows, production actor/role qualification, genuine product decisions and named physical-host/assistive-technology observations with M15/M06/M07 dependencies."
     },
     {
       "requirement": "M17",
       "status": "open",
-      "reason": "Full authorized job status/progress/cancellation interface and race matrix; browser execution remains disabled."
+      "reason": "Qualify broader scientific/worker failure and replay profiles, production roles/quotas and genuine/native/physical/named AT acceptance. Unbound or unavailable capture remains explicit."
     },
     {
       "requirement": "M18",
       "status": "open",
-      "reason": "Remaining feature/point-cloud/range operations and corresponding cancellation/backpressure evidence."
+      "reason": "Complete full failed-worker diagnostics, broader scientific/replay profiles, production roles/quotas and genuine/native/physical/named AT acceptance."
     },
     {
       "requirement": "M19",
       "status": "open",
-      "reason": "General media/raster/point range delivery, quotas/eviction and decompression policy."
+      "reason": "Qualify rendered asset layers, broader media/decompression and genuine-source/production/hardware/AT criteria. Native accepted-attempt, asynchronous lifecycle and outcome retention are implemented at their bounded scope in docs/qualification/native-outcomes/report.md. Internal inspection grants no export permission; five-second status polling is not instantaneous revocation delivery."
     },
     {
       "requirement": "M20",
@@ -511,7 +511,7 @@
     {
       "requirement": "M27",
       "status": "open",
-      "reason": "Ordered revisioned narratives, rights-aware media/annotation steps, native graphics/interaction qualification and optional Storymaps qualification."
+      "reason": "Complete rights-aware media, native interactions and all optional narrative/reference qualification. Storymaps and external publication remain disabled."
     },
     {
       "requirement": "M28",

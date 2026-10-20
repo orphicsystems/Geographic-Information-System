@@ -1,0 +1,43 @@
+✔ original review time: before-first-review (12.771113ms)
+✔ original review time: inclusive-first-start (6.374385ms)
+✔ original review time: later-available-successor-is-not-yet-effective (5.597796ms)
+✔ original review time: exclusive-first-end-minus-one-ms (6.622725ms)
+✔ original review time: exclusive-first-end (4.478454ms)
+✔ original review time: equivalent-offset-keeps-original-label (4.980333ms)
+✔ original review time: future-authored-testimony-is-not-physical-prediction (9.081405ms)
+✔ original review time: explicit-eligible-successor-removes-open-predecessor (9.023194ms)
+✔ original review time: ineligible-successor-does-not-remove-predecessor (5.892846ms)
+✔ original review time: unpinned-predecessor-remains-disclosed (5.054582ms)
+✔ original review time: missing-later-pinned-review-does-not-extend-earlier-end (8.950358ms)
+✔ original review time: single-pinned-review-is-still-incomplete-history (4.636255ms)
+✔ original review time: conflicting-effective-heads (4.30655ms)
+✔ original review time: matching-verdicts-do-not-merge-independent-heads (4.92434ms)
+✔ original review time: independent-review-scopes-remain-separate (5.017397ms)
+✔ original review time: successor-on-other-relation-removes-old-testimony (4.470822ms)
+✔ original review time: future-other-relation-does-not-replace-current-scope-head (4.6054ms)
+✔ original review time: exact-millisecond-before-boundary (4.533134ms)
+✔ original review time: exact-millisecond-at-boundary (4.227143ms)
+✔ original review time: no-pinned-review-is-not-a-negative (4.038015ms)
+✔ original review time: missing-time (3.788688ms)
+✔ original review time: numeric-time (4.453027ms)
+✔ original review time: empty-time (4.80191ms)
+✔ original review time: blank-time (4.120036ms)
+✔ original review time: calendar-invalid (3.315151ms)
+✔ original review time: leap-second (2.856215ms)
+✔ original review time: sub-millisecond (2.504287ms)
+✔ original review time: naive-time (2.767014ms)
+✔ original review time: surrounding-whitespace (3.421979ms)
+✔ original review time: predecessor-scope-mismatch (3.202254ms)
+✔ original review time: physical-truth-promotion-refused (2.892198ms)
+✔ original review time: original-graph-clock-cannot-be-repurposed (2.148614ms)
+✔ original review time: other-availability-scope-refused (3.282793ms)
+✔ original review time: maximum-pinned-review-roots (7.400545ms)
+✔ original review time: excessive-pinned-review-roots-refused (6.22168ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 348.732364

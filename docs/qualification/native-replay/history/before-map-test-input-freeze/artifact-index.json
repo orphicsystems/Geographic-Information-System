@@ -1,0 +1,190 @@
+{
+  "schema": "wls.prior-qualification-snapshot.v1",
+  "sourceRevision": "sha256:3210c84dfce14e0a7675dd1a046360c2db5d1267f1578f84d3076dc35400ae24",
+  "sourceFiles": 701,
+  "reason": "Two actual map test/selection inputs were not included in the source freeze. Original tests, offline reconstruction, six bounds and two browser runs passed, but archive/freeze closure was incomplete. Finalization intentionally refused before task/acceptance changes.",
+  "archive": "local-results/wls-private-3210c84dfce1.zip",
+  "historicalPathHandling": "Original receipts retain original paths; same-named artifacts preserved in this history directory are the exact prior bytes, independent of later root receipts.",
+  "artifacts": [
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/admission-refactor.log",
+      "sha256": "db7887130a941031aed57774f9e7f176cb07d33f07558ebb278404c8c0a41409"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/bounds-driver.log",
+      "sha256": "1e582541b02c4e8614c2b33996bb68c98ad2cfd499c2cb6e8da7cec743b6d4cc"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/bounds-node.log",
+      "sha256": "11e79352b9fd1525e49211a5620bb581c81656effb7e39f94ca6819c6fd12c78"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/bounds.json",
+      "sha256": "b26779e30a38074dfb9dd32d84740ff16c3a30e448505028578248e0f8cc19d1"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/checkpoint-driver.log",
+      "sha256": "5e5d41be7ff11a1e315c66549266ee9dad7ab4deb5d4bbd2260c336156a26005"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/execution-browser.json",
+      "sha256": "63aead578690406083780e793cee3cf1f0b066f451fa3f9e173b0c35c62318f3"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/execution-browser.log",
+      "sha256": "eec686ceb43a6bdb20a9853945adb15f760ff2c5b5e98c8c23119a131cb99db2"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/input-metadata/github-review-pins.json",
+      "sha256": "b021d65c07c14fa26a7fca897a5ef52ab39e9427938c2ead7bee30df5ad16bf6"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/input-metadata/runtime-selection.json",
+      "sha256": "70b02048462d9c34c0734c960665611c570611b92fb7853f9e5c0f09b88c9b8a"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/measurement-driver.py.txt",
+      "sha256": "afb3ae672a30b6637e332490261ec09e5faff851a88f2d519ff7ca1d29f2dbaf"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/measurement-node.mjs.txt",
+      "sha256": "a291a76988e66c95605e28e4aa0ad4571a07256b87e41a59da2378f77494750f"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/missing-inputs.json",
+      "sha256": "300286057a3129b1c7f34ffdfefca101d3637903e5afb3e2cbbfaa3f12ca6325"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/node-development.log",
+      "sha256": "5f17e96d1d80e561824a0436a3e1843039ff7b696195d713fb3b360ef1d6defd"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/node-final-targeted.log",
+      "sha256": "55a8f571a1ca02fb230e8728bcecb23b78fce67233f2c64ee773e5d87fb5c440"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/node-lifecycle-development.log",
+      "sha256": "f3e46bfe088979647a264ff643d7666b10e76c09a8f68f12753562c9b6353463"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/node-lineage-development.log",
+      "sha256": "5dbe97d4194942920676d752763e6eb40cb3ca11eea5b89cf8dc645d310c98bd"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/package-build.log",
+      "sha256": "1267e1858fc141764c2624930a2f553264f268e5a73b891a2e69d7b653f925a7"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/plan-development.log",
+      "sha256": "9efcc3627cb07e2b6b2e7586908ac0a42eb09c2937d18c319937f338b9bad74c"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/plan-fixed.log",
+      "sha256": "0fa8c23d18b994d245ae68ab222f4e18ad50543539a62f3d6b98891697dda6a9"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/post-reconstruction-runtime.log",
+      "sha256": "fd5641e901b68234c583f79dd57d6292aa8ef653a791889c7baa16f22bfd207e"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/python-development.log",
+      "sha256": "448cb75f3e72b02a19b8bc2cc944d5e6c639dc5926ac438e680870a20d035525"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/checks.json",
+      "sha256": "b41d2402f133b145dbd0092596523b87b3c9301c7ea70548924e0ec7c6b2de37"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/clean-checkout.json",
+      "sha256": "125e6bc63183f77a3dd584a92c14954aceb5a4f5e021cf98dce82eec20eed6cc"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/clean-checkout.log",
+      "sha256": "b5c4f42d6a8327e7bf92594899980dda48710228f559c2f8d75448bf1fe5f13a"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/native-build.log",
+      "sha256": "bd78efc584786aedeff4a2938ba22269233ac68fe183a1ecbdd47ccc783b7a43"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/node.log",
+      "sha256": "54d8a4edc311f7ceaa4519270826b060a405c6370badcef8e982258182f166b5"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/private-package.json",
+      "sha256": "1267e1858fc141764c2624930a2f553264f268e5a73b891a2e69d7b653f925a7"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/python.log",
+      "sha256": "b9eba4f08be0c31c9ddfa991c92ccc810af4db6342a829bfe63f03aa2af2bd89"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/retrieval-build.log",
+      "sha256": "fcce12e8e9a3743502ec98eb1888a43a32489c10219b715f931aa40675ed5311"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/rust.log",
+      "sha256": "26a4f5a71b7de82e52a0593f6320df0db722d4663362a686283d130bee56d05c"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/source-manifest.json",
+      "sha256": "fe716c92a24d94917dffd64ca3819180d3fab3ac57b4fd4e73deb2fc370151d4"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/spatial-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/qualification-driver.log",
+      "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/rebind-retrieval.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/rebind-spatial.log",
+      "sha256": "3fe980a0f9709b0a2d093ea2a65202e1e589d4893ac71be4272c165923b9e527"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/retained-executions.png",
+      "sha256": "286c193b535aaf07b7af83d04e5b7d08da99bff55f747442d7649fbfa992428d"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/retained-source-browser.json",
+      "sha256": "d196bfa2031c127b0416b2b7216d138a8a49cf65714873534b1638dc6c5720a8"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/retained-source-browser.log",
+      "sha256": "15b4f7528dbf0ba23ecdf96408be5678bf04145b1c38717b568aa257d921a0f0"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/retained-source-forced-colors-390.png",
+      "sha256": "7c4e92333d0718636489c712d9f9267d85915ca896c3f5c628454bbe60462366"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/retained-source.png",
+      "sha256": "9ee721d14c403a6a4f22ce087dbdfc7f39e7b6fc464e861b884187840cf9a994"
+    },
+    {
+      "path": "docs/qualification/native-replay/history/before-map-test-input-freeze/runtime-pins.log",
+      "sha256": "8209781f08e9964e0e4241e4bd66ae9045e95b2c9877e9dcf5ca535e7fa21a13"
+    }
+  ]
+}

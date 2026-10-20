@@ -1,0 +1,28 @@
+
+> world-logistics-systems@0.1.0 typecheck
+> tsc --noEmit
+
+EVENT_REQUEST 1792469577378 set-cutoff 1 {"cutoff":"2026-10-18T17:00:00Z","mode":"system-available-as-of"}
+VIEW_RESPONSE 1792469577379 http://127.0.0.1:40237/api/state 200 0 undefined
+VIEW_RESPONSE 1792469577381 http://127.0.0.1:40237/api/event 200 1 undefined
+VIEW_RESPONSE 1792469577395 http://127.0.0.1:40237/api/projection?product=corridor&cutoff=2026-10-18T17%3A00%3A00Z&limit=100 200 2 undefined
+VIEW_RESPONSE 1792469578341 http://127.0.0.1:40237/api/saved-view 200 undefined undefined
+VIEW_RESPONSE 1792469578484 http://127.0.0.1:40237/api/saved-view/restore 200 3 undefined
+EVENT_REQUEST 1792469578876 set-cutoff 4 {"cutoff":"2026-10-18T17:00:00Z","mode":"system-available-as-of"}
+VIEW_RESPONSE 1792469578876 http://127.0.0.1:40237/api/state 200 3 undefined
+VIEW_RESPONSE 1792469578882 http://127.0.0.1:40237/api/event 200 4 undefined
+VIEW_RESPONSE 1792469578928 http://127.0.0.1:40237/api/projection?product=materials&cutoff=2026-10-18T17%3A00%3A00Z&limit=100 200 5 undefined
+VIEW_RESPONSE 1792469578942 http://127.0.0.1:40237/api/state 200 5 undefined
+EVENT_REQUEST 1792469579071 set-cutoff 6 {"cutoff":"2026-10-18T17:00:00Z","mode":"system-available-as-of"}
+VIEW_RESPONSE 1792469579087 http://127.0.0.1:40237/api/state 200 5 undefined
+VIEW_RESPONSE 1792469579090 http://127.0.0.1:40237/api/event 200 6 undefined
+VIEW_RESPONSE 1792469579103 http://127.0.0.1:40237/api/projection?product=corridor&cutoff=2026-10-18T17%3A00%3A00Z&limit=100 200 7 undefined
+HTTP_FAILURE http://127.0.0.1:40237/api/retrieval 403 {"schema":"wls.map-error.v1","status":"refused","code":"access-revoked","retryable":false}
+file:///tmp/wls-browser-retrieval-diagnostic.mjs:65
+ if(errors.length||external.length)throw Error('BROWSER_CONSOLE_OR_EXTERNAL_REQUEST');receipt.status='pass';
+                                         ^
+
+Error: BROWSER_CONSOLE_OR_EXTERNAL_REQUEST
+    at file:///tmp/wls-browser-retrieval-diagnostic.mjs:65:42
+
+Node.js v24.19.0

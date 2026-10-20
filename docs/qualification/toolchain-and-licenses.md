@@ -59,3 +59,19 @@ actual NCP contract runtime. requirements.hashed.lock and current/wheelhouse.jso
 all 12 Linux/CPython3.12 wheel files. These bytes were installed offline in a source-only
 copy. This is one-platform reproduction with provisioned caches, not universal portability.
 Private manual CI is configured but no runner execution is claimed.
+
+## PDF and environment continuation
+
+The additive static PDF operation pins pypdf 6.21.1 (BSD-3-Clause), exact wheel
+SHA-256 and all 59 installed Python source files. Its notice is retained in
+`pypdf-LICENSE.txt`; no PDF renderer, OCR or implicit model dependency is enabled.
+The current hashed Linux/Python 3.12 wheelhouse contains 14 distributions. Current
+qualification receipts distinguish this checkpoint from older counts above.
+
+The current cloud machine builds and tests the full Rust workspace, including
+Bevy, without requiring a new X11 development package installation. Browser
+observations use explicit Chromium 154.0.8037.57 and CPU SwiftShader. External
+Playwright 1.64.1 is a development observation tool, not an application dependency.
+Physical GPU, supported-hardware performance and named accessibility observations
+remain unqualified. Reusable environment configuration is saved separately from
+runtime validation and requires publication through the environment UI.

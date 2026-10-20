@@ -1,0 +1,16 @@
+✔ bounded geometry preserves coordinates and refuses crossings, ambiguity, touching and degeneracy (2.091559ms)
+✔ v1 hashes stay stable; v2 parent hashes, policy, scope and downgrade are strict (2.524796ms)
+✔ independent stores serialize a parent, preserve old bytes and reject a forged mixed history (37.250827ms)
+✔ v2 writes bind empty-link drafts, retry exactly, conflict and survive restart without cross-product exposure (98.650673ms)
+✔ rights revocation before-stage refuses and cleans staged geometry (15.101209ms)
+✔ rights revocation after-stage refuses and cleans staged geometry (12.006634ms)
+✔ two HTTP servers sharing storage publish one child and surface the other conflict (27.676249ms)
+✔ session expiry after staging refuses publication (9.122148ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 442.391645

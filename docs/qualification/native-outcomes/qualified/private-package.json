@@ -1,0 +1,8 @@
+{
+  "schema": "wls.private-package-check.v1",
+  "status": "pass",
+  "source_revision": "sha256:6100d71e467f8d82058d0e10683e95ce1d67e163a7e3eef3b05f7e98b89edfa2",
+  "files": 714,
+  "archive_digest": "sha256:8e56b722fd62330818c70416cd573432ee2c05e79820bc3924e3b71a4cc05fb4",
+  "release_accepted": false
+}

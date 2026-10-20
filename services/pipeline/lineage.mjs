@@ -40,7 +40,7 @@ export async function closureGuard(ledger,closure,product,cutoff){
   rows.push({qualificationRef:m.qualificationRecordRef,sourceId:m.sourceId,...(m.purpose===undefined?{}:{requiredPurposes:[m.purpose]})});
  }
  for(const r of closure.records.values()){const m=r.row.data.candidate.assertion.metadata,b=m?.accessBinding;
-  const industrial=['wls:industrial-evidence','wls:industrial-source-profile'].includes(r.row.predicate),scientific=['wls:scientific-input','wls:scientific-artifact'].includes(r.row.predicate),scene=['wls:scene-input','wls:scene-source-profile'].includes(r.row.predicate);
+  const industrial=['wls:industrial-evidence','wls:industrial-source-profile'].includes(r.row.predicate),scientific=['wls:scientific-input','wls:scientific-artifact','wls:source-attachment'].includes(r.row.predicate),scene=['wls:scene-input','wls:scene-source-profile'].includes(r.row.predicate);
   if((industrial||scientific||scene)&&!b)throw Error('LINEAGE_ACCESS_BINDING');
   if(b){if(Object.keys(b).sort().join(',')!=='qualificationRef,sourceId'||!closure.records.has(b.qualificationRef))throw Error('LINEAGE_ACCESS_BINDING');
   if(industrial||scientific||scene){const q=closure.records.get(b.qualificationRef);if(q.row.predicate!=='wls:rights-qualification'||!Array.isArray(parseStrict(q.bytes.toString('utf8')).recordRefs)||!parseStrict(q.bytes.toString('utf8')).recordRefs.includes(r.row.recordId))throw Error('LINEAGE_QUALIFICATION_SCOPE');}
@@ -48,7 +48,7 @@ export async function closureGuard(ledger,closure,product,cutoff){
   rows.push({qualificationRef:b.qualificationRef,sourceId:b.sourceId,...(industrial||scientific||scene?{requiredActions:['access'],requiredPurposes:industrial?['industrial-representation-inspection']:scene?['scene-metadata-inspection']:[m.purpose]}:{})});}}
  const guard={epoch,rows,product};await checkServing(ledger,epoch,rows,product);return guard;
 }
-export async function assertGuard(ledger,g){await checkServing(ledger,g.epoch,g.rows,g.product);}
+export async function assertGuard(ledger,g){return checkServing(ledger,g.epoch,g.rows,g.product);}
 export function describeLineage(closure,targetRefs,cutoff){
  return {schema:'wls.record-lineage.v1',targetRefs,cutoff,records:[...closure.records].map(([id,r])=>({id,kind:r.row.predicate,digest:r.row.data.candidate.provenance.artifactDigest,availableAt:r.row.data.candidate.knownAt,admittedAt:r.row.data.ruling.ruledAt})),edges:closure.edges,
   limitations:['Document dependency is not independent corroboration. Admission and hashes do not establish physical truth.']};

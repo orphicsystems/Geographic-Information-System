@@ -1,0 +1,8 @@
+file:///workspace/World-Logistics-System/tools/browser_graph_paths_walkthrough.mjs:89
+ if(receipt.errors.length||receipt.externalRequests.length||receipt.consoleErrors.some(e=>!e.expected))throw Error('BROWSER_ERROR_OR_EXTERNAL_REQUEST');
+                                                                                                             ^
+
+Error: BROWSER_ERROR_OR_EXTERNAL_REQUEST
+    at file:///workspace/World-Logistics-System/tools/browser_graph_paths_walkthrough.mjs:89:110
+
+Node.js v24.19.0

@@ -1,0 +1,27 @@
+{
+  "schema": "wls.product-chart-native-check.v1",
+  "status": "pass",
+  "scope": "Actual normalization/Ledger/review/NCP and native HTTP inspection with authored structural sources and permission declarations and Xvfb/lavapipe software rendering. No physical GPU, production, genuine source rights or named AT qualification.",
+  "sourceRevision": "sha256:eb926d086db5b1f97e24eda31367ba748ef567bb99380464e43e99a3a4183f43",
+  "binarySha256": "865664bfb2293ed58e79ab7e5a6bd33f6a844db2f2183893fe41988c5d06e932",
+  "xvfbSha256": "14e8ec7d8209bbaf105f9ade27a80b65f01709346690d18fbadb6116ada34912",
+  "softwareIcdSha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+  "screenshots": [
+    {
+      "path": "/workspace/World-Logistics-System/docs/qualification/product-charts/native/native-materials.png",
+      "sha256": "95f7797cdbed70c3cb384cece79d0ba0712489a431efb185d379d0f6f20ec1d2"
+    },
+    {
+      "path": "/workspace/World-Logistics-System/docs/qualification/product-charts/native/native-procurement.png",
+      "sha256": "3b8a19b569986f41124e6c0e267cd25599a468c911da7d83cec42f0d4c89c6a5"
+    }
+  ],
+  "checks": {
+    "twoNativeProducts": "pass",
+    "millisecondProjectionCutoff": "pass",
+    "noAnalysisOrAdmissionDuringReads": "pass",
+    "procurementRevocationClears": "pass",
+    "materialsRemainsReadable": "pass",
+    "softwareRendererObserved": "pass"
+  }
+}

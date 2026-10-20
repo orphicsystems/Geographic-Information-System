@@ -20,14 +20,14 @@ def inputs(source):
 def test_official_evidence_draft_never_self_authorizes_or_admits(source):
     packet = review_packet(source, inputs(source))
     assert packet['status'] == 'evidence-prepared-not-adjudicated' and not packet['canonicalAdmission']
-    assert packet['candidateCount'] == (3 if source == 'stb-service' else 30)
+    assert packet['candidateCount'] == {'stb-service': 3, 'seaway-notices': 30, 'statcan-series': 2}[source]
     assert set(packet['qualificationDraft']['gates']) == ACTIONS
     assert all(g['state'] == 'unknown' and g['reviewer'] is None for g in packet['qualificationDraft']['gates'].values())
     for action in ACTIONS:
         assert not evaluate(packet['qualificationDraft'], action, 'corridor', '2026-10-20T00:00:00Z')['allowed']
     if source == 'stb-service':
         assert packet['findings'][0]['declaredLicense'] is None
-    else:
+    elif source == 'seaway-notices':
         raw = inputs(source)['seaway-terms'][1]; anchor = packet['findings'][0]['locator']
         assert raw[anchor['byteStart']:anchor['byteEnd']].decode() == anchor['exactText']
 

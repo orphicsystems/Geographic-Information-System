@@ -1,0 +1,1995 @@
+{
+  "schema": "wls.domain-graph-display-corpus.v1",
+  "scopeNote": "Authored structural graph retained through native Ledger for software checks only. No genuine source, rights or physical acceptance.",
+  "scope": {
+    "product": "materials",
+    "projectionRef": "fixture:chart:materials:projection",
+    "cutoff": "2026-10-20T19:20:47.830Z",
+    "inputCutoff": "2026-10-19T00:20:00Z"
+  },
+  "graph": {
+    "schema": "wls.domain-graph.v1",
+    "product": "materials",
+    "projectionRef": "fixture:chart:materials:projection",
+    "purpose": "fixture:product-charts",
+    "inputCutoff": "2026-10-19T00:20:00Z",
+    "cutoff": "2026-10-20T19:20:47.830Z",
+    "association": "owner-configured",
+    "timeMode": "system-available-as-of",
+    "effectiveAt": null,
+    "activeAdjudication": "not-evaluated",
+    "nodes": [
+      {
+        "id": "fixture:graph:entity",
+        "kind": "wls:retrieval-node",
+        "digest": "sha256:364b2e17cfff38d4a33e80a7fb3844385e4e6d1581c4357ecef723e874d947e0",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source",
+        "nodeType": "entity",
+        "text": "Authored entity E",
+        "effectiveFrom": null,
+        "effectiveTo": null
+      },
+      {
+        "id": "fixture:graph:facility",
+        "kind": "wls:retrieval-node",
+        "digest": "sha256:eb767b86551e25cf9a7b2893cf67d7fa06727a6e0efd45899ee6ffc4f1ba5b01",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source",
+        "nodeType": "facility",
+        "text": "Authored facility F",
+        "effectiveFrom": null,
+        "effectiveTo": null
+      },
+      {
+        "id": "fixture:graph:material",
+        "kind": "wls:retrieval-node",
+        "digest": "sha256:0ace35e0d43d502779baf88673d7ce9d3344fa3fbb105ae80edae44336ea6316",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source",
+        "nodeType": "material",
+        "text": "Authored material M",
+        "effectiveFrom": null,
+        "effectiveTo": null
+      },
+      {
+        "id": "fixture:graph:source-node",
+        "kind": "wls:retrieval-node",
+        "digest": "sha256:27fc9b8e4547ce81d8809206e65f875340c19c10f502f27dff5b87d6812d2228",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source",
+        "nodeType": "source",
+        "text": "Original graph source",
+        "effectiveFrom": null,
+        "effectiveTo": null
+      }
+    ],
+    "relations": [
+      {
+        "id": "fixture:graph:owner",
+        "kind": "wls:retrieval-relation",
+        "digest": "sha256:5d14bd6ad4a9f9125b79fa0c6ab821e3e384168b47117e2d1ac10ddfe323913e",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:entity",
+          "fixture:graph:facility",
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source",
+        "sourceRef": "fixture:graph:entity",
+        "targetRef": "fixture:graph:facility",
+        "relationType": "owner",
+        "effectiveFrom": null,
+        "effectiveTo": null,
+        "inferenceBasis": "not-recorded",
+        "reviewRefs": [
+          "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+          "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339"
+        ]
+      },
+      {
+        "id": "fixture:graph:capability",
+        "kind": "wls:retrieval-relation",
+        "digest": "sha256:a6749c00dd5059886c6ae09844c2cd788986f22bfca3b71984f0cc074736f215",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:entity",
+          "fixture:graph:material",
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source",
+        "sourceRef": "fixture:graph:entity",
+        "targetRef": "fixture:graph:material",
+        "relationType": "capability-candidate",
+        "effectiveFrom": null,
+        "effectiveTo": null,
+        "inferenceBasis": "not-recorded",
+        "reviewRefs": []
+      }
+    ],
+    "reviewHistory": [
+      {
+        "id": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+        "kind": "wls:review-decision",
+        "digest": "sha256:70d194d5b3371add3c67f43bfde7cfd3e446c8c75bacbad2ca82ba0031f06aba",
+        "availableAt": "2026-10-19T00:05:00Z",
+        "admittedAt": "2026-10-19T00:05:00Z",
+        "inputRefs": [
+          "fixture:graph:owner"
+        ],
+        "sourceId": null,
+        "scopeKey": "fixture:graph:ownership",
+        "status": "accepted",
+        "authority": "fixture:graph-reviewer",
+        "reason": "Authored first reviewer accepts this declared ownership.",
+        "authoredAt": "2026-10-19T00:05:00Z",
+        "inputCutoff": "2026-10-19T00:00:00Z",
+        "effectiveFrom": "2026-10-19T00:00:00Z",
+        "effectiveTo": "2026-10-19T12:00:00Z",
+        "evidenceRefs": [
+          "fixture:graph:owner"
+        ],
+        "supersedesRefs": [],
+        "relationRefs": [
+          "fixture:graph:owner"
+        ],
+        "physicalTruthAttested": false
+      },
+      {
+        "id": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+        "kind": "wls:review-decision",
+        "digest": "sha256:652caecd1f5b13e58ea559d5ddb3f0ee1c99c8d33123100456900e287ae38a24",
+        "availableAt": "2026-10-19T00:10:00Z",
+        "admittedAt": "2026-10-19T00:10:00Z",
+        "inputRefs": [
+          "fixture:graph:owner",
+          "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a"
+        ],
+        "sourceId": null,
+        "scopeKey": "fixture:graph:ownership",
+        "status": "rejected",
+        "authority": "fixture:graph-reviewer",
+        "reason": "Authored later reviewer rejects this declared ownership.",
+        "authoredAt": "2026-10-19T00:10:00Z",
+        "inputCutoff": "2026-10-19T00:05:00Z",
+        "effectiveFrom": "2026-10-19T12:00:00Z",
+        "effectiveTo": null,
+        "evidenceRefs": [
+          "fixture:graph:owner"
+        ],
+        "supersedesRefs": [
+          "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a"
+        ],
+        "relationRefs": [
+          "fixture:graph:owner"
+        ],
+        "physicalTruthAttested": false
+      }
+    ],
+    "records": [
+      {
+        "id": "fixture:graph:terms",
+        "kind": "wls:source-terms",
+        "digest": "sha256:73205220a9c22d458150ca005bd6d27a45791ef70e9efd545d5a6a3fb6d50f36",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [],
+        "sourceId": null
+      },
+      {
+        "id": "fixture:graph:rights",
+        "kind": "wls:rights-qualification",
+        "digest": "sha256:219a922e139b4c7d693ed9d43d0ef2f4909a4ff857030bdf7e96771919454b79",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [],
+        "sourceId": null
+      },
+      {
+        "id": "fixture:graph:source",
+        "kind": "wls:graph-source",
+        "digest": "sha256:eb060af41b534477ab7ab2d5a1f448891f43e8b5917844e3003c12ba96ebe338",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [],
+        "sourceId": "fixture:graph-source"
+      },
+      {
+        "id": "fixture:graph:entity",
+        "kind": "wls:retrieval-node",
+        "digest": "sha256:364b2e17cfff38d4a33e80a7fb3844385e4e6d1581c4357ecef723e874d947e0",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source"
+      },
+      {
+        "id": "fixture:graph:facility",
+        "kind": "wls:retrieval-node",
+        "digest": "sha256:eb767b86551e25cf9a7b2893cf67d7fa06727a6e0efd45899ee6ffc4f1ba5b01",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source"
+      },
+      {
+        "id": "fixture:graph:material",
+        "kind": "wls:retrieval-node",
+        "digest": "sha256:0ace35e0d43d502779baf88673d7ce9d3344fa3fbb105ae80edae44336ea6316",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source"
+      },
+      {
+        "id": "fixture:graph:source-node",
+        "kind": "wls:retrieval-node",
+        "digest": "sha256:27fc9b8e4547ce81d8809206e65f875340c19c10f502f27dff5b87d6812d2228",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source"
+      },
+      {
+        "id": "fixture:graph:owner",
+        "kind": "wls:retrieval-relation",
+        "digest": "sha256:5d14bd6ad4a9f9125b79fa0c6ab821e3e384168b47117e2d1ac10ddfe323913e",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:entity",
+          "fixture:graph:facility",
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source"
+      },
+      {
+        "id": "fixture:graph:capability",
+        "kind": "wls:retrieval-relation",
+        "digest": "sha256:a6749c00dd5059886c6ae09844c2cd788986f22bfca3b71984f0cc074736f215",
+        "availableAt": "2026-10-19T00:00:00Z",
+        "admittedAt": "2026-10-19T00:00:00Z",
+        "inputRefs": [
+          "fixture:graph:entity",
+          "fixture:graph:material",
+          "fixture:graph:source"
+        ],
+        "sourceId": "fixture:graph-source"
+      },
+      {
+        "id": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+        "kind": "wls:review-decision",
+        "digest": "sha256:70d194d5b3371add3c67f43bfde7cfd3e446c8c75bacbad2ca82ba0031f06aba",
+        "availableAt": "2026-10-19T00:05:00Z",
+        "admittedAt": "2026-10-19T00:05:00Z",
+        "inputRefs": [
+          "fixture:graph:owner"
+        ],
+        "sourceId": null
+      },
+      {
+        "id": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+        "kind": "wls:review-decision",
+        "digest": "sha256:652caecd1f5b13e58ea559d5ddb3f0ee1c99c8d33123100456900e287ae38a24",
+        "availableAt": "2026-10-19T00:10:00Z",
+        "admittedAt": "2026-10-19T00:10:00Z",
+        "inputRefs": [
+          "fixture:graph:owner",
+          "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a"
+        ],
+        "sourceId": null
+      }
+    ],
+    "dependencies": [
+      {
+        "from": "fixture:graph:capability",
+        "to": "fixture:graph:entity",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:capability",
+        "to": "fixture:graph:material",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:capability",
+        "to": "fixture:graph:rights",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:capability",
+        "to": "fixture:graph:source",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:entity",
+        "to": "fixture:graph:rights",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:entity",
+        "to": "fixture:graph:source",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:facility",
+        "to": "fixture:graph:rights",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:facility",
+        "to": "fixture:graph:source",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:material",
+        "to": "fixture:graph:rights",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:material",
+        "to": "fixture:graph:source",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:owner",
+        "to": "fixture:graph:entity",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:owner",
+        "to": "fixture:graph:facility",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:owner",
+        "to": "fixture:graph:rights",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:owner",
+        "to": "fixture:graph:source",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:rights",
+        "to": "fixture:graph:terms",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:source-node",
+        "to": "fixture:graph:rights",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:source-node",
+        "to": "fixture:graph:source",
+        "role": "document-input"
+      },
+      {
+        "from": "fixture:graph:source",
+        "to": "fixture:graph:rights",
+        "role": "document-input"
+      },
+      {
+        "from": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+        "to": "fixture:graph:owner",
+        "role": "document-input"
+      },
+      {
+        "from": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+        "to": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+        "role": "document-input"
+      },
+      {
+        "from": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+        "to": "fixture:graph:owner",
+        "role": "document-input"
+      }
+    ],
+    "limitations": [
+      "Graph membership is owner-configured. Original document dependencies do not establish physical relationships or independent corroboration.",
+      "Typed v1 relations do not record an inference basis. Admission is not adjudication; unknown basis remains unknown.",
+      "Review statuses are original named-reviewer testimony with their own effective intervals. Active adjudication is not evaluated without a separately selected effective time.",
+      "Availability cutoff is not world-effective time. Layout positions are presentation only; no physical geometry or operational instruction is implied.",
+      "Only bounded existing records are read. No graph expansion, numerical analysis, source collection or admission is executed."
+    ],
+    "limits": {
+      "pins": 16,
+      "nodes": 32,
+      "relations": 64,
+      "reviews": 32,
+      "totalRoots": 256,
+      "pinBytes": 65536,
+      "readCalls": 8192,
+      "records": 512,
+      "inputBytes": 16777216,
+      "inventoryRows": 10000,
+      "outputBytes": 1048576,
+      "detailBytes": 32768,
+      "depth": 32,
+      "wallMs": 8000,
+      "concurrency": 2
+    }
+  },
+  "detail": {
+    "schema": "wls.domain-graph-record.v1",
+    "product": "materials",
+    "projectionRef": "fixture:chart:materials:projection",
+    "purpose": "fixture:product-charts",
+    "inputCutoff": "2026-10-19T00:20:00Z",
+    "cutoff": "2026-10-20T19:20:47.830Z",
+    "association": "owner-configured",
+    "record": {
+      "id": "fixture:graph:source",
+      "kind": "wls:graph-source",
+      "digest": "sha256:eb060af41b534477ab7ab2d5a1f448891f43e8b5917844e3003c12ba96ebe338",
+      "availableAt": "2026-10-19T00:00:00Z",
+      "admittedAt": "2026-10-19T00:00:00Z",
+      "inputRefs": [],
+      "sourceId": "fixture:graph-source"
+    },
+    "content": {
+      "encoding": "utf-8",
+      "value": "Original authored graph source: entity E, facility F and material M. Ownership is disputed in the subsequent review. This text establishes no physical fact.",
+      "complete": true,
+      "byteLength": 156,
+      "reason": null
+    },
+    "limitations": [
+      "Graph membership is owner-configured. Original document dependencies do not establish physical relationships or independent corroboration.",
+      "Typed v1 relations do not record an inference basis. Admission is not adjudication; unknown basis remains unknown.",
+      "Review statuses are original named-reviewer testimony with their own effective intervals. Active adjudication is not evaluated without a separately selected effective time.",
+      "Availability cutoff is not world-effective time. Layout positions are presentation only; no physical geometry or operational instruction is implied.",
+      "Only bounded existing records are read. No graph expansion, numerical analysis, source collection or admission is executed."
+    ],
+    "limits": {
+      "pins": 16,
+      "nodes": 32,
+      "relations": 64,
+      "reviews": 32,
+      "totalRoots": 256,
+      "pinBytes": 65536,
+      "readCalls": 8192,
+      "records": 512,
+      "inputBytes": 16777216,
+      "inventoryRows": 10000,
+      "outputBytes": 1048576,
+      "detailBytes": 32768,
+      "depth": 32,
+      "wallMs": 8000,
+      "concurrency": 2
+    }
+  },
+  "cases": [
+    {
+      "name": "original scoped graph",
+      "kind": "graph",
+      "changes": [],
+      "valid": true
+    },
+    {
+      "name": "original exact source bytes",
+      "kind": "record",
+      "changes": [],
+      "valid": true
+    },
+    {
+      "name": "/schema",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/schema",
+          "value": "graph"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/product",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/product",
+          "value": "procurement"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/projectionRef",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/projectionRef",
+          "value": "fixture:other"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/purpose",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/purpose",
+          "value": ""
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/cutoff",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/cutoff",
+          "value": "2026-10-19T00:00:00Z"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/inputCutoff",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/inputCutoff",
+          "value": "2026-10-19T00:00:00Z"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/association",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/association",
+          "value": "inferred"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/timeMode",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/timeMode",
+          "value": "world-effective-as-of"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/effectiveAt",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/effectiveAt",
+          "value": "2026-10-20T19:20:47.830Z"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/activeAdjudication",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/activeAdjudication",
+          "value": "accepted"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/limits/nodes",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/limits/nodes",
+          "value": 33
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/nodes/0/text",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/nodes/0/text",
+          "value": ""
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/nodes/0/nodeType",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/nodes/0/nodeType",
+          "value": ""
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/nodes/0/digest",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/nodes/0/digest",
+          "value": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/nodes/0/effectiveTo",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/nodes/0/effectiveTo",
+          "value": "2026-10-20T19:20:47.830Z"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/nodes/0/effectiveFrom",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/nodes/0/effectiveFrom",
+          "value": "not-a-date"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/nodes/0/sourceId",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/nodes/0/sourceId",
+          "value": {}
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/relations/0/sourceRef",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/relations/0/sourceRef",
+          "value": "fixture:absent"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/relations/0/targetRef",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/relations/0/targetRef",
+          "value": "fixture:absent"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/relations/0/inferenceBasis",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/relations/0/inferenceBasis",
+          "value": "adjudicated"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/relations/0/reviewRefs",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/relations/0/reviewRefs",
+          "value": []
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/reviewHistory/0/status",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/reviewHistory/0/status",
+          "value": "inferred"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/reviewHistory/0/physicalTruthAttested",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/reviewHistory/0/physicalTruthAttested",
+          "value": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/reviewHistory/0/evidenceRefs",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/reviewHistory/0/evidenceRefs",
+          "value": []
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/reviewHistory/0/relationRefs",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/reviewHistory/0/relationRefs",
+          "value": []
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/reviewHistory/0/authority",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/reviewHistory/0/authority",
+          "value": ""
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/reviewHistory/0/authoredAt",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/reviewHistory/0/authoredAt",
+          "value": "2026-10-19T00:06:00Z"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/reviewHistory/1/scopeKey",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/reviewHistory/1/scopeKey",
+          "value": "fixture:different"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/dependencies",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/dependencies",
+          "value": []
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/dependencies/0/role",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/dependencies/0/role",
+          "value": "physical-relationship"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/records/0/availableAt",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/records/0/availableAt",
+          "value": "2030-01-01T00:00:00Z"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/records/0/kind",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/records/0/kind",
+          "value": ""
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/nodes",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/nodes",
+          "value": [
+            {
+              "id": "fixture:graph:entity",
+              "kind": "wls:retrieval-node",
+              "digest": "sha256:364b2e17cfff38d4a33e80a7fb3844385e4e6d1581c4357ecef723e874d947e0",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [
+                "fixture:graph:source"
+              ],
+              "sourceId": "fixture:graph-source",
+              "nodeType": "entity",
+              "text": "Authored entity E",
+              "effectiveFrom": null,
+              "effectiveTo": null
+            },
+            {
+              "id": "fixture:graph:facility",
+              "kind": "wls:retrieval-node",
+              "digest": "sha256:eb767b86551e25cf9a7b2893cf67d7fa06727a6e0efd45899ee6ffc4f1ba5b01",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [
+                "fixture:graph:source"
+              ],
+              "sourceId": "fixture:graph-source",
+              "nodeType": "facility",
+              "text": "Authored facility F",
+              "effectiveFrom": null,
+              "effectiveTo": null
+            },
+            {
+              "id": "fixture:graph:material",
+              "kind": "wls:retrieval-node",
+              "digest": "sha256:0ace35e0d43d502779baf88673d7ce9d3344fa3fbb105ae80edae44336ea6316",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [
+                "fixture:graph:source"
+              ],
+              "sourceId": "fixture:graph-source",
+              "nodeType": "material",
+              "text": "Authored material M",
+              "effectiveFrom": null,
+              "effectiveTo": null
+            },
+            {
+              "id": "fixture:graph:source-node",
+              "kind": "wls:retrieval-node",
+              "digest": "sha256:27fc9b8e4547ce81d8809206e65f875340c19c10f502f27dff5b87d6812d2228",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [
+                "fixture:graph:source"
+              ],
+              "sourceId": "fixture:graph-source",
+              "nodeType": "source",
+              "text": "Original graph source",
+              "effectiveFrom": null,
+              "effectiveTo": null
+            },
+            {
+              "id": "fixture:graph:entity",
+              "kind": "wls:retrieval-node",
+              "digest": "sha256:364b2e17cfff38d4a33e80a7fb3844385e4e6d1581c4357ecef723e874d947e0",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [
+                "fixture:graph:source"
+              ],
+              "sourceId": "fixture:graph-source",
+              "nodeType": "entity",
+              "text": "Authored entity E",
+              "effectiveFrom": null,
+              "effectiveTo": null
+            }
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/records",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/records",
+          "value": [
+            {
+              "id": "fixture:graph:terms",
+              "kind": "wls:source-terms",
+              "digest": "sha256:73205220a9c22d458150ca005bd6d27a45791ef70e9efd545d5a6a3fb6d50f36",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [],
+              "sourceId": null
+            },
+            {
+              "id": "fixture:graph:rights",
+              "kind": "wls:rights-qualification",
+              "digest": "sha256:219a922e139b4c7d693ed9d43d0ef2f4909a4ff857030bdf7e96771919454b79",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [],
+              "sourceId": null
+            },
+            {
+              "id": "fixture:graph:source",
+              "kind": "wls:graph-source",
+              "digest": "sha256:eb060af41b534477ab7ab2d5a1f448891f43e8b5917844e3003c12ba96ebe338",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [],
+              "sourceId": "fixture:graph-source"
+            },
+            {
+              "id": "fixture:graph:entity",
+              "kind": "wls:retrieval-node",
+              "digest": "sha256:364b2e17cfff38d4a33e80a7fb3844385e4e6d1581c4357ecef723e874d947e0",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [
+                "fixture:graph:source"
+              ],
+              "sourceId": "fixture:graph-source"
+            },
+            {
+              "id": "fixture:graph:facility",
+              "kind": "wls:retrieval-node",
+              "digest": "sha256:eb767b86551e25cf9a7b2893cf67d7fa06727a6e0efd45899ee6ffc4f1ba5b01",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [
+                "fixture:graph:source"
+              ],
+              "sourceId": "fixture:graph-source"
+            },
+            {
+              "id": "fixture:graph:material",
+              "kind": "wls:retrieval-node",
+              "digest": "sha256:0ace35e0d43d502779baf88673d7ce9d3344fa3fbb105ae80edae44336ea6316",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [
+                "fixture:graph:source"
+              ],
+              "sourceId": "fixture:graph-source"
+            },
+            {
+              "id": "fixture:graph:source-node",
+              "kind": "wls:retrieval-node",
+              "digest": "sha256:27fc9b8e4547ce81d8809206e65f875340c19c10f502f27dff5b87d6812d2228",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [
+                "fixture:graph:source"
+              ],
+              "sourceId": "fixture:graph-source"
+            },
+            {
+              "id": "fixture:graph:owner",
+              "kind": "wls:retrieval-relation",
+              "digest": "sha256:5d14bd6ad4a9f9125b79fa0c6ab821e3e384168b47117e2d1ac10ddfe323913e",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [
+                "fixture:graph:entity",
+                "fixture:graph:facility",
+                "fixture:graph:source"
+              ],
+              "sourceId": "fixture:graph-source"
+            },
+            {
+              "id": "fixture:graph:capability",
+              "kind": "wls:retrieval-relation",
+              "digest": "sha256:a6749c00dd5059886c6ae09844c2cd788986f22bfca3b71984f0cc074736f215",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [
+                "fixture:graph:entity",
+                "fixture:graph:material",
+                "fixture:graph:source"
+              ],
+              "sourceId": "fixture:graph-source"
+            },
+            {
+              "id": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+              "kind": "wls:review-decision",
+              "digest": "sha256:70d194d5b3371add3c67f43bfde7cfd3e446c8c75bacbad2ca82ba0031f06aba",
+              "availableAt": "2026-10-19T00:05:00Z",
+              "admittedAt": "2026-10-19T00:05:00Z",
+              "inputRefs": [
+                "fixture:graph:owner"
+              ],
+              "sourceId": null
+            },
+            {
+              "id": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+              "kind": "wls:review-decision",
+              "digest": "sha256:652caecd1f5b13e58ea559d5ddb3f0ee1c99c8d33123100456900e287ae38a24",
+              "availableAt": "2026-10-19T00:10:00Z",
+              "admittedAt": "2026-10-19T00:10:00Z",
+              "inputRefs": [
+                "fixture:graph:owner",
+                "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a"
+              ],
+              "sourceId": null
+            },
+            {
+              "id": "fixture:graph:terms",
+              "kind": "wls:source-terms",
+              "digest": "sha256:73205220a9c22d458150ca005bd6d27a45791ef70e9efd545d5a6a3fb6d50f36",
+              "availableAt": "2026-10-19T00:00:00Z",
+              "admittedAt": "2026-10-19T00:00:00Z",
+              "inputRefs": [],
+              "sourceId": null
+            }
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/dependencies",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/dependencies",
+          "value": [
+            {
+              "from": "fixture:graph:capability",
+              "to": "fixture:graph:entity",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:capability",
+              "to": "fixture:graph:material",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:capability",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:capability",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:entity",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:entity",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:facility",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:facility",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:material",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:material",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:owner",
+              "to": "fixture:graph:entity",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:owner",
+              "to": "fixture:graph:facility",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:owner",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:owner",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:rights",
+              "to": "fixture:graph:terms",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:source-node",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:source-node",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:source",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+              "to": "fixture:graph:owner",
+              "role": "document-input"
+            },
+            {
+              "from": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+              "to": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+              "role": "document-input"
+            },
+            {
+              "from": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+              "to": "fixture:graph:owner",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:capability",
+              "to": "fixture:graph:entity",
+              "role": "document-input"
+            }
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/schema",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/schema",
+          "value": "record"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/purpose",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/purpose",
+          "value": "other:purpose"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/record/id",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/record/id",
+          "value": "fixture:graph:entity"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/record/digest",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/record/digest",
+          "value": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/content/value",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/content/value",
+          "value": "Altered original source"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/content/encoding",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/content/encoding",
+          "value": "html"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/content/byteLength",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/content/byteLength",
+          "value": -1
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/content/complete",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/content/complete",
+          "value": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/content/reason",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/content/reason",
+          "value": "hidden"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "/content/value",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/content/value",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "original hex bytes",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/content",
+          "value": {
+            "encoding": "hex",
+            "value": "4f726967696e616c20617574686f72656420677261706820736f757263653a20656e7469747920452c20666163696c697479204620616e64206d6174657269616c204d2e204f776e65727368697020697320646973707574656420696e207468652073756273657175656e74207265766965772e205468697320746578742065737461626c6973686573206e6f20706879736963616c20666163742e",
+            "complete": true,
+            "byteLength": 156,
+            "reason": null
+          }
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "explicit oversized record inspector",
+      "kind": "record",
+      "changes": [
+        {
+          "target": "detail",
+          "path": "/content",
+          "value": {
+            "encoding": null,
+            "value": null,
+            "complete": false,
+            "byteLength": 32769,
+            "reason": "Original content exceeds the bounded inspector."
+          }
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "empty pinned graph",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/nodes",
+          "value": []
+        },
+        {
+          "target": "graph",
+          "path": "/relations",
+          "value": []
+        },
+        {
+          "target": "graph",
+          "path": "/reviewHistory",
+          "value": []
+        },
+        {
+          "target": "graph",
+          "path": "/records",
+          "value": []
+        },
+        {
+          "target": "graph",
+          "path": "/dependencies",
+          "value": []
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "cyclic document inputs",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "/dependencies",
+          "value": [
+            {
+              "from": "fixture:graph:capability",
+              "to": "fixture:graph:entity",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:capability",
+              "to": "fixture:graph:material",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:capability",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:capability",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:entity",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:entity",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:facility",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:facility",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:material",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:material",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:owner",
+              "to": "fixture:graph:entity",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:owner",
+              "to": "fixture:graph:facility",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:owner",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:owner",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:rights",
+              "to": "fixture:graph:terms",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:source-node",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:source-node",
+              "to": "fixture:graph:source",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:source",
+              "to": "fixture:graph:rights",
+              "role": "document-input"
+            },
+            {
+              "from": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+              "to": "fixture:graph:owner",
+              "role": "document-input"
+            },
+            {
+              "from": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+              "to": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+              "role": "document-input"
+            },
+            {
+              "from": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+              "to": "fixture:graph:owner",
+              "role": "document-input"
+            },
+            {
+              "from": "fixture:graph:source",
+              "to": "fixture:graph:entity",
+              "role": "document-input"
+            }
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "extra public execution field",
+      "kind": "graph",
+      "changes": [
+        {
+          "target": "graph",
+          "path": "",
+          "value": {
+            "schema": "wls.domain-graph.v1",
+            "product": "materials",
+            "projectionRef": "fixture:chart:materials:projection",
+            "purpose": "fixture:product-charts",
+            "inputCutoff": "2026-10-19T00:20:00Z",
+            "cutoff": "2026-10-20T19:20:47.830Z",
+            "association": "owner-configured",
+            "timeMode": "system-available-as-of",
+            "effectiveAt": null,
+            "activeAdjudication": "not-evaluated",
+            "nodes": [
+              {
+                "id": "fixture:graph:entity",
+                "kind": "wls:retrieval-node",
+                "digest": "sha256:364b2e17cfff38d4a33e80a7fb3844385e4e6d1581c4357ecef723e874d947e0",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source",
+                "nodeType": "entity",
+                "text": "Authored entity E",
+                "effectiveFrom": null,
+                "effectiveTo": null
+              },
+              {
+                "id": "fixture:graph:facility",
+                "kind": "wls:retrieval-node",
+                "digest": "sha256:eb767b86551e25cf9a7b2893cf67d7fa06727a6e0efd45899ee6ffc4f1ba5b01",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source",
+                "nodeType": "facility",
+                "text": "Authored facility F",
+                "effectiveFrom": null,
+                "effectiveTo": null
+              },
+              {
+                "id": "fixture:graph:material",
+                "kind": "wls:retrieval-node",
+                "digest": "sha256:0ace35e0d43d502779baf88673d7ce9d3344fa3fbb105ae80edae44336ea6316",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source",
+                "nodeType": "material",
+                "text": "Authored material M",
+                "effectiveFrom": null,
+                "effectiveTo": null
+              },
+              {
+                "id": "fixture:graph:source-node",
+                "kind": "wls:retrieval-node",
+                "digest": "sha256:27fc9b8e4547ce81d8809206e65f875340c19c10f502f27dff5b87d6812d2228",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source",
+                "nodeType": "source",
+                "text": "Original graph source",
+                "effectiveFrom": null,
+                "effectiveTo": null
+              }
+            ],
+            "relations": [
+              {
+                "id": "fixture:graph:owner",
+                "kind": "wls:retrieval-relation",
+                "digest": "sha256:5d14bd6ad4a9f9125b79fa0c6ab821e3e384168b47117e2d1ac10ddfe323913e",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:entity",
+                  "fixture:graph:facility",
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source",
+                "sourceRef": "fixture:graph:entity",
+                "targetRef": "fixture:graph:facility",
+                "relationType": "owner",
+                "effectiveFrom": null,
+                "effectiveTo": null,
+                "inferenceBasis": "not-recorded",
+                "reviewRefs": [
+                  "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+                  "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339"
+                ]
+              },
+              {
+                "id": "fixture:graph:capability",
+                "kind": "wls:retrieval-relation",
+                "digest": "sha256:a6749c00dd5059886c6ae09844c2cd788986f22bfca3b71984f0cc074736f215",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:entity",
+                  "fixture:graph:material",
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source",
+                "sourceRef": "fixture:graph:entity",
+                "targetRef": "fixture:graph:material",
+                "relationType": "capability-candidate",
+                "effectiveFrom": null,
+                "effectiveTo": null,
+                "inferenceBasis": "not-recorded",
+                "reviewRefs": []
+              }
+            ],
+            "reviewHistory": [
+              {
+                "id": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+                "kind": "wls:review-decision",
+                "digest": "sha256:70d194d5b3371add3c67f43bfde7cfd3e446c8c75bacbad2ca82ba0031f06aba",
+                "availableAt": "2026-10-19T00:05:00Z",
+                "admittedAt": "2026-10-19T00:05:00Z",
+                "inputRefs": [
+                  "fixture:graph:owner"
+                ],
+                "sourceId": null,
+                "scopeKey": "fixture:graph:ownership",
+                "status": "accepted",
+                "authority": "fixture:graph-reviewer",
+                "reason": "Authored first reviewer accepts this declared ownership.",
+                "authoredAt": "2026-10-19T00:05:00Z",
+                "inputCutoff": "2026-10-19T00:00:00Z",
+                "effectiveFrom": "2026-10-19T00:00:00Z",
+                "effectiveTo": "2026-10-19T12:00:00Z",
+                "evidenceRefs": [
+                  "fixture:graph:owner"
+                ],
+                "supersedesRefs": [],
+                "relationRefs": [
+                  "fixture:graph:owner"
+                ],
+                "physicalTruthAttested": false
+              },
+              {
+                "id": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+                "kind": "wls:review-decision",
+                "digest": "sha256:652caecd1f5b13e58ea559d5ddb3f0ee1c99c8d33123100456900e287ae38a24",
+                "availableAt": "2026-10-19T00:10:00Z",
+                "admittedAt": "2026-10-19T00:10:00Z",
+                "inputRefs": [
+                  "fixture:graph:owner",
+                  "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a"
+                ],
+                "sourceId": null,
+                "scopeKey": "fixture:graph:ownership",
+                "status": "rejected",
+                "authority": "fixture:graph-reviewer",
+                "reason": "Authored later reviewer rejects this declared ownership.",
+                "authoredAt": "2026-10-19T00:10:00Z",
+                "inputCutoff": "2026-10-19T00:05:00Z",
+                "effectiveFrom": "2026-10-19T12:00:00Z",
+                "effectiveTo": null,
+                "evidenceRefs": [
+                  "fixture:graph:owner"
+                ],
+                "supersedesRefs": [
+                  "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a"
+                ],
+                "relationRefs": [
+                  "fixture:graph:owner"
+                ],
+                "physicalTruthAttested": false
+              }
+            ],
+            "records": [
+              {
+                "id": "fixture:graph:terms",
+                "kind": "wls:source-terms",
+                "digest": "sha256:73205220a9c22d458150ca005bd6d27a45791ef70e9efd545d5a6a3fb6d50f36",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [],
+                "sourceId": null
+              },
+              {
+                "id": "fixture:graph:rights",
+                "kind": "wls:rights-qualification",
+                "digest": "sha256:219a922e139b4c7d693ed9d43d0ef2f4909a4ff857030bdf7e96771919454b79",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [],
+                "sourceId": null
+              },
+              {
+                "id": "fixture:graph:source",
+                "kind": "wls:graph-source",
+                "digest": "sha256:eb060af41b534477ab7ab2d5a1f448891f43e8b5917844e3003c12ba96ebe338",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [],
+                "sourceId": "fixture:graph-source"
+              },
+              {
+                "id": "fixture:graph:entity",
+                "kind": "wls:retrieval-node",
+                "digest": "sha256:364b2e17cfff38d4a33e80a7fb3844385e4e6d1581c4357ecef723e874d947e0",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source"
+              },
+              {
+                "id": "fixture:graph:facility",
+                "kind": "wls:retrieval-node",
+                "digest": "sha256:eb767b86551e25cf9a7b2893cf67d7fa06727a6e0efd45899ee6ffc4f1ba5b01",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source"
+              },
+              {
+                "id": "fixture:graph:material",
+                "kind": "wls:retrieval-node",
+                "digest": "sha256:0ace35e0d43d502779baf88673d7ce9d3344fa3fbb105ae80edae44336ea6316",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source"
+              },
+              {
+                "id": "fixture:graph:source-node",
+                "kind": "wls:retrieval-node",
+                "digest": "sha256:27fc9b8e4547ce81d8809206e65f875340c19c10f502f27dff5b87d6812d2228",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source"
+              },
+              {
+                "id": "fixture:graph:owner",
+                "kind": "wls:retrieval-relation",
+                "digest": "sha256:5d14bd6ad4a9f9125b79fa0c6ab821e3e384168b47117e2d1ac10ddfe323913e",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:entity",
+                  "fixture:graph:facility",
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source"
+              },
+              {
+                "id": "fixture:graph:capability",
+                "kind": "wls:retrieval-relation",
+                "digest": "sha256:a6749c00dd5059886c6ae09844c2cd788986f22bfca3b71984f0cc074736f215",
+                "availableAt": "2026-10-19T00:00:00Z",
+                "admittedAt": "2026-10-19T00:00:00Z",
+                "inputRefs": [
+                  "fixture:graph:entity",
+                  "fixture:graph:material",
+                  "fixture:graph:source"
+                ],
+                "sourceId": "fixture:graph-source"
+              },
+              {
+                "id": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+                "kind": "wls:review-decision",
+                "digest": "sha256:70d194d5b3371add3c67f43bfde7cfd3e446c8c75bacbad2ca82ba0031f06aba",
+                "availableAt": "2026-10-19T00:05:00Z",
+                "admittedAt": "2026-10-19T00:05:00Z",
+                "inputRefs": [
+                  "fixture:graph:owner"
+                ],
+                "sourceId": null
+              },
+              {
+                "id": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+                "kind": "wls:review-decision",
+                "digest": "sha256:652caecd1f5b13e58ea559d5ddb3f0ee1c99c8d33123100456900e287ae38a24",
+                "availableAt": "2026-10-19T00:10:00Z",
+                "admittedAt": "2026-10-19T00:10:00Z",
+                "inputRefs": [
+                  "fixture:graph:owner",
+                  "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a"
+                ],
+                "sourceId": null
+              }
+            ],
+            "dependencies": [
+              {
+                "from": "fixture:graph:capability",
+                "to": "fixture:graph:entity",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:capability",
+                "to": "fixture:graph:material",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:capability",
+                "to": "fixture:graph:rights",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:capability",
+                "to": "fixture:graph:source",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:entity",
+                "to": "fixture:graph:rights",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:entity",
+                "to": "fixture:graph:source",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:facility",
+                "to": "fixture:graph:rights",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:facility",
+                "to": "fixture:graph:source",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:material",
+                "to": "fixture:graph:rights",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:material",
+                "to": "fixture:graph:source",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:owner",
+                "to": "fixture:graph:entity",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:owner",
+                "to": "fixture:graph:facility",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:owner",
+                "to": "fixture:graph:rights",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:owner",
+                "to": "fixture:graph:source",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:rights",
+                "to": "fixture:graph:terms",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:source-node",
+                "to": "fixture:graph:rights",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:source-node",
+                "to": "fixture:graph:source",
+                "role": "document-input"
+              },
+              {
+                "from": "fixture:graph:source",
+                "to": "fixture:graph:rights",
+                "role": "document-input"
+              },
+              {
+                "from": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+                "to": "fixture:graph:owner",
+                "role": "document-input"
+              },
+              {
+                "from": "wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339",
+                "to": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+                "role": "document-input"
+              },
+              {
+                "from": "wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a",
+                "to": "fixture:graph:owner",
+                "role": "document-input"
+              }
+            ],
+            "limitations": [
+              "Graph membership is owner-configured. Original document dependencies do not establish physical relationships or independent corroboration.",
+              "Typed v1 relations do not record an inference basis. Admission is not adjudication; unknown basis remains unknown.",
+              "Review statuses are original named-reviewer testimony with their own effective intervals. Active adjudication is not evaluated without a separately selected effective time.",
+              "Availability cutoff is not world-effective time. Layout positions are presentation only; no physical geometry or operational instruction is implied.",
+              "Only bounded existing records are read. No graph expansion, numerical analysis, source collection or admission is executed."
+            ],
+            "limits": {
+              "pins": 16,
+              "nodes": 32,
+              "relations": 64,
+              "reviews": 32,
+              "totalRoots": 256,
+              "pinBytes": 65536,
+              "readCalls": 8192,
+              "records": 512,
+              "inputBytes": 16777216,
+              "inventoryRows": 10000,
+              "outputBytes": 1048576,
+              "detailBytes": 32768,
+              "depth": 32,
+              "wallMs": 8000,
+              "concurrency": 2
+            },
+            "execute": "graph.run"
+          }
+        }
+      ],
+      "valid": false
+    }
+  ]
+}

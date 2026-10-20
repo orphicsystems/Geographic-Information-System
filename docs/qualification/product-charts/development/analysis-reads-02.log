@@ -1,0 +1,68 @@
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/findings (52.146934ms)
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/analysis (14.375023ms)
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/executions (11.850748ms)
+✔ saved view retains an earlier grant bound across later projection checks: read (13.140992ms)
+✔ saved view retains an earlier grant bound across later projection checks: restore (9.642787ms)
+✔ final response fence checks rights after synchronous session-clock preparation (10.627426ms)
+✔ an expired earlier narrative step is hidden while independently permitted steps survive (40.037076ms)
+✖ original material and reviewed procurement results survive reads and restart without admission (11059.291567ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12240.141296
+
+✖ failing tests:
+
+test at tests/product-analysis-read.test.mjs:11:1
+✖ original material and reviewed procurement results survive reads and restart without admission (11059.291567ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+  +   coverage: {
+  -   coverage: [Object: null prototype] {
+        reason: 'Only explicitly retained source captures are present; absent sources are gaps.',
+        state: 'partial'
+      },
+      cutoff: '2026-10-20T18:00:58.792Z',
+      executionRef: 'wls:ncp:execution-020f1faa56294d8daea02a459a086f94',
+      inputCutoff: '2026-10-19T00:20:00Z',
+  +   payload: {
+  -   payload: [Object: null prototype] {
+        classification: 'H6:390210',
+        coverage: 'partial',
+        denominator: 'sum of unsuppressed selected regional values',
+        hhi: '5/9',
+        inputRefs: [
+  ...
+        regions: [
+  +       {
+  -       [Object: null prototype] {
+            region: 'comtrade:partner:1',
+            share: '2/3',
+            value: '60'
+          },
+  +       {
+  -       [Object: null prototype] {
+            region: 'comtrade:partner:2',
+            share: '1/3',
+            value: '30'
+          }
+        ],
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/product-analysis-read.test.mjs:38:84)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { schema: 'wls.analysis-context.v1', product: 'materials', projectionRef: 'fixture:chart:materials:projection', cutoff: '2026-10-20T18:00:58.792Z', inputCutoff: '2026-10-19T00:20:00Z', executionRef: 'wls:ncp:execution-020f1faa56294d8daea02a459a086f94', resultRef: 'result-845545d9e51c4134a13bf3802c9fb664', payload: { schema: 'wls.material-exposure.v1', material: 'polypropylene-base-polymer', classification: 'H6:390210', period: '2025', unit: 'USD', observedTotal: '90', coverage: 'partial', denominator: 'sum of unsuppressed selected regional values', regions: [Array], hhi: '5/9', unresolved: [Array], inputRefs: [Array], limitations: [Array] }, coverage: { state: 'partial', reason: 'Only explicitly retained source captures are present; absent sources are gaps.' }, physicalAcceptance: 'not-established' },
+    expected: { schema: 'wls.analysis-context.v1', product: 'materials', projectionRef: 'fixture:chart:materials:projection', cutoff: '2026-10-20T18:00:58.792Z', inputCutoff: '2026-10-19T00:20:00Z', executionRef: 'wls:ncp:execution-020f1faa56294d8daea02a459a086f94', resultRef: 'result-845545d9e51c4134a13bf3802c9fb664', payload: { schema: 'wls.material-exposure.v1', material: 'polypropylene-base-polymer', classification: 'H6:390210', period: '2025', unit: 'USD', observedTotal: '90', coverage: 'partial', denominator: 'sum of unsuppressed selected regional values', regions: [Array], hhi: '5/9', unresolved: [Array], inputRefs: [Array], limitations: [Array] }, coverage: { state: 'partial', reason: 'Only explicitly retained source captures are present; absent sources are gaps.' }, physicalAcceptance: 'not-established' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

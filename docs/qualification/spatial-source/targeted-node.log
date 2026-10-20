@@ -1,0 +1,25 @@
+✔ actual admitted terminal product history is scoped, immutable and read-only across restart (18977.421917ms)
+✔ final delivery fences session and view after authorization: /api/analysis (22.280983ms)
+✔ final delivery fences session and view after authorization: /api/findings (17.484638ms)
+✔ final delivery fences session and view after authorization: /api/executions (13.477419ms)
+✔ final delivery fences session and view after authorization: /api/execution?ref=fixture:occurrence (25.680392ms)
+✔ Ledger-bound geometry -> NCP -> verification/packet preserves exact inputs and refuses rights and unit escalation (5396.192027ms)
+✔ all retained spatial operations preserve original sources, native identities and restart reads (8605.793227ms)
+✔ maximum source-byte, Point escaping and TIFF window profiles fit actual sealed native transport (6137.62395ms)
+ℹ {"profile":"escaped","sourceBytes":32768,"nativeResultBytes":31078,"occurrenceBytes":442669,"inspectionEnvelopeBytes":442729}
+ℹ {"profile":"dense","sourceBytes":32768,"nativeResultBytes":17268,"occurrenceBytes":275805,"inspectionEnvelopeBytes":275865}
+ℹ {"profile":"max-tiff","sourceBytes":32768,"nativeResultBytes":2584,"occurrenceBytes":167640,"inspectionEnvelopeBytes":167700}
+✔ closed Point/request profiles refuse malformed or over-budget inputs before execution (36.043226ms)
+✔ single-image Gray8 TIFF preflight refuses ambiguous tags, storage, frames and windows (52.173614ms)
+✔ source, request and transitive dependencies each need historical/current record-specific grants (15.997719ms)
+✔ rights expiry/revocation after execution retains the terminal record and blocks delivery (3112.443247ms)
+✔ native pipeline cancellation is retained; a late abort preserves completed outcome (4123.347825ms)
+✔ consistently rehashed and resealed raster pixels still must match retained source samples (3593.206786ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51956.403933

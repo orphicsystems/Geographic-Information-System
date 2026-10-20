@@ -1,0 +1,13 @@
+{
+  "schema": "wls.github-runner-discovery.v1",
+  "observedAt": "2026-10-20T11:47:51.551627+00:00",
+  "repository": "notationsystems/World-Logistics-System",
+  "repositoryId": 1424870323,
+  "privateRepositoryVerified": true,
+  "operation": "GET /repos/notationsystems/World-Logistics-System/actions/runners",
+  "httpStatus": 403,
+  "message": "Resource not accessible by integration",
+  "approvedRunnerDiscovered": false,
+  "workflowDispatched": false,
+  "scope": "Read-only discovery; no runner, account, workflow, secret or deployment was created."
+}

@@ -1,0 +1,581 @@
+{
+  "schema": "wls.corridor-tracks-checkpoint.v1",
+  "sourceRevision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+  "sourceFiles": 829,
+  "recordedAt": "2026-10-20T21:35:43.805177+00:00",
+  "localStages": 9,
+  "pythonTests": 818,
+  "nodeTests": 952,
+  "rustTests": 102,
+  "sharedCorridorTrackCases": 46,
+  "postReconstructionRuntimeTests": 17,
+  "upstreamSourcePins": 219,
+  "walkthroughs": {
+    "browser": {
+      "schema": "wls.corridor-tracks-browser-check.v1",
+      "status": "pass",
+      "scope": "53 authored CBSA-shaped reports through original normalization, Ledger and NCP; CPU Chromium and production browser/BFF. No genuine source rights, physical event/clearance, production or named AT acceptance.",
+      "sourceRevision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+      "checks": [
+        {
+          "eventAvailabilityEffectiveClocksSeparate": "pass",
+          "originalUnknownEndAndPossibleMatch": "pass",
+          "reportedNoDelayPreserved": "pass",
+          "keyboardExactSelectionAndSourceSupport": "pass",
+          "bounded24RecordWindows": "pass",
+          "orderPageAndFilterPreserveSelection": "pass"
+        },
+        {
+          "savedCutoffAndExactRecordRestore": "pass",
+          "savedBytesUnchanged": "pass"
+        },
+        {
+          "keyboardScrollableColumns": "pass",
+          "forcedColorsMobileContained": "pass"
+        },
+        {
+          "cutoffIntentClearsImmediately": "pass",
+          "lateScopeAndRevokedRepliesFenced": "pass",
+          "noAnalysisOrAdmissionDuringReads": "pass"
+        }
+      ],
+      "errors": [],
+      "externalRequests": [],
+      "phase": "revocation",
+      "browser": "154.0.8037.57",
+      "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+      "screenshots": [
+        {
+          "path": "docs/qualification/corridor-tracks/browser/corridor-tracks.png",
+          "sha256": "ca4457a0bc29b72f7f63beba65670a210d0184623fcb0b778780276e92beb485"
+        },
+        {
+          "path": "docs/qualification/corridor-tracks/browser/corridor-tracks-forced-colors-390.png",
+          "sha256": "a5bbfa6aaa224532db0742c7b5efb1443835115c6e998bd3aeada52dc6c60eef"
+        }
+      ]
+    },
+    "native": {
+      "schema": "wls.corridor-tracks-native-check.v1",
+      "status": "pass",
+      "scope": "Three authored CBSA-shaped reports through original normalization/Ledger/NCP and the native production widget; Xvfb/lavapipe software rendering. No physical GPU, production, genuine source rights or named AT qualification.",
+      "sourceRevision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+      "binarySha256": "980bee0de57f4905cf855842903eee72b68a815686fbd10d271f6b8e5e7d8eec",
+      "xvfbSha256": "14e8ec7d8209bbaf105f9ade27a80b65f01709346690d18fbadb6116ada34912",
+      "softwareIcdSha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+      "screenshots": [
+        {
+          "path": "/workspace/World-Logistics-System/docs/qualification/corridor-tracks/native/native-corridor.png",
+          "sha256": "b83ab35f0c1708105b4da254b8158a0dfb0281bcb4cea789991f92b167dab09e"
+        }
+      ],
+      "checks": {
+        "originalSeparateClocksAndOrder": "pass",
+        "unknownEndPossibleMatchAndNoDelayPreserved": "pass",
+        "exactOriginalIdAndSourceSupport": "pass",
+        "noAnalysisOrAdmissionDuringReads": "pass",
+        "sourceRevocationClears": "pass",
+        "softwareRendererObserved": "pass",
+        "selectionMethod": "Programmatic in this walk; actual pointer selection and virtualization are covered by the Rust widget test."
+      }
+    },
+    "productBrowser": {
+      "schema": "wls.product-chart-browser-check.v1",
+      "status": "pass",
+      "scope": "Actual normalization/Ledger/review/NCP with authored structural source and permission declarations. CPU Chromium; no genuine source rights, production, physical or named AT qualification.",
+      "sourceRevision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+      "checks": [
+        {
+          "exactFractionsTotalHhiAndCoverage": "pass",
+          "keyboardLinkedEvidenceSelection": "pass",
+          "approximateBarsLabeled": "pass"
+        },
+        {
+          "explicitRevisionChainAndOriginalSupport": "pass",
+          "recordedActionabilityPreserved": "pass",
+          "lateOtherProductSuppressed": "pass"
+        },
+        {
+          "cutoffIntentClearsImmediately": "pass",
+          "sourceRevocationFencesLateAnalysis": "pass",
+          "noAnalysisOrAdmissionOnReads": "pass",
+          "otherProductRemainsReadable": "pass"
+        }
+      ],
+      "errors": [],
+      "externalRequests": [],
+      "browser": "154.0.8037.57",
+      "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+    },
+    "productNative": {
+      "schema": "wls.product-chart-native-check.v1",
+      "status": "pass",
+      "scope": "Actual normalization/Ledger/review/NCP and native HTTP inspection with authored structural sources and permission declarations and Xvfb/lavapipe software rendering. No physical GPU, production, genuine source rights or named AT qualification.",
+      "sourceRevision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+      "binarySha256": "e2e6afcbd745c0a0c0b9cd5a611b301f142019d2fa731171a10b2f49858f337d",
+      "xvfbSha256": "14e8ec7d8209bbaf105f9ade27a80b65f01709346690d18fbadb6116ada34912",
+      "softwareIcdSha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+      "screenshots": [
+        {
+          "path": "/workspace/World-Logistics-System/docs/qualification/corridor-tracks/product-native/native-materials.png",
+          "sha256": "d8dc8db7027d5cf08eb1316c6efa966a3fc271b1dec1867a824ed4f0ba2ddda3"
+        },
+        {
+          "path": "/workspace/World-Logistics-System/docs/qualification/corridor-tracks/product-native/native-procurement.png",
+          "sha256": "578c64af0ad00a12797cb61eda8252ebca4b79b78e0771d64085d06844c8b6ca"
+        }
+      ],
+      "checks": {
+        "twoNativeProducts": "pass",
+        "millisecondProjectionCutoff": "pass",
+        "noAnalysisOrAdmissionDuringReads": "pass",
+        "procurementRevocationClears": "pass",
+        "materialsRemainsReadable": "pass",
+        "softwareRendererObserved": "pass"
+      }
+    },
+    "scienceBrowser": {
+      "schema": "wls.saved-scientific-browser-check.v1",
+      "status": "pass",
+      "scope": "Authored retained numerical records and source permissions; CPU Chromium; no physical, production or named accessibility acceptance.",
+      "sourceRevision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+      "checks": [
+        {
+          "authoredStaleStateTransportRefusalIgnored": "pass"
+        },
+        {
+          "keyboardSaveRestore": "pass",
+          "pendingSelectionRefused": "pass",
+          "exactOriginalReceipt": "pass"
+        },
+        {
+          "freshBffAndBrowserSession": "pass",
+          "originalNumericalDisclosure": "pass"
+        },
+        {
+          "independentScientificRevocation": "pass",
+          "savedBytesUnchanged": "pass",
+          "noReadTimeAnalysisOrAdmission": "pass"
+        }
+      ],
+      "errors": [],
+      "externalRequests": [],
+      "refusedResponses": [
+        {
+          "path": "/api/state",
+          "status": 400,
+          "code": "stale-retained-view"
+        },
+        {
+          "path": "/api/state",
+          "status": 400,
+          "code": "stale-retained-view"
+        },
+        {
+          "path": "/api/saved-view/restore",
+          "status": 403,
+          "code": "access-revoked"
+        },
+        {
+          "path": "/api/state",
+          "status": 403,
+          "code": "access-revoked"
+        }
+      ],
+      "browser": "154.0.8037.57",
+      "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+      "phase": "revocation",
+      "screenshot": "docs/qualification/corridor-tracks/science-browser/browser-restored-scientific.png",
+      "screenshotSha256": "334104dacb16d08fcec69ced89d256cc60daf858018009288fc39277699c246d"
+    },
+    "timeBrowser": {
+      "schema": "wls.availability-navigation-browser-check.v1",
+      "status": "pass",
+      "scope": "Synthetic fixture clock variants, CPU Chromium and actual slider 1.8.7; no genuine source, physical GPU or named assistive-technology acceptance.",
+      "checks": [
+        {
+          "queuedCancellation": "pass",
+          "newerIntentDuringReanchor": "pass",
+          "lostCommittedResponseRecovery": "pass"
+        },
+        {
+          "sameHourRecords": "pass",
+          "exactAvailabilitySelection": "pass",
+          "hourlyAnchor": "pass",
+          "rapidCoalescing": "pass",
+          "savedPrecisionAndRestore": "pass",
+          "playbackBound": "pass"
+        },
+        {
+          "previousCommittedLabel": "pass",
+          "supersededGetCancelled": "pass",
+          "lateReaderCannotCommit": "pass",
+          "explicitZeroPrecision": "pass"
+        },
+        {
+          "revocationClearsTimes": "pass",
+          "revocationRemovesSlider": "pass",
+          "lateRestoreAfterRevocation": "pass",
+          "statusAndCoverageCleared": "pass",
+          "unsupportedClockCountRemoved": "pass",
+          "lateStatusSuppressed": "pass"
+        },
+        {
+          "freshAuthorizedProjectionRestoresStatus": "pass",
+          "timeControlRestored": "pass",
+          "restoredControlNavigation": "pass",
+          "oneRestoredControl": "pass"
+        }
+      ],
+      "externalRequests": [],
+      "errors": [],
+      "sourceRevision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+      "browser": "154.0.8037.57",
+      "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+      "screenshot": "docs/qualification/corridor-tracks/time-browser/availability-navigation.png",
+      "accessLossScreenshot": "docs/qualification/corridor-tracks/time-browser/access-loss-status.png"
+    }
+  },
+  "sourceChangesFromPreviousCheckpoint": {
+    "added": [
+      "apps/bevy-dashboard/examples/corridor_tracks.rs",
+      "apps/bevy-dashboard/src/corridor_tracks.rs",
+      "contracts/golden-vectors/corridor-tracks-cases.json",
+      "contracts/golden-vectors/corridor-tracks-corpus.json",
+      "contracts/map-workbench/corridor-tracks.ts",
+      "tests/corridor-tracks.test.mjs",
+      "tools/browser_corridor_tracks_walkthrough.mjs",
+      "tools/corridor_track_fixture.mjs",
+      "tools/native_corridor_tracks_walkthrough.mjs"
+    ],
+    "changed": [
+      "apps/bevy-dashboard/src/lib.rs",
+      "apps/bevy-dashboard/src/product_analysis.rs",
+      "apps/bevy-dashboard/src/retained_analysis.rs",
+      "apps/map-workbench/product-charts.ts",
+      "apps/map-workbench/style.css",
+      "contracts/map-workbench/product-analysis.ts"
+    ]
+  },
+  "previousSourceRevision": "sha256:dc3cb2b748aa3bd3e1ac0a42e7f3e5d3db54057177e0b7ea5930ed18b7354df9",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+    "files": 835,
+    "archive_digest": "sha256:9f7593c34b0b37ab6a22fcc6832d8d893395f41a63acc5ac981333c1673b2c37",
+    "release_accepted": false
+  },
+  "unchangedWorkerBoundsEvidence": {
+    "sourceRevision": "sha256:50075d736804168d5aeed4b3e18baac8f8f6af4b5c76bbf6db71d92670de1cd5",
+    "verification": "docs/qualification/retained-recompiler/verification.json",
+    "rerun": false
+  },
+  "artifacts": [
+    {
+      "path": "docs/qualification/corridor-tracks/browser/corridor-tracks-forced-colors-390.png",
+      "sha256": "a5bbfa6aaa224532db0742c7b5efb1443835115c6e998bd3aeada52dc6c60eef"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/browser/corridor-tracks.png",
+      "sha256": "ca4457a0bc29b72f7f63beba65670a210d0184623fcb0b778780276e92beb485"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/browser/receipt.json",
+      "sha256": "915cd3ae68d2f87b21571418305359036f911004d7b9421df28b44849d90cb5b"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/browser-driver.log",
+      "sha256": "defed084e694856800e0168aaa0083bf36c68bdb9e1e2cef71f39f1a012f623d"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/contract.md",
+      "sha256": "eda24106784158084f1c58573ca7238efe52c11bf595a136274dfb9d3b2ebd78"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/browser-01/failed-corridor.png",
+      "sha256": "86ac1db7e28d1dc461e04ca09389345656bcb2753638e85141fb23f900e916bf"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/browser-01/receipt.json",
+      "sha256": "36ca374ad1175756ef69f565ce18c4be28533ffdf9bdd4eadd1517f759995fb7"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/browser-01.log",
+      "sha256": "af19ac64ec72350ba58272de5df9845cfeb4fdd9dc3f8421613a61f3a9587a8a"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/browser-02/corridor-tracks-forced-colors-390.png",
+      "sha256": "a9b42ce86b4fd9554be087a429d9135831d7697f0af6e4f36784fb9774ab4afc"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/browser-02/corridor-tracks.png",
+      "sha256": "81243a637d7227cb15d0a4306d3f6f65747e7763a08476b215e66bd24e9ffade"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/browser-02/receipt.json",
+      "sha256": "7a73d9cf774f511911894fd90dc9615dfe5ccd91fe3bad8e857bbcc3baa461db"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/browser-02.log",
+      "sha256": "5640ef423e183017a31f7f50e5dda9475756be4b131942e6f928567c13b8ab0c"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/contracts-node-01.log",
+      "sha256": "0c5b50b409d46dbe7e1757fc4739defcf91680209765a1d8f185f86561734755"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/contracts-node-02.log",
+      "sha256": "e8f9d687c293b483e55168abed948ad264c8c2aec1406a8598a7b6b2670dc13c"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/contracts-rust-01.log",
+      "sha256": "73d9b54d96672431ed8fc18f40af54f76f207d471af4c46fe266b6fa478fb3e3"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/contracts-rust-02.log",
+      "sha256": "4673416486e55002a93d1de7ae4f9cf90f24a718191cdbe1360f113fb386e5ab"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/fixture-01.log",
+      "sha256": "0e48f3e70d98302e5f5976555a978b3d8101d80c3069f5a51d0be9ae98614c3e"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/map-build-01.log",
+      "sha256": "1f449954886e60e3204650a2ef8c035c0d4ff0f9eda9f2b6b1203e2a202e37a1"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/native-01/corridor-tracks-display.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/native-01/corridor-tracks-native.log",
+      "sha256": "ffb7994470c63611f379c1b3750592357dfed124f178344d4fe1ebeba2be4557"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/native-01/native-corridor.png",
+      "sha256": "b1896af2d6e8a10cc3558c561a40868950ecf69fe9f565c42df98a14d0b02fa3"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/native-01/receipt.json",
+      "sha256": "0e87cc3351c889cd22408a540c58233fb85a52486440ef3ee3b9e288346b180f"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/native-01.log",
+      "sha256": "14b3e83cb17227bf3fc9853f854bba16d2db7374169d401860a4a1820d27a4a2"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/native-build-01.log",
+      "sha256": "6c802ae02e8f19476534ce5f5c388f7a8dc02578233670405aa2c6e745c4a70d"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/native-check-01.log",
+      "sha256": "5e0eed6eb955f24affce3644c61b6dde4249d473d19ab8165b94e4b3b44f2933"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/typecheck-01.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/typecheck-02.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/development/typecheck-03.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/native/corridor-tracks-display.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/native/corridor-tracks-native.log",
+      "sha256": "ffb7994470c63611f379c1b3750592357dfed124f178344d4fe1ebeba2be4557"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/native/native-corridor.png",
+      "sha256": "b83ab35f0c1708105b4da254b8158a0dfb0281bcb4cea789991f92b167dab09e"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/native/receipt.json",
+      "sha256": "361147772136f6a58cc9d3d17c058ae0bc29586afc404278abeb12fe019d502d"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/native-driver.log",
+      "sha256": "94762f09a1acbf2c3c60dbabafdf1087834476c969caeb8c4d9353c8a0c5abd7"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/native-examples-build.log",
+      "sha256": "59e339d2aa27cd2222fead9549dbc67b0a6e0d10e368fb0ddf49b9c9ba0ac0a3"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/package-build.log",
+      "sha256": "1e34a1241056e00fe9e92e41b0fd908daeb69393c841d75d181f40f859cef52c"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/post-reconstruction-runtime.log",
+      "sha256": "564c956497bdd334005c4066b5e19d98e1b068e31434bcc1adeb9ac83dd606cd"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/product-browser/procurement-revisions.png",
+      "sha256": "f7cf4a7bdb4d05b1ecae35765544439feb660589df4180ce5cdbb24e6f4951c6"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/product-browser/product-charts-browser.json",
+      "sha256": "a9237b5a8de345d902a15d79c04a328c66d1a2e9af45060f1b6ae0c6157c554e"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/product-browser/regional-concentration.png",
+      "sha256": "9d9358c19dfa2318720d45861758412b2b67fefa0fc5aa70d62ba85f35917925"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/product-browser-driver.log",
+      "sha256": "e48461b4b8e77927277ba851a35441154edf8e48b8a7181afebb493c481c80f1"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/product-native/native-materials.png",
+      "sha256": "d8dc8db7027d5cf08eb1316c6efa966a3fc271b1dec1867a824ed4f0ba2ddda3"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/product-native/native-procurement.png",
+      "sha256": "578c64af0ad00a12797cb61eda8252ebca4b79b78e0771d64085d06844c8b6ca"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/product-native/product-charts-display.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/product-native/product-charts-native.json",
+      "sha256": "e50c8a5c0c8ea9231d32729c629a8bd11a4e1ed678af8818497e0b8d7961a52d"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/product-native/product-charts-native.log",
+      "sha256": "6e913244b20cbb17e16d43d1bb54f85431124b632f1d33bf65d8a0dd2e77e306"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/product-native-driver.log",
+      "sha256": "53bee7d91c8ec9af1cd5019f49e4009e5be5830e344a73471b0cb1f402635c93"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualification-driver.log",
+      "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/checks.json",
+      "sha256": "8aaa5c4d9d6d335e505b05a231e08c6d5b70d7f0b3f60ac651ea0672e68d6c96"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/clean-checkout.json",
+      "sha256": "88119980dd5a4975682fafcae60c2fc375effa7595b24bce7c64612270ab21a0"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/clean-checkout.log",
+      "sha256": "fdd49b1290df8c3935476739544156f36f2919a3f4195bc6060078ae04741c99"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/native-build.log",
+      "sha256": "c9eb2b1bf7f4130d26f533cd800286c9bf9843959a55d65be5674af28dffcd65"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/node.log",
+      "sha256": "9c6c251ed66f7809a4bb4ca4bb371768dd8ef580215bd110660c2f02e01833d8"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/private-package.json",
+      "sha256": "1e34a1241056e00fe9e92e41b0fd908daeb69393c841d75d181f40f859cef52c"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/python.log",
+      "sha256": "ca488f4de467b2b2eadac625bff843deebdee2e01218dba4afb633682fb4bba0"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/release-gate.json",
+      "sha256": "34fe53a501df7c94637f380f403685519eefcd884e9b9a80e11c13b97cd9a4e7"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/retrieval-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/rust.log",
+      "sha256": "47dd678ec8b52ae7062a15fc72cf24c6ca11aa55eecdf212152dbde662b973d7"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/source-manifest.json",
+      "sha256": "33e8bbc8809c6d2eef9c5659dca96be67a90ad6e38e8ecd1a3ce0299d023a6ea"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/spatial-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/rebind-retrieval.log",
+      "sha256": "3fe980a0f9709b0a2d093ea2a65202e1e589d4893ac71be4272c165923b9e527"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/rebind-spatial.log",
+      "sha256": "3fe980a0f9709b0a2d093ea2a65202e1e589d4893ac71be4272c165923b9e527"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/reconstruction-driver.log",
+      "sha256": "b18b216c63cc0112da75e843b7690ef95051f89330eb995058c0678b9dba5867"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/report.md",
+      "sha256": "72287dacafe4f182f52e7dde4fe6565826132ed28a3004cb31b2b21346f99c74"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/runtime-pins.log",
+      "sha256": "c7e0f0c51b27b7fc84aaaf983b4fb439e954632339e5316f387a66780746679c"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/science-browser/browser-restored-scientific.png",
+      "sha256": "334104dacb16d08fcec69ced89d256cc60daf858018009288fc39277699c246d"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/science-browser/browser-saved-scientific.json",
+      "sha256": "fbf1b6a1cf969468c67a68b68047d3d5f799cdc31cbc32c7aedd9e6ee270e858"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/science-browser-driver.log",
+      "sha256": "fbf1b6a1cf969468c67a68b68047d3d5f799cdc31cbc32c7aedd9e6ee270e858"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/time-browser/access-loss-status.png",
+      "sha256": "0ec9ef5da88df67a58b8d1ef50ffd6a0334f0317bb9b5eff79e6108057e214db"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/time-browser/availability-navigation.png",
+      "sha256": "21fba257afe91e65f9a239d59d759bab0648de602bc4e6fdd9e9d3892776a1ce"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/time-browser/time-browser.json",
+      "sha256": "8580617647403989834f516d3bdbcd17da76241bcea9ebdfd4427378537fe75f"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/time-browser-driver.log",
+      "sha256": "ce92742b07f011eda0bce5918849a49ceb8fe3e23af342d1c3a832c82b01bd61"
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32
+}

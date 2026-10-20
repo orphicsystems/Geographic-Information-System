@@ -1,0 +1,342 @@
+[
+  {
+    "id": "retained-outcome-0",
+    "index": 0,
+    "patches": [],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "retained-outcome-1",
+    "index": 1,
+    "patches": [],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "retained-outcome-2",
+    "index": 2,
+    "patches": [],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "retained-outcome-3",
+    "index": 3,
+    "patches": [],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "retained-outcome-4",
+    "index": 4,
+    "patches": [],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "retained-outcome-5",
+    "index": 5,
+    "patches": [],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "retained-outcome-6",
+    "index": 6,
+    "patches": [],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "retained-outcome-7",
+    "index": 7,
+    "patches": [],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "wrong-schema",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "schema"
+        ],
+        "value": "wls.saved-scientific-selection.v2"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "no-permission-object",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "authorization"
+        ],
+        "value": {
+          "validUntil": 9007199254740991
+        }
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "no-native-output-cache",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "entry",
+          "output"
+        ],
+        "value": {}
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "empty-purpose",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "purpose"
+        ],
+        "value": ""
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "changed-purpose",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "purpose"
+        ],
+        "value": "fixture:other"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "changed-projection",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "projectionRef"
+        ],
+        "value": "fixture:other"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "wrong-product",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "product"
+        ],
+        "value": "materials"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "wrong-view-cutoff",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "cutoff"
+        ],
+        "value": "2026-10-18T00:00:00Z"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "changed-input-cutoff",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "inputCutoff"
+        ],
+        "value": "2026-10-18T00:00:00Z"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "future-input-cutoff",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "inputCutoff"
+        ],
+        "value": "2030-01-01T00:00:00Z"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "extra-scope-capability",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "execute"
+        ],
+        "value": true
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "changed-original-bytes",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "entry",
+          "occurrenceDigest"
+        ],
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "changed-result-digest",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "entry",
+          "resultDigest"
+        ],
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "malformed-receipt-identity",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "entry",
+          "nativeReceiptRef"
+        ],
+        "value": "receipt:arbitrary"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "future-admission",
+    "index": 0,
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "entry",
+          "admittedAt"
+        ],
+        "value": "2030-01-01T00:00:00Z"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "empty-current-history",
+    "index": 0,
+    "patches": [
+      {
+        "target": "history",
+        "path": [
+          "entries"
+        ],
+        "value": []
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "changed-current-purpose",
+    "index": 0,
+    "patches": [
+      {
+        "target": "history",
+        "path": [
+          "purpose"
+        ],
+        "value": "fixture:other"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "changed-current-output-identity",
+    "index": 0,
+    "patches": [
+      {
+        "target": "detail",
+        "path": [
+          "entry",
+          "nativeReceiptRef"
+        ],
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  }
+]

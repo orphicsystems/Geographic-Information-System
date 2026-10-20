@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'python'),str(ROOT/'adapters/vendor/data-intake')]
-from wls.source_transport import ENDPOINTS,capture
+from wls.source_transport import ENDPOINTS,capture_with_retry
 from wls.source_normalizers import normalize,NORMALIZERS
 from wls.intake import acquire,source_binding
 from wls.rights import evaluate
@@ -25,7 +25,9 @@ def collect(source_id,profile,root):
     receipt={};raw=None
     def fetch(_since):
         nonlocal receipt,raw
-        receipt,raw=capture(source_id,max_bytes=262144)
+        series,raw=capture_with_retry(source_id,max_bytes=262144)
+        receipt={**(series['attempts'][-1] if series['attempts'] else {'sourceId':source_id}),
+                 'status':series['status'],'captureSeries':series}
         if raw is None:raise OSError('fixed-source-capture-failed')
         return [(endpoint.url,raw.decode('utf-8'),receipt['receivedAt'])]
     source=SourceDefinition(source_id,source_id,'logistics','wls:'+source_id,capabilities=('incremental',))

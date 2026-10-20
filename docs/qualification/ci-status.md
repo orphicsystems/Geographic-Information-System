@@ -12,3 +12,9 @@ artifact uploads, notifications, production credentials or GPU jobs.
 
 The equivalent local CPU commands have run; their results are in current/checks.json.
 A clean environment and fully hashed wheelhouse still need packaging qualification.
+
+The 20 October runner-list read returned HTTP 403: “Resource not accessible by
+integration.” This proves that the current integration cannot inspect that API;
+it does not prove that no runner exists. Private Git, GraphQL repository identity
+and draft PR access work. No workflow was dispatched. Current local source-only
+reproduction is recorded independently from hosted qualification.

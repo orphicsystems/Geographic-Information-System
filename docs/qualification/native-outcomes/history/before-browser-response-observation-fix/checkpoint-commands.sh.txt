@@ -1,0 +1,24 @@
+set -e
+cd /workspace/World-Logistics-System
+source /workspace/.wls-tools/activate.sh
+python tools/build_spatial.py > docs/qualification/native-outcomes/rebind-spatial.log 2>&1
+python tools/build_retrieval.py > docs/qualification/native-outcomes/rebind-retrieval.log 2>&1
+node tools/build_framemapper_runtime.mjs > docs/qualification/native-outcomes/rebind-framemapper.log 2>&1
+python -m pytest -q tests/test_pdf_attachments.py tests/test_spatial_ncp.py tests/test_framemapper_ncp.py > docs/qualification/native-outcomes/post-reconstruction-runtime.log 2>&1
+python tools/check_runtime_pins.py > docs/qualification/native-outcomes/runtime-pins.log 2>&1
+python /tmp/wls-native-outcome-bounds.py > docs/qualification/native-outcomes/bounds-driver.log 2>&1
+node /tmp/wls-check-native-outcome-bounds.mjs > docs/qualification/native-outcomes/bounds-node.log 2>&1
+export WLS_PLAYWRIGHT_MODULE=/workspace/.wls-tools/browser/node_modules/playwright/index.mjs
+export WLS_CHROMIUM_EXECUTABLE=/usr/bin/chromium
+export WLS_OBSERVATION_DIRECTORY=docs/qualification/native-outcomes
+node tools/browser_retained_source_walkthrough.mjs > docs/qualification/native-outcomes/retained-source-browser.log 2>&1
+node tools/browser_execution_walkthrough.mjs > docs/qualification/native-outcomes/execution-browser.log 2>&1
+python tools/build_private_package.py local-results/wls-private-b8566f468c48.zip > docs/qualification/native-outcomes/package-build.log
+PYTHONPATH=python python - <<'PY'
+from pathlib import Path
+import json
+from wls.private_package import verify
+receipt=verify('local-results/wls-private-b8566f468c48.zip')
+assert receipt['status']=='pass' and receipt['source_revision']=='sha256:b8566f468c485aa38b7b060b813ebb0665eecb8aff063f8bb2c083f700c4d41e'
+Path('docs/qualification/current/private-package.json').write_text(json.dumps(receipt,indent=2)+'\n')
+PY

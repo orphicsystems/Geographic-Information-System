@@ -1,0 +1,3 @@
+REVIEW_TIME_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan
+REVIEW_TIME_NATIVE_RESTORED: fixture:graph:source · sha256:0fc52e115201f9b7f79d091b88291579e56f989a7e30a00b113276cc58f8aa90
+REVIEW_TIME_NATIVE_PASSED: exact original graph source restored through production saved worker

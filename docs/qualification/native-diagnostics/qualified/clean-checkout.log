@@ -1,0 +1,30 @@
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Looking in links: /workspace/World-Logistics-System/local-results/wheelhouse
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/attrs-26.1.0-py3-none-any.whl (from -r requirements.hashed.lock (line 1))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/iniconfig-2.3.1-py3-none-any.whl (from -r requirements.hashed.lock (line 2))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/jsonschema-4.25.1-py3-none-any.whl (from -r requirements.hashed.lock (line 3))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/jsonschema_specifications-2025.9.1-py3-none-any.whl (from -r requirements.hashed.lock (line 4))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/numpy-2.4.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r requirements.hashed.lock (line 5))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/packaging-26.3-py3-none-any.whl (from -r requirements.hashed.lock (line 6))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/pluggy-1.7.0-py3-none-any.whl (from -r requirements.hashed.lock (line 7))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/pygments-2.21.0-py3-none-any.whl (from -r requirements.hashed.lock (line 8))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/pytest-8.4.2-py3-none-any.whl (from -r requirements.hashed.lock (line 9))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/referencing-0.37.0-py3-none-any.whl (from -r requirements.hashed.lock (line 10))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r requirements.hashed.lock (line 11))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r requirements.hashed.lock (line 12))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/typing_extensions-4.16.0-py3-none-any.whl (from -r requirements.hashed.lock (line 13))
+Processing /workspace/World-Logistics-System/local-results/wheelhouse/pypdf-6.21.1-py3-none-any.whl (from -r requirements.hashed.lock (line 14))
+Installing collected packages: typing_extensions, rpds-py, pypdf, Pygments, pluggy, packaging, numpy, iniconfig, attrs, scipy, referencing, pytest, jsonschema-specifications, jsonschema
+Successfully installed Pygments-2.21.0 attrs-26.1.0 iniconfig-2.3.1 jsonschema-4.25.1 jsonschema-specifications-2025.9.1 numpy-2.4.3 packaging-26.3 pluggy-1.7.0 pypdf-6.21.1 pytest-8.4.2 referencing-0.37.0 rpds-py-2026.9.1 scipy-1.16.3 typing_extensions-4.16.0
+
+added 289 packages in 4s
+PASS: 212 verbatim upstream file identities
+framemapper-build pass
+spatial-build pass
+retrieval-build pass
+map-build pass
+python pass
+node pass
+typecheck pass
+rust pass
+native-build pass

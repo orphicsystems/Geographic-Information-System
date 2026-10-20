@@ -1,0 +1,14 @@
+START rebind-spatial.log
+FINISH rebind-spatial.log 0
+START rebind-retrieval.log
+FINISH rebind-retrieval.log 0
+START rebind-framemapper.log
+FINISH rebind-framemapper.log 0
+START post-reconstruction-runtime.log
+FINISH post-reconstruction-runtime.log 0
+START runtime-pins.log
+FINISH runtime-pins.log 0
+START source-panel-lifecycle-driver.log
+FINISH source-panel-lifecycle-driver.log 0
+START retained-source-browser-driver.log
+FINISH retained-source-browser-driver.log 1

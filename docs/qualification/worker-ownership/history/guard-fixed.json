@@ -1,0 +1,433 @@
+{
+  "schema": "wls.worker-ownership-regression-proposal.v1",
+  "scope": "Linux actual nested WorkerHost fixtures; no NCP or production claim",
+  "status": "pass",
+  "cases": [
+    {
+      "case": "cancel",
+      "status": "pass",
+      "readyIdentities": {
+        "supervisor": {
+          "pid": 82587,
+          "state": "R",
+          "ppid": 82558,
+          "pgrp": 82587,
+          "session": 82587,
+          "startTicks": 941039
+        },
+        "instrument": {
+          "pid": 82591,
+          "state": "R",
+          "ppid": 82587,
+          "pgrp": 82591,
+          "session": 82591,
+          "startTicks": 941044
+        },
+        "leaf": {
+          "pid": 82592,
+          "state": "R",
+          "ppid": 82591,
+          "pgrp": 82592,
+          "session": 82592,
+          "startTicks": 941048
+        }
+      },
+      "leafWasRunningBeforeAction": true,
+      "supervisorReturnCode": 0,
+      "supervisorStderr": "",
+      "supervisorResponse": {
+        "receipt": {
+          "status": "cancelled",
+          "output": null,
+          "exitCode": -9,
+          "elapsedSeconds": 0.10311732800073514,
+          "codeDigest": "fixture:outer",
+          "inputDigest": "sha256:7050eea195e1795f772dffd7a7316709894122e1373cdfcf7e982964a4e43cac",
+          "resourcePolicy": {
+            "input_bytes": 1048576,
+            "output_bytes": 1048576,
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 10,
+            "wall_seconds": 15
+          },
+          "nativeOutputBytesHex": null,
+          "nativeOutputDigest": null,
+          "diagnostic": "",
+          "isolation": "process/resource limits; trusted code only, not an OS network sandbox"
+        }
+      },
+      "leafStateBeforeCleanup": {
+        "pid": 82592,
+        "state": "Z",
+        "ppid": 82558,
+        "pgrp": 82592,
+        "session": 82592,
+        "startTicks": 941048
+      },
+      "leafStillAlive": false,
+      "instrumentStillAlive": false,
+      "expectedTerminalOutcomeMatches": true,
+      "cleanup": {
+        "reapedFixtureChildren": [
+          {
+            "pid": 82592,
+            "waitStatus": 9
+          }
+        ],
+        "leftoverFixtureProcesses": []
+      }
+    },
+    {
+      "case": "timeout",
+      "status": "pass",
+      "readyIdentities": {
+        "supervisor": {
+          "pid": 82594,
+          "state": "R",
+          "ppid": 82593,
+          "pgrp": 82594,
+          "session": 82594,
+          "startTicks": 941061
+        },
+        "instrument": {
+          "pid": 82595,
+          "state": "R",
+          "ppid": 82594,
+          "pgrp": 82595,
+          "session": 82595,
+          "startTicks": 941065
+        },
+        "leaf": {
+          "pid": 82596,
+          "state": "R",
+          "ppid": 82595,
+          "pgrp": 82596,
+          "session": 82596,
+          "startTicks": 941070
+        }
+      },
+      "leafWasRunningBeforeAction": true,
+      "supervisorReturnCode": 0,
+      "supervisorStderr": "",
+      "supervisorResponse": {
+        "receipt": {
+          "status": "time-limited",
+          "output": null,
+          "exitCode": -9,
+          "elapsedSeconds": 5.002260145000037,
+          "codeDigest": "fixture:outer",
+          "inputDigest": "sha256:283fb1bfe45583e2fc33f3061cf1450dfb0c7ad9d96a9a712b1e0741e642b3d2",
+          "resourcePolicy": {
+            "input_bytes": 1048576,
+            "output_bytes": 1048576,
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 10,
+            "wall_seconds": 5
+          },
+          "nativeOutputBytesHex": null,
+          "nativeOutputDigest": null,
+          "diagnostic": "",
+          "isolation": "process/resource limits; trusted code only, not an OS network sandbox"
+        }
+      },
+      "leafStateBeforeCleanup": {
+        "pid": 82596,
+        "state": "Z",
+        "ppid": 82593,
+        "pgrp": 82596,
+        "session": 82596,
+        "startTicks": 941070
+      },
+      "leafStillAlive": false,
+      "instrumentStillAlive": false,
+      "expectedTerminalOutcomeMatches": true,
+      "cleanup": {
+        "reapedFixtureChildren": [
+          {
+            "pid": 82596,
+            "waitStatus": 9
+          }
+        ],
+        "leftoverFixtureProcesses": []
+      }
+    },
+    {
+      "case": "instrument-crash",
+      "status": "pass",
+      "readyIdentities": {
+        "supervisor": {
+          "pid": 82598,
+          "state": "R",
+          "ppid": 82597,
+          "pgrp": 82598,
+          "session": 82598,
+          "startTicks": 941572
+        },
+        "instrument": {
+          "pid": 82599,
+          "state": "R",
+          "ppid": 82598,
+          "pgrp": 82599,
+          "session": 82599,
+          "startTicks": 941577
+        },
+        "leaf": {
+          "pid": 82600,
+          "state": "R",
+          "ppid": 82599,
+          "pgrp": 82600,
+          "session": 82600,
+          "startTicks": 941581
+        }
+      },
+      "leafWasRunningBeforeAction": true,
+      "supervisorReturnCode": 0,
+      "supervisorStderr": "",
+      "supervisorResponse": {
+        "receipt": {
+          "status": "failed",
+          "output": null,
+          "exitCode": -9,
+          "elapsedSeconds": 0.09197095300078217,
+          "codeDigest": "fixture:outer",
+          "inputDigest": "sha256:11a07cc4367a642f2e490376cb03f96f36141a44f80a890dc324afb7864089de",
+          "resourcePolicy": {
+            "input_bytes": 1048576,
+            "output_bytes": 1048576,
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 10,
+            "wall_seconds": 15
+          },
+          "nativeOutputBytesHex": null,
+          "nativeOutputDigest": null,
+          "diagnostic": "",
+          "isolation": "process/resource limits; trusted code only, not an OS network sandbox"
+        }
+      },
+      "leafStateBeforeCleanup": {
+        "pid": 82600,
+        "state": "Z",
+        "ppid": 82597,
+        "pgrp": 82600,
+        "session": 82600,
+        "startTicks": 941581
+      },
+      "leafStillAlive": false,
+      "instrumentStillAlive": false,
+      "expectedTerminalOutcomeMatches": true,
+      "cleanup": {
+        "reapedFixtureChildren": [
+          {
+            "pid": 82600,
+            "waitStatus": 9
+          }
+        ],
+        "leftoverFixtureProcesses": []
+      }
+    },
+    {
+      "case": "supervisor-kill",
+      "status": "pass",
+      "readyIdentities": {
+        "supervisor": {
+          "pid": 82602,
+          "state": "R",
+          "ppid": 82601,
+          "pgrp": 82602,
+          "session": 82602,
+          "startTicks": 941592
+        },
+        "instrument": {
+          "pid": 82603,
+          "state": "R",
+          "ppid": 82602,
+          "pgrp": 82603,
+          "session": 82603,
+          "startTicks": 941596
+        },
+        "leaf": {
+          "pid": 82604,
+          "state": "R",
+          "ppid": 82603,
+          "pgrp": 82604,
+          "session": 82604,
+          "startTicks": 941601
+        }
+      },
+      "leafWasRunningBeforeAction": true,
+      "supervisorReturnCode": -9,
+      "supervisorStderr": "",
+      "leafStateBeforeCleanup": {
+        "pid": 82604,
+        "state": "Z",
+        "ppid": 82601,
+        "pgrp": 82604,
+        "session": 82604,
+        "startTicks": 941601
+      },
+      "leafStillAlive": false,
+      "instrumentStillAlive": false,
+      "expectedTerminalOutcomeMatches": true,
+      "cleanup": {
+        "reapedFixtureChildren": [
+          {
+            "pid": 82603,
+            "waitStatus": 9
+          },
+          {
+            "pid": 82604,
+            "waitStatus": 9
+          }
+        ],
+        "leftoverFixtureProcesses": []
+      }
+    },
+    {
+      "case": "normal",
+      "status": "pass",
+      "readyIdentities": {
+        "supervisor": {
+          "pid": 82606,
+          "state": "R",
+          "ppid": 82605,
+          "pgrp": 82606,
+          "session": 82606,
+          "startTicks": 941612
+        },
+        "instrument": {
+          "pid": 82607,
+          "state": "R",
+          "ppid": 82606,
+          "pgrp": 82607,
+          "session": 82607,
+          "startTicks": 941617
+        },
+        "leaf": {
+          "pid": 82608,
+          "state": "R",
+          "ppid": 82607,
+          "pgrp": 82608,
+          "session": 82608,
+          "startTicks": 941622
+        }
+      },
+      "leafWasRunningBeforeAction": true,
+      "supervisorReturnCode": 0,
+      "supervisorStderr": "",
+      "supervisorResponse": {
+        "receipt": {
+          "status": "completed",
+          "output": {
+            "innerReceipt": {
+              "status": "completed",
+              "output": {
+                "fixtureLeafCompleted": true,
+                "pid": 82608
+              },
+              "exitCode": 0,
+              "elapsedSeconds": 0.060832033999759005,
+              "codeDigest": "fixture:inner",
+              "inputDigest": "sha256:30bbce89386b1e98b5129f79299e6e1e0b97e027f55ae536473c67760f8fba58",
+              "resourcePolicy": {
+                "input_bytes": 1048576,
+                "output_bytes": 1048576,
+                "memory_bytes": 1073741824,
+                "cpu_seconds": 10,
+                "wall_seconds": 30
+              },
+              "nativeOutputBytesHex": "7b22666978747572654c656166436f6d706c65746564223a20747275652c2022706964223a2038323630387d0a",
+              "nativeOutputDigest": "sha256:2ed99f46a682c59a63cd258155bd5365106cd4c6b492e6a68b19a3c9e16f57ec",
+              "diagnostic": null,
+              "isolation": "process/resource limits; trusted code only, not an OS network sandbox"
+            }
+          },
+          "exitCode": 0,
+          "elapsedSeconds": 0.13283387900082744,
+          "codeDigest": "fixture:outer",
+          "inputDigest": "sha256:30bbce89386b1e98b5129f79299e6e1e0b97e027f55ae536473c67760f8fba58",
+          "resourcePolicy": {
+            "input_bytes": 1048576,
+            "output_bytes": 1048576,
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 10,
+            "wall_seconds": 15
+          },
+          "nativeOutputBytesHex": "7b22696e6e657252656365697074223a207b22737461747573223a2022636f6d706c65746564222c20226f7574707574223a207b22666978747572654c656166436f6d706c65746564223a20747275652c2022706964223a2038323630387d2c202265786974436f6465223a20302c2022656c61707365645365636f6e6473223a20302e3036303833323033333939393735393030352c2022636f6465446967657374223a2022666978747572653a696e6e6572222c2022696e707574446967657374223a20227368613235363a33306262636538393338366231653938623531323966373932393965366531653062393765303237663535616535333634373363363737363066386662613538222c20227265736f75726365506f6c696379223a207b22696e7075745f6279746573223a20313034383537362c20226f75747075745f6279746573223a20313034383537362c20226d656d6f72795f6279746573223a20313037333734313832342c20226370755f7365636f6e6473223a2031302c202277616c6c5f7365636f6e6473223a2033307d2c20226e61746976654f75747075744279746573486578223a2022376232323636363937383734373537323635346336353631363634333666366437303663363537343635363432323361323037343732373536353263323032323730363936343232336132303338333233363330333837643061222c20226e61746976654f7574707574446967657374223a20227368613235363a32656439396634366136383263353961363363643235383135356264353336353130366364346336623439326536613638623139613363396531366635376563222c2022646961676e6f73746963223a206e756c6c2c202269736f6c6174696f6e223a202270726f636573732f7265736f75726365206c696d6974733b207472757374656420636f6465206f6e6c792c206e6f7420616e204f53206e6574776f726b2073616e64626f78227d7d0a",
+          "nativeOutputDigest": "sha256:c56843e0a9107e852806e85d92f0f2d56c42045718c9764948df5dd43b01fd5e",
+          "diagnostic": null,
+          "isolation": "process/resource limits; trusted code only, not an OS network sandbox"
+        }
+      },
+      "leafStateBeforeCleanup": null,
+      "leafStillAlive": false,
+      "instrumentStillAlive": false,
+      "expectedTerminalOutcomeMatches": true,
+      "cleanup": {
+        "reapedFixtureChildren": [],
+        "leftoverFixtureProcesses": []
+      }
+    },
+    {
+      "case": "supervisor-exception",
+      "status": "pass",
+      "readyIdentities": {
+        "supervisor": {
+          "pid": 82610,
+          "state": "R",
+          "ppid": 82609,
+          "pgrp": 82610,
+          "session": 82610,
+          "startTicks": 941637
+        },
+        "instrument": {
+          "pid": 82611,
+          "state": "R",
+          "ppid": 82610,
+          "pgrp": 82611,
+          "session": 82611,
+          "startTicks": 941641
+        },
+        "leaf": {
+          "pid": 82612,
+          "state": "R",
+          "ppid": 82611,
+          "pgrp": 82612,
+          "session": 82612,
+          "startTicks": 941646
+        }
+      },
+      "leafWasRunningBeforeAction": true,
+      "caughtException": {
+        "supervisorException": "RuntimeError",
+        "message": "fixture-supervisor-exception"
+      },
+      "leafStateBeforeCleanup": {
+        "pid": 82612,
+        "state": "Z",
+        "ppid": 82609,
+        "pgrp": 82612,
+        "session": 82612,
+        "startTicks": 941646
+      },
+      "leafStillAlive": false,
+      "instrumentStillAlive": false,
+      "supervisorStillAliveForExceptionCheck": true,
+      "supervisorReturnCode": 0,
+      "supervisorStderr": "",
+      "supervisorResponse": {
+        "supervisorException": "RuntimeError",
+        "message": "fixture-supervisor-exception"
+      },
+      "expectedTerminalOutcomeMatches": true,
+      "cleanup": {
+        "reapedFixtureChildren": [
+          {
+            "pid": 82612,
+            "waitStatus": 9
+          }
+        ],
+        "leftoverFixtureProcesses": []
+      }
+    }
+  ]
+}

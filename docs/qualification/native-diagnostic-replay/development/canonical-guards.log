@@ -1,0 +1,12 @@
+✔ diagnostic fixed CLI completes with original native result and separately authorized owner (1304.874266ms)
+✔ actual maximum failed native bytes independently cross-bind in Node (1885.847523ms)
+✔ legacy canonical replay intent precedes original native replay and immutable transport retries cannot execute twice (15758.360313ms)
+✔ diagnostic canonical replay intent precedes original native replay and immutable transport retries cannot execute twice (17988.896136ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38461.550825

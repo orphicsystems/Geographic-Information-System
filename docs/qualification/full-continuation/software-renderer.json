@@ -1,0 +1,75 @@
+{
+  "schema": "wls.software-renderer-checkpoint.v1",
+  "packages": [
+    {
+      "name": "libllvm19_1%3a19.1.7-3+b1_amd64.deb",
+      "sha256": "db0d614d61345ca710fb73e75105f1ec6e38898fa7b3aa99fa7eb7d8b0a11d57",
+      "metadata": [
+        "Package: libllvm19",
+        "Version: 1:19.1.7-3+b1",
+        "Architecture: amd64"
+      ]
+    },
+    {
+      "name": "libxfont2_1%3a2.0.6-1+deb13u1_amd64.deb",
+      "sha256": "79a7f56e4a0c7b1defa706c7b1f3076f7d80aaeea9de253b2a87406253319681",
+      "metadata": [
+        "Package: libxfont2",
+        "Version: 1:2.0.6-1+deb13u1",
+        "Architecture: amd64"
+      ]
+    },
+    {
+      "name": "mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+      "sha256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5",
+      "metadata": [
+        "Package: mesa-vulkan-drivers",
+        "Version: 25.0.7-2+deb13u1",
+        "Architecture: amd64"
+      ]
+    },
+    {
+      "name": "x11-xkb-utils_7.7+9_amd64.deb",
+      "sha256": "745e29c79bb435d057cdbf8bb59a35fa33e818e566cb754674f44d381ccd4317",
+      "metadata": [
+        "Package: x11-xkb-utils",
+        "Version: 7.7+9",
+        "Architecture: amd64"
+      ]
+    },
+    {
+      "name": "xkb-data_2.42-1_all.deb",
+      "sha256": "196ff18533382f64e057ea49df2bb486bd4275a4cc0917361edb560b8756dada",
+      "metadata": [
+        "Package: xkb-data",
+        "Version: 2.42-1",
+        "Architecture: all"
+      ]
+    },
+    {
+      "name": "xvfb_2%3a21.1.16-1.3+deb13u3_amd64.deb",
+      "sha256": "365da2b6c93339f34337c434a9489bb6411a240fa47b9f49693d3091745f28c2",
+      "metadata": [
+        "Package: xvfb",
+        "Version: 2:21.1.16-1.3+deb13u3",
+        "Architecture: amd64"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "/workspace/.wls-tools/software-display/root/usr/bin/Xvfb",
+      "sha256": "14e8ec7d8209bbaf105f9ade27a80b65f01709346690d18fbadb6116ada34912"
+    },
+    {
+      "path": "/workspace/.wls-tools/software-display/root/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so",
+      "sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2"
+    },
+    {
+      "path": "/workspace/.wls-tools/software-display/root/usr/share/vulkan/icd.d/lvp_icd.json",
+      "sha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7"
+    }
+  ],
+  "origin": "Signed Debian trixie InRelease/package indexes from https://deb.debian.org/debian; apt signature and package digest verification retained. Extracted under writable workspace; no system package replacement.",
+  "scope": "CPU lavapipe/Xvfb only, no physical GPU or supported-hardware acceptance."
+}

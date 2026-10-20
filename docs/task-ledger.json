@@ -1,6 +1,6 @@
 {
   "scope": "T01\u2013T48 unchanged",
-  "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+  "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
   "releaseDecision": "no-go",
   "tasks": [
     {
@@ -119,11 +119,11 @@
       "task": "T07",
       "title": "Build the first Bevy investigation slice",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:a30e9cc2a885484f6dd6650ab962bede48d91f5fae2844899d1cd31b9b0fe4e2",
       "status": "partial",
-      "workPerformed": "Native HTTP-linked views, map/globe projection, search, clock/evidence, counts and lineage; keyboard/failure isolation and software smoke pass.",
-      "evidence": "docs/qualification/native-smoke.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
+      "workPerformed": "Native HTTP-linked views, map/globe projection, search, clock/evidence, counts and lineage; keyboard/failure isolation and software smoke pass. Corrected browser access-loss status and time-coverage count clearing; late local callbacks cannot replace the unavailable notice. A fresh authorized view restores exactly one working time control. Fail-first and corrected CPU browser observations preserve late-restore/current-rights behavior; full production, genuine product and named AT acceptance remains open.",
+      "evidence": "docs/qualification/access-loss-status/report.md",
+      "commands": "Nine frozen stages, source-only offline reconstruction, 17 runtime rebind checks and three CPU browser walkthroughs: docs/qualification/access-loss-status/verification.json.",
       "nextAction": "Close prerequisites; finish all declared product and interaction requirements.",
       "supplementalEvidence": {
         "tasks": [
@@ -160,12 +160,12 @@
       "task": "T10",
       "title": "Bind existing Data Intake captures",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+      "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
       "status": "partial",
-      "workPerformed": "Native DAF page retention, durable started/outcome attempt receipts, cancellation/partial pagination, opaque checkpoint restart and redacted failure diagnostics tested. Source-pack continuation: fixed endpoints and bounded normalizers add STB rail, Seaway index, EPA facility and additive TED document-reference profiles. Real source-byte replay is checked through isolated native Ledger/NCP bindings. New research captures are not a completed production DAF/admission chain.",
-      "evidence": "docs/qualification/current/python.log",
+      "workPerformed": "Added fixed Seaway reference binding and source-qualified binary DAF capture with lossless envelope/original-byte identity separation. Individual bounded retry attempts and partial/cancelled outcomes remain visible. Tests use authored inputs.",
+      "evidence": "docs/qualification/full-continuation/report.md",
       "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
-      "nextAction": "Complete remaining importer/mineral and notice-body/attachment source workflows, qualified production bindings and genuine product captures.",
+      "nextAction": "Finish genuine source terms/actions, authorized captures and source-specific revisions; binary capture does not admit or interpret a notice.",
       "supplementalEvidence": {
         "tasks": [
           "F03",
@@ -199,12 +199,12 @@
       "task": "T12",
       "title": "Harden fetch, parser and worker boundaries",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+      "revision": "sha256:ca4d4502cf416bc043e06786bac27ef70687595a7b10f4019241024d4437dd8b",
       "status": "partial",
-      "workPerformed": "Exact URL, public-address-pinned TLS/no-redirect/body limits and SSRF tests; CPU worker cancellation/time/memory/output policies enforced. Direct source DNS blocked. Source-pack continuation: bounded row/byte/schema profiles reject duplicate identities, drifting accepted query parameters, malformed values, embedded TED payloads and unsafe document display URIs. Source-backed reference metadata creates no download capability.",
-      "evidence": "docs/qualification/current/python.log",
-      "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
-      "nextAction": "Finish source rate/retry policies, authorized binary PDF/archive extraction and the full hostile-input/resource matrix.",
+      "workPerformed": "Added bounded per-origin starts/retry policy and an additive pinned static PDF extraction worker. All installed parser source files are checked; active/external/form/object-stream/incremental/malformed/bomb inputs quarantine. Existing text/ZIP behavior remains compatible. Added early bounded native-recovery checkpoint/artifact preflight and fixed owner-process input/output/diagnostic/deadline/settlement checks; broader parser/production boundary criteria remain open.",
+      "evidence": "docs/qualification/native-attempts/report.md",
+      "commands": "Nine frozen stages, same-host reconstruction, 17 rebind checks, maximum native bounds and two CPU browsers: docs/qualification/native-attempts/verification.json. Whole-task acceptance remains partial.",
+      "nextAction": "Qualify genuine source document families, broader archive/PDF cases, production shared rate policy and the remaining boundary matrix.",
       "supplementalEvidence": {
         "tasks": [
           "F09",
@@ -256,12 +256,12 @@
       "task": "T15",
       "title": "Register bounded NCP execution contracts",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:c171150eaae545125405fc279d2b6dcff4456ff65a3fd6d31b6adecc74d07b17",
       "status": "partial",
-      "workPerformed": "Twenty-one core registered operations now include owner-resolved chronological event paths as well as exact aggregation and interval overlap. Separate native occurrence/result identities, sealed cancellation, malformed bindings, input closure and complete bounded wire output are tested.",
-      "evidence": "docs/qualification/continuation/report.md",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Complete selected trained GeoAI, remaining operation families, production execution roles and the unsealed termination/resource matrix.",
+      "workPerformed": "Registered the separate static PDF operation through unchanged native NCP occurrence ownership and Ledger retention; exact reopen, current rights, native IDs and cancellation are tested. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit. Owner-only retained Point/TIFF source preparation now binds exact admitted request/source references, purpose and historical/current access to the existing NCP operations. Native inspection validates original identities, recording and nested bytes without execution; terminal retention, cancellation and delivery fences pass. Added a one-operation owner-only native accepted-attempt bridge with a reviewed fixed code/resource profile, original Session artifacts, conservative interrupted-claim recovery and no browser execution route. Added a separately pinned bounded asynchronous native controller with original durable-claim observations, conservative unknown acceptance, targeted owned cancellation, queue/cache expiry, explicit read-only recovery and admission-only retry. Production roles and broader replay/diagnostic acceptance remain open. Added explicit completed-original native replay with an immutable canonical request guard/intent, reserved deterministic attempt, new native identities, read-only lineage recovery and separately retryable final canonical lineage retention. Unknown/recursive replay and production roles remain unqualified. Added explicit original non-success outcome retention and separately typed replay outcome lineage, preserving original native documents and null result, with current-rights fencing, partial admission retry, restart and unchanged successful-retention vectors. Full failed-worker diagnostics and production roles remain open. Added separately pinned bounded WorkerHost failure capture through original native artifact retention and refusal binding, with unbound/unknown recovery, original binary stream assembly, shared Node ownership and separately typed canonical retention. Actual native/Ledger partial retry, restart, revocation and eight-attempt maximum diagnostics pass. Broader failures/workers and production scope remain open. Qualified explicit diagnostic-profile replay of completed canonically retained originals, separate successful/non-successful replay lineage, original native identity preservation, immutable admission retries and read-only restart. Actual cancellation, checkpoint interruption and maximum replay bounds pass.",
+      "evidence": "docs/qualification/native-diagnostic-replay/report.md",
+      "commands": "Nine frozen stages, same-host offline reconstruction, 17 rebind checks, eight maximum execute attempts and one original plus seven maximum replay attempts: docs/qualification/native-diagnostic-replay/verification.json.",
+      "nextAction": "Complete broader required worker/scientific families, failure/replay and production role/quota qualification, genuine product evidence and remaining whole-task acceptance.",
       "supplementalEvidence": {
         "tasks": [
           "F02",
@@ -314,11 +314,11 @@
       "task": "T18",
       "title": "Build rights-aware retained evidence packets",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
       "status": "partial",
-      "workPerformed": "Scoped direct collector qualifications now propagate through industrial/scene/scientific documents and NCP result packet exports. Exact native occurrence reopening remains computation-free; access/purpose/expiry and redistribution are independent gates.",
-      "evidence": "docs/qualification/current/persistent-contexts.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
+      "workPerformed": "Scoped direct collector qualifications now propagate through industrial/scene/scientific documents and NCP result packet exports. Exact native occurrence reopening remains computation-free; access/purpose/expiry and redistribution are independent gates. Draft attachment results retain exact container/member and native execution/result identities, with rights-fenced computation-free reopening and retention-time revocation tests.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "commands": "See docs/qualification/attachments/verification.json for this draft; previous receipts remain scoped to their original revisions.",
       "nextAction": "Qualify genuine product packets, complete independent reconstruction and all production delivery/role policies.",
       "supplementalEvidence": {
         "tasks": [
@@ -345,10 +345,10 @@
       "task": "T20",
       "title": "Qualify the materials source pack",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+      "revision": "sha256:a7873b7d5bcf5fb0af6763e3cacf43702607662ed2a2233ba7f00c57bc680dcf",
       "status": "partial",
-      "workPerformed": "Genuine Comtrade, GLEIF and StatCan metadata/series inputs normalize exact values; scalar codes, periods and unqualified classification/units remain separate; suppressed missing values are unknown. Source-pack continuation: forty-eight genuine EPA facility query results preserve distinct FRS IDs, exact JSON spans, accepted name/state scope and transient query IDs. Legal entity, ownership, capability, material and coordinates remain unqualified; forged capability replay refuses.",
-      "evidence": "docs/qualification/current/python.log",
+      "workPerformed": "Genuine Comtrade, GLEIF and StatCan metadata/series inputs normalize exact values; scalar codes, periods and unqualified classification/units remain separate; suppressed missing values are unknown. Source-pack continuation: forty-eight genuine EPA facility query results preserve distinct FRS IDs, exact JSON spans, accepted name/state scope and transient query IDs. Legal entity, ownership, capability, material and coordinates remain unqualified; forged capability replay refuses. Added an evidence-bound StatCan review that resolves the fixed coordinate against actual retained dimension members, preserves exact UTF-8 member/footnote locators and refuses ambiguous or conflicting metadata. Unit/scalar, crosswalk, partner and action-rights qualification remain open.",
+      "evidence": "docs/qualification/annotation-continuation/report.md",
       "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
       "nextAction": "Complete importer/mineral adapters, StatCan units/editions/partners and exact source rights; adjudicate EPA/GLEIF/facility/material relationships and complete the genuine materials dossier.",
       "supplementalEvidence": {
@@ -367,11 +367,11 @@
       "task": "T21",
       "title": "Qualify the procurement source pack",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+      "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
       "status": "partial",
-      "workPerformed": "TED eForms 1.13 retains declared change references/reasons, sections, original-language passages and cancellation intent. Ambiguous identities/versions and invalid document-change declarations refuse. Source-pack continuation: the separate ted-notice-documents profile retains lot document IDs/languages/restrictions and inert references, with a distinct candidate namespace. Existing ted-notice outputs and historical normalization replay are unchanged.",
-      "evidence": "docs/qualification/closeout/report.md",
-      "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
+      "workPerformed": "TED eForms 1.13 retains declared change references/reasons, sections, original-language passages and cancellation intent. Ambiguous identities/versions and invalid document-change declarations refuse. Source-pack continuation: the separate ted-notice-documents profile retains lot document IDs/languages/restrictions and inert references, with a distinct candidate namespace. Existing ted-notice outputs and historical normalization replay are unchanged. Draft owner inspection handles already admitted UTF-8 text and supported ZIP members. Actual source acquisition, notice/lot linkage, PDF extraction and genuine amendment qualification remain open.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "commands": "See docs/qualification/attachments/verification.json for this draft; previous receipts remain scoped to their original revisions.",
       "nextAction": "Qualify CanadaBuys, genuine revision chains and authorized attachment bodies/extraction, source rights and original-language product decisions; reference-only fixtures do not satisfy them.",
       "continuationEvidence": "docs/qualification/continuation/report.md"
     },
@@ -437,11 +437,11 @@
       "task": "T25",
       "title": "Implement bounded RustGIS source inspection",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:29c4420d1020f42ab6aa2e032574e6a9ea8498a8f9fbfde189d6227cf108f395",
       "status": "partial",
-      "workPerformed": "Native RustGIS tiled COG decoder runs unchanged under bounded EPSG4326 window adapter and native NCP occurrence; selected tile/byte lineage tested.",
-      "evidence": "docs/qualification/current/rust.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
+      "workPerformed": "Native RustGIS tiled COG decoder runs unchanged under bounded EPSG4326 window adapter and native NCP occurrence; selected tile/byte lineage tested. Added original-Ledger-source preparation and reopening for closed Point collections and single-image uncompressed Gray8 TIFF windows. Strict source/frame/storage budgets, independent subset/sample validation, maximum sealed transport and resealed substitution refusal pass; no generic COG/source-truth claim. Owner-pinned original spatial asset handles now deliver exact retained Point/Gray8 bytes and bounded ranges with unchanged source/native identities and clocks. Real Ledger/NCP-to-HTTP tests cover original opaque keys, cache corruption, scopes, cancellation, expiry and revocation; no new execution or admission occurs during delivery. Added bounded internal source inspection: exact owner-configured opaque choices, original Point text/digest/clocks/provenance and metadata-only Gray8 TIFF. Actual native source selection and CPU browser lifecycle tests pass; no export grant or rendered/genuine-source acceptance is implied.",
+      "evidence": "docs/qualification/retained-source-ui/report.md",
+      "commands": "Frozen nine-stage checks, reconstruction/rebind and five browser receipts: docs/qualification/retained-source-ui/verification.json. Whole-task acceptance remains partial.",
       "nextAction": "Finish genuine image pair, polygon workflows, qualified datum transforms and range-source qualification.",
       "supplementalEvidence": {
         "tasks": [
@@ -544,23 +544,43 @@
       "task": "T32",
       "title": "Wrap Estimator Bench declared-reference evaluation",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:2add6b2a4949bfe50fba07d46594f655259e74a81f28fbffd4dbc403c7cdfefd",
       "status": "partial",
-      "workPerformed": "Actual Bench evaluate_samples and verify_replay_bundle allowlisted worker calls; declared metrics and unavailable truth tested; native bytes retained.",
-      "evidence": "docs/qualification/current/python.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Complete registered replay-bundle integration and retained verification findings after prerequisite acceptance."
+      "workPerformed": "Original Bench validators/evaluate_samples/verify_replay_bundle execute in the bounded native worker. Closed owner-only retained evaluation and replay binding now resolve source/reference/model/calibration dependencies from Ledger, preserve native JSON bytes/identities and unavailable metrics, retain sealed terminal outcomes and reopen without dispatch. All 158 unchanged upstream checks and actual Ledger/NCP permission, corruption, cancellation and recovery checks pass. Numerical replay remains indeterminate without separately configured fresh producers. Added bounded owner-pinned scientific history/detail under exact projection/input cutoff/purpose, original byte and native receipt checks, current source/view permissions, private delivery bindings and HTTP/MCP reads. Actual Ledger/NCP outcomes, permission/expiry, corruption, no-analysis/no-admission and local configuration checks pass; UI integration and whole-task acceptance remain open. Added browser/native retained scientific history/detail with exact receipt identities, original/corrected state and full covariance, native computation versus scientific dispositions, null metrics, bounded background reads, stale-response fences and independent scientific-source access clearing. Shared contracts and actual Ledger/NCP CPU browser/native walkthroughs pass; whole-task and genuine/physical/AT acceptance remain open.",
+      "evidence": "docs/qualification/retained-bench/report.md",
+      "commands": "Nine frozen stages; original 158 Bench checks; actual retained Ledger/NCP boundaries; same-host offline reconstruction; runtime pins/rebind and private archive: docs/qualification/retained-bench/verification.json.",
+      "nextAction": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review. Keep source/reference qualification distinct from native metric validation and binding-only replay.",
+      "scientificReadEvidence": {
+        "revision": "sha256:acb917a6b27d16506ab7d0a739a6434f6a10a68623e454588706b3804e1c5c42",
+        "report": "docs/qualification/scientific-reads/report.md",
+        "verification": "docs/qualification/scientific-reads/verification.json"
+      },
+      "scientificInterfaceEvidence": {
+        "revision": "sha256:73f387339cd784b0dfc3a7ccd5317d833259a603ec5e0dbba0cf82b81acf99ab",
+        "report": "docs/qualification/scientific-interface/report.md",
+        "verification": "docs/qualification/scientific-interface/verification.json"
+      }
     },
     {
       "task": "T33",
       "title": "Wrap State Recompiler exact-affine reconciliation",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:50075d736804168d5aeed4b3e18baac8f8f6af4b5c76bbf6db71d92670de1cd5",
       "status": "partial",
-      "workPerformed": "Actual exact-affine process wrapper retains native accepted/held/refused receipts and original candidates.",
-      "evidence": "docs/qualification/current/python.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Complete full wrapper adversarial/dimensional/covariance policy composition under admitted evidence."
+      "workPerformed": "The original exact-affine kernel now executes from independently retained request/state/constraint/policy/evidence bindings under the existing Ledger/NCP. Original native Unicode/number identities, candidates, covariance and accepted/held/refused receipts survive; malformed/cancelled NCP outcomes remain separate. Read-only reopen checks native bindings without solver execution. Seventy original kernel/CLI checks pass in the offline suite, and four additional original comparisons pass against exact clean FlowState/Telemetry Git pins. Actual Bench tolerance versus Recompiler exact-PSD behavior, underflow, dimensional bounds, source substitution, permissions and restart pass. Added bounded owner-pinned scientific history/detail under exact projection/input cutoff/purpose, original byte and native receipt checks, current source/view permissions, private delivery bindings and HTTP/MCP reads. Actual Ledger/NCP outcomes, permission/expiry, corruption, no-analysis/no-admission and local configuration checks pass; UI integration and whole-task acceptance remain open. Added browser/native retained scientific history/detail with exact receipt identities, original/corrected state and full covariance, native computation versus scientific dispositions, null metrics, bounded background reads, stale-response fences and independent scientific-source access clearing. Shared contracts and actual Ledger/NCP CPU browser/native walkthroughs pass; whole-task and genuine/physical/AT acceptance remain open.",
+      "evidence": "docs/qualification/retained-recompiler/report.md",
+      "commands": "Nine frozen stages; 70 original kernel/CLI checks and four separately pinned original provider comparisons; actual retained Ledger/NCP boundaries; same-host offline reconstruction; runtime pins/rebind and private archive: docs/qualification/retained-recompiler/verification.json.",
+      "nextAction": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review; compose only eligible declared states with qualified constraints and compatible units/frames. No physical action or stronger verification claim follows from numerical acceptance.",
+      "scientificReadEvidence": {
+        "revision": "sha256:acb917a6b27d16506ab7d0a739a6434f6a10a68623e454588706b3804e1c5c42",
+        "report": "docs/qualification/scientific-reads/report.md",
+        "verification": "docs/qualification/scientific-reads/verification.json"
+      },
+      "scientificInterfaceEvidence": {
+        "revision": "sha256:73f387339cd784b0dfc3a7ccd5317d833259a603ec5e0dbba0cf82b81acf99ab",
+        "report": "docs/qualification/scientific-interface/report.md",
+        "verification": "docs/qualification/scientific-interface/verification.json"
+      }
     },
     {
       "task": "T34",
@@ -615,12 +635,12 @@
       "task": "T36",
       "title": "Complete linked graph, charts, timeline and results",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:f80ab3d84e2ad73d9408029dd0b9bd34cba45f613b8ea475b7add3d6b23cf5db",
       "status": "partial",
-      "workPerformed": "Native/browser details now retain TED source-version and original-language fields plus reviewed change/status evidence. Existing map/results/evidence linkage remains; read AST graph witnesses use exact relationship revisions.",
-      "evidence": "docs/qualification/closeout/report.md",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Complete full native entity/facility/material graphs, concentration/revision charts, genuine geometry and approved large-data qualification.",
+      "workPerformed": "Native/browser details now retain TED source-version and original-language fields plus reviewed change/status evidence. Existing map/results/evidence linkage remains; read AST graph witnesses use exact relationship revisions. Corrected native availability chart grouping to full UTC dates/hours with explicit shown-row denominators and unknown/unsupported/after-cutoff groups; original-ID buttons link selection and stale generations preserve the shown chart. Six CPU calendar/UI semantic regressions pass; full graph/chart/product/physical/AT acceptance remains open. Native/browser inspectors now present retained typed graph paths with exact record/edge revisions, explicit partial/unknown semantics, bounded local pages and no implicit fetch or execution. Shared vectors, actual Rust traversal, CPU UI and delayed-response/revocation regressions pass; full domain graphs and genuine/physical/AT acceptance remain open. Added browser/native retained scientific history/detail with exact receipt identities, original/corrected state and full covariance, native computation versus scientific dispositions, null metrics, bounded background reads, stale-response fences and independent scientific-source access clearing. Shared contracts and actual Ledger/NCP CPU browser/native walkthroughs pass; whole-task and genuine/physical/AT acceptance remain open. Added original retained concentration charts and explicit procurement revision tracks in browser/native workbenches, exact evidence selection, bounded scoped HTTP/MCP reads, original-byte/result identity checks and current permission guards. Forty-six shared display cases and actual Ledger/NCP CPU browser/native walkthroughs pass; full graph/workflow and genuine physical/AT acceptance remain open. Added scoped original domain graphs in both clients with exact source inspection, explicit original review history, bounded HTTP/MCP reads, independent graph rights and stale-selection fences. Shared display contracts and actual CPU Ledger/restart/revocation walkthroughs pass; no active physical adjudication or unrecorded inference is invented. Remaining linked workflows and genuine acceptance remain open. Added shared exact receipt-age semantics and sortable filtered result pages with preserved domain selection. Browser keyboard-accessible 24-row windows and native virtualized rows expose structured age counts without changing retained analytical denominators. Shared cases, actual widget selection, three-product CPU walkthroughs and linked graph/product/time regressions pass; genuine source, hardware and named accessibility acceptance remains open. Added original corridor incident tracks in both clients with separate event/availability/effective-start ordering, original classifications, unknown ends and exact source clocks/text. Browser 24-record windows and native virtualized rows preserve exact selection; shared contract cases, actual pointer tests, retained Ledger/NCP CPU walks, saved cutoff restoration and revocation checks pass. Genuine source/physical/AT and remaining shared semantic/as-of workflows remain open. Added explicit original pinned review-time inspection in both clients, separate from availability, with scoped supersession/conflict handling and exact original record links. Additive closed saved profiles retain time across browser/native restarts and narrative steps. Shared cases, actual native input tests, CPU browser/native restoration, late-focus fences and revocation/file guards pass. Complete physical adjudication, shared semantic filters and genuine hardware/AT acceptance remain open.",
+      "evidence": "docs/qualification/graph-paths/report.md",
+      "commands": "Nine frozen stages, same-host offline reconstruction, 17 runtime rebind checks and two CPU browser walkthroughs: docs/qualification/graph-paths/verification.json.",
+      "nextAction": "Complete shared semantic filter/as-of coordination, full physical effective-time graph semantics/inference provenance, genuine geometry and approved large-data qualification.",
       "supplementalEvidence": {
         "tasks": [
           "F05",
@@ -630,18 +650,48 @@
         ],
         "register": "docs/followup/acceptance.json",
         "historicalBaseStatusPreserved": true
+      },
+      "scientificInterfaceEvidence": {
+        "revision": "sha256:73f387339cd784b0dfc3a7ccd5317d833259a603ec5e0dbba0cf82b81acf99ab",
+        "report": "docs/qualification/scientific-interface/report.md",
+        "verification": "docs/qualification/scientific-interface/verification.json"
+      },
+      "productChartEvidence": {
+        "revision": "sha256:eb926d086db5b1f97e24eda31367ba748ef567bb99380464e43e99a3a4183f43",
+        "report": "docs/qualification/product-charts/report.md",
+        "verification": "docs/qualification/product-charts/verification.json"
+      },
+      "domainGraphEvidence": {
+        "revision": "sha256:0ec417a514585b076c6d94a4553e48cecef7dfd761ee12bd08b5cf91d7909e02",
+        "report": "docs/qualification/domain-graphs/report.md",
+        "verification": "docs/qualification/domain-graphs/verification.json"
+      },
+      "receiptResultsEvidence": {
+        "revision": "sha256:950449172537fe10c59cca994d7d06e1495efeed3f5f7cfe49be3bceff251db4",
+        "report": "docs/qualification/receipt-results/report.md",
+        "verification": "docs/qualification/receipt-results/verification.json"
+      },
+      "corridorTracksEvidence": {
+        "revision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+        "report": "docs/qualification/corridor-tracks/report.md",
+        "verification": "docs/qualification/corridor-tracks/verification.json"
+      },
+      "reviewTimeEvidence": {
+        "revision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
+        "report": "docs/qualification/review-time/report.md",
+        "verification": "docs/qualification/review-time/verification.json"
       }
     },
     {
       "task": "T37",
       "title": "Complete evidence, comparisons and saved investigations",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:a30e9cc2a885484f6dd6650ab962bede48d91f5fae2844899d1cd31b9b0fe4e2",
       "status": "partial",
-      "workPerformed": "Private browser investigations now persist semantic view state, inert authored notes and exact successful text/typed read references. Native v2 saved views also preserve exact requests and require original attempt/snapshot identity on retained-only restoration. Restoring reauthorizes the original projection and retained read, preserves attempt/snapshot/packet identity, and creates no ranking, admission or NCP occurrence.",
-      "evidence": "docs/qualification/continuation/report.md",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Finish native saved-read graphics/interaction qualification, ordered narrative revisions, genuine product/scenario/imagery comparisons and supported-host qualification.",
+      "workPerformed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step\u2019s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass. Saved-view v3 also retains the exact comparison snapshot and host-owned point-layer presentation; comparison revocation clears both layer contexts. Current CPU browser checks include keyboard order/opacity and exact restore. Exact availability navigation now preserves millisecond cutoffs in saved-view v4 and exact comparisons; bounded slider playback, cancellation and saved restoration pass CPU browser checks. Additive geometry v2 adds bounded Point/LineString/Polygon draft/save/cancel/revert and exact parent/history with scope-bound evidence. Current access, session and cross-process conflict checks precede publication. Selected GeoEditor/Geoman and coordinate-order/cancellation/history UI regressions pass scoped CPU browser observations. Corrected browser access-loss status and time-coverage count clearing; late local callbacks cannot replace the unavailable notice. A fresh authorized view restores exactly one working time control. Fail-first and corrected CPU browser observations preserve late-restore/current-rights behavior; full production, genuine product and named AT acceptance remains open. Added browser/native retained scientific history/detail with exact receipt identities, original/corrected state and full covariance, native computation versus scientific dispositions, null metrics, bounded background reads, stale-response fences and independent scientific-source access clearing. Shared contracts and actual Ledger/NCP CPU browser/native walkthroughs pass; whole-task and genuine/physical/AT acceptance remain open. Added original retained concentration charts and explicit procurement revision tracks in browser/native workbenches, exact evidence selection, bounded scoped HTTP/MCP reads, original-byte/result identity checks and current permission guards. Forty-six shared display cases and actual Ledger/NCP CPU browser/native walkthroughs pass; full graph/workflow and genuine physical/AT acceptance remain open. Added exact scientific receipt selections to private browser/native saved investigations and browser narrative steps. Fresh original receipt/projection checks, pending-save refusal, generation/deadline/access fences and strict versioned files pass shared contracts and actual CPU restart/revocation walkthroughs. Full workflows and genuine hardware/accessibility acceptance remain open. Added scoped original domain graphs in both clients with exact source inspection, explicit original review history, bounded HTTP/MCP reads, independent graph rights and stale-selection fences. Shared display contracts and actual CPU Ledger/restart/revocation walkthroughs pass; no active physical adjudication or unrecorded inference is invented. Remaining linked workflows and genuine acceptance remain open. Added shared exact receipt-age semantics and sortable filtered result pages with preserved domain selection. Browser keyboard-accessible 24-row windows and native virtualized rows expose structured age counts without changing retained analytical denominators. Shared cases, actual widget selection, three-product CPU walkthroughs and linked graph/product/time regressions pass; genuine source, hardware and named accessibility acceptance remains open. Added exact persisted original graph selections in browser v6/native v4, shared canonical commitments, fresh full-scope access preflight, pending-save refusal, guarded narrative steps and atomic native multi-pane validation. CPU browser and separate native save/reopen/revoked processes preserve original source and file bytes without analysis/admission; saved scientific and graph/time regressions pass. Genuine source, hardware, named accessibility and remaining linked workflows remain open. Added original corridor incident tracks in both clients with separate event/availability/effective-start ordering, original classifications, unknown ends and exact source clocks/text. Browser 24-record windows and native virtualized rows preserve exact selection; shared contract cases, actual pointer tests, retained Ledger/NCP CPU walks, saved cutoff restoration and revocation checks pass. Genuine source/physical/AT and remaining shared semantic/as-of workflows remain open. Added explicit original pinned review-time inspection in both clients, separate from availability, with scoped supersession/conflict handling and exact original record links. Additive closed saved profiles retain time across browser/native restarts and narrative steps. Shared cases, actual native input tests, CPU browser/native restoration, late-focus fences and revocation/file guards pass. Complete physical adjudication, shared semantic filters and genuine hardware/AT acceptance remain open.",
+      "evidence": "docs/qualification/access-loss-status/report.md",
+      "commands": "Nine frozen stages, source-only offline reconstruction, 17 runtime rebind checks and three CPU browser walkthroughs: docs/qualification/access-loss-status/verification.json.",
+      "nextAction": "Complete remaining linked graph/chart/imagery/compare interactions, shared semantic filters/as-of coordination, explicit effective-time adjudication/inference provenance and genuine source, hardware and accessibility workflows.",
       "supplementalEvidence": {
         "tasks": [
           "F03",
@@ -651,17 +701,57 @@
         ],
         "register": "docs/followup/acceptance.json",
         "historicalBaseStatusPreserved": true
+      },
+      "scientificInterfaceEvidence": {
+        "revision": "sha256:73f387339cd784b0dfc3a7ccd5317d833259a603ec5e0dbba0cf82b81acf99ab",
+        "report": "docs/qualification/scientific-interface/report.md",
+        "verification": "docs/qualification/scientific-interface/verification.json"
+      },
+      "productChartEvidence": {
+        "revision": "sha256:eb926d086db5b1f97e24eda31367ba748ef567bb99380464e43e99a3a4183f43",
+        "report": "docs/qualification/product-charts/report.md",
+        "verification": "docs/qualification/product-charts/verification.json"
+      },
+      "savedScientificEvidence": {
+        "revision": "sha256:ae23c60e4e25d90e9dbf44efdf8f4a95006615faac7218d3559a1064815781a3",
+        "report": "docs/qualification/saved-scientific/report.md",
+        "verification": "docs/qualification/saved-scientific/verification.json"
+      },
+      "domainGraphEvidence": {
+        "revision": "sha256:0ec417a514585b076c6d94a4553e48cecef7dfd761ee12bd08b5cf91d7909e02",
+        "report": "docs/qualification/domain-graphs/report.md",
+        "verification": "docs/qualification/domain-graphs/verification.json"
+      },
+      "receiptResultsEvidence": {
+        "revision": "sha256:950449172537fe10c59cca994d7d06e1495efeed3f5f7cfe49be3bceff251db4",
+        "report": "docs/qualification/receipt-results/report.md",
+        "verification": "docs/qualification/receipt-results/verification.json"
+      },
+      "savedGraphEvidence": {
+        "revision": "sha256:dc3cb2b748aa3bd3e1ac0a42e7f3e5d3db54057177e0b7ea5930ed18b7354df9",
+        "report": "docs/qualification/saved-graph/report.md",
+        "verification": "docs/qualification/saved-graph/verification.json"
+      },
+      "corridorTracksEvidence": {
+        "revision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+        "report": "docs/qualification/corridor-tracks/report.md",
+        "verification": "docs/qualification/corridor-tracks/verification.json"
+      },
+      "reviewTimeEvidence": {
+        "revision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
+        "report": "docs/qualification/review-time/report.md",
+        "verification": "docs/qualification/review-time/verification.json"
       }
     },
     {
       "task": "T38",
       "title": "Qualify interaction, accessibility and failure states",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:a30e9cc2a885484f6dd6650ab962bede48d91f5fae2844899d1cd31b9b0fe4e2",
       "status": "partial",
-      "workPerformed": "CPU browser walkthrough now includes inert-note and typed-packet save/restore, keyboard inspection and rights clearing. Session/view state is not restored from disk; wrong/missing/revoked saved scopes refuse. Native saved files use owner-only permissions on Unix.",
-      "evidence": "docs/qualification/continuation/report.md",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
+      "workPerformed": "CPU browser walkthrough now includes inert-note and typed-packet save/restore, keyboard inspection and rights clearing. Session/view state is not restored from disk; wrong/missing/revoked saved scopes refuse. Native saved files use owner-only permissions on Unix. Corrected native availability chart grouping to full UTC dates/hours with explicit shown-row denominators and unknown/unsupported/after-cutoff groups; original-ID buttons link selection and stale generations preserve the shown chart. Six CPU calendar/UI semantic regressions pass; full graph/chart/product/physical/AT acceptance remains open. Corrected browser access-loss status and time-coverage count clearing; late local callbacks cannot replace the unavailable notice. A fresh authorized view restores exactly one working time control. Fail-first and corrected CPU browser observations preserve late-restore/current-rights behavior; full production, genuine product and named AT acceptance remains open. Added browser/native retained scientific history/detail with exact receipt identities, original/corrected state and full covariance, native computation versus scientific dispositions, null metrics, bounded background reads, stale-response fences and independent scientific-source access clearing. Shared contracts and actual Ledger/NCP CPU browser/native walkthroughs pass; whole-task and genuine/physical/AT acceptance remain open. Added original retained concentration charts and explicit procurement revision tracks in browser/native workbenches, exact evidence selection, bounded scoped HTTP/MCP reads, original-byte/result identity checks and current permission guards. Forty-six shared display cases and actual Ledger/NCP CPU browser/native walkthroughs pass; full graph/workflow and genuine physical/AT acceptance remain open. Added exact scientific receipt selections to private browser/native saved investigations and browser narrative steps. Fresh original receipt/projection checks, pending-save refusal, generation/deadline/access fences and strict versioned files pass shared contracts and actual CPU restart/revocation walkthroughs. Full workflows and genuine hardware/accessibility acceptance remain open. Added shared exact receipt-age semantics and sortable filtered result pages with preserved domain selection. Browser keyboard-accessible 24-row windows and native virtualized rows expose structured age counts without changing retained analytical denominators. Shared cases, actual widget selection, three-product CPU walkthroughs and linked graph/product/time regressions pass; genuine source, hardware and named accessibility acceptance remains open. Added exact persisted original graph selections in browser v6/native v4, shared canonical commitments, fresh full-scope access preflight, pending-save refusal, guarded narrative steps and atomic native multi-pane validation. CPU browser and separate native save/reopen/revoked processes preserve original source and file bytes without analysis/admission; saved scientific and graph/time regressions pass. Genuine source, hardware, named accessibility and remaining linked workflows remain open. Added original corridor incident tracks in both clients with separate event/availability/effective-start ordering, original classifications, unknown ends and exact source clocks/text. Browser 24-record windows and native virtualized rows preserve exact selection; shared contract cases, actual pointer tests, retained Ledger/NCP CPU walks, saved cutoff restoration and revocation checks pass. Genuine source/physical/AT and remaining shared semantic/as-of workflows remain open. Added explicit original pinned review-time inspection in both clients, separate from availability, with scoped supersession/conflict handling and exact original record links. Additive closed saved profiles retain time across browser/native restarts and narrative steps. Shared cases, actual native input tests, CPU browser/native restoration, late-focus fences and revocation/file guards pass. Complete physical adjudication, shared semantic filters and genuine hardware/AT acceptance remain open.",
+      "evidence": "docs/qualification/access-loss-status/report.md",
+      "commands": "Nine frozen stages, source-only offline reconstruction, 17 runtime rebind checks and three CPU browser walkthroughs: docs/qualification/access-loss-status/verification.json.",
       "nextAction": "Complete full native graphics/keyboard/failure and AT matrices, genuine products and supported-host performance.",
       "supplementalEvidence": {
         "tasks": [
@@ -671,28 +761,88 @@
         ],
         "register": "docs/followup/acceptance.json",
         "historicalBaseStatusPreserved": true
+      },
+      "scientificInterfaceEvidence": {
+        "revision": "sha256:73f387339cd784b0dfc3a7ccd5317d833259a603ec5e0dbba0cf82b81acf99ab",
+        "report": "docs/qualification/scientific-interface/report.md",
+        "verification": "docs/qualification/scientific-interface/verification.json"
+      },
+      "productChartEvidence": {
+        "revision": "sha256:eb926d086db5b1f97e24eda31367ba748ef567bb99380464e43e99a3a4183f43",
+        "report": "docs/qualification/product-charts/report.md",
+        "verification": "docs/qualification/product-charts/verification.json"
+      },
+      "savedScientificEvidence": {
+        "revision": "sha256:ae23c60e4e25d90e9dbf44efdf8f4a95006615faac7218d3559a1064815781a3",
+        "report": "docs/qualification/saved-scientific/report.md",
+        "verification": "docs/qualification/saved-scientific/verification.json"
+      },
+      "receiptResultsEvidence": {
+        "revision": "sha256:950449172537fe10c59cca994d7d06e1495efeed3f5f7cfe49be3bceff251db4",
+        "report": "docs/qualification/receipt-results/report.md",
+        "verification": "docs/qualification/receipt-results/verification.json"
+      },
+      "savedGraphEvidence": {
+        "revision": "sha256:dc3cb2b748aa3bd3e1ac0a42e7f3e5d3db54057177e0b7ea5930ed18b7354df9",
+        "report": "docs/qualification/saved-graph/report.md",
+        "verification": "docs/qualification/saved-graph/verification.json"
+      },
+      "corridorTracksEvidence": {
+        "revision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+        "report": "docs/qualification/corridor-tracks/report.md",
+        "verification": "docs/qualification/corridor-tracks/verification.json"
+      },
+      "reviewTimeEvidence": {
+        "revision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
+        "report": "docs/qualification/review-time/report.md",
+        "verification": "docs/qualification/review-time/verification.json"
       }
     },
     {
       "task": "T39",
       "title": "Expose least-privilege API and MCP reads",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:0ec417a514585b076c6d94a4553e48cecef7dfd761ee12bd08b5cf91d7909e02",
       "status": "partial",
-      "workPerformed": "A retained-only read endpoint refuses missing cache publications without ranking or claiming a new request. Browser restoration and native background/page delivery use it. Saved-view and active-read guards recheck current access before disclosing protected metadata.",
-      "evidence": "docs/qualification/continuation/report.md",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Complete production principal/entitlements, broader model/index/spatial profiles, native saved-query host qualification and genuine retrieval benchmark."
+      "workPerformed": "A retained-only read endpoint refuses missing cache publications without ranking or claiming a new request. Browser restoration and native background/page delivery use it. Saved-view and active-read guards recheck current access before disclosing protected metadata. Added bounded owner-pinned scientific history/detail under exact projection/input cutoff/purpose, original byte and native receipt checks, current source/view permissions, private delivery bindings and HTTP/MCP reads. Actual Ledger/NCP outcomes, permission/expiry, corruption, no-analysis/no-admission and local configuration checks pass; UI integration and whole-task acceptance remain open. Added browser/native retained scientific history/detail with exact receipt identities, original/corrected state and full covariance, native computation versus scientific dispositions, null metrics, bounded background reads, stale-response fences and independent scientific-source access clearing. Shared contracts and actual Ledger/NCP CPU browser/native walkthroughs pass; whole-task and genuine/physical/AT acceptance remain open. Added original retained concentration charts and explicit procurement revision tracks in browser/native workbenches, exact evidence selection, bounded scoped HTTP/MCP reads, original-byte/result identity checks and current permission guards. Forty-six shared display cases and actual Ledger/NCP CPU browser/native walkthroughs pass; full graph/workflow and genuine physical/AT acceptance remain open. Added exact scientific receipt selections to private browser/native saved investigations and browser narrative steps. Fresh original receipt/projection checks, pending-save refusal, generation/deadline/access fences and strict versioned files pass shared contracts and actual CPU restart/revocation walkthroughs. Full workflows and genuine hardware/accessibility acceptance remain open. Added scoped original domain graphs in both clients with exact source inspection, explicit original review history, bounded HTTP/MCP reads, independent graph rights and stale-selection fences. Shared display contracts and actual CPU Ledger/restart/revocation walkthroughs pass; no active physical adjudication or unrecorded inference is invented. Remaining linked workflows and genuine acceptance remain open.",
+      "evidence": "docs/qualification/domain-graphs/report.md",
+      "commands": "Nine frozen stages, scoped original graph reads/browser/native selection, restart/source loss, saved-scientific regressions, offline reconstruction, pins/rebind/archive: docs/qualification/domain-graphs/verification.json.",
+      "nextAction": "Complete production principal/entitlements, broader model/index/spatial profiles, native saved-query host qualification and genuine retrieval benchmark.",
+      "scientificReadEvidence": {
+        "revision": "sha256:acb917a6b27d16506ab7d0a739a6434f6a10a68623e454588706b3804e1c5c42",
+        "report": "docs/qualification/scientific-reads/report.md",
+        "verification": "docs/qualification/scientific-reads/verification.json"
+      },
+      "scientificInterfaceEvidence": {
+        "revision": "sha256:73f387339cd784b0dfc3a7ccd5317d833259a603ec5e0dbba0cf82b81acf99ab",
+        "report": "docs/qualification/scientific-interface/report.md",
+        "verification": "docs/qualification/scientific-interface/verification.json"
+      },
+      "productChartEvidence": {
+        "revision": "sha256:eb926d086db5b1f97e24eda31367ba748ef567bb99380464e43e99a3a4183f43",
+        "report": "docs/qualification/product-charts/report.md",
+        "verification": "docs/qualification/product-charts/verification.json"
+      },
+      "savedScientificEvidence": {
+        "revision": "sha256:ae23c60e4e25d90e9dbf44efdf8f4a95006615faac7218d3559a1064815781a3",
+        "report": "docs/qualification/saved-scientific/report.md",
+        "verification": "docs/qualification/saved-scientific/verification.json"
+      },
+      "domainGraphEvidence": {
+        "revision": "sha256:0ec417a514585b076c6d94a4553e48cecef7dfd761ee12bd08b5cf91d7909e02",
+        "report": "docs/qualification/domain-graphs/report.md",
+        "verification": "docs/qualification/domain-graphs/verification.json"
+      }
     },
     {
       "task": "T40",
       "title": "Separate privileged control and external sharing gates",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:6100d71e467f8d82058d0e10683e95ce1d67e163a7e3eef3b05f7e98b89edfa2",
       "status": "partial",
-      "workPerformed": "Privileged controls disabled, read-role refusal and exact recipient/content-digest export preview implemented; no sender exists.",
-      "evidence": "docs/qualification/current/node.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
+      "workPerformed": "Privileged controls disabled, read-role refusal and exact recipient/content-digest export preview implemented; no sender exists. Added native accepted-attempt deduplication/reopen and separate immutable-intent canonical artifact retention. Partial admission retries never execute; production roles and broader replay/diagnostic acceptance remain open. Added a separately pinned bounded asynchronous native controller with original durable-claim observations, conservative unknown acceptance, targeted owned cancellation, queue/cache expiry, explicit read-only recovery and admission-only retry. Production roles and broader replay/diagnostic acceptance remain open. Added explicit completed-original native replay with an immutable canonical request guard/intent, reserved deterministic attempt, new native identities, read-only lineage recovery and separately retryable final canonical lineage retention. Unknown/recursive replay and production roles remain unqualified. Added explicit original non-success outcome retention and separately typed replay outcome lineage, preserving original native documents and null result, with current-rights fencing, partial admission retry, restart and unchanged successful-retention vectors. Full failed-worker diagnostics and production roles remain open.",
+      "evidence": "docs/qualification/native-outcomes/report.md",
+      "commands": "Nine frozen stages, 33 targeted Node checks, same-host offline reconstruction, 17 rebind checks, twelve maximum framed native profiles and two CPU browser regressions: docs/qualification/native-outcomes/verification.json.",
       "nextAction": "Finish retained attempt/outcome audit and command idempotency under explicit roles."
     },
     {
@@ -710,11 +860,11 @@
       "task": "T42",
       "title": "Run integrated adversarial, recovery and replay qualification",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:c171150eaae545125405fc279d2b6dcff4456ff65a3fd6d31b6adecc74d07b17",
       "status": "partial",
-      "workPerformed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed.",
-      "evidence": "docs/qualification/current/checks.json",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
+      "workPerformed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit. Reproduced and fixed four mid-read expiry/scheduled-revocation races with unchanged policy epochs. Common fences now return a finite validity horizon, rechecked by retained spatial delivery; compound browser/source authorizations remain in the next integration scope. Finite grant/redistribution expiry bounds now propagate through recorded/retrieval/packet/comparison/BFF/HTTP/MCP handler reads. Asset concurrency covers all source/view IO, final serialization checks earliest bounds, invalidation aborts unfinished responses and permits remain owned until settlement. Existing CPU browser flows are rechecked; production security and later MCP SDK wire scheduling remain outside this claim. Retained-source UI now fences descriptor, byte, hash and status completion by exact view/session/access lifetimes. Five frozen CPU browser receipts cover actual source denial, all three asset-session 410 boundaries, local handle expiry, held/malformed 403 bodies and narrow forced-colors keyboard inspection. Historical development failures remain retained; broader recovery/security/physical/AT acceptance remains open. Added actual native retry/restart, checkpoint failure/unknown outcome, max 4 KiB content, artifact substitution, lock/root, expiry, canonical admission retry and subprocess ownership regressions. Two current CPU browser walkthroughs pass; full genuine/production/physical/AT criteria remain open. Added a separately pinned bounded asynchronous native controller with original durable-claim observations, conservative unknown acceptance, targeted owned cancellation, queue/cache expiry, explicit read-only recovery and admission-only retry. Production roles and broader replay/diagnostic acceptance remain open. Added explicit completed-original native replay with an immutable canonical request guard/intent, reserved deterministic attempt, new native identities, read-only lineage recovery and separately retryable final canonical lineage retention. Unknown/recursive replay and production roles remain unqualified. Added explicit original non-success outcome retention and separately typed replay outcome lineage, preserving original native documents and null result, with current-rights fencing, partial admission retry, restart and unchanged successful-retention vectors. Full failed-worker diagnostics and production roles remain open. Corrected browser access-loss status and time-coverage count clearing; late local callbacks cannot replace the unavailable notice. A fresh authorized view restores exactly one working time control. Fail-first and corrected CPU browser observations preserve late-restore/current-rights behavior; full production, genuine product and named AT acceptance remains open. Qualified explicit diagnostic replay with original native claim/part/receipt/terminal interruption, canonical original substitution, actual cancellation, immutable partial admission retry, read-only restart, revocation/close boundaries and maximum diagnostic replay bounds. The remaining full recovery and production matrix stays open.",
+      "evidence": "docs/qualification/native-diagnostic-replay/report.md",
+      "commands": "Current frozen replay, native/Ledger and maximum-bound receipts: docs/qualification/native-diagnostic-replay/verification.json.",
       "nextAction": "Finish every matrix disposition and genuine canonical crash/recovery/replay tests.",
       "supplementalEvidence": {
         "tasks": [
@@ -729,11 +879,11 @@
       "task": "T43",
       "title": "Configure approved private CI and reproducible packaging",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:6100d71e467f8d82058d0e10683e95ce1d67e163a7e3eef3b05f7e98b89edfa2",
       "status": "partial",
-      "workPerformed": "Create-only deterministic private source packaging verifies the exact source manifest, retains notices and rejects traversal, symlinks, modified bytes and changed archive membership. Local qualification binds its source before/after execution.",
-      "evidence": "docs/qualification/closeout/report.md",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
+      "workPerformed": "Create-only deterministic private source packaging verifies the exact source manifest, retains notices and rejects traversal, symlinks, modified bytes and changed archive membership. Local qualification binds its source before/after execution. Runtime and follow-up source inventory metadata now participates in the source freeze and private archive; a mutation regression invalidates the original revision/bytes. Hosted runner, portable installed binaries and deployment license qualification remain open. Both map review/runtime-selection metadata files now join the two runtime inventories as frozen code/test inputs and archive members; mutation and exact archive-byte regressions pass. Approved hosted CI/runner, portable binaries and release licensing remain open. Reproduced the 708-file outcome-retention snapshot from same-host offline caches; preserved an observed 180-second Node suite timeout, then qualified with a 240-second suite-only budget and unchanged worker limits. Hosted CI and portable distribution remain open.",
+      "evidence": "docs/qualification/native-outcomes/report.md",
+      "commands": "Nine frozen stages, 33 targeted Node checks, same-host offline reconstruction, 17 rebind checks, twelve maximum framed native profiles and two CPU browser regressions: docs/qualification/native-outcomes/verification.json.",
       "nextAction": "Qualify the approved hosted runner, portable installed binaries, deployment licenses and the remaining release matrix.",
       "supplementalEvidence": {
         "tasks": [
@@ -807,12 +957,12 @@
       "task": "T48",
       "title": "Deliver handover and explicit release decision",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+      "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
       "status": "partial",
-      "workPerformed": "The complete audit inventories all 104 T/F/M tasks and 32 normative D1 sections, checks missing/duplicate task membership and evidence paths, and replaces the aggregated MapLibre release gate with individual requirements. Source-pack continuation: additional public source bytes, parser and persistence evidence, private rights-review drafts and exact unresolved source/body/rights criteria extend the full T/F/M/D1 order without task promotion.",
-      "evidence": "docs/qualification/continuation/report.md",
+      "workPerformed": "Continued the full authorized order with pinned PDF extraction, fixed binary capture/retry, ordered private narratives and local map lifecycle handling. Full CPU suites and builds are verified separately from source/product/release acceptance.",
+      "evidence": "docs/qualification/full-continuation/report.md",
       "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
-      "nextAction": "Continue every outstanding source/product/UI/imagery/model/evaluation/production/release requirement; the complete order remains unaccepted.",
+      "nextAction": "Continue all original T/F/M/D1 criteria: source rights and genuine dossiers, remaining native/browser/plugin/model/index/production/recovery/distribution work and independent benchmark/hardware/AT evidence.",
       "supplementalEvidence": {
         "tasks": [
           "F24"
