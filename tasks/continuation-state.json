@@ -7,9 +7,9 @@
     "D1"
   ],
   "active_run": "codex-full-continuation-03152a33c8fd",
-  "lease_until": "2026-10-20T15:00:34.713242Z",
+  "lease_until": "2026-10-20T15:40:31.771634Z",
   "release_decision": "no-go",
-  "next_step": "Continue all 104 tasks/32 D1 sections. Native/browser retained graph-path inspection and access-loss/time-control recovery are verified. Full failed-worker diagnostics and remaining independent domain graph/chart/comparison, source/model/index/production/recovery/release engineering remain open. Read docs/qualification/graph-paths/verification.json. 83 gates remain open.",
+  "next_step": "Continue all 104 tasks/32 D1 sections. Bounded original native worker diagnostics and canonical retention are verified. New-profile diagnostic replay lineage and remaining independent domain graph/chart/comparison, source/model/index/production/recovery/release engineering remain open. Read docs/qualification/native-diagnostics/verification.json. 83 gates remain open.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
@@ -36,15 +36,15 @@
   "audit": "docs/order-audit.json",
   "last_draft_checkpoint": {
     "branch": "codex/bounded-attachment-draft",
-    "source_revision": "sha256:f80ab3d84e2ad73d9408029dd0b9bd34cba45f613b8ea475b7add3d6b23cf5db",
-    "report": "docs/qualification/graph-paths/report.md",
-    "verification": "docs/qualification/graph-paths/verification.json",
+    "source_revision": "sha256:85fce4957bcc350e5a92342b96118a8ac6dfc710cb64417dc7a29a3a7baa9267",
+    "report": "docs/qualification/native-diagnostics/report.md",
+    "verification": "docs/qualification/native-diagnostics/verification.json",
     "status": "unmerged-review-draft",
-    "python_tests": 733,
-    "node_tests": 561,
+    "python_tests": 777,
+    "node_tests": 568,
     "rust_tests": 80,
-    "recorded_at": "2026-10-20T14:11:21.569263+00:00",
-    "scope": "Native/browser retained typed graph-path inspection with exact revisions, bounded local paging and current-scope clearing. Full order remains open.",
+    "recorded_at": "2026-10-20T15:13:56.735504+00:00",
+    "scope": "Original bounded native worker diagnostics, shared owner controls and canonical retention with immutable retry. Full order remains open.",
     "pull_request": "https://github.com/notationsystems/World-Logistics-System/pull/1"
   }
 }

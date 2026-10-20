@@ -1,0 +1,10 @@
+✔ diagnostic fixed CLI completes with original native result and separately authorized owner (1284.357832ms)
+✔ actual maximum failed native bytes independently cross-bind in Node (2007.809306ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4067.422556

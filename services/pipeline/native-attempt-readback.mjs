@@ -6,6 +6,7 @@ import {jsonWire} from '../../contracts/json-wire.ts';
 import {sha,documentRequest} from '../../adapters/persistent-ledger.mjs';
 import {parseTime} from '../query-api/query.mjs';
 import {requireExecutionAuthor} from './runtime.mjs';
+import {diagnosticProvider,validateDiagnosticReadback} from './native-worker-diagnostics.mjs';
 
 const MAX=1048576;
 const OPERATION='wls.geo.inspect-source.v1';
@@ -76,11 +77,15 @@ export function decodeNativeAttemptReadback(wire,{attempt,nativeScope,prior=null
 export function decodeNativeAsyncAttemptReadback(wire,{attempt,nativeScope,prior=null}){
  return decodeReadback(wire,{attempt,nativeScope,prior},'wls.native-attempt-point-4k-async-worker.v1');
 }
+export function decodeNativeDiagnosticAttemptReadback(wire,{attempt,nativeScope,prior=null}){
+ return validateDiagnosticReadback(decodeReadback(wire,{attempt,nativeScope,prior},diagnosticProvider));
+}
 function decodeReadback(wire,{attempt,nativeScope,prior},provider){
+ const diagnostics=provider===diagnosticProvider;
  const value=document(wire);
  if(!fields(value,['schema','attempt','nativeState','nativeResponse','reusedResponse',
-  'hostPolicyDigest','ownerScopeDigest','runtime','inputs','artifacts','responseFile','inspection'])
-  ||value.schema!=='wls.native-attempt-readback.v1'||value.attempt!==attempt
+  'hostPolicyDigest','ownerScopeDigest','runtime','inputs','artifacts','responseFile','inspection',...(diagnostics?['diagnostics']:[])])
+  ||value.schema!==(diagnostics?'wls.native-diagnostic-attempt-readback.v1':'wls.native-attempt-readback.v1')||value.attempt!==attempt
   ||!['claimed','finished'].includes(value.nativeState)
   ||typeof value.reusedResponse!=='boolean'||!HASH.test(value.hostPolicyDigest)
   ||value.ownerScopeDigest!==digest(nativeScope))
@@ -182,6 +187,9 @@ function retentionPlan(readback,pinned,intent,owner,outcome){
  const at=clone(intent.at),stamp=parseTime(at);
  if(stamp>Date.now())throw Error('NATIVE_ATTEMPT_RETENTION_FUTURE');
  const {value,inputs,artifacts,responseFile}=readback;
+ if(value.schema!=='wls.native-attempt-readback.v1'
+  ||!['wls.native-attempt-point-4k-worker.v1','wls.native-attempt-point-4k-async-worker.v1'].includes(value.runtime?.provider))
+  throw Error('NATIVE_ATTEMPT_RETENTION_PROFILE');
  const inspected=value.inspection;
  const qualified=outcome
   ?value.nativeState==='finished'&&value.nativeResponse.status==='incomplete'

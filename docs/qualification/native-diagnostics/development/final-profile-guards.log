@@ -1,0 +1,20 @@
+✔ transport keeps original artifact spelling and separate reuse status (6.887939ms)
+✔ transport refuses noncanonical base64 and byte-hash substitution (2.286646ms)
+✔ original response file cannot be replaced by retry-modified response (1.736697ms)
+✔ claimed unknown cannot take a terminal file as checkpoint authority (2.216954ms)
+✔ frozen runtime differs when fixed resource policy changes (0.70632ms)
+✔ retention preserves exact native bytes and explicit immutable intent (6.170062ms)
+✔ native microseconds never round behind an earlier millisecond intent (4.447387ms)
+✔ diagnostic fixed CLI completes with original native result and separately authorized owner (1074.586048ms)
+✔ actual maximum failed native bytes independently cross-bind in Node (1639.610082ms)
+✔ completed canonical retention keeps all seven pre-outcome migration identities and bytes (36.094602ms)
+✔ non-success retention preserves original artifacts, null result and explicit missing diagnostics (10.771046ms)
+✔ unknown claims, missing native identities and contradictory result claims cannot mint an outcome (7.583032ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4877.843021

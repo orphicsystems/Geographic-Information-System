@@ -1,0 +1,393 @@
+{
+  "schema": "wls.native-worker-diagnostics-checkpoint.v1",
+  "sourceRevision": "sha256:85fce4957bcc350e5a92342b96118a8ac6dfc710cb64417dc7a29a3a7baa9267",
+  "sourceFiles": 731,
+  "recordedAt": "2026-10-20T15:13:56.735504+00:00",
+  "localStages": 9,
+  "pythonTests": 777,
+  "nodeTests": 568,
+  "rustTests": 80,
+  "postReconstructionRuntimeTests": 17,
+  "upstreamSourcePins": 212,
+  "maximumNativeAttempts": 8,
+  "maximumNativeArtifacts": 59,
+  "nativeArtifactLimit": 66,
+  "sourceChangesFromPreviousCheckpoint": {
+    "added": [
+      "python/wls/native_diagnostic_attempt_worker.py",
+      "python/wls/native_diagnostic_attempts.py",
+      "python/wls/native_worker_diagnostics.py",
+      "services/pipeline/native-diagnostic-attempt-process.mjs",
+      "services/pipeline/native-diagnostic-retention.mjs",
+      "services/pipeline/native-worker-diagnostics.mjs",
+      "source-registry/native-diagnostic-attempt-owner-profile.json",
+      "tests/native-diagnostic-attempts.test.mjs",
+      "tests/native-diagnostic-controller.test.mjs",
+      "tests/native-diagnostic-ledger.test.mjs",
+      "tests/support/create_cancelled_diagnostic_attempt.py",
+      "tests/support/native_diagnostic_fixture.py",
+      "tests/support/native_diagnostic_transport_fixture.mjs",
+      "tests/test_native_diagnostic_attempts.py",
+      "tests/test_native_worker_diagnostics.py",
+      "tests/test_worker_diagnostics.py",
+      "tools/qualify_native_diagnostics.py"
+    ],
+    "changed": [
+      "python/wls/native_attempt_worker.py",
+      "python/wls/retained_execution.py",
+      "python/wls/workers.py",
+      "services/pipeline/native-async-attempt-readback.mjs",
+      "services/pipeline/native-async-attempts.mjs",
+      "services/pipeline/native-attempt-readback.mjs",
+      "services/pipeline/native-owned-process.mjs",
+      "source-registry/native-async-attempt-owner-profile.json",
+      "source-registry/native-attempt-owner-profile.json",
+      "tools/clean_checkout_check.py",
+      "tools/provision_native_attempt_profile.py"
+    ]
+  },
+  "previousSourceRevision": "sha256:f80ab3d84e2ad73d9408029dd0b9bd34cba45f613b8ea475b7add3d6b23cf5db",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:85fce4957bcc350e5a92342b96118a8ac6dfc710cb64417dc7a29a3a7baa9267",
+    "files": 737,
+    "archive_digest": "sha256:0674ed7369232bf55e25b562618c928be122fd2c12d49e418d58df6d7143a91f",
+    "release_accepted": false
+  },
+  "artifacts": [
+    {
+      "path": "docs/qualification/native-diagnostics/development/artifact-codec.log",
+      "sha256": "da30ea9c7f8f8cc289efb02f279f81825ba42cb6fddd17e1ae78c5643d59d45a"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/canonical-retention.log",
+      "sha256": "1bfda2ee16b3b349ce47d6e8bcac2c31e8c86708f2008e552d7e56418745f195"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/controller-faults.log",
+      "sha256": "52a1f311ecc8c190dfaa7d4e3c7b836e024be5f78bc3abc07d663e7ce3280c02"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/cross-controller-delivery-bound.log",
+      "sha256": "1c218c74165dce6aab7754d6e85712aed7d5ef6044eb9bf3a5c60f58a6ef7d00"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/delivery-read-bound.log",
+      "sha256": "1000aa6ed16ad85a3514ab851b37ccd4d278bc95ec583c117aea93642a226bb2"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/final-profile-guards.log",
+      "sha256": "da357ba229a92137677b8302419550f301e49fb0abc8dc392fc65fafad4ce5ab"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/maximum-bounds-corrected.json",
+      "sha256": "de3e3677bd9e2cd17d917a9378693ad2891046689a9c8791b17e9758f1811af7"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/maximum-bounds-corrected.log",
+      "sha256": "391083ce6a5f29f5736f70a7f53f02e221c8ae5287f3cdb7eab90e650f1e4f4b"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/native-owner.log",
+      "sha256": "9c3c85bfb7d3fe9ba70f27963b84079f8270528ace21aa0f77bbf89bc2574ee1"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/node-owner-scope-fixture-failure.log",
+      "sha256": "664b914a3ffb63e1210c06e1b098e3d6e5950297549ab326058ff2ab83943954"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/node-owner.log",
+      "sha256": "a5a63bea8471503236e579dbd806da91561850d3823f65dbd2968bf4a2497942"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/worker-capture-fixture-escapes.log",
+      "sha256": "7c94be81f86cbc16a5a1fdb59ffaf4a3138047d94559d6b589d8baeb56f58ad3"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/worker-capture-initial-collection.log",
+      "sha256": "c1fb71bdf42108c9b60e248860df604a7a509dc6667f9b068b1d1a09de074811"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/development/worker-capture.log",
+      "sha256": "6cad4d93b0a390002efa8c3e3bbb6706a0f5a7ea65394d7f28f8a6dc8ca12172"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/README.md",
+      "sha256": "094e9bb8c2e2ff3bf6c63c9e6a2f8face763e44e5abc76604fcc4f9f09a4b81f"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/artifacts.json",
+      "sha256": "836c081c6db6dd9efbc4fa0e157db07818df5992d94d56f052ec506ef3d1fa70"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/inputs/services/pipeline/native-async-attempts.mjs",
+      "sha256": "323565ada27087e1c3d4d12f56bf6f54304322b30419795ea12a69cbc14d3f1d"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/inputs/tests/native-diagnostic-controller.test.mjs",
+      "sha256": "33f4e88a0c27e8d851b3cb676369f9cb0fefbb61ae55b0a8c6722add11c05d4e"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/checks.json",
+      "sha256": "d3b9490ba631e37d51b85d3dcdb703cb80ccb71cbb5f00cef5f2e5ababea2346"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/node.log",
+      "sha256": "29c8ef7ac812067841ea8f1d5c6c45ee4352835c7dd8a529a9902d30c75a2b1c"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/python.log",
+      "sha256": "a4e6e89147466f7a0da59b5b3cc75aa90f0c6b53e3c7b2082b9d366b136935a1"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/retrieval-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/interrupted-stages/spatial-build.log",
+      "sha256": "60752725ea6f194f20ebc7150276eef9d351f09c52a8c6e784e05f6a10ca45df"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/qualification-driver.log",
+      "sha256": "0da73447ea8f9543da058dd67009fae0819dc34a94487eb86f2f9a2563762e3d"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-delivery-read-bound/source-manifest.json",
+      "sha256": "d3b5db919fabfc5200da849aaff109175145f535fa8418f4b6d8d516ff662643"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/README.md",
+      "sha256": "613c77ea710a626ed8ced7d61798726b0115b447c6e6c92ddd0e0914f0c73640"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/artifacts.json",
+      "sha256": "767840582c6bbc0cfc1a3a438b68813ea491e6247e87f7a6f9e81d33611e1e1b"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/checks.json",
+      "sha256": "d845c1775e18e2ce978a9d5980fc589f77468bf75750490028167911477d846d"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/clean-checkout.json",
+      "sha256": "57bf05acdb6246360f6276cf1914acedb054bc939808bcdf6edcb199d87c124f"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/clean-checkout.log",
+      "sha256": "b5c4f42d6a8327e7bf92594899980dda48710228f559c2f8d75448bf1fe5f13a"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/native-build.log",
+      "sha256": "8a10254974bbd1a52574924f2ba6e2e78269a27b8d61c996e00c4498f15edb56"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/node.log",
+      "sha256": "4f868d517d8c522eb5bbd0a9cfb9f00a9013c68cb0c3c687890ade4400dac3d2"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/python.log",
+      "sha256": "c976c48eaa91e31ea7959d00398e97deb66c91a788f2b71240f51f3a4fb9b9d1"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/retrieval-build.log",
+      "sha256": "fcce12e8e9a3743502ec98eb1888a43a32489c10219b715f931aa40675ed5311"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/rust.log",
+      "sha256": "bac647868a8c69285f565ebe59bb56ed002bd0945aed4f41712789de8041076f"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/spatial-build.log",
+      "sha256": "fcce12e8e9a3743502ec98eb1888a43a32489c10219b715f931aa40675ed5311"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/completed-stages/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/inputs/services/pipeline/native-attempt-readback.mjs",
+      "sha256": "37266801bca5e683dd9ffb5f9f7755b187735fa00e4f9ef91552368ad39205e7"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/inputs/services/pipeline/native-worker-diagnostics.mjs",
+      "sha256": "e54b43f529f8f2a7484d6da4055d082d723925cc9a47e1150c545477df0df761"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/inputs/tests/native-diagnostic-attempts.test.mjs",
+      "sha256": "7cafe68e0c1e779046ed0ce4f942061423199c3ef614f8a898fa30930691721e"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/inputs/tools/qualify_native_diagnostics.py",
+      "sha256": "f2abe52038c9a9be96755e6611c77bec7d289d220a08598e272b5ecfb29a2336"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/maximum-bounds.log",
+      "sha256": "321cf9680fad11fc4a538f076716519ee77a5e052f41739eea0f11f75a75b22c"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/post-reconstruction-runtime.log",
+      "sha256": "635e7e91865efe75923676ea88d59906987bfb4ddb61bd6d60fda6016e9da5dc"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/qualification-driver.log",
+      "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/rebind-retrieval.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/rebind-spatial.log",
+      "sha256": "4b395c9c76c7f7fb5221d30df7320c7a2387ff3842c426dbee6a59a54b5cffab"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/reconstruction-driver.log",
+      "sha256": "9460cc7348bb58667eb07a13d325ec379666f38b352dcc283f7d8d29aaba0ace"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/runtime-pins.log",
+      "sha256": "8209781f08e9964e0e4241e4bd66ae9045e95b2c9877e9dcf5ca535e7fa21a13"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/before-final-profile-guards/source-manifest.json",
+      "sha256": "2b49e3ac4023a7afc39fb99c8d9c363d7b4e758099b2a5a2f88a2393d873e9b6"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/prior-code-profiles/native-async-attempt-owner-profile.json",
+      "sha256": "630bbbbb52258815a28f0d44283257d16ff23ce3102ded66b5c6f8a2448f140d"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/history/prior-code-profiles/native-attempt-owner-profile.json",
+      "sha256": "d7d41b0e486311d4af888671ca2cfacbc3f7b1dd651611b78a853bd31e2a257b"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/maximum-bounds.json",
+      "sha256": "f2f7194837b0409d2197e6507aa5f62eb50530bd64feaffda6db1d549acde9dc"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/maximum-bounds.log",
+      "sha256": "567e5b4d8eedc1822405d77d2f4ccd18a09033d54138063ed7eab8cda27036ba"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/package-build.log",
+      "sha256": "60ce595ebe47951a24a213c759cf71a72fc6a0c48a74c4c4895969df9b65edba"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/post-reconstruction-runtime.log",
+      "sha256": "0d0a352f7c4ba12517b808600f8bf7a3531d73f3dd314a7eac1ba50c2ab6d405"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualification-driver.log",
+      "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/checks.json",
+      "sha256": "a64246ab0d8a88a5ff7b47724f85f53282b3af1e79ca51766766fe4517a9acf8"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/clean-checkout.json",
+      "sha256": "8e1f484e588f752bdfd975980b8266362471fb16526c13009271cc8e71656a10"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/clean-checkout.log",
+      "sha256": "7ad0cab256b1ae71f4d8a108c160488efc1239de2c18ec14a1d6518023ca304f"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/native-build.log",
+      "sha256": "59e339d2aa27cd2222fead9549dbc67b0a6e0d10e368fb0ddf49b9c9ba0ac0a3"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/node.log",
+      "sha256": "a10887248c78e913f9558cbd2ec9843f6d5954b4e49bbd8cdcf0a58a3f3a00c3"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/private-package.json",
+      "sha256": "60ce595ebe47951a24a213c759cf71a72fc6a0c48a74c4c4895969df9b65edba"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/python.log",
+      "sha256": "1c40447224c0c6197a6b2b38288917489dc60af8a69f45ad0412a9858150c852"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/release-gate.json",
+      "sha256": "abd087b2e81c265f2df6f77f24cbcec1c727c1ecdf000afbb0513afa1d08d3cf"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/retrieval-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/rust.log",
+      "sha256": "48a59826b8c6359ba896657057e53adb772ccc481d54d036de169dff0d50058c"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/source-manifest.json",
+      "sha256": "55b1325e74e2615953c7d7b8545d9df935cbb2a9a8411e7c999e130f788aa74c"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/spatial-build.log",
+      "sha256": "4b395c9c76c7f7fb5221d30df7320c7a2387ff3842c426dbee6a59a54b5cffab"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/rebind-retrieval.log",
+      "sha256": "fcce12e8e9a3743502ec98eb1888a43a32489c10219b715f931aa40675ed5311"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/rebind-spatial.log",
+      "sha256": "fcce12e8e9a3743502ec98eb1888a43a32489c10219b715f931aa40675ed5311"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/reconstruction-driver.log",
+      "sha256": "a7d39d29f701f097c7b27967a27eac77ce0f485e8fb94e51f3bb192650882955"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/report.md",
+      "sha256": "21b23ce4b5f0613951861dab43af284584760fbe10958766a5f068d2e864c95b"
+    },
+    {
+      "path": "docs/qualification/native-diagnostics/runtime-pins.log",
+      "sha256": "8209781f08e9964e0e4241e4bd66ae9045e95b2c9877e9dcf5ca535e7fa21a13"
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32
+}

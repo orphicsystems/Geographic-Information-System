@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:f80ab3d84e2ad73d9408029dd0b9bd34cba45f613b8ea475b7add3d6b23cf5db",
+  "sourceRevision": "sha256:85fce4957bcc350e5a92342b96118a8ac6dfc710cb64417dc7a29a3a7baa9267",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -461,7 +461,7 @@
     {
       "requirement": "M17",
       "status": "open",
-      "reason": "Complete full failed-worker diagnostics, broader scientific/replay profiles, production roles/quotas and genuine/native/physical/named AT acceptance."
+      "reason": "Qualify diagnostic replay lineage, broader scientific/worker failure profiles, production roles/quotas and genuine/native/physical/named AT acceptance. Unbound or unavailable capture remains explicit."
     },
     {
       "requirement": "M18",

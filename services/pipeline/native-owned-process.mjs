@@ -15,9 +15,11 @@ const fields=(v,names)=>object(v)&&Reflect.ownKeys(v).length===names.length
 const failure=code=>Object.assign(Error(code),{code});
 
 export function ownedNativeProcess(request,{nativeOutputRoot,mode,signal,timeoutMs=20000,onObservation},protocol){
- const config=protocol==='sync'?{module:'wls.native_attempt_worker',schema:'wls.native-attempt-request.v1',ready:'WLS_NATIVE_ATTEMPT_READY\n'}:protocol==='async'?{module:'wls.native_async_attempt_worker',schema:'wls.native-async-attempt-request.v1',ready:'WLS_NATIVE_ASYNC_ATTEMPT_READY\n'}:null;
- if(!config||protocol==='sync'&&onObservation!==undefined||protocol==='async'&&typeof onObservation!=='function')throw failure('NATIVE_ATTEMPT_PROCESS_PROTOCOL');
- const READY=Buffer.from(config.ready),stream=protocol==='async'?nativeAsyncStream(onObservation):null;
+ const diagnostic=protocol==='diagnostic'||protocol==='diagnostic-artifact';
+ const framed=protocol==='async'||protocol==='diagnostic';
+ const config=protocol==='sync'?{module:'wls.native_attempt_worker',schema:'wls.native-attempt-request.v1',ready:'WLS_NATIVE_ATTEMPT_READY\n'}:protocol==='async'?{module:'wls.native_async_attempt_worker',schema:'wls.native-async-attempt-request.v1',ready:'WLS_NATIVE_ASYNC_ATTEMPT_READY\n'}:diagnostic?{module:'wls.native_diagnostic_attempt_worker',schema:'wls.native-diagnostic-attempt-request.v1',ready:'WLS_NATIVE_DIAGNOSTIC_ATTEMPT_READY\n'}:null;
+ if(!config||!framed&&onObservation!==undefined||framed&&typeof onObservation!=='function')throw failure('NATIVE_ATTEMPT_PROCESS_PROTOCOL');
+ const READY=Buffer.from(config.ready),stream=framed?nativeAsyncStream(onObservation):null;
  if(process.platform!=='linux')throw failure('NATIVE_ATTEMPT_PROCESS_PLATFORM');
  if(typeof nativeOutputRoot!=='string'||!nativeOutputRoot.isWellFormed()
   ||!isAbsolute(nativeOutputRoot)||resolve(nativeOutputRoot)!==nativeOutputRoot
@@ -26,9 +28,11 @@ export function ownedNativeProcess(request,{nativeOutputRoot,mode,signal,timeout
   throw failure('NATIVE_ATTEMPT_PROCESS_SCOPE');
  const actionDescriptor=object(request)?Object.getOwnPropertyDescriptor(request,'action'):null;
  const replayRequest=protocol==='async'&&actionDescriptor&&'value'in actionDescriptor&&actionDescriptor.value==='replay';
- if(!fields(request,['schema','action','attempt','authorizationValidUntil','configuration',...(replayRequest?['replay']:[])])
+ const artifactRequest=protocol==='diagnostic-artifact';
+ if(!fields(request,['schema','action','attempt','authorizationValidUntil','configuration',...(replayRequest?['replay']:[]),...(artifactRequest?['artifactId']:[])])
   ||request.schema!==config.schema
-  ||!(protocol==='async'?['execute','reopen','replay']:['execute','reopen']).includes(request.action)
+  ||!(artifactRequest?['read-artifact']:protocol==='async'?['execute','reopen','replay']:['execute','reopen']).includes(request.action)
+  ||artifactRequest&&(typeof request.artifactId!=='string'||!/^a-[0-9a-f]{64}$/.test(request.artifactId))
   ||typeof request.attempt!=='string'||!/^[A-Za-z][A-Za-z0-9_-]{0,79}$/.test(request.attempt)
   ||!fields(request.configuration,['scope','payload','artifactRefs','sourceBytesBase64'])
   ||mode==='initialize'&&request.action!=='execute')
@@ -77,7 +81,7 @@ export function ownedNativeProcess(request,{nativeOutputRoot,mode,signal,timeout
    // An observed actual exit wins over later cancellation/timeout requests.
    if(hasExited()||requestedStop||settled)return;
    requestedStop=reason;
-   if(request.action==='reopen'){kill(reason);return;}
+   if(request.action==='reopen'||request.action==='read-artifact'){kill(reason);return;}
    grace=setTimeout(()=>kill(reason+'_UNSEALED'),3000);
    sendStop();
   };

@@ -34,12 +34,34 @@ class Worker:
     pythonpath: tuple[str, ...] = ()
     code_files: tuple[tuple[str,str], ...] = ()
 
+@dataclass(frozen=True)
+class WorkerCapture:
+    """Owner-internal bytes from the same reaped process, not retained evidence.
+
+    Only a separately qualified native profile may retain these bytes. Ordinary
+    execute() keeps its original receipt shape and diagnostic behavior.
+    """
+    receipt: dict
+    stdout: bytes
+    stderr: bytes
+
 class WorkerHost:
     def __init__(self, workers, limits=Limits()):
         self.workers = dict(workers)
         self.limits = limits
 
     def execute(self, operation, payload, cancelled=None):
+        return self._execute(operation, payload, cancelled, capture_streams=False)
+
+    def execute_diagnostic(self, operation, payload, cancelled=None):
+        """Capture complete bounded streams after the existing owned cleanup.
+
+        This opens no second process and creates no journal. A supervisor or
+        ownership failure still raises; it never fabricates a worker receipt.
+        """
+        return self._execute(operation, payload, cancelled, capture_streams=True)
+
+    def _execute(self, operation, payload, cancelled, *, capture_streams):
         if operation not in self.workers:
             raise ValueError('unregistered-operation')
         worker = self.workers[operation]
@@ -96,7 +118,18 @@ class WorkerHost:
                         proc.wait()
                 elapsed=time.monotonic()-start
                 out.seek(0);raw=out.read(policy.output_bytes+1)
-                err.seek(0);diagnostic=err.read(min(policy.output_bytes,4096))
+                err.seek(0)
+                if capture_streams:
+                    stderr=err.read(policy.output_bytes+1)
+                    # Never label a truncated or concurrently changed file as
+                    # the complete diagnostic stream.
+                    if (len(raw)>policy.output_bytes or len(stderr)>policy.output_bytes
+                        or os.fstat(out.fileno()).st_size!=len(raw)
+                        or os.fstat(err.fileno()).st_size!=len(stderr)):
+                        raise ValueError('diagnostic-stream-bound-or-change')
+                    diagnostic=stderr[:min(policy.output_bytes,4096)]
+                else:
+                    diagnostic=err.read(min(policy.output_bytes,4096))
                 # If normal exit won the final signal race, retain its real
                 # result. A requested stop is not proof that it killed a worker.
                 if status is not None and proc.returncode != -signal.SIGKILL:
@@ -107,10 +140,11 @@ class WorkerHost:
                 if status=='completed':
                     try:result=native_loads(raw.decode('utf-8'))
                     except (ValueError,UnicodeError):status='invalid-output'
-                return {'status':status,'output':result,'exitCode':proc.returncode,
+                receipt={'status':status,'output':result,'exitCode':proc.returncode,
                         'elapsedSeconds':elapsed,'codeDigest':worker.code_digest,
                         'inputDigest':digest(payload),'resourcePolicy':vars(policy),
                         'nativeOutputBytesHex':raw.hex() if status=='completed' else None,
                         'nativeOutputDigest':'sha256:'+hashlib.sha256(raw).hexdigest() if status=='completed' else None,
                         'diagnostic':diagnostic.decode('utf-8',errors='replace') if status!='completed' else None,
                         'isolation':'process/resource limits; trusted code only, not an OS network sandbox'}
+                return WorkerCapture(receipt,raw,stderr) if capture_streams else receipt

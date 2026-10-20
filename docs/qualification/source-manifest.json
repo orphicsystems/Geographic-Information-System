@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:f80ab3d84e2ad73d9408029dd0b9bd34cba45f613b8ea475b7add3d6b23cf5db",
+  "revision": "sha256:85fce4957bcc350e5a92342b96118a8ac6dfc710cb64417dc7a29a3a7baa9267",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -1657,11 +1657,23 @@
     },
     {
       "path": "python/wls/native_attempt_worker.py",
-      "sha256": "e16b7dc0e13e28103953a4c954d73835573601f6420128240c0b2d7da7cd3928"
+      "sha256": "72a35a8f5c4a42584cd572bb74011e0ee8db14be5f4bd2f1f585b3ba75d7df0f"
     },
     {
       "path": "python/wls/native_attempts.py",
       "sha256": "9fcb671e5ff340a4a162ad32dd5ebe1017e9ae9376248babee8bb2cf4b7f0016"
+    },
+    {
+      "path": "python/wls/native_diagnostic_attempt_worker.py",
+      "sha256": "4c88fa1eb2cb42001ca5dc8a6a8ec17aeb99d8d190526a90bf12685260b349f7"
+    },
+    {
+      "path": "python/wls/native_diagnostic_attempts.py",
+      "sha256": "d2a66a40626d41e1bdf41495e63c17471111921f9b435084b231f5e7a8b7f504"
+    },
+    {
+      "path": "python/wls/native_worker_diagnostics.py",
+      "sha256": "794190b4b939cb15f20e344b859f41c580b56dd04407f66863d7166a683e9bfd"
     },
     {
       "path": "python/wls/ncp.py",
@@ -1701,7 +1713,7 @@
     },
     {
       "path": "python/wls/retained_execution.py",
-      "sha256": "ace426223a328541e2e7f24fa4956ab4e2e156d1d33f1afd42737c02ff70ca98"
+      "sha256": "e9bfa485b38a000a8faf2742377a3088046b6ddbe9d8b15620918cabccce430c"
     },
     {
       "path": "python/wls/retained_spatial.py",
@@ -1773,7 +1785,7 @@
     },
     {
       "path": "python/wls/workers.py",
-      "sha256": "c4e8d342a3aa62e0a2eec818d2a20549ae435039221c766f53140dd14830124f"
+      "sha256": "75d9eadfb3ac2fd26456cde204112d40c25030e25e292a3539a579d32a18e31e"
     },
     {
       "path": "requirements.hashed.lock",
@@ -1873,7 +1885,7 @@
     },
     {
       "path": "services/pipeline/native-async-attempt-readback.mjs",
-      "sha256": "a94c9479bbb44685d791b105b98a287dc8b0591926b0bb580f158786e957fc18"
+      "sha256": "8d200ad7a7681523a6f46a43b40b1ce7463e93c72169b0efd553c3e3fb1ab39c"
     },
     {
       "path": "services/pipeline/native-async-attempt-stream.mjs",
@@ -1881,7 +1893,7 @@
     },
     {
       "path": "services/pipeline/native-async-attempts.mjs",
-      "sha256": "e040dee4fcc0a45ca54c215147d8a3948ec0c94dae886182b4583adac08cdb89"
+      "sha256": "ff15801661bdc2358a0783327048e75fd7bc4a49688abf3103262cfdcf5d0e85"
     },
     {
       "path": "services/pipeline/native-attempt-process.mjs",
@@ -1889,7 +1901,7 @@
     },
     {
       "path": "services/pipeline/native-attempt-readback.mjs",
-      "sha256": "02a20a5ee300f65178f8f1eece373c6e7d8cd4027663a6b6072ac8452da111b9"
+      "sha256": "f4e094d91721e8e97710a57dcc87df9d0a1082f2a416b68d67abbe7aaca13288"
     },
     {
       "path": "services/pipeline/native-attempt-retention.mjs",
@@ -1904,12 +1916,24 @@
       "sha256": "7321b9766063d09814bae88f98b330a8d731b4c5caade362719eb903ee7e31fb"
     },
     {
+      "path": "services/pipeline/native-diagnostic-attempt-process.mjs",
+      "sha256": "338e0a0489d2567020350c4769e124f1871cbb0427c2e74a411652d4dfcb9c22"
+    },
+    {
+      "path": "services/pipeline/native-diagnostic-retention.mjs",
+      "sha256": "dab3ef92a244e7953f694ed9ac8e7727680e622699c5277701fe44cf5326930a"
+    },
+    {
       "path": "services/pipeline/native-owned-process.mjs",
-      "sha256": "868aa1dcf75a67acbea56590a076a0717b4dfc7e26ee59e9241a24a43c76bcef"
+      "sha256": "8651f3dcde288a67ce7846312137a1ac34a7cb4399a5c5851406acab24afd024"
     },
     {
       "path": "services/pipeline/native-replay-plan.mjs",
       "sha256": "5b065596e5155ab02dc3321e2077775e002a65c5828b3cc162b9c3283bc7ad9d"
+    },
+    {
+      "path": "services/pipeline/native-worker-diagnostics.mjs",
+      "sha256": "59858a568f4134de2621950d0b8516d9303121f3d19bb4e571631a9b4079e21b"
     },
     {
       "path": "services/pipeline/packets.mjs",
@@ -2065,11 +2089,15 @@
     },
     {
       "path": "source-registry/native-async-attempt-owner-profile.json",
-      "sha256": "630bbbbb52258815a28f0d44283257d16ff23ce3102ded66b5c6f8a2448f140d"
+      "sha256": "1f0574a20a193d94c1564195090f224441b6add9aa318ac874d11bdde5d7b681"
     },
     {
       "path": "source-registry/native-attempt-owner-profile.json",
-      "sha256": "d7d41b0e486311d4af888671ca2cfacbc3f7b1dd651611b78a853bd31e2a257b"
+      "sha256": "8474a09906df48dd249fd4d7ea032da5810c7d59b83260a232af6e61d8cd911f"
+    },
+    {
+      "path": "source-registry/native-diagnostic-attempt-owner-profile.json",
+      "sha256": "5ceb39dceb0ac7f72a5620b62f2db6d1bbdae9bf0cf0163113f48ba42d79d9c7"
     },
     {
       "path": "source-registry/pdf-runtime.json",
@@ -2240,6 +2268,18 @@
       "sha256": "18ddeb1e6dedb8cf4d8ee3359855a91388986d2c24033f774e08dbf90be23456"
     },
     {
+      "path": "tests/native-diagnostic-attempts.test.mjs",
+      "sha256": "1c5034d8365ccdcacd49b200069f41347344eb8a36b053ed10073d8efa3e2ce7"
+    },
+    {
+      "path": "tests/native-diagnostic-controller.test.mjs",
+      "sha256": "4f1d5c474c9425a56d0443d00ca850ef5e9252dab61cb48b1941c69b9fc6569a"
+    },
+    {
+      "path": "tests/native-diagnostic-ledger.test.mjs",
+      "sha256": "1a26ada06fe1916c931865a692fc203815c0533da94ffe52aa61390c665b7d9e"
+    },
+    {
       "path": "tests/native-outcome-ledger.test.mjs",
       "sha256": "182fb56eda2af34ce34f400f51747ba6a0b6c2ba68ced3f38d47544d995dc236"
     },
@@ -2384,12 +2424,24 @@
       "sha256": "0887fa71008656ce3a608efe4d44e9df7c69c54cbf052c8ae4ff8f0af5ed0826"
     },
     {
+      "path": "tests/support/create_cancelled_diagnostic_attempt.py",
+      "sha256": "e4c42449d22778754012c4fb210bbc90982d1a960332d0e9d225ddcebe06f361"
+    },
+    {
       "path": "tests/support/create_cancelled_native_attempt.py",
       "sha256": "b5a095ab336a67f952022ab20e3443e99c30381fdd62612f306356b2d5f44fbd"
     },
     {
       "path": "tests/support/native_attempt_controller_fixture.mjs",
       "sha256": "e01e82a4830b11f805d1e78ddf60ab1da854567a80a2c7abd291bbd5aa45c5dc"
+    },
+    {
+      "path": "tests/support/native_diagnostic_fixture.py",
+      "sha256": "c2f9a6ae745cfc45483909cddfe4a39f961ec4e57b042d8d7a1b0258746d6ca0"
+    },
+    {
+      "path": "tests/support/native_diagnostic_transport_fixture.mjs",
+      "sha256": "0c5a99ffb25d400ee236a011c53cdd59f92f533ad207c72e108b10c5b946c1a8"
     },
     {
       "path": "tests/support/pipeline_owner_harness.py",
@@ -2474,6 +2526,14 @@
     {
       "path": "tests/test_native_attempts.py",
       "sha256": "dac1536600def02dad8038b32caeb01aec4a010da6c97bbc06eeb59fb8a58c7e"
+    },
+    {
+      "path": "tests/test_native_diagnostic_attempts.py",
+      "sha256": "1e125fa92427025f8f0a50d7d425dbdea3e8d9ec7c9b036c6c5667b01bb8e8ce"
+    },
+    {
+      "path": "tests/test_native_worker_diagnostics.py",
+      "sha256": "8c5720d1a03b52ac2f765bcb074d24b7665b63b58a4f955d2002a4c2162aaa32"
     },
     {
       "path": "tests/test_numeric.py",
@@ -2574,6 +2634,10 @@
     {
       "path": "tests/test_worker_completion_race.py",
       "sha256": "4177427bcf6ca22035b60dc29da01c1aaf7c9b2d5ad912426777bfc9b32a8c11"
+    },
+    {
+      "path": "tests/test_worker_diagnostics.py",
+      "sha256": "919f72ae586c6310093d5d7507d0108cc365f84c86f60246f1181cfdc7c89e82"
     },
     {
       "path": "tests/test_worker_ownership.py",
@@ -2725,7 +2789,7 @@
     },
     {
       "path": "tools/clean_checkout_check.py",
-      "sha256": "d13cdc9349e877824239a0872ae13cecb54f949d05cc6618a6232932515cf06a"
+      "sha256": "ad74bc6bef57bce9f42815e3877381b35a4898a1368f783a156322cb0b186844"
     },
     {
       "path": "tools/compose_evidence.mjs",
@@ -2805,11 +2869,15 @@
     },
     {
       "path": "tools/provision_native_attempt_profile.py",
-      "sha256": "92a1df207abb5a288ed065d029d8191ddc26900fe2510164e680121347aaeb2e"
+      "sha256": "8b2eb8587a05a034e11a3cf93be3dbabfa4928b99675d4b9bc49aab74395dcc1"
     },
     {
       "path": "tools/qualify.py",
       "sha256": "c76b1f020d14fb45ce46a7401a7def693254ab42961ffe44b226b4602551086f"
+    },
+    {
+      "path": "tools/qualify_native_diagnostics.py",
+      "sha256": "fbb74853d5ba29d32b6e13e4d3b8ac8768362d1fad419b2d1fb4784b338fe180"
     },
     {
       "path": "tools/recorded_fixture_server.mjs",

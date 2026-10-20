@@ -22,7 +22,9 @@ from wls.workers import Limits
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--replace-existing', action='store_true')
-    parser.add_argument('--async-profile', action='store_true')
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument('--async-profile', action='store_true')
+    profiles.add_argument('--diagnostics-profile', action='store_true')
     args = parser.parse_args()
     required, selected_profile = _REQUIRED_CODE, PROFILE
     filename = 'native-attempt-owner-profile.json'
@@ -30,6 +32,11 @@ def main():
         from wls.native_async_attempts import ASYNC_REQUIRED_CODE, ASYNC_PROFILE
         required, selected_profile = ASYNC_REQUIRED_CODE, ASYNC_PROFILE
         filename = 'native-async-attempt-owner-profile.json'
+    elif args.diagnostics_profile:
+        from wls.native_diagnostic_attempts import DIAGNOSTIC_REQUIRED_CODE
+        from wls.native_worker_diagnostics import PROFILE as DIAGNOSTIC_PROFILE
+        required, selected_profile = DIAGNOSTIC_REQUIRED_CODE, DIAGNOSTIC_PROFILE
+        filename = 'native-diagnostic-attempt-owner-profile.json'
     pins = json.loads((ROOT / 'docs/reference-inventory/vendored-runtime.json').read_text())
     pinned = {row['destination']: row['sha256'] for row in pins}
     files = []

@@ -565,3 +565,15 @@ passes nine stages (733 Python / 561 Node / 80 Rust), same-host offline reconstr
 vectors and actual native traversal preserve exact revisions and partial status.
 This is structured path inspection; complete domain graphs and genuine decisions
 remain open. Continue all 104 tasks/32 D1 sections; release NO-GO with 83 open gates.
+
+
+## Original native worker diagnostics
+
+Read docs/qualification/native-diagnostics/report.md and verification.json. Frozen source `sha256:85fce4957bcc350e5a92342b96118a8ac6dfc710cb64417dc7a29a3a7baa9267`
+passes nine stages (777 Python / 568 Node / 80 Rust), same-host offline reconstruction,
+212 upstream pins, 17 rebind checks and eight maximum native diagnostic attempts.
+Original native refusal bindings and binary stream bytes remain authoritative;
+unbound captures do not establish terminal outcomes. Partial canonical retry and
+read-only recovery never execute. New-profile diagnostic replay remains disabled
+pending separate qualification. Continue all 104 tasks/32 D1 sections; release
+NO-GO with 83 gates open. Preserve the original scopes of prior browser evidence.

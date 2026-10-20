@@ -1,0 +1,11 @@
+✔ diagnostic reads share legacy global capacity and serialize within their native root (1880.752292ms)
+✔ revocation during an owned diagnostic read withholds bytes and clears cached result (1641.057329ms)
+✔ all four original stream parts are verified before partial canonical admission and same-intent retry (2232.312538ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6356.528504

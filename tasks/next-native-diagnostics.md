@@ -1,7 +1,9 @@
-# Draft: bounded failed-worker diagnostics
+# Bounded failed-worker diagnostics: implementation under qualification
 
-This is a design draft for remaining T15/M17 work, not an implemented or accepted
-profile. Existing v1 outcome receipts correctly say that failed WorkerHost receipts
+The separately pinned implementation is now present in the local checkout and
+undergoing frozen-source qualification. See `docs/native-worker-diagnostics.md`.
+This is not production activation or full T15/M17 acceptance.
+Existing v1 outcome receipts correctly say that failed WorkerHost receipts
 and original stdout/stderr are unavailable. Preserve those historical bytes and
 successful-retention vectors. Do not reinterpret unknown claims as terminal failures.
 
@@ -13,7 +15,7 @@ seam before introducing any WLS persistence. It is a private upstream API and ne
 an explicit, separately pinned profile; it is not permission to edit upstream files
 or silently relax an existing v1 profile.
 
-Candidate implementation sequence:
+Original design sequence, retained for comparison with the implementation:
 
 1. Capture original stdout/stderr from the same bounded WorkerHost process after
    owned process-group cleanup, including non-UTF-8 and empty streams. Preserve the
@@ -43,6 +45,14 @@ Candidate implementation sequence:
    authoritative. Capture failure never permits automatic replay or a fabricated
    successful result. Partial artifacts remain explicitly partial; no orphan blob
    becomes evidence of a terminal worker outcome merely because it exists.
+
+The implementation uses the original `ciw.artifact.v1` wrapper with typed WLS
+metadata because the original restart reader rejects unknown top-level schemas.
+It keeps unbound captures separate from terminal refusal bindings, adds a fixed
+owner-only artifact-read transport, and uses the shared Node process/queue limits.
+Canonical retention uses a separately named document family and immutable intent;
+historical v1 receipts stay unchanged. New-profile replay remains disabled pending
+separate diagnostic replay-lineage qualification.
 
 Qualification must use actual bounded failing, invalid-output, cancelled and timed
 out processes, including maximum original diagnostic bytes. Independently verify

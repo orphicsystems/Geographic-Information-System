@@ -18,7 +18,10 @@ with (ROOT/'docs/qualification/current/clean-checkout.log').open('w') as log:
   started=time.monotonic()
   try:
    with subprocess.Popen(command,cwd=DEST,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True) as process:
-    try:code=process.wait(timeout=300 if command[-1]=='tools/qualify.py' else 180)
+    # The graph checkpoint's nine-stage run took 284 s. New actual native
+    # diagnostic/ownership/admission checks add measured work; keep a finite
+    # six-minute aggregate budget while preserving every inner stage/check.
+    try:code=process.wait(timeout=360 if command[-1]=='tools/qualify.py' else 180)
     except subprocess.TimeoutExpired:
      try:os.killpg(process.pid,signal.SIGTERM)
      except ProcessLookupError:pass

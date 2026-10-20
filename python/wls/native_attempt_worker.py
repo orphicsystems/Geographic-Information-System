@@ -63,11 +63,12 @@ def _profile():
 
 
 def _load_profile(filename, required_code):
-    # Only fixed owned entrypoints select one of these two literal profiles.
+    # Only fixed owned entrypoints select one of these literal profiles.
     # No stdin field chooses a filename, required closure or instrument profile.
     profiles = {
         "native-attempt-owner-profile.json": PROFILE,
         "native-async-attempt-owner-profile.json": "wls.native-attempt-point-4k-async.v1",
+        "native-diagnostic-attempt-owner-profile.json": "wls.native-attempt-point-4k-diagnostics.v1",
     }
     if filename not in profiles or type(required_code) is not frozenset or not _REQUIRED_CODE <= required_code:
         raise ValueError("native-owner-fixed-profile-selector")

@@ -1,0 +1,39 @@
+✔ bounded queue, targeted pending cancellation, original observations and same-attempt handle retry (195.325156ms)
+✔ loss after a native claim is recovery-required, pending work stays unaccepted and no init retry occurs (39.495495ms)
+✔ loss before acknowledgment leaves acceptance unknown, never falsely unaccepted (28.306741ms)
+✔ current source revocation aborts owned work and withholds cached metadata/results (29.465251ms)
+✔ aborting a wait stops only consumption; explicit cancellation targets the owned job (43.618153ms)
+✔ job selectors are snapshotted before awaits and accessors/unknown fields never trigger source reads (32.096675ms)
+✔ actual native async controller returns without awaiting execution and resumes original result after close (1752.557796ms)
+✔ initialization requires a native claim observation and read-only reopen cannot initialize (39.52948ms)
+✔ global asynchronous capacity is two and close waits for actual owned process settlement (108.648659ms)
+✔ queued descriptors expire without claiming native work (49.82591ms)
+✔ finished cache expiry removes only disposable handles and never initiates native work (52.377907ms)
+▶ actual async process delivers original durable claim before final native readback and never accepts twice
+  ✔ claim transport binds policy, original checkpoint bytes, inputs and native unknown response (4.688902ms)
+  ✔ native floating spelling is checked from exact sealed bytes, without JS reserialization (1.870222ms)
+  ✔ dispatch observation is bound to the exact original accepted checkpoint (0.200615ms)
+  ✔ stream keeps exact terminal bytes across every chunk boundary (75.175033ms)
+✔ actual async process delivers original durable claim before final native readback and never accepts twice (1591.947877ms)
+✔ framed transport refuses missing/truncated/duplicate/out-of-order or oversized messages (1.063205ms)
+✔ replay protocol selection rejects accessors before reading or spawning (0.336285ms)
+✔ diagnostic fixed CLI completes with original native result and separately authorized owner (962.166906ms)
+✖ actual maximum failed native bytes independently cross-bind in Node (2.720985ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7270.323519
+
+✖ failing tests:
+
+test at tests/native-diagnostic-attempts.test.mjs:41:1
+✖ actual maximum failed native bytes independently cross-bind in Node (2.720985ms)
+  Error: NATIVE_ATTEMPT_OWNER_SCOPE
+      at resolveNativeAttemptScope (file:///workspace/World-Logistics-System/services/pipeline/native-attempt-scope.mjs:38:9)
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/native-diagnostic-attempts.test.mjs:44:21)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
