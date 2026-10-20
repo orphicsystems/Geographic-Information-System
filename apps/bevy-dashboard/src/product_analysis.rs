@@ -110,9 +110,7 @@ pub fn validate(v:Value,s:&Scope)->Result<Value,String>{
    }
   }
   _=>{
-   if p["schema"]!="wls.corridor-evidence.v1"||p["cutoff"]!=s.input_cutoff{return bad();}
-   array(&p["events"],2048)?;strings(&p["applicableRefs"],2048,true)?;strings(&p["possibleMatchRefs"],2048,true)?;
-   for x in array(&p["limitations"],16)?{string(x,4096,false)?;}
+   crate::corridor_tracks::validate(p,&s.input_cutoff)?;
   }
  }Ok(v)
 }

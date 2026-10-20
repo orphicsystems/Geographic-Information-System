@@ -128,7 +128,7 @@ pub fn draw_value(ui:&mut egui::Ui,v:&Value,projection:&Value,selected:Option<&s
    if let Some(l)=o["limitations"].as_array(){for s in l{ui.small(s.as_str().unwrap());}}
    else{ui.small("Revision identity is unresolved; no actionable opportunity is established.");}
   }
- }else{ui.label("The retained corridor result is available in the original analysis disclosure.");}
+ }else{selection=crate::corridor_tracks::draw(ui,p,rows,selected);}
  ui.collapsing("Original retained analysis",|ui|{ui.monospace(v.to_string());});
  selection
 }

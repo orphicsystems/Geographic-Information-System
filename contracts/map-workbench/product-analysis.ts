@@ -1,6 +1,7 @@
 /** Presentation of original product results. No analytical calculation or admission. */
 import {jsonWire} from '../json-wire.ts';
 import {retainedInstant,type ScientificScope} from './scientific.ts';
+import {corridorPayload} from './corridor-tracks.ts';
 
 const fail=():never=>{throw Error('product_analysis_contract');};
 function object(v:any){if(!v||typeof v!=='object'||Array.isArray(v))fail();return v;}
@@ -95,9 +96,7 @@ export function productAnalysis(value:unknown,scope:ScientificScope):any{
    if(!unresolved){strings(o.matchedCapabilities,64);array(o.limitations,16).forEach(x=>string(x,4096));}
   }
  }else{
-  if(p.schema!=='wls.corridor-evidence.v1'||p.cutoff!==scope.inputCutoff)fail();
-  array(p.events);strings(p.applicableRefs,2048,true);strings(p.possibleMatchRefs,2048,true);
-  array(p.limitations,16).forEach(x=>string(x,4096));
+  corridorPayload(p,scope.inputCutoff);
  }
  return v;
 }

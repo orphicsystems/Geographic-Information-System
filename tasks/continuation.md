@@ -677,3 +677,8 @@ engineering/acceptance. Release remains NO-GO with 83 open gates.
 ## Saved original graph checkpoint
 
 Read docs/qualification/saved-graph/report.md and verification.json. Frozen source `sha256:dc3cb2b748aa3bd3e1ac0a42e7f3e5d3db54057177e0b7ea5930ed18b7354df9` passes all nine stages (818 Python / 905 Node / 100 Rust), same-host offline reconstruction, 219 upstream pins, 17 rebind tests and a private archive. CPU graph and scientific browser/native save/reopen/revoked walkthroughs pass, as do graph/time regressions. Continue remaining incident/shared-filter/as-of interactions and broader engineering/acceptance. Release remains NO-GO with 83 open gates.
+
+
+## Original corridor incident tracks checkpoint
+
+Read docs/qualification/corridor-tracks/report.md and verification.json. Frozen source `sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827` passes all nine stages (818 Python / 952 Node / 102 Rust), same-host offline reconstruction, 219 upstream pins, 17 rebind tests and a private archive. CPU corridor and original-product browser/native walks pass, as do saved-scientific and exact-time browser regressions. Continue shared semantic/as-of coordination, graph adjudication/inference provenance and broader independent engineering. Release remains NO-GO with 83 open gates.

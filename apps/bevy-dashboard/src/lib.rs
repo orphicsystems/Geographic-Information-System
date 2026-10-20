@@ -9,6 +9,7 @@ pub mod numeric;
 pub mod scientific;
 pub mod retained_science;
 pub mod product_analysis;
+pub mod corridor_tracks;
 pub mod retained_analysis;
 pub mod saved_scientific;
 

@@ -1,0 +1,44 @@
+{
+  "schema": "wls.corridor-tracks-browser-check.v1",
+  "status": "pass",
+  "scope": "53 authored CBSA-shaped reports through original normalization, Ledger and NCP; CPU Chromium and production browser/BFF. No genuine source rights, physical event/clearance, production or named AT acceptance.",
+  "sourceRevision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+  "checks": [
+    {
+      "eventAvailabilityEffectiveClocksSeparate": "pass",
+      "originalUnknownEndAndPossibleMatch": "pass",
+      "reportedNoDelayPreserved": "pass",
+      "keyboardExactSelectionAndSourceSupport": "pass",
+      "bounded24RecordWindows": "pass",
+      "orderPageAndFilterPreserveSelection": "pass"
+    },
+    {
+      "savedCutoffAndExactRecordRestore": "pass",
+      "savedBytesUnchanged": "pass"
+    },
+    {
+      "keyboardScrollableColumns": "pass",
+      "forcedColorsMobileContained": "pass"
+    },
+    {
+      "cutoffIntentClearsImmediately": "pass",
+      "lateScopeAndRevokedRepliesFenced": "pass",
+      "noAnalysisOrAdmissionDuringReads": "pass"
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "phase": "revocation",
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "screenshots": [
+    {
+      "path": "docs/qualification/corridor-tracks/browser/corridor-tracks.png",
+      "sha256": "ca4457a0bc29b72f7f63beba65670a210d0184623fcb0b778780276e92beb485"
+    },
+    {
+      "path": "docs/qualification/corridor-tracks/browser/corridor-tracks-forced-colors-390.png",
+      "sha256": "a5bbfa6aaa224532db0742c7b5efb1443835115c6e998bd3aeada52dc6c60eef"
+    }
+  ]
+}
