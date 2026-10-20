@@ -1,0 +1,23 @@
+▶ original retained spatial sources require exact private view keys and bounded HTTP ownership
+  ✔ owner pins and original query identity fail closed before storage reads (462.73998ms)
+  ✔ original key survives spread and descriptor cloning; source clocks and result identity stay literal (1364.217069ms)
+  ✔ actual HTTP full and bounded ranges deliver original GeoJSON and TIFF only (2114.838806ms)
+  ✔ status checks current canonical identity without resolving, native inspection or byte delivery (90.429362ms)
+  ✔ capability defaults off and keys remain local to the issuing server/session (1244.653648ms)
+  ✔ strict HTTP selectors and Range headers refuse ambiguous or over-budget reads (454.360595ms)
+  ✔ two held asset reads acquire permits before all Ledger access; a third performs none (223.206948ms)
+  ✔ status shares the two acquired permits with byte delivery before every Ledger read (125.58826ms)
+  ✔ camera changes preserve source scope while cutoff intent and comparison changes revoke handles (1674.808346ms)
+  ✔ session expiration refuses an already cached source (1077.487597ms)
+  ✔ cache cannot mask changed native source bytes (1813.330877ms)
+  ✔ request-rights expiry during an awaited fresh check refuses already cached bytes (937.698888ms)
+  ✔ fresh transitive and source revocations block held/cache reads and clear visible projection (2200.197194ms)
+✔ original retained spatial sources require exact private view keys and bounded HTTP ownership (22283.082106ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22886.544929

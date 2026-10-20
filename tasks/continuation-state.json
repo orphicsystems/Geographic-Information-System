@@ -7,9 +7,9 @@
     "D1"
   ],
   "active_run": "codex-full-continuation-03152a33c8fd",
-  "lease_until": "2026-10-20T05:04:52.028383Z",
+  "lease_until": "2026-10-20T11:22:47.957219Z",
   "release_decision": "no-go",
-  "next_step": "Continue all 104 tasks/32 D1 sections. Next bounded asset selection/metadata and in-app inspection with current-access removal; then existing-native asynchronous jobs and remaining source/domain/UI/model/index/production/release engineering. Current verified draft: docs/qualification/spatial-assets/verification.json. 83 release gates remain open.",
+  "next_step": "Continue all 104 tasks/32 D1 sections. Next native accepted-attempt bridge, then asynchronous lifecycle and remaining source/domain/UI/model/index/production/recovery/release engineering. Current verified draft: docs/qualification/retained-source-ui/verification.json. 83 release gates remain open.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
@@ -36,15 +36,15 @@
   "audit": "docs/order-audit.json",
   "last_draft_checkpoint": {
     "branch": "codex/bounded-attachment-draft",
-    "source_revision": "sha256:8b0f589c1ffe1350932e0643ab06d9cc8f95e1a76d1dd54d6c8caf637ca8b08d",
-    "report": "docs/qualification/spatial-assets/report.md",
-    "verification": "docs/qualification/spatial-assets/verification.json",
+    "source_revision": "sha256:29c4420d1020f42ab6aa2e032574e6a9ea8498a8f9fbfde189d6227cf108f395",
+    "report": "docs/qualification/retained-source-ui/report.md",
+    "verification": "docs/qualification/retained-source-ui/verification.json",
     "status": "unmerged-review-draft",
     "python_tests": 617,
-    "node_tests": 479,
+    "node_tests": 506,
     "rust_tests": 70,
-    "recorded_at": "2026-10-20T04:22:10.610663+00:00",
-    "scope": "Owner-pinned original spatial asset transport, bounded cache/ranges/HTTP ownership and compound permission horizons; prior product/UI/worker engineering preserved. Full order remains open.",
+    "recorded_at": "2026-10-20T10:35:35.092232+00:00",
+    "scope": "Bounded retained-source internal UI inspection and current-access lifecycle; all earlier product/transport/worker engineering preserved. Full order remains open.",
     "pull_request": "https://github.com/notationsystems/World-Logistics-System/pull/1"
   }
 }

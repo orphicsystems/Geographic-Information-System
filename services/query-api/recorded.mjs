@@ -125,8 +125,7 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
    fail('rights-blocked','Original spatial asset delivery authorization required');
   return state;
  }
- async function spatialAssetContext(input,occurrenceRef,options={}){
-  assetOptions(options);
+ function spatialAssetView(input){
   if(!hasSpatialAssetPins)fail('unavailable','No owner-pinned spatial assets configured');
   if(!plain(input)||Object.keys(input).sort().join(',')!=='comparison,current,purpose'
    ||input.purpose!==purpose)
@@ -136,6 +135,16 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
   const viewAuthorization=Object.freeze({});
   deliveries.set(viewAuthorization,Object.freeze({kind:'spatial-asset-view',scopeDigest:digest(scope),
    guards:Object.freeze(comparison?[primary.guard,comparison.guard]:[primary.guard])}));
+  return {scope,viewAuthorization};
+ }
+ async function spatialAssetChoices(input,options={}){
+  assetOptions(options);
+  const {scope,viewAuthorization}=spatialAssetView(input);
+  return assetBackend.choices(scope,{...options,viewAuthorization});
+ }
+ async function spatialAssetContext(input,occurrenceRef,options={}){
+  assetOptions(options);
+  const {scope,viewAuthorization}=spatialAssetView(input);
   const resolved=await assetBackend.resolve(scope,occurrenceRef,{...options,viewAuthorization});
   if(!emptyKey(resolved.authorization))fail('unavailable','Asset backend authorization contract failed');
   // The key is the backend's ORIGINAL frozen empty object. Do not serialize,
@@ -183,7 +192,7 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
  }
  return {
   get hasSpatialAssetPins(){return hasSpatialAssetPins;},
-  spatialAssetContext,authorizeSpatialAsset,spatialAssetBytes,
+  spatialAssetChoices,spatialAssetContext,authorizeSpatialAsset,spatialAssetBytes,
   async currentPolicyEpoch(options={}){const b=boundedRead(ledger,options);return policyEpoch(b.ledger);},
   async frozenRetrieval(product,cutoff,registryRefs,scope,{argumentRefs=[],temporalScope=null,contractProfile=null,signal,deadline}={}){
    if(!scope||scope.product!==product||scope.action!=='internal-display'||typeof scope.purpose!=='string'||!scope.purpose.trim()||scope.purpose.length>256||scope.purpose.includes('\0'))fail('rights-blocked','Explicit retrieval purpose is required');

@@ -22,3 +22,13 @@
 .geo-editor-control{display:none!important}#annotation-coordinates{font:12px ui-monospace,monospace;width:100%}#annotation-status{padding:8px;background:#fff1ce}textarea:focus-visible{outline:3px solid #dd7900;outline-offset:3px}
 
 section[aria-label='Revisioned geometry annotations'] button{margin:3px 3px 3px 0}section[aria-label='Revisioned geometry annotations'] label{margin-top:8px}
+
+#retained-source-panel{padding:20px;border-top:1px solid #b8c6ca}
+#source-status{padding:8px;background:#f0f5f5}
+#source-choices li{margin:6px 0}
+#source-text{max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f5f5}
+#source-text:empty{display:none}
+#source-text:focus-visible{outline:3px solid #dd7900;outline-offset:3px}
+.workspace,aside{min-width:0}
+#results{overflow-x:auto}
+@media(max-width:950px){main{grid-template-columns:minmax(0,1fr)}}

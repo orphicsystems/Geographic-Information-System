@@ -12,11 +12,13 @@ export {AssetTransportError,validateAssetDescriptor};
 
 export const assetTransportLimits=Object.freeze({
  sourceBytes:assetContractLimits.sourceBytes,rangeBytes:16384,
- handles:32,cacheEntries:8,cacheBytes:262144,
+ handles:32,choices:16,choiceTtlMs:60000,cacheEntries:8,cacheBytes:262144,
  concurrency:2,requestMs:3000,handleTtlMs:60000,cacheTtlMs:30000,
  descriptorBytes:assetContractLimits.descriptorBytes,
 });
 const HANDLE=/^asset_[A-Za-z0-9_-]{43}$/;
+const CHOICE=/^choice_[A-Za-z0-9_-]{43}$/;
+const OCCURRENCE=/^wls:ncp:execution-[0-9a-f]{32}$/;
 const fail=(code,status)=>{throw new AssetTransportError(code,status);};
 function object(value){
  return value!==null&&typeof value==='object'&&!Array.isArray(value)
@@ -99,13 +101,14 @@ function validateSourceBytes(bytes,descriptor){
  *   finished settles on HTTP finish/close. Abort destroys an unfinished response.
  */
 export function createAssetTransport({
- inspectContext,resolve,authorize,readBytes,send,
+ inspectContext,resolve,authorize,readBytes,send,listChoices=null,
  wallClock=()=>Date.now(),monotonicClock=()=>performance.now(),
 }){
  for(const callback of [inspectContext,resolve,authorize,readBytes,send,wallClock,monotonicClock])
   if(typeof callback!=='function')fail('asset-trusted-host-contract');
  if(send.constructor?.name==='AsyncFunction')fail('asset-async-sender-forbidden');
- const handles=new Map(),cache=new Map();
+ if(listChoices!==null&&typeof listChoices!=='function')fail('asset-trusted-host-contract');
+ const handles=new Map(),choices=new Map(),cache=new Map();
  let cacheBytes=0,active=0,disposed=false,invalidation=0;
  let generationAbort=new AbortController();
  function invalidateWork(){
@@ -136,6 +139,8 @@ export function createAssetTransport({
   const {wall,mono}=times();
   for(const [handle,entry] of handles)
    if(entry.expiresAt<=wall||entry.expiresMono<=mono)handles.delete(handle);
+  for(const [choice,entry] of choices)
+   if(entry.expiresAt<=wall||entry.expiresMono<=mono)choices.delete(choice);
   for(const [key,entry] of cache)if(entry.expiresMono<=mono)dropCache(key);
  }
  function assertWork(work,entry=null){
@@ -156,6 +161,9 @@ export function createAssetTransport({
   if(mono>=work.deadline)fail('asset-read-time-budget',408);
   const sessionUntil=Math.min(work.binding.expiresAt,binding.expiresAt);
   if(wall>=sessionUntil)fail('asset-session-unavailable',410);
+  if(work.choiceUntil!==undefined&&(wall>=work.choiceUntil||mono>=work.choiceDeadline
+   ||work.choice&&choices.get(work.choice.choice)!==work.choice))
+   fail('asset-choice-unavailable',410);
   if(entry&&(handles.get(entry.handle)!==entry||entry.session!==binding.session
    ||entry.scopeDigest!==binding.scopeDigest||entry.expiresAt<=wall||entry.expiresMono<=mono)){
    // A wrong-session request must not invalidate another session's handle.
@@ -166,8 +174,9 @@ export function createAssetTransport({
   }
   return {
    validUntil:Math.min(work.validUntil??Number.MAX_SAFE_INTEGER,sessionUntil,
-    entry?.expiresAt??Number.MAX_SAFE_INTEGER),
-   deadline:Math.min(work.deadline,entry?.expiresMono??Number.MAX_SAFE_INTEGER),
+    entry?.expiresAt??Number.MAX_SAFE_INTEGER,work.choiceUntil??Number.MAX_SAFE_INTEGER),
+   deadline:Math.min(work.deadline,entry?.expiresMono??Number.MAX_SAFE_INTEGER,
+    work.choiceDeadline??Number.MAX_SAFE_INTEGER),
   };
  }
  async function authorized(work,descriptor,authorization,entry=null){
@@ -236,13 +245,8 @@ export function createAssetTransport({
    descriptor:clone(entry.descriptor),
   };
  }
- return Object.freeze({
-  issue(context,occurrenceRef,{signal}={}){
-   // Occurrence reference is the ONLY browser-selectable asset input here.
-   // resolve() must check it against the exact owner-pinned view allowlist.
-   text(occurrenceRef);
-   return run(context,signal,async work=>{
-    const value=await resolve(context,occurrenceRef,{signal:work.signal,deadline:work.deadline});
+ async function issueResolved(work,occurrenceRef,selectedChoice=null){
+    const value=await resolve(work.context,occurrenceRef,{signal:work.signal,deadline:work.deadline});
     assertWork(work);
     exact(value,['descriptor','authorization']);
     const authorization=value.authorization;
@@ -255,12 +259,21 @@ export function createAssetTransport({
     await authorized(work,descriptor,authorization);
     const descriptorDigest=digest(descriptor);
     sweep();
+    // A replaced/expired choice cannot mutate the handle map. Recheck again at
+    // commit as well; synchronous host checks still consume real time.
+    assertWork(work);
     let entry=[...handles.values()].find(h=>h.session===work.binding.session
      &&h.scopeDigest===work.binding.scopeDigest&&h.descriptorDigest===descriptorDigest);
+    if(entry&&entry.expiresAt>work.validUntil){
+     // Advertised expiry is immutable. A newly shorter permission requires a
+     // new handle, never a later display window on the old handle.
+     handles.delete(entry.handle);entry=null;
+    }
     if(!entry){
      if(handles.size>=assetTransportLimits.handles)fail('asset-handle-budget',429);
      const {wall,mono}=times();
-     const expiresAt=Math.min(wall+assetTransportLimits.handleTtlMs,work.binding.expiresAt);
+     const expiresAt=Math.min(wall+assetTransportLimits.handleTtlMs,
+      work.binding.expiresAt,work.validUntil);
      let handle;
      do{handle='asset_'+randomBytes(32).toString('base64url');}while(handles.has(handle));
      entry={handle,session:work.binding.session,scope:work.binding.scope,
@@ -274,8 +287,88 @@ export function createAssetTransport({
     }
     // Existing handle reuse preserves its original expiry; it cannot keep a
     // prior access grant or extend a TTL through repeated requests.
+    if(selectedChoice&&choices.get(selectedChoice.choice)!==selectedChoice)
+     fail('asset-choice-unavailable',410);
     await commit(work,{kind:'descriptor',status:200,
      headers:{'Content-Type':'application/json'},body:publicHandle(entry)},entry);
+ }
+ return Object.freeze({
+  list(context,{signal}={}){
+   return run(context,signal,async work=>{
+    if(!listChoices)fail('asset-choice-unavailable',410);
+    // This trusted callback authorizes disclosure of configured associations,
+    // not source content or source availability. Raw refs remain server-only.
+    const result=await listChoices(context,{signal:work.signal,deadline:work.deadline});
+    assertWork(work);exact(result,['scope','occurrenceRefs','validUntil']);
+    const scope=viewScope(result.scope),refs=result.occurrenceRefs;
+    if(digest(scope)!==work.binding.scopeDigest||!Array.isArray(refs)
+     ||refs.length>assetTransportLimits.choices
+     ||refs.some(ref=>typeof ref!=='string'||!OCCURRENCE.test(ref))
+     ||new Set(refs).size!==refs.length)fail('asset-choice-contract');
+    work.validUntil=integer(result.validUntil,0,Number.MAX_SAFE_INTEGER);
+    assertWork(work);sweep();
+    const {wall,mono}=times(),expiry=Math.min(wall+assetTransportLimits.choiceTtlMs,
+     work.binding.expiresAt,work.validUntil);
+    const existing=refs.map((ref,index)=>[...choices.values()].find(entry=>
+     entry.session===work.binding.session&&entry.scopeDigest===work.binding.scopeDigest
+     &&entry.occurrenceRef===ref&&entry.ordinal===index+1));
+    for(let index=0;index<existing.length;index++){
+     const entry=existing[index];
+     if(entry&&entry.expiresAt>expiry){choices.delete(entry.choice);existing[index]=undefined;}
+    }
+    if(choices.size+existing.filter(entry=>!entry).length>assetTransportLimits.choices)
+     fail('asset-choice-budget',429);
+    const selected=refs.map((ref,index)=>{
+     if(existing[index])return existing[index];
+     let choice;
+     do{choice='choice_'+randomBytes(32).toString('base64url');}while(choices.has(choice));
+     const entry={choice,session:work.binding.session,scopeDigest:work.binding.scopeDigest,
+      occurrenceRef:ref,ordinal:index+1,expiresAt:expiry,expiresMono:mono+(expiry-wall)};
+     choices.set(choice,entry);return entry;
+    });
+    const expiresAt=Math.min(expiry,...selected.map(entry=>entry.expiresAt));
+    work.choiceUntil=expiresAt;
+    work.choiceDeadline=Math.min(mono+(expiry-wall),...selected.map(entry=>entry.expiresMono));
+    await commit(work,{kind:'descriptor',status:200,headers:{'Content-Type':'application/json'},
+     body:{schema:'wls.retained-spatial-asset-choices.v1',scope:clone(scope),
+      expiresAt:new Date(expiresAt).toISOString(),
+      choices:selected.map(({choice,ordinal})=>({choice,ordinal}))}},null);
+   });
+  },
+  issue(context,occurrenceRef,{signal}={}){
+   // Explicit refs still receive the exact owner pin + full source resolver.
+   text(occurrenceRef);
+   return run(context,signal,work=>issueResolved(work,occurrenceRef));
+  },
+  issueChoice(context,choice,{signal}={}){
+   if(typeof choice!=='string'||!CHOICE.test(choice))fail('asset-choice-unavailable',410);
+   return run(context,signal,async work=>{
+    const entry=choices.get(choice),{wall,mono}=times();
+    if(!entry||entry.session!==work.binding.session
+     ||entry.scopeDigest!==work.binding.scopeDigest||entry.expiresAt<=wall||entry.expiresMono<=mono)
+     fail('asset-choice-unavailable',410);
+    // Preserve the selection's fixed lifetime through every awaited resolver
+    // and authorization step. Calling issue() here would double-acquire permits.
+    work.choice=entry;work.choiceUntil=entry.expiresAt;work.choiceDeadline=entry.expiresMono;
+    return issueResolved(work,entry.occurrenceRef,entry);
+   });
+  },
+  status(context,handle,{signal}={}){
+   if(typeof handle!=='string'||!HANDLE.test(handle))fail('asset-handle-unavailable',410);
+   return run(context,signal,async work=>{
+    const entry=handles.get(handle);
+    if(!entry)fail('asset-handle-unavailable',410);
+    assertWork(work,entry);
+    // No resolve, native inspection, byte-cache use or readBytes call. The
+    // existing authorizer may still read canonical bytes to verify identity.
+    await authorized(work,entry.descriptor,entry.authorization,entry);
+    if(work.validUntil<entry.expiresAt){
+     handles.delete(handle);fail('asset-handle-unavailable',410);
+    }
+    await commit(work,{kind:'descriptor',status:200,headers:{'Content-Type':'application/json'},
+     body:{schema:'wls.spatial-asset-status.v1',handle,
+      expiresAt:new Date(entry.expiresAt).toISOString(),scope:clone(entry.scope),
+      descriptorDigest:entry.descriptorDigest}},entry);
    });
   },
   serve(context,handle,range=null,{signal}={}){
@@ -326,16 +419,17 @@ export function createAssetTransport({
   invalidateSession(session){
    invalidateWork();
    for(const [handle,entry] of handles)if(entry.session===session)handles.delete(handle);
+   for(const [choice,entry] of choices)if(entry.session===session)choices.delete(choice);
    // Byte cache has no permissions/session ownership. Clear it conservatively
    // on session invalidation so private leftovers are not reused accidentally.
    cache.clear();cacheBytes=0;
   },
   invalidateAll(){
    invalidateWork();
-   handles.clear();cache.clear();cacheBytes=0;
+   handles.clear();choices.clear();cache.clear();cacheBytes=0;
   },
   close(){
-   disposed=true;invalidateWork();handles.clear();cache.clear();cacheBytes=0;
+   disposed=true;invalidateWork();handles.clear();choices.clear();cache.clear();cacheBytes=0;
    // Active callbacks retain their permits until settlement. The invalidation
    // signal also closes responses already committed but still awaiting finish.
   },

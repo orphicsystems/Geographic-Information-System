@@ -461,3 +461,25 @@ then native asynchronous job lifecycle and remaining independently buildable
 engineering. Generic media/decompression and genuine source/model/dossier, UI/domain/
 index/production/recovery/release requirements remain open. 83 release gates remain
 open. Missing owner inputs gate their own criteria only.
+
+
+## Retained source UI continuation
+
+Read docs/qualification/retained-source-ui/report.md, verification.json and docs/retained-spatial-assets.md.
+Frozen source: `sha256:29c4420d1020f42ab6aa2e032574e6a9ea8498a8f9fbfde189d6227cf108f395` (610 files).
+All nine stages pass: 617 Python / 506 Node /
+70 Rust; 154 upstream pins; same-host offline
+reconstruction and 17 post-rebind checks; five frozen CPU browser receipts.
+Opaque configured choices disclose no source IDs before strong selection.
+Original Point text is bounded, digest checked, freshly authorized after hashing
+and inert; TIFF is metadata-only. No export/share grant or saved ephemeral state.
+Session loss clears every protected view; local handle expiry clears the source.
+Five-second idle status polling and fixed expiry are not instantaneous revocation.
+Historical prototype and both browser development failures remain unaltered.
+
+Continue every original 104-task/32-D1-section criterion. Next native
+accepted-attempt bridge, then asynchronous lifecycle and remaining genuine
+source/domain/UI/model/index/production/recovery/release engineering.
+M19/T25/T42 remain partial.
+83 release gates remain open and release remains NO-GO. Missing owner inputs
+block only their own criteria; keep progressing on independent engineering.

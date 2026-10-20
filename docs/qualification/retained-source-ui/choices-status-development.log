@@ -1,0 +1,109 @@
+✖ configured choices expose only opaque selectors and do not qualify source access (9.858293ms)
+✔ empty configured choices remain empty and do not discover retained records (2.212968ms)
+✔ choice quota is global across sessions and repeated listing consumes no extra entries (7.926669ms)
+✔ choice refresh preserves fixed expiry and monotonic expiry survives wall rollback (3.792022ms)
+✔ a shorter view horizon replaces choices without reusing their later advertised expiry (6.331421ms)
+✔ choice lookup binds actual session and every view scope field before source resolution (6.034604ms)
+✔ a choice that expires during a held resolver cannot create an undisclosed handle (49.174842ms)
+✔ a choice that is replaced during a held resolver cannot create an undisclosed handle (40.774355ms)
+✔ a replaced choice cannot retire a previously issued handle while its resolver is held (3.583966ms)
+✔ list expiry during the final synchronous context check is 410 rather than rights revocation (1.168229ms)
+✔ choice issuance uses one permit and can proceed beside one unfinished status response (3.525791ms)
+✔ status reauthorizes without resolving, reading bytes, or changing immutable handle expiry (3.305016ms)
+✔ status does not touch byte-cache LRU or create a cache hit (19.349055ms)
+✔ status lookup refuses another session or comparison before authorization (2.51307ms)
+✔ status cannot use an earlier byte-cache grant after current source access is refused (2.147932ms)
+✔ two status responses retain shared capacity through finish and explicit invalidation (3.143618ms)
+✔ new handles are clipped by rights and shorter reissue retires the old advertised expiry (3.283554ms)
+✔ status with a newly shorter rights horizon retires the handle with 410 and does not renew it (2.864216ms)
+✔ status cannot commit when its handle expires during authorization (1.84104ms)
+✔ session invalidation discards opaque choices before resolution (0.707041ms)
+✔ all invalidation discards opaque choices before resolution (0.586293ms)
+✔ close invalidation discards opaque choices before resolution (0.474719ms)
+✔ spatial assets default to no owner pins, including explicit empty occurrence lists (4.75503ms)
+✔ the owner-pin capability is readonly and survives a lexical reader wrapper (1.25701ms)
+✔ owner pins require a trusted view callback and a closed bounded schema (1.294505ms)
+✔ owner pin and occurrence quotas are enforced before any read (3.509876ms)
+✔ recorded readers reject pins outside their exact projection, product or purpose (0.819046ms)
+✔ an omitted or unpinned occurrence never reaches view authorization or Ledger (4.174866ms)
+✔ backend owner pins snapshot configuration and bind the complete owner scope (1.218704ms)
+✔ lookalike recorded projections cannot replace original query object identity (1.037998ms)
+✔ empty frozen object shape is not an opaque delivery authorization (2.91389ms)
+✔ backend resolve rejects malformed host options before authorization or reads (34.810946ms)
+✔ expired deadlines and aborted reads stop before the trusted view callback (1.706923ms)
+✔ reader asset adapters reject malformed options before checking opaque bindings (0.673842ms)
+✔ trusted view reads consume the backend aggregate budget before underlying read 257 (2.836385ms)
+✖ choice associations use only exact primary pins and preserve private configuration order (2.695708ms)
+✔ choice listing intersects an earlier view grant after a later successful fence (1.506648ms)
+✔ a failed final view fence returns no configured association list (0.674954ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 36
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 685.994384
+
+✖ failing tests:
+
+test at tests/asset-panel-transport.test.mjs:12:23
+✖ configured choices expose only opaque selectors and do not qualify source access (9.858293ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [Object: null prototype] {
+  - {
+      comparison: null,
+  +   projection: [Object: null prototype] {
+  -   projection: {
+        cutoff: '2026-10-19T04:00:00Z',
+        dataMode: 'recorded',
+        product: 'corridor',
+        projectionId: 'projection:fixture',
+        projectionRef: 'fixture:projection'
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/asset-panel-transport.test.mjs:184:49)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { purpose: 'fixture:asset-inspection', projection: { product: 'corridor', cutoff: '2026-10-19T04:00:00Z', projectionId: 'projection:fixture', projectionRef: 'fixture:projection', dataMode: 'recorded' }, comparison: null },
+    expected: { purpose: 'fixture:asset-inspection', projection: { product: 'corridor', cutoff: '2026-10-19T04:00:00Z', projectionId: 'projection:fixture', projectionRef: 'fixture:projection', dataMode: 'recorded' }, comparison: null },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/spatial-asset-bindings.test.mjs:320:1
+✖ choice associations use only exact primary pins and preserve private configuration order (2.695708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [Object: null prototype] {
+  +   comparison: [Object: null prototype] {
+  - {
+  -   comparison: {
+        cutoff: '2026-10-19T04:00:00Z',
+        dataMode: 'recorded',
+        product: 'corridor',
+        projectionId: 'recorded-projection:fixture',
+        projectionRef: 'fixture:comparison'
+      },
+  +   projection: [Object: null prototype] {
+  -   projection: {
+        cutoff: '2026-10-19T04:00:00Z',
+        dataMode: 'recorded',
+        product: 'corridor',
+        projectionId: 'recorded-projection:fixture',
+        projectionRef: 'fixture:spatial-projection'
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/spatial-asset-bindings.test.mjs:328:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { purpose: 'fixture:spatial-asset-binding', projection: { product: 'corridor', cutoff: '2026-10-19T04:00:00Z', projectionId: 'recorded-projection:fixture', projectionRef: 'fixture:spatial-projection', dataMode: 'recorded' }, comparison: { product: 'corridor', cutoff: '2026-10-19T04:00:00Z', projectionId: 'recorded-projection:fixture', projectionRef: 'fixture:comparison', dataMode: 'recorded' } },
+    expected: { purpose: 'fixture:spatial-asset-binding', projection: { product: 'corridor', cutoff: '2026-10-19T04:00:00Z', projectionId: 'recorded-projection:fixture', projectionRef: 'fixture:spatial-projection', dataMode: 'recorded' }, comparison: { product: 'corridor', cutoff: '2026-10-19T04:00:00Z', projectionId: 'recorded-projection:fixture', projectionRef: 'fixture:comparison', dataMode: 'recorded' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

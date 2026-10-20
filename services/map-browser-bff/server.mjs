@@ -57,7 +57,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
  let state={schema:'wls.map-view.v1',session:token(),generation:0,projectionId:'unloaded',cutoff:initialCutoff,selectedId:null,selectionOrigin:'restore',seen:[],staleSelection:false,camera:{longitude:-81,latitude:43,zoom:6},layers:[]};
  let domainIds=[],projection=null,comparisonProjection=null,annotations=new Map(),mutations=Promise.resolve();
  const spatialAssets=spatialAssetPurpose!==null&&reader.hasSpatialAssetPins===true;
- if(spatialAssets&&['spatialAssetContext','authorizeSpatialAsset','spatialAssetBytes'].some(key=>typeof reader[key]!=='function'))throw Error('asset-reader-unavailable');
+ if(spatialAssets&&['spatialAssetChoices','spatialAssetContext','authorizeSpatialAsset','spatialAssetBytes'].some(key=>typeof reader[key]!=='function'))throw Error('asset-reader-unavailable');
  const assetTransport=spatialAssets?createAssetTransport({
   wallClock:clock,
   inspectContext(context){
@@ -69,6 +69,8 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    if(digest(value.scope)!==digest(context.scope))throw new AssetTransportError('asset-view-unavailable',410);
    return {descriptor:value.descriptor,authorization:value.authorization};
   },
+  listChoices:(context,options)=>reader.spatialAssetChoices(
+   {current:context.binding,comparison:context.comparison,purpose:spatialAssetPurpose},options),
   authorize:(context,descriptor,key,options)=>reader.authorizeSpatialAsset(context.scope,descriptor,key,options),
   readBytes:(context,descriptor,key,options)=>reader.spatialAssetBytes(context.scope,descriptor,key,options),
   send:sendAssetResponse,
@@ -177,7 +179,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(req.headers.origin!==origin||bootUsed||!equal(req.headers['x-wls-bootstrap'],bootstrap)||sessions.size>=1)throw Error('bootstrap-refused');
     const input=await body(req);if(Object.keys(input).join(',')!=='client'||input.client!=='map-workbench')throw Error('client-refused');
     bootUsed=true;const sessionToken=token();sessions.set(sessionToken,{expiresAt:clock()+sessionTtlMs,requests:0,mutations:0,retrievalRefs:new Set(),retrievalTokens:new Map()});
-    return send(200,{sessionToken,expiresAt:clock()+sessionTtlMs,capabilities:['view','draft-annotation','saved-view',...(enableNarratives&&storageRoot?['private-narrative']:[]),...(retrievalPurpose&&typeof reader.retrieval==='function'?['retrieval-read']:[]),...(spatialAssets?['retained-spatial-assets']:[])],state});
+    return send(200,{sessionToken,expiresAt:clock()+sessionTtlMs,capabilities:['view','draft-annotation','saved-view',...(enableNarratives&&storageRoot?['private-narrative']:[]),...(retrievalPurpose&&typeof reader.retrieval==='function'?['retrieval-read']:[]),...(typeof reader.findingsContext==='function'?['scoped-findings']:[]),...(spatialAssets?['retained-spatial-assets']:[])],state});
    }
    const native=['/native/event','/native/state'].includes(url.pathname);
    if(native){if(req.headers.origin||!equal(req.headers['x-wls-native'],nativeCapability))throw Error('native-capability-refused');}
@@ -187,10 +189,12 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(++session.requests>2048||(req.method==='POST'&&++session.mutations>120))throw Error('session-request-budget');
     if(req.method==='POST'&&req.headers.origin!==origin)throw Error('mutation-origin-required');
    }
-   if(req.method==='GET'&&['/api/spatial-asset','/api/spatial-asset-bytes'].includes(url.pathname)){
-    const bytes=url.pathname==='/api/spatial-asset-bytes',key=bytes?'handle':'ref';
+   if(req.method==='GET'&&['/api/spatial-assets','/api/spatial-asset','/api/spatial-asset-status','/api/spatial-asset-bytes'].includes(url.pathname)){
+    const list=url.pathname==='/api/spatial-assets',status=url.pathname==='/api/spatial-asset-status';
+    const bytes=url.pathname==='/api/spatial-asset-bytes',keys=[...url.searchParams.keys()].join(',');
+    const key=bytes||status?'handle':keys;
     if(!assetTransport||!requestSession||!projection?.admissionRef)throw Error('asset-reader-unavailable');
-    if([...url.searchParams.keys()].join(',')!==key)throw Error('asset-query');
+    if(list?Boolean(url.search):bytes||status?keys!=='handle':!['ref','choice'].includes(keys))throw Error('asset-query');
     if(['if-range','if-match','if-none-match','if-modified-since','if-unmodified-since'].some(name=>Object.hasOwn(req.headers,name)))throw Error('asset-condition-unavailable');
     const rangeHeaders=req.rawHeaders.filter((_,index)=>index%2===0&&req.rawHeaders[index].toLowerCase()==='range').length;
     if(rangeHeaders>1||!bytes&&rangeHeaders)throw new AssetTransportError('asset-range-unavailable',416);
@@ -202,7 +206,10 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
      if(requestAbort.signal.aborted||res.destroyed)throw new AssetTransportError('asset-read-cancelled');
      authorization.check();
     }};
+    if(list)return await assetTransport.list(context,{signal:requestAbort.signal});
+    if(status)return await assetTransport.status(context,url.searchParams.get(key),{signal:requestAbort.signal});
     if(bytes)return await assetTransport.serve(context,url.searchParams.get(key),req.headers.range??null,{signal:requestAbort.signal});
+    if(key==='choice')return await assetTransport.issueChoice(context,url.searchParams.get(key),{signal:requestAbort.signal});
     return await assetTransport.issue(context,url.searchParams.get(key),{signal:requestAbort.signal});
    }
    authorization.add(await authorizePair(reader,projection,comparisonProjection,{signal:requestAbort.signal}));

@@ -64,6 +64,8 @@ test('spatial assets default to no owner pins, including explicit empty occurren
   assert.equal(value.hasSpatialAssetPins,false);
   await assert.rejects(value.spatialAssetContext(
    {current:queryLookalike(),comparison:null,purpose:PURPOSE},occurrence(1)),code('unavailable'));
+  await assert.rejects(value.spatialAssetChoices(
+   {current:queryLookalike(),comparison:null,purpose:PURPOSE}),code('unavailable'));
  }
 });
 
@@ -74,7 +76,7 @@ test('the owner-pin capability is readonly and survives a lexical reader wrapper
  const property=Object.getOwnPropertyDescriptor(value,'hasSpatialAssetPins');
  assert.equal(property.enumerable,true);assert.equal(property.set,undefined);
  assert.throws(()=>{value.hasSpatialAssetPins=false;},TypeError);
- for(const method of ['spatialAssetContext','authorizeSpatialAsset','spatialAssetBytes'])
+ for(const method of ['spatialAssetChoices','spatialAssetContext','authorizeSpatialAsset','spatialAssetBytes'])
   assert.equal(wrapped[method],value[method]);
  await assert.rejects(wrapped.spatialAssetContext(
   {current:queryLookalike(),comparison:null,purpose:PURPOSE},occurrence(1)),code('rights-blocked'));
@@ -169,6 +171,8 @@ test('lookalike recorded projections cannot replace original query object identi
   {...lookalike,dataMode:'synthetic-main',canonicalAdmission:false},null,{}]){
   await assert.rejects(value.spatialAssetContext(
    {current,comparison:null,purpose:PURPOSE},occurrence(1)),code('rights-blocked'));
+  await assert.rejects(value.spatialAssetChoices(
+   {current,comparison:null,purpose:PURPOSE}),code('rights-blocked'));
  }
  for(const input of [
   {current:lookalike,purpose:PURPOSE},
@@ -176,6 +180,7 @@ test('lookalike recorded projections cannot replace original query object identi
   {current:lookalike,comparison:null,purpose:PURPOSE,projectionRef:PROJECTION},
  ]){
   await assert.rejects(value.spatialAssetContext(input,occurrence(1)),code('rights-blocked'));
+  await assert.rejects(value.spatialAssetChoices(input),code('rights-blocked'));
  }
 });
 
@@ -205,9 +210,11 @@ test('backend resolve rejects malformed host options before authorization or rea
   {viewAuthorization,deadline:-1},{viewAuthorization,deadline:'3000'},
  ]){
   await assert.rejects(backend.resolve(scope(),occurrence(1),options),code('malformed'));
+  await assert.rejects(backend.choices(scope(),options),code('malformed'));
  }
  for(const key of [{},Object.freeze({scope:scope()}),Object.freeze([]),null]){
   await assert.rejects(backend.resolve(scope(),occurrence(1),{viewAuthorization:key}),code('rights-blocked'));
+  await assert.rejects(backend.choices(scope(),{viewAuthorization:key}),code('rights-blocked'));
  }
 });
 
@@ -219,7 +226,11 @@ test('expired deadlines and aborted reads stop before the trusted view callback'
  controller.abort();
  await assert.rejects(backend.resolve(scope(),occurrence(1),
   {viewAuthorization,signal:controller.signal}),code('unavailable'));
+ await assert.rejects(backend.choices(scope(),
+  {viewAuthorization,signal:controller.signal}),code('unavailable'));
  await assert.rejects(backend.resolve(scope(),occurrence(1),
+  {viewAuthorization,deadline:0}),code('limit-exceeded'));
+ await assert.rejects(backend.choices(scope(),
   {viewAuthorization,deadline:0}),code('limit-exceeded'));
 });
 
@@ -228,6 +239,8 @@ test('reader asset adapters reject malformed options before checking opaque bind
  for(const options of [null,[],{unknown:true},{signal:{}},{deadline:Infinity},{deadline:-1}]){
   await assert.rejects(value.spatialAssetContext(
    {current:queryLookalike(),comparison:null,purpose:PURPOSE},occurrence(1),options),code('malformed'));
+  await assert.rejects(value.spatialAssetChoices(
+   {current:queryLookalike(),comparison:null,purpose:PURPOSE},options),code('malformed'));
   await assert.rejects(value.authorizeSpatialAsset(scope(),descriptor,authorization,options),code('malformed'));
   await assert.rejects(value.spatialAssetBytes(scope(),descriptor,authorization,options),code('malformed'));
  }
@@ -269,4 +282,75 @@ test('trusted view reads consume the backend aggregate budget before underlying 
  assert.equal(authorizations,1);
  assert.equal(reads,256);
  assert.equal(reads,limits.readCalls);
+});
+
+// Configured choice listing needs original view authorization, but must not
+// inspect any source/native receipt or silently union comparison/product pins.
+// This projection-only host throws on every other byte read and inventory call.
+function choicesHost(t,{configured=[pin()],authorize}={}){
+ const reads=[],calls=[],viewAuthorization=Object.freeze({});
+ const at='2026-10-19T01:00:00Z',inputCutoff='2026-10-19T02:00:00Z';
+ const ledger=Object.freeze({
+  async read(id){
+   reads.push(id);
+   assert([PROJECTION,'fixture:comparison','fixture:unconfigured'].includes(id),
+    'Choice discovery must not read a source, request, occurrence or native receipt');
+   const bytes=Buffer.from(JSON.stringify({
+    schema:'wls.recorded-projection.v2',product:'corridor',inputCutoff,
+   }));
+   return {bytes,row:{recordId:id,predicate:'wls:recorded-projection',
+    data:{candidate:{sourceTime:at,knownAt:at,provenance:{
+     capturedAt:at,artifactDigest:'sha256:'+createHash('sha256').update(bytes).digest('hex'),
+    },assertion:{metadata:{product:'corridor',purpose:PURPOSE,inputCutoff}}},
+    ruling:{ruledAt:at}}}};
+  },
+  async list(){assert.fail('No broad occurrence inventory is used for configured choices');},
+ });
+ const backend=createRetainedSpatialAssets(ledger,{pins:configured,
+  async authorizeView(key,view,options,readLedger){
+   assert.equal(key,viewAuthorization);assert.notEqual(readLedger,ledger);
+   assert(options.signal instanceof AbortSignal);assert(Number.isFinite(options.deadline));
+   calls.push(structuredClone(view));
+   return authorize?authorize(calls.length,view):{validUntil:Date.now()+60000};
+  },
+ });
+ return {backend,reads,calls,viewAuthorization};
+}
+
+test('choice associations use only exact primary pins and preserve private configuration order',async t=>{
+ const primary=pin({occurrenceRefs:[occurrence(2),occurrence(1)]});
+ const comparisonPin=pin({projectionRef:'fixture:comparison',occurrenceRefs:[occurrence(3)]});
+ const h=choicesHost(t,{configured:[primary,comparisonPin]});
+ primary.occurrenceRefs.push(occurrence(4));
+ const view=scope({comparison:{...scope().projection,projectionRef:'fixture:comparison'}});
+ const listed=await h.backend.choices(view,{viewAuthorization:h.viewAuthorization});
+ assert.deepEqual(listed.occurrenceRefs,[occurrence(2),occurrence(1)]);
+ assert.deepEqual(structuredClone(listed.scope),view);assert(Object.isFrozen(listed.occurrenceRefs));
+ assert.deepEqual(h.calls,[view,view],'Both view fences retain the full comparison scope');
+ assert.deepEqual(h.reads,[PROJECTION],'Only original primary projection bytes are inspected');
+ const absent=scope({projection:{...scope().projection,projectionRef:'fixture:unconfigured'}});
+ const empty=await h.backend.choices(absent,{viewAuthorization:h.viewAuthorization});
+ assert.deepEqual(empty.occurrenceRefs,[],
+  'Empty exact configuration does not discover other same-product occurrences');
+ assert.deepEqual(h.reads,[PROJECTION,'fixture:unconfigured']);
+});
+
+test('choice listing intersects an earlier view grant after a later successful fence',async t=>{
+ const now=Date.parse('2026-10-20T12:00:00Z');
+ t.mock.timers.enable({apis:['Date'],now});
+ const h=choicesHost(t,{authorize:call=>{
+  if(call===1)return {validUntil:now+1};
+  t.mock.timers.setTime(now+1);return {validUntil:Number.MAX_SAFE_INTEGER};
+ }});
+ await assert.rejects(h.backend.choices(scope(),{viewAuthorization:h.viewAuthorization}),code('rights-blocked'));
+ assert.equal(h.calls.length,2);assert.deepEqual(h.reads,[PROJECTION]);
+});
+
+test('a failed final view fence returns no configured association list',async t=>{
+ const h=choicesHost(t,{authorize:call=>{
+  if(call===2)throw new QueryError('rights-blocked','Fixture comparison access revoked');
+  return {validUntil:Date.now()+60000};
+ }});
+ await assert.rejects(h.backend.choices(scope(),{viewAuthorization:h.viewAuthorization}),code('rights-blocked'));
+ assert.equal(h.calls.length,2);assert.deepEqual(h.reads,[PROJECTION]);
 });

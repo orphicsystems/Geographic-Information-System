@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:8b0f589c1ffe1350932e0643ab06d9cc8f95e1a76d1dd54d6c8caf637ca8b08d",
+  "revision": "sha256:29c4420d1020f42ab6aa2e032574e6a9ea8498a8f9fbfde189d6227cf108f395",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -809,7 +809,7 @@
     },
     {
       "path": "apps/map-workbench/app.ts",
-      "sha256": "c54d42dde482aedd91b4fd3475a38508da2e5d102049fdeb0ebdc1bc712ea8e7"
+      "sha256": "db30b59e2dc8c3db4451c1f8bf26311dad027f7a87324953f753bcf76bb81978"
     },
     {
       "path": "apps/map-workbench/execution-panel.ts",
@@ -825,7 +825,7 @@
     },
     {
       "path": "apps/map-workbench/index.html",
-      "sha256": "b574147cf36e87902bc21dcec0a21b124c4cdeb1220cf46c0b893dd7f1761c2a"
+      "sha256": "74b8ced19e0b1a2137dc4795ae6f159c6214e734ef2880f037afea81fc516edd"
     },
     {
       "path": "apps/map-workbench/investigation.ts",
@@ -844,12 +844,20 @@
       "sha256": "c36cd12dccc1e210472128d0433f85c3b2bf5d550910332b9e3044658b06d4dd"
     },
     {
+      "path": "apps/map-workbench/retained-source-bytes.ts",
+      "sha256": "cc42c30cb13ad15bb825b7134228a62c2ebc2aad35f722aa0defb6c45dec70c5"
+    },
+    {
+      "path": "apps/map-workbench/retained-source-panel.ts",
+      "sha256": "f2a6ab4a3083118552d5f72bc23d2a9c6cf58b91319f67de94d46be36a658746"
+    },
+    {
       "path": "apps/map-workbench/retrieval-details.ts",
       "sha256": "b92b11bed13ac06b840b05c4de31593123dcbef67c5b7d2d6b6aeed2c12f01b6"
     },
     {
       "path": "apps/map-workbench/style.css",
-      "sha256": "26251a46a6077d7abbc30cd297bf0c0185e1300bd8c621f11bba5a895418b15d"
+      "sha256": "041aa5d1fcdbc7520d2e8971c55613478beff2f11628871bdae51874ecd52230"
     },
     {
       "path": "apps/map-workbench/time-navigation.ts",
@@ -1517,7 +1525,7 @@
     },
     {
       "path": "services/map-browser-bff/assets.mjs",
-      "sha256": "b9ec563d78be37c18d7b6e81d9f1f71b183ad8bcf6cee0c4ccd7b77a013d05c8"
+      "sha256": "aefc671a578526d10bfd058607ccba85a5653f6fba4866c2d1ca6897f697de2c"
     },
     {
       "path": "services/map-browser-bff/layers.mjs",
@@ -1533,7 +1541,7 @@
     },
     {
       "path": "services/map-browser-bff/server.mjs",
-      "sha256": "9f55ff4f6a150b7d32354c51b1e1831ae628c361068c29bf5c1515a6c4c1cc40"
+      "sha256": "2fb8bad64251d92f1e6b9d2f03ed2ea97b577dd21665bcc2c3d98f210425b648"
     },
     {
       "path": "services/pipeline/access.mjs",
@@ -1641,7 +1649,7 @@
     },
     {
       "path": "services/query-api/recorded.mjs",
-      "sha256": "4b79ca2957cd6a7a49e53a05fe7a325812bd83f4421a48d9fa8fdeb40b5ca77f"
+      "sha256": "ddd87b3d31893b0c5169d77baa8acfd61d73023e63c83cbd37483730bdcb0930"
     },
     {
       "path": "services/query-api/retrieval-analysis.mjs",
@@ -1689,7 +1697,7 @@
     },
     {
       "path": "services/query-api/spatial-assets.mjs",
-      "sha256": "f9b145634a52b42204ac9d9e25081a925e42397adce065a1742885af46b28d75"
+      "sha256": "85687e3e413a968dcd886774aaa3f25f6b88c00f03e61634108f2543ff6e568b"
     },
     {
       "path": "services/retrieval-engine/Cargo.toml",
@@ -1750,6 +1758,10 @@
     {
       "path": "tests/asset-http.test.mjs",
       "sha256": "8a47c0019afda2648a6755e7c918601eb1d15145bfc87d9bbad94733e214a134"
+    },
+    {
+      "path": "tests/asset-panel-transport.test.mjs",
+      "sha256": "c8563e5984dbaccf3b6ac4826550416f7fdefaa80b143a91de81fa38291c28e3"
     },
     {
       "path": "tests/asset-transport.test.mjs",
@@ -1913,7 +1925,7 @@
     },
     {
       "path": "tests/retained-spatial-assets.test.mjs",
-      "sha256": "1830f8b91ad303e2cd9ef20fd480c540845343aec2c785963d8ef98c5315f8b4"
+      "sha256": "9648154523917bd98257486c77760c4331eb90d7de6bb4953ca3fa269f94fb69"
     },
     {
       "path": "tests/retained-spatial.test.mjs",
@@ -1977,7 +1989,7 @@
     },
     {
       "path": "tests/spatial-asset-bindings.test.mjs",
-      "sha256": "b1e2b5ba347c493b0b3df4137cecfa5e223360b649f674f3da3e1cea7c90926c"
+      "sha256": "f6639889a64f66d166fc62c6c85d2ae9d273a26f7a376a110478aaa7ee071581"
     },
     {
       "path": "tests/spatial-source-retention.test.mjs",
@@ -1986,6 +1998,10 @@
     {
       "path": "tests/support/pipeline_owner_harness.py",
       "sha256": "768a4eee85a7813eac43078892d725332e046054dd3b146d56264d432a56113a"
+    },
+    {
+      "path": "tests/support/retained_source_browser_fixture.mjs",
+      "sha256": "9229f26b701766855e02971c1994426bfc09e0bcfe51c92ed5b244c8fe9ab954"
     },
     {
       "path": "tests/support/retained_spatial_fixture.mjs",
@@ -2204,8 +2220,16 @@
       "sha256": "c3b65b61ea5f9644091b10d760bb5e63a0e76ff7d48367a3b1059dab2076e588"
     },
     {
+      "path": "tools/browser_retained_source_walkthrough.mjs",
+      "sha256": "cf5d426118bca156bf98151277440afd0ff098ef894557217074c1976b7667b2"
+    },
+    {
       "path": "tools/browser_retrieval_walkthrough.mjs",
       "sha256": "ee6198ad6220efc90d7245e8ef847699375d7ea62565ec30e6bf13ae88849f06"
+    },
+    {
+      "path": "tools/browser_source_panel_lifecycle.mjs",
+      "sha256": "0a08e62cd6f9d6aebf454d6b67dbf7ddc84eee1b249876b9e86667d1043c69a6"
     },
     {
       "path": "tools/browser_time_walkthrough.mjs",

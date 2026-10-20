@@ -4,6 +4,8 @@ import {SwipeControl} from 'maplibre-gl-swipe';
 import {TimeSliderControl} from 'maplibre-gl-time-slider';
 import {AnnotationPanel} from './annotation-panel.ts';
 import {ExecutionPanel} from './execution-panel.ts';
+import {RetainedSourcePanel} from './retained-source-panel.ts';
+import {retainedSourceBytes} from './retained-source-bytes.ts';
 import {TimeNavigation,timeWindow,availableTimes} from './time-navigation.ts';
 import './style.css';
 import {jsonWire} from '../../contracts/json-wire.ts';
@@ -21,6 +23,7 @@ let refreshMapLayers:(()=>void)|undefined,layerTimer:ReturnType<typeof setTimeou
 let pendingLayers:{binding:any;changes:Array<{id:string;patch:LayerPatch}>}|null=null;
 let annotationPanel:AnnotationPanel|undefined;
 let executionPanel:ExecutionPanel|undefined;
+let retainedSourcePanel:RetainedSourcePanel|undefined;
 const appController=new AbortController();
 let accessGeneration=0,viewRestores=0;
 let timeNavigation:TimeNavigation|undefined,projectionController:AbortController|undefined;
@@ -37,10 +40,15 @@ function syncTime(reanchor=true){
  timeNavigation?.commit(projection.cutoff,reanchor);
 }
 const status=(text:string)=>el('status').textContent=text;
+function accessFailure(code:string){
+ if(!['access-revoked','session-expired-or-absent','asset-session-unavailable'].includes(code))return;
+ accessGeneration++;requestGeneration++;projection=null;previous=null;executionPanel?.invalidate('Execution inspection is unavailable after access loss.');retainedSourcePanel?.invalidate('Retained source inspection is unavailable after access loss.');annotationPanel?.sync();clearTime();discardLayerIntent();retrievalEnabled=false;(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';void loadReadRecipes(requestGeneration,null);(el('retrieve') as HTMLButtonElement).disabled=true;clearEvidencePage();renderRows();if(state)state={...state,layers:[],selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','retrieval-details','read-status','analysis','narrative-steps','pinned-annotations'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';syncMap();if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}
+}
 async function api(path:string,body?:unknown,timeout=4000,signal?:AbortSignal){
  const access=accessGeneration;
  const response=await fetch(path,{method:body?'POST':'GET',headers:{'x-wls-session':sessionToken,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:jsonWire(body)}:{}),signal:AbortSignal.any([AbortSignal.timeout(timeout),appController.signal,...(signal?[signal]:[])])});
- const value=await response.json();if(['access-revoked','session-expired-or-absent'].includes(value.code)){accessGeneration++;requestGeneration++;projection=null;previous=null;executionPanel?.invalidate('Execution inspection is unavailable after access loss.');annotationPanel?.sync();clearTime();discardLayerIntent();retrievalEnabled=false;(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';void loadReadRecipes(requestGeneration,null);(el('retrieve') as HTMLButtonElement).disabled=true;clearEvidencePage();renderRows();if(state)state={...state,layers:[],selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','retrieval-details','read-status','analysis','narrative-steps','pinned-annotations'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';syncMap();if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');if(access!==accessGeneration)throw Error('stale-access-generation');return value;
+ if(response.status===403)accessFailure('access-revoked');
+ const value=await response.json();if(response.status!==403)accessFailure(value.code);if(!response.ok)throw Error(value.code??'request-unavailable');if(access!==accessGeneration)throw Error('stale-access-generation');return value;
 }
 function enqueue<T>(operation:()=>Promise<T>){const work=eventTail.then(operation);eventTail=work.catch(()=>{});return work;}
 async function eventNow(action:string,payload:unknown,current=()=>true){
@@ -72,7 +80,7 @@ function renderFindings(id:string|null){
  }catch{host.textContent='Findings binding failed; no check is implied.';}
 }
 async function loadFindings(generation:number){
- if(!projection?.admissionRef){findingsContext=null;renderFindings(state?.selectedId);return;}
+ if(!findingsEnabled||!projection?.admissionRef){findingsContext=null;renderFindings(state?.selectedId);return;}
  const binding=projection;
  try{const value=await api('/api/findings');if(generation!==requestGeneration||projection!==binding)return;findingsContext=value;renderFindings(state.selectedId);}
  catch{if(generation!==requestGeneration||projection!==binding)return;findingsContext=null;renderFindings(state?.selectedId);}
@@ -130,7 +138,7 @@ function clearPinnedAnnotations(){el('pinned-annotations').textContent='Open a s
 async function load(fromTimeline=false){
  if(!fromTimeline)timeNavigation?.cancel();
  projectionController?.abort();const controller=new AbortController();projectionController=controller;
- const generation=++requestGeneration;executionPanel?.invalidate();
+ const generation=++requestGeneration;executionPanel?.invalidate();retainedSourcePanel?.invalidate();
  try{status('Loading requested revision; the previous view remains visible.');
   const product=(el('product') as HTMLSelectElement).value,cutoff=(el('cutoff') as HTMLInputElement).value;
   await enqueue(async()=>{
@@ -153,7 +161,8 @@ async function load(fromTimeline=false){
  finally{if(projectionController===controller)projectionController=undefined;}
 }
 async function loadAnalysis(generation:number,binding:any){
- void executionPanel?.refresh();
+ if(generation!==requestGeneration||projection!==binding)return;
+ void executionPanel?.refresh();void retainedSourcePanel?.refresh();
  el('analysis').textContent='Retained analysis unavailable; reported source fields remain inspectable.';
  if(!binding.admissionRef)return;
  try{const value=await api('/api/analysis');if(generation!==requestGeneration||projection!==binding)return;
@@ -180,16 +189,17 @@ function startMap(){
    timeline=new TimeSliderControl({startDate:start,endDate:end,initialDate:end,granularity:'hour',granularities:['hour'],dateFormat:'YYYY-MM-DD HH:mm:ss',autoPlay:false,loop:false,speed:1000,sources:[],className:'wls-availability-timeline'});
    timeline!.addSource=()=>{throw Error('Source discovery requires a qualified retained projection.');};
    timeline.loadDates=async()=>{throw Error('Remote date discovery is unavailable.');};
-   timeNavigation=new TimeNavigation(timeline,cutoff=>{(el('cutoff') as HTMLInputElement).value=cutoff;void load(true);},()=>{requestGeneration++;executionPanel?.invalidate();projectionController?.abort();});mapLifecycle!.control('time',timeline);syncTime();
+   timeNavigation=new TimeNavigation(timeline,cutoff=>{(el('cutoff') as HTMLInputElement).value=cutoff;void load(true);},()=>{requestGeneration++;executionPanel?.invalidate();retainedSourcePanel?.invalidate();projectionController?.abort();});mapLifecycle!.control('time',timeline);syncTime();
    mapLifecycle!.listen('click',e=>{const id=e.features?.[0]?.properties?.domainId;if(typeof id==='string')void select(id);},'records');syncMap();
   });
  }catch(e){status('Map unavailable · structured results remain available.');}
 }
 el('refresh').onclick=()=>void load();el('search').oninput=renderRows;
-el('cutoff').oninput=()=>timeNavigation?.cancel();el('product').onchange=()=>{requestGeneration++;executionPanel?.invalidate();stopTime();status('Product selection changed; load the requested revision.');};
+el('cutoff').oninput=()=>{requestGeneration++;executionPanel?.invalidate();retainedSourcePanel?.invalidate('Cutoff changed; load the requested revision to inspect its sources.');stopTime();};
+el('product').onchange=()=>{requestGeneration++;executionPanel?.invalidate();retainedSourcePanel?.invalidate();stopTime();status('Product selection changed; load the requested revision.');};
 el('available-times').onchange=()=>{const value=(el('available-times') as HTMLSelectElement).value;if(value){(el('cutoff') as HTMLInputElement).value=value;void load();}};
 let readAttempt:{binding:string,text:string,id:string}|null=null,completedReadId:string|null=null;
-let readRecipes:any[]=[],retrievalEnabled=false;
+let readRecipes:any[]=[],retrievalEnabled=false,findingsEnabled=false;
 async function loadReadRecipes(generation:number,binding:any){
  const select=el('read-recipe') as HTMLSelectElement;select.replaceChildren();const text=document.createElement('option');text.value='';text.textContent='Text search';select.append(text);readRecipes=[];(el('evidence-query') as HTMLInputElement).disabled=!retrievalEnabled;el('recipe-scope').textContent='Host request templates are not permission or evidence. Every read resolves its exact Ledger arguments.';
  if(!retrievalEnabled||!binding?.admissionRef)return;
@@ -228,7 +238,7 @@ el('save').onclick=()=>{timeNavigation?.flush();timeNavigation?.cancel();void en
  if(!projection)throw Error('No pinned investigation');
  await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId});status('Saved pinned investigation, private note and retained read references.');
 }catch(e){status(String(e));}});};
-async function restoreView(path='/api/saved-view/restore',payload:unknown={},annotationRefs:string[]=[]){stopTime();const generation=++requestGeneration;executionPanel?.invalidate();viewRestores++;return enqueue(async()=>{try{
+async function restoreView(path='/api/saved-view/restore',payload:unknown={},annotationRefs:string[]=[]){stopTime();const generation=++requestGeneration;executionPanel?.invalidate();retainedSourcePanel?.invalidate();viewRestores++;return enqueue(async()=>{try{
  if(generation!==requestGeneration)return;
  await flushLayerIntent();
  status('Opening the pinned investigation; the previous view remains visible.');
@@ -283,6 +293,10 @@ async function saveNarrativeStep(action:'append'|'replace',index?:number,parentR
 el('narrative-append').onclick=()=>void saveNarrativeStep('append');
 el('compare').onclick=()=>{if(!previous){status('Load another revision before comparison.');return;}try{el('comparison').textContent=JSON.stringify(compareProjections(previous,projection),null,2);if(map){if(swipe){mapLifecycle?.removeControl('comparison');swipe=undefined;}else{swipe=new SwipeControl({leftLayers:['previous'],rightLayers:['records'],showPanel:false,basemapLayerIds:['background']});mapLifecycle?.control('comparison',swipe);}}}catch(e){status(String(e));}};
 executionPanel=new ExecutionPanel(()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration}),api);
+retainedSourcePanel=new RetainedSourcePanel(
+ ()=>({projection,comparison:previous,product:state?.product,generation:requestGeneration,access:accessGeneration}),
+ api,retainedSourceBytes(()=>sessionToken,appController.signal,accessFailure),
+);
 annotationPanel=new AnnotationPanel(()=>({projection,state,map}),api,body=>{const bound=projection;return enqueue(async()=>{
  if(projection!==bound)throw Error('Annotation view changed');if(!bound)throw Error('Annotation view unavailable');const current=await api('/api/state');
  if(projection!==bound||current.state.projectionId!==bound.id||current.state.cutoff!==bound.cutoff)throw Error('Annotation view changed');state=current.state;
@@ -293,6 +307,8 @@ async function start(){
   const response=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json','x-wls-bootstrap':boot??''},body:JSON.stringify({client:'map-workbench'})});
   const session=await response.json();if(!response.ok)throw Error(session.code);sessionToken=session.sessionToken;state=session.state;
   if(session.capabilities.includes('retrieval-read')){retrievalEnabled=true;(el('evidence-query') as HTMLInputElement).disabled=false;(el('retrieve') as HTMLButtonElement).disabled=false;el('retrieval-state').textContent='Search uses this product’s pinned cutoff and owner-qualified purpose. Results retain source coverage limits.';}
+  findingsEnabled=session.capabilities.includes('scoped-findings');
+  retainedSourcePanel?.setEnabled(session.capabilities.includes('retained-spatial-assets'));
   (el('cutoff') as HTMLInputElement).value=state.cutoff;startMap();await load();
   if(session.capabilities.includes('private-narrative')){el('narrative-panel').hidden=false;await loadNarrative();}
   poll=setInterval(async()=>{try{
@@ -311,7 +327,7 @@ async function start(){
  }catch(e){status('Session unavailable · reopen from the local launcher. '+String(e));}
 }
 void start();
-window.addEventListener('pagehide',async()=>{requestGeneration++;executionPanel?.dispose();appController.abort();stopTime();timeNavigation?.dispose();timeNavigation=undefined;discardLayerIntent();refreshMapLayers=undefined;if(poll)clearInterval(poll);await annotationPanel?.dispose();mapLifecycle?.dispose();mapLifecycle=undefined;layersControl=undefined;if(map){map.remove();map=undefined;}swipe=undefined;timeline=undefined;projection=null;previous=null;
+window.addEventListener('pagehide',async()=>{requestGeneration++;executionPanel?.dispose();retainedSourcePanel?.dispose();appController.abort();stopTime();timeNavigation?.dispose();timeNavigation=undefined;discardLayerIntent();refreshMapLayers=undefined;if(poll)clearInterval(poll);await annotationPanel?.dispose();mapLifecycle?.dispose();mapLifecycle=undefined;layersControl=undefined;if(map){map.remove();map=undefined;}swipe=undefined;timeline=undefined;projection=null;previous=null;
  // MapLibre 6.15's RTL dispatcher retains a shared worker after map.remove().
  // It belongs to this page session; final teardown must release it as well.
  maplibregl.getGlobalDispatcher().remove(true);

@@ -1,0 +1,352 @@
+{
+  "schema": "wls.retained-source-ui-checkpoint.v1",
+  "sourceRevision": "sha256:29c4420d1020f42ab6aa2e032574e6a9ea8498a8f9fbfde189d6227cf108f395",
+  "sourceFiles": 610,
+  "recordedAt": "2026-10-20T10:35:35.092232+00:00",
+  "localStages": 9,
+  "pythonTests": 617,
+  "nodeTests": 506,
+  "rustTests": 70,
+  "upstreamSourcePins": 154,
+  "postReconstructionRuntimeTests": 17,
+  "sourceOnlyOfflineReproduction": "pass; same Linux host and preprovisioned hashed wheel/npm/Cargo caches",
+  "targetedDevelopment": {
+    "transportAndBindings": 38,
+    "actualRetainedIntegration": 14,
+    "artifacts": [
+      {
+        "path": "docs/qualification/retained-source-ui/choices-status-fixed.log",
+        "sha256": "6a8d807eca43f99ffd4ef35a7aff44c3fb0604f1202d88f5dd82f2f0e1b6adbb"
+      },
+      {
+        "path": "docs/qualification/retained-source-ui/retained-integration-development.log",
+        "sha256": "23a9dbfdd673f4231389b8c70fd5a6c7e3dcc55ad75b6b26a57e90f4d04ab29f"
+      },
+      {
+        "path": "docs/qualification/retained-source-ui/typecheck-fixed.log",
+        "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+      },
+      {
+        "path": "docs/qualification/retained-source-ui/map-build-fixed.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "browserReceipts": [
+    {
+      "path": "docs/qualification/retained-source-ui/retained-source-browser.json",
+      "sha256": "33514cf02823f4f57fc9454c4cbc8b89ceceef744f7d798f542f8950d564cb1c"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/source-panel-lifecycle.json",
+      "sha256": "2b10aa793d515c7c9e2538a82af2e3a8fd25323f85f7ec97602949ee403579fa"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/execution-browser.json",
+      "sha256": "6970dd8dad3466a798414d1e56fca4f7ee01e3f2134cbb19fc3e170eae016750"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/narrative-browser.json",
+      "sha256": "ba2b69031c811d7752228b17539caf5d2effe2995097abb04052467c8f465e52"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/browser-retrieval-binding.json",
+      "sha256": "9f5821e439995654221695e0ffd8fc635c9128410a75fb2875966fd5f6068a52"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/browser-retrieval.json",
+      "sha256": "4e9024a45d2ba21adee0aa0fc9a1322bd56f70069e655d2871e1ad0039878989"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/browser-read-recipes.png",
+      "sha256": "301e7de217795ca62ca72bdcbbeee00c5915d373117a1c01e3455842e659ce1b"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/retained-source.png",
+      "sha256": "9ee721d14c403a6a4f22ce087dbdfc7f39e7b6fc464e861b884187840cf9a994"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/retained-source-forced-colors-390.png",
+      "sha256": "40be09fd8931c56ebbdb8bbcde2e74f6e0f6e8205c7d2b69c03485e3cb628996"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/retained-executions.png",
+      "sha256": "4ba302b6e01c3507da8427501211837ddbbbc87d61382fe3f6172a8025b2ae43"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/narrative-browser.png",
+      "sha256": "5a4f4974e40b1f541e4773bf6f83cbdf5f7f8655f2c2015f17b4012e3edc6c22"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/narrative-panel.png",
+      "sha256": "75922521f2f8ca435f07c6b4b6019d1909569d0fbd8969e60412d4a8cfd2b487"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/pinned-annotation.png",
+      "sha256": "bfd22e5d0b152237ac94743f9af2af683f7d212ba8a94e86ef91b1f033688843"
+    }
+  ],
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:29c4420d1020f42ab6aa2e032574e6a9ea8498a8f9fbfde189d6227cf108f395",
+    "files": 616,
+    "archive_digest": "sha256:22518d0b43899617b37bb85761df5fd4ab43f49a9c0e880418c109e49c2842e9",
+    "release_accepted": false,
+    "zipMembersIncludingManifest": 617
+  },
+  "artifacts": [
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/checks.json",
+      "sha256": "5bad2918783bda3171c03428424968254673584a99683d52a68dfbaa1448fe93"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/clean-checkout.json",
+      "sha256": "022c863e75b8c93e1f8c0b9c0b95ccce826cbc2a615ec65287a86d2837dd528c"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/clean-checkout.log",
+      "sha256": "bdc1c4230f22256730eb504ee63c12b0313f4f617e0f40af257e1e4252c9ed77"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/native-build.log",
+      "sha256": "59e339d2aa27cd2222fead9549dbc67b0a6e0d10e368fb0ddf49b9c9ba0ac0a3"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/node.log",
+      "sha256": "8290e1027fe8ffe4d08f2f195d43e707350581f62edfd972ad882a86dd3599fa"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/private-package.json",
+      "sha256": "a6b4e258a680b77bae6bbcb8db9d6d5752d3d08bb5d394429c38536bbf8ed840"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/python.log",
+      "sha256": "cdc6d9247f5e108700d652940075cb83279fdf09976332d39b1572bba14e84f7"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/release-gate.json",
+      "sha256": "8cd32d2ebdaab82fefd5a0a685d6f5676ef4881e09be5e5b9d646a10608c94c0"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/retrieval-build.log",
+      "sha256": "9ae36bb22d8f0f810a77044760863f70b81405396a32cce477ec08eecd4e6d59"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/rust.log",
+      "sha256": "11b9d0e01c4c0df361ba8a3f0ddb9c3708d1fed405c6d36597585a9e04af60b5"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/source-manifest.json",
+      "sha256": "3f2237f29330e0454b80fa1a54c97d48cf1972790509bf1db0914ae9abf74cf8"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/spatial-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/post-reconstruction-runtime.log",
+      "sha256": "19e6e73eb178b2329dbedb930f9c9d2424c3da1187a21443216286554d28e930"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/post-reconstruction-runtime.json",
+      "sha256": "5ce07c95543d876d558d2ee855e10013a2399782b6276a9477db27ddd548185f"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/runtime-pins.log",
+      "sha256": "89128a7b6ee274773bd39da58b314e2476fc6e22be38276756c93215c464989c"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/rebind-spatial.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/rebind-retrieval.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    }
+  ],
+  "preservedDevelopmentFailures": [
+    {
+      "path": "docs/qualification/retained-source-ui/choices-status-development.log",
+      "sha256": "b8d657bac14761a478049e6e64461c8123925ea3127c23de0af1545dd4d8731c"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/typecheck-development.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/initial-browser/browser.mjs",
+      "sha256": "6eeabb9a46224c89bd9a80600b61aa2ffe0506ebbc880c8f011c552bd6e8a294"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/initial-browser/driver.log",
+      "sha256": "e1e0575418bf2ad749675357daf124244ca38b1fbba8d1988c0a27117fa358c1"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/initial-browser/failed-retained-source.png",
+      "sha256": "4da188f13d9701addfb2a615018354ea435606e4b4e0b01e21399aa0db8c5a25"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/initial-browser/retained-source-browser.json",
+      "sha256": "58c7b46bb098caa78521387821f535d80b4b886d3a8ba1ea7104221e504a7670"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/initial-browser/style.css",
+      "sha256": "541d81dec3aba1ac8bbca3505f0613efcae0b1150eba26967f6ca9c542d2fde3"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-denial-poll-isolation/browser.mjs",
+      "sha256": "658edb1917bd8ae5fad72c58a56d69abda96df30f70535ba4c8d4aad503700cd"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-denial-poll-isolation/driver.log",
+      "sha256": "f6c97177abf95856e3d802709d82d68d97b928a39a45b8cbd01f3b9dc109970f"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-denial-poll-isolation/retained-source-browser.json",
+      "sha256": "10d0ea392c40350704b75dd6c45c889f3b45baa52bc09d10134a37b940fc7487"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/browser_retained_source_walkthrough.mjs",
+      "sha256": "2f77d1f6fb6d9e15da99971ccba83707b8bdc6bb79098e019293dc0144c3fd28"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/checks.json",
+      "sha256": "a722b8580224f47433170a80f38d7f9db19356bfdda2894bc2968a7aac232e4a"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/clean-checkout.json",
+      "sha256": "cc95af713989e5965752593d7bf917629e4a92db1f63cf1dd4c7cd8668a2802a"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/clean-checkout.log",
+      "sha256": "bdc1c4230f22256730eb504ee63c12b0313f4f617e0f40af257e1e4252c9ed77"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/failed-retained-source.png",
+      "sha256": "1a0d9b1301c7a7293b1d6dea98f957421866fab26095c46e0d9f9f028e258f36"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/frozen-evidence-driver.log",
+      "sha256": "002a5a95a415021d4afa4681a4d4b241304de65d32cecf477e25bc02d45f8b6e"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/native-build.log",
+      "sha256": "1b06c206522a9ad6653edd56b1bb9e19254f4cd592480fbc8b10cbddc2b994e9"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/node.log",
+      "sha256": "22fc9b9c26a5fdb47b07eac9223251b7272e33b56e8846b814484db6d7869966"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/post-reconstruction-runtime.json",
+      "sha256": "e4ff4cbe082516167df8e87da43ce993eef47fadf4993ceab7275b527ae6422d"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/post-reconstruction-runtime.log",
+      "sha256": "151aa953fe9e8491620f5f27e33954e2b1697b4ed47c2355428f6a159fb3c13a"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/python.log",
+      "sha256": "4eac9a9395bb3f8d5d9608e4e63ce74337fdb33e11b18310b9e910bbf01f0c46"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/qualification-driver.log",
+      "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/rebind-retrieval.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/rebind-spatial.log",
+      "sha256": "0c27bed0ddbb48eea172769617d880c7f83b7e6a6ba04e5bc4679bea741f1fb2"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/reconstruction-driver.log",
+      "sha256": "aeb464c5c84574c357f0e5683460e3a136fafc91139ec6dcba78010470aa8aea"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/retained-source-browser-driver.log",
+      "sha256": "3526ff703bc84c600036227025d840acab6e614c6a9a5ce7e2e64642a0c91058"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/retained-source-browser.json",
+      "sha256": "9290a1a4bebae06eb1039a4cd4d3329349978f146909bd7cbc9a7cc506783dfc"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/retained-source-forced-colors-390.png",
+      "sha256": "985ce24eaf4fff23c96d51dbfcc43474b1ca17f802a5ea1defdf6b5b02adbc57"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/retained-source.png",
+      "sha256": "9ee721d14c403a6a4f22ce087dbdfc7f39e7b6fc464e861b884187840cf9a994"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/retrieval-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/runtime-pins.log",
+      "sha256": "89128a7b6ee274773bd39da58b314e2476fc6e22be38276756c93215c464989c"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/rust.log",
+      "sha256": "01a5c0f2f88e024f5af0c201f70f08b513aa46c47e922961ff5654862040575f"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/source-manifest.json",
+      "sha256": "56ec67581613408171de7a2c0e22e4f18fcab0767ab2a8a4eb785f566f333bf7"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/source-panel-lifecycle-driver.log",
+      "sha256": "f5269f8d657bdd4422cffee6290762d191bcddf51a849cb092a3f2410b6f53c8"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/source-panel-lifecycle.json",
+      "sha256": "b89fc41da8cfc97266e3d353284b6aa159e8a13ff57d1daa23895b3e73acf0f0"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/spatial-build.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/retained-source-ui/history/before-post-hash-poll-isolation/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "scope": "Bounded internal retained Point inspection, metadata-only TIFF, opaque configured associations and current-access lifecycle. No export, generic media/rendering, genuine-source/model, production, physical GPU or named AT acceptance. Five-second idle status polling is not instantaneous revocation delivery."
+}

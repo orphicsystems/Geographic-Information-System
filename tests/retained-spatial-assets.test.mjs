@@ -208,15 +208,17 @@ async function projection(web,cutoff=VIEW_AT){
  const response=await web.call('/api/projection?'+new URLSearchParams({product:PRODUCT,cutoff}));
  assert.equal(response.status,200,response.raw.toString());return response.value;
 }
-async function issue(web,entry){
- const response=await web.call('/api/spatial-asset?'+new URLSearchParams({ref:entry.run.id}));
+async function issue(web,entry,choice=null){
+ const response=await web.call('/api/spatial-asset?'+new URLSearchParams(choice?{choice}:{ref:entry.run.id}));
  assert.equal(response.status,200,response.raw.toString());
  assert.deepEqual(Object.keys(response.value).sort(),['descriptor','descriptorDigest','expiresAt','handle','schema','scope']);
  assert.equal(response.value.schema,'wls.spatial-asset-handle.v1');
+ assert.equal(response.value.descriptor.execution.occurrenceRef,entry.run.id);
  assert(!/\b(?:viewAuthorization|authorization)\b/.test(response.raw.toString()),'Opaque host keys never cross HTTP');
  return response.value;
 }
 const bytesPath=handle=>'/api/spatial-asset-bytes?'+new URLSearchParams({handle});
+const statusPath=handle=>'/api/spatial-asset-status?'+new URLSearchParams({handle});
 function rawGet(web,path,headers){
  return new Promise((resolve,reject)=>{
   const request=http.request(web.origin+path,{method:'GET',agent:false,headers:[
@@ -239,6 +241,7 @@ test('original retained spatial sources require exact private view keys and boun
   assert.equal(empty.hasSpatialAssetPins,false);
   let before=f.reads.length;
   await assert.rejects(empty.spatialAssetContext({current:{},comparison:null,purpose:PURPOSE},f.points.run.id),forbidden);
+  await assert.rejects(empty.spatialAssetChoices({current:{},comparison:null,purpose:PURPOSE}),forbidden);
   assert.equal(f.reads.length,before);
   assert.throws(()=>f.reader({spatialAssetPins:[{...f.pins()[0],projectionRef:'fixture:other-projection'}]}),forbidden);
   assert.throws(()=>f.reader({spatialAssetPins:[{...f.pins()[0],purpose:'fixture:other-purpose'}]}),forbidden);
@@ -248,6 +251,7 @@ test('original retained spatial sources require exact private view keys and boun
   for(const input of [{...view,current:structuredClone(current)},{...view,current:otherCurrent},
    {...view,comparison:structuredClone(current)},{...view,purpose:'fixture:other-purpose'}]){
    before=f.reads.length;await assert.rejects(reader.spatialAssetContext(input,f.points.run.id),forbidden);
+   await assert.rejects(reader.spatialAssetChoices(input),forbidden);
    assert.equal(f.reads.length,before,'Invalid identity rejected before native storage or inspection');
   }
   before=f.reads.length;
@@ -257,6 +261,7 @@ test('original retained spatial sources require exact private view keys and boun
   changed.cutoff=NEXT_VIEW_AT;
   before=f.reads.length;
   await assert.rejects(reader.spatialAssetContext({...view,current:changed},f.points.run.id),forbidden);
+  await assert.rejects(reader.spatialAssetChoices({...view,current:changed}),forbidden);
   assert.equal(f.reads.length,before,'Mutation cannot retain original identity with a different saved binding');
  });
  await t.test('original key survives spread and descriptor cloning; source clocks and result identity stay literal',async()=>{
@@ -294,11 +299,14 @@ test('original retained spatial sources require exact private view keys and boun
   await assert.rejects(reader.spatialAssetBytes(scope,descriptor,asset.authorization,{maxBytes:32768,signal:AbortSignal.abort()}));
   assert.equal(f.reads.length,before,'Already cancelled source delivery never reaches Ledger');
  });
- let web,handle,rasterHandle;
+ let web,handle,rasterHandle,configuredChoices;
+ const observedCalls={resolve:0,bytes:0,choices:0};
  await t.test('actual HTTP full and bounded ranges deliver original GeoJSON and TIFF only',async()=>{
   const knownKeys=new WeakSet(),observed={
    ...reader,
+   spatialAssetChoices(...args){observedCalls.choices++;return reader.spatialAssetChoices(...args);},
    async spatialAssetContext(...args){
+    observedCalls.resolve++;
     const result=await reader.spatialAssetContext(...args);knownKeys.add(result.authorization);return result;
    },
    authorizeSpatialAsset(scope,descriptor,key,options){
@@ -306,12 +314,40 @@ test('original retained spatial sources require exact private view keys and boun
     return reader.authorizeSpatialAsset(scope,descriptor,key,options);
    },
    spatialAssetBytes(scope,descriptor,key,options){
+    observedCalls.bytes++;
     assert(knownKeys.has(key),'BFF byte delivery must preserve the original empty key');
     return reader.spatialAssetBytes(scope,descriptor,key,options);
    },
   };
   web=await startWeb(f,observed);assert(web.capabilities.includes('retained-spatial-assets'));
-  await projection(web);handle=await issue(web,f.points);rasterHandle=await issue(web,f.raster);
+  await projection(web);
+  const beforeList=f.reads.length,actionsBeforeList=f.actions.length;
+  const list=await web.call('/api/spatial-assets');
+  assert.equal(list.status,200,list.raw.toString());
+  assert.deepEqual(Object.keys(list.value).sort(),['choices','expiresAt','schema','scope']);
+  assert.equal(list.value.schema,'wls.retained-spatial-asset-choices.v1');
+  assert.equal(list.value.choices.length,3);
+  assert.deepEqual(list.value.choices.map(choice=>choice.ordinal),[1,2,3]);
+  assert.equal(new Set(list.value.choices.map(choice=>choice.choice)).size,3);
+  for(const choice of list.value.choices){
+   assert.deepEqual(Object.keys(choice).sort(),['choice','ordinal']);
+   assert.match(choice.choice,/^choice_[A-Za-z0-9_-]{43}$/);
+  }
+  configuredChoices=list.value;
+  assert.equal(new Date(list.value.expiresAt).toISOString(),list.value.expiresAt);
+  assert(Date.parse(list.value.expiresAt)>NOW&&Date.parse(list.value.expiresAt)<=NOW+60000);
+  for(const entry of [f.points,f.raster,f.expiry]){
+   for(const ref of [entry.run.id,entry.sourceRef,entry.requestRef]){
+    assert(!list.raw.includes(ref),'Configured list must not disclose original source identity');
+    assert(!f.reads.slice(beforeList).includes(ref),'Listing must not read source/request/native occurrence');
+   }
+  }
+  assert.equal(f.actions.length,actionsBeforeList,'Listing performs no native receipt inspection');
+  assert.equal(observedCalls.resolve,0);assert.equal(observedCalls.bytes,0);
+  // Reuse the already-required Point resolution; no extra native fixture or
+  // native inspection is added merely to test the opaque selection route.
+  handle=await issue(web,f.points,list.value.choices[0].choice);
+  rasterHandle=await issue(web,f.raster);
   for(const [entry,h] of [[f.points,handle],[f.raster,rasterHandle]]){
    const response=await web.call(bytesPath(h.handle));
    assert.equal(response.status,200,response.raw.toString());
@@ -343,6 +379,25 @@ test('original retained spatial sources require exact private view keys and boun
   assert.notEqual(unpinned.status,200);
   assert(!f.reads.slice(before).includes(f.unpinned.id),'HTTP cannot expand owner occurrence pins');
  });
+ await t.test('status checks current canonical identity without resolving, native inspection or byte delivery',async()=>{
+  const beforeActions=f.actions.length,beforeCalls={...observedCalls},before=f.reads.length;
+  const status=await web.call(statusPath(handle.handle));
+  assert.equal(status.status,200,status.raw.toString());
+  assert.deepEqual(Object.keys(status.value).sort(),['descriptorDigest','expiresAt','handle','schema','scope']);
+  assert.equal(status.value.schema,'wls.spatial-asset-status.v1');
+  assert.equal(status.value.handle,handle.handle);
+  assert.equal(status.value.expiresAt,handle.expiresAt);
+  assert.equal(status.value.descriptorDigest,handle.descriptorDigest);
+  same(status.value.scope,handle.scope);
+  assert.equal(observedCalls.resolve,beforeCalls.resolve);
+  assert.equal(observedCalls.bytes,beforeCalls.bytes);
+  assert.equal(f.actions.length,beforeActions,'Status never reopens the native receipt');
+  assert(f.reads.slice(before).includes(f.points.sourceRef),
+   'Status still verifies original canonical identity; it is not a cache permission');
+  const repeated=await web.call('/api/spatial-assets');
+  assert.equal(repeated.status,200,repeated.raw.toString());
+  same(repeated.value,configuredChoices,'Refresh does not renew opaque choice expiry or tokens');
+ });
  await t.test('capability defaults off and keys remain local to the issuing server/session',async()=>{
   const disabled=await startWeb(f,f.reader({spatialAssetPins:[]}));
   assert(!disabled.capabilities.includes('retained-spatial-assets'));
@@ -350,6 +405,11 @@ test('original retained spatial sources require exact private view keys and boun
   const noPurpose=await startWeb(f,f.reader(),{purpose:null});
   assert(!noPurpose.capabilities.includes('retained-spatial-assets'));
   const other=await startWeb(f,f.reader());await projection(other);
+  const beforeWrongChoice=f.reads.length;
+  assert.equal((await other.call('/api/spatial-asset?'+new URLSearchParams({
+   choice:configuredChoices.choices[0].choice,
+  }))).status,410);
+  assert.equal(f.reads.length,beforeWrongChoice,'Foreign token refuses before source or view IO');
   assert.notEqual((await web.call(bytesPath(handle.handle),{token:other.token})).status,200);
   assert.notEqual((await other.call(bytesPath(handle.handle))).status,200);
   assert.equal((await web.call(bytesPath(handle.handle))).status,200,'Wrong-session attempt must not delete owner handle');
@@ -379,7 +439,19 @@ test('original retained spatial sources require exact private view keys and boun
    '/api/spatial-asset?ref='+encodeURIComponent(f.points.run.id)+'&ref='+encodeURIComponent(f.points.run.id),
    path+'&handle='+rasterHandle.handle,
    path+'&url=https%3A%2F%2Fexample.invalid%2Fsource.tif',
+   '/api/spatial-assets?ref='+encodeURIComponent(f.points.run.id),
+   '/api/spatial-asset?'+new URLSearchParams({ref:f.points.run.id,choice:configuredChoices.choices[0].choice}),
+   '/api/spatial-asset?choice='+configuredChoices.choices[0].choice+'&choice='+configuredChoices.choices[0].choice,
+   statusPath(handle.handle)+'&handle='+handle.handle,
+   statusPath(handle.handle)+'&ref='+encodeURIComponent(f.points.run.id),
   ])assert.notEqual((await web.call(query)).status,200);
+  for(const endpoint of ['/api/spatial-assets',statusPath(handle.handle)]){
+   const before=f.reads.length;
+   assert.equal((await web.call(endpoint,{headers:{range:'bytes=0-1'}})).status,416);
+   for(const name of ['if-range','if-match','if-none-match','if-modified-since','if-unmodified-since'])
+    assert.notEqual((await web.call(endpoint,{headers:{[name]:'fixture'}})).status,200);
+   assert.equal(f.reads.length,before,'Malformed list/status headers perform no native or view reads');
+  }
   assert.equal((await web.call('/api/spatial-asset?ref='+encodeURIComponent(f.points.run.id),{headers:{range:'bytes=0-1'}})).status,416);
   assert.notEqual((await web.call(path,{headers:{origin:'https://example.invalid'}})).status,200);
  });
@@ -403,6 +475,30 @@ test('original retained spatial sources require exact private view keys and boun
    }
   }finally{release.resolve();f.readHook=null;await Promise.allSettled([first,second]);}
  });
+ await t.test('status shares the two acquired permits with byte delivery before every Ledger read',async()=>{
+  const entered=f.stop(),release=f.stop();let held=0;
+  const beforeActions=f.actions.length,beforeCalls={...observedCalls};
+  f.readHook=async(id,value)=>{
+   if(id==='fixture:asset-product-rights'&&held<2){
+    held++;if(held===2)entered.resolve();await release.promise;
+   }
+   return value;
+  };
+  const first=web.call(statusPath(handle.handle)),second=web.call(statusPath(handle.handle));
+  try{
+   await boundary(entered,first,second);
+   const before=f.reads.length,third=await web.call('/api/spatial-assets');
+   assert.equal(third.status,429,third.raw.toString());assert.equal(f.reads.length,before);
+   release.resolve();
+   for(const response of await Promise.all([first,second])){
+    assert.equal(response.status,200,response.raw.toString());
+    assert.equal(response.value.expiresAt,handle.expiresAt);
+   }
+   assert.equal(f.actions.length,beforeActions);
+   assert.equal(observedCalls.resolve,beforeCalls.resolve);
+   assert.equal(observedCalls.bytes,beforeCalls.bytes);
+  }finally{release.resolve();f.readHook=null;await Promise.allSettled([first,second]);}
+ });
  await t.test('camera changes preserve source scope while cutoff intent and comparison changes revoke handles',async()=>{
   let state=web.state();
   const moved=await web.call('/api/event',{method:'POST',body:{
@@ -412,6 +508,8 @@ test('original retained spatial sources require exact private view keys and boun
   }});
   assert.equal(moved.status,200,moved.raw.toString());
   assert.equal((await web.call(bytesPath(handle.handle))).status,200);
+  assert.equal((await web.call(statusPath(handle.handle))).status,200);
+  same((await web.call('/api/spatial-assets')).value,configuredChoices);
   state=web.state();
   const changed=await web.call('/api/event',{method:'POST',body:{
    schema:'wls.map-time-event.v1',requestId:'fixture:asset-cutoff',session:state.session,
@@ -420,6 +518,11 @@ test('original retained spatial sources require exact private view keys and boun
   }});
   assert.equal(changed.status,200,changed.raw.toString());
   assert.notEqual((await web.call(bytesPath(handle.handle))).status,200,'Intent fences bytes before replacement projection finishes');
+  const beforeStaleChoice=f.reads.length;
+  assert.notEqual((await web.call('/api/spatial-asset?'+new URLSearchParams({
+   choice:configuredChoices.choices[0].choice,
+  }))).status,200);
+  assert.equal(f.reads.length,beforeStaleChoice,'Cutoff intent invalidates selection before resolver entry');
   const loaded=await projection(web,NEXT_VIEW_AT);
   assert.equal(loaded.comparisonProjection.id,handle.scope.projection.projectionId);
   handle=await issue(web,f.points);rasterHandle=await issue(web,f.raster);
@@ -446,6 +549,8 @@ test('original retained spatial sources require exact private view keys and boun
  });
  await t.test('request-rights expiry during an awaited fresh check refuses already cached bytes',async()=>{
   const expiring=await startWeb(f,f.reader());await projection(expiring);const h=await issue(expiring,f.expiry);
+  assert.equal(h.expiresAt,new Date(NOW+1000).toISOString(),
+   'Advertised handle expiry is clipped to the actual request grant');
   assert.equal((await expiring.call(bytesPath(h.handle))).status,200);
   const entered=f.stop(),release=f.stop();let held=false;
   f.readHook=async(id,value)=>{

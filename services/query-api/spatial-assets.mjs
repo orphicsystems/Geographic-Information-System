@@ -280,6 +280,25 @@ export function createRetainedSpatialAssets(ledger,{pins=[],authorizeView}={}){
   return Object.freeze({validUntil});
  }
  return Object.freeze({
+  async choices(inputScope,options={}){
+   const scope=checkedScope(inputScope);
+   exact(options,['viewAuthorization'],['signal','deadline']);
+   if(!emptyKey(options.viewAuthorization))fail('rights-blocked','Original view authorization key required');
+   return work(options,async read=>{
+    const viewOptions={signal:read.signal,deadline:read.deadline};
+    const first=horizon(await authorizeView(options.viewAuthorization,scope,viewOptions,read.ledger));
+    read.check();await projectionRecord(read,scope);
+    const p=scope.projection,key=digest({projectionRef:p.projectionRef,product:p.product,purpose:scope.purpose});
+    // Constructor configuration authorizes association-count disclosure under
+    // this exact view. These refs remain private to the trusted transport.
+    // This is not source availability, permission, completion or inspection.
+    const occurrenceRefs=[...(allowed.get(key)??[])];
+    const last=horizon(await authorizeView(options.viewAuthorization,scope,viewOptions,read.ledger));
+    read.check();const validUntil=Math.min(first,last);
+    if(validUntil<=Date.now())fail('rights-blocked','Configured choice authorization expired');
+    return freeze({scope,occurrenceRefs,validUntil});
+   });
+  },
   async resolve(inputScope,occurrenceRef,options={}){
    const scope=checkedScope(inputScope);pin(scope,occurrenceRef);
    exact(options,['viewAuthorization'],['signal','deadline']);

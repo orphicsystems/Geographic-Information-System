@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:8b0f589c1ffe1350932e0643ab06d9cc8f95e1a76d1dd54d6c8caf637ca8b08d",
+  "sourceRevision": "sha256:29c4420d1020f42ab6aa2e032574e6a9ea8498a8f9fbfde189d6227cf108f395",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -471,7 +471,7 @@
     {
       "requirement": "M19",
       "status": "open",
-      "reason": "Integrate bounded user-facing asset selection/inspection and current-access removal; qualify layer metadata/rendered previews, broader media/decompression profiles and genuine-source/production acceptance. No export permission is granted by internal asset delivery."
+      "reason": "Continue the native accepted-attempt bridge, then asynchronous lifecycle; qualify rendered asset layers, broader media/decompression and genuine-source/production/hardware/AT criteria. Internal inspection grants no export permission; five-second status polling is not instantaneous revocation delivery."
     },
     {
       "requirement": "M20",
