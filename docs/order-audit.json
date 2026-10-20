@@ -129,9 +129,9 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/current/python.log",
-      "observed": "Native DAF page retention, durable started/outcome attempt receipts, cancellation/partial pagination, opaque checkpoint restart and redacted failure diagnostics tested. Source-pack continuation: fixed endpoints and bounded normalizers add STB rail, Seaway index, EPA facility and additive TED document-reference profiles. Real source-byte replay is checked through isolated native Ledger/NCP bindings. New research captures are not a completed production DAF/admission chain.",
-      "nextAction": "Complete remaining importer/mineral and notice-body/attachment source workflows, qualified production bindings and genuine product captures."
+      "evidence": "docs/qualification/full-continuation/report.md",
+      "observed": "Added fixed Seaway reference binding and source-qualified binary DAF capture with lossless envelope/original-byte identity separation. Individual bounded retry attempts and partial/cancelled outcomes remain visible. Tests use authored inputs.",
+      "nextAction": "Finish genuine source terms/actions, authorized captures and source-specific revisions; binary capture does not admit or interpret a notice."
     },
     {
       "task": "T11",
@@ -151,9 +151,9 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/attachments/report.md",
-      "observed": "Exact URL, public-address-pinned TLS/no-redirect/body limits and SSRF tests; CPU worker cancellation/time/memory/output policies enforced. Direct source DNS blocked. Source-pack continuation: bounded row/byte/schema profiles reject duplicate identities, drifting accepted query parameters, malformed values, embedded TED payloads and unsafe document display URIs. Source-backed reference metadata creates no download capability. Draft bounded attachment inspection adds in-memory text/ZIP parsing, path/special-file/encryption/expansion/CRC/complete-stream checks, atomic quarantine, and resource/cancellation coverage; PDF remains not enabled.",
-      "nextAction": "Finish source rate/retry policies, authorized binary PDF/archive extraction and the full hostile-input/resource matrix."
+      "evidence": "docs/qualification/full-continuation/report.md",
+      "observed": "Added bounded per-origin starts/retry policy and an additive pinned static PDF extraction worker. All installed parser source files are checked; active/external/form/object-stream/incremental/malformed/bomb inputs quarantine. Existing text/ZIP behavior remains compatible.",
+      "nextAction": "Qualify genuine source document families, broader archive/PDF cases, production shared rate policy and the remaining boundary matrix."
     },
     {
       "task": "T13",
@@ -184,9 +184,9 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/attachments/report.md",
-      "observed": "Twenty-one core registered operations now include owner-resolved chronological event paths as well as exact aggregation and interval overlap. Separate native occurrence/result identities, sealed cancellation, malformed bindings, input closure and complete bounded wire output are tested. Draft wls.attachment.inspect.v1 uses the existing fixed CPU worker and native NCP occurrence/seal path; no arbitrary parser, fetch URL or new execution journal.",
-      "nextAction": "Complete selected trained GeoAI, remaining operation families, production execution roles and the unsealed termination/resource matrix."
+      "evidence": "docs/qualification/full-continuation/report.md",
+      "observed": "Registered the separate static PDF operation through unchanged native NCP occurrence ownership and Ledger retention; exact reopen, current rights, native IDs and cancellation are tested.",
+      "nextAction": "Finish remaining registered families and production scope/recovery acceptance; PDF extraction is not canonical admission or source truth."
     },
     {
       "task": "T16",
@@ -426,9 +426,9 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/continuation/report.md",
-      "observed": "Private browser investigations now persist semantic view state, inert authored notes and exact successful text/typed read references. Native v2 saved views also preserve exact requests and require original attempt/snapshot identity on retained-only restoration. Restoring reauthorizes the original projection and retained read, preserves attempt/snapshot/packet identity, and creates no ranking, admission or NCP occurrence.",
-      "nextAction": "Finish native saved-read graphics/interaction qualification, ordered narrative revisions, genuine product/scenario/imagery comparisons and supported-host qualification."
+      "evidence": "docs/qualification/full-continuation/report.md",
+      "observed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen.",
+      "nextAction": "Complete genuine product/native graph/chart/imagery/compare workflows, rights-aware media and all remaining linked interactions."
     },
     {
       "task": "T38",
@@ -547,9 +547,9 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/continuation/report.md",
-      "observed": "The complete audit inventories all 104 T/F/M tasks and 32 normative D1 sections, checks missing/duplicate task membership and evidence paths, and replaces the aggregated MapLibre release gate with individual requirements. Source-pack continuation: additional public source bytes, parser and persistence evidence, private rights-review drafts and exact unresolved source/body/rights criteria extend the full T/F/M/D1 order without task promotion.",
-      "nextAction": "Continue every outstanding source/product/UI/imagery/model/evaluation/production/release requirement; the complete order remains unaccepted."
+      "evidence": "docs/qualification/full-continuation/report.md",
+      "observed": "Continued the full authorized order with pinned PDF extraction, fixed binary capture/retry, ordered private narratives and local map lifecycle handling. Full CPU suites and builds are verified separately from source/product/release acceptance.",
+      "nextAction": "Continue all original T/F/M/D1 criteria: source rights and genuine dossiers, remaining native/browser/plugin/model/index/production/recovery/distribution work and independent benchmark/hardware/AT evidence."
     },
     {
       "task": "F01",
@@ -932,9 +932,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "apps/map-workbench/app.ts",
-      "observed": "Controls mount locally and pagehide removes the map.",
-      "nextAction": "Dedicated lifecycle harness: repeated attach/detach, style reload, pending requests and resource accounting."
+      "evidence": "docs/qualification/full-continuation/report.md",
+      "observed": "Pinned local-layer adapter owns anonymous listeners/debounce timers; lifecycle snapshots same-frame presentation before style replacement. Actual CPU MapLibre/layer/time/swipe browser checks cover three maps, nine style reloads, listener/control cleanup, request abort and final shared-worker release.",
+      "nextAction": "Finish selected plugin capability/resource/memory matrix, broader layer families and actual host/accessibility acceptance."
     },
     {
       "task": "M12",
@@ -954,9 +954,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "docs/map-workbench/runtime-selection.json",
-      "observed": "Layer-control selected; competing layer-manager excluded.",
-      "nextAction": "Wire mounted control intents to authoritative layer registry; style reload/order/opacity persistence."
+      "evidence": "docs/qualification/full-continuation/report.md",
+      "observed": "One primary local layer-control preserves visibility/opacity/order through actual CPU browser style replacement; sources and controls do not duplicate. Its listener/timer lifecycle is explicitly adapted.",
+      "nextAction": "Connect full authoritative M06 registry persistence/provenance/rights and every selected layer family; qualify actual control keyboard/lifecycle behavior."
     },
     {
       "task": "M14",
@@ -1108,9 +1108,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "tests/retrieval-packet.test.mjs",
-      "observed": "Saved browser view, inert private note and pinned typed read now restore with current access and no ranking. Native v2 typed-read bookmarks preserve original request/attempt/snapshot under current host purpose.",
-      "nextAction": "Ordered revisioned narratives, rights-aware media/annotation steps, native graphics/interaction qualification and optional Storymaps qualification."
+      "evidence": "docs/qualification/full-continuation/report.md",
+      "observed": "Optional private ordered investigation revisions pin exact saved projections/read attempts/notes/annotations; immutable parent/CAS history, access-fenced reopen and CPU browser keyboard/reorder/history checks pass.",
+      "nextAction": "Complete rights-aware media, native interactions and all optional narrative/reference qualification. Storymaps and external publication remain disabled."
     },
     {
       "task": "M28",

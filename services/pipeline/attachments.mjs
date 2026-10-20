@@ -5,6 +5,7 @@ import {recordClosure,closureGuard,assertGuard} from './lineage.mjs';
 import {eligible,pipelineCall,pipelineBytes,retainDocument,reopenRetained,requireExecutionAuthor} from './runtime.mjs';
 import {parseTime} from '../query-api/query.mjs';
 const operation='wls.attachment.inspect.v1';
+const pdfOperation='wls.attachment.inspect-pdf.v1';
 
 async function resolveInput(ledger,{inputRef,product,purpose,cutoff}){
  if(!['materials','corridor','procurement'].includes(product)||typeof purpose!=='string'||!purpose.trim()||purpose.length>256||purpose.includes('\0')||parseTime(cutoff)>Date.now())throw Error('ATTACHMENT_SCOPE');
@@ -30,12 +31,14 @@ async function resolveInput(ledger,{inputRef,product,purpose,cutoff}){
  return {guard,payload:{inputRef,sourceDigest:sha(input.bytes),mediaType:metadata.mediaType,rawBytesHex:input.bytes.toString('hex')}};
 }
 
-export async function inspectAttachmentRetained(ledger,{inputRef,product,purpose,cutoff,authority,conditions,signal}){
+export async function inspectAttachmentRetained(ledger,{inputRef,product,purpose,cutoff,authority,conditions,signal,profile=operation}){
  requireExecutionAuthor(authority,conditions);
+ if(![operation,pdfOperation].includes(profile))throw Error('ATTACHMENT_PROFILE');
  const {payload,guard}=await resolveInput(ledger,{inputRef,product,purpose,cutoff});
- const occurrence=await pipelineCall({action:'analyze',operation,inputRefs:[inputRef],payload},{signal});
+ if(profile===pdfOperation&&payload.mediaType!=='application/pdf')throw Error('ATTACHMENT_PDF_MEDIA');
+ const occurrence=await pipelineCall({action:'analyze',operation:profile,inputRefs:[inputRef],payload},{signal});
  const at=new Date().toISOString(),id='wls:ncp:'+occurrence.execution.execution_id;
- const saved=await retainDocument(ledger,{id,kind:'wls:ncp-occurrence',bytes:pipelineBytes(occurrence),metadata:{inputRefs:[inputRef],product,purpose,cutoff,operation,nativeExecutionId:occurrence.execution.execution_id,nativeResultId:occurrence.result?.result_id??null},publishedAt:at,capturedAt:at,availableAt:at,ruledAt:at,authority,conditions,rightsDecision:'PERMITTED'});
+ const saved=await retainDocument(ledger,{id,kind:'wls:ncp-occurrence',bytes:pipelineBytes(occurrence),metadata:{inputRefs:[inputRef],product,purpose,cutoff,operation:profile,nativeExecutionId:occurrence.execution.execution_id,nativeResultId:occurrence.result?.result_id??null},publishedAt:at,capturedAt:at,availableAt:at,ruledAt:at,authority,conditions,rightsDecision:'PERMITTED'});
  // Retain the sealed outcome even if permission changes during execution, then
  // refuse delivery under the changed policy. Never rerun while reopening.
  await assertGuard(ledger,guard);
@@ -44,10 +47,10 @@ export async function inspectAttachmentRetained(ledger,{inputRef,product,purpose
 
 export async function reopenAttachmentRetained(ledger,{id,product,purpose}){
  const retained=await ledger.read(id),m=retained.row.data.candidate.assertion.metadata;
- if(retained.row.predicate!=='wls:ncp-occurrence'||m?.operation!==operation||m.product!==product||m.purpose!==purpose||m.inputRefs?.length!==1)throw Error('ATTACHMENT_REOPEN_SCOPE');
+ if(retained.row.predicate!=='wls:ncp-occurrence'||![operation,pdfOperation].includes(m?.operation)||m.product!==product||m.purpose!==purpose||m.inputRefs?.length!==1)throw Error('ATTACHMENT_REOPEN_SCOPE');
  const {payload,guard}=await resolveInput(ledger,{inputRef:m.inputRefs[0],product,purpose,cutoff:m.cutoff});
  const result=await reopenRetained(ledger,id);
- if(result.execution.operation_id!==operation||digest(result.execution.parameters.payload)!==digest(payload))throw Error('ATTACHMENT_REOPEN_BINDING');
+ if(result.execution.operation_id!==m.operation||digest(result.execution.parameters.payload)!==digest(payload))throw Error('ATTACHMENT_REOPEN_BINDING');
  await assertGuard(ledger,guard);
  return result;
 }

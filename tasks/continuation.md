@@ -277,3 +277,29 @@ call returned Forbidden, but `gh api graphql` confirmed private visibility and
 repository ID 1424870323. Draft PR #1 is open at
 https://github.com/notationsystems/World-Logistics-System/pull/1. Use the working
 GraphQL/gh PR route; no new credentials or rights grants were created.
+
+## PDF, private narrative and actual map lifecycle checkpoint
+
+Read `docs/qualification/full-continuation/report.md` and its exact receipts.
+The separate bounded pypdf profile now exists; older “PDF not enabled” statements
+apply to the original text/ZIP operation only. Fixed Seaway reference capture uses
+binary DAF envelopes and independently qualified action/purpose gates. Ordered
+private narratives preserve immutable steps/read identities/annotation revisions
+with no analysis on reopen. Actual CPU browser lifecycle checks found and fixed
+same-frame style-state loss, anonymous layer-control listener/timer cleanup and
+MapLibre's shared-worker session lifetime. Initial failures remain retained.
+
+Full current-host CPU tests and native builds pass; separate source-only, native
+software and browser receipts state exact scope. GitHub's original industrial tree
+is absent at the pinned revision, the model library is empty, the retrieval fixture
+is authored rather than an adjudicated benchmark, and no trained weights were
+found in the supplied archives. Runner-list access returned 403, not proof of an
+absent runner. No rights, license, reviewer, hardware or release evidence was invented.
+
+Continue all independently buildable work. In particular finish visible pinned
+annotation inspection/review, complete source-metadata/unit/classification joins
+and importer/mineral adapters, genuine reviewed source/product dossiers, full
+native/browser graph/chart/media/layer registry and model/index/time/spatial/
+production/recovery/distribution obligations. Current original task statuses remain
+3 base passes / 42 partial / 3 not-run, 24 bounded follow-up passes and all MapLibre
+tasks open. The original 104-task/32-section scope and NO-GO remain in force.

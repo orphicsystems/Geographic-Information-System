@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,rm} from 'node:fs/promises';
+import {mkdtemp,rm,readFile} from 'node:fs/promises';
 import {openLedger} from '../adapters/persistent-ledger.mjs';
 import {retainDocument} from '../services/pipeline/runtime.mjs';
 import {inspectAttachmentRetained,reopenAttachmentRetained} from '../services/pipeline/attachments.mjs';
@@ -88,4 +88,20 @@ test('policy change during outcome retention preserves occurrence but refuses it
  await assert.rejects(inspectAttachmentRetained(changing,request),/CURRENT_ACCESS_FENCE/);
  const occurrences=(await f.ledger.list()).filter(r=>r.kind==='wls:ncp-occurrence');assert.equal(occurrences.length,1);
  await assert.rejects(reopenAttachmentRetained(f.ledger,{id:occurrences[0].id,product:'procurement',purpose}),/CURRENT_ACCESS_FENCE/);
+});
+
+test('explicit pinned PDF profile retains page derivation and reopens exact identities after restart',async t=>{
+ const raw=await readFile(new URL('../fixtures/source-schema/authored-static.pdf',import.meta.url));
+ const f=await fixture(t,{raw,mediaType:'application/pdf'});
+ const inspected=await inspectAttachmentRetained(f.ledger,{...request,profile:'wls.attachment.inspect-pdf.v1'});
+ assert.equal(inspected.status,'completed');
+ const output=inspected.occurrence.result.data.nativeOutput;
+ assert.equal(output.status,'extracted');assert.equal(output.members[0].text,'Authored technical fixture: Original 2 mm');
+ assert.equal(output.members[0].locator.byteSpace,'derived-pdf-page-text');
+ assert.equal(output.members[0].locator.pageNumber,1);assert.notEqual(output.members[0].contentDigest,output.sourceDigest);
+ const count=(await f.ledger.list()).length;await f.restart();
+ const reopened=await reopenAttachmentRetained(f.ledger,{id:inspected.id,product:'procurement',purpose});
+ assert.equal(reopened.result.result_id,inspected.occurrence.result.result_id);assert.equal((await f.ledger.list()).length,count);
+ await f.doc('fixture:revoke','wls:rights-revocation',{qualificationRef:'fixture:rights',reason:'Technical revocation'});
+ await assert.rejects(reopenAttachmentRetained(f.ledger,{id:inspected.id,product:'procurement',purpose}),/CURRENT_ACCESS_FENCE/);
 });

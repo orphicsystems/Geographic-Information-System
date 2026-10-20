@@ -55,3 +55,14 @@ The persistent integration uses isolated technical-fixture reviewers/rights, not
 owner acceptance or production admission. It checks replay tampering, purpose
 denial, restart, immutable NCP reopening and revocation. None of these closes T19,
 T20, T21 or a genuine product dossier.
+
+## Static PDF and binary capture continuation
+
+The additive pinned PDF profile and three fixed Seaway reference-to-binary-DAF
+capture bindings are implemented separately from the original text/ZIP profile.
+Exact index references and current source/action/product/purpose qualifications are
+required; original binary identity is distinct from the lossless DAF envelope.
+No actual source rights, notice predecessor/effectivity or canonical admission is
+implied. Bounded attempts retain retry/cancellation outcomes. EPA terms research
+still returns HTTP 503. See `attachment-inspection.md` and the full-continuation
+report; the whole genuine source packs remain unaccepted.

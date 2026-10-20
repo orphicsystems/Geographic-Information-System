@@ -1,0 +1,106 @@
+{
+  "schema": "wls.full-continuation-checkpoint.v1",
+  "sourceRevision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
+  "sourceFiles": 548,
+  "recordedAt": "2026-10-20T01:28:03.906383+00:00",
+  "localStages": 9,
+  "pythonTests": 456,
+  "nodeTests": 301,
+  "rustTests": 70,
+  "upstreamSourcePins": 154,
+  "postReconstructionRuntimeTests": 17,
+  "sourceOnlyOfflineReproduction": "pass; same host with provisioned hashed wheel/npm/Cargo caches",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
+    "files": 552,
+    "archive_digest": "sha256:2bd196dd19e8b3653a5f3d35dd12afd882e60c20a424dd7a572faca6c8402943",
+    "release_accepted": false
+  },
+  "browser": "Chromium154 / CPU SwiftShader; ordered investigations and actual local plugin lifecycle; no external requests",
+  "native": "Bevy / Xvfb / CPU lavapipe; three synthetic products, four scientific fixture views and alternate globe view",
+  "nativeBinarySha256": "d556a107e8476797ade1dbff23efecb9ff3cf942998ef02cb45e137376d44c9b",
+  "artifacts": [
+    {
+      "path": "docs/qualification/current/checks.json",
+      "sha256": "cbf27bd56fc80fa777b34ca059a810ba82620a09d89a60590259d7d0f6acd94d"
+    },
+    {
+      "path": "docs/qualification/current/clean-checkout.json",
+      "sha256": "33bf3792e0fa31af71d1390f7766c188f30562c19dcbaaa89663579b44f80c76"
+    },
+    {
+      "path": "docs/qualification/current/private-package.json",
+      "sha256": "4f1481e34068bc6cbc9ca73190251e7d8db57f3e5e1323e8e09b5087164d1301"
+    },
+    {
+      "path": "docs/qualification/native-smoke.log",
+      "sha256": "cd8ed16b18c2abef563af2ab26a7d93d693fd6aed91d57744e64b28fdf6f839c"
+    },
+    {
+      "path": "docs/qualification/full-continuation/native-final.log",
+      "sha256": "330ea6231bf3c8c93ecd1dbc64699557f6c6da2f1415b8a1b6e7fed5e71ab053"
+    },
+    {
+      "path": "docs/qualification/full-continuation/narrative-browser.json",
+      "sha256": "cfebd32a97cb86b7d405896791c8f9aaa6840c4a59e1e23f74dcc2d6642a94bb"
+    },
+    {
+      "path": "docs/qualification/full-continuation/map-lifecycle-browser.json",
+      "sha256": "95301c40f398c6875bde49630b888fc7f46215225a27adb501af8b35be4452ec"
+    },
+    {
+      "path": "docs/qualification/full-continuation/post-reconstruction-runtime.log",
+      "sha256": "13aa58df66d673296497191390f92fde8c07f91b9ed7c86112431dc91fe0f1c4"
+    }
+  ],
+  "nativeScreenshots": [
+    {
+      "path": "docs/qualification/full-continuation/native-corridor.png",
+      "sha256": "ee5af9be4fc7732169c5747d8222430ffe669ca539e7e16cd0e83153576248f7",
+      "generatedAt": "2026-10-20T01:26:31.902586+00:00"
+    },
+    {
+      "path": "docs/qualification/full-continuation/native-materials.png",
+      "sha256": "3f13f2c00e71d6f3cdf65e23ad90bcbed59b8f40a447863aae713f63284070b7",
+      "generatedAt": "2026-10-20T01:26:33.830557+00:00"
+    },
+    {
+      "path": "docs/qualification/full-continuation/native-procurement.png",
+      "sha256": "3b5888f29f52557c4650c6d63134041c25eab8171e57e52f1fafe35f8003fd1b",
+      "generatedAt": "2026-10-20T01:26:35.758528+00:00"
+    },
+    {
+      "path": "docs/qualification/full-continuation/native-globe.png",
+      "sha256": "88c2ac32c6840b55ce98b9e8f90086f0d630be9fb7901587589f0e7f0a771210",
+      "generatedAt": "2026-10-20T01:26:37.666499+00:00"
+    },
+    {
+      "path": "docs/qualification/full-continuation/native-public.png",
+      "sha256": "416f60845eafaa0b4c9108f679b2e014b4a6f08287db078707ab3dd4ef55a60f",
+      "generatedAt": "2026-10-20T01:26:39.498472+00:00"
+    },
+    {
+      "path": "docs/qualification/full-continuation/native-supplier.png",
+      "sha256": "445c7ac072f7d2e600dc8cdfd75ff5d882db3f6fa05861c0e4ad2dafdc60c346",
+      "generatedAt": "2026-10-20T01:26:41.478442+00:00"
+    },
+    {
+      "path": "docs/qualification/full-continuation/native-geoai.png",
+      "sha256": "11985c4965a5df9aa35c758a25227c3eb810ae07a36991a14950ae7f7010368a",
+      "generatedAt": "2026-10-20T01:26:43.138417+00:00"
+    },
+    {
+      "path": "docs/qualification/full-continuation/native-geometry.png",
+      "sha256": "0e40277f8f10c4b24559dccd3a86cbe9a0e97bb433b98fd3006ea57fe1fd91d7",
+      "generatedAt": "2026-10-20T01:26:44.790392+00:00"
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "scope": "Exact CPU/private engineering checkpoint. No genuine source-rights/dossier, trained GeoAI, independent benchmark, hosted CI, production or supported-hardware/AT acceptance."
+}

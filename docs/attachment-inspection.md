@@ -1,4 +1,4 @@
-# Draft retained attachment inspection
+# Retained attachment inspection
 
 The fixed `wls.attachment.inspect.v1` operation inspects an already admitted
 `wls:source-attachment` through the existing native NCP worker. It does not fetch
@@ -12,8 +12,9 @@ node tools/inspect_attachment.mjs LEDGER_ROOT OWNER_REQUEST_JSON
 ```
 
 The request has exactly `inputRef`, `product`, `purpose`, `cutoff`, `authority`,
-and `conditions`. There is no default reviewer, caller-selected executable, raw
-payload, URL or operation selector. The command is not exposed through HTTP,
+and `conditions`, with optional `profile` selecting the original text/ZIP operation
+or the separately registered `wls.attachment.inspect-pdf.v1` operation. There is no
+default reviewer, caller-selected executable, raw payload or URL. The command is not exposed through HTTP,
 browser credentials or MCP.
 
 The retained attachment contains its original bytes. Metadata binds `mediaType`,
@@ -42,10 +43,31 @@ quarantine the whole attachment without partial extracted output. No member is
 written to disk. The standard CPU process/time/memory/cancellation limits apply;
 the process host is trusted-code isolation, not an OS network sandbox.
 
-`application/pdf` produces `quarantined / attachment-pdf-not-enabled`. PDF/OCR,
-other archive methods, larger documents, acquisition bindings and genuine-source
-amendment/review qualification remain open. These exclusions are not successful
-PDF extraction or whole T12/T21 acceptance.
+The original profile continues to quarantine PDF as `attachment-pdf-not-enabled`.
+The explicit PDF profile uses pypdf 6.21.1, with its wheel hash locked and every
+installed Python source file checked against `source-registry/pdf-runtime.json`.
+The native process loads no cached bytecode. The BSD-3-Clause notice is retained in
+`docs/qualification/pypdf-LICENSE.txt`.
+
+PDF input is limited to 32 KiB, 16 pages, 1,024 objects, 8,192 traversal nodes,
+128 KiB per decoded stream, 256 KiB combined decoded streams and 16 KiB page text.
+Only unfiltered or FlateDecode streams are supported. Parser warnings, encryption,
+incremental updates, compressed object streams, forms, actions, external references,
+embedded files, malformed structures and exceeded limits quarantine the whole input.
+Orphaned objects are checked too. Empty/image-only PDFs refuse text extraction.
+Page locators explicitly address `derived-pdf-page-text`, with one-based page
+numbers and separate original-PDF and derived-text digests. Extraction is not OCR,
+translation, visual-layout fidelity or a judgment of requirements/restrictions.
+
+`tools/capture_attachment.py` supplies a separate fixed-source capture boundary
+for three Seaway notice references. It verifies an exact retained index entry and
+requires current source-specific action/product/purpose qualification before
+fetching and again after the response. Native DAF retains a lossless base64 envelope;
+the envelope identity is not the original PDF identity. Capture does not admit or
+parse the attachment. Retry/backoff and process-local origin scheduling preserve
+individual attempts, cancellation and partial outcomes. No source document can
+expand the fixed endpoint registry. Genuine notice/revision qualification, larger
+documents, OCR and additional archive/PDF formats remain open.
 
 The command retains the exact native execution/result bytes, including quarantine
 or cancellation, in the existing Ledger occurrence path. A policy change during

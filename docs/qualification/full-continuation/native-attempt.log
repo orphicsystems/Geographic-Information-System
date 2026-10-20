@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/World-Logistics-System/tools/native_smoke.py", line 64, in <module>
+    if __name__=='__main__':run()
+                            ^^^^^
+  File "/workspace/World-Logistics-System/tools/native_smoke.py", line 50, in run
+    if result.returncode:raise RuntimeError(f'Native smoke failed: exit {result.returncode}')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Native smoke failed: exit 1

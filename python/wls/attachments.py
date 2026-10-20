@@ -120,7 +120,7 @@ def archive_members(raw, source_digest):
         return members
 
 
-def inspect_attachment(payload):
+def attachment_bytes(payload):
     if (type(payload) is not dict or set(payload) != FIELDS
             or not isinstance(payload['inputRef'], str)
             or not 1 <= len(payload['inputRef']) <= 256 or '\0' in payload['inputRef']
@@ -132,6 +132,11 @@ def inspect_attachment(payload):
     raw = bytes.fromhex(payload['rawBytesHex'])
     if payload['sourceDigest'] != sha(raw):
         raise ValueError('attachment-source-digest')
+    return raw
+
+
+def inspect_attachment(payload):
+    raw = attachment_bytes(payload)
     result = {'schema': 'wls.attachment-inspection.v1', 'inputRef': payload['inputRef'],
               'sourceDigest': payload['sourceDigest'], 'mediaType': payload['mediaType'],
               'status': 'extracted', 'reason': None, 'members': [],

@@ -59,6 +59,7 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[]}){
   const guard={epoch,rows:accessRows,product,purpose:requestedPurpose};await fence(guard);return {retained,document,rows,guard};
  }
  return {
+  async currentPolicyEpoch(){return policyEpoch(ledger);},
   async frozenRetrieval(product,cutoff,registryRefs,scope,{argumentRefs=[],temporalScope=null,contractProfile=null,signal,deadline}={}){
    if(!scope||scope.product!==product||scope.action!=='internal-display'||typeof scope.purpose!=='string'||!scope.purpose.trim()||scope.purpose.length>256||scope.purpose.includes('\0'))fail('rights-blocked','Explicit retrieval purpose is required');
    const checkBudget=()=>{if(signal?.aborted)throw Error('cancelled');if(deadline!==undefined&&performance.now()>=deadline)throw Error('deadline');};checkBudget();

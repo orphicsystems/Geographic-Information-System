@@ -1,32 +1,32 @@
 {
   "schema": "wls.clean-checkout-check.v1",
-  "sourceRevision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+  "sourceRevision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
   "checks": [
     {
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/.venv/bin/python",
+        "/workspace/World-Logistics-System/.venv/bin/python",
         "-m",
         "venv",
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792454211389620538/.venv"
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792459431847713016/.venv"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 1.819518258998869
+      "elapsedSeconds": 1.8214309969998794
     },
     {
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792454211389620538/.venv/bin/python",
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792459431847713016/.venv/bin/python",
         "-m",
         "pip",
         "install",
         "--no-index",
         "--require-hashes",
         "--find-links",
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/wheelhouse",
+        "/workspace/World-Logistics-System/local-results/wheelhouse",
         "-r",
         "requirements.hashed.lock"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 6.285304627999722
+      "elapsedSeconds": 6.033884884000145
     },
     {
       "command": [
@@ -36,23 +36,23 @@
         "--ignore-scripts"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 2.3205302740025218
+      "elapsedSeconds": 2.2730458940000062
     },
     {
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792454211389620538/.venv/bin/python",
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792459431847713016/.venv/bin/python",
         "tools/check_runtime_pins.py"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 0.03195893399970373
+      "elapsedSeconds": 0.031965792999926634
     },
     {
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792454211389620538/.venv/bin/python",
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792459431847713016/.venv/bin/python",
         "tools/qualify.py"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 102.8225950240012
+      "elapsedSeconds": 134.21317642700023
     }
   ],
   "passed": true,

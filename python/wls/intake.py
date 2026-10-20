@@ -4,6 +4,8 @@ import json
 import os
 import re
 import uuid
+import base64
+import hashlib
 from .codec import digest
 from .rights import evaluate
 from .validate import instant
@@ -38,6 +40,27 @@ def source_binding(source_id, fetch, *, max_bytes=1048576, cancelled=None):
     return AdapterBinding('wls:'+source_id,lambda s,r:Source(s,r),VerbatimExtractor,
                           advance_position=lambda artifacts,old:max((a.locator for a in artifacts),default=old),
                           version='wls.capture-binding.v1')
+
+
+def binary_source_binding(source_id, fetch, *, media_type, cancelled=None):
+    """Lossless binary envelope through the unchanged text-only DAF contract.
+
+    The DAF artifact identifies the explicit envelope, not publisher bytes. Its
+    contentDigest separately binds the original bytes, which Ledger must retain
+    and admit under its own source/right/authority checks.
+    """
+    if media_type not in ('application/pdf','application/zip','text/plain'):
+        raise ValueError('binary-source-media')
+    def encoded(since):
+        for item in fetch(since):
+            if len(item)!=3 or type(item[1]) is not bytes or not 1<=len(item[1])<=32768:
+                raise ValueError('binary-source-document')
+            locator,raw,received_at=item
+            envelope={'schema':'wls.binary-capture.v1','mediaType':media_type,'byteLength':len(raw),
+                'contentDigest':'sha256:'+hashlib.sha256(raw).hexdigest(),
+                'contentBase64':base64.b64encode(raw).decode('ascii')}
+            yield locator,json.dumps(envelope,sort_keys=True,separators=(',',':')),received_at
+    return source_binding(source_id,encoded,max_bytes=65536,cancelled=cancelled)
 
 def _acquire_native(root, source, binding, profile, *, product, requested_at, plan_id):
     from daf.orchestration.source_registry import SourceRegistry

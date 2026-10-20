@@ -1,0 +1,55 @@
+{
+  "schema": "wls.source-capture-series.v1",
+  "sourceId": "echo-terms",
+  "status": "retry-budget-exhausted",
+  "attempts": [
+    {
+      "schema": "wls.source-capture.v1",
+      "sourceId": "echo-terms",
+      "url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+      "collector": "wls.fixed-managed-https.v1",
+      "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+      "requestStartedAt": "2026-10-20T01:11:46.511Z",
+      "receivedAt": null,
+      "publishedAt": null,
+      "status": "failed",
+      "request": {
+        "method": "GET",
+        "bodyDigest": null,
+        "redirects": "refused",
+        "maximumBytes": 262144,
+        "timeoutSeconds": 11.999966370000038
+      },
+      "canonicalAdmission": false,
+      "diagnostic": "URLError",
+      "finishedAt": "2026-10-20T01:11:46.530Z"
+    },
+    {
+      "schema": "wls.source-capture.v1",
+      "sourceId": "echo-terms",
+      "url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+      "collector": "wls.fixed-managed-https.v1",
+      "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+      "requestStartedAt": "2026-10-20T01:11:47.530Z",
+      "receivedAt": null,
+      "publishedAt": null,
+      "status": "failed",
+      "request": {
+        "method": "GET",
+        "bodyDigest": null,
+        "redirects": "refused",
+        "maximumBytes": 262144,
+        "timeoutSeconds": 10.981449897999937
+      },
+      "canonicalAdmission": false,
+      "diagnostic": "URLError",
+      "finishedAt": "2026-10-20T01:11:47.544Z"
+    }
+  ],
+  "maximumAttempts": 2,
+  "totalBudgetSeconds": 12,
+  "elapsedSeconds": 1.0328097030001118,
+  "canonicalAdmission": false,
+  "rateScope": "process-local-origin-starts; not a distributed production limiter",
+  "qualificationScope": "Public terms research only; no rights adjudication or canonical admission."
+}

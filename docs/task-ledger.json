@@ -1,6 +1,6 @@
 {
-  "scope": "T01–T48 unchanged",
-  "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
+  "scope": "T01\u2013T48 unchanged",
+  "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
   "releaseDecision": "no-go",
   "tasks": [
     {
@@ -160,12 +160,12 @@
       "task": "T10",
       "title": "Bind existing Data Intake captures",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+      "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
       "status": "partial",
-      "workPerformed": "Native DAF page retention, durable started/outcome attempt receipts, cancellation/partial pagination, opaque checkpoint restart and redacted failure diagnostics tested. Source-pack continuation: fixed endpoints and bounded normalizers add STB rail, Seaway index, EPA facility and additive TED document-reference profiles. Real source-byte replay is checked through isolated native Ledger/NCP bindings. New research captures are not a completed production DAF/admission chain.",
-      "evidence": "docs/qualification/current/python.log",
+      "workPerformed": "Added fixed Seaway reference binding and source-qualified binary DAF capture with lossless envelope/original-byte identity separation. Individual bounded retry attempts and partial/cancelled outcomes remain visible. Tests use authored inputs.",
+      "evidence": "docs/qualification/full-continuation/report.md",
       "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
-      "nextAction": "Complete remaining importer/mineral and notice-body/attachment source workflows, qualified production bindings and genuine product captures.",
+      "nextAction": "Finish genuine source terms/actions, authorized captures and source-specific revisions; binary capture does not admit or interpret a notice.",
       "supplementalEvidence": {
         "tasks": [
           "F03",
@@ -199,12 +199,12 @@
       "task": "T12",
       "title": "Harden fetch, parser and worker boundaries",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
+      "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
       "status": "partial",
-      "workPerformed": "Exact URL, public-address-pinned TLS/no-redirect/body limits and SSRF tests; CPU worker cancellation/time/memory/output policies enforced. Direct source DNS blocked. Source-pack continuation: bounded row/byte/schema profiles reject duplicate identities, drifting accepted query parameters, malformed values, embedded TED payloads and unsafe document display URIs. Source-backed reference metadata creates no download capability. Draft bounded attachment inspection adds in-memory text/ZIP parsing, path/special-file/encryption/expansion/CRC/complete-stream checks, atomic quarantine, and resource/cancellation coverage; PDF remains not enabled.",
-      "evidence": "docs/qualification/attachments/report.md",
+      "workPerformed": "Added bounded per-origin starts/retry policy and an additive pinned static PDF extraction worker. All installed parser source files are checked; active/external/form/object-stream/incremental/malformed/bomb inputs quarantine. Existing text/ZIP behavior remains compatible.",
+      "evidence": "docs/qualification/full-continuation/report.md",
       "commands": "See docs/qualification/attachments/verification.json for this draft; previous receipts remain scoped to their original revisions.",
-      "nextAction": "Finish source rate/retry policies, authorized binary PDF/archive extraction and the full hostile-input/resource matrix.",
+      "nextAction": "Qualify genuine source document families, broader archive/PDF cases, production shared rate policy and the remaining boundary matrix.",
       "supplementalEvidence": {
         "tasks": [
           "F09",
@@ -256,12 +256,12 @@
       "task": "T15",
       "title": "Register bounded NCP execution contracts",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
+      "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
       "status": "partial",
-      "workPerformed": "Twenty-one core registered operations now include owner-resolved chronological event paths as well as exact aggregation and interval overlap. Separate native occurrence/result identities, sealed cancellation, malformed bindings, input closure and complete bounded wire output are tested. Draft wls.attachment.inspect.v1 uses the existing fixed CPU worker and native NCP occurrence/seal path; no arbitrary parser, fetch URL or new execution journal.",
-      "evidence": "docs/qualification/attachments/report.md",
+      "workPerformed": "Registered the separate static PDF operation through unchanged native NCP occurrence ownership and Ledger retention; exact reopen, current rights, native IDs and cancellation are tested.",
+      "evidence": "docs/qualification/full-continuation/report.md",
       "commands": "See docs/qualification/attachments/verification.json for this draft; previous receipts remain scoped to their original revisions.",
-      "nextAction": "Complete selected trained GeoAI, remaining operation families, production execution roles and the unsealed termination/resource matrix.",
+      "nextAction": "Finish remaining registered families and production scope/recovery acceptance; PDF extraction is not canonical admission or source truth.",
       "supplementalEvidence": {
         "tasks": [
           "F02",
@@ -636,12 +636,12 @@
       "task": "T37",
       "title": "Complete evidence, comparisons and saved investigations",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
       "status": "partial",
-      "workPerformed": "Private browser investigations now persist semantic view state, inert authored notes and exact successful text/typed read references. Native v2 saved views also preserve exact requests and require original attempt/snapshot identity on retained-only restoration. Restoring reauthorizes the original projection and retained read, preserves attempt/snapshot/packet identity, and creates no ranking, admission or NCP occurrence.",
-      "evidence": "docs/qualification/continuation/report.md",
+      "workPerformed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen.",
+      "evidence": "docs/qualification/full-continuation/report.md",
       "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Finish native saved-read graphics/interaction qualification, ordered narrative revisions, genuine product/scenario/imagery comparisons and supported-host qualification.",
+      "nextAction": "Complete genuine product/native graph/chart/imagery/compare workflows, rights-aware media and all remaining linked interactions.",
       "supplementalEvidence": {
         "tasks": [
           "F03",
@@ -807,12 +807,12 @@
       "task": "T48",
       "title": "Deliver handover and explicit release decision",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+      "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
       "status": "partial",
-      "workPerformed": "The complete audit inventories all 104 T/F/M tasks and 32 normative D1 sections, checks missing/duplicate task membership and evidence paths, and replaces the aggregated MapLibre release gate with individual requirements. Source-pack continuation: additional public source bytes, parser and persistence evidence, private rights-review drafts and exact unresolved source/body/rights criteria extend the full T/F/M/D1 order without task promotion.",
-      "evidence": "docs/qualification/continuation/report.md",
+      "workPerformed": "Continued the full authorized order with pinned PDF extraction, fixed binary capture/retry, ordered private narratives and local map lifecycle handling. Full CPU suites and builds are verified separately from source/product/release acceptance.",
+      "evidence": "docs/qualification/full-continuation/report.md",
       "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
-      "nextAction": "Continue every outstanding source/product/UI/imagery/model/evaluation/production/release requirement; the complete order remains unaccepted.",
+      "nextAction": "Continue all original T/F/M/D1 criteria: source rights and genuine dossiers, remaining native/browser/plugin/model/index/production/recovery/distribution work and independent benchmark/hardware/AT evidence.",
       "supplementalEvidence": {
         "tasks": [
           "F24"

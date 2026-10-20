@@ -14,6 +14,7 @@ import {request as validateRead} from '../../contracts/retrieval/validate.ts';
 import {reduce,annotationRevision} from '../../contracts/map-workbench/state.ts';
 import {fixtureReader,QueryError} from '../query-api/query.mjs';
 import {savedInvestigation,publicSaved,narrative,writeSaved} from './saved-investigation.mjs';
+import {readNarrative,reviseNarrative} from './narratives.mjs';
 const assets=resolve(import.meta.dirname,'../../local-results/map-workbench');
 const token=()=>randomBytes(32).toString('base64url');
 const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length===b.length&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
@@ -25,7 +26,7 @@ async function body(req){
 async function boundedFile(path){
  const file=await open(path,'r');try{const stat=await file.stat();if(!stat.isFile()||stat.size>16384)throw Error('view-file-budget');const bytes=Buffer.alloc(16385);const {bytesRead}=await file.read(bytes,0,bytes.length,0);if(bytesRead>16384)throw Error('view-file-budget');return parseStrict(bytes.subarray(0,bytesRead).toString('utf8'));}finally{await file.close();}
 }
-export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clock=()=>Date.now(),initialCutoff='2026-10-18T17:00:00Z',retrievalPurpose=null,readRecipes={schema:'wls.read-recipe-catalog.v1',recipes:[]}}={}){
+export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clock=()=>Date.now(),initialCutoff='2026-10-18T17:00:00Z',retrievalPurpose=null,readRecipes={schema:'wls.read-recipe-catalog.v1',recipes:[]},enableNarratives=false}={}){
  if(!Number.isSafeInteger(sessionTtlMs)||sessionTtlMs<1||sessionTtlMs>900000)throw Error('session-ttl');
  if(retrievalPurpose!==null&&(typeof retrievalPurpose!=='string'||!retrievalPurpose.trim()||retrievalPurpose.length>256))throw Error('retrieval-purpose');
  const recipes=catalog(readRecipes).recipes;
@@ -58,8 +59,8 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
   const refs=[...['candidate_manifest_ref','build_manifest_ref','evidence_paths_ref','exposure_manifest_ref'].map(k=>value[k]),...(value.outputs??[]).map(o=>o.ref),...(adapter?[adapter.native_packet_ref,adapter.mapping_manifest_ref,adapter.retrieval_sidecar_ref]:[])].filter(Boolean);
   if(new Set([...session.retrievalRefs,...refs]).size>128)throw Error('retrieval-reference-budget');for(const ref of refs)session.retrievalRefs.add(ref);
  };
- const authorizedSaved=async()=>{
-  const saved=savedInvestigation(await boundedFile(resolve(storageRoot,'saved-view.json')));
+ const authorizedSavedValue=async value=>{
+  const saved=savedInvestigation(value);
   const p=await reader.query(new URLSearchParams({product:saved.state.product,cutoff:saved.state.cutoff,limit:'100',snapshot:saved.state.projectionId}));
   if(p.id!==saved.state.projectionId||(p.admissionRef??null)!==saved.projectionRef||p.dataMode!==saved.dataMode||p.nextCursor)throw Error('saved-projection-unavailable');
   await reader.authorizeDelivery?.(p);
@@ -72,6 +73,31 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    await reader.authorizeDelivery?.(result);
   }
   await reader.authorizeDelivery?.(p);if(result)await reader.authorizeDelivery?.(result);return {saved,projection:p,result};
+ };
+ const authorizedSaved=async()=>authorizedSavedValue(await boundedFile(resolve(storageRoot,'saved-view.json')));
+ const restoreSaved=(session,{saved,projection:p,result})=>{
+  projection=p;domainIds=p.rows.map(r=>r.id);session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=saved.read;session.readGuard=result;
+  state={...state,...saved.state,generation:state.generation+1,selectedId:saved.state.selectedId,selectionOrigin:'restore',staleSelection:saved.state.selectedId!==null&&!domainIds.includes(saved.state.selectedId)};
+  if(result){issueRefs(session,result);if(result.page?.next_token)session.retrievalTokens.set(result.page.next_token,saved.read.request.request_id+'\0'+digest(saved.read.selection));}
+  return {saved:publicSaved(saved),state,projection,result};
+ };
+ const publicNarrative=async(revision,session)=>{
+  session.narrativeGuards=[];
+  if(!revision)return {schema:'wls.private-narrative-view.v1',ref:null,steps:[]};
+  const recorded=revision.value.steps.some(s=>s.view.dataMode==='recorded');
+  if(recorded&&typeof reader.currentPolicyEpoch!=='function')throw Error('narrative-policy-fence-unavailable');
+  const epoch=recorded?await reader.currentPolicyEpoch():null;
+  const steps=[],guards=[];
+  for(const [index,step] of revision.value.steps.entries()){
+   try{const checked=await authorizedSavedValue(step.view);guards.push({index,checked});steps.push({index,status:'available',id:step.id,saved:publicSaved(step.view),annotationRefs:step.annotations.map(a=>a.assertionId)});}
+   catch{steps.push({index,status:'unavailable',reason:'Pinned step or current access unavailable; no replacement requested.'});}
+  }
+  // Earlier awaited reads can become revoked while a later step is checked.
+  for(const {index,checked} of guards){try{await reader.authorizeDelivery?.(checked.projection);if(checked.result)await reader.authorizeDelivery?.(checked.result);}catch{steps[index]={index,status:'unavailable',reason:'Pinned step or current access unavailable; no replacement requested.'};}}
+  if(recorded&&await reader.currentPolicyEpoch()!==epoch)throw new QueryError('rights-blocked','Narrative policy changed during delivery');
+  session.narrativeGuards=guards.filter(g=>steps[g.index].status==='available').map(g=>g.checked);
+  return {schema:'wls.private-narrative-view.v1',ref:revision.ref,parentRef:revision.value.parentRef,revision:revision.value.revision,
+   title:steps.every(s=>s.status==='available')?revision.value.title:'Partly unavailable investigation',steps};
  };
  const server=http.createServer({maxHeaderSize:8192,requestTimeout:3000,headersTimeout:3000},async(req,res)=>{
   const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cross-Origin-Opener-Policy':'same-origin',
@@ -91,7 +117,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(req.headers.origin!==origin||bootUsed||!equal(req.headers['x-wls-bootstrap'],bootstrap)||sessions.size>=1)throw Error('bootstrap-refused');
     const input=await body(req);if(Object.keys(input).join(',')!=='client'||input.client!=='map-workbench')throw Error('client-refused');
     bootUsed=true;const sessionToken=token();sessions.set(sessionToken,{expiresAt:clock()+sessionTtlMs,requests:0,mutations:0,retrievalRefs:new Set(),retrievalTokens:new Map()});
-    return send(200,{sessionToken,expiresAt:clock()+sessionTtlMs,capabilities:['view','draft-annotation','saved-view',...(retrievalPurpose&&typeof reader.retrieval==='function'?['retrieval-read']:[])],state});
+    return send(200,{sessionToken,expiresAt:clock()+sessionTtlMs,capabilities:['view','draft-annotation','saved-view',...(enableNarratives&&storageRoot?['private-narrative']:[]),...(retrievalPurpose&&typeof reader.retrieval==='function'?['retrieval-read']:[])],state});
    }
    const native=['/native/event','/native/state'].includes(url.pathname);
    if(native){if(req.headers.origin||!equal(req.headers['x-wls-native'],nativeCapability))throw Error('native-capability-refused');}
@@ -101,7 +127,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(req.method==='POST'&&req.headers.origin!==origin)throw Error('mutation-origin-required');
    }
    if(projection&&reader.authorizeDelivery)await reader.authorizeDelivery(projection);
-   if(req.method==='GET'&&url.pathname==='/api/state'&&!url.search){await restoreAnnotations();const session=sessions.get(req.headers['x-wls-session']);if(session.readGuard)await reader.authorizeDelivery?.(session.readGuard);if(projection)await reader.authorizeDelivery?.(projection);return send(200,{state,annotations:[...annotations.values()].filter(a=>a.evidenceRefs.every(ref=>projection&&domainIds.includes(ref)))});}
+   if(req.method==='GET'&&url.pathname==='/api/state'&&!url.search){await restoreAnnotations();const session=sessions.get(req.headers['x-wls-session']);if(session.readGuard)await reader.authorizeDelivery?.(session.readGuard);for(const g of session.narrativeGuards??[]){await reader.authorizeDelivery?.(g.projection);if(g.result)await reader.authorizeDelivery?.(g.result);}if(projection)await reader.authorizeDelivery?.(projection);return send(200,{state,annotations:[...annotations.values()].filter(a=>a.evidenceRefs.every(ref=>projection&&domainIds.includes(ref)))});}
    if(req.method==='GET'&&url.pathname==='/native/state'&&!url.search)return send(200,{state});
    if(req.method==='GET'&&url.pathname==='/api/projection'){
     // Query and apply one revision atomically so a late request cannot overwrite
@@ -177,6 +203,43 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
      annotations.set(result.id,result);return result;
     });return send(200,result);
    }
+   if(['/api/narrative','/api/narrative/restore'].includes(url.pathname)){
+    if(!enableNarratives||!storageRoot)throw Error('private-narratives-disabled');
+    const session=sessions.get(req.headers['x-wls-session']),generation=state.generation;
+    if(req.method==='GET'&&url.pathname==='/api/narrative'){
+     if([...url.searchParams.keys()].some(k=>k!=='ref')||url.searchParams.getAll('ref').length>1)throw Error('narrative-query');
+     const value=await publicNarrative(await readNarrative(storageRoot,url.searchParams.get('ref')),session);
+     if(generation!==state.generation||session.expiresAt<=clock())throw Error('stale-saved-generation');return send(200,value);
+    }
+    if(req.method==='POST'&&!url.search){
+     const input=await body(req),keys=Object.keys(input).sort().join(',');
+     if(url.pathname==='/api/narrative/restore'){
+      if(keys!=='index,ref'||!Number.isSafeInteger(input.index)||input.index<0||typeof input.ref!=='string')throw Error('narrative-restore-fields');
+      const revision=await readNarrative(storageRoot,input.ref),step=revision?.value.steps[input.index];if(!step)throw Error('narrative-step-index');
+      const checked=await authorizedSavedValue(step.view);
+      if(step.annotations.some(a=>a.evidenceRefs.some(id=>!checked.projection.rows.some(r=>r.id===id))))throw Error('narrative-annotation-unavailable');
+      await reader.authorizeDelivery?.(checked.projection);if(checked.result)await reader.authorizeDelivery?.(checked.result);
+      if(generation!==state.generation||session.expiresAt<=clock())throw Error('stale-saved-generation');
+      return send(200,{...restoreSaved(session,checked),narrativeRef:revision.ref,stepIndex:input.index,annotations:step.annotations});
+     }
+     let mutation;
+     if(input.action==='append'&&keys==='action,parentRef,title'||input.action==='replace'&&keys==='action,index,parentRef'){
+      const checked=await authorizedSaved();await restoreAnnotations();
+      if(checked.projection.id!==projection?.id||checked.saved.state.cutoff!==state.cutoff)throw Error('narrative-current-saved-view');
+      const pinned=[...annotations.values()].filter(a=>a.evidenceRefs.every(ref=>checked.projection.rows.some(r=>r.id===ref)));
+      mutation={action:input.action,view:checked.saved,annotations:pinned,...(input.action==='append'?{title:input.title}:{index:input.index})};
+     }else if(input.action==='move'&&keys==='action,direction,index,parentRef')mutation={action:input.action,index:input.index,direction:input.direction};
+     else if(input.action==='remove'&&keys==='action,index,parentRef')mutation={action:input.action,index:input.index};
+     else throw Error('narrative-mutation');
+     const revision=await serial(async()=>{
+      if(generation!==state.generation||session.expiresAt<=clock())throw Error('stale-saved-generation');
+      if(mutation.view)await authorizedSavedValue(mutation.view);
+      return reviseNarrative(storageRoot,input.parentRef,mutation);
+     });
+     const value=await publicNarrative(revision,session);
+     if(generation!==state.generation||session.expiresAt<=clock())throw Error('stale-saved-generation');return send(200,value);
+    }
+   }
    if(['/api/saved-view','/api/saved-view/restore'].includes(url.pathname)&&!url.search){
     if(!storageRoot)throw Error('persistent-view-storage-unbound');
     const session=sessions.get(req.headers['x-wls-session']);
@@ -201,10 +264,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
      const generation=state.generation,{saved,projection:p,result}=await authorizedSaved();
      if(generation!==state.generation||session.expiresAt<=clock())throw Error('stale-saved-generation');
      if(req.method==='GET')return send(200,publicSaved(saved));
-     projection=p;domainIds=p.rows.map(r=>r.id);session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=saved.read;session.readGuard=result;
-     state={...state,...saved.state,generation:state.generation+1,selectedId:saved.state.selectedId,selectionOrigin:'restore',staleSelection:saved.state.selectedId!==null&&!domainIds.includes(saved.state.selectedId)};
-     if(result){issueRefs(session,result);if(result.page?.next_token)session.retrievalTokens.set(result.page.next_token,saved.read.request.request_id+'\0'+digest(saved.read.selection));}
-     return send(200,{saved:publicSaved(saved),state,projection,result});
+     return send(200,restoreSaved(session,{saved,projection:p,result}));
     }
    }
    throw Error('route-or-capability-not-registered');
@@ -214,7 +274,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const reader=fixtureReader(await readFile(new URL('../../fixtures/synthetic/investigations.json',import.meta.url),'utf8'));
- const app=createMapServer(reader,{storageRoot:resolve('local-results/map-state')});
+ const app=createMapServer(reader,{storageRoot:resolve('local-results/map-state'),enableNarratives:process.env.WLS_PRIVATE_NARRATIVES==='1'});
  app.server.listen(8174,'127.0.0.1',async()=>{
   await mkdir('local-results/map-state',{recursive:true,mode:0o700});
   await writeFile('local-results/map-state/native-capability.json',JSON.stringify({origin:'http://127.0.0.1:8174',capability:app.nativeCapability}),{mode:0o600});

@@ -1,3 +1,1 @@
-   Compiling wls-geospatial-worker v0.1.0 (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/services/geospatial-worker)
-   Compiling wls-dashboard v0.1.0 (/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/apps/bevy-dashboard)
-    Finished `dev` profile [unoptimized] target(s) in 3.41s
+    Finished `dev` profile [unoptimized] target(s) in 0.18s

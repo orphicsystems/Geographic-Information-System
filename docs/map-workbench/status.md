@@ -120,3 +120,17 @@ or analytical replay. Session IDs/history and old capabilities are not restored.
 CPU browser and actual Ledger/NCP/BFF checks are separate scopes. This is partial
 M27 engineering: ordered narrative revisions, native graphics/interaction qualification, rights-aware
 media and optional Storymaps remain open, as do genuine products and release.
+
+## Ordered narrative and actual lifecycle continuation
+
+The optional private narrative now stores ordered pinned steps and immutable
+revisions, with retained-only reopening and current-access-fenced notes/annotations.
+The CPU browser covers keyboard save, reorder and previous-revision reopening.
+Actual MapLibre tests cover three maps/nine style replacements, layer/time/swipe
+controls, same-frame presentation state, listener cleanup and request cancellation.
+The layer-control adapter owns its formerly anonymous listeners and debounce timer;
+one explicitly owned shared RTL worker is released on final page teardown.
+The source package includes the separate PDF dependency notice. See
+`../qualification/full-continuation/report.md` for exact source identities and
+retained failures/fixes. The M ledger remains partial where whole-task evidence is
+absent, including full layer registry, native linked flows, media and named AT.

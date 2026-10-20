@@ -9,7 +9,7 @@
   "active_run": "codex-full-continuation-03152a33c8fd",
   "lease_until": "2026-10-20T02:25:18.612552Z",
   "release_decision": "no-go",
-  "next_step": "Review the unmerged codex/bounded-attachment-draft branch before duplicating its attachment work. Read the full continuation and T/F/M/D1 audit. Continue remaining notice-body/attachment/PDF/archive and importer/mineral/material source adapters, qualified source terms/action/ACL/purpose and StatCan units/editions/partner profiles; reviewed route/entity/ownership/revision mappings and all three genuine dossiers. Current rail/Seaway/EPA profiles are context/metadata, TED references are not collected attachment content. EPA terms 503 is transient; research public terms independently. Complete native saved-read host/ordered narrative/graph/chart/imagery/layer/style/plugin workflows, broader temporal/spatial/model/index and production storage/authentication/recovery/CI/portable release criteria. Preserve exact retained identities/current access, no new journal or implicit downloads, thermal refusal and all 104 tasks/32 D1 sections.",
+  "next_step": "Continue all 104 tasks/32 D1 sections. Next finish pinned annotation display/review in ordered narratives, exact source metadata/unit/classification joins and remaining importer/mineral adapters; retain all genuine dossier/model/benchmark/production/native/browser/CI/hardware/AT gates. Current verified draft is docs/qualification/full-continuation/verification.json. Source-only and CPU checks do not close the 83 remaining release gates.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
@@ -36,13 +36,15 @@
   "audit": "docs/order-audit.json",
   "last_draft_checkpoint": {
     "branch": "codex/bounded-attachment-draft",
-    "source_revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
-    "report": "docs/qualification/attachments/report.md",
+    "source_revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
+    "report": "docs/qualification/full-continuation/report.md",
+    "verification": "docs/qualification/full-continuation/verification.json",
     "status": "unmerged-review-draft",
-    "python_tests": 429,
-    "node_tests": 292,
-    "recorded_at": "2026-10-20T00:51:09.847143+00:00",
-    "scope": "Bounded retained text/ZIP attachment inspection; PDF and actual source qualification remain open.",
+    "python_tests": 456,
+    "node_tests": 301,
+    "rust_tests": 70,
+    "recorded_at": "2026-10-20T01:28:03.906383+00:00",
+    "scope": "Bounded PDF/binary capture/retry, ordered private narratives, actual selected map lifecycle; full order remains open.",
     "pull_request": "https://github.com/notationsystems/World-Logistics-System/pull/1"
   }
 }

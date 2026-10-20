@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
+  "sourceRevision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -56,7 +56,7 @@
     {
       "requirement": "T10",
       "status": "open",
-      "reason": "Complete remaining importer/mineral and notice-body/attachment source workflows, qualified production bindings and genuine product captures."
+      "reason": "Finish genuine source terms/actions, authorized captures and source-specific revisions; binary capture does not admit or interpret a notice."
     },
     {
       "requirement": "T11",
@@ -66,7 +66,7 @@
     {
       "requirement": "T12",
       "status": "open",
-      "reason": "Finish source rate/retry policies, authorized binary PDF/archive extraction and the full hostile-input/resource matrix."
+      "reason": "Qualify genuine source document families, broader archive/PDF cases, production shared rate policy and the remaining boundary matrix."
     },
     {
       "requirement": "T13",
@@ -81,7 +81,7 @@
     {
       "requirement": "T15",
       "status": "open",
-      "reason": "Complete selected trained GeoAI, remaining operation families, production execution roles and the unsealed termination/resource matrix."
+      "reason": "Finish remaining registered families and production scope/recovery acceptance; PDF extraction is not canonical admission or source truth."
     },
     {
       "requirement": "T16",
@@ -191,7 +191,7 @@
     {
       "requirement": "T37",
       "status": "open",
-      "reason": "Finish native saved-read graphics/interaction qualification, ordered narrative revisions, genuine product/scenario/imagery comparisons and supported-host qualification."
+      "reason": "Complete genuine product/native graph/chart/imagery/compare workflows, rights-aware media and all remaining linked interactions."
     },
     {
       "requirement": "T38",
@@ -246,7 +246,7 @@
     {
       "requirement": "T48",
       "status": "open",
-      "reason": "Continue every outstanding source/product/UI/imagery/model/evaluation/production/release requirement; the complete order remains unaccepted."
+      "reason": "Continue all original T/F/M/D1 criteria: source rights and genuine dossiers, remaining native/browser/plugin/model/index/production/recovery/distribution work and independent benchmark/hardware/AT evidence."
     },
     {
       "requirement": "F01-F24-membership",
@@ -431,7 +431,7 @@
     {
       "requirement": "M11",
       "status": "open",
-      "reason": "Dedicated lifecycle harness: repeated attach/detach, style reload, pending requests and resource accounting."
+      "reason": "Finish selected plugin capability/resource/memory matrix, broader layer families and actual host/accessibility acceptance."
     },
     {
       "requirement": "M12",
@@ -441,7 +441,7 @@
     {
       "requirement": "M13",
       "status": "open",
-      "reason": "Wire mounted control intents to authoritative layer registry; style reload/order/opacity persistence."
+      "reason": "Connect full authoritative M06 registry persistence/provenance/rights and every selected layer family; qualify actual control keyboard/lifecycle behavior."
     },
     {
       "requirement": "M14",
@@ -511,7 +511,7 @@
     {
       "requirement": "M27",
       "status": "open",
-      "reason": "Ordered revisioned narratives, rights-aware media/annotation steps, native graphics/interaction qualification and optional Storymaps qualification."
+      "reason": "Complete rights-aware media, native interactions and all optional narrative/reference qualification. Storymaps and external publication remain disabled."
     },
     {
       "requirement": "M28",
@@ -570,17 +570,17 @@
     },
     {
       "requirement": "current-local-qualification",
-      "status": "open",
+      "status": "pass",
       "reason": "Requires all nine actual local stages against this exact source revision."
     },
     {
       "requirement": "offline-reproduction",
-      "status": "open",
+      "status": "pass",
       "reason": "A previous source revision cannot qualify this checkout."
     },
     {
       "requirement": "private-source-package",
-      "status": "open",
+      "status": "pass",
       "reason": "Source ZIP integrity is separate from installed-binary portability, licensing acceptance and release."
     }
   ],

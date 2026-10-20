@@ -1,5 +1,5 @@
 import * as maplibregl from 'maplibre-gl';
-import {LayerControl} from 'maplibre-gl-layer-control';
+import {localLayerControl} from './layer-control.ts';
 import {SwipeControl} from 'maplibre-gl-swipe';
 import {TimeSliderControl} from 'maplibre-gl-time-slider';
 import './style.css';
@@ -7,13 +7,16 @@ import {jsonWire} from '../../contracts/json-wire.ts';
 import {findingRows} from './findings.ts';
 import {renderInvestigation,compareProjections} from './investigation.ts';
 import {readDetails,renderReadDetails} from './retrieval-details.ts';
+import {MapLifecycle} from './lifecycle.ts';
 maplibregl.setWorkerUrl('/map-worker.js');
 const el=(id:string)=>document.getElementById(id)!;
 let sessionToken='',state:any,projection:any,previous:any,map:maplibregl.Map|undefined,swipe:SwipeControl|undefined,timeline:TimeSliderControl|undefined,requestGeneration=0,findingsContext:any=null,eventTail:Promise<unknown>=Promise.resolve(),applyingCamera=false;
+let mapLifecycle:MapLifecycle|undefined,poll:ReturnType<typeof setInterval>|undefined;
+const appController=new AbortController();
 const status=(text:string)=>el('status').textContent=text;
 async function api(path:string,body?:unknown,timeout=4000){
- const response=await fetch(path,{method:body?'POST':'GET',headers:{'x-wls-session':sessionToken,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:jsonWire(body)}:{}),signal:AbortSignal.timeout(timeout)});
- const value=await response.json();if(['access-revoked','session-expired-or-absent'].includes(value.code)){projection=null;previous=null;retrievalEnabled=false;(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';void loadReadRecipes(requestGeneration,null);(el('retrieve') as HTMLButtonElement).disabled=true;clearEvidencePage();renderRows();if(state)state={...state,selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','retrieval-details','read-status','analysis'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');return value;
+ const response=await fetch(path,{method:body?'POST':'GET',headers:{'x-wls-session':sessionToken,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:jsonWire(body)}:{}),signal:AbortSignal.any([AbortSignal.timeout(timeout),appController.signal])});
+ const value=await response.json();if(['access-revoked','session-expired-or-absent'].includes(value.code)){projection=null;previous=null;retrievalEnabled=false;(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';void loadReadRecipes(requestGeneration,null);(el('retrieve') as HTMLButtonElement).disabled=true;clearEvidencePage();renderRows();if(state)state={...state,selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','retrieval-details','read-status','analysis','narrative-steps'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');return value;
 }
 function enqueue<T>(operation:()=>Promise<T>){const work=eventTail.then(operation);eventTail=work.catch(()=>{});return work;}
 async function eventNow(action:string,payload:unknown){const response=await api('/api/event',{schema:'wls.map-event.v1',requestId:crypto.randomUUID(),session:state.session,generation:state.generation+1,capability:'view',origin:'web',action,payload});state=response.state;return state;}
@@ -86,16 +89,17 @@ async function loadAnalysis(generation:number,binding:any){
 function startMap(){
  try{
   map=new maplibregl.Map({container:'map',center:[state.camera.longitude,state.camera.latitude],zoom:state.camera.zoom,style:{version:8,sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#e0ebec'}}]},attributionControl:false});
-  map.on('moveend',()=>{if(applyingCamera||!map)return;const c=map.getCenter();void event('camera',{longitude:((c.lng+180)%360+360)%360-180,latitude:c.lat,zoom:map.getZoom()}).catch(e=>status('Camera synchronization unavailable · '+String(e)));});
-  map.on('error',()=>status('Map unavailable; use the results table and exact evidence inspector.'));
-  map.on('load',()=>{
-   for(const name of ['records','previous']){map!.addSource(name,{type:'geojson',data:features([])});map!.addLayer({id:name,type:'circle',source:name,paint:{'circle-radius':7,'circle-color':name==='records'?'#126b78':'#b36a2f','circle-opacity':.85}});}
-   map!.addControl(new LayerControl({layers:['records','previous'],showStyleEditor:false,enableContextMenu:false,enableBackgroundPresets:false,enableDragAndDrop:false,collapsed:false}),'top-right');
+  mapLifecycle=new MapLifecycle(map,status);
+  mapLifecycle.localPointLayers(name=>features(name==='records'?projection?.rows??[]:previous?.rows??[]));
+  mapLifecycle.listen('moveend',()=>{if(applyingCamera||!map)return;const c=map.getCenter();void event('camera',{longitude:((c.lng+180)%360+360)%360-180,latitude:c.lat,zoom:map.getZoom()}).catch(e=>status('Camera synchronization unavailable · '+String(e)));});
+  mapLifecycle.listen('error',()=>status('Map unavailable; use the results table and exact evidence inspector.'));
+  mapLifecycle.listen('load',()=>{
+   mapLifecycle!.control('layers',localLayerControl(status),'top-right');
    const end=new Date(state.cutoff),start=new Date(end.valueOf()-16*3600000);
    timeline=new TimeSliderControl({startDate:start,endDate:end,initialDate:end,granularity:'hour',granularities:['hour'],autoPlay:false,sources:[],className:'wls-availability-timeline'});
    timeline!.addSource=()=>{throw Error('Source discovery requires a qualified retained projection.');};
-   timeline.on('change',(e:{state:{currentDate:Date}})=>{(el('cutoff') as HTMLInputElement).value=e.state.currentDate.toISOString().replace('.000Z','Z');void load();});map!.addControl(timeline);
-   map!.on('click','records',e=>{const id=e.features?.[0]?.properties?.domainId;if(typeof id==='string')void select(id);});syncMap();
+   timeline.on('change',(e:{state:{currentDate:Date}})=>{(el('cutoff') as HTMLInputElement).value=e.state.currentDate.toISOString().replace('.000Z','Z');void load();});mapLifecycle!.control('time',timeline);
+   mapLifecycle!.listen('click',e=>{const id=e.features?.[0]?.properties?.domainId;if(typeof id==='string')void select(id);},'records');syncMap();
   });
  }catch(e){status('Map unavailable · structured results remain available.');}
 }
@@ -139,8 +143,8 @@ el('save').onclick=()=>void enqueue(async()=>{try{
  if(!projection)throw Error('No pinned investigation');
  await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId});status('Saved pinned investigation, private note and retained read references.');
 }catch(e){status(String(e));}});
-el('restore').onclick=()=>void enqueue(async()=>{const generation=++requestGeneration;try{
- const value=await api('/api/saved-view/restore',{},12000);if(generation!==requestGeneration)return;
+async function restoreView(path='/api/saved-view/restore',payload:unknown={}){return enqueue(async()=>{const generation=++requestGeneration;try{
+ const value=await api(path,payload,12000);if(generation!==requestGeneration)return;
  previous=projection;projection=value.projection;state=value.state;findingsContext=null;clearEvidencePage();
  (el('cutoff') as HTMLInputElement).value=state.cutoff;(el('product') as HTMLSelectElement).value=state.product;
  (el('investigation-title') as HTMLInputElement).value=value.saved.narrative.title;(el('investigation-note') as HTMLTextAreaElement).value=value.saved.narrative.note;
@@ -153,8 +157,38 @@ el('restore').onclick=()=>void enqueue(async()=>{const generation=++requestGener
   await showRead(value.result,projection,generation,evidenceGeneration,selection.recipeId??selection.text);
  }else {readAttempt=null;el('read-status').textContent='No retained read was saved.';}
  status('Restored the pinned investigation. Retained reads reopened without ranking or analytical replay.');
-}catch(e){status('Saved investigation unavailable · '+String(e));}});
-el('compare').onclick=()=>{if(!previous){status('Load another revision before comparison.');return;}try{el('comparison').textContent=JSON.stringify(compareProjections(previous,projection),null,2);if(map){if(swipe){map.removeControl(swipe);swipe=undefined;}else{swipe=new SwipeControl({leftLayers:['previous'],rightLayers:['records'],showPanel:false,basemapLayerIds:['background']});map.addControl(swipe);}}}catch(e){status(String(e));}};
+}catch(e){status('Saved investigation unavailable · '+String(e));}});}
+el('restore').onclick=()=>void restoreView();
+let narrativeState:any=null;
+function renderNarrative(value:any){
+ narrativeState=value;const host=el('narrative-steps');host.replaceChildren();
+ el('narrative-status').textContent=value.ref?'Revision '+value.revision+' · '+value.steps.length+' steps':'No saved steps.';
+ (el('narrative-previous') as HTMLButtonElement).disabled=!value.parentRef;
+ if(value.title)(el('narrative-title') as HTMLInputElement).value=value.title;
+ for(const step of value.steps){
+  const item=document.createElement('li');
+  if(step.status!=='available'){item.textContent='Step '+(step.index+1)+' unavailable: '+step.reason;host.append(item);continue;}
+  const title=document.createElement('p');title.textContent=step.saved.narrative.title+' · '+step.saved.state.product+' · '+step.saved.state.cutoff;item.append(title);
+  const note=document.createElement('p');note.textContent=step.saved.narrative.note;item.append(note);
+  const button=(label:string,run:()=>void,disabled=false)=>{const b=document.createElement('button');b.textContent=label;b.onclick=run;b.disabled=disabled;item.append(b);};
+  const revision=value.ref;
+  button('Open step '+(step.index+1),()=>void restoreView('/api/narrative/restore',{ref:revision,index:step.index}));
+  button('Move step '+(step.index+1)+' up',()=>void changeNarrative({action:'move',index:step.index,direction:-1},revision),step.index===0);
+  button('Move step '+(step.index+1)+' down',()=>void changeNarrative({action:'move',index:step.index,direction:1},revision),step.index===value.steps.length-1);
+  button('Remove step '+(step.index+1),()=>void changeNarrative({action:'remove',index:step.index},revision),value.steps.length===1);
+  host.append(item);
+ }
+}
+async function loadNarrative(ref?:string){try{renderNarrative(await api('/api/narrative'+(ref?'?'+new URLSearchParams({ref}):''),undefined,12000));}catch(e){el('narrative-steps').replaceChildren();el('narrative-status').textContent='Saved steps unavailable · '+String(e);}}
+async function changeNarrative(mutation:any,parentRef=narrativeState?.ref??null){return enqueue(async()=>{try{renderNarrative(await api('/api/narrative',{...mutation,parentRef},12000));}catch(e){el('narrative-status').textContent='Revision unchanged or needs reloading · '+String(e);}});}
+el('narrative-refresh').onclick=()=>void enqueue(()=>loadNarrative());
+el('narrative-previous').onclick=()=>{if(narrativeState?.parentRef)void enqueue(()=>loadNarrative(narrativeState.parentRef));};
+el('narrative-append').onclick=()=>void enqueue(async()=>{try{
+ if(!projection)throw Error('Select an available investigation first');
+ await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId});
+ renderNarrative(await api('/api/narrative',{action:'append',parentRef:narrativeState?.ref??null,title:(el('narrative-title') as HTMLInputElement).value},12000));
+}catch(e){el('narrative-status').textContent='Step could not be saved · '+String(e);}});
+el('compare').onclick=()=>{if(!previous){status('Load another revision before comparison.');return;}try{el('comparison').textContent=JSON.stringify(compareProjections(previous,projection),null,2);if(map){if(swipe){mapLifecycle?.removeControl('comparison');swipe=undefined;}else{swipe=new SwipeControl({leftLayers:['previous'],rightLayers:['records'],showPanel:false,basemapLayerIds:['background']});mapLifecycle?.control('comparison',swipe);}}}catch(e){status(String(e));}};
 el('annotate').onclick=async()=>{try{if(!map)throw Error('Map center unavailable');const c=map.getCenter();const result=await api('/api/annotation',{id:'draft:'+crypto.randomUUID(),parentRevision:null,author:'local-session-user',reason:(el('reason') as HTMLInputElement).value,geometry:{type:'Point',coordinates:[c.lng,c.lat]},frame:'EPSG:4326/lon-lat',evidenceRefs:state.selectedId?[state.selectedId]:[],status:'draft'});status('Saved draft annotation '+result.id+' · no source evidence changed.');}catch(e){status(String(e));}};
 async function start(){
  try{const boot=new URLSearchParams(location.hash.slice(1)).get('bootstrap');history.replaceState(null,'',location.pathname);
@@ -162,8 +196,13 @@ async function start(){
   const session=await response.json();if(!response.ok)throw Error(session.code);sessionToken=session.sessionToken;state=session.state;
   if(session.capabilities.includes('retrieval-read')){retrievalEnabled=true;(el('evidence-query') as HTMLInputElement).disabled=false;(el('retrieve') as HTMLButtonElement).disabled=false;el('retrieval-state').textContent='Search uses this product’s pinned cutoff and owner-qualified purpose. Results retain source coverage limits.';}
   (el('cutoff') as HTMLInputElement).value=state.cutoff;startMap();await load();
-  setInterval(async()=>{try{const current=await api('/api/state');if(current.state.generation>state.generation){const changed=current.state.cutoff!==state.cutoff;state=current.state;syncCamera();inspect(state.selectedId);if(changed){(el('cutoff') as HTMLInputElement).value=state.cutoff;await load();}}await loadFindings(requestGeneration);}catch(e){status('Session disconnected or expired; reopen from the local launcher.');}},1500);
+  if(session.capabilities.includes('private-narrative')){el('narrative-panel').hidden=false;await loadNarrative();}
+  poll=setInterval(async()=>{try{const current=await api('/api/state');if(current.state.generation>state.generation){const changed=current.state.cutoff!==state.cutoff;state=current.state;syncCamera();inspect(state.selectedId);if(changed){(el('cutoff') as HTMLInputElement).value=state.cutoff;await load();}}await loadFindings(requestGeneration);}catch(e){status('Session disconnected or expired; reopen from the local launcher.');}},1500);
  }catch(e){status('Session unavailable · reopen from the local launcher. '+String(e));}
 }
 void start();
-window.addEventListener('pagehide',()=>{requestGeneration++;if(map){map.remove();map=undefined;}swipe=undefined;timeline=undefined;projection=null;previous=null;});
+window.addEventListener('pagehide',()=>{requestGeneration++;appController.abort();if(poll)clearInterval(poll);mapLifecycle?.dispose();mapLifecycle=undefined;if(map){map.remove();map=undefined;}swipe=undefined;timeline=undefined;projection=null;previous=null;
+ // MapLibre 6.15's RTL dispatcher retains a shared worker after map.remove().
+ // It belongs to this page session; final teardown must release it as well.
+ maplibregl.getGlobalDispatcher().remove(true);
+});
