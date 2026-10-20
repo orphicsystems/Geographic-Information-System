@@ -1,20 +1,20 @@
 {
   "schema": "wls.clean-checkout-check.v1",
-  "sourceRevision": "sha256:0a50ec670b7d3d296f4bcbdb1d32ad64691f32764114680687b709fe43dc29c0",
+  "sourceRevision": "sha256:b2c8ac1b589c3a103512c8a789fc0bee0ef37095b5dafa2efec1b58213a63b44",
   "checks": [
     {
       "command": [
         "/workspace/World-Logistics-System/.venv/bin/python",
         "-m",
         "venv",
-        "/workspace/World-Logistics-System/local-results/clean-checkout-1792461247445188621/.venv"
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792462680657015964/.venv"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 1.7189411730005304
+      "elapsedSeconds": 1.969610367000314
     },
     {
       "command": [
-        "/workspace/World-Logistics-System/local-results/clean-checkout-1792461247445188621/.venv/bin/python",
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792462680657015964/.venv/bin/python",
         "-m",
         "pip",
         "install",
@@ -26,7 +26,7 @@
         "requirements.hashed.lock"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 6.434248737999951
+      "elapsedSeconds": 6.837833221000437
     },
     {
       "command": [
@@ -36,23 +36,23 @@
         "--ignore-scripts"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 2.277827650999825
+      "elapsedSeconds": 2.5294065329999285
     },
     {
       "command": [
-        "/workspace/World-Logistics-System/local-results/clean-checkout-1792461247445188621/.venv/bin/python",
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792462680657015964/.venv/bin/python",
         "tools/check_runtime_pins.py"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 0.0323303749992192
+      "elapsedSeconds": 0.031983353000214265
     },
     {
       "command": [
-        "/workspace/World-Logistics-System/local-results/clean-checkout-1792461247445188621/.venv/bin/python",
+        "/workspace/World-Logistics-System/local-results/clean-checkout-1792462680657015964/.venv/bin/python",
         "tools/qualify.py"
       ],
       "exitCode": 0,
-      "elapsedSeconds": 135.3245981129994
+      "elapsedSeconds": 138.919270333
     }
   ],
   "passed": true,

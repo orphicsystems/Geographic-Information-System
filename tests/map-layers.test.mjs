@@ -42,7 +42,7 @@ test('saved layer presentation and exact comparison survive restart without subs
  assert.equal(loaded.value.comparisonProjection.id,earlier.id);
  const desired=defaultLayerPresentation();desired[0].visible=false;desired[0].opacity=.37;desired[0].order=1;desired[1].order=0;
  assert.equal((await first.send('/api/event',intent(loaded.value.state,desired))).status,200);
- const saved=await first.send('/api/saved-view',{projectionId:loaded.value.projection.id});assert.equal(saved.status,200);assert.equal(saved.value.schema,'wls.map-saved-view.v3');
+ const saved=await first.send('/api/saved-view',{projectionId:loaded.value.projection.id});assert.equal(saved.status,200);assert.equal(saved.value.schema,'wls.map-saved-view.v4');
  assert.equal(saved.value.comparison.projectionId,earlier.id);assert.deepEqual(saved.value.layerPresentation,desired);
  await new Promise(r=>first.app.server.close(r));
  const second=await server(t,reader,root);

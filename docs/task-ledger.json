@@ -1,5 +1,5 @@
 {
-  "scope": "T01–T48 unchanged",
+  "scope": "T01\u2013T48 unchanged",
   "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
   "releaseDecision": "no-go",
   "tasks": [
@@ -636,10 +636,10 @@
       "task": "T37",
       "title": "Complete evidence, comparisons and saved investigations",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:0a50ec670b7d3d296f4bcbdb1d32ad64691f32764114680687b709fe43dc29c0",
+      "revision": "sha256:b2c8ac1b589c3a103512c8a789fc0bee0ef37095b5dafa2efec1b58213a63b44",
       "status": "partial",
-      "workPerformed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step’s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass. Saved-view v3 also retains the exact comparison snapshot and host-owned point-layer presentation; comparison revocation clears both layer contexts. Current CPU browser checks include keyboard order/opacity and exact restore.",
-      "evidence": "docs/qualification/layer-continuation/report.md",
+      "workPerformed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step\u2019s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass. Saved-view v3 also retains the exact comparison snapshot and host-owned point-layer presentation; comparison revocation clears both layer contexts. Current CPU browser checks include keyboard order/opacity and exact restore. Exact availability navigation now preserves millisecond cutoffs in saved-view v4 and exact comparisons; bounded slider playback, cancellation and saved restoration pass CPU browser checks.",
+      "evidence": "docs/qualification/time-continuation/report.md",
       "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
       "nextAction": "Complete genuine product/native graph/chart/imagery/compare workflows, rights-aware media and all remaining linked interactions.",
       "supplementalEvidence": {

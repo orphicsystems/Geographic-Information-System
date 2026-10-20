@@ -1,0 +1,29 @@
+{
+  "schema": "wls.availability-navigation-browser-check.v1",
+  "status": "fail",
+  "scope": "Synthetic fixture clock variants, CPU Chromium and actual slider 1.8.7; no genuine source, physical GPU or named assistive-technology acceptance.",
+  "checks": [
+    {
+      "sameHourRecords": "pass",
+      "exactAvailabilitySelection": "pass",
+      "hourlyAnchor": "pass",
+      "rapidCoalescing": "pass",
+      "savedPrecisionAndRestore": "pass",
+      "playbackBound": "pass"
+    },
+    {
+      "previousCommittedLabel": "pass",
+      "supersededGetCancelled": "pass",
+      "lateReaderCannotCommit": "pass",
+      "explicitZeroPrecision": "pass"
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "sourceRevision": "sha256:42b1c1aa3cb58cd4d2c3abbd35628095e2c5c1ddbb0a8470cc554c27d5f96e36",
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "screenshot": "docs/qualification/time-continuation/history/access-race/availability-navigation.png",
+  "failure": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#status').filter({ hasText: /Restored the pinned investigation|Saved investigation unavailable/ }) to be visible\u001b[22m\n",
+  "visibleStatus": "Camera synchronization unavailable · Error: stale_generation"
+}

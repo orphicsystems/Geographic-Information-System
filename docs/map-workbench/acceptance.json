@@ -40,16 +40,16 @@
       "observed": "Rust/TS/Python map event and retrieval wire profiles exist.",
       "nextAction": "Complete all asset, session and geometry contract families and their migration vectors.",
       "evidence": "contracts/map-workbench/state.ts",
-      "dependencies": "M01; T04/T05; F03–F08. M02/M03 are required before any reference-code reuse, not before independent shared-contract design.",
+      "dependencies": "M01; T04/T05; F03\u2013F08. M02/M03 are required before any reference-code reuse, not before independent shared-contract design.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
       "task": "M05",
       "title": "Define temporal selection and atomic view state",
       "status": "partial",
-      "observed": "Atomic view generations, stale response refusal and camera transactions tested.",
-      "nextAction": "Effective interval, complete playback/cancellation and linked panels across all workflows.",
-      "evidence": "tests/map-contract.test.mjs",
+      "observed": "Shared exact availability profile and atomic generation/disconnection-fenced projection loads; displayed committed cutoff, retained comparison and saved precision verified on CPU.",
+      "nextAction": "Independent qualified effective interval/current-retained semantics, complete linked native panel and preview/committed state across all workflows.",
+      "evidence": "docs/qualification/time-continuation/report.md",
       "dependencies": "M04; T08/T13/T36; F09/F11/F21.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
@@ -70,7 +70,7 @@
       "observed": "Explicit frame refusals and bounded geometry/window profiles exist.",
       "nextAction": "Opaque rights-aware raster/point-cloud/splat asset contracts and all frame cases.",
       "evidence": "services/geospatial-worker/src/main.rs",
-      "dependencies": "M06; T25/T26/T28; F04/F17–F20 where applicable.",
+      "dependencies": "M06; T25/T26/T28; F04/F17\u2013F20 where applicable.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
@@ -100,7 +100,7 @@
       "observed": "Map/results/evidence, temporal selection and native bridge integrated.",
       "nextAction": "Complete three genuine linked product paths and all interaction variants.",
       "evidence": "apps/map-workbench/app.ts",
-      "dependencies": "M09; T06–T08; M04/M05.",
+      "dependencies": "M09; T06\u2013T08; M04/M05.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
@@ -137,9 +137,9 @@
       "task": "M14",
       "title": "Integrate availability-safe time controls",
       "status": "partial",
-      "observed": "Availability cutoff input and time-slider with revision reload implemented.",
-      "nextAction": "Separate effective interval, bounded playback and full cancellation/gap/precision behavior.",
-      "evidence": "apps/map-workbench/app.ts",
+      "observed": "Explicit whole-second/millisecond availability events, saved-view v4, exact same-hour record selector, anchored bounded hourly playback, coalesced/cancelled requests and committed-versus-requested labels pass CPU contract and actual Chromium checks. Rights revocation removes time metadata and the slider.",
+      "nextAction": "Role-qualified independent effective interval and current-retained UI; complete revision catalog/unknown-precision matrix, linked native panels and named accessibility/hardware acceptance.",
+      "evidence": "docs/qualification/time-continuation/report.md",
       "dependencies": "M13; MREF-16; M05.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
@@ -190,7 +190,7 @@
       "observed": "Issued read-artifact handles are session/view/current-access bound.",
       "nextAction": "General media/raster/point range delivery, quotas/eviction and decompression policy.",
       "evidence": "services/map-browser-bff/server.mjs",
-      "dependencies": "M18; T09–T12/T18; M07.",
+      "dependencies": "M18; T09\u2013T12/T18; M07.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
@@ -267,7 +267,7 @@
       "task": "M27",
       "title": "Build private narrative and saved investigations",
       "status": "partial",
-      "observed": "Optional private ordered investigation revisions pin exact saved projections/read attempts/notes/annotations; immutable parent/CAS history, access-fenced reopen and CPU browser keyboard/reorder/history checks pass. Exact pinned point drafts are visible; explicit step update, linked evidence selection and historical annotation restoration pass in the CPU browser. Saved-view v3 narrative steps pin presentation and exact comparison snapshots; old v1/v2 and original annotation/read history remain readable.",
+      "observed": "Optional private ordered investigation revisions pin exact saved projections/read attempts/notes/annotations; immutable parent/CAS history, access-fenced reopen and CPU browser keyboard/reorder/history checks pass. Exact pinned point drafts are visible; explicit step update, linked evidence selection and historical annotation restoration pass in the CPU browser. Saved-view v3 narrative steps pin presentation and exact comparison snapshots; old v1/v2 and original annotation/read history remain readable. Saved-view v4 retains exact millisecond current/comparison cutoffs with legacy profiles unchanged.",
       "nextAction": "Complete rights-aware media, native interactions and all optional narrative/reference qualification. Storymaps and external publication remain disabled.",
       "evidence": "docs/qualification/layer-continuation/report.md",
       "dependencies": "M16/M19; MREF-13 for the optional Storymaps adapter; T18/T37; M05/M06. Splat/street-view activation is not a prerequisite for saved investigations.",
@@ -280,7 +280,7 @@
       "observed": "CPU browser walkthroughs cover three synthetic products, reads/packets and private save/restore.",
       "nextAction": "Three genuine source-to-product acceptance walkthroughs plus all selected discovery/job flows.",
       "evidence": "docs/qualification/continuation/browser-retrieval.json",
-      "dependencies": "M27; T22–T24/T31/T35–T37; F21/F22; enabled-feature gates. M22–M26 may remain explicitly blocked/not-enabled when a core product does not depend on them; this cannot close their outstanding enablement tasks.",
+      "dependencies": "M27; T22\u2013T24/T31/T35\u2013T37; F21/F22; enabled-feature gates. M22\u2013M26 may remain explicitly blocked/not-enabled when a core product does not depend on them; this cannot close their outstanding enablement tasks.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
@@ -300,7 +300,7 @@
       "observed": "Local contract/security/native/read integration checks exist; source-bound reports retained.",
       "nextAction": "Complete underlying full matrix including genuine inputs, lifecycle and supported hosts.",
       "evidence": "docs/qualification/current/checks.json",
-      "dependencies": "M29; T42–T44; F23; enabled feature/reference gates.",
+      "dependencies": "M29; T42\u2013T44; F23; enabled feature/reference gates.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
@@ -320,7 +320,7 @@
       "observed": "Private checkpoints, source package and rollback/NO-GO handovers retained.",
       "nextAction": "Close prerequisite acceptance and approved portable/private release matrix.",
       "evidence": "docs/qualification/continuation/report.md",
-      "dependencies": "M31; T43/T45–T48; F24; unresolved-gate register.",
+      "dependencies": "M31; T43/T45\u2013T48; F24; unresolved-gate register.",
       "governingOrder": "docs/map-workbench/work-order.md"
     }
   ]

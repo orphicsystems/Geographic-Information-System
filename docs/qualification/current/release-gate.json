@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:0a50ec670b7d3d296f4bcbdb1d32ad64691f32764114680687b709fe43dc29c0",
+  "sourceRevision": "sha256:b2c8ac1b589c3a103512c8a789fc0bee0ef37095b5dafa2efec1b58213a63b44",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -401,7 +401,7 @@
     {
       "requirement": "M05",
       "status": "open",
-      "reason": "Effective interval, complete playback/cancellation and linked panels across all workflows."
+      "reason": "Independent qualified effective interval/current-retained semantics, complete linked native panel and preview/committed state across all workflows."
     },
     {
       "requirement": "M06",
@@ -446,7 +446,7 @@
     {
       "requirement": "M14",
       "status": "open",
-      "reason": "Separate effective interval, bounded playback and full cancellation/gap/precision behavior."
+      "reason": "Role-qualified independent effective interval and current-retained UI; complete revision catalog/unknown-precision matrix, linked native panels and named accessibility/hardware acceptance."
     },
     {
       "requirement": "M15",

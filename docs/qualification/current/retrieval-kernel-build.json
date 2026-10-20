@@ -28,7 +28,7 @@
     },
     {
       "path": "apps/bevy-dashboard/src/map_contract.rs",
-      "sha256": "fdc6035e2183fa6818f74e8311fb8b1a4d3e0bc4a4325e54708375f24fa32aba"
+      "sha256": "d37053a059974fda3fb0df56a871f3bba52dd77719919e933137f79095d5a173"
     },
     {
       "path": "Cargo.lock",

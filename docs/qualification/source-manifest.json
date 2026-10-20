@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:0a50ec670b7d3d296f4bcbdb1d32ad64691f32764114680687b709fe43dc29c0",
+  "revision": "sha256:b2c8ac1b589c3a103512c8a789fc0bee0ef37095b5dafa2efec1b58213a63b44",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -765,7 +765,7 @@
     },
     {
       "path": "apps/bevy-dashboard/src/map_contract.rs",
-      "sha256": "fdc6035e2183fa6818f74e8311fb8b1a4d3e0bc4a4325e54708375f24fa32aba"
+      "sha256": "d37053a059974fda3fb0df56a871f3bba52dd77719919e933137f79095d5a173"
     },
     {
       "path": "apps/bevy-dashboard/src/numeric.rs",
@@ -805,7 +805,7 @@
     },
     {
       "path": "apps/map-workbench/app.ts",
-      "sha256": "e11f65b0d11b65a1427d2c8ccc64c2aee3dc8bc150f2331e2a9d0cb19f7ce770"
+      "sha256": "78b7886cc4a274a58cd073d02717e49d2d0ec5e8bc9a4d9fbe9caf7d8835f604"
     },
     {
       "path": "apps/map-workbench/findings.ts",
@@ -813,7 +813,7 @@
     },
     {
       "path": "apps/map-workbench/index.html",
-      "sha256": "a9049fe10eddad2312224524508d8d46546cb2c8c67ee1b42eea94b32b25f1e6"
+      "sha256": "26d15599c28c5ee5e0e20f69a0f428ce112ae83038820c2400d68e66a377f4e0"
     },
     {
       "path": "apps/map-workbench/investigation.ts",
@@ -837,7 +837,11 @@
     },
     {
       "path": "apps/map-workbench/style.css",
-      "sha256": "7d49523861644f2d12a2050429af6f87ce799e1466dcc033a6304a607c86cc44"
+      "sha256": "57f8be7cb768f1d81b2db9ef844f3f59bf7e92a7a5d80c414b683f37c0582b69"
+    },
+    {
+      "path": "apps/map-workbench/time-navigation.ts",
+      "sha256": "44493643348b41e4292f25e3d7b6003b72343f663f396b8f4af9671bf3cc56d4"
     },
     {
       "path": "contracts/codec.ts",
@@ -985,7 +989,11 @@
     },
     {
       "path": "contracts/map-workbench/state.ts",
-      "sha256": "79be2005f47ef96d180b2b966e65ec0d076294d13a45431de37993e9b59b5b01"
+      "sha256": "ed4379343ad9bdbac67730091833dc8e5ca1e209dfabd0adcea42b7d43dfd803"
+    },
+    {
+      "path": "contracts/map-workbench/time.ts",
+      "sha256": "f967545fdd34bd9eeba9f86bc7db510f63c518206a35d831264dafff02026644"
     },
     {
       "path": "contracts/measurement.ts",
@@ -1081,7 +1089,7 @@
     },
     {
       "path": "fixtures/map-workbench/events.json",
-      "sha256": "0b599c26ac0c26e56eb5c5bed12670004599e7e23d8eead9c6ff9f155683639e"
+      "sha256": "cfddc85342f2c8d4586a219960e449ac680ad53f20d2fb36a54a3f44007857fe"
     },
     {
       "path": "fixtures/offline-dossiers/corridor.json",
@@ -1321,7 +1329,7 @@
     },
     {
       "path": "python/wls/map_contract.py",
-      "sha256": "50aa0fcd58ca0b90796962f66a0537fdfbd2a6b6b541c3882919455fc5034ab7"
+      "sha256": "4b61761ae871f203e9e3194892388728e4b1df386e912645e807092d4b812798"
     },
     {
       "path": "python/wls/measurement.py",
@@ -1469,11 +1477,11 @@
     },
     {
       "path": "services/map-browser-bff/saved-investigation.mjs",
-      "sha256": "29d8df873e26ed263d9b374d0493dda1045d272b7e03d5b2ae8afed5f49cc5bc"
+      "sha256": "736d43f6a960398458dee1933c288a24418fbca6fa34af5e92c64e128c05792a"
     },
     {
       "path": "services/map-browser-bff/server.mjs",
-      "sha256": "d4086d466983198ce524bfe955f9e28474b3637f408b3415f08b2e90e315448f"
+      "sha256": "707056ce544dd2b13c6c4199a6746a334175150ac441c8b5d1d0d6a9c04909e9"
     },
     {
       "path": "services/pipeline/access.mjs",
@@ -1721,7 +1729,7 @@
     },
     {
       "path": "tests/map-layers.test.mjs",
-      "sha256": "2b42af856dbd5b60553f75820baadfe44ed7ddceabe3a189deeccea1616604f2"
+      "sha256": "a4a48c0d6edb86d6c05d16b9fb22ccfdc3e797a006aee34b4d0d47ac4763a831"
     },
     {
       "path": "tests/map-lifecycle.test.mjs",
@@ -1730,6 +1738,10 @@
     {
       "path": "tests/map-retrieval.test.mjs",
       "sha256": "9b53d765cec2c17e46df1ef9d9fee6adae023d3fa09bfc65b133f5c6d06e6eb4"
+    },
+    {
+      "path": "tests/map-time.test.mjs",
+      "sha256": "403c9d7a016e3a826c3f0e3c83a74135dd3fa4ec93b50d8512cb28f8b691fbe7"
     },
     {
       "path": "tests/mcp-retrieval.test.mjs",
@@ -2030,6 +2042,10 @@
     {
       "path": "tools/browser_retrieval_walkthrough.mjs",
       "sha256": "19569388943642f4a38905d789fd31a6ccb4d516c705f0619521819ca17d2f0a"
+    },
+    {
+      "path": "tools/browser_time_walkthrough.mjs",
+      "sha256": "5c628fd2b7a2d3b2974df0cb1e14bb383143db3325cc3be34c4459007f82ac4b"
     },
     {
       "path": "tools/browser_walkthrough.mjs",

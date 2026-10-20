@@ -134,3 +134,12 @@ The source package includes the separate PDF dependency notice. See
 `../qualification/full-continuation/report.md` for exact source identities and
 retained failures/fixes. The M ledger remains partial where whole-task evidence is
 absent, including full layer registry, native linked flows, media and named AT.
+
+## Exact availability navigation continuation
+
+M05/M14 now have shared explicit millisecond events, saved-view v4, exact same-hour
+record selection, anchored bounded playback and coalesced/cancelled projection
+loads. The actual CPU slider, layer and narrative walkthroughs pass. Committed
+versus requested time and revocation clearing are explicit. Effective interval,
+current-retained UI, full native linkage and hardware/AT acceptance remain open.
+See `time-navigation.md` and `../qualification/time-continuation/report.md`.

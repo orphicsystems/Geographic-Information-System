@@ -13,3 +13,6 @@
 #retrieval-panel{padding:20px;border-top:1px solid #b8c6ca}#retrieval-panel button{margin-top:8px}
 
 .maplibregl-ctrl-layer-control>button{color:#173e4c}.layer-control-item details{padding:6px 0}.layer-control-item details summary{font-size:12px}.layer-control-item details pre{max-height:130px;overflow:auto}.layer-control-item button[data-wls-layer-direction]{font-size:12px;margin-right:4px;padding:4px 8px}
+
+.wls-availability-timeline .ts-loop{display:none!important}
+[aria-label="Availability navigation"]{padding:.5rem 1.5rem;background:#eef4f4}[aria-label="Availability navigation"] p{margin:.4rem 0}#committed-cutoff{font-weight:600}

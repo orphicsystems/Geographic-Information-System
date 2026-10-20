@@ -1,4 +1,5 @@
 """Map protocol preparation; no browser, credential, IPC listener or renderer is activated."""
+import re
 from .measurement import keys,text as _text,finite,instant
 def text(value):
  _text(value)
@@ -6,8 +7,9 @@ def text(value):
 
 def event(e):
  keys(e,('schema','requestId','session','generation','capability','origin','action','payload'))
- if e['schema'] not in ('wls.map-event.v1','wls.map-layer-event.v1') or e['capability']!='view' or e['origin'] not in ('native','web','restore'):raise ValueError('map-version-or-capability')
+ if e['schema'] not in ('wls.map-event.v1','wls.map-layer-event.v1','wls.map-time-event.v1') or e['capability']!='view' or e['origin'] not in ('native','web','restore'):raise ValueError('map-version-or-capability')
  if (e['schema']=='wls.map-layer-event.v1')!=(e['action']=='layer-presentation'):raise ValueError('map-profile-action')
+ if e['schema']=='wls.map-time-event.v1' and e['action']!='set-cutoff':raise ValueError('map-profile-action')
  text(e['requestId']);text(e['session'])
  g=e['generation']
  if type(g) not in (int,float) or not 0<=g<=9007199254740991 or int(g)!=g:raise ValueError('map-generation')
@@ -18,7 +20,8 @@ def event(e):
  elif e['action']=='set-cutoff':
   keys(p,('cutoff','mode'));instant(p['cutoff'])
   t=p['cutoff']
-  if len(t)!=20 or not t.endswith('Z') or p['mode']!='system-available-as-of':raise ValueError('unsupported-time-mode')
+  pattern=r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}'+(r'(?:\.[0-9]{3})?' if e['schema']=='wls.map-time-event.v1' else '')+'Z'
+  if not re.fullmatch(pattern,t) or p['mode']!='system-available-as-of':raise ValueError('unsupported-time-mode')
  elif e['action']=='camera':
   keys(p,('longitude','latitude','zoom'))
   for value in p.values():finite(value)

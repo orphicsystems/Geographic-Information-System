@@ -125,7 +125,7 @@
       "id": "MREF-06",
       "name": "maplibre-gl-layer-control",
       "enabled": true,
-      "reason": "Exact npm artifact installed, API declarations reviewed, fixed wrapper bundled; browser rendering qualification remains open"
+      "reason": "Exact npm artifact and fixed wrapper bundled; scoped actual local CPU Chromium checks pass. Full genuine-source, host and accessibility acceptance remains open."
     },
     {
       "id": "MREF-07",
@@ -179,13 +179,13 @@
       "id": "MREF-15",
       "name": "maplibre-gl-swipe",
       "enabled": true,
-      "reason": "Exact npm artifact installed, API declarations reviewed, fixed wrapper bundled; browser rendering qualification remains open"
+      "reason": "Exact npm artifact and fixed wrapper bundled; scoped actual local CPU Chromium checks pass. Full genuine-source, host and accessibility acceptance remains open."
     },
     {
       "id": "MREF-16",
       "name": "maplibre-gl-time-slider",
       "enabled": true,
-      "reason": "Exact npm artifact installed, API declarations reviewed, fixed wrapper bundled; browser rendering qualification remains open"
+      "reason": "Exact npm artifact and fixed wrapper bundled; scoped actual local CPU Chromium checks pass. Full genuine-source, host and accessibility acceptance remains open."
     },
     {
       "id": "MREF-17",
@@ -202,7 +202,18 @@
   ],
   "scope": "Historical GitHub metadata receipts remain unchanged. npm registry artifacts are separately pinned; no claim that npm tarballs equal an attached archive or the GitHub review tree.",
   "browserQualification": {
-    "status": "blocked",
-    "reason": "Connected browser navigation timed out; cloud browser cannot reach workspace loopback. Build/security checks are separate."
-  }
+    "status": "partial",
+    "scope": "Actual local Chromium154 using CPU SwiftShader, synthetic authored scenarios only. Connected/cloud browser reachability failures above remain historical.",
+    "evidence": [
+      "docs/qualification/layer-continuation/verification.json",
+      "docs/qualification/time-continuation/report.md"
+    ],
+    "remaining": "Complete genuine products, all selected-control and linked-native variants, named assistive technologies and supported physical hardware."
+  },
+  "browserQualificationHistory": [
+    {
+      "status": "blocked",
+      "reason": "Connected browser navigation timed out; cloud browser cannot reach workspace loopback. Build/security checks are separate."
+    }
+  ]
 }

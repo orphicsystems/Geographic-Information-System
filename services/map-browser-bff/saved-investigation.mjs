@@ -19,18 +19,19 @@ export function savedInvestigation(value){
   const s=value.state;
   value={schema:'wls.map-saved-view.v2',state:{product:s.product,cutoff:s.cutoff,projectionId:s.projectionId,selectedId:s.selectedId,camera:s.camera},projectionRef:value.projectionRef,dataMode:value.dataMode,readOnly:value.readOnly,narrative:{title:'Saved investigation',note:''},read:null};
  }
- const hasLayers=value?.schema==='wls.map-saved-view.v3';
- if(!fields(value,['schema','state','projectionRef','dataMode','readOnly','narrative','read',...(hasLayers?['layerPresentation','comparison']:[])])||!['wls.map-saved-view.v2','wls.map-saved-view.v3'].includes(value.schema)||value.readOnly!==true)throw Error('saved-view-fields');
+ const precise=value?.schema==='wls.map-saved-view.v4';
+ const hasLayers=precise||value?.schema==='wls.map-saved-view.v3';
+ if(!fields(value,['schema','state','projectionRef','dataMode','readOnly','narrative','read',...(hasLayers?['layerPresentation','comparison']:[])])||!['wls.map-saved-view.v2','wls.map-saved-view.v3','wls.map-saved-view.v4'].includes(value.schema)||value.readOnly!==true)throw Error('saved-view-fields');
  const s=value.state;
  if(!fields(s,['product','cutoff','projectionId','selectedId','camera'])||!['materials','corridor','procurement'].includes(s.product)||!text(s.projectionId)||s.selectedId!==null&&!text(s.selectedId)||!['recorded','synthetic-main'].includes(value.dataMode)||(value.dataMode==='recorded'?!text(value.projectionRef):value.projectionRef!==null))throw Error('saved-view-scope');
  const event={schema:'wls.map-event.v1',requestId:'saved:validate',session:'saved:inert',generation:0,capability:'view',origin:'restore'};
- validateEvent({...event,action:'set-cutoff',payload:{cutoff:s.cutoff,mode:'system-available-as-of'}});validateEvent({...event,action:'camera',payload:s.camera});
+ validateEvent({...event,schema:precise?'wls.map-time-event.v1':event.schema,action:'set-cutoff',payload:{cutoff:s.cutoff,mode:'system-available-as-of'}});validateEvent({...event,action:'camera',payload:s.camera});
  if(hasLayers){
   layerPresentation(value.layerPresentation);
   const c=value.comparison;
   if(c!==null){
    if(!fields(c,['product','cutoff','projectionId','projectionRef','dataMode'])||c.product!==s.product||c.dataMode!==value.dataMode||!text(c.projectionId)||c.projectionId===s.projectionId||!['recorded','synthetic-main'].includes(c.dataMode)||(c.dataMode==='recorded'?!text(c.projectionRef):c.projectionRef!==null))throw Error('saved-comparison-scope');
-   validateEvent({...event,action:'set-cutoff',payload:{cutoff:c.cutoff,mode:'system-available-as-of'}});
+   validateEvent({...event,schema:precise?'wls.map-time-event.v1':event.schema,action:'set-cutoff',payload:{cutoff:c.cutoff,mode:'system-available-as-of'}});
   }
  }
  narrative(value.narrative);

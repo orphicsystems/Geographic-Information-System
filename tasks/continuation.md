@@ -339,3 +339,22 @@ scope. Time-slider 1.8.7 groups ordinal dates by hour/day granularity; do not si
 lose exact availability instants or present a snapped marker as the canonical cutoff.
 Broader source/dossier/asset/graph/chart/imagery/model/index and production/recovery/
 release engineering remain active, alongside the specific missing inputs.
+
+## Exact availability navigation continuation
+
+Read docs/qualification/time-continuation/report.md and verification.json. The
+additive time-event and saved-view v4 profiles preserve exact whole-second or
+millisecond literals; earlier profiles remain strict and readable. Bounded
+slider playback, exact record-time selection, synchronous intent invalidation,
+queued cancellation, committed-read recovery and a shared access-response epoch
+are implemented. Actual stale-restore revocation failure and its passing
+regression are retained. All nine stages, 473 Python / 342 Node / 70 Rust tests,
+154 pins, offline reconstruction, 17 postchecks and three CPU browsers pass for
+the 561-file snapshot; the source package contains 565 members.
+
+Continue all 104 tasks/32 D1 sections. Next implement M16 bounded geometry draft/
+save/cancel/revert/history and qualify the pinned GeoEditor/Geoman integration
+without a second layer registry or canonical authority. Effective/current-
+retained UI, source packs/genuine dossiers, broader assets/graphs/charts/models/
+indexes and production/recovery/release remain active. All 83 release gates stay
+open; missing external inputs gate only their own acceptance.

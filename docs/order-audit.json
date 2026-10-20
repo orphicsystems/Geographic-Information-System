@@ -426,8 +426,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/layer-continuation/report.md",
-      "observed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step’s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass. Saved-view v3 also retains the exact comparison snapshot and host-owned point-layer presentation; comparison revocation clears both layer contexts. Current CPU browser checks include keyboard order/opacity and exact restore.",
+      "evidence": "docs/qualification/time-continuation/report.md",
+      "observed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step’s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass. Saved-view v3 also retains the exact comparison snapshot and host-owned point-layer presentation; comparison revocation clears both layer contexts. Current CPU browser checks include keyboard order/opacity and exact restore. Exact availability navigation now preserves millisecond cutoffs in saved-view v4 and exact comparisons; bounded slider playback, cancellation and saved restoration pass CPU browser checks.",
       "nextAction": "Complete genuine product/native graph/chart/imagery/compare workflows, rights-aware media and all remaining linked interactions."
     },
     {
@@ -866,9 +866,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "tests/map-contract.test.mjs",
-      "observed": "Atomic view generations, stale response refusal and camera transactions tested.",
-      "nextAction": "Effective interval, complete playback/cancellation and linked panels across all workflows."
+      "evidence": "docs/qualification/time-continuation/report.md",
+      "observed": "Shared exact availability profile and atomic generation/disconnection-fenced projection loads; displayed committed cutoff, retained comparison and saved precision verified on CPU.",
+      "nextAction": "Independent qualified effective interval/current-retained semantics, complete linked native panel and preview/committed state across all workflows."
     },
     {
       "task": "M06",
@@ -965,9 +965,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "apps/map-workbench/app.ts",
-      "observed": "Availability cutoff input and time-slider with revision reload implemented.",
-      "nextAction": "Separate effective interval, bounded playback and full cancellation/gap/precision behavior."
+      "evidence": "docs/qualification/time-continuation/report.md",
+      "observed": "Explicit whole-second/millisecond availability events, saved-view v4, exact same-hour record selector, anchored bounded hourly playback, coalesced/cancelled requests and committed-versus-requested labels pass CPU contract and actual Chromium checks. Rights revocation removes time metadata and the slider.",
+      "nextAction": "Role-qualified independent effective interval and current-retained UI; complete revision catalog/unknown-precision matrix, linked native panels and named accessibility/hardware acceptance."
     },
     {
       "task": "M15",
@@ -1109,7 +1109,7 @@
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
       "evidence": "docs/qualification/layer-continuation/report.md",
-      "observed": "Optional private ordered investigation revisions pin exact saved projections/read attempts/notes/annotations; immutable parent/CAS history, access-fenced reopen and CPU browser keyboard/reorder/history checks pass. Exact pinned point drafts are visible; explicit step update, linked evidence selection and historical annotation restoration pass in the CPU browser. Saved-view v3 narrative steps pin presentation and exact comparison snapshots; old v1/v2 and original annotation/read history remain readable.",
+      "observed": "Optional private ordered investigation revisions pin exact saved projections/read attempts/notes/annotations; immutable parent/CAS history, access-fenced reopen and CPU browser keyboard/reorder/history checks pass. Exact pinned point drafts are visible; explicit step update, linked evidence selection and historical annotation restoration pass in the CPU browser. Saved-view v3 narrative steps pin presentation and exact comparison snapshots; old v1/v2 and original annotation/read history remain readable. Saved-view v4 retains exact millisecond current/comparison cutoffs with legacy profiles unchanged.",
       "nextAction": "Complete rights-aware media, native interactions and all optional narrative/reference qualification. Storymaps and external publication remain disabled."
     },
     {

@@ -16,6 +16,7 @@ import {fixtureReader,QueryError} from '../query-api/query.mjs';
 import {savedInvestigation,publicSaved,narrative,writeSaved} from './saved-investigation.mjs';
 import {readNarrative,reviseNarrative} from './narratives.mjs';
 import {layerRegistry,projectionBinding,currentPresentation,authorizePair} from './layers.mjs';
+import {mapTime} from '../../contracts/map-workbench/time.ts';
 const assets=resolve(import.meta.dirname,'../../local-results/map-workbench');
 const token=()=>randomBytes(32).toString('base64url');
 const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length===b.length&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
@@ -112,7 +113,10 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
  const server=http.createServer({maxHeaderSize:8192,requestTimeout:3000,headersTimeout:3000},async(req,res)=>{
   const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cross-Origin-Opener-Policy':'same-origin',
    'Content-Security-Policy':"default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"};
-  const send=(status,value,type='application/json')=>{res.writeHead(status,{...headers,'Content-Type':type});res.end(type==='application/json'?jsonWire(value):value);};
+  const requestAbort=new AbortController();
+  req.once('aborted',()=>requestAbort.abort());
+  res.once('close',()=>{if(!res.writableEnded)requestAbort.abort();});
+  const send=(status,value,type='application/json')=>{if(res.destroyed)return;res.writeHead(status,{...headers,'Content-Type':type});res.end(type==='application/json'?jsonWire(value):value);};
   try{
    const port=req.socket.localPort,origin=`http://127.0.0.1:${port}`;
    if(req.headers.host!==`127.0.0.1:${port}`)throw Error('host-refused');
@@ -140,14 +144,17 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    if(req.method==='GET'&&url.pathname==='/api/state'&&!url.search){await restoreAnnotations();const session=sessions.get(req.headers['x-wls-session']);if(session.readGuard)await reader.authorizeDelivery?.(session.readGuard);for(const g of session.narrativeGuards??[]){await authorizePair(reader,g.projection,g.comparisonProjection);if(g.result)await reader.authorizeDelivery?.(g.result);}await authorizePair(reader,projection,comparisonProjection);return send(200,{state,annotations:[...annotations.values()].filter(a=>a.evidenceRefs.every(ref=>projection&&domainIds.includes(ref)))});}
    if(req.method==='GET'&&url.pathname==='/native/state'&&!url.search)return send(200,{state});
    if(req.method==='GET'&&url.pathname==='/api/projection'){
+    if(url.searchParams.has('effectiveAt')||(url.searchParams.has('mode')&&url.searchParams.get('mode')!=='system-available-as-of'))throw Error('unsupported-time-mode');
+    if(url.searchParams.has('cutoff'))mapTime(url.searchParams.get('cutoff'),true);
     // Query and apply one revision atomically so a late request cannot overwrite
     // a more recent cutoff or native semantic event.
     const requestedGeneration=state.generation;
-    const data=await reader.query(url.searchParams);await reader.authorizeDelivery?.(data);
+    const data=await reader.query(url.searchParams,requestAbort.signal);await reader.authorizeDelivery?.(data);
     const product=url.searchParams.get('product')??'corridor';
     const comparison=state.product===product&&projection?.dataMode===data.dataMode?(projection.id===data.id?comparisonProjection:projection):null;
     await authorizePair(reader,data,comparison);
     const layers=layerRegistry(data,comparison,currentPresentation(state.layers));
+    if(requestAbort.signal.aborted||res.destroyed)throw Error('cancelled');
     if(requestedGeneration!==state.generation)throw Error('stale-query-generation');
     projection=data;comparisonProjection=comparison;domainIds=data.rows.map(r=>r.id);
     for(const session of sessions.values()){session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=null;session.readGuard=null;}
@@ -271,7 +278,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
       if(!checked.outputs?.length||checked.attempt_id!==retainedRead.attemptId||checked.semantic_snapshot_ref!==retainedRead.semanticSnapshot)throw Error('saved-read-unavailable');await reader.authorizeDelivery?.(checked);
      }
      const comparison=comparisonProjection;
-     const saved=savedInvestigation({schema:'wls.map-saved-view.v3',state:{product:state.product,cutoff:binding.cutoff,projectionId:binding.id,selectedId:state.selectedId,camera:state.camera},projectionRef:binding.admissionRef??null,dataMode:binding.dataMode,readOnly:true,narrative:input.narrative===undefined?{title:'Saved investigation',note:''}:narrative(input.narrative),read:retainedRead,layerPresentation:currentPresentation(state.layers),comparison:projectionBinding(comparison,state.product)});
+     const saved=savedInvestigation({schema:'wls.map-saved-view.v4',state:{product:state.product,cutoff:binding.cutoff,projectionId:binding.id,selectedId:state.selectedId,camera:state.camera},projectionRef:binding.admissionRef??null,dataMode:binding.dataMode,readOnly:true,narrative:input.narrative===undefined?{title:'Saved investigation',note:''}:narrative(input.narrative),read:retainedRead,layerPresentation:currentPresentation(state.layers),comparison:projectionBinding(comparison,state.product)});
      await serial(async()=>{await authorizePair(reader,binding,comparison);if(generation!==state.generation||projection!==binding||session.expiresAt<=clock())throw Error('stale-saved-generation');await writeSaved(storageRoot,saved);});
      await authorizePair(reader,binding,comparison);if(retainedGuard)await reader.authorizeDelivery?.(retainedGuard);if(generation!==state.generation||projection!==binding||session.expiresAt<=clock())throw Error('stale-saved-generation');return send(200,publicSaved(saved));
     }
