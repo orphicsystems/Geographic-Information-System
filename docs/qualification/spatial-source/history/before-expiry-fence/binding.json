@@ -1,0 +1,6 @@
+{
+  "sourceRevision": "sha256:6dbe4c4648d5696497cd700dbb075a04b2240ea75a6b7cbed7a10aeb61b40309",
+  "proposalSha256": "eb90e625f3643ca2f04af8900e510025ef2e397bf9849d5d06a9e43019196679",
+  "observed": "Four clock-crossing refusals fail while immutable epoch remains unchanged; two existing refusal controls pass. Four new horizon-return expectations also fail before implementation.",
+  "scope": "Deterministic read-only immutable policy fixture; no native execution or canonical writes."
+}

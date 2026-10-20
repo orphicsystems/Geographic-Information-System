@@ -46,10 +46,10 @@ pub fn read_window(p:&Value)->std::result::Result<Value,String>{
  let bytes=(0..hex.len()).step_by(2).map(|i|u8::from_str_radix(&hex[i..i+2],16).map_err(|_|"tiff-hex".to_owned())).collect::<std::result::Result<Vec<_>,_>>()?;
  let sparse=cog::Sparse::default().with_len(bytes.len() as u64).with(0,bytes.clone());
  let layout=match cog::layout(&sparse).map_err(|e|e.to_string())?{cog::Parse::Done(l)=>l,cog::Parse::Need(_,_)=>return Err("missing-retained-tiff-ranges".into()),cog::Parse::NotTiled(_)=>return Err("no-whole-raster-fallback".into())};
- let level=p["level"].as_u64().ok_or("explicit-overview-level-required")? as usize;
+ let level=crate::codec::safe_u64(&p["level"]).ok_or("explicit-overview-level-required")? as usize;
  let l=layout.levels.get(level).ok_or("overview-not-present")?;
  let window=p["window"].as_array().ok_or("pixel-window-required")?;if window.len()!=4{return Err("window-shape".into());}
- let values=window.iter().map(|v|v.as_u64().filter(|n|*n<=u32::MAX as u64).ok_or("integer-window".to_owned())).collect::<std::result::Result<Vec<_>,_>>()?;
+ let values=window.iter().map(|v|crate::codec::safe_u64(v).filter(|n|*n<=u32::MAX as u64).ok_or("integer-window".to_owned())).collect::<std::result::Result<Vec<_>,_>>()?;
  let(x,y,w,h)=(values[0] as u32,values[1] as u32,values[2] as u32,values[3] as u32);
  if w==0||h==0||w>256||h>256||u64::from(w)*u64::from(h)*layout.bands as u64>16384||layout.bands>4||x.checked_add(w).is_none_or(|v|v>l.width)||y.checked_add(h).is_none_or(|v|v>l.height){return Err("raster-window-budget-or-bounds".into());}
  if l.tile_width==0||l.tile_height==0||u64::from(l.tile_width)*u64::from(l.tile_height)*layout.bands as u64>262144{return Err("decoded-tile-budget".into());}

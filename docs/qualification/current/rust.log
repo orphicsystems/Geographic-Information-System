@@ -1,44 +1,44 @@
-    Finished `test` profile [unoptimized] target(s) in 0.19s
+    Finished `test` profile [unoptimized] target(s) in 0.23s
      Running unittests src/lib.rs (target/debug/deps/rustgis_geom-b4ae215b2bb99fc2)
 
 running 10 tests
 test body::tests::bodies_scale_measurements_by_their_radius ... ok
-test tests::destination_lies_at_its_distance_and_bearing ... ok
-test tests::azimuthal_equidistant_keeps_distances_from_its_centre ... ok
 test tests::extent_ops ... ok
-test tests::haversine_paris_london ... ok
-test tests::nice_distances ... ok
+test tests::azimuthal_equidistant_keeps_distances_from_its_centre ... ok
+test tests::destination_lies_at_its_distance_and_bearing ... ok
 test tests::geodesic_destination_and_interpolation ... ok
-test tests::mercator_roundtrip ... ok
+test tests::haversine_paris_london ... ok
 test tests::ring_area_one_degree_square_at_equator ... ok
+test tests::nice_distances ... ok
+test tests::mercator_roundtrip ... ok
 test triangulate::tests::concave_and_holed_polygons_cover_their_area ... ok
 
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.06s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.11s
 
      Running unittests src/lib.rs (target/debug/deps/wls_dashboard-19a88cdfc26cd739)
 
 running 35 tests
 test codec::tests::unsigned_fields_use_numeric_policy_not_json_storage_variants ... ok
-test findings::tests::late_response_and_rights_failure_cannot_keep_wrong_context ... ok
 test geography::tests::dateline_rebase_and_hidden_hemisphere ... ok
+test findings::tests::late_response_and_rights_failure_cannot_keep_wrong_context ... ok
 test codec::tests::shared_golden_vectors ... ok
-test product_details::tests::names_do_not_create_revision_identity ... ok
-test findings::tests::dimensions_scope_and_unknown_remain_distinct ... ok
-test product_details::tests::preserves_exact_strings_and_missing_fields ... ok
 test numeric::tests::shared_exact_number_vectors ... ok
+test product_details::tests::names_do_not_create_revision_identity ... ok
+test product_details::tests::preserves_exact_strings_and_missing_fields ... ok
 test product_details::tests::ted_source_names_preserve_version_and_original_language ... ok
+test findings::tests::dimensions_scope_and_unknown_remain_distinct ... ok
 test results::tests::receipt_age_uses_received_clock_and_real_calendar_without_fill ... ok
-test results::tests::sorting_is_stable_by_domain_id_and_unknown_age_never_becomes_fresh ... ok
 test retrieval_view::tests::changed_read_discards_delayed_response_and_revocation_clears_capabilities ... ok
+test results::tests::sorting_is_stable_by_domain_id_and_unknown_age_never_becomes_fresh ... ok
 test retrieval_view::tests::native_search_is_document_read_only_and_purpose_explicit ... ok
 test map_contract::tests::map_vectors_share_existing_canonical_policy ... ok
 test retrieval_view::tests::native_page_preserves_request_identity_and_explicit_scope ... ok
-test read_recipes::tests::shared_fixture_binds_host_scope_and_packet_budget ... ok
 test saved_read::tests::bookmark_is_pinned_to_scope_and_current_host_purpose ... ok
+test retrieval_view::tests::retained_result_inspector_has_a_cpu_only_semantic_render_path ... ok
+test read_recipes::tests::shared_fixture_binds_host_scope_and_packet_budget ... ok
 test saved_read::tests::bookmark_rejects_old_capabilities_and_mixed_selection ... ok
 test saved_read::tests::reopen_response_must_keep_original_attempt_and_snapshot ... ok
 test saved_views::tests::persistent_references_reopen_and_corrupt_view_refuses ... ok
-test retrieval_view::tests::retained_result_inspector_has_a_cpu_only_semantic_render_path ... ok
 test scientific::tests::preview_rejects_schema_coercion_duplicates_and_wgs84 ... ok
 test saved_views::tests::native_v2_keeps_exact_typed_request_without_saved_delivery_capabilities ... ok
 test retrieval_wire::tests::shared_wire_vectors ... ok
@@ -60,21 +60,21 @@ test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 
 running 3 tests
 test tests::empty_loading_and_failed_views_render_without_inventing_data ... ok
-test tests::inspector_click_does_not_select_map ... ok
 test tests::keyboard_selection_changes_all_panel_identity ... ok
+test tests::inspector_click_does_not_select_map ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 
      Running unittests src/main.rs (target/debug/deps/wls_geospatial_worker-5fa8b403146a3e2e)
 
 running 13 tests
 test codec::tests::unsigned_fields_use_numeric_policy_not_json_storage_variants ... ok
 test intersection::tests::dateline_branch_and_units ... ok
-test intersection::tests::crossing_touch_inside_outside_and_hole ... ok
 test intersection::tests::refuses_invalid_polar_degenerate_self_crossing_and_off_grid ... ok
 test intersection::tests::polygon_symmetry_holes_and_winding ... ok
 test codec::tests::shared_golden_vectors ... ok
 test raster::cog::tests::tile_budget_across_levels ... ok
+test intersection::tests::crossing_touch_inside_outside_and_hole ... ok
 test tests::dateline_bbox_and_field_allowlist ... ok
 test tests::distance_dateline_and_poles ... ok
 test tests::refuses_unsupported_frames_and_missing_raster_bytes ... ok
@@ -82,14 +82,14 @@ test raster::cog::tests::strips_and_junk_are_refused ... ok
 test raster::cog::tests::layout_from_the_header_then_tiles_one_by_one ... ok
 test raster::tests::real_tiled_decode_window_and_resolution ... ok
 
-test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 
      Running unittests src/lib.rs (target/debug/deps/wls_retrieval_engine-ddc069c03ae21b97)
 
 running 9 tests
 test codec::tests::unsigned_fields_use_numeric_policy_not_json_storage_variants ... ok
-test codec::tests::shared_golden_vectors ... ok
 test tests::csr_is_sorted_and_preserves_parallel_support ... ok
+test codec::tests::shared_golden_vectors ... ok
 test tests::truncated_hops_never_claim_a_complete_negative ... ok
 test tests::typed_direction_and_simple_witnesses_prevent_relation_mixing ... ok
 test tests::truncated_neighbors_never_claim_complete ... ok

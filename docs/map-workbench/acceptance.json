@@ -177,9 +177,9 @@
       "task": "M18",
       "title": "Reuse the bounded RustGIS/GeoLibre worker route",
       "status": "partial",
-      "observed": "Existing bounded RustGIS/geometry worker routes now have Linux parent-death ownership through nested Rust/FrameMapper workers and the pipeline launcher. Eight actual process-lifetime cases, completion/cancellation race and preexec-refusal tests pass; pre-fix live-child leaks are retained. Full native suites and source reconstruction pass.",
-      "nextAction": "Add owner-only retained feature/raster-source preparation with qualified bounds and original receipts; complete point-cloud/range, cancellation/backpressure, native async-job and production-init/recovery acceptance.",
-      "evidence": "docs/qualification/worker-ownership/report.md",
+      "observed": "Existing RustGIS/NCP source operations now have owner-only retained Point and single-image Gray8 TIFF preparation. Exact source/request/purpose/access bindings, original sealed bytes, no-execution native inspection, independent subset/pixel validation, maximum transport and cancellation/delivery races pass. Earlier worker ownership evidence is preserved.",
+      "nextAction": "Complete native queued execution/backpressure, point-cloud/decompression/range profiles, production-init/recovery and genuine product acceptance; continue M19 bounded retained asset delivery.",
+      "evidence": "docs/qualification/spatial-source/report.md",
       "dependencies": "M17; existing RustGIS adapter inspection; T25/T26.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },

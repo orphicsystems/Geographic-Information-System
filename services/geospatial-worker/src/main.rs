@@ -9,6 +9,10 @@ mod intersection;
 pub use raster::DataError;
 pub type Result<T,E=DataError> = std::result::Result<T,E>;
 const LIMIT: usize = 1_048_576;
+fn source_operation(r: &Value) -> bool {
+    matches!(r["operation"].as_str(), Some("wls.geo.inspect-source.v1"
+        | "wls.geo.read-features.v1" | "wls.geo.read-raster-window.v1"))
+}
 fn coordinate(v: &Value) -> Result<Coord, String> {
     let a = v.as_array().ok_or("coordinate-array")?;
     if a.len() != 2 {
@@ -109,12 +113,19 @@ fn run(r: &Value) -> Result<Value, String> {
         "wls.geo.read-raster-window.v1" => raster::read_window(p)?,
         _ => return Err("operation-not-registered".into()),
     };
-    Ok(
+    let mut output =
         json!({"schema":"wls.geospatial-result.v1","operation":r["operation"],"inputRef":r["inputRef"],
         "inputDigest":format!("sha256:{:x}",Sha256::digest(serde_json::to_vec(r).map_err(|_|"serialization")?)),
         "horizontalCrs":"EPSG:4326","axisOrder":"longitude,latitude","verticalDatum":null,"result":result,
-        "limitations":["Only explicitly supported EPSG:4326 geometry or bounded retained tiled TIFF windows; no datum-grid, vertical or survey-precision qualification."]}),
-    )
+        "limitations":["Only explicitly supported EPSG:4326 geometry or bounded retained tiled TIFF windows; no datum-grid, vertical or survey-precision qualification."]});
+    if source_operation(r) {
+        // An explicit new source result profile avoids reinterpreting historical
+        // geometry digests, which hash serde JSON bytes rather than this codec.
+        output["schema"] = json!("wls.geospatial-source-result.v1");
+        output["inputDigestCodec"] = json!("wls-canonical-v1");
+        output["inputDigest"] = json!(codec::digest(r)?);
+    }
+    Ok(output)
 }
 fn main() {
     if std::env::args().nth(1).as_deref()==Some("--fixture-cog"){
@@ -131,8 +142,12 @@ fn main() {
             if raw.len() > LIMIT {
                 return Err("input-byte-limit".into());
             }
-            codec::parse(std::str::from_utf8(&raw).map_err(|_|"invalid-utf8")?)?;
-            let r: Value = serde_json::from_slice(&raw).map_err(|_| "invalid-json".to_string())?;
+            let parsed = codec::parse(std::str::from_utf8(&raw).map_err(|_|"invalid-utf8")?)?;
+            // Source requests use the shared binary64 parser. Preserve the
+            // historical geometry parser and byte-digest contract unchanged.
+            let r: Value = if source_operation(&parsed) { parsed } else {
+                serde_json::from_slice(&raw).map_err(|_| "invalid-json".to_string())?
+            };
             run(&r)
         });
     match value {

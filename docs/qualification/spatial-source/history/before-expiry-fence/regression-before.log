@@ -1,0 +1,190 @@
+✖ an earlier qualification cannot expire while a later qualification is being read (12.16356ms)
+ℹ {"lists":3,"reads":["fixture:q-a","fixture:q-b"],"now":1792497600500,"epochUnchanged":true,"returned":"undefined"}
+✖ required access permission is included in the final delivery expiry bound (1.092557ms)
+ℹ {"lists":3,"reads":["fixture:q-a","fixture:q-b"],"now":1792497600500,"epochUnchanged":true,"returned":"undefined"}
+✖ a grant expiring during the final awaited policy epoch scan refuses delivery (0.793317ms)
+ℹ {"lists":3,"reads":["fixture:q-a"],"now":1792497600500,"epochUnchanged":true,"returned":"undefined"}
+✖ an already retained scheduled revocation becoming active during final scan refuses delivery (0.902518ms)
+ℹ {"lists":3,"reads":["fixture:q-a"],"now":1792497600500,"epochUnchanged":true,"returned":"undefined"}
+✔ already effective revocations remain blocked (0.738727ms)
+ℹ {"lists":2,"reads":["fixture:active-revocation"],"now":1792497600000,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ grant expiry is exclusive at the exact current instant (0.575216ms)
+ℹ {"lists":2,"reads":["fixture:q-a"],"now":1792497600000,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✖ healthy fence returns the earliest relevant permission expiry as epoch milliseconds (1.634064ms)
+ℹ {"lists":3,"reads":["fixture:q-a","fixture:q-b"],"now":1792497600000,"epochUnchanged":true,"returned":"undefined"}
+✖ healthy fence horizon stops at a relevant retained scheduled revocation (0.866214ms)
+ℹ {"lists":3,"reads":["fixture:q-a"],"now":1792497600000,"epochUnchanged":true,"returned":"undefined"}
+✖ unrelated grant expiries and scheduled revocations do not shorten the serving horizon (1.789161ms)
+ℹ {"lists":3,"reads":["fixture:q-a"],"now":1792497600000,"epochUnchanged":true,"returned":"undefined"}
+✖ empty dependency sets return the explicit finite no-expiry sentinel (0.635415ms)
+ℹ {"lists":3,"reads":["fixture:active-unrelated-revocation"],"now":1792497600000,"epochUnchanged":true,"returned":"undefined"}
+ℹ tests 10
+ℹ suites 0
+ℹ pass 2
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.403189
+
+✖ failing tests:
+
+test at ../../tmp/wls-access-expiry-test-proposal.mjs:74:1
+✖ an earlier qualification cannot expire while a later qualification is being read (12.16356ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'CURRENT_ACCESS_FENCE'
+  
+      at TestContext.<anonymous> (file:///tmp/wls-access-expiry-test-proposal.mjs:82:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'CURRENT_ACCESS_FENCE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../tmp/wls-access-expiry-test-proposal.mjs:85:1
+✖ required access permission is included in the final delivery expiry bound (1.092557ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'CURRENT_ACCESS_FENCE'
+  
+      at TestContext.<anonymous> (file:///tmp/wls-access-expiry-test-proposal.mjs:93:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'CURRENT_ACCESS_FENCE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../tmp/wls-access-expiry-test-proposal.mjs:96:1
+✖ a grant expiring during the final awaited policy epoch scan refuses delivery (0.793317ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'CURRENT_ACCESS_FENCE'
+  
+      at TestContext.<anonymous> (file:///tmp/wls-access-expiry-test-proposal.mjs:104:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'CURRENT_ACCESS_FENCE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../tmp/wls-access-expiry-test-proposal.mjs:107:1
+✖ an already retained scheduled revocation becoming active during final scan refuses delivery (0.902518ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'CURRENT_ACCESS_FENCE'
+  
+      at TestContext.<anonymous> (file:///tmp/wls-access-expiry-test-proposal.mjs:117:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'CURRENT_ACCESS_FENCE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../tmp/wls-access-expiry-test-proposal.mjs:135:1
+✖ healthy fence returns the earliest relevant permission expiry as epoch milliseconds (1.634064ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   validUntil: 1792497600500
+  - }
+  
+      at TestContext.<anonymous> (file:///tmp/wls-access-expiry-test-proposal.mjs:143:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { validUntil: 1792497600500 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../tmp/wls-access-expiry-test-proposal.mjs:147:1
+✖ healthy fence horizon stops at a relevant retained scheduled revocation (0.866214ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   validUntil: 1792497600500
+  - }
+  
+      at TestContext.<anonymous> (file:///tmp/wls-access-expiry-test-proposal.mjs:155:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { validUntil: 1792497600500 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../tmp/wls-access-expiry-test-proposal.mjs:159:1
+✖ unrelated grant expiries and scheduled revocations do not shorten the serving horizon (1.789161ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   validUntil: 1792497660000
+  - }
+  
+      at TestContext.<anonymous> (file:///tmp/wls-access-expiry-test-proposal.mjs:170:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { validUntil: 1792497660000 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../tmp/wls-access-expiry-test-proposal.mjs:173:1
+✖ empty dependency sets return the explicit finite no-expiry sentinel (0.635415ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   validUntil: 9007199254740991
+  - }
+  
+      at TestContext.<anonymous> (file:///tmp/wls-access-expiry-test-proposal.mjs:181:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { validUntil: 9007199254740991 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

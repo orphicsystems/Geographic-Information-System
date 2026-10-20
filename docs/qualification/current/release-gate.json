@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:f302ac1d6dc66b442c68ee07d41366e947637d58ea74d08bb4f89c99cb425b33",
+  "sourceRevision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -466,7 +466,7 @@
     {
       "requirement": "M18",
       "status": "open",
-      "reason": "Add owner-only retained feature/raster-source preparation with qualified bounds and original receipts; complete point-cloud/range, cancellation/backpressure, native async-job and production-init/recovery acceptance."
+      "reason": "Complete native queued execution/backpressure, point-cloud/decompression/range profiles, production-init/recovery and genuine product acceptance; continue M19 bounded retained asset delivery."
     },
     {
       "requirement": "M19",

@@ -48,7 +48,7 @@ export async function closureGuard(ledger,closure,product,cutoff){
   rows.push({qualificationRef:b.qualificationRef,sourceId:b.sourceId,...(industrial||scientific||scene?{requiredActions:['access'],requiredPurposes:industrial?['industrial-representation-inspection']:scene?['scene-metadata-inspection']:[m.purpose]}:{})});}}
  const guard={epoch,rows,product};await checkServing(ledger,epoch,rows,product);return guard;
 }
-export async function assertGuard(ledger,g){await checkServing(ledger,g.epoch,g.rows,g.product);}
+export async function assertGuard(ledger,g){return checkServing(ledger,g.epoch,g.rows,g.product);}
 export function describeLineage(closure,targetRefs,cutoff){
  return {schema:'wls.record-lineage.v1',targetRefs,cutoff,records:[...closure.records].map(([id,r])=>({id,kind:r.row.predicate,digest:r.row.data.candidate.provenance.artifactDigest,availableAt:r.row.data.candidate.knownAt,admittedAt:r.row.data.ruling.ruledAt})),edges:closure.edges,
   limitations:['Document dependency is not independent corroboration. Admission and hashes do not establish physical truth.']};

@@ -256,11 +256,11 @@
       "task": "T15",
       "title": "Register bounded NCP execution contracts",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:f302ac1d6dc66b442c68ee07d41366e947637d58ea74d08bb4f89c99cb425b33",
+      "revision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
       "status": "partial",
-      "workPerformed": "Registered the separate static PDF operation through unchanged native NCP occurrence ownership and Ledger retention; exact reopen, current rights, native IDs and cancellation are tested. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit.",
-      "evidence": "docs/qualification/worker-ownership/report.md",
-      "commands": "See docs/qualification/worker-ownership/verification.json for exact source, local stages, regression scope and preserved pre-fix leaks; full task acceptance remains open.",
+      "workPerformed": "Registered the separate static PDF operation through unchanged native NCP occurrence ownership and Ledger retention; exact reopen, current rights, native IDs and cancellation are tested. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit. Owner-only retained Point/TIFF source preparation now binds exact admitted request/source references, purpose and historical/current access to the existing NCP operations. Native inspection validates original identities, recording and nested bytes without execution; terminal retention, cancellation and delivery fences pass.",
+      "evidence": "docs/qualification/spatial-source/report.md",
+      "commands": "See docs/qualification/spatial-source/verification.json for exact snapshot, local tests, reconstruction and transport measurements. Whole-task acceptance remains open.",
       "nextAction": "Finish remaining registered families and production scope/recovery acceptance; PDF extraction is not canonical admission or source truth.",
       "supplementalEvidence": {
         "tasks": [
@@ -437,11 +437,11 @@
       "task": "T25",
       "title": "Implement bounded RustGIS source inspection",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
       "status": "partial",
-      "workPerformed": "Native RustGIS tiled COG decoder runs unchanged under bounded EPSG4326 window adapter and native NCP occurrence; selected tile/byte lineage tested.",
-      "evidence": "docs/qualification/current/rust.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
+      "workPerformed": "Native RustGIS tiled COG decoder runs unchanged under bounded EPSG4326 window adapter and native NCP occurrence; selected tile/byte lineage tested. Added original-Ledger-source preparation and reopening for closed Point collections and single-image uncompressed Gray8 TIFF windows. Strict source/frame/storage budgets, independent subset/sample validation, maximum sealed transport and resealed substitution refusal pass; no generic COG/source-truth claim.",
+      "evidence": "docs/qualification/spatial-source/report.md",
+      "commands": "See docs/qualification/spatial-source/verification.json for exact snapshot, local tests, reconstruction and transport measurements. Whole-task acceptance remains open.",
       "nextAction": "Finish genuine image pair, polygon workflows, qualified datum transforms and range-source qualification.",
       "supplementalEvidence": {
         "tasks": [
@@ -710,11 +710,11 @@
       "task": "T42",
       "title": "Run integrated adversarial, recovery and replay qualification",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:f302ac1d6dc66b442c68ee07d41366e947637d58ea74d08bb4f89c99cb425b33",
+      "revision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
       "status": "partial",
-      "workPerformed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit.",
-      "evidence": "docs/qualification/worker-ownership/report.md",
-      "commands": "See docs/qualification/worker-ownership/verification.json for exact source, local stages, regression scope and preserved pre-fix leaks; full task acceptance remains open.",
+      "workPerformed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit. Reproduced and fixed four mid-read expiry/scheduled-revocation races with unchanged policy epochs. Common fences now return a finite validity horizon, rechecked by retained spatial delivery; compound browser/source authorizations remain in the next integration scope.",
+      "evidence": "docs/qualification/spatial-source/report.md",
+      "commands": "See docs/qualification/spatial-source/verification.json for exact snapshot, local tests, reconstruction and transport measurements. Whole-task acceptance remains open.",
       "nextAction": "Finish every matrix disposition and genuine canonical crash/recovery/replay tests.",
       "supplementalEvidence": {
         "tasks": [

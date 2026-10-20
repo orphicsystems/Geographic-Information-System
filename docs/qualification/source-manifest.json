@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:f302ac1d6dc66b442c68ee07d41366e947637d58ea74d08bb4f89c99cb425b33",
+  "revision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -1373,7 +1373,7 @@
     },
     {
       "path": "python/wls/pipeline_worker.py",
-      "sha256": "e9041f677acd48e8c9942a5c925c982f0aa4d7e0a5c5f6df1ff9f9a4ae1d1b25"
+      "sha256": "6bd4ef08889141b81c6e76884e993124982f043f081ec432cebeeb60ba2ce42a"
     },
     {
       "path": "python/wls/private_package.py",
@@ -1397,7 +1397,11 @@
     },
     {
       "path": "python/wls/retained_execution.py",
-      "sha256": "c4d8394301394d0f7ef807a193ea3687340874711d5bff076728f0c107bd7c9c"
+      "sha256": "dd031e9884bd0c5673f1b0dd47d2e4ad9ee252cf76bbafe04b9559cf089f2c7c"
+    },
+    {
+      "path": "python/wls/retained_spatial.py",
+      "sha256": "b809bbe5d4bd1759ee7e7dae325cd20f57815d9b85e0b7143e58e787745b23a4"
     },
     {
       "path": "python/wls/retrieval.py",
@@ -1493,11 +1497,11 @@
     },
     {
       "path": "services/geospatial-worker/src/main.rs",
-      "sha256": "e042a91864f65e258811a0ac8200d5924cc0e9e1af9da49e87e983369e6bf1a4"
+      "sha256": "ccc7be3ff49d3d04b8542cd1214008e3d06cad7e7944b5dd6d51d74124b5415d"
     },
     {
       "path": "services/geospatial-worker/src/raster.rs",
-      "sha256": "4ac2295619058f257c3b9769427f3eafe1be59444dff1caa9f3647d8a8760dbc"
+      "sha256": "569c0e0bd087e25062490ba4b859ccb32e511df0af32fc0130b40920e6bfcefd"
     },
     {
       "path": "services/map-browser-bff/annotations.mjs",
@@ -1521,7 +1525,7 @@
     },
     {
       "path": "services/pipeline/access.mjs",
-      "sha256": "e10d5ee51a7c262646a7b1792a36f33afbfae9289937fd6410cbbad1f70526ec"
+      "sha256": "fdfecf1aaa0e30fbdd2edd0d49a77980aff2a263bb79f0c540a1c934d67d2b9a"
     },
     {
       "path": "services/pipeline/attachments.mjs",
@@ -1545,7 +1549,7 @@
     },
     {
       "path": "services/pipeline/lineage.mjs",
-      "sha256": "fd8a6afba5752fc4b3470e1834ae3e43783254449298927a6738257ee27c1981"
+      "sha256": "8484154ea53bc0603f0d16f4a967e35b6bc4a5cf79fe6a5183fa5f694c156b3f"
     },
     {
       "path": "services/pipeline/packets.mjs",
@@ -1565,7 +1569,7 @@
     },
     {
       "path": "services/pipeline/runtime.mjs",
-      "sha256": "894f209e2f8533436adea51c0d8ff86e8658921683e425de134c7fcf6bbb2caf"
+      "sha256": "62d69ae6167bd519030e6f353e386a01bb1d1554f98a3b76811160cb8ce48e0b"
     },
     {
       "path": "services/pipeline/scenes.mjs",
@@ -1574,6 +1578,10 @@
     {
       "path": "services/pipeline/scientific.mjs",
       "sha256": "47c81fbc1dbf276c6621dc6517b51935f4162830c29cf929c016cd5363761635"
+    },
+    {
+      "path": "services/pipeline/spatial-source.mjs",
+      "sha256": "4cefc8636fb88a716d9131e06ab917031a29b0d843271d77520da17320a654a5"
     },
     {
       "path": "services/pipeline/spatial.mjs",
@@ -1706,6 +1714,10 @@
     {
       "path": "source-registry/reviews/stb-service-2026-10-19.json",
       "sha256": "9774b0d1d12983eaee29cb5fbb623e0bccffc20348b4653369e806fbfd99485e"
+    },
+    {
+      "path": "tests/access-expiry.test.mjs",
+      "sha256": "7bd9c42eb5404de2193dcd5e2b9804c478c758b270cede3f1ba89e3cee54a560"
     },
     {
       "path": "tests/access-purpose.test.mjs",
@@ -1924,8 +1936,16 @@
       "sha256": "df65cf388b2535fcf2603485a3fef0412fc57ae859c09bcdb0aa8597a32622ba"
     },
     {
+      "path": "tests/spatial-source-retention.test.mjs",
+      "sha256": "0887fa71008656ce3a608efe4d44e9df7c69c54cbf052c8ae4ff8f0af5ed0826"
+    },
+    {
       "path": "tests/support/pipeline_owner_harness.py",
       "sha256": "768a4eee85a7813eac43078892d725332e046054dd3b146d56264d432a56113a"
+    },
+    {
+      "path": "tests/support/retained_spatial_fixture.mjs",
+      "sha256": "5544f2207a3ac0c432f0194dce4a2e4ffc36a0dd010f74aac4e481f8ec91eaee"
     },
     {
       "path": "tests/support/worker_ownership_harness.py",
@@ -2030,6 +2050,10 @@
     {
       "path": "tests/test_retained_execution.py",
       "sha256": "e78f46a0452155f7f789548f4d7f5353a6550b0094295b0786e9f07c95d388eb"
+    },
+    {
+      "path": "tests/test_retained_spatial_execution.py",
+      "sha256": "4152ed3e0b8bf8c81661516adf3aebd317e8ef82bbcf492e4740b44a47fa9406"
     },
     {
       "path": "tests/test_retrieval.py",
@@ -2294,6 +2318,10 @@
     {
       "path": "tools/prepare_source_review.py",
       "sha256": "9c81212ad164e63a70ba23e92ecf27c9d9a731929cb97326f47702b76eab6b36"
+    },
+    {
+      "path": "tools/prepare_spatial_source.mjs",
+      "sha256": "ef9302b61e161b87aefd7a991304663b4e64902372613ddb908098a0e26e486d"
     },
     {
       "path": "tools/qualify.py",

@@ -1,0 +1,148 @@
+{
+  "schema": "wls.retained-spatial-source-checkpoint.v1",
+  "sourceRevision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
+  "sourceFiles": 593,
+  "recordedAt": "2026-10-20T03:48:46.926653+00:00",
+  "localStages": 9,
+  "pythonTests": 617,
+  "nodeTests": 384,
+  "rustTests": 70,
+  "upstreamSourcePins": 154,
+  "postReconstructionRuntimeTests": 17,
+  "sourceOnlyOfflineReproduction": "pass; same Linux host and preprovisioned hashed wheel/npm/Cargo caches",
+  "transportMeasurements": [
+    {
+      "profile": "escaped",
+      "sourceBytes": 32768,
+      "nativeResultBytes": 31078,
+      "occurrenceBytes": 442669,
+      "inspectionEnvelopeBytes": 442729
+    },
+    {
+      "profile": "dense",
+      "sourceBytes": 32768,
+      "nativeResultBytes": 17268,
+      "occurrenceBytes": 275804,
+      "inspectionEnvelopeBytes": 275864
+    },
+    {
+      "profile": "max-tiff",
+      "sourceBytes": 32768,
+      "nativeResultBytes": 2584,
+      "occurrenceBytes": 167641,
+      "inspectionEnvelopeBytes": 167701
+    }
+  ],
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
+    "files": 599,
+    "archive_digest": "sha256:08237c38acfcfb9839785610074919670db32bc0ef077cb635dde5978f4f03da",
+    "release_accepted": false,
+    "zipMembersIncludingManifest": 600
+  },
+  "browser": "No browser UI changed or fresh browser claim made. Earlier CPU browser receipts remain bound to their original source snapshots.",
+  "artifacts": [
+    {
+      "path": "docs/qualification/spatial-source/qualified/checks.json",
+      "sha256": "a9cd8972a3c870ffbbfe0b1bc4765d01849865c916d36150eca125788cf32a83"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/clean-checkout.json",
+      "sha256": "9633301d50094bb94ffbfb3d72a0f0b22893cb8efef627b2504e1c1fdba3360d"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/clean-checkout.log",
+      "sha256": "bdc1c4230f22256730eb504ee63c12b0313f4f617e0f40af257e1e4252c9ed77"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/native-build.log",
+      "sha256": "59e339d2aa27cd2222fead9549dbc67b0a6e0d10e368fb0ddf49b9c9ba0ac0a3"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/node.log",
+      "sha256": "7c2ac8b8e33d56e93cf015a0fb9d06c7d368565f52b3f757489cd6b69568a269"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/private-package.json",
+      "sha256": "419cb0f23397f5b4982250d536eb127ac7414a60c3087f5b338265123dcf4f20"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/python.log",
+      "sha256": "c0e07b609caa0cf50dc4d6fcf3be49a448755169ebc8cfdb621ad803934d62de"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/release-gate.json",
+      "sha256": "7fd26da82005eb237871be44a063d8815968921270fd48b2db477349221fbaa6"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/retrieval-build.log",
+      "sha256": "3fe980a0f9709b0a2d093ea2a65202e1e589d4893ac71be4272c165923b9e527"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/rust.log",
+      "sha256": "1c41a525a2bf26e5cd7700e54686929abb54dc8b90840c4e23bff7e01e24cf42"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/source-manifest.json",
+      "sha256": "76fe315e4fcf07c965f1ef1db468b345995f1ea3e3047a3bb70ccf3a768f03cc"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/spatial-build.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/spatial-source/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/spatial-source/targeted-python.log",
+      "sha256": "65f011017dc730e895ced83ebc67b84eb71be698357dec92cfecc553d6546194"
+    },
+    {
+      "path": "docs/qualification/spatial-source/targeted-node.log",
+      "sha256": "1e91d0f4a82ac70ba08c3f82e0669505dbf61df434bac783f3de7acad6e9efb9"
+    },
+    {
+      "path": "docs/qualification/spatial-source/post-reconstruction-runtime.log",
+      "sha256": "aacbd069bb9bf2b8da8b8cef7210406f01ddbd878a9ae124e3d61eb965cc4e6d"
+    },
+    {
+      "path": "docs/qualification/spatial-source/runtime-pins.log",
+      "sha256": "89128a7b6ee274773bd39da58b314e2476fc6e22be38276756c93215c464989c"
+    },
+    {
+      "path": "docs/qualification/spatial-source/access-expiry-fixed.log",
+      "sha256": "30b1b17dfa22a1babc2ec5753f90b22074d2b314a539b743f05160c8ec4982dc"
+    },
+    {
+      "path": "docs/qualification/spatial-source/history/before-expiry-fence/regression-before.log",
+      "sha256": "a0f0beac7591ad9066aef0613c0c897d8e3afd0afc0de1f0bb66aea262e9a367"
+    },
+    {
+      "path": "docs/qualification/spatial-source/history/before-expiry-fence/binding.json",
+      "sha256": "3bf0fc8a9b72735d31c39c5281a1421c43cf6602ffb2f4214747bef15b29a057"
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "accessRegression": {
+    "baselineClockCrossingFailures": 4,
+    "baselineExistingControlsPassed": 2,
+    "targetedFixedChecks": 13,
+    "history": "docs/qualification/spatial-source/history/before-expiry-fence"
+  },
+  "scope": "Bounded trusted CPU retained Point/single-image Gray8 source workflow. Generic COG, queued/backpressured native jobs, point clouds, genuine source/model/benchmark and production/hardware/AT acceptance remain open."
+}

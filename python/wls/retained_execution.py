@@ -18,16 +18,22 @@ PRODUCT_OPERATIONS = {
 }
 
 def inspect_product_occurrence(occurrence):
+    return _inspect_occurrence(occurrence, operations=PRODUCT_OPERATIONS.values(),
+                               schema='wls.ncp-domain-occurrence.v1')
+
+
+def _inspect_occurrence(occurrence, *, operations, schema):
+    """Shared read validation; only fixed, scoped wrappers select the contract."""
     from ciw.instruments import validate_run
     from ciw.core.identities import validate_evidence_identity
     from ciw.operations.runner import validate_execution
     from ciw.operations.schemas import validate_payload, validate_role
     if set(occurrence) != {'schema', 'recording', 'execution', 'result', 'disposition'}:
         raise ValueError('product-occurrence-fields')
-    if occurrence['schema'] != 'wls.ncp-domain-occurrence.v1':
+    if occurrence['schema'] != schema:
         raise ValueError('product-occurrence-schema')
     run, execution, result = occurrence['recording'], occurrence['execution'], occurrence['result']
-    if execution['operation_id'] not in PRODUCT_OPERATIONS.values():
+    if execution['operation_id'] not in operations:
         raise ValueError('product-operation-scope')
     validate_run(run)
     validate_evidence_identity(run)

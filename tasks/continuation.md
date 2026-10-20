@@ -417,3 +417,26 @@ source/parameter/purpose/current/historical access closure and exact original
 worker receipts. Continue M19 assets, full native async jobs, genuine source and
 model workflows, UI/domain/index/production/recovery and all release criteria.
 Production orphan reaping and the other 83 release gates remain open.
+
+
+## Retained spatial source continuation
+
+Read docs/qualification/spatial-source/report.md and verification.json, and
+docs/retained-spatial-sources.md. Owner-only Point/single-image Gray8 TIFF requests
+resolve original source bytes and exact ordered references, with per-record
+product/purpose grants at the input cutoff and now. Native inspection preserves
+original identities/bytes without execution; host checks exact subsets/samples.
+Source output has an explicit canonical-digest schema; geometry history is unchanged.
+All nine stages, 617 Python / 384 Node / 70 Rust, 154 pins, offline reconstruction
+and 17 postchecks pass for 593 source files. Maximum measured inspection wire is
+442,729 bytes. Lifecycle, access races, cancellation and resealed sample attacks pass.
+
+Continue all 104 tasks/32 D1 sections. Next M19 session/view/purpose-bound asset
+handles and retained byte-range delivery, safe media, bounded cache/concurrency/
+expiry and current authorization at delivery. Spatial occurrences are not
+implicitly product evidence: use exact owner-configured projection/occurrence
+scope. Preserve original bytes/clocks and authoritative assets on cache eviction.
+Native queued/backpressured jobs, generic raster/decompression/point-cloud profiles,
+genuine source/model/dossier, UI/domain/index/production/recovery/release engineering
+remain active. Missing inputs gate only their corresponding criteria; 83 release
+gates remain open. Earlier UI/browser evidence retains its own source binding.
