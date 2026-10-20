@@ -1,0 +1,20 @@
+{
+  "schema": "wls.draft-publication.v1",
+  "observedAt": "2026-10-20T00:52:11.908298+00:00",
+  "repository": {
+    "databaseId": 1424870323,
+    "isPrivate": true,
+    "nameWithOwner": "notationsystems/World-Logistics-System"
+  },
+  "pullRequest": {
+    "url": "https://github.com/notationsystems/World-Logistics-System/pull/1",
+    "isDraft": true,
+    "state": "OPEN",
+    "headRefOid": "1ecc2587fff331e79d09bf94aacef4bea148c87e",
+    "baseRefName": "main"
+  },
+  "leaseReleaseCommit": "b63ae0c1e7cf15530e1ada80e63aea6f910c45f5",
+  "verification": "Git ls-remote verified both branch heads; gh api graphql verified repository privacy/id and draft PR. This receipt records that observation before its documentation commit.",
+  "initialRestMetadataRequest": "Forbidden; GraphQL repository and PR operations subsequently succeeded.",
+  "implementationMerged": false
+}

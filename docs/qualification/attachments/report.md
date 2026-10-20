@@ -59,10 +59,13 @@ offline reproduction, hosted CI and installed-package qualification were not rer
 for this draft. Historical receipts remain evidence only for their original
 revisions. The release reconciliation must keep these current-revision gates open.
 
-Git read/write access and the expected-head continuation lease were verified.
-The GitHub metadata API was blocked by the environment proxy. The user explicitly
-approved proceeding with local draft work and private GitHub pushes; current API
-privacy metadata was not independently reverified or represented as verified.
+Git read/write access and expected-head lease/checkpoint pushes were verified.
+The initial REST metadata request returned Forbidden; after the user approved
+local drafts and private pushes, `gh pr create --draft` succeeded through GitHub's
+GraphQL route. That route then confirmed repository ID 1424870323, private
+visibility, and open draft PR #1 with the exact pushed head. The lease was released
+on main at `b63ae0c1e7cf15530e1ada80e63aea6f910c45f5`; implementation remains
+on the draft branch. See `publication.json` for the observed GitHub response.
 
 Next: qualify the existing text/ZIP profile against authorized attachment captures,
 bind exact notice/procedure/lot references at acquisition/admission, implement a
