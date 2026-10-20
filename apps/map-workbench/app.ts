@@ -8,6 +8,7 @@ import {findingRows} from './findings.ts';
 import {renderInvestigation,compareProjections} from './investigation.ts';
 import {readDetails,renderReadDetails} from './retrieval-details.ts';
 import {MapLifecycle} from './lifecycle.ts';
+import {pinnedAnnotationRows,renderPinnedAnnotations} from './pinned-annotations.ts';
 maplibregl.setWorkerUrl('/map-worker.js');
 const el=(id:string)=>document.getElementById(id)!;
 let sessionToken='',state:any,projection:any,previous:any,map:maplibregl.Map|undefined,swipe:SwipeControl|undefined,timeline:TimeSliderControl|undefined,requestGeneration=0,findingsContext:any=null,eventTail:Promise<unknown>=Promise.resolve(),applyingCamera=false;
@@ -16,7 +17,7 @@ const appController=new AbortController();
 const status=(text:string)=>el('status').textContent=text;
 async function api(path:string,body?:unknown,timeout=4000){
  const response=await fetch(path,{method:body?'POST':'GET',headers:{'x-wls-session':sessionToken,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:jsonWire(body)}:{}),signal:AbortSignal.any([AbortSignal.timeout(timeout),appController.signal])});
- const value=await response.json();if(['access-revoked','session-expired-or-absent'].includes(value.code)){projection=null;previous=null;retrievalEnabled=false;(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';void loadReadRecipes(requestGeneration,null);(el('retrieve') as HTMLButtonElement).disabled=true;clearEvidencePage();renderRows();if(state)state={...state,selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','retrieval-details','read-status','analysis','narrative-steps'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');return value;
+ const value=await response.json();if(['access-revoked','session-expired-or-absent'].includes(value.code)){projection=null;previous=null;retrievalEnabled=false;(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';void loadReadRecipes(requestGeneration,null);(el('retrieve') as HTMLButtonElement).disabled=true;clearEvidencePage();renderRows();if(state)state={...state,selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','retrieval-details','read-status','analysis','narrative-steps','pinned-annotations'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');return value;
 }
 function enqueue<T>(operation:()=>Promise<T>){const work=eventTail.then(operation);eventTail=work.catch(()=>{});return work;}
 async function eventNow(action:string,payload:unknown){const response=await api('/api/event',{schema:'wls.map-event.v1',requestId:crypto.randomUUID(),session:state.session,generation:state.generation+1,capability:'view',origin:'web',action,payload});state=response.state;return state;}
@@ -61,6 +62,7 @@ function syncMap(){
  const source=map.getSource('records') as maplibregl.GeoJSONSource;if(source)source.setData(features(projection.rows));
  const old=map.getSource('previous') as maplibregl.GeoJSONSource;if(old)old.setData(features(previous?.rows??[]));
 }
+function clearPinnedAnnotations(){el('pinned-annotations').textContent='Open a saved step to inspect its pinned annotation revisions.';}
 async function load(){
  const generation=++requestGeneration;
  try{status('Loading requested revision; the previous view remains visible.');
@@ -73,7 +75,7 @@ async function load(){
   el('retrieval-result').replaceChildren();el('retrieval-details').replaceChildren();clearEvidencePage();void loadReadRecipes(generation,projection);
   el('mode').textContent=projection.dataMode==='recorded'?'RECORDED · DOCUMENT ADMISSION · PARTIAL COVERAGE':'SYNTHETIC · NO CANONICAL ADMISSION';
   el('coverage').textContent=projection.coverage?.reason??'Synthetic fixture coverage; no operational completeness claim.';
-  renderRows();inspect(state.selectedId);syncMap();void loadFindings(generation);status(projection.rows.length+' records · '+projection.cutoff);
+  clearPinnedAnnotations();renderRows();inspect(state.selectedId);syncMap();void loadFindings(generation);status(projection.rows.length+' records · '+projection.cutoff);
   void loadAnalysis(generation,projection);
   });
  }catch(e){status('View unavailable · '+String(e)+' · previous revision retained.');}
@@ -143,13 +145,16 @@ el('save').onclick=()=>void enqueue(async()=>{try{
  if(!projection)throw Error('No pinned investigation');
  await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId});status('Saved pinned investigation, private note and retained read references.');
 }catch(e){status(String(e));}});
-async function restoreView(path='/api/saved-view/restore',payload:unknown={}){return enqueue(async()=>{const generation=++requestGeneration;try{
+async function restoreView(path='/api/saved-view/restore',payload:unknown={},annotationRefs:string[]=[]){return enqueue(async()=>{const generation=++requestGeneration;try{
+ status('Opening the pinned investigation; the previous view remains visible.');
  const value=await api(path,payload,12000);if(generation!==requestGeneration)return;
+ if(value.annotations)pinnedAnnotationRows(value.annotations,value.projection.rows.map((r:any)=>r.id),annotationRefs);
  previous=projection;projection=value.projection;state=value.state;findingsContext=null;clearEvidencePage();
  (el('cutoff') as HTMLInputElement).value=state.cutoff;(el('product') as HTMLSelectElement).value=state.product;
  (el('investigation-title') as HTMLInputElement).value=value.saved.narrative.title;(el('investigation-note') as HTMLTextAreaElement).value=value.saved.narrative.note;
  el('retrieval-result').replaceChildren();el('retrieval-details').replaceChildren();
  el('mode').textContent=projection.dataMode==='recorded'?'RECORDED · DOCUMENT ADMISSION · PARTIAL COVERAGE':'SYNTHETIC · NO CANONICAL ADMISSION';el('coverage').textContent=projection.coverage?.reason??'Synthetic fixture coverage; no operational completeness claim.';
+ if(value.annotations)renderPinnedAnnotations(el('pinned-annotations'),value.annotations,projection.rows.map((r:any)=>r.id),annotationRefs,id=>void select(id));else clearPinnedAnnotations();
  renderRows();inspect(state.selectedId);syncMap();syncCamera();await loadReadRecipes(generation,projection);void loadFindings(generation);void loadAnalysis(generation,projection);
  if(value.result&&value.saved.read){const selection=value.saved.read.selection;readAttempt={binding:projection.id,text:JSON.stringify(selection),id:value.result.request_id};
   (el('evidence-query') as HTMLInputElement).value=selection.text??'';
@@ -172,7 +177,8 @@ function renderNarrative(value:any){
   const note=document.createElement('p');note.textContent=step.saved.narrative.note;item.append(note);
   const button=(label:string,run:()=>void,disabled=false)=>{const b=document.createElement('button');b.textContent=label;b.onclick=run;b.disabled=disabled;item.append(b);};
   const revision=value.ref;
-  button('Open step '+(step.index+1),()=>void restoreView('/api/narrative/restore',{ref:revision,index:step.index}));
+  button('Open step '+(step.index+1),()=>void restoreView('/api/narrative/restore',{ref:revision,index:step.index},step.annotationRefs));
+  button('Update step '+(step.index+1)+' from current view',()=>void saveNarrativeStep('replace',step.index,revision));
   button('Move step '+(step.index+1)+' up',()=>void changeNarrative({action:'move',index:step.index,direction:-1},revision),step.index===0);
   button('Move step '+(step.index+1)+' down',()=>void changeNarrative({action:'move',index:step.index,direction:1},revision),step.index===value.steps.length-1);
   button('Remove step '+(step.index+1),()=>void changeNarrative({action:'remove',index:step.index},revision),value.steps.length===1);
@@ -183,11 +189,12 @@ async function loadNarrative(ref?:string){try{renderNarrative(await api('/api/na
 async function changeNarrative(mutation:any,parentRef=narrativeState?.ref??null){return enqueue(async()=>{try{renderNarrative(await api('/api/narrative',{...mutation,parentRef},12000));}catch(e){el('narrative-status').textContent='Revision unchanged or needs reloading · '+String(e);}});}
 el('narrative-refresh').onclick=()=>void enqueue(()=>loadNarrative());
 el('narrative-previous').onclick=()=>{if(narrativeState?.parentRef)void enqueue(()=>loadNarrative(narrativeState.parentRef));};
-el('narrative-append').onclick=()=>void enqueue(async()=>{try{
+async function saveNarrativeStep(action:'append'|'replace',index?:number,parentRef=narrativeState?.ref??null){return enqueue(async()=>{try{
  if(!projection)throw Error('Select an available investigation first');
  await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId});
- renderNarrative(await api('/api/narrative',{action:'append',parentRef:narrativeState?.ref??null,title:(el('narrative-title') as HTMLInputElement).value},12000));
-}catch(e){el('narrative-status').textContent='Step could not be saved · '+String(e);}});
+ renderNarrative(await api('/api/narrative',action==='append'?{action,parentRef,title:(el('narrative-title') as HTMLInputElement).value}:{action,parentRef,index},12000));
+}catch(e){el('narrative-status').textContent='Step could not be saved · '+String(e);}});}
+el('narrative-append').onclick=()=>void saveNarrativeStep('append');
 el('compare').onclick=()=>{if(!previous){status('Load another revision before comparison.');return;}try{el('comparison').textContent=JSON.stringify(compareProjections(previous,projection),null,2);if(map){if(swipe){mapLifecycle?.removeControl('comparison');swipe=undefined;}else{swipe=new SwipeControl({leftLayers:['previous'],rightLayers:['records'],showPanel:false,basemapLayerIds:['background']});mapLifecycle?.control('comparison',swipe);}}}catch(e){status(String(e));}};
 el('annotate').onclick=async()=>{try{if(!map)throw Error('Map center unavailable');const c=map.getCenter();const result=await api('/api/annotation',{id:'draft:'+crypto.randomUUID(),parentRevision:null,author:'local-session-user',reason:(el('reason') as HTMLInputElement).value,geometry:{type:'Point',coordinates:[c.lng,c.lat]},frame:'EPSG:4326/lon-lat',evidenceRefs:state.selectedId?[state.selectedId]:[],status:'draft'});status('Saved draft annotation '+result.id+' · no source evidence changed.');}catch(e){status(String(e));}};
 async function start(){

@@ -6,7 +6,8 @@ from .rights import ACTIONS
 from .source_transport import ENDPOINTS
 from .source_normalizers import normalize, support, _json
 
-PROFILES = {'stb-service': ('stb-metadata',), 'seaway-notices': ('seaway-terms',)}
+PROFILES = {'stb-service': ('stb-metadata',), 'seaway-notices': ('seaway-terms',),
+            'statcan-series': ('statcan-metadata',)}
 
 
 def review_packet(source_id, inputs):
@@ -45,6 +46,14 @@ def review_packet(source_id, inputs):
                      'locator': '/metas/default', 'scope': 'metadata-only-not-a-permission-verdict'}]
         limitations = [('The portal supplies no licence in the retained metadata.' if fields['license'] is None and fields['license_url'] is None else 'The declared portal licence still requires action-specific review.') + ' Public reporting status is not a six-action rights qualification.',
                        'Carrier methodologies, route/terminal maps and complete pagination remain unqualified.']
+    elif source_id == 'statcan-series':
+        from .statcan_review import coordinate_review
+        findings = [coordinate_review(inputs[source_id][1], inputs['statcan-metadata'][1])]
+        limitations = ['Source unit codes remain unmapped; no currency, scalar conversion or qualified unit is inferred.',
+                       'The selected broad chemical/plastic/rubber member and source NAPCS footnotes are not a reviewed edition crosswalk or material grade.',
+                       'All countries is an aggregate, not a partner breakdown or concentration denominator.',
+                       'Province of import clearance is not necessarily province of consumption; retain the original footnote.',
+                       'Offsetless source release text is not a publication instant. Metadata does not confer action-specific rights or admission.']
     else:
         raw = inputs['seaway-terms'][1]
         matches = list(re.finditer(rb'<h4>Ownership</h4>\s*(<p>.*?</p>)', raw, re.S))

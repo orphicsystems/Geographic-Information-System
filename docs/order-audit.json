@@ -239,8 +239,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/current/python.log",
-      "observed": "Genuine Comtrade, GLEIF and StatCan metadata/series inputs normalize exact values; scalar codes, periods and unqualified classification/units remain separate; suppressed missing values are unknown. Source-pack continuation: forty-eight genuine EPA facility query results preserve distinct FRS IDs, exact JSON spans, accepted name/state scope and transient query IDs. Legal entity, ownership, capability, material and coordinates remain unqualified; forged capability replay refuses.",
+      "evidence": "docs/qualification/annotation-continuation/report.md",
+      "observed": "Genuine Comtrade, GLEIF and StatCan metadata/series inputs normalize exact values; scalar codes, periods and unqualified classification/units remain separate; suppressed missing values are unknown. Source-pack continuation: forty-eight genuine EPA facility query results preserve distinct FRS IDs, exact JSON spans, accepted name/state scope and transient query IDs. Legal entity, ownership, capability, material and coordinates remain unqualified; forged capability replay refuses. Added an evidence-bound StatCan review that resolves the fixed coordinate against actual retained dimension members, preserves exact UTF-8 member/footnote locators and refuses ambiguous or conflicting metadata. Unit/scalar, crosswalk, partner and action-rights qualification remain open.",
       "nextAction": "Complete importer/mineral adapters, StatCan units/editions/partners and exact source rights; adjudicate EPA/GLEIF/facility/material relationships and complete the genuine materials dossier."
     },
     {
@@ -426,8 +426,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/full-continuation/report.md",
-      "observed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen.",
+      "evidence": "docs/qualification/annotation-continuation/report.md",
+      "observed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step’s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass.",
       "nextAction": "Complete genuine product/native graph/chart/imagery/compare workflows, rights-aware media and all remaining linked interactions."
     },
     {
@@ -1108,8 +1108,8 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "docs/qualification/full-continuation/report.md",
-      "observed": "Optional private ordered investigation revisions pin exact saved projections/read attempts/notes/annotations; immutable parent/CAS history, access-fenced reopen and CPU browser keyboard/reorder/history checks pass.",
+      "evidence": "docs/qualification/annotation-continuation/report.md",
+      "observed": "Optional private ordered investigation revisions pin exact saved projections/read attempts/notes/annotations; immutable parent/CAS history, access-fenced reopen and CPU browser keyboard/reorder/history checks pass. Exact pinned point drafts are visible; explicit step update, linked evidence selection and historical annotation restoration pass in the CPU browser.",
       "nextAction": "Complete rights-aware media, native interactions and all optional narrative/reference qualification. Storymaps and external publication remain disabled."
     },
     {

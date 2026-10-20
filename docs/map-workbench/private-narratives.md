@@ -20,8 +20,17 @@ policy changes during multi-step delivery refuse the response. Polling rechecks
 previously delivered steps. Old revisions remain inspectable when current access
 permits; opening one does not move the latest pointer or alter source evidence.
 
+The saved step displays its exact pinned point drafts, including immutable revision
+references, authors, reasons, coordinate frame/units and linked evidence. The BFF
+verifies revision integrity; the browser accepts only the references requested by
+that step. It validates the display before replacing the projection. Updating a
+step from the current view is explicit and creates a new narrative revision; older
+steps retain their original annotation text and coordinates. The display is inert
+text and does not assert surveyed accuracy or canonical geometry.
+
 The CPU Chromium walkthrough covers keyboard save, two product steps, reorder,
-prior revision, exact reopening and inert note text. Native Ledger/NCP tests cover
+prior revision, exact reopening, annotation history, explicit step update, linked
+evidence selection and inert note text. Native Ledger/NCP tests cover
 restart, unchanged occurrence counts and revocation separately. No genuine source,
 named assistive technology, production authorization or Storymaps qualification
 follows from these checks.

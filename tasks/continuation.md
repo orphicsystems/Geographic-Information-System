@@ -303,3 +303,20 @@ native/browser graph/chart/media/layer registry and model/index/time/spatial/
 production/recovery/distribution obligations. Current original task statuses remain
 3 base passes / 42 partial / 3 not-run, 24 bounded follow-up passes and all MapLibre
 tasks open. The original 104-task/32-section scope and NO-GO remain in force.
+
+## Pinned annotation and StatCan metadata continuation
+
+Read docs/qualification/annotation-continuation/report.md and verification.json.
+The exact 553-file snapshot passes 473 Python, 304 Node and 70 Rust tests, all nine
+stages, offline source-only reproduction, 17 post-reconstruction native worker
+checks and the CPU browser annotation/history walkthrough. Original normalizer
+identities are unchanged; metadata review grants no units, crosswalk, partner
+analysis, source rights or admission. Importer/mineral source research returned
+proxy CONNECT 403; the saved domain draft still requires publication.
+
+Continue the complete order sequentially. Next connect the actual layer controls
+to the semantic layer registry, saved presentation and provenance; retain exact
+comparison scope and current access. Complete source packs and genuine dossiers,
+remaining graph/chart/imagery/model/index profiles and production/recovery/release
+engineering. Missing owner/model/adjudication/hardware inputs gate only their own
+acceptance. All 104 tasks and 32 D1 sections remain active; 83 release gates are open.

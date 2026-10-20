@@ -1,5 +1,5 @@
 {
-  "scope": "T01\u2013T48 unchanged",
+  "scope": "T01–T48 unchanged",
   "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
   "releaseDecision": "no-go",
   "tasks": [
@@ -345,10 +345,10 @@
       "task": "T20",
       "title": "Qualify the materials source pack",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+      "revision": "sha256:a7873b7d5bcf5fb0af6763e3cacf43702607662ed2a2233ba7f00c57bc680dcf",
       "status": "partial",
-      "workPerformed": "Genuine Comtrade, GLEIF and StatCan metadata/series inputs normalize exact values; scalar codes, periods and unqualified classification/units remain separate; suppressed missing values are unknown. Source-pack continuation: forty-eight genuine EPA facility query results preserve distinct FRS IDs, exact JSON spans, accepted name/state scope and transient query IDs. Legal entity, ownership, capability, material and coordinates remain unqualified; forged capability replay refuses.",
-      "evidence": "docs/qualification/current/python.log",
+      "workPerformed": "Genuine Comtrade, GLEIF and StatCan metadata/series inputs normalize exact values; scalar codes, periods and unqualified classification/units remain separate; suppressed missing values are unknown. Source-pack continuation: forty-eight genuine EPA facility query results preserve distinct FRS IDs, exact JSON spans, accepted name/state scope and transient query IDs. Legal entity, ownership, capability, material and coordinates remain unqualified; forged capability replay refuses. Added an evidence-bound StatCan review that resolves the fixed coordinate against actual retained dimension members, preserves exact UTF-8 member/footnote locators and refuses ambiguous or conflicting metadata. Unit/scalar, crosswalk, partner and action-rights qualification remain open.",
+      "evidence": "docs/qualification/annotation-continuation/report.md",
       "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
       "nextAction": "Complete importer/mineral adapters, StatCan units/editions/partners and exact source rights; adjudicate EPA/GLEIF/facility/material relationships and complete the genuine materials dossier.",
       "supplementalEvidence": {
@@ -636,10 +636,10 @@
       "task": "T37",
       "title": "Complete evidence, comparisons and saved investigations",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:f9304a999751ede37e88a1523f220b47d1b8f66c68c0969ccb83cbf310a7771e",
+      "revision": "sha256:a7873b7d5bcf5fb0af6763e3cacf43702607662ed2a2233ba7f00c57bc680dcf",
       "status": "partial",
-      "workPerformed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen.",
-      "evidence": "docs/qualification/full-continuation/report.md",
+      "workPerformed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step’s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass.",
+      "evidence": "docs/qualification/annotation-continuation/report.md",
       "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
       "nextAction": "Complete genuine product/native graph/chart/imagery/compare workflows, rights-aware media and all remaining linked interactions.",
       "supplementalEvidence": {

@@ -1,0 +1,16 @@
+✔ private narrative revisions preserve old bytes, ordering and signed zero; stale writers and corruption refuse (40.132005ms)
+✔ narrative state excludes commands, transient sessions, external URLs and unbounded growth (78.319227ms)
+✔ ordered browser steps retain exact products/cutoffs and restore old revisions with a fresh session (81.224013ms)
+✔ recorded narrative reopen calls only retained reads; revocation hides notes and never substitutes data (40.463929ms)
+✔ narrative routes require their feature gate and cannot accept arbitrary saved bodies (15.527843ms)
+✔ explicit narrative update pins new annotation revisions while older steps reopen original bytes (41.828483ms)
+✔ pinned annotation inspection preserves exact revision, signed-zero coordinates and evidence selection (3.488706ms)
+✔ malformed, wrong-projection and duplicate pinned annotation displays refuse (0.67292ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 492.235717

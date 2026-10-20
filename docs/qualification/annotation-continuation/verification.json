@@ -1,0 +1,75 @@
+{
+  "schema": "wls.annotation-source-review-checkpoint.v1",
+  "sourceRevision": "sha256:a7873b7d5bcf5fb0af6763e3cacf43702607662ed2a2233ba7f00c57bc680dcf",
+  "sourceFiles": 553,
+  "recordedAt": "2026-10-20T01:41:50.678306+00:00",
+  "localStages": 9,
+  "pythonTests": 473,
+  "nodeTests": 304,
+  "rustTests": 70,
+  "upstreamSourcePins": 154,
+  "postReconstructionRuntimeTests": 17,
+  "sourceOnlyOfflineReproduction": "pass; same host and preprovisioned hashed wheel/npm/Cargo caches",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:a7873b7d5bcf5fb0af6763e3cacf43702607662ed2a2233ba7f00c57bc680dcf",
+    "files": 557,
+    "archive_digest": "sha256:2e00fc28ddeeee21d4727c3aa8db051244a8af7fdf5d65260f63463fe2ef9b7d",
+    "release_accepted": false
+  },
+  "browser": "Chromium154 CPU SwiftShader; two authored products, explicit step update, exact historical annotation display, linked evidence; no external requests",
+  "artifacts": [
+    {
+      "path": "docs/qualification/current/checks.json",
+      "sha256": "ce87f16b9e36b9829a8bba22763017ceae7eb5c27d1d77d29b54d6d677c571fd"
+    },
+    {
+      "path": "docs/qualification/current/clean-checkout.json",
+      "sha256": "cf5481067fc96959e308c238a89c35c12a8bfe8cb7ded7cdc92cd39b431c76de"
+    },
+    {
+      "path": "docs/qualification/current/private-package.json",
+      "sha256": "4c77187dacc31ba7797a4acd4bd33b1a52e03ec196e77ef39b25c84885c51840"
+    },
+    {
+      "path": "docs/qualification/current/release-gate.json",
+      "sha256": "02786f39979fe711b0b0ac60952e47a0ae6bb002e5baf3a5613955451755e0a4"
+    },
+    {
+      "path": "docs/qualification/annotation-continuation/narrative-browser.json",
+      "sha256": "5d0af6aff48d99170e96a1f10f7bfded8af2ff9b54bfb98973f4ebd2716be187"
+    },
+    {
+      "path": "docs/qualification/annotation-continuation/post-reconstruction-runtime.log",
+      "sha256": "5ecf96ea4a94911783f98692ee08cf80a678d6fb1be9309126197916c7032110"
+    },
+    {
+      "path": "source-registry/reviews/statcan-series-2026-10-20.json",
+      "sha256": "4bd397f541e5bbbc313cd92965fc661f5364d43c317199a5bf53f75106d1ca45"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/qualification/annotation-continuation/narrative-browser.png",
+      "sha256": "eb1b6bf8fcc88efb6e440a7b43bdf5bcaa57f9d1620100f5b4f482d29931bfe5",
+      "visuallyInspected": false
+    },
+    {
+      "path": "docs/qualification/annotation-continuation/narrative-panel.png",
+      "sha256": "37265f4849c0d4fd02c7e2b0a71c42842d33d177d44b23eb21a04f0dbad435ac",
+      "visuallyInspected": true
+    },
+    {
+      "path": "docs/qualification/annotation-continuation/pinned-annotation.png",
+      "sha256": "4532b9530a68d66ac3c51a884548c6f06ffbd00b2d1f16e008015f3c211c77ee",
+      "visuallyInspected": true
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "scope": "Private CPU engineering checkpoint; no genuine source/admission, model/benchmark, production, hardware or AT acceptance."
+}

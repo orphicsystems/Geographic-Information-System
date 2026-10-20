@@ -1,0 +1,13 @@
+{
+  "schema": "wls.source-research-network-observation.v1",
+  "source": "usgs-minerals-index",
+  "observation": "HTTPS proxy CONNECT returned 403; no source response body received",
+  "interpretation": "Environment transport refusal, not source absence or licence decision",
+  "draftDomainsAdded": [
+    "ised-isde.canada.ca",
+    "www.usgs.gov"
+  ],
+  "draftSaved": true,
+  "requiresPublish": true,
+  "sourceQualification": false
+}

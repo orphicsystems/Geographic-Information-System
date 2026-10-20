@@ -108,3 +108,23 @@ test('narrative routes require their feature gate and cannot accept arbitrary sa
  const enabled=await server(t,reader);
  assert.equal((await enabled.send('/api/narrative',{action:'append',parentRef:null,title:'Forged',view:view()})).status,400);
 });
+
+test('explicit narrative update pins new annotation revisions while older steps reopen original bytes',async t=>{
+ const reader=fixtureReader(await readFile('fixtures/synthetic/investigations.json','utf8'));
+ const {send}=await server(t,reader);
+ const p=(await send('/api/projection?product=corridor&cutoff='+cutoff)).value.projection;
+ const draft={id:'draft:history',parentRevision:null,author:'fixture:author',reason:'Original hypothesis',
+  geometry:{type:'Point',coordinates:[-0,42]},frame:'EPSG:4326/lon-lat',evidenceRefs:[p.rows[0].id],status:'draft'};
+ const a=await send('/api/annotation',draft);assert.equal(a.status,200);
+ assert.equal((await send('/api/saved-view',{projectionId:p.id,narrative:{title:'Original step',note:'Candidate interpretation'},readRequestId:null})).status,200);
+ const first=await send('/api/narrative',{action:'append',parentRef:null,title:'Annotation history'});assert.equal(first.status,200);
+ const b=await send('/api/annotation',{...draft,parentRevision:0,reason:'Later hypothesis',geometry:{type:'Point',coordinates:[1,43]}});assert.equal(b.status,200);
+ const second=await send('/api/narrative',{action:'replace',parentRef:first.value.ref,index:0});assert.equal(second.status,200);
+ assert.notEqual(first.value.ref,second.value.ref);
+ const old=await send('/api/narrative/restore',{ref:first.value.ref,index:0});assert.equal(old.status,200);
+ assert.equal(old.value.annotations[0].assertionId,a.value.assertionId);assert.equal(old.value.annotations[0].reason,'Original hypothesis');
+ assert(Object.is(old.value.annotations[0].geometry.coordinates[0],-0));
+ const current=await send('/api/narrative/restore',{ref:second.value.ref,index:0});assert.equal(current.status,200);
+ assert.equal(current.value.annotations[0].assertionId,b.value.assertionId);assert.equal(current.value.annotations[0].reason,'Later hypothesis');
+ assert.deepEqual((await send('/api/narrative?ref='+first.value.ref)).value.steps[0].annotationRefs,[a.value.assertionId]);
+});

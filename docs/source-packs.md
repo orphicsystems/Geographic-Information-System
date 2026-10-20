@@ -10,6 +10,7 @@ production rights grant. Original normalizers and their retained rows are unchan
 | `seaway-notices` | Thirty entries from the English general-notice index, exact per-entry byte spans, season/notice IDs, displayed dates and PDF references | Notice bodies, regional shipping/radio coverage, reviewed revision links and effective restrictions |
 | `echo-facilities` | Forty-eight EPA facility query results with FRS IDs, reported addresses/codes and exact per-facility JSON byte spans | Legal-entity/ownership/material relationships, code editions, geospatial/temporal interpretation and action rights |
 | `ted-notice-documents` | Additive eForms 1.13 lot-level document references with original-language declarations, restrictions, exact source locators and inert URI handling | Actual authorized attachment acquisition, hostile PDF/archive extraction, genuine amendment pairs and decisions |
+| `statcan-series` review | Exact retained metadata joins the fixed series coordinate to four dimension members, unit/classification codes and scoped footnotes | Reviewed unit codeset/scalar conversion, classification edition/material crosswalk, partner breakdown, rights and admission |
 
 All new rows remain candidates until existing Ledger admission. A title is not a
 restriction, weekly carrier context is not a shipment delay, and an EPA name hit
@@ -66,3 +67,22 @@ No actual source rights, notice predecessor/effectivity or canonical admission i
 implied. Bounded attempts retain retry/cancellation outcomes. EPA terms research
 still returns HTTP 503. See `attachment-inspection.md` and the full-continuation
 report; the whole genuine source packs remain unaccepted.
+
+## StatCan coordinate review
+
+The create-only `statcan-series` review profile binds the original series and
+metadata capture digests, source clocks and fixed endpoints. Dimension position IDs
+resolve `7.1.6.1.0.0.0.0.0.0` to Ontario, Import, Basic and industrial chemical,
+plastic and rubber products, and All countries. Structural JSON locators preserve
+exact UTF-8 byte spans, including French labels. Conflicting dimension/member IDs,
+terminated selections, frequency mismatches and ambiguous footnote links refuse.
+The same footnote ID in different table/dimension scopes remains distinct.
+
+The retained metadata declares unit code 81, classification C15 and NAPCS 2022
+footnotes. These are source declarations, not a reviewed unit map or material
+crosswalk. Scalar code 3 and decimal precision 0 remain unapplied. The original
+import footnote distinguishes province of clearance from consumption. HTML in
+footnotes is inert text; links are not fetched. Offsetless release text stays a
+representation, and all-country totals remain ineligible for concentration analysis.
+The existing normalizer output and canonical identities are unchanged. No review
+draft grants any of the six rights actions, ACL access or admission.
