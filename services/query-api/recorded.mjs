@@ -40,6 +40,7 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
  projectionRefs=Object.freeze({...projectionRefs});
  const deliveries=new WeakMap();
  const scientificBackend=createRetainedScientificResults(ledger,{pins:scientificPins,authorizeProjection:authorizeScientificProjection});
+ const hasScientificPins=scientificPins.some(pin=>pin.occurrenceRefs.length>0);
  for(const pin of scientificPins){
   if(purpose===undefined||pin.purpose!==purpose||projectionRefs[pin.product]!==pin.projectionRef)
    fail('rights-blocked','Scientific pins must match the reader product, projection and explicit purpose');
@@ -206,6 +207,7 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
  }
  return {
   get hasSpatialAssetPins(){return hasSpatialAssetPins;},
+  get hasScientificPins(){return hasScientificPins;},
   spatialAssetChoices,spatialAssetContext,authorizeSpatialAsset,spatialAssetBytes,
   async currentPolicyEpoch(options={}){const b=boundedRead(ledger,options);return policyEpoch(b.ledger);},
   async frozenRetrieval(product,cutoff,registryRefs,scope,{argumentRefs=[],temporalScope=null,contractProfile=null,signal,deadline}={}){

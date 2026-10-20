@@ -2,10 +2,35 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sha} from '../adapters/persistent-ledger.mjs';
 import {createRetainedScientificResults} from '../services/query-api/scientific-results.mjs';
+import {createServer} from '../services/query-api/server.mjs';
 import {jsonWire} from '../contracts/json-wire.ts';
 import {parseRecordedReaderBindings} from '../services/query-api/reader-bindings.mjs';
 
 const at='2026-10-19T00:00:00Z',projectionRef='fixture:bounded-scientific-view';
+
+for(const expire of [false,true])test('scientific HTTP shares one deadline through final serialization: '+expire,async t=>{
+ let clock=100,deadline,armed=false;
+ t.mock.method(performance,'now',()=>clock);
+ const value=new Proxy({scope:'authored HTTP boundary fixture',privateValue:'retained-numerical-input'},{
+  ownKeys(target){if(armed&&expire)clock=deadline;return Reflect.ownKeys(target);},
+ });
+ const reader={
+  async scientificContext(_args,options){
+   deadline=options.deadline;assert.equal(deadline,8100);assert.ok(options.signal instanceof AbortSignal);
+   clock+=500;return value;
+  },
+  async authorizeDelivery(received,options){
+   assert.equal(received,value);assert.equal(options.deadline,deadline);armed=true;
+   return {validUntil:Number.MAX_SAFE_INTEGER};
+  },
+ };
+ const server=createServer(reader);await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ try{
+  const response=await fetch('http://127.0.0.1:'+server.address().port+'/v2/scientific-context?product=corridor');
+  assert.equal(response.status,expire?400:200);const body=await response.json();
+  assert.equal(Object.hasOwn(body,'privateValue'),!expire);
+ }finally{server.closeAllConnections();await new Promise(r=>server.close(r));}
+});
 const pin=()=>({product:'materials',projectionRef,purpose:'fixture:read',inputCutoff:at,occurrenceRefs:[]});
 const args=()=>({product:'materials',projectionRef,cutoff:new Date().toISOString()});
 function fixture(){

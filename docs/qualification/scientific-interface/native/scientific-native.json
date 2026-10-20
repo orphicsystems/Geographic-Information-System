@@ -1,0 +1,19 @@
+{
+  "schema": "wls.scientific-native-check.v1",
+  "status": "pass",
+  "scope": "Actual Ledger/NCP and native HTTP inspection with authored numerical/permission declarations and Xvfb/lavapipe software rendering. No physical GPU, production, genuine source rights or named AT qualification.",
+  "sourceRevision": "sha256:73f387339cd784b0dfc3a7ccd5317d833259a603ec5e0dbba0cf82b81acf99ab",
+  "binarySha256": "8a0595b13871dfde74ea885d8ff0017f726954a1cb58b845e807e2297d20827a",
+  "xvfbSha256": "14e8ec7d8209bbaf105f9ade27a80b65f01709346690d18fbadb6116ada34912",
+  "softwareIcdSha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+  "screenshot": "/workspace/World-Logistics-System/docs/qualification/scientific-interface/native/native-retained-scientific-results.png",
+  "screenshotSha256": "75083115de1bbd54477e1fa4840155c83fdef314569a1b28e6a2bc46557ff035",
+  "checks": {
+    "eightNativeOutcomes": "pass",
+    "millisecondProjectionCutoff": "pass",
+    "noAnalysisOrAdmissionDuringReads": "pass",
+    "independentScientificRevocationClears": "pass",
+    "independentProductRemainsReadable": "pass",
+    "softwareRendererObserved": "pass"
+  }
+}

@@ -1,0 +1,10 @@
+SCIENTIFIC_NATIVE_INSPECTED: accepted wls:ncp:execution-0c4a8bcd8ed64061b130b0b7a1615475
+SCIENTIFIC_NATIVE_INSPECTED: held wls:ncp:execution-4c03cf9c8c2d4282b029021c07a55380
+SCIENTIFIC_NATIVE_INSPECTED: refused wls:ncp:execution-f7a4de180bdc420c9af2da299e07d4ee
+SCIENTIFIC_NATIVE_INSPECTED: failed wls:ncp:execution-6194232a0fd34c1ba75e806a63f1f135
+SCIENTIFIC_NATIVE_INSPECTED: cancelled wls:ncp:execution-d688f86d5b6942c68021596ea3d0b9f4
+SCIENTIFIC_NATIVE_INSPECTED: evaluate wls:ncp:execution-e810292f27a8409882cd5a3eea373fb6
+SCIENTIFIC_NATIVE_INSPECTED: unavailable wls:ncp:execution-4e8146a1777f4c5c8a82ef60b164642c
+SCIENTIFIC_NATIVE_INSPECTED: replay wls:ncp:execution-5b2427faec6741c687a81f3f96fce2b0
+SCIENTIFIC_NATIVE_READY_FOR_REVOCATION
+SCIENTIFIC_NATIVE_PASSED: eight actual native receipts; current scientific-source loss cleared history/detail; independent product remains present

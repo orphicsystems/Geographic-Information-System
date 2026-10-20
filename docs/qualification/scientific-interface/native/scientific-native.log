@@ -1,0 +1,11 @@
+SCIENTIFIC_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan
+SCIENTIFIC_NATIVE_INSPECTED: accepted wls:ncp:execution-13dceb240a1141878a7a81fbcc913144
+SCIENTIFIC_NATIVE_INSPECTED: held wls:ncp:execution-793b806f43c241f4ab3255b74acb5700
+SCIENTIFIC_NATIVE_INSPECTED: refused wls:ncp:execution-a79ee662865b42aebbf99e0a5c50a511
+SCIENTIFIC_NATIVE_INSPECTED: failed wls:ncp:execution-a0ef1702d01d41aab03a465f11c643f4
+SCIENTIFIC_NATIVE_INSPECTED: cancelled wls:ncp:execution-d2a75362a5ee4bf3b3c62993f54c2817
+SCIENTIFIC_NATIVE_INSPECTED: evaluate wls:ncp:execution-a07534f172de46949cf454e94b4a4f06
+SCIENTIFIC_NATIVE_INSPECTED: unavailable wls:ncp:execution-cabb63a761744e8eaa5c194bb1fbf9a3
+SCIENTIFIC_NATIVE_INSPECTED: replay wls:ncp:execution-47dbd9c0c9664b1fa1a48880d79e38d1
+SCIENTIFIC_NATIVE_READY_FOR_REVOCATION
+SCIENTIFIC_NATIVE_PASSED: eight actual native receipts; current scientific-source loss cleared history/detail; independent product remains present

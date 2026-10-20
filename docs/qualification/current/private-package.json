@@ -1,8 +1,8 @@
 {
   "schema": "wls.private-package-check.v1",
   "status": "pass",
-  "source_revision": "sha256:acb917a6b27d16506ab7d0a739a6434f6a10a68623e454588706b3804e1c5c42",
-  "files": 762,
-  "archive_digest": "sha256:fc5219a5148644c8cc866e06c443ed7d7538f9de546f27e1a0970011cd2603e2",
+  "source_revision": "sha256:73f387339cd784b0dfc3a7ccd5317d833259a603ec5e0dbba0cf82b81acf99ab",
+  "files": 772,
+  "archive_digest": "sha256:0f5a2c1c5e21b2680e9df5dfb7384c0b320f9d0fb4bdbcc20fecdc334e16ad0d",
   "release_accepted": false
 }

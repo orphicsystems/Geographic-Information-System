@@ -7,6 +7,7 @@ pub mod saved_views;
 pub mod map_contract;
 pub mod numeric;
 pub mod scientific;
+pub mod retained_science;
 
 pub mod findings;
 pub mod results;

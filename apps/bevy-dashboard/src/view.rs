@@ -193,10 +193,7 @@ pub fn require_same_vertical_frame(a: &str, b: &str) -> Result<(), String> {
 }
 pub fn fetch(product: &str, cutoff: &str) -> Result<Value, String> {
     if !matches!(product, "corridor" | "materials" | "procurement")
-        || cutoff.len() != 20
-        || !cutoff
-            .bytes()
-            .all(|b| b.is_ascii_digit() || b"-:TZ".contains(&b))
+        || crate::results::utc_millis(cutoff).is_none()
     {
         return Err("invalid_view_request".into());
     }
@@ -205,6 +202,14 @@ pub fn fetch(product: &str, cutoff: &str) -> Result<Value, String> {
 pub(crate) fn fetch_read(path:&str)->Result<Value,String>{
     if path.len()>4096||path.contains(['\r','\n'])||!(path.starts_with("/v1/projection?")||path.starts_with("/v2/findings-context?")||path.starts_with("/v1/retrieval-artifact?id=")){return Err("invalid_read_route".into());}
     http_read(path,None,Duration::from_secs(2))
+}
+pub(crate) fn fetch_scientific(scope:&crate::retained_science::Scope,reference:Option<&str>)->Result<Value,String>{
+ let encode=|s:&str|s.bytes().map(|b|if b.is_ascii_alphanumeric()||b"-_.~".contains(&b){(b as char).to_string()}else{format!("%{b:02X}")}).collect::<String>();
+ let mut path=format!("/v2/scientific-context?product={}&projectionRef={}&cutoff={}",
+  encode(&scope.product),encode(&scope.projection_ref),encode(&scope.cutoff));
+ if let Some(r)=reference{path.push_str("&ref=");path.push_str(&encode(r));}
+ if path.len()>4096{return Err("scientific_request_budget".into());}
+ http_read(&path,None,Duration::from_secs(10))
 }
 fn retrieval_artifact(reference:&str)->Result<Value,String>{
  if reference.is_empty()||reference.len()>256{return Err("retrieval_candidate_ref".into());}
@@ -228,8 +233,20 @@ pub(crate) fn fetch_retrieval(payload:&Value,retained_only:bool)->Result<Value,S
     }else{(Value::Null,Value::Null)};
     Ok(serde_json::json!({"schema":"wls.native-retrieval-view.v1","envelope":result,"selectedEvidence":candidate,"packetMapping":mapping,"packetSidecar":sidecar}))
 }
+fn query_port(value:Option<&str>)->Result<u16,String>{
+    let Some(value)=value else{return Ok(8173);};
+    if value.is_empty()||value.len()>5||!value.bytes().all(|b|b.is_ascii_digit()){return Err("invalid_query_port".into());}
+    value.parse::<u16>().ok().filter(|p|*p>=1024).ok_or("invalid_query_port".into())
+}
 fn http_read(path:&str,body:Option<&[u8]>,timeout:Duration)->Result<Value,String>{
-    let address = SocketAddr::from(([127, 0, 0, 1], 8173));
+    // Trusted process configuration changes only the local port, never host,
+    // route, request method, purpose or scientific owner pins.
+    let configured=match std::env::var("WLS_QUERY_PORT"){
+        Ok(value)=>Some(value),Err(std::env::VarError::NotPresent)=>None,
+        Err(_)=>return Err("invalid_query_port".into()),
+    };
+    let port=query_port(configured.as_deref())?;
+    let address = SocketAddr::from(([127, 0, 0, 1], port));
     let deadline = std::time::Instant::now() + timeout;
     let mut stream = TcpStream::connect_timeout(&address, timeout)
         .map_err(|_| "disconnected_fixture_service")?;
@@ -239,7 +256,7 @@ fn http_read(path:&str,body:Option<&[u8]>,timeout:Duration)->Result<Value,String
     stream
         .set_write_timeout(Some(timeout))
         .map_err(|_| "write_timeout_setup")?;
-    let request=if let Some(b)=body{format!("POST {path} HTTP/1.0\r\nHost: 127.0.0.1:8173\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",b.len())}else{format!("GET {path} HTTP/1.0\r\nHost: 127.0.0.1:8173\r\nConnection: close\r\n\r\n")};
+    let request=if let Some(b)=body{format!("POST {path} HTTP/1.0\r\nHost: 127.0.0.1:{port}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",b.len())}else{format!("GET {path} HTTP/1.0\r\nHost: 127.0.0.1:{port}\r\nConnection: close\r\n\r\n")};
     stream
         .write_all(request.as_bytes())
         .map_err(|_| "fixture_write_failed")?;
@@ -358,6 +375,14 @@ impl Bridge {
 }
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn configured_query_port_is_only_a_bounded_local_port() {
+        assert_eq!(super::query_port(None).unwrap(),8173);
+        assert_eq!(super::query_port(Some("48173")).unwrap(),48173);
+        for value in ["","0","80","65536","-1","8173/path","https://example.com","8173\r\nHost: other"] {
+            assert!(super::query_port(Some(value)).is_err());
+        }
+    }
     use super::*;
     fn fixture() -> Value {
         let b = codec::parse(include_str!(

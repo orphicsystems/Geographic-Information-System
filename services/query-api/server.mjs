@@ -12,6 +12,9 @@ export function createServer(reader){
    const permit=status===200?await reader.authorizeDelivery?.(value,options):undefined;
    const bytes=jsonWire(value);
    if(Buffer.byteLength(bytes)>1048576)throw new QueryError('limit-exceeded','Response exceeds the bounded read profile');
+   if(status===200&&(options.signal?.aborted
+    ||options.deadline!==undefined&&performance.now()>=options.deadline))
+    throw new QueryError('unavailable','Read cancelled or its delivery budget expired');
    // Generic fixture readers can have no authorizer. A returned recorded permit
    // must still be live after serialization, immediately before HTTP commit.
    try{optionalDeliveryPermit(permit);}catch{throw new QueryError('rights-blocked','Current access permission expired before delivery');}
@@ -48,7 +51,8 @@ export function createServer(reader){
     }
     const abort=new AbortController();req.once('aborted',()=>abort.abort());
     res.once('close',()=>{if(!res.writableEnded)abort.abort();});
-    return await send(200,await reader.scientificContext(args,{signal:abort.signal}),{signal:abort.signal});
+    const options={signal:abort.signal,deadline:performance.now()+8000};
+    return await send(200,await reader.scientificContext(args,options),options);
    }
    if(url.pathname==='/v2/findings-context'){
     if(typeof reader.findingsContext!=='function')throw new QueryError('unavailable','Findings context unbound');

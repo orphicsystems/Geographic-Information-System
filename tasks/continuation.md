@@ -619,3 +619,13 @@ now have owner-configured exact projection links, current source/view fences and
 HTTP/MCP access without scientific execution or admission. No renderer changed.
 Continue actual native/browser inspection and remaining independent work; all 104
 tasks and 32 D1 sections remain tracked, release NO-GO with 83 open gates.
+
+
+## Retained scientific interface checkpoint
+
+Read docs/qualification/scientific-interface/report.md and verification.json. Frozen source `sha256:73f387339cd784b0dfc3a7ccd5317d833259a603ec5e0dbba0cf82b81acf99ab` passes nine stages
+(818 Python / 626 Node / 86 Rust), same-host offline reconstruction, 219 upstream
+pins, 17 rebind checks and a private archive. CPU Chromium and llvmpipe native
+walkthroughs inspect eight actual retained outcomes and independent scientific
+source revocation with no inspection analysis/admission. Continue remaining domain
+graph/chart/composition and broader workflows; release NO-GO with 83 open gates.

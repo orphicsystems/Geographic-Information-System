@@ -10,6 +10,8 @@ import {retainDocument,pipelineCall,analyzeRetained} from '../../services/pipeli
 import {retainProjection,recordedReader} from '../../services/query-api/recorded.mjs';
 import {createServer} from '../../services/query-api/server.mjs';
 import {createMcp} from '../../services/query-api/mcp.mjs';
+import {createMapServer} from '../../services/map-browser-bff/server.mjs';
+import {scientificHistory,scientificDetail} from '../../contracts/map-workbench/scientific.ts';
 
 export async function exerciseScientificReads(ledger,{entries,cutoff,purpose,authority,conditions,calls}){
  const prefix='fixture:scientific-read:',projectionRef=prefix+'projection',product='materials';
@@ -61,6 +63,7 @@ export async function exerciseScientificReads(ledger,{entries,cutoff,purpose,aut
  pins[0].occurrenceRefs.push(run.id);
  await assert.rejects(reader.scientificContext({...scope,ref:run.id}),/owner-pinned/);
  const history=await reader.scientificContext(scope);
+ const displayScope={...scope,inputCutoff:cutoff},displayHistory=scientificHistory(history,displayScope);
  assert.equal(history.schema,'wls.scientific-result-history.v1');
  assert.equal(history.association,'owner-configured');assert.equal(history.entries.length,entries.length);
  assert.equal((await reader.authorizeDelivery(history)).validUntil,activation);
@@ -68,6 +71,9 @@ export async function exerciseScientificReads(ledger,{entries,cutoff,purpose,aut
  assert.throws(()=>{history.entries[0].disposition='completed-by-reader';},TypeError);
  for(const entry of entries){
   const detail=await reader.scientificContext({...scope,ref:entry.id});
+  const selected=displayHistory.entries.find(e=>e.occurrenceRef===entry.id);
+  assert.equal(scientificDetail(detail,displayScope,displayHistory.purpose,selected).executionId,
+   entry.occurrence.execution.execution_id);
   assert.equal(detail.entry.disposition,entry.disposition);
   assert.equal(detail.entry.nativeStatus,entry.status);
   assert.equal(detail.entry.occurrenceDigest,sha(originals.get(entry.id)));
@@ -138,6 +144,42 @@ export async function exerciseScientificReads(ledger,{entries,cutoff,purpose,aut
   assert.equal((await client.callTool({name:'wls_execute',arguments:{}})).isError,true);
  }finally{
   await client.close();await mcp.close();web.closeAllConnections();await new Promise(resolve=>web.close(resolve));
+ }
+ const map=createMapServer(reader,{initialCutoff:scope.cutoff});
+ await new Promise(resolve=>map.server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+map.server.address().port;
+ try{
+  const boot=await(await fetch(origin+'/api/session',{method:'POST',
+   headers:{origin,'content-type':'application/json','x-wls-bootstrap':map.bootstrap},
+   body:JSON.stringify({client:'map-workbench'})})).json();
+  assert.ok(boot.capabilities.includes('retained-scientific-results'));
+  const headers={'x-wls-session':boot.sessionToken},get=path=>fetch(origin+path,{headers});
+  assert.equal((await get('/api/projection?'+new URLSearchParams({product,cutoff:scope.cutoff}))).status,200);
+  const path='/api/scientific-result?'+new URLSearchParams({ref:original.id});
+  assert.equal((await get(path)).status,400,'Detail requires this session’s current history');
+  const historyResponse=await get('/api/scientific-results');
+  assert.equal(historyResponse.status,200);scientificHistory(await historyResponse.json(),displayScope);
+  const detailResponse=await get(path);
+  assert.equal(detailResponse.status,200);
+  scientificDetail(await detailResponse.json(),displayScope,displayHistory.purpose,displayHistory.entries[0]);
+  assert.equal((await get(path+'&ref='+encodeURIComponent(original.id))).status,400);
+  assert.equal((await get('/api/scientific-results?product=materials')).status,400);
+  assert.equal((await get('/api/state')).status,200);
+  // Independent scientific source permission is rechecked by ordinary view
+  // polling even though the product's separate source still permits display.
+  const m=(await ledger.read(original.id)).row.data.candidate.assertion.metadata;
+  const sourceQ=(await ledger.read(m.inputRefs[0])).row.data.candidate.assertion.metadata.accessBinding.qualificationRef;
+  hook=(id,item)=>{
+   if(id===sourceQ){
+    const q=JSON.parse(item.bytes);q.allowedPurposes=['fixture:unqualified'];
+    item.bytes=Buffer.from(jsonWire(q));item.row.data.candidate.provenance.artifactDigest=sha(item.bytes);
+   }return item;
+  };
+  const denied=await get('/api/state');assert.equal(denied.status,403);assert.equal((await denied.json()).code,'access-revoked');
+  assert.equal(map.state().projectionId,'unavailable');
+  hook=null;
+ }finally{
+  hook=null;map.server.closeAllConnections();await new Promise(resolve=>map.server.close(resolve));
  }
  assert.equal(calls.filter(c=>c==='analyze').length,executions);
  assert.equal((await ledger.list()).length,count);

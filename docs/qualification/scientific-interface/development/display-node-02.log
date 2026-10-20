@@ -1,0 +1,74 @@
+✔ scientific display shared contract: bounded-history (4.607973ms)
+✔ scientific display shared contract: native-detail-0 (2.833772ms)
+✔ scientific display shared contract: native-detail-1 (1.514249ms)
+✔ scientific display shared contract: native-detail-2 (1.37195ms)
+✔ scientific display shared contract: native-detail-3 (1.223541ms)
+✔ scientific display shared contract: native-detail-4 (1.486689ms)
+✔ scientific display shared contract: native-detail-5 (1.189972ms)
+✔ scientific display shared contract: native-detail-6 (1.003558ms)
+✔ scientific display shared contract: native-detail-7 (1.739801ms)
+✔ scientific display shared contract: empty-pins (0.605031ms)
+✔ scientific display shared contract: wrong-product (0.752307ms)
+✔ scientific display shared contract: wrong-projection (0.446908ms)
+✔ scientific display shared contract: wrong-cutoff (0.847157ms)
+✔ scientific display shared contract: purpose-not-text (0.424856ms)
+✔ scientific display shared contract: derived-link-invented (0.381171ms)
+✔ scientific display shared contract: extra-command (0.405096ms)
+✔ scientific display shared contract: larger-budget (0.451545ms)
+✔ scientific display shared contract: no-limitations (0.384175ms)
+✔ scientific display shared contract: future-availability (0.535448ms)
+✔ scientific display shared contract: invalid-calendar (0.370786ms)
+✔ scientific display shared contract: unknown-clock (0.364586ms)
+✔ scientific display shared contract: completed-without-result (0.398707ms)
+✔ scientific display shared contract: cancelled-with-acceptance (0.46842ms)
+✔ scientific display shared contract: bench-with-scientific-acceptance (0.670166ms)
+✔ scientific display shared contract: wrong-operation (0.425026ms)
+✔ scientific display shared contract: unbound-occurrence (0.956107ms)
+✔ scientific display shared contract: unknown-disposition (0.398266ms)
+✔ scientific display shared contract: wrong-selection (1.155251ms)
+✔ scientific display shared contract: different-purpose (1.211554ms)
+✔ scientific display shared contract: forged-physical-acceptance (1.060751ms)
+✔ scientific display shared contract: forged-physical-claim (1.530433ms)
+✔ scientific display shared contract: forged-stronger-source-binding (1.188039ms)
+✔ scientific display shared contract: accepted-without-correction (1.15453ms)
+✔ scientific display shared contract: held-with-reconciliation (1.194588ms)
+✔ scientific display shared contract: refused-with-result (0.979341ms)
+✔ scientific display shared contract: refused-with-worker-receipt (1.26344ms)
+✔ scientific display shared contract: bench-overclaim (1.126448ms)
+✔ scientific display shared contract: replay-independent (1.383166ms)
+✔ scientific display shared contract: replay-success-invented (1.186697ms)
+✔ scientific display shared contract: missing-state-units (1.646183ms)
+✔ scientific display shared contract: wrong-detail-identity (1.374363ms)
+✔ scientific display shared contract: extra-detail-field (1.132647ms)
+✖ scientific display keeps scientific refusal distinct from failed computation and Bench availability (9.066457ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 42
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.53008
+
+✖ failing tests:
+
+test at tests/scientific-display.test.mjs:23:1
+✖ scientific display keeps scientific refusal distinct from failed computation and Bench availability (9.066457ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(d.output.unavailable.length>0)
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/scientific-display.test.mjs:33:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -18,6 +18,7 @@ import {savedInvestigation,publicSaved,narrative,writeSaved} from './saved-inves
 import {readNarrative,reviseNarrative} from './narratives.mjs';
 import {layerRegistry,projectionBinding,currentPresentation,authorizePair} from './layers.mjs';
 import {mapTime} from '../../contracts/map-workbench/time.ts';
+import {scientificHistory,scientificDetail} from '../../contracts/map-workbench/scientific.ts';
 import {AnnotationStore} from './annotations.mjs';
 import {deliveryPermit} from '../pipeline/delivery-permit.mjs';
 import {createAssetTransport,AssetTransportError} from './assets.mjs';
@@ -118,6 +119,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
  const restoreSaved=(session,{saved,projection:p,comparisonProjection:comparison,result})=>{
   const layers=layerRegistry(p,comparison??null,saved.layerPresentation??null);
   assetTransport?.invalidateAll();
+  for(const s of sessions.values()){s.scientificHistory=null;s.scientificSequence=(s.scientificSequence??0)+1;}
   projection=p;comparisonProjection=comparison??null;domainIds=p.rows.map(r=>r.id);session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=saved.read;session.readGuard=result;
   state={...state,...saved.state,generation:state.generation+1,selectedId:saved.state.selectedId,selectionOrigin:'restore',staleSelection:saved.state.selectedId!==null&&!domainIds.includes(saved.state.selectedId)};
   state.layers=layers;
@@ -170,6 +172,9 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    if(req.headers.host!==`127.0.0.1:${port}`)throw Error('host-refused');
    if(!req.url?.startsWith('/')||req.url.startsWith('//')||req.url.length>4096)throw Error('request-target-refused');
    const url=new URL(req.url,origin);
+   const scientificDeadline=['/api/scientific-results','/api/scientific-result'].includes(url.pathname)
+    ?performance.now()+8000:undefined;
+   if(scientificDeadline!==undefined)responseDeadline=scientificDeadline;
    if(req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')throw Error('origin-refused');
    const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript'],'/app.css':['app.css','text/css'],'/map-worker.js':['map-worker.js','text/javascript'],'/annotation-marker.png':['annotation-marker.png','image/png']};
    if(req.method==='GET'&&Object.hasOwn(staticFiles,url.pathname)){
@@ -179,7 +184,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(req.headers.origin!==origin||bootUsed||!equal(req.headers['x-wls-bootstrap'],bootstrap)||sessions.size>=1)throw Error('bootstrap-refused');
     const input=await body(req);if(Object.keys(input).join(',')!=='client'||input.client!=='map-workbench')throw Error('client-refused');
     bootUsed=true;const sessionToken=token();sessions.set(sessionToken,{expiresAt:clock()+sessionTtlMs,requests:0,mutations:0,retrievalRefs:new Set(),retrievalTokens:new Map()});
-    return send(200,{sessionToken,expiresAt:clock()+sessionTtlMs,capabilities:['view','draft-annotation','saved-view',...(enableNarratives&&storageRoot?['private-narrative']:[]),...(retrievalPurpose&&typeof reader.retrieval==='function'?['retrieval-read']:[]),...(typeof reader.findingsContext==='function'?['scoped-findings']:[]),...(spatialAssets?['retained-spatial-assets']:[])],state});
+    return send(200,{sessionToken,expiresAt:clock()+sessionTtlMs,capabilities:['view','draft-annotation','saved-view',...(enableNarratives&&storageRoot?['private-narrative']:[]),...(retrievalPurpose&&typeof reader.retrieval==='function'?['retrieval-read']:[]),...(typeof reader.findingsContext==='function'?['scoped-findings']:[]),...(spatialAssets?['retained-spatial-assets']:[]),...(reader.hasScientificPins===true&&typeof reader.scientificContext==='function'?['retained-scientific-results']:[])],state});
    }
    const native=['/native/event','/native/state'].includes(url.pathname);
    if(native){if(req.headers.origin||!equal(req.headers['x-wls-native'],nativeCapability))throw Error('native-capability-refused');}
@@ -212,8 +217,10 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(key==='choice')return await assetTransport.issueChoice(context,url.searchParams.get(key),{signal:requestAbort.signal});
     return await assetTransport.issue(context,url.searchParams.get(key),{signal:requestAbort.signal});
    }
-   authorization.add(await authorizePair(reader,projection,comparisonProjection,{signal:requestAbort.signal}));
-   const deliverInspection=async(value,binding,product,comparison,deadline)=>{
+   authorization.add(await authorizePair(reader,projection,comparisonProjection,{
+    signal:requestAbort.signal,...(scientificDeadline===undefined?{}:{deadline:scientificDeadline}),
+   }));
+   const deliverInspection=async(value,binding,product,comparison,deadline,checkSelection=()=>{})=>{
     const options={signal:requestAbort.signal,...(deadline===undefined?{}:{deadline})};
     if(deadline!==undefined)responseDeadline=Math.min(responseDeadline,deadline);
     authorization.add(await reader.authorizeDelivery?.(value,options));
@@ -226,9 +233,27 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(requestAbort.signal.aborted||res.destroyed)throw Error('cancelled');
     if(deadline!==undefined&&performance.now()>=deadline)throw Error('execution-inspection-time-budget');
     if(Buffer.byteLength(jsonWire(value))>1048576)throw Error('inspection-output-budget');
+    checkSelection();
     return send(200,value);
    };
-   if(req.method==='GET'&&url.pathname==='/api/state'&&!url.search){await restoreAnnotations();const session=sessions.get(req.headers['x-wls-session']);if(session.readGuard)authorization.add(await reader.authorizeDelivery?.(session.readGuard));for(const g of session.narrativeGuards??[]){authorization.add(await authorizePair(reader,g.projection,g.comparisonProjection));if(g.result)authorization.add(await reader.authorizeDelivery?.(g.result));}authorization.add(await authorizePair(reader,projection,comparisonProjection));return send(200,{state,annotations:[...annotations.values()].filter(a=>annotationVisible(a))});}
+   if(req.method==='GET'&&url.pathname==='/api/state'&&!url.search){
+    await restoreAnnotations();const session=sessions.get(req.headers['x-wls-session']);
+    if(session.readGuard)authorization.add(await reader.authorizeDelivery?.(session.readGuard));
+    if(session.scientificHistory){
+     const h=session.scientificHistory;
+     if(h.binding!==projection||h.comparison!==comparisonProjection||h.product!==state.product||h.binding.cutoff!==state.cutoff){
+      session.scientificHistory=null;
+     }else{
+      const deadline=performance.now()+3000;responseDeadline=Math.min(responseDeadline,deadline);
+      authorization.add(await reader.authorizeDelivery(h.value,{signal:requestAbort.signal,deadline}));
+      if(session.scientificHistory!==h||projection!==h.binding||comparisonProjection!==h.comparison)
+       throw Error('stale-scientific-view');
+     }
+    }
+    for(const g of session.narrativeGuards??[]){authorization.add(await authorizePair(reader,g.projection,g.comparisonProjection));if(g.result)authorization.add(await reader.authorizeDelivery?.(g.result));}
+    authorization.add(await authorizePair(reader,projection,comparisonProjection));
+    return send(200,{state,annotations:[...annotations.values()].filter(a=>annotationVisible(a))});
+   }
    if(req.method==='GET'&&url.pathname==='/native/state'&&!url.search)return send(200,{state});
    if(req.method==='GET'&&url.pathname==='/api/projection'){
     if(url.searchParams.has('effectiveAt')||(url.searchParams.has('mode')&&url.searchParams.get('mode')!=='system-available-as-of'))throw Error('unsupported-time-mode');
@@ -245,7 +270,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(requestedGeneration!==state.generation)throw Error('stale-query-generation');
     assetTransport?.invalidateAll();
     projection=data;comparisonProjection=comparison;domainIds=data.rows.map(r=>r.id);
-    for(const session of sessions.values()){session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=null;session.readGuard=null;}
+    for(const session of sessions.values()){session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=null;session.readGuard=null;session.scientificHistory=null;session.scientificSequence=(session.scientificSequence??0)+1;}
     state={...state,generation:state.generation+1,product:url.searchParams.get('product')??'corridor',lastEvent:{origin:'web',action:'projection-load',requestId:'projection:'+data.id},projectionId:data.id,cutoff:data.cutoff,staleSelection:state.selectedId!==null&&!domainIds.includes(state.selectedId)};
     state.layers=layers;
     return send(200,{projection,comparisonProjection,state});
@@ -271,6 +296,41 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     const binding=projection,product=state.product,comparison=comparisonProjection,deadline=performance.now()+3000;
     const value=await reader.executionContext({product:state.product,projectionRef:binding.admissionRef,cutoff:binding.cutoff},{...(detail?{ref}:{}),signal:requestAbort.signal});
     return await deliverInspection(value,binding,product,comparison,deadline);
+   }
+   if(req.method==='GET'&&['/api/scientific-results','/api/scientific-result'].includes(url.pathname)){
+    const detail=url.pathname==='/api/scientific-result';
+    if(detail?[...url.searchParams.keys()].join(',')!=='ref':url.search)throw Error('scientific-inspection-query');
+    const ref=detail?url.searchParams.get('ref'):null;
+    if(detail&&(typeof ref!=='string'||!/^wls:ncp:execution-[0-9a-f]{32}$/.test(ref)))
+     throw Error('scientific-inspection-reference');
+    if(reader.hasScientificPins!==true||!projection?.admissionRef||!projection.inputCutoff
+     ||typeof reader.scientificContext!=='function'||typeof reader.authorizeDelivery!=='function')
+     throw Error('scientific-inspection-unavailable');
+    const session=sessions.get(req.headers['x-wls-session']);
+    const binding=projection,product=state.product,comparison=comparisonProjection,deadline=scientificDeadline;
+    const scope={product,projectionRef:binding.admissionRef,cutoff:binding.cutoff,inputCutoff:binding.inputCutoff};
+    const history=detail?session.scientificHistory:null;
+    const selected=history?.entries.find(entry=>entry.occurrenceRef===ref);
+    if(detail&&(!history||history.binding!==binding||history.comparison!==comparison
+     ||history.product!==product||!selected))throw Error('scientific-history-required');
+    if(history)authorization.add(await reader.authorizeDelivery(history.value,{signal:requestAbort.signal,deadline}));
+    const sequence=(session.scientificSequence??0)+1;session.scientificSequence=sequence;
+    const value=await reader.scientificContext({product,projectionRef:binding.admissionRef,
+     cutoff:binding.cutoff,...(detail?{ref}:{})},{signal:requestAbort.signal,deadline});
+    const checked=detail?scientificDetail(value,scope,history.purpose,selected):scientificHistory(value,scope);
+    if(sequence!==session.scientificSequence||detail&&session.scientificHistory!==history)
+     throw Error('stale-scientific-selection');
+    if(history)authorization.add(await reader.authorizeDelivery(history.value,{signal:requestAbort.signal,deadline}));
+    const sent=await deliverInspection(value,binding,product,comparison,deadline,()=>{
+     if(sequence!==session.scientificSequence||detail&&session.scientificHistory!==history)
+      throw Error('stale-scientific-selection');
+    });
+    // Keep one original history guard, which covers every still-displayed
+    // entry and its selected detail. A narrow detail cannot replace that guard.
+    if(!detail&&sequence===session.scientificSequence&&projection===binding&&comparisonProjection===comparison
+     &&state.cutoff===binding.cutoff&&sessions.get(req.headers['x-wls-session'])===session)
+     session.scientificHistory={value,binding,comparison,product,entries:checked.entries,purpose:checked.purpose};
+    return sent;
    }
    if(req.method==='GET'&&url.pathname==='/api/read-recipes'&&!url.search){
     if(!retrievalPurpose||typeof reader.retrieval!=='function'||!projection?.admissionRef)throw Error('retrieval-unavailable');
@@ -408,7 +468,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     }
    }
    throw Error('route-or-capability-not-registered');
-  }catch(error){if(res.headersSent||res.destroyed){if(!res.writableFinished)res.destroy();return;}if(error.code==='rights-blocked'){assetTransport?.invalidateAll();projection=null;comparisonProjection=null;domainIds=[];for(const s of sessions.values()){s.retrievalRefs.clear();s.retrievalTokens.clear();s.savedRead=null;s.readGuard=null;s.narrativeGuards=[];}state={...state,layers:[],projectionId:'unavailable',selectedId:null,staleSelection:true,generation:state.generation+1};return send(403,{schema:'wls.map-error.v1',status:'refused',code:'access-revoked',retryable:false});}send(error instanceof AssetTransportError?error.status:400,{schema:'wls.map-error.v1',status:'refused',code:error.message?.match(/^[a-z][a-z0-9_-]{0,80}$/)?error.message:'request-unavailable',retryable:false});}
+  }catch(error){if(res.headersSent||res.destroyed){if(!res.writableFinished)res.destroy();return;}if(error.code==='rights-blocked'){assetTransport?.invalidateAll();projection=null;comparisonProjection=null;domainIds=[];for(const s of sessions.values()){s.retrievalRefs.clear();s.retrievalTokens.clear();s.savedRead=null;s.readGuard=null;s.narrativeGuards=[];s.scientificHistory=null;s.scientificSequence=(s.scientificSequence??0)+1;}state={...state,layers:[],projectionId:'unavailable',selectedId:null,staleSelection:true,generation:state.generation+1};return send(403,{schema:'wls.map-error.v1',status:'refused',code:'access-revoked',retryable:false});}send(error instanceof AssetTransportError?error.status:400,{schema:'wls.map-error.v1',status:'refused',code:error.message?.match(/^[a-z][a-z0-9_-]{0,80}$/)?error.message:'request-unavailable',retryable:false});}
  });
  server.once('close',()=>assetTransport?.close());
  return {server,bootstrap,nativeCapability,resetSession(){assetTransport?.invalidateAll();sessions.clear();state={...state,session:token(),generation:state.generation+1,seen:[]};},state:()=>structuredClone(state)};
