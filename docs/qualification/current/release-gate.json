@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:a7873b7d5bcf5fb0af6763e3cacf43702607662ed2a2233ba7f00c57bc680dcf",
+  "sourceRevision": "sha256:0a50ec670b7d3d296f4bcbdb1d32ad64691f32764114680687b709fe43dc29c0",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -406,7 +406,7 @@
     {
       "requirement": "M06",
       "status": "open",
-      "reason": "Bind actual plugin visibility/order/opacity to the single registry; full editing and rollback."
+      "reason": "Extend the fixed point registry to qualified grouped/style/asset families; complete broader annotation editing, geometry conflicts and rollback workflows."
     },
     {
       "requirement": "M07",
@@ -441,7 +441,7 @@
     {
       "requirement": "M13",
       "status": "open",
-      "reason": "Connect full authoritative M06 registry persistence/provenance/rights and every selected layer family; qualify actual control keyboard/lifecycle behavior."
+      "reason": "Extend the same control/registry to each separately qualified asset family and grouped style/legend workflow; complete source-specific rights/frame metadata and named accessibility/memory acceptance."
     },
     {
       "requirement": "M14",

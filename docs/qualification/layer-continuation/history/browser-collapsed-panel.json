@@ -1,0 +1,13 @@
+{
+  "schema": "wls.layer-registry-browser-check.v1",
+  "status": "fail",
+  "scope": "Authored synthetic CPU Chromium interaction, not genuine source, physical GPU or named assistive-technology acceptance.",
+  "checks": [],
+  "externalRequests": [],
+  "errors": [],
+  "sourceRevision": "sha256:50c5abf51f5f10aea2e888a66493d03b0503a7655483dab9882d5c51c04fa039",
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "failure": "locator.uncheck: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('checkbox', { name: 'Show current evidence', exact: true })\u001b[22m\n",
+  "visibleStatus": "3 records · 2026-10-18T17:00:00Z"
+}

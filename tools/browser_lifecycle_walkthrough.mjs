@@ -5,7 +5,7 @@ import {createServer} from 'node:http';
 import {createHash} from 'node:crypto';
 const {chromium}=await import(process.env.WLS_PLAYWRIGHT_MODULE??'playwright');
 const executable=process.env.WLS_CHROMIUM_EXECUTABLE;if(!executable)throw Error('EXPLICIT_CPU_BROWSER_EXECUTABLE_REQUIRED');
-const out='docs/qualification/full-continuation';await mkdir(out,{recursive:true});
+const out=process.env.WLS_OBSERVATION_DIRECTORY??'docs/qualification/full-continuation';await mkdir(out,{recursive:true});
 const source=`
 import * as gl from 'maplibre-gl';
 import {localLayerControl} from './apps/map-workbench/layer-control.ts';
@@ -27,8 +27,10 @@ window.run=async()=>{
   await loaded(map);const owner=new MapLifecycle(map,m=>errors.push(m));
   const listenerCount=()=>Object.values(map._listeners??{}).reduce((n,list)=>n+list.length,0);
   const initialListeners=listenerCount();
-  owner.localPointLayers(name=>data(name,cycle));
-  const layers=localLayerControl(m=>errors.push(m));owner.control('layers',layers);owner.control('layers',localLayerControl(m=>errors.push(m)));
+  const hostPresentation=[{id:'records',visible:false,opacity:.35,order:1},{id:'previous',visible:true,opacity:.85,order:0}];
+  owner.localPointLayers(name=>data(name,cycle),cycle===0?undefined:()=>hostPresentation);
+  const binding=cycle===0?undefined:{intent:()=>{throw Error('UNREQUESTED_LAYER_INTENT');},describe:id=>({order:id==='records'?1:0,available:true,text:'Authored lifecycle fixture; no source rights grant.'})};
+  const layers=localLayerControl(m=>errors.push(m),binding);owner.control('layers',layers);owner.control('layers',localLayerControl(m=>errors.push(m)));
   const timeline=new TimeSliderControl({startDate:new Date('2026-10-18T01:00:00Z'),endDate:new Date('2026-10-18T17:00:00Z'),initialDate:new Date('2026-10-18T17:00:00Z'),sources:[],autoPlay:false,granularity:'hour',granularities:['hour']});
   timeline.addSource=()=>{throw Error('SOURCE_DISCOVERY_DISABLED');};owner.control('time',timeline);
   owner.control('swipe',new SwipeControl({leftLayers:['previous'],rightLayers:['records']}));
@@ -36,6 +38,7 @@ window.run=async()=>{
   const controls=map._controls.length;
   map.setLayoutProperty('records','visibility','none');map.setPaintProperty('records','circle-opacity',.35);map.moveLayer('records');
   for(let replacement=0;replacement<3;replacement++){
+   if(cycle>0){map.setLayoutProperty('records','visibility','visible');map.setPaintProperty('records','circle-opacity',1);}
    const ready=new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('STYLE_TIMEOUT')),10000);map.once('style.load',()=>{clearTimeout(timer);resolve();});});
    owner.replaceStyle(style());await ready;
    check(map.getLayer('records')&&map.getLayer('previous'),'LAYERS_NOT_RESTORED');
@@ -56,7 +59,7 @@ window.run=async()=>{
   // MapLibre 6.15 retains one known shared RTL dispatcher per JS realm. It is
   // owned by the page session, not leaked once per map/style replacement.
   check(workers.size===1,'SHARED_WORKER_MEMBERSHIP');check(!document.querySelector('canvas'),'ORPHAN_CANVAS');
-  observations.push({cycle,styleReplacements:3,controlsBefore:controls,controlsAfter:0,sharedWorkers:workers.size,aborted});
+  observations.push({cycle,presentationOwner:cycle===0?'local-lifecycle':'host-registry',styleReplacements:3,controlsBefore:controls,controlsAfter:0,sharedWorkers:workers.size,aborted});
  }
  gl.getGlobalDispatcher().remove(true);await new Promise(r=>setTimeout(r,100));
  check(workers.size===0,'SESSION_WORKER_NOT_RELEASED');

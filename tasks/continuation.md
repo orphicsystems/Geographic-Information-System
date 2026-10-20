@@ -320,3 +320,22 @@ comparison scope and current access. Complete source packs and genuine dossiers,
 remaining graph/chart/imagery/model/index profiles and production/recovery/release
 engineering. Missing owner/model/adjudication/hardware inputs gate only their own
 acceptance. All 104 tasks and 32 D1 sections remain active; 83 release gates are open.
+
+## Host layer registry and exact comparison continuation
+
+Read docs/qualification/layer-continuation/report.md and verification.json, and
+docs/map-workbench/layer-registry.md. The fixed two-layer host registry, closed
+TS/Python/Rust presentation event, saved-view v3 exact comparison, access fences,
+keyboard controls and owned plugin cleanup are implemented. Original v1/v2 views
+and narrative hashes remain readable; no new source or execution authority exists.
+All nine stages, 473 Python / 319 Node / 70 Rust tests, offline reconstruction,
+17 post-reconstruction native checks and three CPU browser harnesses pass for
+the 557-file snapshot. The private source package has 561 members.
+
+Continue the complete order sequentially. Next finish temporal selection/UI
+contracts and the selected time control: synchronize exact committed cutoff and
+separate effective/observed roles, bounded playback, debounce/cancellation and saved
+scope. Time-slider 1.8.7 groups ordinal dates by hour/day granularity; do not silently
+lose exact availability instants or present a snapped marker as the canonical cutoff.
+Broader source/dossier/asset/graph/chart/imagery/model/index and production/recovery/
+release engineering remain active, alongside the specific missing inputs.

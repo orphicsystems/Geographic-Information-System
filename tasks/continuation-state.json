@@ -9,7 +9,7 @@
   "active_run": "codex-full-continuation-03152a33c8fd",
   "lease_until": "2026-10-20T02:25:18.612552Z",
   "release_decision": "no-go",
-  "next_step": "Continue all 104 tasks/32 D1 sections sequentially. Next connect actual layer controls to the semantic layer registry and persisted presentation/provenance, then source packs and all remaining graph/chart/imagery/model/index/production/release criteria. Official importer/mineral requests are proxy CONNECT 403; two domains are saved in the environment draft but require publication. Current verified draft: docs/qualification/annotation-continuation/verification.json; 83 release gates remain open.",
+  "next_step": "Continue all 104 tasks/32 D1 sections sequentially. Next finish availability/effective-time UI contracts and selected time-control synchronization, debounce/cancellation and saved scope; then all source packs, broader assets/graph/chart/imagery/model/index and production/release criteria. Actual time-slider 1.8.7 collapses ordinal dates within one granularity unit; do not silently lose precise record times or invent source-clock semantics. Current verified draft: docs/qualification/layer-continuation/verification.json. The official importer/mineral domain draft still requires publication; 83 release gates remain open.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
@@ -36,15 +36,15 @@
   "audit": "docs/order-audit.json",
   "last_draft_checkpoint": {
     "branch": "codex/bounded-attachment-draft",
-    "source_revision": "sha256:a7873b7d5bcf5fb0af6763e3cacf43702607662ed2a2233ba7f00c57bc680dcf",
-    "report": "docs/qualification/annotation-continuation/report.md",
-    "verification": "docs/qualification/annotation-continuation/verification.json",
+    "source_revision": "sha256:0a50ec670b7d3d296f4bcbdb1d32ad64691f32764114680687b709fe43dc29c0",
+    "report": "docs/qualification/layer-continuation/report.md",
+    "verification": "docs/qualification/layer-continuation/verification.json",
     "status": "unmerged-review-draft",
     "python_tests": 473,
-    "node_tests": 304,
+    "node_tests": 319,
     "rust_tests": 70,
-    "recorded_at": "2026-10-20T01:41:50.678306+00:00",
-    "scope": "Previous PDF/capture/narrative/lifecycle checkpoint plus exact pinned annotation display/update and retained StatCan metadata review. Full order remains open.",
+    "recorded_at": "2026-10-20T01:57:27.817815+00:00",
+    "scope": "Bounded capture/narrative/source review plus host-owned point-layer state, exact saved comparison and current revocation. Full order remains open.",
     "pull_request": "https://github.com/notationsystems/World-Logistics-System/pull/1"
   }
 }

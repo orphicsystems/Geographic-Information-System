@@ -636,10 +636,10 @@
       "task": "T37",
       "title": "Complete evidence, comparisons and saved investigations",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:a7873b7d5bcf5fb0af6763e3cacf43702607662ed2a2233ba7f00c57bc680dcf",
+      "revision": "sha256:0a50ec670b7d3d296f4bcbdb1d32ad64691f32764114680687b709fe43dc29c0",
       "status": "partial",
-      "workPerformed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step’s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass.",
-      "evidence": "docs/qualification/annotation-continuation/report.md",
+      "workPerformed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step’s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass. Saved-view v3 also retains the exact comparison snapshot and host-owned point-layer presentation; comparison revocation clears both layer contexts. Current CPU browser checks include keyboard order/opacity and exact restore.",
+      "evidence": "docs/qualification/layer-continuation/report.md",
       "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
       "nextAction": "Complete genuine product/native graph/chart/imagery/compare workflows, rights-aware media and all remaining linked interactions.",
       "supplementalEvidence": {

@@ -42,5 +42,56 @@
     "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:request\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"camera\",\"payload\":{\"longitude\":-0.0,\"latitude\":43.0,\"zoom\":4}}",
     "valid": true,
     "digest": "sha256:3b7d7ccf01e2336d95fe3073cb3d28c0b4b60cf9459c13b122c0c0fdb00e0330"
+  },
+  {
+    "name": "layer-presentation",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": true,
+    "digest": "sha256:e779f9ddbcba86584abf7b39abe0410a2bdde48ab91026ef98c41fdf2a7b812b"
+  },
+  {
+    "name": "layer-v1-profile-refused",
+    "raw": "{\"schema\":\"wls.map-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-profile-command-refused",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"camera\",\"payload\":{\"longitude\":0,\"latitude\":0,\"zoom\":1}}",
+    "valid": false
+  },
+  {
+    "name": "layer-rights-injection",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1,\"rightsRef\":\"forged\"},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-duplicate-id",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1},{\"id\":\"records\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-duplicate-order",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":1}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-boolean-opacity",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":true,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-negative-opacity",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":-0.01,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-order-beyond-profile",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":2},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0}]}}",
+    "valid": false
+  },
+  {
+    "name": "layer-hidden-source-injection",
+    "raw": "{\"schema\":\"wls.map-layer-event.v1\",\"requestId\":\"fixture:layers\",\"session\":\"fixture:session\",\"generation\":1,\"capability\":\"view\",\"origin\":\"web\",\"action\":\"layer-presentation\",\"payload\":{\"projectionId\":\"fixture:projection\",\"layers\":[{\"id\":\"records\",\"visible\":false,\"opacity\":0.4,\"order\":1},{\"id\":\"previous\",\"visible\":true,\"opacity\":0,\"order\":0},{\"id\":\"arbitrary-source\",\"visible\":true,\"opacity\":1,\"order\":2}]}}",
+    "valid": false
   }
 ]

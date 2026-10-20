@@ -48,3 +48,8 @@ adapter owns its formerly anonymous listeners and delayed update timer. Host sty
 replacement snapshots state before MapLibre batches its next styledata event.
 Full saved layer-registry/provenance, memory budgets and accessibility qualification
 remain separate M11/M13 work.
+
+The subsequent [point-layer registry](layer-registry.md) adds host-owned visibility,
+opacity/order, source details and exact saved comparison bindings. Saved-view v3
+steps retain that state; historical v1/v2 steps remain unchanged. The fixed two-layer
+profile does not complete all asset families, memory or accessibility acceptance.

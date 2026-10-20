@@ -1,4 +1,5 @@
 /** Own one map's fixed local sources, controls and listeners through replacement. */
+import {layerPresentation,type LayerPresentation} from '../../contracts/map-workbench/layer-presentation.ts';
 export class MapLifecycle {
  private disposed=false;
  private listeners:Array<()=>void>=[];
@@ -31,11 +32,12 @@ export class MapLifecycle {
   // style, including a visibility/opacity change made in the same frame.
   this.capturePresentation?.();this.map.setStyle(style,{diff:false});
  }
- localPointLayers(data:(name:string)=>any){
+ localPointLayers(data:(name:string)=>any,hostPresentation?:()=>LayerPresentation[]){
   if(this.capturePresentation)throw Error('map-layers-already-owned');
   let rebuilding=false;
   const presentation=new Map<string,{visible:string;opacity:number;order:number}>();
   const capture=()=>{
+   if(hostPresentation)return; // The host registry owns this profile's state.
    if(rebuilding||this.disposed||!['records','previous'].every(id=>this.map.getLayer(id)))return;
    const order=this.map.getStyle?.()?.layers?.map((l:any)=>l.id)??[];
    for(const id of ['records','previous']){
@@ -46,6 +48,10 @@ export class MapLifecycle {
   this.capturePresentation=capture;this.listen('styledata',capture);
   const refresh=()=>{
    if(this.disposed||!this.map.isStyleLoaded())return;
+   if(hostPresentation){
+    presentation.clear();
+    for(const row of layerPresentation(hostPresentation()))presentation.set(row.id,{visible:row.visible?'visible':'none',opacity:row.opacity,order:row.order});
+   }
    rebuilding=true;
    try{for(const name of ['records','previous'])try{
     if(!this.map.getSource(name)){this.map.addSource(name,{type:'geojson',data:data(name)});this.sources.add(name);}

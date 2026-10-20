@@ -15,6 +15,7 @@ import {reduce,annotationRevision} from '../../contracts/map-workbench/state.ts'
 import {fixtureReader,QueryError} from '../query-api/query.mjs';
 import {savedInvestigation,publicSaved,narrative,writeSaved} from './saved-investigation.mjs';
 import {readNarrative,reviseNarrative} from './narratives.mjs';
+import {layerRegistry,projectionBinding,currentPresentation,authorizePair} from './layers.mjs';
 const assets=resolve(import.meta.dirname,'../../local-results/map-workbench');
 const token=()=>randomBytes(32).toString('base64url');
 const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length===b.length&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
@@ -32,7 +33,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
  const recipes=catalog(readRecipes).recipes;
  const bootstrap=token(),nativeCapability=token(),sessions=new Map();let bootUsed=false;
  let state={schema:'wls.map-view.v1',session:token(),generation:0,projectionId:'unloaded',cutoff:initialCutoff,selectedId:null,selectionOrigin:'restore',seen:[],staleSelection:false,camera:{longitude:-81,latitude:43,zoom:6},layers:[]};
- let domainIds=[],projection=null,annotations=new Map(),mutations=Promise.resolve();
+ let domainIds=[],projection=null,comparisonProjection=null,annotations=new Map(),mutations=Promise.resolve();
  const serial=fn=>{const p=mutations.then(fn);mutations=p.catch(()=>{});return p;};
  let restored=null;
  const restoreAnnotations=()=>restored??=(async()=>{
@@ -62,8 +63,15 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
  const authorizedSavedValue=async value=>{
   const saved=savedInvestigation(value);
   const p=await reader.query(new URLSearchParams({product:saved.state.product,cutoff:saved.state.cutoff,limit:'100',snapshot:saved.state.projectionId}));
-  if(p.id!==saved.state.projectionId||(p.admissionRef??null)!==saved.projectionRef||p.dataMode!==saved.dataMode||p.nextCursor)throw Error('saved-projection-unavailable');
+  if(p.id!==saved.state.projectionId||p.cutoff!==saved.state.cutoff||(p.admissionRef??null)!==saved.projectionRef||p.dataMode!==saved.dataMode||p.nextCursor)throw Error('saved-projection-unavailable');
   await reader.authorizeDelivery?.(p);
+  let comparison=null;
+  if(saved.comparison){
+   const c=saved.comparison;
+   comparison=await reader.query(new URLSearchParams({product:c.product,cutoff:c.cutoff,limit:'100',snapshot:c.projectionId}));
+   if(comparison.id!==c.projectionId||comparison.cutoff!==c.cutoff||(comparison.admissionRef??null)!==c.projectionRef||comparison.dataMode!==c.dataMode||comparison.nextCursor)throw Error('saved-comparison-unavailable');
+  }
+  await authorizePair(reader,p,comparison);
   let result=null;
   if(saved.read){
    if(typeof reader.reopenRetrieval!=='function'||saved.read.request.requested_scope.purpose!==retrievalPurpose)throw Error('saved-read-unavailable');
@@ -72,14 +80,16 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    if(!['complete','partial'].includes(result.operation_status)||!result.outputs?.length||result.attempt_id!==saved.read.attemptId||result.semantic_snapshot_ref!==saved.read.semanticSnapshot)throw Error('saved-read-unavailable');
    await reader.authorizeDelivery?.(result);
   }
-  await reader.authorizeDelivery?.(p);if(result)await reader.authorizeDelivery?.(result);return {saved,projection:p,result};
+  await authorizePair(reader,p,comparison);if(result)await reader.authorizeDelivery?.(result);return {saved,projection:p,comparisonProjection:comparison,result};
  };
  const authorizedSaved=async()=>authorizedSavedValue(await boundedFile(resolve(storageRoot,'saved-view.json')));
- const restoreSaved=(session,{saved,projection:p,result})=>{
-  projection=p;domainIds=p.rows.map(r=>r.id);session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=saved.read;session.readGuard=result;
+ const restoreSaved=(session,{saved,projection:p,comparisonProjection:comparison,result})=>{
+  const layers=layerRegistry(p,comparison??null,saved.layerPresentation??null);
+  projection=p;comparisonProjection=comparison??null;domainIds=p.rows.map(r=>r.id);session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=saved.read;session.readGuard=result;
   state={...state,...saved.state,generation:state.generation+1,selectedId:saved.state.selectedId,selectionOrigin:'restore',staleSelection:saved.state.selectedId!==null&&!domainIds.includes(saved.state.selectedId)};
+  state.layers=layers;
   if(result){issueRefs(session,result);if(result.page?.next_token)session.retrievalTokens.set(result.page.next_token,saved.read.request.request_id+'\0'+digest(saved.read.selection));}
-  return {saved:publicSaved(saved),state,projection,result};
+  return {saved:publicSaved(saved),state,projection,comparisonProjection,result};
  };
  const publicNarrative=async(revision,session)=>{
   session.narrativeGuards=[];
@@ -93,7 +103,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    catch{steps.push({index,status:'unavailable',reason:'Pinned step or current access unavailable; no replacement requested.'});}
   }
   // Earlier awaited reads can become revoked while a later step is checked.
-  for(const {index,checked} of guards){try{await reader.authorizeDelivery?.(checked.projection);if(checked.result)await reader.authorizeDelivery?.(checked.result);}catch{steps[index]={index,status:'unavailable',reason:'Pinned step or current access unavailable; no replacement requested.'};}}
+  for(const {index,checked} of guards){try{await authorizePair(reader,checked.projection,checked.comparisonProjection);if(checked.result)await reader.authorizeDelivery?.(checked.result);}catch{steps[index]={index,status:'unavailable',reason:'Pinned step or current access unavailable; no replacement requested.'};}}
   if(recorded&&await reader.currentPolicyEpoch()!==epoch)throw new QueryError('rights-blocked','Narrative policy changed during delivery');
   session.narrativeGuards=guards.filter(g=>steps[g.index].status==='available').map(g=>g.checked);
   return {schema:'wls.private-narrative-view.v1',ref:revision.ref,parentRef:revision.value.parentRef,revision:revision.value.revision,
@@ -126,19 +136,24 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(++session.requests>2048||(req.method==='POST'&&++session.mutations>120))throw Error('session-request-budget');
     if(req.method==='POST'&&req.headers.origin!==origin)throw Error('mutation-origin-required');
    }
-   if(projection&&reader.authorizeDelivery)await reader.authorizeDelivery(projection);
-   if(req.method==='GET'&&url.pathname==='/api/state'&&!url.search){await restoreAnnotations();const session=sessions.get(req.headers['x-wls-session']);if(session.readGuard)await reader.authorizeDelivery?.(session.readGuard);for(const g of session.narrativeGuards??[]){await reader.authorizeDelivery?.(g.projection);if(g.result)await reader.authorizeDelivery?.(g.result);}if(projection)await reader.authorizeDelivery?.(projection);return send(200,{state,annotations:[...annotations.values()].filter(a=>a.evidenceRefs.every(ref=>projection&&domainIds.includes(ref)))});}
+   await authorizePair(reader,projection,comparisonProjection);
+   if(req.method==='GET'&&url.pathname==='/api/state'&&!url.search){await restoreAnnotations();const session=sessions.get(req.headers['x-wls-session']);if(session.readGuard)await reader.authorizeDelivery?.(session.readGuard);for(const g of session.narrativeGuards??[]){await authorizePair(reader,g.projection,g.comparisonProjection);if(g.result)await reader.authorizeDelivery?.(g.result);}await authorizePair(reader,projection,comparisonProjection);return send(200,{state,annotations:[...annotations.values()].filter(a=>a.evidenceRefs.every(ref=>projection&&domainIds.includes(ref)))});}
    if(req.method==='GET'&&url.pathname==='/native/state'&&!url.search)return send(200,{state});
    if(req.method==='GET'&&url.pathname==='/api/projection'){
     // Query and apply one revision atomically so a late request cannot overwrite
     // a more recent cutoff or native semantic event.
     const requestedGeneration=state.generation;
     const data=await reader.query(url.searchParams);await reader.authorizeDelivery?.(data);
+    const product=url.searchParams.get('product')??'corridor';
+    const comparison=state.product===product&&projection?.dataMode===data.dataMode?(projection.id===data.id?comparisonProjection:projection):null;
+    await authorizePair(reader,data,comparison);
+    const layers=layerRegistry(data,comparison,currentPresentation(state.layers));
     if(requestedGeneration!==state.generation)throw Error('stale-query-generation');
-    projection=data;domainIds=data.rows.map(r=>r.id);
+    projection=data;comparisonProjection=comparison;domainIds=data.rows.map(r=>r.id);
     for(const session of sessions.values()){session.retrievalRefs.clear();session.retrievalTokens.clear();session.savedRead=null;session.readGuard=null;}
     state={...state,generation:state.generation+1,product:url.searchParams.get('product')??'corridor',lastEvent:{origin:'web',action:'projection-load',requestId:'projection:'+data.id},projectionId:data.id,cutoff:data.cutoff,staleSelection:state.selectedId!==null&&!domainIds.includes(state.selectedId)};
-    return send(200,{projection,state});
+    state.layers=layers;
+    return send(200,{projection,comparisonProjection,state});
    }
    if(req.method==='GET'&&url.pathname==='/api/findings'&&!url.search){
     if(!projection?.admissionRef||typeof reader.findingsContext!=='function')throw Error('findings-unavailable');
@@ -255,20 +270,21 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
       if(checked.operation_status==='refused')throw new QueryError('rights-blocked','Saved read permission unavailable');
       if(!checked.outputs?.length||checked.attempt_id!==retainedRead.attemptId||checked.semantic_snapshot_ref!==retainedRead.semanticSnapshot)throw Error('saved-read-unavailable');await reader.authorizeDelivery?.(checked);
      }
-     const saved=savedInvestigation({schema:'wls.map-saved-view.v2',state:{product:state.product,cutoff:binding.cutoff,projectionId:binding.id,selectedId:state.selectedId,camera:state.camera},projectionRef:binding.admissionRef??null,dataMode:binding.dataMode,readOnly:true,narrative:input.narrative===undefined?{title:'Saved investigation',note:''}:narrative(input.narrative),read:retainedRead});
-     await serial(async()=>{await reader.authorizeDelivery?.(binding);if(generation!==state.generation||projection!==binding||session.expiresAt<=clock())throw Error('stale-saved-generation');await writeSaved(storageRoot,saved);});
-     await reader.authorizeDelivery?.(binding);if(retainedGuard)await reader.authorizeDelivery?.(retainedGuard);if(generation!==state.generation||projection!==binding||session.expiresAt<=clock())throw Error('stale-saved-generation');return send(200,publicSaved(saved));
+     const comparison=comparisonProjection;
+     const saved=savedInvestigation({schema:'wls.map-saved-view.v3',state:{product:state.product,cutoff:binding.cutoff,projectionId:binding.id,selectedId:state.selectedId,camera:state.camera},projectionRef:binding.admissionRef??null,dataMode:binding.dataMode,readOnly:true,narrative:input.narrative===undefined?{title:'Saved investigation',note:''}:narrative(input.narrative),read:retainedRead,layerPresentation:currentPresentation(state.layers),comparison:projectionBinding(comparison,state.product)});
+     await serial(async()=>{await authorizePair(reader,binding,comparison);if(generation!==state.generation||projection!==binding||session.expiresAt<=clock())throw Error('stale-saved-generation');await writeSaved(storageRoot,saved);});
+     await authorizePair(reader,binding,comparison);if(retainedGuard)await reader.authorizeDelivery?.(retainedGuard);if(generation!==state.generation||projection!==binding||session.expiresAt<=clock())throw Error('stale-saved-generation');return send(200,publicSaved(saved));
     }
     if(req.method==='GET'&&url.pathname==='/api/saved-view'||req.method==='POST'&&url.pathname==='/api/saved-view/restore'){
      if(req.method==='POST'&&Object.keys(await body(req)).length)throw Error('saved-restore-fields');
-     const generation=state.generation,{saved,projection:p,result}=await authorizedSaved();
+     const generation=state.generation,checked=await authorizedSaved();const {saved}=checked;
      if(generation!==state.generation||session.expiresAt<=clock())throw Error('stale-saved-generation');
      if(req.method==='GET')return send(200,publicSaved(saved));
-     return send(200,restoreSaved(session,{saved,projection:p,result}));
+     return send(200,restoreSaved(session,checked));
     }
    }
    throw Error('route-or-capability-not-registered');
-  }catch(error){if(error.code==='rights-blocked'){projection=null;domainIds=[];for(const s of sessions.values()){s.retrievalRefs.clear();s.retrievalTokens.clear();s.savedRead=null;s.readGuard=null;}state={...state,projectionId:'unavailable',selectedId:null,staleSelection:true,generation:state.generation+1};return send(403,{schema:'wls.map-error.v1',status:'refused',code:'access-revoked',retryable:false});}send(400,{schema:'wls.map-error.v1',status:'refused',code:error.message?.match(/^[a-z][a-z0-9_-]{0,80}$/)?error.message:'request-unavailable',retryable:false});}
+  }catch(error){if(error.code==='rights-blocked'){projection=null;comparisonProjection=null;domainIds=[];for(const s of sessions.values()){s.retrievalRefs.clear();s.retrievalTokens.clear();s.savedRead=null;s.readGuard=null;s.narrativeGuards=[];}state={...state,layers:[],projectionId:'unavailable',selectedId:null,staleSelection:true,generation:state.generation+1};return send(403,{schema:'wls.map-error.v1',status:'refused',code:'access-revoked',retryable:false});}send(400,{schema:'wls.map-error.v1',status:'refused',code:error.message?.match(/^[a-z][a-z0-9_-]{0,80}$/)?error.message:'request-unavailable',retryable:false});}
  });
  return {server,bootstrap,nativeCapability,resetSession(){sessions.clear();state={...state,session:token(),generation:state.generation+1,seen:[]};},state:()=>structuredClone(state)};
 }

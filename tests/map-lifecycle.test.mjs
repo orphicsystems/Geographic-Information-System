@@ -60,3 +60,14 @@ test('repeated replacement and failed plugins leave no active listeners, resourc
  }
  assert.equal(cleanup,20);assert.equal(errors,40);
 });
+test('host-owned presentation overrides transient map edits through style replacement',()=>{
+ const map=new MapDouble(),owner=new MapLifecycle(map,()=>{});
+ let host=[{id:'records',visible:false,opacity:.37,order:1},{id:'previous',visible:true,opacity:.8,order:0}];
+ const sync=owner.localPointLayers(()=>({type:'FeatureCollection',features:[]}),()=>host);
+ map.setLayoutProperty('records','visibility','visible');map.setPaintProperty('records','circle-opacity',1);
+ owner.replaceStyle({});assert.equal(map.getLayoutProperty('records','visibility'),'none');
+ assert.equal(map.getPaintProperty('records','circle-opacity'),.37);assert.deepEqual(map.order,['previous','records']);
+ host=[{id:'records',visible:true,opacity:.12,order:0},{id:'previous',visible:false,opacity:.8,order:1}];sync();
+ assert.equal(map.getLayoutProperty('records','visibility'),'visible');assert.equal(map.getLayoutProperty('previous','visibility'),'none');
+ assert.equal(map.getPaintProperty('records','circle-opacity'),.12);assert.deepEqual(map.order,['records','previous']);owner.dispose();
+});

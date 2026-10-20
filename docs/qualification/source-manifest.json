@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:a7873b7d5bcf5fb0af6763e3cacf43702607662ed2a2233ba7f00c57bc680dcf",
+  "revision": "sha256:0a50ec670b7d3d296f4bcbdb1d32ad64691f32764114680687b709fe43dc29c0",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -765,7 +765,7 @@
     },
     {
       "path": "apps/bevy-dashboard/src/map_contract.rs",
-      "sha256": "784c1c281d78218fa6fea47dc942d8fa7c5fc34b67ddd192f14781822d72f255"
+      "sha256": "fdc6035e2183fa6818f74e8311fb8b1a4d3e0bc4a4325e54708375f24fa32aba"
     },
     {
       "path": "apps/bevy-dashboard/src/numeric.rs",
@@ -805,7 +805,7 @@
     },
     {
       "path": "apps/map-workbench/app.ts",
-      "sha256": "f26d84e3ac29cb25251d897cb241ff626e169298d33f4c2672bc104bdc618011"
+      "sha256": "e11f65b0d11b65a1427d2c8ccc64c2aee3dc8bc150f2331e2a9d0cb19f7ce770"
     },
     {
       "path": "apps/map-workbench/findings.ts",
@@ -821,11 +821,11 @@
     },
     {
       "path": "apps/map-workbench/layer-control.ts",
-      "sha256": "89e4f317a76eaa236b9fa83440a35434254ce237fc97d2dc4b84853e8388cf16"
+      "sha256": "e82ad4e5973e4d7513768f33833bed15179dd31b92e8cefd04db96bbda534615"
     },
     {
       "path": "apps/map-workbench/lifecycle.ts",
-      "sha256": "0560c91629f5260263740ac1df3bfc2f69b2d7fcd5c89ab2bd1ff9d30ef7ea32"
+      "sha256": "a9f6aa73b5b288d308c47286eabb77bec6e46fc1eb95906b46e36392e99a2850"
     },
     {
       "path": "apps/map-workbench/pinned-annotations.ts",
@@ -837,7 +837,7 @@
     },
     {
       "path": "apps/map-workbench/style.css",
-      "sha256": "14fc1452b3f972995993027d5bab2ad8bc21ad3496bdb52fe2ca0964b6355543"
+      "sha256": "7d49523861644f2d12a2050429af6f87ce799e1466dcc033a6304a607c86cc44"
     },
     {
       "path": "contracts/codec.ts",
@@ -980,8 +980,12 @@
       "sha256": "86e52cf13202607458555e03b6fa54b465d17ed9fe07c86b5f85ce771f403f4d"
     },
     {
+      "path": "contracts/map-workbench/layer-presentation.ts",
+      "sha256": "cfcb16d7ea2022facc5956f7b033429f9b9232767a85e4ef9fc7136a2c38d87b"
+    },
+    {
       "path": "contracts/map-workbench/state.ts",
-      "sha256": "05d94cdd11a5e24b633ecb7de71546369128886ab72322643a376ba3f3668944"
+      "sha256": "79be2005f47ef96d180b2b966e65ec0d076294d13a45431de37993e9b59b5b01"
     },
     {
       "path": "contracts/measurement.ts",
@@ -1077,7 +1081,7 @@
     },
     {
       "path": "fixtures/map-workbench/events.json",
-      "sha256": "7efa80bc152377c7fa45554942d53029ac6488f70c93461c7f25f9aeebf49902"
+      "sha256": "0b599c26ac0c26e56eb5c5bed12670004599e7e23d8eead9c6ff9f155683639e"
     },
     {
       "path": "fixtures/offline-dossiers/corridor.json",
@@ -1317,7 +1321,7 @@
     },
     {
       "path": "python/wls/map_contract.py",
-      "sha256": "ec59757db9c25035abf3b7f8f4ceefa60bf8f94f2ed4af5166084549457e480a"
+      "sha256": "50aa0fcd58ca0b90796962f66a0537fdfbd2a6b6b541c3882919455fc5034ab7"
     },
     {
       "path": "python/wls/measurement.py",
@@ -1456,16 +1460,20 @@
       "sha256": "4ac2295619058f257c3b9769427f3eafe1be59444dff1caa9f3647d8a8760dbc"
     },
     {
+      "path": "services/map-browser-bff/layers.mjs",
+      "sha256": "1766575b886bece592bb5292b319b460e1dae857052b8c04a918f87949ef1544"
+    },
+    {
       "path": "services/map-browser-bff/narratives.mjs",
       "sha256": "9db7ac2413eff165c13ec12978e1264cdaaa4f62067b0b3e78cba971fac22bc4"
     },
     {
       "path": "services/map-browser-bff/saved-investigation.mjs",
-      "sha256": "4f4e1e94a02e0f623b28f2cfba853b04c4b75667abbfdce933bcbd586e2344d3"
+      "sha256": "29d8df873e26ed263d9b374d0493dda1045d272b7e03d5b2ae8afed5f49cc5bc"
     },
     {
       "path": "services/map-browser-bff/server.mjs",
-      "sha256": "f4646d1fc238de3773e9f66a35d1ded05719c7f74f7a25e1cc0cc90cfa1913dd"
+      "sha256": "d4086d466983198ce524bfe955f9e28474b3637f408b3415f08b2e90e315448f"
     },
     {
       "path": "services/pipeline/access.mjs",
@@ -1712,8 +1720,12 @@
       "sha256": "de498eb293c144d95b8a83237c6754a4d313d79d368b3c6ad08b1d073f39d9df"
     },
     {
+      "path": "tests/map-layers.test.mjs",
+      "sha256": "2b42af856dbd5b60553f75820baadfe44ed7ddceabe3a189deeccea1616604f2"
+    },
+    {
       "path": "tests/map-lifecycle.test.mjs",
-      "sha256": "8d6b1c1ef485444db7de7e66a136a8aef4cb8ec9187db6af19574db9cebfd3f1"
+      "sha256": "ae79b0b18a71536de37976805e3b1f6a4bf2a1f0fa91467fcd71294015156ca7"
     },
     {
       "path": "tests/map-retrieval.test.mjs",
@@ -2004,8 +2016,12 @@
       "sha256": "5bc2bf907600894ed08a979df14fc58f6ef1766f4d6fcc00aba8b0be5a976bc9"
     },
     {
+      "path": "tools/browser_layer_walkthrough.mjs",
+      "sha256": "e7f7884701e9b9949464a724ea1bb41ee562e7b91629522dddcefc7115ff314a"
+    },
+    {
       "path": "tools/browser_lifecycle_walkthrough.mjs",
-      "sha256": "46eb3897083194d78041217c0ab291a3b6d1830e5b9d3fffdd5b411116491e84"
+      "sha256": "2be902f65297f9b6dddbbba07b8dd62e4a56ae525d1e7f479f4627140aabf57a"
     },
     {
       "path": "tools/browser_narrative_walkthrough.mjs",

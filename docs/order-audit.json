@@ -426,8 +426,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/annotation-continuation/report.md",
-      "observed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step’s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass.",
+      "evidence": "docs/qualification/layer-continuation/report.md",
+      "observed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step’s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass. Saved-view v3 also retains the exact comparison snapshot and host-owned point-layer presentation; comparison revocation clears both layer contexts. Current CPU browser checks include keyboard order/opacity and exact restore.",
       "nextAction": "Complete genuine product/native graph/chart/imagery/compare workflows, rights-aware media and all remaining linked interactions."
     },
     {
@@ -877,9 +877,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "contracts/map-workbench/state.ts",
-      "observed": "Layer intent reducer and persistent point draft revisions exist.",
-      "nextAction": "Bind actual plugin visibility/order/opacity to the single registry; full editing and rollback."
+      "evidence": "docs/qualification/layer-continuation/report.md",
+      "observed": "Layer intent reducer and persistent point draft revisions exist. The fixed two-layer host registry now derives revision/source metadata independently of presentation intent. Versioned TS/Python/Rust presentation events preserve provenance and reject injected authority.",
+      "nextAction": "Extend the fixed point registry to qualified grouped/style/asset families; complete broader annotation editing, geometry conflicts and rollback workflows."
     },
     {
       "task": "M07",
@@ -932,8 +932,8 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "docs/qualification/full-continuation/report.md",
-      "observed": "Pinned local-layer adapter owns anonymous listeners/debounce timers; lifecycle snapshots same-frame presentation before style replacement. Actual CPU MapLibre/layer/time/swipe browser checks cover three maps, nine style reloads, listener/control cleanup, request abort and final shared-worker release.",
+      "evidence": "docs/qualification/layer-continuation/report.md",
+      "observed": "Pinned local-layer adapter owns anonymous listeners/debounce timers; lifecycle snapshots same-frame presentation before style replacement. Actual CPU MapLibre/layer/time/swipe browser checks cover three maps, nine style reloads, listener/control cleanup, request abort and final shared-worker release. Host-owned point-layer state survives actual style replacement; three-map/nine-replacement CPU plugin checks pass with complete teardown.",
       "nextAction": "Finish selected plugin capability/resource/memory matrix, broader layer families and actual host/accessibility acceptance."
     },
     {
@@ -954,9 +954,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "docs/qualification/full-continuation/report.md",
-      "observed": "One primary local layer-control preserves visibility/opacity/order through actual CPU browser style replacement; sources and controls do not duplicate. Its listener/timer lifecycle is explicitly adapted.",
-      "nextAction": "Connect full authoritative M06 registry persistence/provenance/rights and every selected layer family; qualify actual control keyboard/lifecycle behavior."
+      "evidence": "docs/qualification/layer-continuation/report.md",
+      "observed": "One primary local layer-control preserves visibility/opacity/order through actual CPU browser style replacement; sources and controls do not duplicate. Its listener/timer lifecycle is explicitly adapted. The selected control now routes visibility/opacity/order to the host registry, displays source/access explanations, preserves exact saved comparisons and current revocation, and supports keyboard opacity/order and Escape focus return. Plugin background control and automatic layer discovery are excluded.",
+      "nextAction": "Extend the same control/registry to each separately qualified asset family and grouped style/legend workflow; complete source-specific rights/frame metadata and named accessibility/memory acceptance."
     },
     {
       "task": "M14",
@@ -1108,8 +1108,8 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "docs/qualification/annotation-continuation/report.md",
-      "observed": "Optional private ordered investigation revisions pin exact saved projections/read attempts/notes/annotations; immutable parent/CAS history, access-fenced reopen and CPU browser keyboard/reorder/history checks pass. Exact pinned point drafts are visible; explicit step update, linked evidence selection and historical annotation restoration pass in the CPU browser.",
+      "evidence": "docs/qualification/layer-continuation/report.md",
+      "observed": "Optional private ordered investigation revisions pin exact saved projections/read attempts/notes/annotations; immutable parent/CAS history, access-fenced reopen and CPU browser keyboard/reorder/history checks pass. Exact pinned point drafts are visible; explicit step update, linked evidence selection and historical annotation restoration pass in the CPU browser. Saved-view v3 narrative steps pin presentation and exact comparison snapshots; old v1/v2 and original annotation/read history remain readable.",
       "nextAction": "Complete rights-aware media, native interactions and all optional narrative/reference qualification. Storymaps and external publication remain disabled."
     },
     {

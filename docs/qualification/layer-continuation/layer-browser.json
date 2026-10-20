@@ -1,0 +1,30 @@
+{
+  "schema": "wls.layer-registry-browser-check.v1",
+  "status": "pass",
+  "scope": "Authored synthetic CPU Chromium interaction, not genuine source, physical GPU or named assistive-technology acceptance.",
+  "checks": [
+    {
+      "keyboardOpacity": "pass",
+      "visibility": "pass",
+      "order": "pass",
+      "saveFlush": "pass",
+      "exactComparisonRestore": "pass",
+      "hostProvenance": "pass"
+    },
+    {
+      "keyboardPanelToggle": "pass",
+      "escapeFocusReturn": "pass"
+    },
+    {
+      "comparisonRevocation": "pass",
+      "protectedProvenanceCleared": "pass"
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "sourceRevision": "sha256:0a50ec670b7d3d296f4bcbdb1d32ad64691f32764114680687b709fe43dc29c0",
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "sourceScreenshot": "docs/qualification/layer-continuation/layer-source-panel.png",
+  "screenshot": "docs/qualification/layer-continuation/layer-panel.png"
+}

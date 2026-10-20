@@ -15,7 +15,8 @@ pub fn valid_time(t:&str)->bool{
 }
 pub fn event(raw:&str)->Result<Value,String>{
  let e=codec::parse(raw)?;keys(&e,&["schema","requestId","session","generation","capability","origin","action","payload"])?;
- if e["schema"]!="wls.map-event.v1"||e["capability"]!="view"||!matches!(text(&e["origin"])? ,"native"|"web"|"restore"){return Err("map version or capability".into());}
+ if !matches!(e["schema"].as_str(),Some("wls.map-event.v1"|"wls.map-layer-event.v1"))||e["capability"]!="view"||!matches!(text(&e["origin"])? ,"native"|"web"|"restore"){return Err("map version or capability".into());}
+ if (e["schema"]=="wls.map-layer-event.v1")!=(e["action"]=="layer-presentation"){return Err("map profile action".into());}
  text(&e["requestId"])?;text(&e["session"])?;
  let g=e["generation"].as_f64().ok_or("generation number")?;if g<0.||g>9007199254740991.||g.fract()!=0.{return Err("generation integer".into());}
  let p=&e["payload"];
@@ -23,6 +24,19 @@ pub fn event(raw:&str)->Result<Value,String>{
   "select"=>{keys(p,&["domainId","projectionId"])?;text(&p["projectionId"])?;if !p["domainId"].is_null(){text(&p["domainId"])?;}},
   "set-cutoff"=>{keys(p,&["cutoff","mode"])?;let t=text(&p["cutoff"])?;if !valid_time(t)||p["mode"]!="system-available-as-of"{return Err("time mode".into());}},
   "camera"=>{keys(p,&["longitude","latitude","zoom"])?;let lon=p["longitude"].as_f64().ok_or("longitude number")?;let lat=p["latitude"].as_f64().ok_or("latitude number")?;let z=p["zoom"].as_f64().ok_or("zoom number")?;if !(-180.0..=180.0).contains(&lon)||!(-90.0..=90.0).contains(&lat)||!(0.0..=22.0).contains(&z){return Err("camera bounds".into());}},
+  "layer-presentation"=>{
+   keys(p,&["projectionId","layers"])?;text(&p["projectionId"])?;
+   let layers=p["layers"].as_array().ok_or("layer presentation array")?;
+   if layers.len()!=2{return Err("layer presentation budget".into());}
+   let mut ids=std::collections::BTreeSet::new();let mut orders=std::collections::BTreeSet::new();
+   for layer in layers{
+    keys(layer,&["id","visible","opacity","order"])?;
+    let id=text(&layer["id"])?;let opacity=layer["opacity"].as_f64().ok_or("layer opacity")?;
+    let order=layer["order"].as_f64().ok_or("layer order")?;
+    if !matches!(id,"records"|"previous")||!ids.insert(id)||!layer["visible"].is_boolean()||!(0.0..=1.0).contains(&opacity)
+      ||(order!=0.&&order!=1.)||!orders.insert(order as u8){return Err("layer presentation fields".into());}
+   }
+  },
   _=>return Err("unregistered map action".into())
  }
  Ok(e)
