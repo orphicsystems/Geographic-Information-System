@@ -7,7 +7,7 @@
     "D1"
   ],
   "active_run": "codex-full-continuation-03152a33c8fd",
-  "lease_until": "2026-10-20T22:47:23.860872Z",
+  "lease_until": "2026-10-20T23:33:26.755280Z",
   "release_decision": "no-go",
   "next_step": "Continue all 104 tasks/32 D1 sections. Original pinned review time now survives exact graph save/reopen in both clients. Next: shared semantic filter/as-of coordination, full physical effective-time graph semantics/inference provenance and broader composition/model/index/production/recovery work. Read docs/qualification/review-time/verification.json. 83 gates remain open.",
   "evidence": "docs/qualification/continuation/report.md",
