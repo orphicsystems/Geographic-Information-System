@@ -128,3 +128,10 @@ test('explicit narrative update pins new annotation revisions while older steps 
  assert.equal(current.value.annotations[0].assertionId,b.value.assertionId);assert.equal(current.value.annotations[0].reason,'Later hypothesis');
  assert.deepEqual((await send('/api/narrative?ref='+first.value.ref)).value.steps[0].annotationRefs,[a.value.assertionId]);
 });
+test('a narrative commit guard blocks head advancement after staging and leaves old bytes intact',async()=>{
+ const root=await mkdtemp('/tmp/wls-narrative-guard-');try{
+ const first=await reviseNarrative(root,null,append(view('fixture:guard'))),head=await readFile(root+'/narratives/head.json');let checks=0;
+ await assert.rejects(reviseNarrative(root,first.ref,append(view('fixture:next')),async()=>{if(++checks===2)throw Error('stale-saved-generation');}),/stale-saved-generation/);
+ assert.deepEqual(await readFile(root+'/narratives/head.json'),head);assert.equal((await readNarrative(root)).ref,first.ref);assert(!(await readdir(root+'/narratives')).some(p=>p.endsWith('.tmp')||p==='write.lock'));
+ }finally{await rm(root,{recursive:true,force:true});}
+});

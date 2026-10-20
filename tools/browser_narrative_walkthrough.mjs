@@ -10,7 +10,7 @@ const root=await mkdtemp('/tmp/wls-narrative-browser-');
 const app=createMapServer(fixtureReader(await readFile('fixtures/synthetic/investigations.json','utf8')),{storageRoot:root,enableNarratives:true});
 await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+app.server.address().port;
 const receipt={schema:'wls.private-narrative-browser-check.v1',status:'running',scope:'Authored synthetic browser interaction on CPU SwiftShader; not genuine dossier, native GUI, physical GPU or assistive-technology acceptance.',checks:[],externalRequests:[],errors:[]};
-receipt.sourceRevision=JSON.parse(await readFile('docs/qualification/source-manifest.json','utf8')).revision;
+receipt.sourceRevision=process.env.WLS_DEVELOPMENT_CHECK?'unfrozen-development':JSON.parse(await readFile('docs/qualification/source-manifest.json','utf8')).revision;
 let browser;
 try{
  browser=await chromium.launch({executablePath:executable,headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
@@ -26,8 +26,9 @@ try{
   await page.locator('#investigation-title').fill(product+' step');
   await page.locator('#investigation-note').fill('<img src=x onerror="window.injected=true"> Authored '+product+' note');
   await page.locator('#reason').fill('Original '+product+' point hypothesis');
-  await page.getByRole('button',{name:'Draft point at map center',exact:true}).click();
-  await page.locator('#status').filter({hasText:'Saved draft annotation'}).waitFor();
+  await page.getByRole('button',{name:'New point draft at map center',exact:true}).click();
+  await page.locator('#annotation-save').click();
+  await page.locator('#annotation-status').filter({hasText:'Saved draft annotation'}).waitFor();
   const save=page.getByRole('button',{name:'Save current view as a step',exact:true});await save.focus();await page.keyboard.press('Enter');
   await page.locator('#narrative-steps li').filter({hasText:product+' step'}).waitFor();
   receipt.checks.push({product,keyboardSave:'pass',sourceSelection:'pass'});
@@ -52,8 +53,9 @@ try{
  await page.locator('#narrative-steps li').first().filter({hasText:'procurement step'}).waitFor();
  await page.locator('#investigation-note').fill('Updated corridor interpretation');
  await page.locator('#reason').fill('Later corridor hypothesis');
- await page.getByRole('button',{name:'Draft point at map center',exact:true}).click();
- await page.locator('#status').filter({hasText:'Saved draft annotation'}).waitFor();
+ await page.getByRole('button',{name:'New point draft at map center',exact:true}).click();
+ await page.locator('#annotation-save').click();
+ await page.locator('#annotation-status').filter({hasText:'Saved draft annotation'}).waitFor();
  await page.getByRole('button',{name:'Update step 2 from current view',exact:true}).click();
  await page.locator('#narrative-steps li').nth(1).filter({hasText:'Updated corridor interpretation'}).waitFor();
  await page.getByRole('button',{name:'Open step 2',exact:true}).click();

@@ -358,3 +358,23 @@ without a second layer registry or canonical authority. Effective/current-
 retained UI, source packs/genuine dossiers, broader assets/graphs/charts/models/
 indexes and production/recovery/release remain active. All 83 release gates stay
 open; missing external inputs gate only their own acceptance.
+
+
+## Revisioned geometry continuation
+
+Read docs/qualification/geometry-continuation/report.md and verification.json.
+Bounded v2 geometry, explicit draft/save/cancel/revert/history and the pinned
+GeoEditor/Geoman integration preserve v1 identities and exact coordinate order.
+Actual pending-mode cancellation and import-direction failures were reproduced
+and fixed; history-load identity, pending-save inputs and world-copy point centers
+have browser regressions. All nine stages, 473 Python / 352 Node / 70 Rust tests,
+154 pins, offline reconstruction, 17 postchecks and six CPU browser harnesses pass
+for 570 source/input files. The source package lists 576 files plus its manifest.
+
+Continue all 104 tasks/32 D1 sections. Next M17 retained NCP execution history and
+detail from actual admitted occurrences, exact source/product/purpose/cutoff and
+current-access fences; do not invent absent pre-admission attempts or a job journal.
+Native asynchronous execution/transport deduplication still needs its existing
+substrate workflow. Continue source packs/genuine dossiers, native and browser
+graph/chart/assets, models/indexes and production/recovery/release engineering.
+All 83 release gates stay open; missing inputs gate only their own acceptance.

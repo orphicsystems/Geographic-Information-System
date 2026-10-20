@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:b2c8ac1b589c3a103512c8a789fc0bee0ef37095b5dafa2efec1b58213a63b44",
+  "sourceRevision": "sha256:da7ccf24afe041d2d4e425690c20769e92fddb8b0dd8888be413161e64a3f84f",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -456,7 +456,7 @@
     {
       "requirement": "M16",
       "status": "open",
-      "reason": "Edit/cancel/revert, bounded polygon/line geometry and complete history UI."
+      "reason": "Complete remaining linked-native workflows, production actor/role qualification, genuine product decisions and named physical-host/assistive-technology observations with M15/M06/M07 dependencies."
     },
     {
       "requirement": "M17",

@@ -157,9 +157,9 @@
       "task": "M16",
       "title": "Integrate revisioned geometry annotations",
       "status": "partial",
-      "observed": "Draft point revisions survive restart and conflict/corruption refusal tests.",
-      "nextAction": "Edit/cancel/revert, bounded polygon/line geometry and complete history UI.",
-      "evidence": "tests/map-bff.test.mjs",
+      "observed": "Bounded v2 Point/LineString/single-ring Polygon drafts, explicit Save/Cancel/revert and exact history; legacy v1 hashes retained. Host-bound evidence/view, current access and staged commit guards, cross-process conflict lock and corruption/fork refusal. Pinned GeoEditor/Geoman integration with frozen-source CPU browser/lifecycle, all nine local stages and offline reconstruction; exact evidence in geometry-continuation/verification.json.",
+      "nextAction": "Complete remaining linked-native workflows, production actor/role qualification, genuine product decisions and named physical-host/assistive-technology observations with M15/M06/M07 dependencies.",
+      "evidence": "docs/qualification/geometry-continuation/report.md",
       "dependencies": "M15; MREF-04; M06/M07.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },

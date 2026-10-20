@@ -1,0 +1,86 @@
+{
+  "schema": "wls.geometry-editor-checkpoint.v1",
+  "sourceRevision": "sha256:da7ccf24afe041d2d4e425690c20769e92fddb8b0dd8888be413161e64a3f84f",
+  "sourceFiles": 570,
+  "recordedAt": "2026-10-20T02:42:26.999109+00:00",
+  "localStages": 9,
+  "pythonTests": 473,
+  "nodeTests": 352,
+  "rustTests": 70,
+  "upstreamSourcePins": 154,
+  "postReconstructionRuntimeTests": 17,
+  "sourceOnlyOfflineReproduction": "pass; same Linux host and preprovisioned hashed wheel/npm/Cargo caches",
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:da7ccf24afe041d2d4e425690c20769e92fddb8b0dd8888be413161e64a3f84f",
+    "files": 576,
+    "archive_digest": "sha256:98770e7fed9fffc9b91663933c620618ffc96b21ae45727a5b1703b8f070ebce",
+    "release_accepted": false,
+    "zipMembersIncludingManifest": 577
+  },
+  "browser": "Six actual Chromium 154 CPU SwiftShader harnesses: geometry editor, editor lifecycle, narrative, layer, time and map lifecycle. No external requests.",
+  "artifacts": [
+    {
+      "path": "docs/qualification/geometry-continuation/qualified/checks.json",
+      "sha256": "ab6521fbbff37c12255586cfbfb1b4639d66185e5ddd53b3b6bbce7a80166e7e"
+    },
+    {
+      "path": "docs/qualification/geometry-continuation/qualified/clean-checkout.json",
+      "sha256": "f6716e25d3e8160ae52d21ed3d55c8eaaade2f8937d15ecbd7fa83364cd93614"
+    },
+    {
+      "path": "docs/qualification/geometry-continuation/qualified/clean-checkout.log",
+      "sha256": "bdc1c4230f22256730eb504ee63c12b0313f4f617e0f40af257e1e4252c9ed77"
+    },
+    {
+      "path": "docs/qualification/geometry-continuation/qualified/private-package.json",
+      "sha256": "7405c4beb7f48661407b9a28da17580283a4e6bc07fc471c9fef7848927f15ce"
+    },
+    {
+      "path": "docs/qualification/geometry-continuation/qualified/release-gate.json",
+      "sha256": "8dbc2de510e517cb36b62907bc44929af1f87a410556974f6e1b9b6261a33e0a"
+    },
+    {
+      "path": "docs/qualification/geometry-continuation/geometry-browser.json",
+      "sha256": "2c054c725e45e37b7e81ffe3b89209340198c4b7d952a4bdb7ebfab576b95652"
+    },
+    {
+      "path": "docs/qualification/geometry-continuation/geometry-lifecycle.json",
+      "sha256": "41cdddabbb53f5e4889d271c2d6d15ac794e002c25af8a14c0344ee44723473a"
+    },
+    {
+      "path": "docs/qualification/geometry-continuation/narrative-browser.json",
+      "sha256": "32a6deb5d9686f55fb72033cad9d9d30c3e7d9cb463a1183e0fb42b4cb455ace"
+    },
+    {
+      "path": "docs/qualification/geometry-continuation/layer-browser.json",
+      "sha256": "3ead203bcf3778bf81935700173a7b1c3c94bba8aa4438f6f71ebd4f909c511d"
+    },
+    {
+      "path": "docs/qualification/geometry-continuation/time-browser.json",
+      "sha256": "4846c5ca9ded6aa7300b1c3321818133fb4714f97804bf19e4b50cdf96fd73cc"
+    },
+    {
+      "path": "docs/qualification/geometry-continuation/map-lifecycle-browser.json",
+      "sha256": "692b9704e889d2f48b1bb56d021f0782519fb51b756968c94abe229bbb7a1660"
+    },
+    {
+      "path": "docs/qualification/geometry-continuation/post-reconstruction-runtime.log",
+      "sha256": "98c1d5048463904303019b5de12ea5f1c8cc7fd7db827106ae41018608557afa"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/qualification/geometry-continuation/geometry-editor.png",
+      "sha256": "50dc9aa289e20989a582c76e080d5cbdfdc0d0c1c3a0e850bb8ec246d827dedf",
+      "visuallyInspected": true
+    }
+  ],
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "scope": "Bounded authored CPU engineering. Full native workflows, genuine products/rights, licensed images/trained models, independent benchmarks, production/hosted CI and physical hardware/assistive technology remain unaccepted."
+}

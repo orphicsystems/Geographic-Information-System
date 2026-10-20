@@ -2,6 +2,7 @@
 import {digest,type Json} from '../codec.ts';
 import {layerPresentation} from './layer-presentation.ts';
 import {mapTime} from './time.ts';
+import {geometryRevision,type AnnotationParent} from './annotation-revision.ts';
 export type State={schema:'wls.map-view.v1';session:string;generation:number;projectionId:string;cutoff:string;selectedId:string|null;selectionOrigin:'native'|'web'|'restore';seen:string[];receipts?:Record<string,string>;lastEvent?:{origin:string;action:string;requestId:string};staleSelection:boolean;camera:{longitude:number;latitude:number;zoom:number};layers:Layer[]};
 export type Layer={id:string;revision:string;visible:boolean;opacity:number;order:number;sourceMode:'synthetic-main'|'recorded'|'not-activated';rightsRef:string|null;sourceRefs:string[]};
 const exact=(v:unknown,fields:string[]):Record<string,unknown>=>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).sort().join(',')!==[...fields].sort().join(','))throw Error('map_contract_fields');return v as Record<string,unknown>;};
@@ -46,7 +47,9 @@ export function layerIntent(layers:Layer[],id:string,patch:unknown):Layer[]{
  if(!layers.some(l=>l.id===id))throw Error('unknown_layer');
  return layers.map(l=>l.id===id?{...l,visible:p.visible as boolean,opacity:p.opacity as number,order:p.order as number}:structuredClone(l));
 }
-export function annotationRevision(previous:{id:string,revision:number}|null,draft:unknown){
+export function annotationRevision(previous:AnnotationParent|null,draft:unknown){
+ if((draft as any)?.schema==='wls.annotation-edit.v2')return geometryRevision(previous,draft);
+ if(previous?.schema==='wls.annotation-draft.v2')throw Error('annotation_profile_downgrade');
  const d=exact(draft,['id','parentRevision','author','reason','geometry','frame','evidenceRefs','status']);text(d.id);text(d.author);text(d.reason);
  if(d.frame!=='EPSG:4326/lon-lat'||d.status!=='draft')throw Error('annotation_draft_only');
  if(previous&&(d.id!==previous.id||d.parentRevision!==previous.revision))throw Error('annotation_revision_conflict');

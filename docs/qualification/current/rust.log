@@ -1,6 +1,4 @@
-   Compiling wls-dashboard v0.1.0 (/workspace/World-Logistics-System/apps/bevy-dashboard)
-   Compiling wls-retrieval-engine v0.1.0 (/workspace/World-Logistics-System/services/retrieval-engine)
-    Finished `test` profile [unoptimized] target(s) in 1.98s
+    Finished `test` profile [unoptimized] target(s) in 0.21s
      Running unittests src/lib.rs (target/debug/deps/rustgis_geom-b4ae215b2bb99fc2)
 
 running 10 tests
@@ -8,8 +6,8 @@ test body::tests::bodies_scale_measurements_by_their_radius ... ok
 test tests::extent_ops ... ok
 test tests::destination_lies_at_its_distance_and_bearing ... ok
 test tests::azimuthal_equidistant_keeps_distances_from_its_centre ... ok
-test tests::haversine_paris_london ... ok
 test tests::geodesic_destination_and_interpolation ... ok
+test tests::haversine_paris_london ... ok
 test tests::mercator_roundtrip ... ok
 test tests::nice_distances ... ok
 test tests::ring_area_one_degree_square_at_equator ... ok
@@ -21,28 +19,28 @@ test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 
 running 35 tests
 test codec::tests::unsigned_fields_use_numeric_policy_not_json_storage_variants ... ok
-test findings::tests::late_response_and_rights_failure_cannot_keep_wrong_context ... ok
 test geography::tests::dateline_rebase_and_hidden_hemisphere ... ok
-test findings::tests::dimensions_scope_and_unknown_remain_distinct ... ok
+test findings::tests::late_response_and_rights_failure_cannot_keep_wrong_context ... ok
+test codec::tests::shared_golden_vectors ... ok
+test numeric::tests::shared_exact_number_vectors ... ok
 test product_details::tests::names_do_not_create_revision_identity ... ok
 test product_details::tests::preserves_exact_strings_and_missing_fields ... ok
-test numeric::tests::shared_exact_number_vectors ... ok
-test codec::tests::shared_golden_vectors ... ok
 test product_details::tests::ted_source_names_preserve_version_and_original_language ... ok
+test findings::tests::dimensions_scope_and_unknown_remain_distinct ... ok
 test results::tests::receipt_age_uses_received_clock_and_real_calendar_without_fill ... ok
-test retrieval_view::tests::changed_read_discards_delayed_response_and_revocation_clears_capabilities ... ok
 test results::tests::sorting_is_stable_by_domain_id_and_unknown_age_never_becomes_fresh ... ok
+test retrieval_view::tests::changed_read_discards_delayed_response_and_revocation_clears_capabilities ... ok
 test retrieval_view::tests::native_search_is_document_read_only_and_purpose_explicit ... ok
 test map_contract::tests::map_vectors_share_existing_canonical_policy ... ok
 test retrieval_view::tests::native_page_preserves_request_identity_and_explicit_scope ... ok
 test read_recipes::tests::shared_fixture_binds_host_scope_and_packet_budget ... ok
-test saved_read::tests::bookmark_is_pinned_to_scope_and_current_host_purpose ... ok
 test saved_read::tests::bookmark_rejects_old_capabilities_and_mixed_selection ... ok
-test retrieval_view::tests::retained_result_inspector_has_a_cpu_only_semantic_render_path ... ok
 test saved_read::tests::reopen_response_must_keep_original_attempt_and_snapshot ... ok
+test saved_read::tests::bookmark_is_pinned_to_scope_and_current_host_purpose ... ok
 test saved_views::tests::persistent_references_reopen_and_corrupt_view_refuses ... ok
-test scientific::tests::preview_rejects_schema_coercion_duplicates_and_wgs84 ... ok
 test saved_views::tests::native_v2_keeps_exact_typed_request_without_saved_delivery_capabilities ... ok
+test scientific::tests::preview_rejects_schema_coercion_duplicates_and_wgs84 ... ok
+test retrieval_view::tests::retained_result_inspector_has_a_cpu_only_semantic_render_path ... ok
 test retrieval_wire::tests::shared_wire_vectors ... ok
 test view::tests::a_missing_selection_is_not_replaced_with_an_unrelated_record ... ok
 test view::tests::failed_refresh_retains_view_and_reason ... ok
@@ -56,27 +54,27 @@ test view::tests::recorded_support_uses_byte_spans_and_missing_coordinates_stay_
 test scientific::tests::all_four_inspectors_render_cpu_and_keep_source_coordinates ... ok
 test scientific::tests::unknown_result_or_coordinate_mutation_cannot_gain_evidence_link ... ok
 
-test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 
      Running unittests src/main.rs (target/debug/deps/wls_dashboard-008501b03b9811a6)
 
 running 3 tests
 test tests::empty_loading_and_failed_views_render_without_inventing_data ... ok
-test tests::keyboard_selection_changes_all_panel_identity ... ok
 test tests::inspector_click_does_not_select_map ... ok
+test tests::keyboard_selection_changes_all_panel_identity ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
      Running unittests src/main.rs (target/debug/deps/wls_geospatial_worker-5fa8b403146a3e2e)
 
 running 13 tests
 test codec::tests::unsigned_fields_use_numeric_policy_not_json_storage_variants ... ok
 test intersection::tests::dateline_branch_and_units ... ok
-test codec::tests::shared_golden_vectors ... ok
 test intersection::tests::refuses_invalid_polar_degenerate_self_crossing_and_off_grid ... ok
+test codec::tests::shared_golden_vectors ... ok
 test intersection::tests::polygon_symmetry_holes_and_winding ... ok
-test raster::cog::tests::tile_budget_across_levels ... ok
 test intersection::tests::crossing_touch_inside_outside_and_hole ... ok
+test raster::cog::tests::tile_budget_across_levels ... ok
 test tests::dateline_bbox_and_field_allowlist ... ok
 test tests::distance_dateline_and_poles ... ok
 test tests::refuses_unsupported_frames_and_missing_raster_bytes ... ok
@@ -91,10 +89,10 @@ test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 running 9 tests
 test codec::tests::unsigned_fields_use_numeric_policy_not_json_storage_variants ... ok
 test tests::csr_is_sorted_and_preserves_parallel_support ... ok
-test tests::truncated_hops_never_claim_a_complete_negative ... ok
-test tests::truncated_neighbors_never_claim_complete ... ok
-test tests::typed_direction_and_simple_witnesses_prevent_relation_mixing ... ok
 test codec::tests::shared_golden_vectors ... ok
+test tests::truncated_hops_never_claim_a_complete_negative ... ok
+test tests::typed_direction_and_simple_witnesses_prevent_relation_mixing ... ok
+test tests::truncated_neighbors_never_claim_complete ... ok
 test map_contract::tests::map_vectors_share_existing_canonical_policy ... ok
 test ranking::tests::unicode_ties_and_exact_lane ... ok
 test wire::tests::shared_wire_vectors ... ok

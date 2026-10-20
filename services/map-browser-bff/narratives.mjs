@@ -6,7 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {digest,parseStrict} from '../../contracts/codec.ts';
 import {jsonWire} from '../../contracts/json-wire.ts';
 import {savedInvestigation,narrative} from './saved-investigation.mjs';
-import {annotationRevision} from '../../contracts/map-workbench/state.ts';
+import {annotationSnapshot} from './annotations.mjs';
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===[...keys].sort().join(',');
 const ref=v=>typeof v==='string'&&/^sha256:[a-f0-9]{64}$/.test(v);
 const fields=['id','parentRevision','author','reason','geometry','frame','evidenceRefs','status'];
@@ -16,9 +16,7 @@ function step(value){
  savedInvestigation(value.view);
  for(const a of value.annotations){
   if(!Number.isSafeInteger(a.revision)||a.revision<0)throw Error('narrative-annotation');
-  const draft=Object.fromEntries(fields.map(k=>[k,a[k]]));
-  const checked=annotationRevision(a.revision===0?null:{id:a.id,revision:a.revision-1},draft);
-  if(jsonWire(checked)!==jsonWire(a))throw Error('narrative-annotation-binding');
+  annotationSnapshot(a);
  }
  if(new Set(value.annotations.map(a=>a.id)).size!==value.annotations.length)throw Error('narrative-annotation-conflict');
  return structuredClone(value);
@@ -51,7 +49,7 @@ export async function readNarrative(root,requested=null){
  }
  return {ref:selected,value:first};
 }
-export async function reviseNarrative(root,expectedRef,mutation){
+export async function reviseNarrative(root,expectedRef,mutation,guard=async()=>{}){
  if(expectedRef!==null&&!ref(expectedRef))throw Error('narrative-parent');
  const dir=resolve(root,'narratives');await mkdir(dir,{recursive:true,mode:0o700});
  // A crash leaves the exclusive lock for explicit operator recovery. Never
@@ -75,10 +73,11 @@ export async function reviseNarrative(root,expectedRef,mutation){
    }else throw Error('narrative-mutation');
   }
   value.revision++;value.parentRef=expectedRef;value=validateNarrative(value);const newRef=digest(value);
+  await guard();
   const f=await open(resolve(dir,newRef.slice(7)+'.json'),'wx',0o600);try{await f.writeFile(jsonWire(value));await f.sync();}finally{await f.close();}
   temporary=resolve(dir,'head-'+randomUUID()+'.tmp');const pointer=await open(temporary,'wx',0o600);
   try{await pointer.writeFile(jsonWire({ref:newRef}));await pointer.sync();}finally{await pointer.close();}
-  await rename(temporary,resolve(dir,'head.json'));temporary=null;
+  await guard();await rename(temporary,resolve(dir,'head.json'));temporary=null;
   const directory=await open(dir,'r');try{await directory.sync();}finally{await directory.close();}
   return {ref:newRef,value};
  }finally{if(temporary)await unlink(temporary).catch(()=>{});await lock.close();await unlink(resolve(dir,'write.lock'));}

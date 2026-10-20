@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:b2c8ac1b589c3a103512c8a789fc0bee0ef37095b5dafa2efec1b58213a63b44",
+  "revision": "sha256:da7ccf24afe041d2d4e425690c20769e92fddb8b0dd8888be413161e64a3f84f",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -804,16 +804,24 @@
       "sha256": "bfda12b5a12674233ba57ebe4e1b8f1b3e13c94dcf17c58fe70d87b3cdffba72"
     },
     {
+      "path": "apps/map-workbench/annotation-panel.ts",
+      "sha256": "69a9507e4bde1fa308654f8692690dc012bc6f04cbf6cd0e5c59f22935dd8241"
+    },
+    {
       "path": "apps/map-workbench/app.ts",
-      "sha256": "78b7886cc4a274a58cd073d02717e49d2d0ec5e8bc9a4d9fbe9caf7d8835f604"
+      "sha256": "1d6a89558a5ae7c9669463e3f6081affc55828ad9d097c2fbd84356e4763b5bb"
     },
     {
       "path": "apps/map-workbench/findings.ts",
       "sha256": "f55a0c8098b778eed30d32bd89b00701dd3dbccf0211347d764122536e5835ba"
     },
     {
+      "path": "apps/map-workbench/geometry-editor.ts",
+      "sha256": "9a1852372f6496d6cda803b66a4ed7fbd5494393d98cf0adeed7dc50c97039c7"
+    },
+    {
       "path": "apps/map-workbench/index.html",
-      "sha256": "26d15599c28c5ee5e0e20f69a0f428ce112ae83038820c2400d68e66a377f4e0"
+      "sha256": "56539b38eab40c2b87d662293c697636c4f7e747fd8c94e3b2ed5a078d16662f"
     },
     {
       "path": "apps/map-workbench/investigation.ts",
@@ -829,7 +837,7 @@
     },
     {
       "path": "apps/map-workbench/pinned-annotations.ts",
-      "sha256": "f2d392de7edca5a46e9fa92db148fec3c6d8d411b9cf7d697e4fbc68522aa7ec"
+      "sha256": "c36cd12dccc1e210472128d0433f85c3b2bf5d550910332b9e3044658b06d4dd"
     },
     {
       "path": "apps/map-workbench/retrieval-details.ts",
@@ -837,7 +845,7 @@
     },
     {
       "path": "apps/map-workbench/style.css",
-      "sha256": "57f8be7cb768f1d81b2db9ef844f3f59bf7e92a7a5d80c414b683f37c0582b69"
+      "sha256": "26251a46a6077d7abbc30cd297bf0c0185e1300bd8c621f11bba5a895418b15d"
     },
     {
       "path": "apps/map-workbench/time-navigation.ts",
@@ -984,12 +992,20 @@
       "sha256": "86e52cf13202607458555e03b6fa54b465d17ed9fe07c86b5f85ce771f403f4d"
     },
     {
+      "path": "contracts/map-workbench/annotation-geometry.ts",
+      "sha256": "bdac10e6e117a53aa6e0a6b3020131c0a48e0040a8e9d42a4548f539eae4732e"
+    },
+    {
+      "path": "contracts/map-workbench/annotation-revision.ts",
+      "sha256": "47e9513f8c2165602840abe3d307e80b7d525111fa92e8ec0bae67753753d032"
+    },
+    {
       "path": "contracts/map-workbench/layer-presentation.ts",
       "sha256": "cfcb16d7ea2022facc5956f7b033429f9b9232767a85e4ef9fc7136a2c38d87b"
     },
     {
       "path": "contracts/map-workbench/state.ts",
-      "sha256": "ed4379343ad9bdbac67730091833dc8e5ca1e209dfabd0adcea42b7d43dfd803"
+      "sha256": "1f7c37539f3210f9377b817d0d29a139773d3b57afe2aa2f1bd71a0902c9388f"
     },
     {
       "path": "contracts/map-workbench/time.ts",
@@ -1269,11 +1285,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "8626aab450720cb93d2905eabd26bf9ff55c9acd22f49b755b2ad9310b4937cc"
+      "sha256": "8f26de85cd0ee9836081faa52c93b830ab68af8aade511a5562b2c58683016b7"
     },
     {
       "path": "package.json",
-      "sha256": "309d5cef25a27016cfe9b78a963656b9a509b304b0639e1811f8ebd81df3d655"
+      "sha256": "2215d59b7cc56508ca13a5bc512f978227ea98b62799c51d5067e905967b6ef8"
     },
     {
       "path": "python/wls/__init__.py",
@@ -1468,12 +1484,16 @@
       "sha256": "4ac2295619058f257c3b9769427f3eafe1be59444dff1caa9f3647d8a8760dbc"
     },
     {
+      "path": "services/map-browser-bff/annotations.mjs",
+      "sha256": "80105f3ef5e9b0a6060ef0c7caa54e5677a6ec1bc52145fc0b128194437e59b0"
+    },
+    {
       "path": "services/map-browser-bff/layers.mjs",
       "sha256": "1766575b886bece592bb5292b319b460e1dae857052b8c04a918f87949ef1544"
     },
     {
       "path": "services/map-browser-bff/narratives.mjs",
-      "sha256": "9db7ac2413eff165c13ec12978e1264cdaaa4f62067b0b3e78cba971fac22bc4"
+      "sha256": "1486877bd4a7a337b8ca948b9a052931353ee99b518e2382565eba222f88687a"
     },
     {
       "path": "services/map-browser-bff/saved-investigation.mjs",
@@ -1481,7 +1501,7 @@
     },
     {
       "path": "services/map-browser-bff/server.mjs",
-      "sha256": "707056ce544dd2b13c6c4199a6746a334175150ac441c8b5d1d0d6a9c04909e9"
+      "sha256": "e24bc6a21d11f74838b17f01d296e3101681205698adbbcbaaaaf6a557115a8c"
     },
     {
       "path": "services/pipeline/access.mjs",
@@ -1668,6 +1688,10 @@
       "sha256": "d15cc8c7e4db26751971fbec1d4871998fc1c35a20cdeebc5d2fe0ba009aaa81"
     },
     {
+      "path": "tests/annotation-geometry.test.mjs",
+      "sha256": "a62bd6705279c8f279ae9dd7fdd225a687fa8de839604edc604a0ae941365a8f"
+    },
+    {
       "path": "tests/attachment-retention.test.mjs",
       "sha256": "27680382a7e7fb111ab8f82bdbc582d14eead34bfa2f53f739108a22648685f0"
     },
@@ -1725,7 +1749,7 @@
     },
     {
       "path": "tests/map-contract.test.mjs",
-      "sha256": "de498eb293c144d95b8a83237c6754a4d313d79d368b3c6ad08b1d073f39d9df"
+      "sha256": "b2e216ea0548cbbc5a37e0571bb079eeacf013f0a98db63b38df247ee622cf27"
     },
     {
       "path": "tests/map-layers.test.mjs",
@@ -1757,7 +1781,7 @@
     },
     {
       "path": "tests/narratives.test.mjs",
-      "sha256": "282ddab98c1adf6f7cf18b65a0c515351259a586d70fc70ef988f2c34c96910b"
+      "sha256": "0386ce4a0bb0a36a73c199afca1008f64c442edf1b45f5ebe7a080b4c15c66bd"
     },
     {
       "path": "tests/numeric.test.mjs",
@@ -1773,7 +1797,7 @@
     },
     {
       "path": "tests/pinned-annotations.test.mjs",
-      "sha256": "409648f4454f984ea6c818dc30bc09b9ef3c13a146e27ccc5f9aabc50ae47356"
+      "sha256": "1fadb452ecf032607502f41a7e5310281bd360db5c3547860377486fd656a28f"
     },
     {
       "path": "tests/pipeline-cancellation.test.mjs",
@@ -2028,6 +2052,14 @@
       "sha256": "5bc2bf907600894ed08a979df14fc58f6ef1766f4d6fcc00aba8b0be5a976bc9"
     },
     {
+      "path": "tools/browser_geometry_lifecycle.mjs",
+      "sha256": "6790e281d1a0910204e41890d290185c8cc33fe79d2fa3674c20302cb4422873"
+    },
+    {
+      "path": "tools/browser_geometry_walkthrough.mjs",
+      "sha256": "6916fc894d0564fc27bcbb2858e0e6421a4fe5c07f5a926237bf79c204c594b5"
+    },
+    {
       "path": "tools/browser_layer_walkthrough.mjs",
       "sha256": "e7f7884701e9b9949464a724ea1bb41ee562e7b91629522dddcefc7115ff314a"
     },
@@ -2037,7 +2069,7 @@
     },
     {
       "path": "tools/browser_narrative_walkthrough.mjs",
-      "sha256": "063d746ea24fe98929702a8a86dcf1b32082c55b8f308678fc33923de11e211f"
+      "sha256": "c3b65b61ea5f9644091b10d760bb5e63a0e76ff7d48367a3b1059dab2076e588"
     },
     {
       "path": "tools/browser_retrieval_walkthrough.mjs",
@@ -2081,7 +2113,7 @@
     },
     {
       "path": "tools/build_map_workbench.mjs",
-      "sha256": "a55d566668dcc3e20b9cc4d8a75b80e1e929aa3621fdbef9e607deee96ddd04c"
+      "sha256": "1e122ec435ef0c51908e9f80ca05c27952e3b49f91d6c1f953e4de4c34882849"
     },
     {
       "path": "tools/build_offline_dossiers.py",
@@ -2089,7 +2121,7 @@
     },
     {
       "path": "tools/build_private_package.py",
-      "sha256": "c65e7bfaf1cc254da3370a824a73975cb999487214245596bdb1348b6312cb2b"
+      "sha256": "99d371f89b8bbe5470adc8b2c16f7f8fa57a2a624d14e034f2708e9541b79755"
     },
     {
       "path": "tools/build_retrieval.py",
@@ -2178,6 +2210,10 @@
     {
       "path": "tools/link_followup_preview.mjs",
       "sha256": "6d56153b2d987c70c37189daf7c8c2cdb92e6fc5837ae22e65702c845ca07b80"
+    },
+    {
+      "path": "tools/map_editor_patch.mjs",
+      "sha256": "015a14321c48b1dfe26328f6b039b40bde2de9163cad9c7219574fd88200e30f"
     },
     {
       "path": "tools/map_runtime_inventory.mjs",

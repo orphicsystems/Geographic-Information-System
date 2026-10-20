@@ -8,5 +8,6 @@ manifest=json.loads((ROOT/'docs/qualification/source-manifest.json').read_text()
 notices=['README.md','docs/qualification/toolchain-and-licenses.md','docs/qualification/source-manifest.json']
 notices+=sorted(str(p.relative_to(ROOT)) for p in (ROOT/'docs/qualification').glob('*-LICENSE.txt'))
 notices+=sorted(str(p.relative_to(ROOT)) for p in (ROOT/'adapters').rglob('*') if p.is_file() and p.name in ('LICENSE','NOTICE.md','ATTRIBUTION.md'))
+notices+=sorted(str(p.relative_to(ROOT)) for p in (ROOT/'docs/map-workbench/geometry-editor').glob('*-LICENSE'))
 receipt=build(ROOT,manifest,sys.argv[1],notices=notices)
 print(json.dumps(receipt,indent=2))

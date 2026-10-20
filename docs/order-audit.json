@@ -426,8 +426,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/time-continuation/report.md",
-      "observed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step’s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass. Saved-view v3 also retains the exact comparison snapshot and host-owned point-layer presentation; comparison revocation clears both layer contexts. Current CPU browser checks include keyboard order/opacity and exact restore. Exact availability navigation now preserves millisecond cutoffs in saved-view v4 and exact comparisons; bounded slider playback, cancellation and saved restoration pass CPU browser checks.",
+      "evidence": "docs/qualification/geometry-continuation/report.md",
+      "observed": "Added optional ordered private narrative revisions that pin saved projections, notes, annotation revisions and retained read identities. BFF tests cover CAS, ancestry, restart and access fences; CPU browser covers keyboard save/reorder/history/reopen. Reopening now displays the step’s exact point annotation revisions, reasons, authors, frame/units and evidence links. Explicit step updates preserve the original prior revision; CPU browser and BFF history checks pass. Saved-view v3 also retains the exact comparison snapshot and host-owned point-layer presentation; comparison revocation clears both layer contexts. Current CPU browser checks include keyboard order/opacity and exact restore. Exact availability navigation now preserves millisecond cutoffs in saved-view v4 and exact comparisons; bounded slider playback, cancellation and saved restoration pass CPU browser checks. Additive geometry v2 adds bounded Point/LineString/Polygon draft/save/cancel/revert and exact parent/history with scope-bound evidence. Current access, session and cross-process conflict checks precede publication. Selected GeoEditor/Geoman and coordinate-order/cancellation/history UI regressions pass scoped CPU browser observations.",
       "nextAction": "Complete genuine product/native graph/chart/imagery/compare workflows, rights-aware media and all remaining linked interactions."
     },
     {
@@ -987,9 +987,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "tests/map-bff.test.mjs",
-      "observed": "Draft point revisions survive restart and conflict/corruption refusal tests.",
-      "nextAction": "Edit/cancel/revert, bounded polygon/line geometry and complete history UI."
+      "evidence": "docs/qualification/geometry-continuation/report.md",
+      "observed": "Bounded v2 Point/LineString/single-ring Polygon drafts, explicit Save/Cancel/revert and exact history; legacy v1 hashes retained. Host-bound evidence/view, current access and staged commit guards, cross-process conflict lock and corruption/fork refusal. Pinned GeoEditor/Geoman integration with frozen-source CPU browser/lifecycle, all nine local stages and offline reconstruction; exact evidence in geometry-continuation/verification.json.",
+      "nextAction": "Complete remaining linked-native workflows, production actor/role qualification, genuine product decisions and named physical-host/assistive-technology observations with M15/M06/M07 dependencies."
     },
     {
       "task": "M17",

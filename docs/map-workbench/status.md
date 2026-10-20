@@ -143,3 +143,9 @@ loads. The actual CPU slider, layer and narrative walkthroughs pass. Committed
 versus requested time and revocation clearing are explicit. Effective interval,
 current-retained UI, full native linkage and hardware/AT acceptance remain open.
 See `time-navigation.md` and `../qualification/time-continuation/report.md`.
+
+Bounded geometry editing now uses the separately pinned GeoEditor 0.11.2 and
+Geoman 0.9.1 with explicit host-owned Save/Cancel/revert and scope-bound history.
+See geometry-editor/README.md and ../qualification/geometry-continuation/report.md.
+Development CPU observations are separate from final exact-source qualification.
+M16 and its broader dependencies remain partial.
