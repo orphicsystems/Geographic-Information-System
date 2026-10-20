@@ -44,6 +44,18 @@ Other checkpoint paths are listed in `current.json`.
 - Focused profile, governance, normalizer, order-audit, source-review, source-retry, and rights tests: 62 passed, 0 failed. Re-run on that commit.
 - `tests/test_*.py`: 628 passed, 93 failed, 111 errors in 17.51s, on the working tree that was committed as that SHA. Sampled causes are missing scipy, missing pypdf, and the pinned node binary. Those failures are not profile assertions.
 
+## Records re-checked against the files
+
+- `adapters/framemapper/LICENSE` heading is GNU GPL version 3, dated 29 June 2007. A later note called that text AGPL. The Affero words are GPL section 13. The classification stays GPL-3.0.
+- `docs/reference-inventory/planned-manifest.json` names FrameMapper, NCP and Recompiler under `github.com/notationsystems` repositories. That is the documented origin. Ownership confirmation is an owner decision.
+- `adapters/vendor/ledger` and `adapters/vendor/data-intake/vendor/scout-retrieval-agent` have no LICENSE, COPYING, or NOTICE file.
+- `python/wls/ncp.py` `OPERATIONS` has 23 entries. The integration-gates count of 14 and the qualification report's count of 17 are earlier subsets that are still inside those 23. Eight optional scientific operations remain in `python/wls/scientific_worker.py`.
+- `docs/architecture.md` no longer presents `602b3ea912b298a6e2216b7c1592d4c1ff5755ea` as current main. That commit is an ancestor. The base is `b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81`.
+- The Seaway privacy-policy link in `docs/source-packs.md` is labeled privacy policy. Reuse terms stay UNVERIFIED.
+- `tasks/continuation.md` keeps the draft's statement that its text/ZIP operation left PDF disabled. `pypdf==6.21.1` is pinned in both lock files.
+- `docs/operations.md` installs Python from `requirements.hashed.lock` with `--require-hashes`, matching the private qualification workflow. `requirements.lock` is the unhashed list.
+- `origin/codex/bounded-attachment-draft` (`dd38f000707e068369de430ddb688f34b951121c`) has the same tree as main. The continuation state file still names that branch. Lease and schedule fields were not edited. The note is in the lease proposal.
+
 ## Open execution packages
 
 | Package | Status | Still open |

@@ -4,42 +4,66 @@
   "checkedAgainst": "LICENSE file headings in the vendored trees, or the absence of a LICENSE file",
   "rootLicense": "not-chosen",
   "rootLicenseDecision": "owner",
-  "frameMapperAuditNote": "An October 2026 audit called adapters/framemapper/LICENSE AGPL because the GPL text mentions the Affero licence in section 13. The file heading is GNU General Public License version 3. This inventory follows the heading.",
+  "frameMapperAuditNote": "Two readings called adapters/framemapper/LICENSE AGPL. The file was re-read for this inventory. Its heading is GNU GENERAL PUBLIC LICENSE, Version 3, 29 June 2007. The word Affero occurs three times, all in GPL section 13, which is the GPL compatibility clause and not an AGPL grant. Classification stays GPL-3.0.",
   "components": [
     {
       "name": "FrameMapper",
       "path": "adapters/framemapper",
       "licenseFile": "adapters/framemapper/LICENSE",
       "classification": "GPL-3.0",
-      "vendored": true
+      "vendored": true,
+      "documentedOrigin": {
+        "record": "docs/reference-inventory/planned-manifest.json",
+        "manifestId": "REF-03",
+        "repository": "https://github.com/notationsystems/Notations-FrameMapper-RunTime",
+        "manifestLicense": "GPL-3.0 plus upstream MIT attribution where applicable",
+        "ownershipConfirmation": "owner-decision",
+        "note": "The manifest names a notationsystems repository. That is the documented origin, not an ownership confirmation. Its archive comment is not independently verified Git provenance. The MIT attribution clause in the manifest was not re-checked file by file."
+      }
     },
     {
       "name": "NCP",
       "path": "adapters/vendor/ncp",
       "licenseFile": "adapters/vendor/ncp/LICENSE",
       "classification": "AGPL-3.0",
-      "vendored": true
+      "vendored": true,
+      "documentedOrigin": {
+        "record": "docs/reference-inventory/planned-manifest.json",
+        "repository": "https://github.com/notationsystems/Notations-Control-Protocol",
+        "ownershipConfirmation": "owner-decision",
+        "note": "Listed under remote_dependencies as Notations Control Protocol (NCP), attachment status not attached. The vendored LICENSE heading is the licence classification. The repository URL is the documented origin, not an ownership confirmation."
+      }
     },
     {
       "name": "Recompiler",
       "path": "adapters/vendor/recompiler",
       "licenseFile": "adapters/vendor/recompiler/LICENSE",
       "classification": "AGPL-3.0",
-      "vendored": true
+      "vendored": true,
+      "documentedOrigin": {
+        "record": "docs/reference-inventory/planned-manifest.json",
+        "manifestId": "REF-04",
+        "repository": "https://github.com/notationsystems/Notations-State-Recompiler",
+        "manifestLicense": "AGPL-3.0",
+        "ownershipConfirmation": "owner-decision",
+        "note": "The manifest names a notationsystems repository and AGPL-3.0, which matches the vendored LICENSE heading. That repository URL is the documented origin, not an ownership confirmation."
+      }
     },
     {
       "name": "Ledger",
       "path": "adapters/vendor/ledger",
       "licenseFile": null,
       "classification": "unlicensed-unknown",
-      "vendored": true
+      "vendored": true,
+      "licenceSearch": "No LICENSE, COPYING, or NOTICE file in the vendored tree."
     },
     {
       "name": "SCOUT",
       "path": "adapters/vendor/data-intake/vendor/scout-retrieval-agent",
       "licenseFile": null,
       "classification": "unlicensed-unknown",
-      "vendored": true
+      "vendored": true,
+      "licenceSearch": "No LICENSE, COPYING, or NOTICE file in the vendored tree. The parent Data Intake LICENSE does not license this tree."
     },
     {
       "name": "Data Intake",

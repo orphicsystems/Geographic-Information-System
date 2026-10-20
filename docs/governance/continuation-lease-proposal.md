@@ -19,6 +19,14 @@ Enabling branch protection is an **owner decision**, and only if the owner also 
 3. **Stop or retarget the hourly schedule** when it produces lock commits and no delivery. The schedule id above is the one named in the continuation file. Changing or disabling it is an owner action. This proposal does not do it.
 4. **Use a company commit identity** for later commits. This branch uses `Notation Systems <engineering@notationsystems.invalid>` because that mailbox is not a personal or university address. Replacing it with the owner's approved company address is an owner decision. History is not rewritten.
 
+## The draft branch matches main and is still named in the state file
+
+`origin/codex/bounded-attachment-draft` is `dd38f000707e068369de430ddb688f34b951121c` (`Merge pull request #3 from notationsystems/main`). `git diff main origin/codex/bounded-attachment-draft` is empty. The tree matches `main` at `b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81`.
+
+`tasks/continuation-state.json` still names that branch in `last_draft_checkpoint.branch`. On `main`, `last_draft_checkpoint.status` is `unmerged-review-draft`. This branch records `status` `merged` and keeps `historicalStatus` `unmerged-review-draft`. It does not change `active_run`, `lease_until`, `automatic_task_id`, or `automatic_schedule`.
+
+A content match is not a reason to rewrite the lease. This proposal does not delete the branch and does not edit those lease fields.
+
 ## Owner actions
 
 - Decide whether to upgrade to GitHub Pro and then turn on branch protection. Until that exists, use the credential limit in alternative 1.

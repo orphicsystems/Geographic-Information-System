@@ -154,6 +154,48 @@
       "note": "Run on the working tree committed as this SHA, immediately before the commit, with no further edits. Not CI. Sampled causes: missing scipy, missing pypdf (PDF inspection quarantines), and FileNotFoundError for the pinned node binary. No failure was in the profile, governance, normalizer, order-audit, source-review, source-retry, or rights tests."
     }
   ],
+  "verifiedRecords": {
+    "frameMapperLicense": {
+      "path": "adapters/framemapper/LICENSE",
+      "heading": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007",
+      "classification": "GPL-3.0",
+      "laterClaim": "A read-only note called this vendored text AGPL. The heading does not match that claim. Affero wording is GPL section 13."
+    },
+    "documentedOrigins": {
+      "record": "docs/reference-inventory/planned-manifest.json",
+      "repositories": {
+        "FrameMapper": "https://github.com/notationsystems/Notations-FrameMapper-RunTime",
+        "NCP": "https://github.com/notationsystems/Notations-Control-Protocol",
+        "Recompiler": "https://github.com/notationsystems/Notations-State-Recompiler"
+      },
+      "ownershipConfirmation": "owner-decision"
+    },
+    "unlicensedVendoredTrees": ["adapters/vendor/ledger", "adapters/vendor/data-intake/vendor/scout-retrieval-agent"],
+    "ncpOperations": {
+      "registry": "python/wls/ncp.py",
+      "field": "OPERATIONS",
+      "count": 23,
+      "optionalScientificRegistry": "python/wls/scientific_worker.py",
+      "optionalScientificCount": 8,
+      "olderCounts": {"integrationGates": 14, "qualificationReport": 17}
+    },
+    "architectureBaseline": {
+      "olderCitation": "602b3ea912b298a6e2216b7c1592d4c1ff5755ea",
+      "currentBase": "b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81"
+    },
+    "boundedAttachmentDraft": {
+      "branch": "codex/bounded-attachment-draft",
+      "commit": "dd38f000707e068369de430ddb688f34b951121c",
+      "treeMatchesMain": true,
+      "leaseFieldsEdited": false
+    },
+    "pythonInstall": {
+      "operatorRunbook": "docs/operations.md",
+      "file": "requirements.hashed.lock",
+      "flag": "--require-hashes",
+      "unhashedList": "requirements.lock"
+    }
+  },
   "executionPackages": [
     {"id": "R01", "status": "partial", "remaining": "Genuine polyethylene dossier, native and browser drilldown, and exact replay are still open."},
     {"id": "R02", "status": "partial", "remaining": "Root licence is not chosen. AGPL and unlicensed component ownership is an owner decision. Distribution stays blocked where rights are unknown."},
