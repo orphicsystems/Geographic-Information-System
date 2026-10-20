@@ -145,3 +145,11 @@ and session/view fences. These client, CPU-browser and native Ledger integration
 tests do not qualify genuine products, general plan editing, saved narratives,
 production roles or the adjudicated benchmark. See read-recipes.md and the current
 continuation evidence; all original T/F/M/D1 acceptance remains in scope.
+
+## Draft attachment preparation
+
+The owner-only `wls.attachment.inspect.v1` operation prepares bounded text/ZIP
+inspection results from already admitted source attachments. Its original input,
+native occurrence and current-access-fenced reopen are documented in
+`docs/attachment-inspection.md`. This adds no retrieval AST tag or read-triggered
+execution. All D1 section-level qualification remains open.

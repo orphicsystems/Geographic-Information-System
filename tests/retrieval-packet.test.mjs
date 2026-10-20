@@ -8,7 +8,10 @@ import {retrievalCache} from '../services/query-api/retrieval-cache.mjs';import 
 import {createMapServer} from '../services/map-browser-bff/server.mjs';
 import {readDetails} from '../apps/map-workbench/retrieval-details.ts';
 const exec=promisify(execFile),at='2026-10-19T01:08:00Z',purpose='fixture-packet-inspection',authority='fixture:packet-reviewer';
-test('AssemblePacket binds native bytes, source revisions/locators, restart and fresh delivery without admission',{timeout:90000},async()=>{
+test('AssemblePacket binds native bytes, source revisions/locators, restart and fresh delivery without admission',{timeout:90000},async t=>{
+ // The later explicit clock advance tests expiry; wall-clock ageing must not
+ // expire this authored fixture before the inclusion/reopen assertions run.
+ t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-10-19T12:00:00Z')});
  const root=await mkdtemp('/tmp/wls-retrieval-packet-');let ledger=await openLedger(root),web=null;
  try{
  const doc=(id,kind,body,metadata={})=>retainDocument(ledger,{id,kind,bytes:Buffer.isBuffer(body)?body:Buffer.from(JSON.stringify(body)),metadata,publishedAt:at,capturedAt:at,availableAt:at,ruledAt:at,authority,conditions:['Authored technical fixture only; no production source permission.'],rightsDecision:'PERMITTED'});

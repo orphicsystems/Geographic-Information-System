@@ -17,6 +17,11 @@ is not a qualified supplier. Date-only periods remain date-only; no timezone,
 midnight, source-publication instant or WLS availability is invented. EPA query IDs
 remain transient query metadata, separate from FRS facility identity.
 
+The draft [retained attachment inspection](attachment-inspection.md) adds a
+separate owner-only NCP operation for already admitted UTF-8 text and bounded ZIP
+members. Existing normalizer outputs and reference-only TED identities are
+unchanged. PDF extraction and actual attachment acquisition remain unqualified.
+
 The TED extension uses a separate source/profile and candidate namespace. Existing
 `ted-notice` outputs are unchanged, so historical normalization replay does not gain
 new fields or change hashes. References are not downloaded. Credentials, query

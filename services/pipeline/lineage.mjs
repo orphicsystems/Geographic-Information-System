@@ -40,7 +40,7 @@ export async function closureGuard(ledger,closure,product,cutoff){
   rows.push({qualificationRef:m.qualificationRecordRef,sourceId:m.sourceId,...(m.purpose===undefined?{}:{requiredPurposes:[m.purpose]})});
  }
  for(const r of closure.records.values()){const m=r.row.data.candidate.assertion.metadata,b=m?.accessBinding;
-  const industrial=['wls:industrial-evidence','wls:industrial-source-profile'].includes(r.row.predicate),scientific=['wls:scientific-input','wls:scientific-artifact'].includes(r.row.predicate),scene=['wls:scene-input','wls:scene-source-profile'].includes(r.row.predicate);
+  const industrial=['wls:industrial-evidence','wls:industrial-source-profile'].includes(r.row.predicate),scientific=['wls:scientific-input','wls:scientific-artifact','wls:source-attachment'].includes(r.row.predicate),scene=['wls:scene-input','wls:scene-source-profile'].includes(r.row.predicate);
   if((industrial||scientific||scene)&&!b)throw Error('LINEAGE_ACCESS_BINDING');
   if(b){if(Object.keys(b).sort().join(',')!=='qualificationRef,sourceId'||!closure.records.has(b.qualificationRef))throw Error('LINEAGE_ACCESS_BINDING');
   if(industrial||scientific||scene){const q=closure.records.get(b.qualificationRef);if(q.row.predicate!=='wls:rights-qualification'||!Array.isArray(parseStrict(q.bytes.toString('utf8')).recordRefs)||!parseStrict(q.bytes.toString('utf8')).recordRefs.includes(r.row.recordId))throw Error('LINEAGE_QUALIFICATION_SCOPE');}

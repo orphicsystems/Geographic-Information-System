@@ -1,0 +1,80 @@
+{
+  "schema": "wls.attachment-draft-verification.v1",
+  "sourceRevision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
+  "sourceFiles": 532,
+  "baseCommit": "334c25ef563cf577d3cf3ecc3450e6df282ad2b4",
+  "checks": [
+    {
+      "check": "python",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 21.31957652999995,
+      "log": "docs/qualification/attachments/python.log",
+      "sha256": "ee270e1a7fd69e1a447228781ff3f5068992fa67217e813d20019858fd4c997c"
+    },
+    {
+      "check": "node",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 98.95364262300018,
+      "log": "docs/qualification/attachments/node.log",
+      "sha256": "446d3ffa32c9fb0f5b41428ee4b42fa9191ef33957ed3df63b5758f6e9a60267"
+    },
+    {
+      "check": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.4292048580000483,
+      "log": "docs/qualification/attachments/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "check": "pins",
+      "command": [
+        ".venv/bin/python",
+        "tools/check_runtime_pins.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.032385629999907906,
+      "log": "docs/qualification/attachments/pins.log",
+      "sha256": "89128a7b6ee274773bd39da58b314e2476fc6e22be38276756c93215c464989c"
+    },
+    {
+      "check": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.008022718999882272,
+      "log": "docs/qualification/attachments/diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "verifiedAt": "2026-10-20T00:50:28.076099+00:00",
+  "scope": "Local CPU draft tests; no source acquisition, production rights, native GUI, hosted CI or complete release qualification.",
+  "cwd": "/workspace/World-Logistics-System",
+  "activation": "source /workspace/.wls-tools/activate.sh",
+  "pythonTests": 429,
+  "nodeTests": 292,
+  "upstreamFilePins": 154,
+  "taskInventory": 104,
+  "d1ReviewSections": 32,
+  "openReleaseGates": 86,
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go"
+}

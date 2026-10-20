@@ -151,8 +151,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/current/python.log",
-      "observed": "Exact URL, public-address-pinned TLS/no-redirect/body limits and SSRF tests; CPU worker cancellation/time/memory/output policies enforced. Direct source DNS blocked. Source-pack continuation: bounded row/byte/schema profiles reject duplicate identities, drifting accepted query parameters, malformed values, embedded TED payloads and unsafe document display URIs. Source-backed reference metadata creates no download capability.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "observed": "Exact URL, public-address-pinned TLS/no-redirect/body limits and SSRF tests; CPU worker cancellation/time/memory/output policies enforced. Direct source DNS blocked. Source-pack continuation: bounded row/byte/schema profiles reject duplicate identities, drifting accepted query parameters, malformed values, embedded TED payloads and unsafe document display URIs. Source-backed reference metadata creates no download capability. Draft bounded attachment inspection adds in-memory text/ZIP parsing, path/special-file/encryption/expansion/CRC/complete-stream checks, atomic quarantine, and resource/cancellation coverage; PDF remains not enabled.",
       "nextAction": "Finish source rate/retry policies, authorized binary PDF/archive extraction and the full hostile-input/resource matrix."
     },
     {
@@ -184,8 +184,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/continuation/report.md",
-      "observed": "Twenty-one core registered operations now include owner-resolved chronological event paths as well as exact aggregation and interval overlap. Separate native occurrence/result identities, sealed cancellation, malformed bindings, input closure and complete bounded wire output are tested.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "observed": "Twenty-one core registered operations now include owner-resolved chronological event paths as well as exact aggregation and interval overlap. Separate native occurrence/result identities, sealed cancellation, malformed bindings, input closure and complete bounded wire output are tested. Draft wls.attachment.inspect.v1 uses the existing fixed CPU worker and native NCP occurrence/seal path; no arbitrary parser, fetch URL or new execution journal.",
       "nextAction": "Complete selected trained GeoAI, remaining operation families, production execution roles and the unsealed termination/resource matrix."
     },
     {
@@ -217,8 +217,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/current/persistent-contexts.log",
-      "observed": "Scoped direct collector qualifications now propagate through industrial/scene/scientific documents and NCP result packet exports. Exact native occurrence reopening remains computation-free; access/purpose/expiry and redistribution are independent gates.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "observed": "Scoped direct collector qualifications now propagate through industrial/scene/scientific documents and NCP result packet exports. Exact native occurrence reopening remains computation-free; access/purpose/expiry and redistribution are independent gates. Draft attachment results retain exact container/member and native execution/result identities, with rights-fenced computation-free reopening and retention-time revocation tests.",
       "nextAction": "Qualify genuine product packets, complete independent reconstruction and all production delivery/role policies."
     },
     {
@@ -250,8 +250,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/closeout/report.md",
-      "observed": "TED eForms 1.13 retains declared change references/reasons, sections, original-language passages and cancellation intent. Ambiguous identities/versions and invalid document-change declarations refuse. Source-pack continuation: the separate ted-notice-documents profile retains lot document IDs/languages/restrictions and inert references, with a distinct candidate namespace. Existing ted-notice outputs and historical normalization replay are unchanged.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "observed": "TED eForms 1.13 retains declared change references/reasons, sections, original-language passages and cancellation intent. Ambiguous identities/versions and invalid document-change declarations refuse. Source-pack continuation: the separate ted-notice-documents profile retains lot document IDs/languages/restrictions and inert references, with a distinct candidate namespace. Existing ted-notice outputs and historical normalization replay are unchanged. Draft owner inspection handles already admitted UTF-8 text and supported ZIP members. Actual source acquisition, notice/lot linkage, PDF extraction and genuine amendment qualification remain open.",
       "nextAction": "Qualify CanadaBuys, genuine revision chains and authorized attachment bodies/extraction, source rights and original-language product decisions; reference-only fixtures do not satisfy them."
     },
     {
@@ -481,8 +481,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/current/checks.json",
-      "observed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "observed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock.",
       "nextAction": "Finish every matrix disposition and genuine canonical crash/recovery/replay tests."
     },
     {

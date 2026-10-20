@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+  "sourceRevision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -570,17 +570,17 @@
     },
     {
       "requirement": "current-local-qualification",
-      "status": "pass",
+      "status": "open",
       "reason": "Requires all nine actual local stages against this exact source revision."
     },
     {
       "requirement": "offline-reproduction",
-      "status": "pass",
+      "status": "open",
       "reason": "A previous source revision cannot qualify this checkout."
     },
     {
       "requirement": "private-source-package",
-      "status": "pass",
+      "status": "open",
       "reason": "Source ZIP integrity is separate from installed-binary portability, licensing acceptance and release."
     }
   ],

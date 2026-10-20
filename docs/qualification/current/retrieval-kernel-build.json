@@ -1,6 +1,6 @@
 {
   "schema": "wls.retrieval-kernel-build.v1",
-  "binarySha256": "391d5eb40b16f8a7503b82525764e5baff6bc3d992b8ef96a478eb664e826a13",
+  "binarySha256": "a7f4f9e9ac9cb28370c8360fa68d8774bb80dde643e31b523baa0c0318f04113",
   "files": [
     {
       "path": "services/retrieval-engine/src/lib.rs",

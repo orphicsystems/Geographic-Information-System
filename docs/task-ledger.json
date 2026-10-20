@@ -1,6 +1,6 @@
 {
-  "scope": "T01\u2013T48 unchanged",
-  "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+  "scope": "T01–T48 unchanged",
+  "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
   "releaseDecision": "no-go",
   "tasks": [
     {
@@ -199,11 +199,11 @@
       "task": "T12",
       "title": "Harden fetch, parser and worker boundaries",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+      "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
       "status": "partial",
-      "workPerformed": "Exact URL, public-address-pinned TLS/no-redirect/body limits and SSRF tests; CPU worker cancellation/time/memory/output policies enforced. Direct source DNS blocked. Source-pack continuation: bounded row/byte/schema profiles reject duplicate identities, drifting accepted query parameters, malformed values, embedded TED payloads and unsafe document display URIs. Source-backed reference metadata creates no download capability.",
-      "evidence": "docs/qualification/current/python.log",
-      "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
+      "workPerformed": "Exact URL, public-address-pinned TLS/no-redirect/body limits and SSRF tests; CPU worker cancellation/time/memory/output policies enforced. Direct source DNS blocked. Source-pack continuation: bounded row/byte/schema profiles reject duplicate identities, drifting accepted query parameters, malformed values, embedded TED payloads and unsafe document display URIs. Source-backed reference metadata creates no download capability. Draft bounded attachment inspection adds in-memory text/ZIP parsing, path/special-file/encryption/expansion/CRC/complete-stream checks, atomic quarantine, and resource/cancellation coverage; PDF remains not enabled.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "commands": "See docs/qualification/attachments/verification.json for this draft; previous receipts remain scoped to their original revisions.",
       "nextAction": "Finish source rate/retry policies, authorized binary PDF/archive extraction and the full hostile-input/resource matrix.",
       "supplementalEvidence": {
         "tasks": [
@@ -256,11 +256,11 @@
       "task": "T15",
       "title": "Register bounded NCP execution contracts",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
       "status": "partial",
-      "workPerformed": "Twenty-one core registered operations now include owner-resolved chronological event paths as well as exact aggregation and interval overlap. Separate native occurrence/result identities, sealed cancellation, malformed bindings, input closure and complete bounded wire output are tested.",
-      "evidence": "docs/qualification/continuation/report.md",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
+      "workPerformed": "Twenty-one core registered operations now include owner-resolved chronological event paths as well as exact aggregation and interval overlap. Separate native occurrence/result identities, sealed cancellation, malformed bindings, input closure and complete bounded wire output are tested. Draft wls.attachment.inspect.v1 uses the existing fixed CPU worker and native NCP occurrence/seal path; no arbitrary parser, fetch URL or new execution journal.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "commands": "See docs/qualification/attachments/verification.json for this draft; previous receipts remain scoped to their original revisions.",
       "nextAction": "Complete selected trained GeoAI, remaining operation families, production execution roles and the unsealed termination/resource matrix.",
       "supplementalEvidence": {
         "tasks": [
@@ -314,11 +314,11 @@
       "task": "T18",
       "title": "Build rights-aware retained evidence packets",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
       "status": "partial",
-      "workPerformed": "Scoped direct collector qualifications now propagate through industrial/scene/scientific documents and NCP result packet exports. Exact native occurrence reopening remains computation-free; access/purpose/expiry and redistribution are independent gates.",
-      "evidence": "docs/qualification/current/persistent-contexts.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
+      "workPerformed": "Scoped direct collector qualifications now propagate through industrial/scene/scientific documents and NCP result packet exports. Exact native occurrence reopening remains computation-free; access/purpose/expiry and redistribution are independent gates. Draft attachment results retain exact container/member and native execution/result identities, with rights-fenced computation-free reopening and retention-time revocation tests.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "commands": "See docs/qualification/attachments/verification.json for this draft; previous receipts remain scoped to their original revisions.",
       "nextAction": "Qualify genuine product packets, complete independent reconstruction and all production delivery/role policies.",
       "supplementalEvidence": {
         "tasks": [
@@ -367,11 +367,11 @@
       "task": "T21",
       "title": "Qualify the procurement source pack",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
+      "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
       "status": "partial",
-      "workPerformed": "TED eForms 1.13 retains declared change references/reasons, sections, original-language passages and cancellation intent. Ambiguous identities/versions and invalid document-change declarations refuse. Source-pack continuation: the separate ted-notice-documents profile retains lot document IDs/languages/restrictions and inert references, with a distinct candidate namespace. Existing ted-notice outputs and historical normalization replay are unchanged.",
-      "evidence": "docs/qualification/closeout/report.md",
-      "commands": "Historical receipts plus current source-pack commands and exact scopes are in docs/qualification/continuation/report.md.",
+      "workPerformed": "TED eForms 1.13 retains declared change references/reasons, sections, original-language passages and cancellation intent. Ambiguous identities/versions and invalid document-change declarations refuse. Source-pack continuation: the separate ted-notice-documents profile retains lot document IDs/languages/restrictions and inert references, with a distinct candidate namespace. Existing ted-notice outputs and historical normalization replay are unchanged. Draft owner inspection handles already admitted UTF-8 text and supported ZIP members. Actual source acquisition, notice/lot linkage, PDF extraction and genuine amendment qualification remain open.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "commands": "See docs/qualification/attachments/verification.json for this draft; previous receipts remain scoped to their original revisions.",
       "nextAction": "Qualify CanadaBuys, genuine revision chains and authorized attachment bodies/extraction, source rights and original-language product decisions; reference-only fixtures do not satisfy them.",
       "continuationEvidence": "docs/qualification/continuation/report.md"
     },
@@ -710,11 +710,11 @@
       "task": "T42",
       "title": "Run integrated adversarial, recovery and replay qualification",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
       "status": "partial",
-      "workPerformed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed.",
-      "evidence": "docs/qualification/current/checks.json",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
+      "workPerformed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock.",
+      "evidence": "docs/qualification/attachments/report.md",
+      "commands": "See docs/qualification/attachments/verification.json for this draft; previous receipts remain scoped to their original revisions.",
       "nextAction": "Finish every matrix disposition and genuine canonical crash/recovery/replay tests.",
       "supplementalEvidence": {
         "tasks": [
