@@ -6,10 +6,10 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": "codex-attachments-0318166b8374",
-  "lease_until": "2026-10-20T01:24:56Z",
+  "active_run": null,
+  "lease_until": null,
   "release_decision": "no-go",
-  "next_step": "Read the full continuation and T/F/M/D1 audit. Continue remaining notice-body/attachment/PDF/archive and importer/mineral/material source adapters, qualified source terms/action/ACL/purpose and StatCan units/editions/partner profiles; reviewed route/entity/ownership/revision mappings and all three genuine dossiers. Current rail/Seaway/EPA profiles are context/metadata, TED references are not collected attachment content. EPA terms 503 is transient; research public terms independently. Complete native saved-read host/ordered narrative/graph/chart/imagery/layer/style/plugin workflows, broader temporal/spatial/model/index and production storage/authentication/recovery/CI/portable release criteria. Preserve exact retained identities/current access, no new journal or implicit downloads, thermal refusal and all 104 tasks/32 D1 sections.",
+  "next_step": "Review the unmerged codex/bounded-attachment-draft branch before duplicating its attachment work. Read the full continuation and T/F/M/D1 audit. Continue remaining notice-body/attachment/PDF/archive and importer/mineral/material source adapters, qualified source terms/action/ACL/purpose and StatCan units/editions/partner profiles; reviewed route/entity/ownership/revision mappings and all three genuine dossiers. Current rail/Seaway/EPA profiles are context/metadata, TED references are not collected attachment content. EPA terms 503 is transient; research public terms independently. Complete native saved-read host/ordered narrative/graph/chart/imagery/layer/style/plugin workflows, broader temporal/spatial/model/index and production storage/authentication/recovery/CI/portable release criteria. Preserve exact retained identities/current access, no new journal or implicit downloads, thermal refusal and all 104 tasks/32 D1 sections.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
@@ -34,5 +34,14 @@
   "last_checkpoint_at": "2026-10-20T00:02:39Z",
   "last_verified_at": "2026-10-20T00:00:40.279437Z",
   "audit": "docs/order-audit.json",
-  "lease_base": "334c25ef563cf577d3cf3ecc3450e6df282ad2b4"
+  "last_draft_checkpoint": {
+    "branch": "codex/bounded-attachment-draft",
+    "source_revision": "sha256:e79dca71e1f1b13c1e11eed3c5d52c3e5801739fbc7801e06434c5cb3b8a1a1e",
+    "report": "docs/qualification/attachments/report.md",
+    "status": "unmerged-review-draft",
+    "python_tests": 429,
+    "node_tests": 292,
+    "recorded_at": "2026-10-20T00:51:09.847143+00:00",
+    "scope": "Bounded retained text/ZIP attachment inspection; PDF and actual source qualification remain open."
+  }
 }

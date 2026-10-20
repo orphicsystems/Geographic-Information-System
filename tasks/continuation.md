@@ -250,3 +250,27 @@ image/model/label bundle, genuine independent adjudications/120-question benchma
 and supported hardware/AT/runner evidence block only their own acceptance. No
 trained model, actual-source rights decision, public release or numerical/physical
 claim is fabricated. The entire order remains active and unaccepted.
+
+
+## Unmerged attachment inspection draft
+
+The `codex/bounded-attachment-draft` branch contains a tested review checkpoint.
+Consult its `docs/qualification/attachments/report.md` and `verification.json`
+before duplicating or extending the work. It adds owner-only bounded retained
+text/ZIP inspection through the existing Ledger/NCP path, exact original/decoded
+byte identities, whole-input quarantine, cancellation and current-access-fenced
+reopening without execution. PDF remains explicitly not enabled. The packet
+fixture clock is fixed while its explicit expiry check is retained.
+
+The draft passed 429 Python tests, 292 Node tests, type checking and 154 upstream
+pins. All 104 tasks/32 D1 sections remain; release remains NO-GO. These are local
+authored-fixture checks. Full native/GUI, source-only reproduction, hosted CI and
+production/genuine-source acceptance were not rerun. The existing historical
+verification fields refer to their original checkpoint, not this unmerged draft.
+
+Next: review/integrate the draft, bind authorized notice/procedure/lot attachment
+captures, qualify a separate pinned bounded PDF profile and genuine revision pairs.
+Continue every independent source/material/entity, UI/narrative/plugin, D1
+model/index/temporal/spatial and production/recovery/release obligation above.
+GitHub Git read/write and expected-head pushes work; metadata/PR API access was
+blocked by the cloud proxy. No new credentials or rights grants were created.
