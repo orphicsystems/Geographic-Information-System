@@ -128,7 +128,32 @@
       "note": "The handover describes an uncommitted shared-review-time failure. Those paths are not on main at b8276d7. This branch does not reproduce that run and does not call it passed."
     }
   ],
-  "localRuns": [],
+  "localRuns": [
+    {
+      "commit": "a0361af5b413e00e9a5def61672f244f0722a9c6",
+      "ci": false,
+      "python": "3.12.3",
+      "pytest": "8.4.2",
+      "pinnedPython": "3.12.14",
+      "command": "python3 -m pytest tests/test_material_profiles.py tests/test_governance_records.py tests/test_source_normalizers.py tests/test_order_audit.py tests/test_source_review.py tests/test_source_retry.py tests/test_rights.py -q",
+      "passed": 62,
+      "failed": 0,
+      "errors": 0,
+      "note": "Re-run on this commit. Not CI. The machine Python is 3.12.3; the pinned toolchain is 3.12.14 and was not changed."
+    },
+    {
+      "commit": "a0361af5b413e00e9a5def61672f244f0722a9c6",
+      "ci": false,
+      "python": "3.12.3",
+      "pytest": "8.4.2",
+      "command": "python3 -m pytest tests/test_*.py -q",
+      "passed": 628,
+      "failed": 93,
+      "errors": 111,
+      "elapsedSeconds": 17.51,
+      "note": "Run on the working tree committed as this SHA, immediately before the commit, with no further edits. Not CI. Sampled causes: missing scipy, missing pypdf (PDF inspection quarantines), and FileNotFoundError for the pinned node binary. No failure was in the profile, governance, normalizer, order-audit, source-review, source-retry, or rights tests."
+    }
+  ],
   "executionPackages": [
     {"id": "R01", "status": "partial", "remaining": "Genuine polyethylene dossier, native and browser drilldown, and exact replay are still open."},
     {"id": "R02", "status": "partial", "remaining": "Root licence is not chosen. AGPL and unlicensed component ownership is an owner decision. Distribution stays blocked where rights are unknown."},

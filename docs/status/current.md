@@ -39,7 +39,10 @@ Other checkpoint paths are listed in `current.json`.
 
 ## Local runs
 
-`localRuns` in `current.json` records local commands for a named commit. An empty list means this index does not yet claim a local run. A later entry must name the commit SHA and must set `ci` to false.
+`localRuns` in `current.json` records local commands for commit `a0361af5b413e00e9a5def61672f244f0722a9c6`. They are not CI. The machine Python is 3.12.3. The pinned toolchain is Python 3.12.14 and was not changed.
+
+- Focused profile, governance, normalizer, order-audit, source-review, source-retry, and rights tests: 62 passed, 0 failed. Re-run on that commit.
+- `tests/test_*.py`: 628 passed, 93 failed, 111 errors in 17.51s, on the working tree that was committed as that SHA. Sampled causes are missing scipy, missing pypdf, and the pinned node binary. Those failures are not profile assertions.
 
 ## Open execution packages
 
