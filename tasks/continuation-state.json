@@ -42,6 +42,7 @@
     "python_tests": 429,
     "node_tests": 292,
     "recorded_at": "2026-10-20T00:51:09.847143+00:00",
-    "scope": "Bounded retained text/ZIP attachment inspection; PDF and actual source qualification remain open."
+    "scope": "Bounded retained text/ZIP attachment inspection; PDF and actual source qualification remain open.",
+    "pull_request": "https://github.com/notationsystems/World-Logistics-System/pull/1"
   }
 }
