@@ -1,10 +1,15 @@
 # World Logistics System — project premise, delivered work and remaining work order
 
-**Prepared:** 20 October 2026, America/Toronto.  
-**Repository:** [notationsystems/World-Logistics-System](https://github.com/notationsystems/World-Logistics-System), private repository ID `1424870323`.  
-**Implementation delivery:** [PR #1](https://github.com/notationsystems/World-Logistics-System/pull/1), merged into `main` as `b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81` on 20 October 2026 at 6:48 PM Toronto time. The former PR branch is `codex/bounded-attachment-draft`.  
-**Document baseline:** main `b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81`. Its tree is identical to conflict-resolution commit `d2e222a0ee6a4117a6a68fa7cd106bec1e1ad34f`; that commit incorporated the prior main lease head `8b8950171f33e249e935cf42866499fcab64bac6`.  
-**Latest qualified implementation checkpoint:** `13207eb4a8481f0f1e8c991a51725c252c7f15bd`, frozen source `sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7`.  
+**Prepared:** 20 October 2026, America/Toronto.
+
+**Repository:** [notationsystems/World-Logistics-System](https://github.com/notationsystems/World-Logistics-System), private repository ID `1424870323`.
+
+**Implementation delivery:** [PR #1](https://github.com/notationsystems/World-Logistics-System/pull/1), merged into `main` as `b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81` on 20 October 2026 at 6:48 PM Toronto time. The former PR branch is `codex/bounded-attachment-draft`.
+
+**Document baseline:** main `b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81`. Its tree is identical to conflict-resolution commit `d2e222a0ee6a4117a6a68fa7cd106bec1e1ad34f`; that commit incorporated the prior main lease head `8b8950171f33e249e935cf42866499fcab64bac6`.
+
+**Latest qualified implementation checkpoint:** `13207eb4a8481f0f1e8c991a51725c252c7f15bd`, frozen source `sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7`.
+
 **Release decision:** **NO-GO. The complete project has not been delivered or accepted.**
 
 This is a consolidated handover and execution work order. It records completed and partial work, accounts for every original numbered task and D1 review section, and specifies what must happen next. It does not replace the governing acceptance criteria, retrospectively promote partial tasks, or represent the remediation work below as already executed. The [spreadsheet task register](WLS-Task-Register-2026-10-20.csv) contains the same 104 tasks and 32 D1 units, with status, performed work, remaining work, acceptance target, dependencies and evidence.
