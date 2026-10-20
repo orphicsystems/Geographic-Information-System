@@ -167,9 +167,9 @@
       "task": "M17",
       "title": "Bind NCP jobs and retained results",
       "status": "partial",
-      "observed": "Owner-only bounded Point jobs now add explicit native replay of completed canonically retained originals, immutable request/intent guards, preserved originals and new native identities, read-only lineage recovery and separately retryable final canonical lineage retention. Existing asynchronous cancellation/backpressure/rights fences remain enforced; no browser submission is enabled.",
+      "observed": "Owner-only bounded Point jobs now retain original non-successful native outcomes and separately typed replay outcome lineage, preserving native identities, clocks and bytes with an explicit null result. Actual native Ledger/NCP cancellation tests cover partial retry, restart and revocation; successful-retention vectors remain unchanged. No browser submission is enabled.",
       "nextAction": "Complete full failed-worker diagnostics, broader scientific/replay profiles, production roles/quotas and genuine/native/physical/named AT acceptance.",
-      "evidence": "docs/qualification/native-replay/report.md",
+      "evidence": "docs/qualification/native-outcomes/report.md",
       "dependencies": "Gate B; M16; T15/T17/T18; F10.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
@@ -177,9 +177,9 @@
       "task": "M18",
       "title": "Reuse the bounded RustGIS/GeoLibre worker route",
       "status": "partial",
-      "observed": "Owner-only bounded Point jobs now add explicit native replay of completed canonically retained originals, immutable request/intent guards, preserved originals and new native identities, read-only lineage recovery and separately retryable final canonical lineage retention. Existing asynchronous cancellation/backpressure/rights fences remain enforced; no browser submission is enabled.",
+      "observed": "Owner-only bounded Point jobs now retain original non-successful native outcomes and separately typed replay outcome lineage, preserving native identities, clocks and bytes with an explicit null result. Actual native Ledger/NCP cancellation tests cover partial retry, restart and revocation; successful-retention vectors remain unchanged. No browser submission is enabled.",
       "nextAction": "Complete full failed-worker diagnostics, broader scientific/replay profiles, production roles/quotas and genuine/native/physical/named AT acceptance.",
-      "evidence": "docs/qualification/native-replay/report.md",
+      "evidence": "docs/qualification/native-outcomes/report.md",
       "dependencies": "M17; existing RustGIS adapter inspection; T25/T26.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },

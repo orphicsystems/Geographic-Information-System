@@ -4,7 +4,7 @@ import {jsonWire} from '../../contracts/json-wire.ts';
 import {documentRequest,sha} from '../../adapters/persistent-ledger.mjs';
 import {parseTime} from '../query-api/query.mjs';
 import {requireExecutionAuthor} from './runtime.mjs';
-import {nativeAttemptRetentionPlan} from './native-attempt-readback.mjs';
+import {nativeAttemptRetentionPlan,nativeAttemptOutcomeRetentionPlan} from './native-attempt-readback.mjs';
 const fields=(v,keys)=>v!==null&&typeof v==='object'&&!Array.isArray(v)
  &&[Object.prototype,null].includes(Object.getPrototypeOf(v))
  &&Reflect.ownKeys(v).length===keys.length
@@ -66,13 +66,20 @@ export function nativeReplayPlan(readback,pinned,retentionReceipt,intent,owner){
 }
 
 export function nativeReplayLineagePlan(readback,pinned,replayPlan,intent,owner){
- const nativeRetention=nativeAttemptRetentionPlan(readback,pinned,intent,owner);
+ return replayLineagePlan(readback,pinned,replayPlan,intent,owner,false);
+}
+export function nativeReplayOutcomeLineagePlan(readback,pinned,replayPlan,intent,owner){
+ return replayLineagePlan(readback,pinned,replayPlan,intent,owner,true);
+}
+function replayLineagePlan(readback,pinned,replayPlan,intent,owner,outcome){
+ const nativeRetention=(outcome?nativeAttemptOutcomeRetentionPlan:nativeAttemptRetentionPlan)(readback,pinned,intent,owner);
  const {value,responseFile}=readback,inspection=value.inspection,control=replayPlan.body;
  if(value.attempt!==replayPlan.attempt||value.attempt!=='replay_'+digest(control).slice(7)
   ||value.ownerScopeDigest!==control.ownerScopeDigest||value.hostPolicyDigest!==control.hostPolicyDigest
   ||inspection.executionId===control.original.executionId||inspection.sessionId===control.original.sessionId
   ||inspection.resultId===control.original.resultId)fail('NATIVE_REPLAY_LINEAGE_BINDING');
- const body={schema:'wls.native-replay-lineage.v1',
+ const body={schema:outcome?'wls.native-replay-outcome-lineage.v1':'wls.native-replay-lineage.v1',
+  ...(outcome?{nativeDisposition:inspection.disposition,sourceInspection:'not-completed'}:{}),
   replayIntentRef:replayPlan.intentRef,replayRequestRef:replayPlan.requestRef,
   replayIntentDigest:sha(replayPlan.records.at(-1).bytes),
   original:clone(control.original),originalRetentionRef:control.originalRetentionRef,
@@ -80,10 +87,10 @@ export function nativeReplayLineagePlan(readback,pinned,replayPlan,intent,owner)
    resultId:inspection.resultId,responseDigest:sha(responseFile.bytes)},
   replayRetentionRef:nativeRetention.receiptId,retentionIntent:clone(intent),
   ownerScopeDigest:value.ownerScopeDigest,hostPolicyDigest:value.hostPolicyDigest,
-  limitation:'Canonical owner replay lineage over original native identities; not an upstream native field or source-truth qualification.',
+  limitation:outcome?'Canonical owner lineage for a non-successful replay; no successful source inspection or source-truth qualification.':'Canonical owner replay lineage over original native identities; not an upstream native field or source-truth qualification.',
  };
- const id='wls:ncp-replay-lineage:'+inspection.executionId;
- const request=documentRequest({id,kind:'wls:ncp-replay-lineage',bytes:Buffer.from(jsonWire(body)),
+ const id=(outcome?'wls:ncp-replay-outcome-lineage:':'wls:ncp-replay-lineage:')+inspection.executionId;
+ const request=documentRequest({id,kind:outcome?'wls:ncp-replay-outcome-lineage':'wls:ncp-replay-lineage',bytes:Buffer.from(jsonWire(body)),
   metadata:{purpose:pinned.nativeScope.purpose,product:pinned.nativeScope.product,
    inputRefs:[replayPlan.requestRef,replayPlan.intentRef,control.originalRetentionRef,nativeRetention.receiptId],
    originalExecutionId:control.original.executionId,nativeExecutionId:inspection.executionId,

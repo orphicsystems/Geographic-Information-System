@@ -467,10 +467,8 @@ fn draw(
                 });
             }
             ui.collapsing("Availability chart / structured alternative",|ui|{
-                ui.small("Count of shown records by usable UTC hour; denominator = shown records. This is not source coverage or physical activity.");
-                let mut hours=std::collections::BTreeMap::<String,usize>::new();
-                for row in rows{let hour=text(row,"availableAt").get(11..13).unwrap_or("unknown").to_owned();*hours.entry(hour).or_default()+=1;}
-                for (hour,count) in hours{ui.horizontal(|ui|{ui.label(format!("{hour}:00 UTC · {count} records"));ui.add(egui::ProgressBar::new(count as f32/rows.len().max(1) as f32).desired_width(150.0));});}
+                let cutoff=projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("");
+                wls_dashboard::availability::draw(ui,rows,cutoff,state);
             });
             ui.add_space(8.0);ui.strong(format!("{} available records · selection links map, table and evidence",rows.len()));
             let cutoff=projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("");

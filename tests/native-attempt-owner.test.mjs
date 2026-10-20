@@ -191,6 +191,25 @@ test('owner initialization and retry retain separate native actions and immutabl
   intent:{...intent(),at:'2026-10-20T11:59:01.000Z'}}),/LEDGER_ADMISSION_UNAVAILABLE/);
 });
 
+test('synchronous outcome retention stays read-only and uses its own authorization action',async t=>{
+ const f=memory(t),seen=[];
+ const calls=processFixture(t,(request,finish)=>{
+  const value=parseStrict(reply(request).toString());
+  value.nativeResponse.status='incomplete';value.nativeResponse.result_ids=[];
+  Object.assign(value.inspection,{resultId:null,recordingFile:null,disposition:'cancelled',retentionEligible:false});
+  value.responseFile=bytesDescriptor(raw(value.nativeResponse));finish(raw(value));
+ });
+ const owner=await openNativeAttemptOwner(f.ledger,options({authorizeOwner(context){seen.push(context);return {validUntil:Date.now()+5000};}}));
+ t.after(()=>owner.close());
+ await assert.rejects(owner.retainOutcome({attempt:'cancelled',intent:intent()}),/INITIALIZE_REQUIRES_EXECUTE/);
+ assert.equal(calls.length,0);const value=await owner.execute({attempt:'cancelled'});assert.equal(value.nativeResultId,null);
+ await assert.rejects(owner.retain({attempt:'cancelled',intent:intent()}),/NOT_QUALIFIED/);
+ const retained=await owner.retainOutcome({attempt:'cancelled',intent:intent()});
+ assert.equal(retained.schema,'wls.native-attempt-outcome-retained.v1');assert.equal(retained.nativeDisposition,'cancelled');assert.equal(retained.admissions.length,7);
+ assert.deepEqual(calls.map(c=>c.request.action),['execute','reopen','reopen']);
+ assert.equal(seen.filter(c=>c.phase==='ledger-admission'&&c.action==='retainOutcome').length,7);
+});
+
 test('post-native rights refusal withholds readback and blocks another dispatch',async t=>{
  const f=memory(t);
  const calls=processFixture(t,(request,finish)=>{f.revoke();finish(reply(request));});

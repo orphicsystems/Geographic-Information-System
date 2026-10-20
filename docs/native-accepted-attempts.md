@@ -84,6 +84,10 @@ through native admission/readback checks; timestamps are not restamped. The fina
 receipt uses the original native execution ID, so independent roots sharing an
 attempt token do not collide.
 
+`retainOutcome({attempt, intent})` is a separate read-only retention action for
+qualified non-successful native sessions, with null result and unavailable
+diagnostics explicit. See [native-outcome-retention.md](native-outcome-retention.md).
+
 Original source/experiment/graph/workspace/response bytes, byte hashes, native
 artifact IDs and session/execution/result IDs remain distinct. Native
 `recording-<digest>.json` filenames and microsecond publication timestamps are

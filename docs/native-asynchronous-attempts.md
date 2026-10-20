@@ -59,6 +59,10 @@ admission using the identical intent; it neither restamps artifacts nor executes
 work again. After cache loss, explicitly reopen native readback before retention.
 Rights and canonical admission do not form a cross-system atomic transaction.
 
+`retainOutcome({job, intent})` separately retains qualified original non-successful
+native sessions. It preserves null result identities and explicit unavailable
+worker diagnostics; see [native-outcome-retention.md](native-outcome-retention.md).
+
 The fixed async bootstrap manifest is
 `source-registry/native-async-attempt-owner-profile.json`; provision it explicitly
 with `python tools/provision_native_attempt_profile.py --async-profile` (add

@@ -10,10 +10,10 @@ import {resolveNativeAttemptScope,recheckNativeAttemptScope,fenceNativeAttemptSc
 import {nativeAsyncAttemptProcess} from './native-async-attempt-process.mjs';
 import {decodeNativeAccepted,decodeNativeProviderDispatch} from './native-async-attempt-readback.mjs';
 import {decodeNativeAsyncAttemptReadback} from './native-attempt-readback.mjs';
-import {retainNativeReadback,verifyNativeDocument,admitNativeDocument} from './native-attempt-retention.mjs';
+import {retainNativeReadback,retainNativeOutcomeReadback,verifyNativeDocument,admitNativeDocument} from './native-attempt-retention.mjs';
 import {parseTime} from '../query-api/query.mjs';
 import {boundedRead} from './read-budget.mjs';
-import {nativeReplayPlan,nativeReplayLineagePlan} from './native-replay-plan.mjs';
+import {nativeReplayPlan,nativeReplayLineagePlan,nativeReplayOutcomeLineagePlan} from './native-replay-plan.mjs';
 import {sha} from '../../adapters/persistent-ledger.mjs';
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&[Object.prototype,null].includes(Object.getPrototypeOf(v));
 const fields=(v,required,optional=[])=>object(v)&&required.every(k=>Object.hasOwn(v,k))&&Reflect.ownKeys(v).every(k=>typeof k==='string'&&(required.includes(k)||optional.includes(k))&&'value'in Object.getOwnPropertyDescriptor(v,k));
@@ -252,7 +252,7 @@ export async function openNativeAttemptController(ledger,options){
    const completed=task.finally(()=>{originalJob.preparingReplay=false;retentions.delete(completed);});retentions.add(completed);return completed;
   }catch(error){return Promise.reject(error);}
  }
- function retain(args){
+ function retain(args,outcome=false){
   try{
    available();
    if(!fields(args,['job','intent'],['signal'])||!fields(args.intent,['at','authority','conditions']))throw failure('NATIVE_ASYNC_RETENTION_INTENT');
@@ -262,24 +262,24 @@ export async function openNativeAttemptController(ledger,options){
    if(typeof ledger.admit!=='function')throw failure('NATIVE_ASYNC_RETENTION_LEDGER');
    const job=lookup(selector);if(!job.finished||!job.readback)throw failure('NATIVE_ASYNC_RESULT_UNAVAILABLE');
    if(job.retaining)throw failure('NATIVE_ASYNC_RETENTION_BUSY');
-   const readback=job.readback;job.retaining=true;
+   const readback=job.readback,action=outcome?'retainOutcome':'retain';job.retaining=true;
    // Retention consumes a previously verified original result. It has no
    // process/dispatch capability, even after partial admission or cache expiry.
    const task=Promise.resolve().then(async()=>{
-    await authorize('retain','before-admission',job.attempt,selector.signal,intent);
+    await authorize(action,'before-admission',job.attempt,selector.signal,intent);
     if(job.attempt.startsWith('replay_')){
      if(!job.replayPlan)throw failure('NATIVE_REPLAY_CONTROL_UNAVAILABLE');
-     await verifyReplayRecords(job.replayPlan,'retain',selector.signal,intent);
+     await verifyReplayRecords(job.replayPlan,action,selector.signal,intent);
     }
-    const retained=await retainNativeReadback({ledger,readback,pinned,intent,fixed,attempt:job.attempt,signal:selector.signal,authorize,live:available});
+    const retained=await (outcome?retainNativeOutcomeReadback:retainNativeReadback)({ledger,readback,pinned,intent,fixed,attempt:job.attempt,signal:selector.signal,authorize,live:available});
     if(!job.replayPlan)return retained;
-    const lineage=nativeReplayLineagePlan(readback,pinned,job.replayPlan,intent,fixed);
-    const {permit}=await authorize('retain','lineage-admission',job.attempt,selector.signal,intent);
+    const lineage=(outcome?nativeReplayOutcomeLineagePlan:nativeReplayLineagePlan)(readback,pinned,job.replayPlan,intent,fixed);
+    const {permit}=await authorize(action,'lineage-admission',job.attempt,selector.signal,intent);
     available();cancelled(selector.signal);deliveryPermit(permit);
     const admission=await admitNativeDocument(ledger,lineage.request);
-    const delivered=await authorize('retain','delivery',job.attempt,undefined,intent);
+    const delivered=await authorize(action,'delivery',job.attempt,undefined,intent);
     available();deliveryPermit(delivered.permit);
-    return freeze({...retained,schema:'wls.native-replay-retained.v1',replayLineageRef:lineage.id,
+    return freeze({...retained,schema:outcome?'wls.native-replay-outcome-retained.v1':'wls.native-replay-retained.v1',replayLineageRef:lineage.id,
      lineageAdmission:admission,authorization:delivered.permit});
    });
    const completed=task.finally(()=>{job.retaining=false;retentions.delete(completed);});retentions.add(completed);return completed;
@@ -289,7 +289,8 @@ export async function openNativeAttemptController(ledger,options){
   submit:args=>submit(args),
   reopen:args=>submit(args,'reopen'),
   replay,
-  retain,
+  retain:args=>retain(args),
+  retainOutcome:args=>retain(args,true),
   async status(args){args=jobArgs(args);const {permit}=await authorize('status','delivery',null,args.signal);const job=lookup(args);return view(job,permit);},
   async wait(args){args=jobArgs(args);await authorize('wait','before-wait',null,args.signal);const job=lookup(args);await waitOnly(job.done,args.signal);const {permit}=await authorize('wait','delivery',job.attempt,args.signal);return view(job,permit);},
   async inspect(args){args=jobArgs(args);const {permit}=await authorize('inspect','delivery',null,args.signal);const job=lookup(args);if(!job.readback)throw failure('NATIVE_ASYNC_RESULT_UNAVAILABLE');const value=freeze({schema:'wls.native-job-result.v1',job:job.id,attempt:job.attempt,readback:clone(job.readback.value),replayControl:job.replayPlan?{intentRef:job.replayPlan.intentRef,requestRef:job.replayPlan.requestRef,original:clone(job.replayPlan.body.original)}:null,authorization:permit});available();deliveryPermit(permit);return value;},

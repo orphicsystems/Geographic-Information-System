@@ -533,3 +533,15 @@ only canonical admission. Async/sync profiles have separate 87/85 code pins.
 Continue all 104 tasks/32 D1 sections, full failed-worker diagnostics
 and remaining independent engineering. No browser submission or production role
 activation. Release NO-GO; 83 gates open. Preserve older exact evidence bindings.
+
+
+## Original native outcome retention continuation
+
+Read docs/qualification/native-outcomes/report.md, verification.json and docs/native-outcome-retention.md.
+Frozen source `sha256:6100d71e467f8d82058d0e10683e95ce1d67e163a7e3eef3b05f7e98b89edfa2`: 708 files, 733 Python / 558 Node / 76 Rust, nine stages,
+212 upstream pins, same-host offline reconstruction, 17 rebind checks, twelve
+maximum framed profiles and two CPU browser regressions. Native original bytes
+remain authoritative; cancelled outcome retention has an explicit null result.
+Unknown claims never become invented failures or automatic replay. Full failed
+worker diagnostics remain unavailable. Continue all 104 tasks/32 D1 sections.
+Release NO-GO; 83 gates remain open. Preserve older exact evidence bindings.

@@ -1,0 +1,20 @@
+✔ transport keeps original artifact spelling and separate reuse status (9.737594ms)
+✔ transport refuses noncanonical base64 and byte-hash substitution (4.281282ms)
+✔ original response file cannot be replaced by retry-modified response (4.059466ms)
+✔ claimed unknown cannot take a terminal file as checkpoint authority (2.973057ms)
+✔ frozen runtime differs when fixed resource policy changes (1.102313ms)
+✔ retention preserves exact native bytes and explicit immutable intent (10.022293ms)
+✔ native microseconds never round behind an earlier millisecond intent (10.17597ms)
+✔ completed canonical retention keeps all seven pre-outcome migration identities and bytes (50.397857ms)
+✔ non-success retention preserves original artifacts, null result and explicit missing diagnostics (14.822138ms)
+✔ unknown claims, missing native identities and contradictory result claims cannot mint an outcome (12.138378ms)
+✔ replay intent is separate from native identity and keeps one immutable retry key (46.699042ms)
+✔ unknown original work, forged retention, changed authority and unbounded intent refuse (25.036795ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 918.769543

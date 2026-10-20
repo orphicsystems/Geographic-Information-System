@@ -9,9 +9,19 @@ const {chromium}=await import(process.env.WLS_PLAYWRIGHT_MODULE??'playwright');
 const executable=process.env.WLS_CHROMIUM_EXECUTABLE;if(!executable)throw Error('EXPLICIT_CPU_BROWSER_EXECUTABLE_REQUIRED');
 const out=process.env.WLS_OBSERVATION_DIRECTORY??'docs/qualification/retained-source-ui';await mkdir(out,{recursive:true});
 const receipt={schema:'wls.retained-source-browser.v1',status:'running',sourceRevision:process.env.WLS_DEVELOPMENT_CHECK?'unfrozen-development':JSON.parse(await readFile('docs/qualification/source-manifest.json','utf8')).revision,scope:'Actual native Ledger/NCP and CPU Chromium with authored source/rights fixtures. No genuine source, export, physical GPU, production or named AT acceptance.',checks:[],errors:[],consoleErrors:[],httpErrors:[],externalRequests:[],downloads:[],runtimeActions:[]};
-let fixture,browser,page,app,expectedLoss=null,json403Fault=null,authorizationHold=null,serverClockOffset=0;const releases=[],responseTasks=[];const originalSpawn=childProcess.spawn;
+let fixture,browser,page,app,expectedLoss=null,json403Fault=null,authorizationHold=null,serverClockOffset=0;const releases=[],responseTasks=[],emittedErrors=new Map();let responseSequence=0;const originalSpawn=childProcess.spawn;
 const check=(value,message)=>{if(!value)throw Error(message);};
 const bounded=async promise=>{let timer;try{return await Promise.race([promise,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('HELD_RESPONSE_TIMEOUT')),15000))]);}finally{clearTimeout(timer);}};
+// The app may abort its own byte request immediately after processing a 410.
+// CDP can then lose the body. Bind the browser's actual status/header to the
+// original server emission; do not delay access removal to keep CDP data alive.
+const responseCode=async response=>{
+ if(response.status()!==410){try{return (await response.json()).code??null;}catch{return null;}}
+ const token=await response.headerValue('x-wls-fixture-error-observation');
+ const emitted=emittedErrors.get(token),path=new URL(response.url()).pathname;
+ check(emitted&&emitted.path===path&&emitted.status===response.status(),'UNBOUND_ACTUAL_ERROR_RESPONSE');
+ return emitted.code;
+};
 try{
  fixture=await retainedSourceBrowserFixture();
  childProcess.spawn=function(...args){const child=Reflect.apply(originalSpawn,this,args),end=child.stdin?.end;if(end)child.stdin.end=function(raw,...rest){let action;try{action=JSON.parse(Buffer.from(raw).toString('utf8')).action;}catch{}if(action){receipt.runtimeActions.push(action);check(!['analyze','analyze-scientific'].includes(action),'BROWSER_READ_EXECUTED_ANALYSIS');}return Reflect.apply(end,this,[raw,...rest]);};return child;};syncBuiltinESMExports();
@@ -28,10 +38,18 @@ try{
   // Test-only HTTP fault around an actual denied status response. A held body
   // cannot delay header-driven access removal; malformed JSON cannot bypass it.
   app.server.prependListener('request',(request,response)=>{
-   if(new URL(request.url,'http://fixture').pathname!=='/api/spatial-asset-status')return;
-   const end=response.end;
+   const path=new URL(request.url,'http://fixture').pathname;
+   if(!['/api/spatial-asset','/api/spatial-asset-status','/api/spatial-asset-bytes'].includes(path))return;
+   const end=response.end,token=String(++responseSequence);
+   response.setHeader('X-WLS-Fixture-Error-Observation',token);
    response.end=function(body,...rest){
-    const fault=json403Fault;
+    if(response.statusCode===410){
+     const bytes=Buffer.from(body),code=JSON.parse(bytes.toString('utf8')).code;
+     check(typeof code==='string'&&emittedErrors.size<128,'ERROR_OBSERVATION_BOUND');
+     const record={token,path,status:response.statusCode,code,bodySha256:createHash('sha256').update(bytes).digest('hex'),scope:'Original server emission correlated to browser HTTP status/header; no claim that CDP retained the body.'};
+     emittedErrors.set(token,record);(receipt.errorResponseObservations??=[]).push(record);
+    }
+    const fault=path==='/api/spatial-asset-status'?json403Fault:null;
     if(!fault||fault.used||response.statusCode!==403)return Reflect.apply(end,this,[body,...rest]);
     fault.used=true;response.end=end;
     if(fault.mode==='held'){
@@ -67,7 +85,7 @@ try{
   });
   page.on('pageerror',error=>receipt.errors.push(error.message));page.on('download',download=>receipt.downloads.push(download.suggestedFilename()));
   page.on('console',message=>{if(message.type()!=='error')return;const text=message.text(),expected=expectedLoss==='session'?/400 \(Bad Request\)/.test(text):['rights','json-held','json-malformed'].includes(expectedLoss)?/403 \(Forbidden\)/.test(text):['asset-session','asset-local'].includes(expectedLoss)?/410 \(Gone\)/.test(text):false;receipt.consoleErrors.push({text,expected});});
-  page.on('response',response=>{if(response.status()<400)return;const phase=expectedLoss;responseTasks.push((async()=>{let code=null;try{code=(await response.json()).code??null;}catch{}const path=new URL(response.url()).pathname;receipt.httpErrors.push({path,status:response.status(),code,expected:phase==='session'&&response.status()===400&&code==='session-expired-or-absent'||phase==='rights'&&response.status()===403&&(code===null||code==='access-revoked')||['json-held','json-malformed'].includes(phase)&&path==='/api/spatial-asset-status'&&response.status()===403&&code===null||phase==='asset-session'&&response.status()===410&&code==='asset-session-unavailable'||phase==='asset-local'&&response.status()===410&&code==='asset-handle-unavailable'});})());});
+  page.on('response',response=>{if(response.status()<400)return;const phase=expectedLoss;responseTasks.push((async()=>{let code=null;try{code=await responseCode(response);}catch(error){receipt.errors.push(error.message);}const path=new URL(response.url()).pathname;receipt.httpErrors.push({path,status:response.status(),code,expected:phase==='session'&&response.status()===400&&code==='session-expired-or-absent'||phase==='rights'&&response.status()===403&&(code===null||code==='access-revoked')||['json-held','json-malformed'].includes(phase)&&path==='/api/spatial-asset-status'&&response.status()===403&&code===null||phase==='asset-session'&&response.status()===410&&code==='asset-session-unavailable'||phase==='asset-local'&&response.status()===410&&code==='asset-handle-unavailable'});})());});
   await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(origin+'/')&&!url.startsWith('blob:')&&!url.startsWith('data:')){receipt.externalRequests.push(url);return route.abort();}return route.continue();});
   await page.goto(origin+'/#bootstrap='+app.bootstrap);await page.waitForFunction(()=>document.querySelectorAll('#source-choices button').length===3);
   return origin;
@@ -79,7 +97,7 @@ try{
  const show=async entry=>{await selected(entry).click();await page.locator('#source-metadata').filter({hasText:entry.sourceRef}).waitFor();};
  const text=async entry=>{await page.locator('#source-inspect-text').click();await page.locator('#source-status').filter({hasText:'matches the retained byte digest'}).waitFor();check(await page.locator('#source-text').textContent()===entry.data.toString('utf8'),'ORIGINAL_TEXT_CHANGED');};
  const cleared=async message=>check(await page.locator('#source-metadata').textContent()===''&&await page.locator('#source-text').textContent()===''&&await page.locator('#source-choices button').count()===0&&await page.locator('#rows button').count()===0,message);
- const close=async()=>{await page.close();await new Promise(r=>app.server.close(r));app=null;};
+ const close=async()=>{await bounded(Promise.all(responseTasks));await page.close();await new Promise(r=>app.server.close(r));app=null;};
  const fault403=mode=>{let arrived,release;const seen=new Promise(r=>arrived=r),gate=new Promise(r=>release=r);const fault={mode,used:false,released:false,arrived,gate,seen:()=>bounded(seen),release(){fault.released=true;release();}};json403Fault=fault;releases.push(()=>fault.release());return fault;};
  const holdAuthorization=(skip=0)=>{let arrived,release;const seen=new Promise(r=>arrived=r),gate=new Promise(r=>release=r);const hold={used:false,skip,arrived,gate,seen:()=>bounded(seen),release};authorizationHold=hold;releases.push(release);return hold;};
  const pauseStatePolls=async()=>{await page.evaluate(()=>{window.sourceStatePollProbe.paused=true;});await page.waitForFunction(()=>window.sourceStatePollProbe.active===0);};
@@ -127,14 +145,14 @@ try{
   const held=holdAuthorization(kind==='bytes'?1:0),denial=page.waitForResponse(r=>new URL(r.url()).pathname===path&&r.status()===410);
   if(kind==='descriptor')await selected(second).click();else if(kind==='bytes')await page.locator('#source-inspect-text').click();
   await held.seen();expectedLoss='asset-session';serverClockOffset=900001;held.release();
-  check((await (await denial).json()).code==='asset-session-unavailable','SESSION_FAILURE_CLASSIFICATION');
+  check(await responseCode(await denial)==='asset-session-unavailable','SESSION_FAILURE_CLASSIFICATION');
   await page.locator('#mode').filter({hasText:'ACCESS UNAVAILABLE'}).waitFor();await cleared('ASSET_SESSION_410_RETAINED_PROTECTED_'+kind);
   receipt.checks.push({assetSessionExpiryAtFinalFence:kind,allProtectedViewsRemoved:'pass',scope:'Actual asset HTTP and native authorization; controlled BFF clock and paused independent state polling.'});
   await close();
  }
  await start();await show(first);await text(first);await pauseStatePolls();expectedLoss='asset-local';
  const localDenial=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/spatial-asset-status'&&r.status()===410);
- serverClockOffset=60001;check((await (await localDenial).json()).code==='asset-handle-unavailable','HANDLE_FAILURE_CLASSIFICATION');
+ serverClockOffset=60001;check(await responseCode(await localDenial)==='asset-handle-unavailable','HANDLE_FAILURE_CLASSIFICATION');
  await page.waitForFunction(()=>document.getElementById('source-metadata').textContent==='');
  check(await page.locator('#source-text').textContent()===''&&await page.locator('#rows button').count()>0&&!(await page.locator('#mode').textContent()).includes('ACCESS UNAVAILABLE'),'LOCAL_HANDLE_FAILURE_CLEARED_GLOBAL_VIEW');
  receipt.checks.push({expiredHandle410RemovesOnlySource:'pass'});await close();

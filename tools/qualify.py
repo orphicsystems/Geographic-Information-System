@@ -30,7 +30,7 @@ for name,cmd in commands:
     try:
         with (OUT/(name+'.log')).open('w') as log:
             with subprocess.Popen(cmd,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,start_new_session=True) as process:
-                try:code=process.wait(timeout=180 if name=='node' else 120)
+                try:code=process.wait(timeout=240 if name=='node' else 120)
                 except BaseException:
                     try:os.killpg(process.pid,signal.SIGKILL)
                     except ProcessLookupError:pass

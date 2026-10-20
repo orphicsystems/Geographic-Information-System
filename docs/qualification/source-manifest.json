@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:d44a08b16095c672ed3b856f7a985e53873b5a32037ed441fbea5a086b1ee1db",
+  "revision": "sha256:6100d71e467f8d82058d0e10683e95ce1d67e163a7e3eef3b05f7e98b89edfa2",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -972,6 +972,10 @@
       "sha256": "0d4a2f9efecde99515314255e6f7799cfa60ffc7cf2b2416ae8b889094f38441"
     },
     {
+      "path": "apps/bevy-dashboard/src/availability.rs",
+      "sha256": "be1a919329b86ed1b87dfb168843c236a05dd6b325486dab9762ec01247e4127"
+    },
+    {
       "path": "apps/bevy-dashboard/src/codec.rs",
       "sha256": "af341e03f1964ae47d097af2c552ed7cf3c1f4727f5de6a720c7c5f421c70664"
     },
@@ -985,11 +989,11 @@
     },
     {
       "path": "apps/bevy-dashboard/src/lib.rs",
-      "sha256": "ba4e1a13b7d3a2b21de1a0e36dbcfa137363312d9603c52fc42219a3ba8803d9"
+      "sha256": "3ce7ecb205ff4c469977174ce56fb5f6dbd9542330f063962c6f1b432982af3f"
     },
     {
       "path": "apps/bevy-dashboard/src/main.rs",
-      "sha256": "9e7c419dadc81b45aa047c1f1897b8018aa6c731465e4d6396c1e629b9b42b64"
+      "sha256": "3cfa2c7245951840b1d4c9c166b4293d3d037292993c12fad17b94190780234f"
     },
     {
       "path": "apps/bevy-dashboard/src/map_bridge.rs",
@@ -1374,6 +1378,10 @@
     {
       "path": "fixtures/map-workbench/events.json",
       "sha256": "cfddc85342f2c8d4586a219960e449ac680ad53f20d2fb36a54a3f44007857fe"
+    },
+    {
+      "path": "fixtures/native-outcome-retention-baseline.json",
+      "sha256": "6574004a728f69a39b876511789477382c8027615048b97d9de4fd413e77ee36"
     },
     {
       "path": "fixtures/offline-dossiers/corridor.json",
@@ -1857,7 +1865,7 @@
     },
     {
       "path": "services/pipeline/native-async-attempts.mjs",
-      "sha256": "a43e00b78f468ad8916c63e1c675435ce6f6309a887dabcf41be5d17c8676a38"
+      "sha256": "e040dee4fcc0a45ca54c215147d8a3948ec0c94dae886182b4583adac08cdb89"
     },
     {
       "path": "services/pipeline/native-attempt-process.mjs",
@@ -1865,11 +1873,11 @@
     },
     {
       "path": "services/pipeline/native-attempt-readback.mjs",
-      "sha256": "8aa44b776f229a59b2a58fb184b96b261d91dab8fdc1ed74e552510754ed2fb2"
+      "sha256": "02a20a5ee300f65178f8f1eece373c6e7d8cd4027663a6b6072ac8452da111b9"
     },
     {
       "path": "services/pipeline/native-attempt-retention.mjs",
-      "sha256": "c4fce04212229f13857318732135f90a7f5b6ba96b4b2cb9a4b726648abe0754"
+      "sha256": "d59180aa1ff15ef843197ac22d01c58495ede6e080a1d7b2a8303cd152c552c4"
     },
     {
       "path": "services/pipeline/native-attempt-scope.mjs",
@@ -1877,7 +1885,7 @@
     },
     {
       "path": "services/pipeline/native-attempts.mjs",
-      "sha256": "6a96aaea4f5246b36e73b71b2be280cd6dc6b1a75e000fb31b4acdc9ad861abe"
+      "sha256": "7321b9766063d09814bae88f98b330a8d731b4c5caade362719eb903ee7e31fb"
     },
     {
       "path": "services/pipeline/native-owned-process.mjs",
@@ -1885,7 +1893,7 @@
     },
     {
       "path": "services/pipeline/native-replay-plan.mjs",
-      "sha256": "9ba18dbd8bb28ed48d6b230ab4d8493089fc4d59764ca878a941510d646dfe2b"
+      "sha256": "5b065596e5155ab02dc3321e2077775e002a65c5828b3cc162b9c3283bc7ad9d"
     },
     {
       "path": "services/pipeline/packets.mjs",
@@ -2201,7 +2209,7 @@
     },
     {
       "path": "tests/native-attempt-owner.test.mjs",
-      "sha256": "40bcf2be4d3bcc39161087c4f0520899fbceb97bc037f46fd76b35783333ac0c"
+      "sha256": "c6f97ba99212e66e0d908ff947476ff7362199651b8a22437def01e87be04a10"
     },
     {
       "path": "tests/native-attempt-process.test.mjs",
@@ -2210,6 +2218,14 @@
     {
       "path": "tests/native-attempt-readback.test.mjs",
       "sha256": "18ddeb1e6dedb8cf4d8ee3359855a91388986d2c24033f774e08dbf90be23456"
+    },
+    {
+      "path": "tests/native-outcome-ledger.test.mjs",
+      "sha256": "182fb56eda2af34ce34f400f51747ba6a0b6c2ba68ced3f38d47544d995dc236"
+    },
+    {
+      "path": "tests/native-outcome-plan.test.mjs",
+      "sha256": "0930f65116256480a00921bc0d31ab95718073ed12c409efdcabefebf8f2de88"
     },
     {
       "path": "tests/native-replay-ledger.test.mjs",
@@ -2346,6 +2362,10 @@
     {
       "path": "tests/spatial-source-retention.test.mjs",
       "sha256": "0887fa71008656ce3a608efe4d44e9df7c69c54cbf052c8ae4ff8f0af5ed0826"
+    },
+    {
+      "path": "tests/support/create_cancelled_native_attempt.py",
+      "sha256": "b5a095ab336a67f952022ab20e3443e99c30381fdd62612f306356b2d5f44fbd"
     },
     {
       "path": "tests/support/native_attempt_controller_fixture.mjs",
@@ -2589,7 +2609,7 @@
     },
     {
       "path": "tools/browser_retained_source_walkthrough.mjs",
-      "sha256": "cf5d426118bca156bf98151277440afd0ff098ef894557217074c1976b7667b2"
+      "sha256": "8c4313873d926e7b595354aaa691cfb9aaaad7374adfcff433df43168ee3c21a"
     },
     {
       "path": "tools/browser_retrieval_walkthrough.mjs",
@@ -2765,7 +2785,7 @@
     },
     {
       "path": "tools/qualify.py",
-      "sha256": "db20a9d726da818d7a2d6de823ba5bb4caecc7863b5b2c22c4ed8afcab985a66"
+      "sha256": "c76b1f020d14fb45ce46a7401a7def693254ab42961ffe44b226b4602551086f"
     },
     {
       "path": "tools/recorded_fixture_server.mjs",

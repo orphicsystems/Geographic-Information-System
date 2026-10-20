@@ -5,7 +5,7 @@ import {jsonWire} from '../../contracts/json-wire.ts';
 import {sha} from '../../adapters/persistent-ledger.mjs';
 import {boundedRead} from './read-budget.mjs';
 import {deliveryPermit} from './delivery-permit.mjs';
-import {nativeAttemptRetentionPlan} from './native-attempt-readback.mjs';
+import {nativeAttemptRetentionPlan,nativeAttemptOutcomeRetentionPlan} from './native-attempt-readback.mjs';
 const equal=(a,b)=>digest(a)===digest(b),clone=v=>parseStrict(jsonWire(v));
 const failure=code=>Object.assign(Error(code),{code});
 function freeze(v){if(v&&typeof v==='object'){for(const x of Object.values(v))freeze(x);Object.freeze(v);}return v;}
@@ -45,16 +45,24 @@ export async function admitNativeDocument(ledger,request){
    return {...verified,existing:nativeResult.existing.length===1};
 }
 export async function retainNativeReadback({ledger,readback,pinned,intent,fixed,attempt,signal,authorize,live}){
-  const plan=nativeAttemptRetentionPlan(readback,pinned,intent,fixed);
+ return retainReadback({ledger,readback,pinned,intent,fixed,attempt,signal,authorize,live},false);
+}
+export async function retainNativeOutcomeReadback({ledger,readback,pinned,intent,fixed,attempt,signal,authorize,live}){
+ return retainReadback({ledger,readback,pinned,intent,fixed,attempt,signal,authorize,live},true);
+}
+async function retainReadback({ledger,readback,pinned,intent,fixed,attempt,signal,authorize,live},outcome){
+  const plan=(outcome?nativeAttemptOutcomeRetentionPlan:nativeAttemptRetentionPlan)(readback,pinned,intent,fixed);
+  const action=outcome?'retainOutcome':'retain';
   const admissions=[];
   for(const request of plan.records){
-   const {permit}=await authorize('retain','ledger-admission',attempt,signal,intent);
+   const {permit}=await authorize(action,'ledger-admission',attempt,signal,intent);
    live();cancellation(signal);deliveryPermit(permit);
    admissions.push(await admitNativeDocument(ledger,request));
   }
-  const {permit}=await authorize('retain','delivery',attempt,undefined,intent);
+  const {permit}=await authorize(action,'delivery',attempt,undefined,intent);
   const result=freeze({
-   schema:'wls.native-attempt-retained.v1',
+   schema:outcome?'wls.native-attempt-outcome-retained.v1':'wls.native-attempt-retained.v1',
+   ...(outcome?{nativeDisposition:readback.value.inspection.disposition,sourceInspection:'not-completed'}:{}),
    attempt,nativeExecutionId:readback.value.inspection.executionId,
    nativeResultId:readback.value.inspection.resultId,
    nativeSessionId:readback.value.inspection.sessionId,

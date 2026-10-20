@@ -1,0 +1,55 @@
+{
+  "schema": "wls.retrieval-kernel-build.v1",
+  "binarySha256": "a7f4f9e9ac9cb28370c8360fa68d8774bb80dde643e31b523baa0c0318f04113",
+  "files": [
+    {
+      "path": "services/retrieval-engine/src/lib.rs",
+      "sha256": "912f3e9abd8bc2e9f86d9ea97f05e7049c147aef9d3bdb2634432aca9699ab2b"
+    },
+    {
+      "path": "services/retrieval-engine/src/main.rs",
+      "sha256": "597615723eb286a289df5e89b0add3d63f34768e57f1e86fb0126dff86e9df59"
+    },
+    {
+      "path": "services/retrieval-engine/src/plan.rs",
+      "sha256": "167f4889b2bcf6eca209a50a759aaceca8d4baefac9a764768e9e497e6481e5e"
+    },
+    {
+      "path": "services/retrieval-engine/src/ranking.rs",
+      "sha256": "d9147a35449e9064cd90165ea8238f92eabac9fe8dec1abfc424746405c0025c"
+    },
+    {
+      "path": "services/retrieval-engine/src/wire.rs",
+      "sha256": "b112746d9d4834d9fe970e8b0b2f5a9f3793f2940b2977c45824ea99bf9ac851"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/codec.rs",
+      "sha256": "af341e03f1964ae47d097af2c552ed7cf3c1f4727f5de6a720c7c5f421c70664"
+    },
+    {
+      "path": "apps/bevy-dashboard/src/map_contract.rs",
+      "sha256": "d37053a059974fda3fb0df56a871f3bba52dd77719919e933137f79095d5a173"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "9d2ecd4c9a77f2924f42192eb55d1ade92eee7acf138311c2ed66217fd5d637f"
+    },
+    {
+      "path": "contracts/retrieval/conformance.json",
+      "sha256": "1daae2dc604762d4aa3fe2591e448f235040dd34889d4fdefe17815ff7065ae4"
+    },
+    {
+      "path": "contracts/retrieval/unicode-profile.json",
+      "sha256": "8234c22fb88f530257dd64b0c069fa84806334feb3017c46c5722e59bab5ea2b"
+    },
+    {
+      "path": "contracts/retrieval/wls.retrieval-request.v1.json",
+      "sha256": "16412e71a4b07a4e495e3e076e4d2e7cc4996ed4bbc1e84e2a71e5af0a2cad75"
+    },
+    {
+      "path": "contracts/retrieval/wls.retrieval-result.v1.json",
+      "sha256": "5be2ae6fe8d23c10dfc340f1a28f47e9f220365a2d512280191c3df161a108b6"
+    }
+  ],
+  "scope": "CPU kernel; immutable authorized snapshot required; no source/admission authority"
+}

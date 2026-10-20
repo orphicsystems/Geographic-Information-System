@@ -14,7 +14,7 @@ import {
  decodeNativeAttemptReadback,
 } from './native-attempt-readback.mjs';
 import {nativeAttemptProcess} from './native-attempt-process.mjs';
-import {retainNativeReadback} from './native-attempt-retention.mjs';
+import {retainNativeReadback,retainNativeOutcomeReadback} from './native-attempt-retention.mjs';
 
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
  &&[Object.prototype,null].includes(Object.getPrototypeOf(v));
@@ -169,12 +169,13 @@ export async function openNativeAttemptOwner(ledger,options){
   try{
    live();
    if(busy)throw failure('NATIVE_ATTEMPT_OWNER_BUSY');
-   if(!fields(args,['attempt',...(action==='retain'?['intent']:[])],['signal'])
+   const retaining=action==='retain'||action==='retainOutcome';
+   if(!fields(args,['attempt',...(retaining?['intent']:[])],['signal'])
     ||typeof args.attempt!=='string'||!/^[A-Za-z][A-Za-z0-9_-]{0,79}$/.test(args.attempt)
     ||(args.signal!==undefined&&!(args.signal instanceof AbortSignal)))
     throw failure('NATIVE_ATTEMPT_OWNER_ACTION');
    let intent=null;
-   if(action==='retain'){
+   if(retaining){
     if(!fields(args.intent,['at','authority','conditions']))
      throw failure('NATIVE_ATTEMPT_RETENTION_INTENT');
     intent=freeze(clone(args.intent));
@@ -204,11 +205,11 @@ export async function openNativeAttemptOwner(ledger,options){
    active=completed;return completed;
   }catch(error){return Promise.reject(error);}
  }
- async function retain(attempt,signal,intent){
+ async function retain(attempt,signal,intent,outcome=false){
   // This path has no call to native execute, regardless of missing records,
   // prior admission failure or a recovered unknown outcome.
-  const readback=await native('reopen',attempt,signal,'retain',intent);
-  return retainNativeReadback({ledger,readback,pinned,intent,fixed,attempt,signal,authorize,live});
+  const readback=await native('reopen',attempt,signal,outcome?'retainOutcome':'retain',intent);
+  return (outcome?retainNativeOutcomeReadback:retainNativeReadback)({ledger,readback,pinned,intent,fixed,attempt,signal,authorize,live});
  }
  return Object.freeze({
   execute:args=>operation('execute',args,async(attempt,signal)=>
@@ -216,6 +217,7 @@ export async function openNativeAttemptOwner(ledger,options){
   reopen:args=>operation('reopen',args,async(attempt,signal)=>
    deliver(await native('reopen',attempt,signal),'reopen',attempt)),
   retain:args=>operation('retain',args,retain),
+  retainOutcome:args=>operation('retainOutcome',args,(attempt,signal,intent)=>retain(attempt,signal,intent,true)),
   close(){
    if(closePromise)return closePromise;
    closed=true;activeAbort?.abort();

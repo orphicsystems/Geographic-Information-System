@@ -168,6 +168,12 @@ function decodeReadback(wire,{attempt,nativeScope,prior},provider){
  * Retention consumes verified original readback and never dispatches work.
  */
 export function nativeAttemptRetentionPlan(readback,pinned,intent,owner){
+ return retentionPlan(readback,pinned,intent,owner,false);
+}
+export function nativeAttemptOutcomeRetentionPlan(readback,pinned,intent,owner){
+ return retentionPlan(readback,pinned,intent,owner,true);
+}
+function retentionPlan(readback,pinned,intent,owner,outcome){
  if(!fields(intent,['at','authority','conditions']))
   throw Error('NATIVE_ATTEMPT_RETENTION_INTENT');
  requireExecutionAuthor(intent.authority,intent.conditions);
@@ -177,8 +183,16 @@ export function nativeAttemptRetentionPlan(readback,pinned,intent,owner){
  if(stamp>Date.now())throw Error('NATIVE_ATTEMPT_RETENTION_FUTURE');
  const {value,inputs,artifacts,responseFile}=readback;
  const inspected=value.inspection;
- if(value.nativeState!=='finished'||value.nativeResponse.status!=='completed'
-  ||inspected?.retentionEligible!==true||!responseFile)
+ const qualified=outcome
+  ?value.nativeState==='finished'&&value.nativeResponse.status==='incomplete'
+   &&inspected?.retentionEligible===false&&inspected.resultId===null&&inspected.recordingFile===null
+   &&SESSION.test(inspected.sessionId)&&EXECUTION.test(inspected.executionId)
+   &&value.nativeResponse.session_id===inspected.sessionId
+   &&equal(value.nativeResponse.execution_ids,[inspected.executionId])&&equal(value.nativeResponse.result_ids,[])
+   &&['refused','cancelled','time-limited','failed'].includes(inspected.disposition)
+   &&Object.keys(artifacts).sort().join(',')==='experiment,graph-run,workspace'
+  :value.nativeState==='finished'&&value.nativeResponse.status==='completed'&&inspected?.retentionEligible===true;
+ if(!qualified||!responseFile)
   throw Error('NATIVE_ATTEMPT_RETENTION_NOT_QUALIFIED');
  const workspace=artifacts.workspace?.document;
  const publishedAt=workspace?.saved_at;
@@ -186,14 +200,18 @@ export function nativeAttemptRetentionPlan(readback,pinned,intent,owner){
   throw Error('NATIVE_ATTEMPT_RETENTION_BEFORE_PUBLICATION');
  // Identity derives from the original native occurrence, not a replacement
  // UUID, local path, client token or policy that two independent roots share.
- const base='wls:ncp-attempt:'+inspected.executionId;
+ const base=(outcome?'wls:ncp-attempt-outcome:':'wls:ncp-attempt:')+inspected.executionId;
+ const diagnostics={workerReceipt:null,rawStdout:null,rawStderr:null,workerExitCode:null,workerElapsedSeconds:null,
+  workerInvocation:'not-established-by-retained-native-refusal',
+  reason:'The native refusal contract did not retain a WorkerHost receipt or original worker diagnostic bytes.'};
  const common={
   inputRefs:[...pinned.configuration.artifactRefs],
   requestRef:pinned.nativeScope.inputRef,sourceRef:pinned.nativeScope.sourceRef,
   sourceDigest:pinned.nativeScope.sourceDigest,
   inputClosureDigest:pinned.nativeScope.inputClosureDigest,
-  profile:value.runtime.provider==='wls.native-attempt-point-4k-async-worker.v1'
+  profile:outcome?'wls:native-attempt-point-4k-outcome.v1':value.runtime.provider==='wls.native-attempt-point-4k-async-worker.v1'
    ?'wls:native-attempt-point-4k-async-session.v1':'wls:native-attempt-point-4k-session.v1',
+  ...(outcome?{nativeDisposition:inspected.disposition,sourceInspection:'not-completed',diagnostics:clone(diagnostics)}:{}),
   operation:OPERATION,product:pinned.nativeScope.product,
   purpose:pinned.nativeScope.purpose,cutoff:pinned.nativeScope.cutoff,
   nativeAttempt:value.attempt,nativeSessionId:inspected.sessionId,
@@ -215,13 +233,14 @@ export function nativeAttemptRetentionPlan(readback,pinned,intent,owner){
    originalNativeBinding:original.descriptor.binding??null,
   };
   return documentRequest({
-   id,kind:'wls:ncp-attempt-artifact',bytes:original.bytes,metadata,
+   id,kind:outcome?'wls:ncp-attempt-outcome-artifact':'wls:ncp-attempt-artifact',bytes:original.bytes,metadata,
    publishedAt:at,capturedAt:at,availableAt:at,ruledAt:at,
    authority:intent.authority,conditions:clone(intent.conditions),rightsDecision:'PERMITTED',
   });
  });
  const receipt={
-  schema:'wls.native-attempt-retention.v1',
+  schema:outcome?'wls.native-attempt-outcome-retention.v1':'wls.native-attempt-retention.v1',
+  ...(outcome?{nativeDisposition:inspected.disposition,sourceInspection:'not-completed',diagnostics:clone(diagnostics)}:{}),
   nativeAttempt:value.attempt,nativeSessionId:inspected.sessionId,
   nativeExecutionId:inspected.executionId,nativeResultId:inspected.resultId,
   hostPolicyDigest:value.hostPolicyDigest,ownerScopeDigest:value.ownerScopeDigest,
@@ -233,11 +252,11 @@ export function nativeAttemptRetentionPlan(readback,pinned,intent,owner){
    byteDigest:sha(originals[index][1].bytes),
    nativeBinding:originals[index][1].descriptor.binding??null,
   })),
-  limitation:'Documented retention of original native artifacts; no source-truth promotion.',
+  limitation:outcome?'Documented non-successful native outcome and original artifacts; unavailable worker diagnostics remain unavailable; no successful source inspection or source-truth promotion.':'Documented retention of original native artifacts; no source-truth promotion.',
  };
  const receiptBytes=Buffer.from(jsonWire(receipt));
  records.push(documentRequest({
-  id:base,kind:'wls:ncp-attempt-retention',bytes:receiptBytes,
+  id:base,kind:outcome?'wls:ncp-attempt-outcome-retention':'wls:ncp-attempt-retention',bytes:receiptBytes,
   metadata:{
    ...clone(common),
    inputRefs:[...pinned.configuration.artifactRefs,...records.map(r=>r.candidate.recordId)],

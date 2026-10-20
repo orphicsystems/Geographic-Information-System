@@ -17,3 +17,5 @@ pub mod retrieval_view;
 pub mod read_recipes;
 
 pub mod saved_read;
+
+pub mod availability;
