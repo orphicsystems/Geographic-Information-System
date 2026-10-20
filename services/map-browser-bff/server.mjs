@@ -4,6 +4,7 @@
 import {jsonWire} from '../../contracts/json-wire.ts';
 import http from 'node:http';
 import {randomBytes,timingSafeEqual} from 'node:crypto';
+import {performance} from 'node:perf_hooks';
 import {readFile,mkdir,writeFile,rename,readdir,open} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -132,7 +133,21 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     if(++session.requests>2048||(req.method==='POST'&&++session.mutations>120))throw Error('session-request-budget');
     if(req.method==='POST'&&req.headers.origin!==origin)throw Error('mutation-origin-required');
    }
-   await authorizePair(reader,projection,comparisonProjection);
+   await authorizePair(reader,projection,comparisonProjection,{signal:requestAbort.signal});
+   const deliverInspection=async(value,binding,product,comparison,deadline)=>{
+    const options={signal:requestAbort.signal,...(deadline===undefined?{}:{deadline})};
+    await reader.authorizeDelivery?.(value,options);
+    await authorizePair(reader,binding,comparison,options);
+    const session=sessions.get(req.headers['x-wls-session']);
+    if(!session||session.expiresAt<=clock())throw Error('session-expired-or-absent');
+    // Camera/selection/presentation generations do not change this read scope.
+    // A cutoff intent or projection/comparison replacement does.
+    if(projection!==binding||comparisonProjection!==comparison||state.product!==product||state.cutoff!==binding.cutoff||state.projectionId!==binding.id)throw Error('stale-inspection-view');
+    if(requestAbort.signal.aborted||res.destroyed)throw Error('cancelled');
+    if(deadline!==undefined&&performance.now()>=deadline)throw Error('execution-inspection-time-budget');
+    if(Buffer.byteLength(jsonWire(value))>1048576)throw Error('inspection-output-budget');
+    return send(200,value);
+   };
    if(req.method==='GET'&&url.pathname==='/api/state'&&!url.search){await restoreAnnotations();const session=sessions.get(req.headers['x-wls-session']);if(session.readGuard)await reader.authorizeDelivery?.(session.readGuard);for(const g of session.narrativeGuards??[]){await authorizePair(reader,g.projection,g.comparisonProjection);if(g.result)await reader.authorizeDelivery?.(g.result);}await authorizePair(reader,projection,comparisonProjection);return send(200,{state,annotations:[...annotations.values()].filter(a=>annotationVisible(a))});}
    if(req.method==='GET'&&url.pathname==='/native/state'&&!url.search)return send(200,{state});
    if(req.method==='GET'&&url.pathname==='/api/projection'){
@@ -156,17 +171,25 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    }
    if(req.method==='GET'&&url.pathname==='/api/findings'&&!url.search){
     if(!projection?.admissionRef||typeof reader.findingsContext!=='function')throw Error('findings-unavailable');
-    const binding=projection,generation=state.generation;
+    const binding=projection,product=state.product,comparison=comparisonProjection;
     const value=await reader.findingsContext({product:state.product,projectionRef:binding.admissionRef,cutoff:binding.cutoff});
-    if(generation!==state.generation||projection!==binding)throw Error('stale-findings-generation');
-    await reader.authorizeDelivery?.(value);if(Buffer.byteLength(JSON.stringify(value))>1048576)throw Error('findings-output-budget');return send(200,value);
+    return await deliverInspection(value,binding,product,comparison);
    }
    if(req.method==='GET'&&url.pathname==='/api/analysis'&&!url.search){
     if(!projection?.admissionRef||typeof reader.analysisContext!=='function')throw Error('analysis-unavailable');
-    const binding=projection,generation=state.generation;
+    const binding=projection,product=state.product,comparison=comparisonProjection;
     const value=await reader.analysisContext({product:state.product,projectionRef:binding.admissionRef,cutoff:binding.cutoff});
-    if(generation!==state.generation||projection!==binding)throw Error('stale-analysis-generation');
-    await reader.authorizeDelivery?.(value);if(Buffer.byteLength(jsonWire(value))>1048576)throw Error('analysis-output-budget');return send(200,value);
+    return await deliverInspection(value,binding,product,comparison);
+   }
+   if(req.method==='GET'&&['/api/executions','/api/execution'].includes(url.pathname)){
+    const detail=url.pathname==='/api/execution';
+    if(detail?[...url.searchParams.keys()].join(',')!=='ref':url.search)throw Error('execution-inspection-query');
+    const ref=detail?url.searchParams.get('ref'):null;
+    if(detail&&(typeof ref!=='string'||!ref||ref.length>256||ref.includes('\0')))throw Error('execution-inspection-reference');
+    if(!projection?.admissionRef||typeof reader.executionContext!=='function')throw Error('execution-inspection-unavailable');
+    const binding=projection,product=state.product,comparison=comparisonProjection,deadline=performance.now()+3000;
+    const value=await reader.executionContext({product:state.product,projectionRef:binding.admissionRef,cutoff:binding.cutoff},{...(detail?{ref}:{}),signal:requestAbort.signal});
+    return await deliverInspection(value,binding,product,comparison,deadline);
    }
    if(req.method==='GET'&&url.pathname==='/api/read-recipes'&&!url.search){
     if(!retrievalPurpose||typeof reader.retrieval!=='function'||!projection?.admissionRef)throw Error('retrieval-unavailable');

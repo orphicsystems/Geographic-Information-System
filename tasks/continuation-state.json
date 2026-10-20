@@ -9,7 +9,7 @@
   "active_run": "codex-full-continuation-03152a33c8fd",
   "lease_until": "2026-10-20T03:44:50.499642Z",
   "release_decision": "no-go",
-  "next_step": "Continue all 104 tasks/32 D1 sections. Next M17 retained NCP history/detail from actual admitted occurrences with exact product/input/purpose/current-access binding, then remaining source/dossier/asset/graph/chart/imagery/model/index/temporal and production/release criteria. Current verified draft: docs/qualification/geometry-continuation/verification.json. 83 release gates remain open.",
+  "next_step": "Continue all 104 tasks/32 D1 sections. Next fix nested spatial/FrameMapper worker cancellation ownership, then remaining M18/M19 spatial/asset operations and source/dossier/graph/chart/imagery/model/index/temporal/production/release criteria. Current verified draft: docs/qualification/execution-continuation/verification.json. 83 release gates remain open.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
@@ -36,15 +36,15 @@
   "audit": "docs/order-audit.json",
   "last_draft_checkpoint": {
     "branch": "codex/bounded-attachment-draft",
-    "source_revision": "sha256:da7ccf24afe041d2d4e425690c20769e92fddb8b0dd8888be413161e64a3f84f",
-    "report": "docs/qualification/geometry-continuation/report.md",
-    "verification": "docs/qualification/geometry-continuation/verification.json",
+    "source_revision": "sha256:5d4b47583fa97c91cda0139f93d4e00ba203d52cd0ca72d24be767bf7c990c7e",
+    "report": "docs/qualification/execution-continuation/report.md",
+    "verification": "docs/qualification/execution-continuation/verification.json",
     "status": "unmerged-review-draft",
-    "python_tests": 473,
-    "node_tests": 352,
+    "python_tests": 477,
+    "node_tests": 359,
     "rust_tests": 70,
-    "recorded_at": "2026-10-20T02:42:26.999109+00:00",
-    "scope": "Bounded capture/narrative/source review, host layer state/exact comparison, availability navigation and revisioned geometry with cancellation/access/persistence ordering. Full order remains open.",
+    "recorded_at": "2026-10-20T03:05:13.029143+00:00",
+    "scope": "Bounded terminal execution inspection with exact native identities/receipts, read budgets, cancellation and session/view/current-access fencing; prior capture/narrative/layer/time/geometry engineering retained. Full order remains open.",
     "pull_request": "https://github.com/notationsystems/World-Logistics-System/pull/1"
   }
 }

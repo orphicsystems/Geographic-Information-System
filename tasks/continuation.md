@@ -378,3 +378,21 @@ Native asynchronous execution/transport deduplication still needs its existing
 substrate workflow. Continue source packs/genuine dossiers, native and browser
 graph/chart/assets, models/indexes and production/recovery/release engineering.
 All 83 release gates stay open; missing inputs gate only their own acceptance.
+
+
+## Retained execution inspection continuation
+
+Read docs/qualification/execution-continuation/report.md and verification.json.
+The map now inspects admitted terminal product occurrences with their exact native
+identities, parameters, output and available worker receipts. Scope and current
+access are resolved independently; no read executes, admits or creates a job log.
+The startup camera-generation race is reproduced/fixed and retained in history.
+All nine stages, 477 Python / 359 Node / 70 Rust, 154 pins, offline reconstruction,
+17 postchecks and seven actual CPU browser harnesses pass for 579 source files.
+
+Continue all 104 tasks/32 D1 sections. M17 remains partial: native asynchronous
+submission/deduplication/replay/progress/cancellation must extend existing NCP.
+Next fix nested spatial/FrameMapper worker cancellation ownership: their separate
+process groups can outlive a killed supervisor. Then continue spatial/asset, source
+and genuine dossier, graph/chart/imagery/model/index/production/release work. All
+83 release gates remain open; missing inputs gate only their own acceptance.

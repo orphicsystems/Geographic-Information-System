@@ -998,9 +998,9 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "tests/retrieval-packet.test.mjs",
-      "observed": "Existing retained NCP paths and typed read packets expose immutable original identities.",
-      "nextAction": "Full authorized job status/progress/cancellation interface and race matrix; browser execution remains disabled."
+      "evidence": "docs/qualification/execution-continuation/report.md",
+      "observed": "Bounded admitted terminal history/detail for the three existing product operation families; original NCP seals, exact product/input/review/purpose scope, worker receipts and current access independently validated. Actual completed/failed/cancelled Ledger/NCP browser checks, signed-zero display, no-admission/restart/cancellation/session/view/revocation tests and frozen-source qualification pass.",
+      "nextAction": "Extend the existing native NCP substrate for authorized asynchronous submission, transport deduplication, live statuses, explicit replay and cancellation races; qualify production roles and remaining native/genuine/hardware/AT criteria. Browser submission remains disabled."
     },
     {
       "task": "M18",

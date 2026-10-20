@@ -1,0 +1,74 @@
+/** Actual Ledger/NCP terminal reads in CPU Chromium; authored qualification only. */
+import {readFile,mkdir,mkdtemp,rm,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {openLedger,sha} from '../adapters/persistent-ledger.mjs';
+import {retainDocument,pipelineCall,analyzeRetained} from '../services/pipeline/runtime.mjs';
+import {retainProjection,recordedReader} from '../services/query-api/recorded.mjs';
+import {createMapServer} from '../services/map-browser-bff/server.mjs';
+import {executionHistory} from '../contracts/map-workbench/executions.ts';
+const {chromium}=await import(process.env.WLS_PLAYWRIGHT_MODULE??'playwright');
+const executable=process.env.WLS_CHROMIUM_EXECUTABLE;if(!executable)throw Error('EXPLICIT_CPU_BROWSER_EXECUTABLE_REQUIRED');
+const out=process.env.WLS_OBSERVATION_DIRECTORY??'docs/qualification/execution-continuation';await mkdir(out,{recursive:true});
+const root=await mkdtemp('/tmp/wls-execution-browser-'),ledger=await openLedger(root+'/ledger');
+const at='2026-10-19T01:00:00Z',purpose='fixture:execution-browser',authority='fixture:execution-browser-reviewer',conditions=['Authored browser qualification declarations only; no genuine source rights or physical acceptance.'];
+const doc=(id,kind,value,metadata={})=>retainDocument(ledger,{id,kind,bytes:Buffer.isBuffer(value)?value:Buffer.from(JSON.stringify(value)),metadata,publishedAt:at,capturedAt:at,availableAt:at,ruledAt:at,authority,conditions,rightsDecision:'PERMITTED'});
+const receipt={schema:'wls.retained-execution-browser-check.v1',status:'running',scope:'Actual native Ledger/NCP and CPU Chromium with authored input/permission fixtures. No production authorization, genuine decision, physical GPU or named AT acceptance.',sourceRevision:process.env.WLS_DEVELOPMENT_CHECK?'unfrozen-development':JSON.parse(await readFile('docs/qualification/source-manifest.json','utf8')).revision,checks:[],errors:[],externalRequests:[],inspectionResponses:[],backendErrors:[]};
+let browser,page,app;const releases=[];
+const bounded=async promise=>{let timer;try{return await Promise.race([promise,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('HELD_RESPONSE_TIMEOUT')),15000))]);}finally{clearTimeout(timer);}};
+try{
+ const raw=await readFile('fixtures/recorded-source/eccc-water.json'),capture={sourceId:'eccc-water',url:'https://api.weather.gc.ca/collections/hydrometric-realtime/items',receivedAt:at,artifactDigest:sha(raw)};
+ await doc('fixture:source','wls:collector-document',raw,{capture});await doc('fixture:terms','wls:source-terms',{terms:'Authored declarations only.'});
+ const gate={state:'allowed',reviewedTermsRef:'fixture:terms',reviewer:authority,rightsVersion:'fixture:1',reviewedAt:at,effectiveFrom:at,expiresAt:'2027-01-01T00:00:00Z'};
+ await doc('fixture:rights','wls:rights-qualification',{sourceId:'eccc-water',allowedProducts:['corridor'],allowedPurposes:[purpose],gates:Object.fromEntries(['retention','transformation','internal-display'].map(k=>[k,gate]))});
+ await doc('fixture:rows','wls:normalized-source-rows',await pipelineCall({action:'normalize',capture,rawBytesHex:raw.toString('hex')}),{rawRecordRef:'fixture:source',qualificationRecordRef:'fixture:rights',sourceId:'eccc-water'});
+ const args={inputRefs:['fixture:rows'],product:'corridor',operation:'wls.corridor-evidence.v1',parameters:{route_nodes:['401'],direction:'inbound-canada',mode:'truck',dispatch_at:at},cutoff:at,purpose,authority,conditions};
+ const completed=await analyzeRetained(ledger,args),failed=await analyzeRetained(ledger,{...args,parameters:{...args.parameters,unknown_parameter:-0}}),cancelled=await analyzeRetained(ledger,{...args,signal:AbortSignal.abort()});
+ if(completed.status!=='completed'||failed.disposition!=='failed'||cancelled.disposition!=='cancelled')throw Error('TERMINAL_FIXTURE_OUTCOME');
+ await retainProjection(ledger,{id:'fixture:projection',occurrenceRef:completed.id,inputRefs:args.inputRefs,product:'corridor',inputCutoff:at,authority,conditions});
+ const before=(await ledger.list()).length,cutoff=new Date(Date.now()+1000).toISOString();
+ const base=recordedReader(ledger,{projectionRefs:{corridor:'fixture:projection'},purpose});
+ const reader={...base,async executionContext(...args){try{return await base.executionContext(...args);}catch(e){receipt.backendErrors.push(e.message);throw e;}}};
+ app=createMapServer(reader,{initialCutoff:cutoff,storageRoot:root+'/map'});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+app.server.address().port;
+ browser=await chromium.launch({executablePath:executable,headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+ receipt.browser=browser.version();receipt.binarySha256=createHash('sha256').update(await readFile(executable)).digest('hex');
+ page=await browser.newPage({viewport:{width:1440,height:1100},reducedMotion:'reduce'});page.setDefaultTimeout(15000);
+ await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(origin+'/')&&!url.startsWith('blob:')&&!url.startsWith('data:')){receipt.externalRequests.push(url);return route.abort();}return route.continue();});
+ page.on('pageerror',e=>receipt.errors.push(e.message));
+ page.on('response',async response=>{const path=new URL(response.url()).pathname;if(!['/api/executions','/api/execution'].includes(path))return;try{
+  const value=await response.json(),observation={path,status:response.status(),code:value.code??null};
+  if(path==='/api/executions'&&response.ok())try{executionHistory(value,{product:'corridor',projectionRef:'fixture:projection',cutoff:value.cutoff,inputCutoff:at});}catch(e){observation.contractError=e.message;}
+  receipt.inspectionResponses.push(observation);
+ }catch{}});
+ const hold=async pathname=>{let used=false,seen,release;const arrived=new Promise(r=>seen=r),gate=new Promise(r=>release=r);releases.push(release);
+  await page.route('**/api/*',async route=>{if(used||new URL(route.request().url()).pathname!==pathname)return route.fallback();used=true;const response=await route.fetch();if(!response.ok())throw Error('HELD_INSPECTION_REFUSED');seen();await gate;await route.fulfill({response}).catch(()=>{});});
+  return {seen:()=>bounded(arrived),release};
+ };
+ await page.goto(origin+'/#bootstrap='+app.bootstrap);await page.locator('#execution-status').filter({hasText:'3 admitted terminal occurrences'}).waitFor();
+ const selected=ref=>page.locator('#execution-list button[data-occurrence-ref="'+ref+'"]');
+ await selected(completed.id).focus();await page.keyboard.press('Enter');await page.locator('#execution-detail').filter({hasText:completed.occurrence.execution.execution_id}).waitFor();
+ await page.getByText('Runtime and resource receipt',{exact:true}).click();
+ if(!await page.locator('#execution-detail').textContent().then(t=>t.includes('"cpu_seconds":10')))throw Error('RESOURCE_RECEIPT_MISSING');
+ const slow=await hold('/api/execution');await selected(completed.id).click();await slow.seen();
+ await selected(failed.id).click();await page.locator('#execution-status').filter({hasText:'failed · retained terminal outcome'}).waitFor();slow.release();
+ if(await page.locator('#execution-detail').textContent().then(t=>t.includes(completed.occurrence.execution.execution_id)))throw Error('LATE_SELECTION_REPLACED_FAILURE');
+ await page.getByText('Exact inputs and parameters',{exact:true}).click();
+ if(!await page.locator('#execution-detail').textContent().then(t=>t.includes('"unknown_parameter":-0')))throw Error('SIGNED_ZERO_PARAMETER_CHANGED');
+ await selected(cancelled.id).click();await page.locator('#execution-status').filter({hasText:'cancelled · retained terminal outcome'}).waitFor();
+ if(!await page.locator('#execution-detail').textContent().then(t=>t.includes('worker_cancelled')&&t.includes('No result retained')&&t.includes('"resourcePolicy":null')))throw Error('CANCELLED_RECEIPT_MISREPRESENTED');
+ receipt.checks.push({actualCompletedFailedCancelled:'pass',exactNativeIdentities:'pass',keyboardInspection:'pass',signedZeroParameter:'pass',missingReceiptUnknown:'pass',lateSelectionSuppressed:'pass'});
+ const history=await hold('/api/executions');await page.locator('#execution-refresh').click();await history.seen();
+ const next=new Date(Date.parse(cutoff)+1).toISOString();await page.locator('#cutoff').fill(next);await page.locator('#refresh').click();history.release();
+ await page.locator('#committed-cutoff').filter({hasText:next}).waitFor();await page.locator('#execution-status').filter({hasText:'3 admitted terminal occurrences'}).waitFor();
+ if(await page.locator('#execution-detail').textContent()!=='')throw Error('VIEW_CHANGE_RETAINED_DETAIL');
+ await selected(completed.id).click();await page.locator('#execution-detail').filter({hasText:completed.id}).waitFor();
+ await page.getByText('Runtime and resource receipt',{exact:true}).click();
+ receipt.screenshot=out+'/retained-executions.png';await page.getByRole('region',{name:'Retained executions',exact:true}).screenshot({path:receipt.screenshot});
+ if((await ledger.list()).length!==before)throw Error('INSPECTION_APPENDED_RECORDS');
+ const old=await hold('/api/execution');await selected(completed.id).click();await old.seen();
+ await doc('fixture:revocation','wls:rights-revocation',{qualificationRef:'fixture:rights'});
+ await page.locator('#mode').filter({hasText:'ACCESS UNAVAILABLE'}).waitFor();old.release();
+ if(await page.locator('#execution-list button').count()||await page.locator('#execution-detail').textContent()!==''||await page.locator('#execution-refresh').isEnabled())throw Error('REVOKED_EXECUTION_DETAILS_REAPPEARED');
+ receipt.checks.push({viewChangeInvalidatesHistory:'pass',inspectionNoAdmissions:'pass',revocationClearsAndFencesLateDetail:'pass'});
+ if(receipt.errors.length||receipt.externalRequests.length)throw Error('BROWSER_ERRORS_OR_EXTERNAL_REQUESTS');receipt.status='pass';
+}catch(error){receipt.status='fail';receipt.failure=error.message;if(page)await page.screenshot({path:out+'/failed-retained-executions.png',fullPage:true}).catch(()=>{});process.exitCode=1;}
+finally{for(const release of releases)release();await browser?.close();if(app?.server.listening)await new Promise(r=>app.server.close(r));await ledger.close();await rm(root,{recursive:true,force:true});await writeFile(out+'/execution-browser.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));}

@@ -175,7 +175,7 @@ export function attachRetrieval(reader,{kernel,principalRef,ontologyRef,roleRegi
    return delivery(await entry.promise,entry,r,requestDigest,token);
   },
   async retrievalArtifact(ref){const entry=artifacts.get(ref);if(!entry)throw new QueryError('unavailable','Pinned retrieval artifact is unavailable');await check(entry.guard);const value={schema:'wls.retrieval-artifact.v1',id:ref,content_digest:digest(entry.value),value:structuredClone(entry.value)};guards.set(value,entry.guard);return value;},
-  async authorizeDelivery(value){if(guards.has(value))return check(guards.get(value));if(value?.schema==='wls.retrieval-result.v1'&&value.outputs.length===0)return;return baseAuthorize(value);}
+  async authorizeDelivery(value,options){if(guards.has(value))return check(guards.get(value));if(value?.schema==='wls.retrieval-result.v1'&&value.outputs.length===0)return;return baseAuthorize(value,options);}
  };
  return Object.assign(reader,service);
 }

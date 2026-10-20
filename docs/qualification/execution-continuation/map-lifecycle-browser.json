@@ -1,0 +1,45 @@
+{
+  "schema": "wls.map-lifecycle-browser-check.v1",
+  "sourceRevision": "sha256:5d4b47583fa97c91cda0139f93d4e00ba203d52cd0ca72d24be767bf7c990c7e",
+  "status": "pass",
+  "scope": "Development-only CPU SwiftShader MapLibre and selected controls. Authored points; no real source, physical GPU, performance or assistive-technology qualification.",
+  "externalRequests": [],
+  "errors": [],
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "result": {
+    "observations": [
+      {
+        "cycle": 0,
+        "presentationOwner": "local-lifecycle",
+        "styleReplacements": 3,
+        "controlsBefore": 3,
+        "controlsAfter": 0,
+        "sharedWorkers": 1,
+        "aborted": true
+      },
+      {
+        "cycle": 1,
+        "presentationOwner": "host-registry",
+        "styleReplacements": 3,
+        "controlsBefore": 3,
+        "controlsAfter": 0,
+        "sharedWorkers": 1,
+        "aborted": true
+      },
+      {
+        "cycle": 2,
+        "presentationOwner": "host-registry",
+        "styleReplacements": 3,
+        "controlsBefore": 3,
+        "controlsAfter": 0,
+        "sharedWorkers": 1,
+        "aborted": true
+      }
+    ],
+    "errors": [],
+    "workersAfterSession": 0
+  },
+  "activeRequests": 0,
+  "startedRequests": 3
+}

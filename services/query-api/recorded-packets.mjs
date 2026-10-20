@@ -39,7 +39,7 @@ export function attachRecordedPackets(reader,ledger,{packetRefs}){
    const check=async()=>{try{await c.authorizeContext();}catch{throw new QueryError('rights-blocked','Current findings permission is unavailable or changed');}};
    await check();guards.set(value,check);return value;
   },
-  async authorizeDelivery(value){if(guards.has(value)){try{return await guards.get(value)();}catch{throw new QueryError('rights-blocked','Current packet permission is unavailable or changed');}}if(baseAuthorize)return baseAuthorize(value);throw new QueryError('rights-blocked','Unbound packet delivery');}
+  async authorizeDelivery(value,options){if(guards.has(value)){try{return await guards.get(value)();}catch{throw new QueryError('rights-blocked','Current packet permission is unavailable or changed');}}if(baseAuthorize)return baseAuthorize(value,options);throw new QueryError('rights-blocked','Unbound packet delivery');}
  };
  return Object.assign(reader,service);
 }

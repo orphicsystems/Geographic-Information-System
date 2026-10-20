@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:da7ccf24afe041d2d4e425690c20769e92fddb8b0dd8888be413161e64a3f84f",
+  "sourceRevision": "sha256:5d4b47583fa97c91cda0139f93d4e00ba203d52cd0ca72d24be767bf7c990c7e",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -461,7 +461,7 @@
     {
       "requirement": "M17",
       "status": "open",
-      "reason": "Full authorized job status/progress/cancellation interface and race matrix; browser execution remains disabled."
+      "reason": "Extend the existing native NCP substrate for authorized asynchronous submission, transport deduplication, live statuses, explicit replay and cancellation races; qualify production roles and remaining native/genuine/hardware/AT criteria. Browser submission remains disabled."
     },
     {
       "requirement": "M18",

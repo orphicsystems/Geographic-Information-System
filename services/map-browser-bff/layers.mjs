@@ -17,15 +17,15 @@ export function projectionBinding(projection,product){
   projectionRef:projection.admissionRef??null,dataMode:projection.dataMode};
 }
 export function currentPresentation(layers){return layers.length?presentationOf(layers):defaultLayerPresentation();}
-export async function authorizePair(reader,current,comparison){
+export async function authorizePair(reader,current,comparison,options){
  // A comparison discloses two independently retained scopes. A single current
  // policy epoch must cover both; a reader lacking that fence cannot serve a
  // recorded comparison. Synthetic observations do not imply production rights.
  const recorded=!!comparison&&[current,comparison].some(p=>p?.dataMode==='recorded');
  if(recorded&&typeof reader.currentPolicyEpoch!=='function')throw Error('comparison-policy-fence-unavailable');
- const epoch=recorded?await reader.currentPolicyEpoch():null;
- if(current)await reader.authorizeDelivery?.(current);
- if(comparison)await reader.authorizeDelivery?.(comparison);
- if(current)await reader.authorizeDelivery?.(current);
- if(recorded&&await reader.currentPolicyEpoch()!==epoch)throw Object.assign(Error('Comparison policy changed'),{code:'rights-blocked'});
+ const epoch=recorded?await reader.currentPolicyEpoch(options):null;
+ if(current)await reader.authorizeDelivery?.(current,options);
+ if(comparison)await reader.authorizeDelivery?.(comparison,options);
+ if(current)await reader.authorizeDelivery?.(current,options);
+ if(recorded&&await reader.currentPolicyEpoch(options)!==epoch)throw Object.assign(Error('Comparison policy changed'),{code:'rights-blocked'});
 }

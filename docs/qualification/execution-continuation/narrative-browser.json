@@ -1,0 +1,36 @@
+{
+  "schema": "wls.private-narrative-browser-check.v1",
+  "status": "pass",
+  "scope": "Authored synthetic browser interaction on CPU SwiftShader; not genuine dossier, native GUI, physical GPU or assistive-technology acceptance.",
+  "checks": [
+    {
+      "product": "corridor",
+      "keyboardSave": "pass",
+      "sourceSelection": "pass"
+    },
+    {
+      "product": "procurement",
+      "keyboardSave": "pass",
+      "sourceSelection": "pass"
+    },
+    {
+      "explicitUpdate": "pass",
+      "pinnedAnnotationHistory": "pass",
+      "linkedEvidenceSelection": "pass"
+    },
+    {
+      "reorder": "pass",
+      "previousRevision": "pass",
+      "exactStepRestore": "pass",
+      "inertNote": "pass"
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "sourceRevision": "sha256:5d4b47583fa97c91cda0139f93d4e00ba203d52cd0ca72d24be767bf7c990c7e",
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "screenshot": "docs/qualification/execution-continuation/narrative-browser.png",
+  "narrativeScreenshot": "docs/qualification/execution-continuation/narrative-panel.png",
+  "annotationScreenshot": "docs/qualification/execution-continuation/pinned-annotation.png"
+}

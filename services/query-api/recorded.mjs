@@ -7,6 +7,8 @@ import {assembleNativePacket} from './retrieval-packet.mjs';
 import {TEMPORAL_PROFILE,DEPENDENCY_ROLES,worldSubject,validityDescriptor,roleRegistry,qualifiedWorldRoots} from './retrieval-validity.mjs';
 import {resolveRetainedAnalysis} from './retrieval-analysis.mjs';
 import {policyEpoch,checkServing} from '../pipeline/access.mjs';
+import {productExecutions} from './product-executions.mjs';
+import {boundedRead} from '../pipeline/read-budget.mjs';
 const fail=(code,message)=>{throw new QueryError(code,message);};
 export async function retainProjection(ledger,{id,occurrenceRef,inputRefs,product,inputCutoff,authority,conditions}){
  const occurrence=await reopenRetained(ledger,occurrenceRef);
@@ -29,37 +31,39 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[]}){
  if(!projectionRefs||Object.keys(projectionRefs).some(k=>!['corridor','materials','procurement'].includes(k)))throw Error('PINNED_PROJECTION_REFS_REQUIRED');
  if(purpose!==undefined&&(typeof purpose!=='string'||!purpose.trim()||purpose.length>256||purpose.includes('\0')))throw Error('EXPLICIT_READ_PURPOSE_REQUIRED');
  const deliveries=new WeakMap();
- async function fence(guard){try{await checkServing(ledger,guard.epoch,guard.rows,guard.product);for(const check of guard.packetChecks??[])check();}catch{fail('rights-blocked','Current access permission is unavailable or changed');}}
- async function deliver(value,guard){await fence(guard);deliveries.set(value,guard);return value;}
- async function load(product,viewCutoff,requestedPurpose=purpose){
+ async function fence(guard,readLedger=ledger,budget=()=>{}){budget();try{await checkServing(readLedger,guard.epoch,guard.rows,guard.product);for(const check of guard.packetChecks??[]){budget();check();}}catch{budget();fail('rights-blocked','Current access permission is unavailable or changed');}budget();}
+ async function deliver(value,guard,readLedger=ledger,budget=()=>{}){await fence(guard,readLedger,budget);deliveries.set(value,guard);return value;}
+ async function load(product,viewCutoff,requestedPurpose=purpose,options={}){
+  const readLedger=options.readLedger??ledger;
+  const budget=()=>{if(options.signal?.aborted)throw Error('cancelled');if(options.deadline!==undefined&&performance.now()>=options.deadline)throw Error('execution-inspection-time-budget');};budget();
   if(purpose!==undefined&&requestedPurpose!==purpose)fail('rights-blocked','Requested purpose is outside this reader scope');
-  const epoch=await policyEpoch(ledger);
+  const epoch=await policyEpoch(readLedger);
   const id=projectionRefs[product];if(!id)fail('unavailable','No admitted recorded projection for this product');
-  const retained=await ledger.read(id);
+  const retained=await readLedger.read(id);
   if(retained.row.predicate!=='wls:recorded-projection')fail('unavailable','Projection document binding failed');
   const boundPurpose=retained.row.data.candidate.assertion.metadata?.purpose;
   if(boundPurpose!==undefined&&boundPurpose!==requestedPurpose)fail('rights-blocked','Projection purpose does not match this read');
   if(Math.max(parseTime(retained.row.data.candidate.knownAt),parseTime(retained.row.data.ruling.ruledAt))>parseTime(viewCutoff))fail('unavailable','Projection result was unavailable at this view cutoff');
   const document=parseStrict(retained.bytes.toString('utf8'));
   if(!['wls.recorded-projection.v2','wls.recorded-projection.v3'].includes(document.schema)||document.product!==product)fail('unavailable','Recorded projection contract failed');
-  let rows;try{rows=await resolveSourceRows(ledger,document.inputRefs,{cutoff:document.inputCutoff,product,purpose:requestedPurpose});}catch(error){if(/SOURCE_RIGHTS|CURRENT_ACCESS/.test(error.message))fail('rights-blocked','Current access permission is unavailable or changed');throw error;}
+  budget();let rows;try{rows=await resolveSourceRows(readLedger,document.inputRefs,{cutoff:document.inputCutoff,product,purpose:requestedPurpose,signal:options.signal,deadline:options.deadline});}catch(error){if(/SOURCE_RIGHTS|CURRENT_ACCESS/.test(error.message))fail('rights-blocked','Current access permission is unavailable or changed');throw error;}
   if(document.schema==='wls.recorded-projection.v3'){
    if(product!=='procurement')fail('unavailable','Revision reviews are outside this product');
    const {resolveProcurementRevisions}=await import('../pipeline/procurement.mjs');
-   const reviewed=await resolveProcurementRevisions(ledger,rows,{inputRefs:document.inputRefs,reviewScopes:document.reviewScopes,cutoff:document.inputCutoff});
+   const reviewed=await resolveProcurementRevisions(readLedger,rows,{inputRefs:document.inputRefs,reviewScopes:document.reviewScopes,cutoff:document.inputCutoff});
    if(digest(reviewed.decisionRefs)!==digest(document.reviewDecisionRefs))fail('unavailable','Pinned revision decision membership changed');rows=reviewed.rows;
   }
   if(JSON.stringify(rows.map(r=>r.id))!==JSON.stringify(document.sourceRowIds))fail('unavailable','Pinned source membership changed');
-  const occurrence=await ledger.read(document.occurrenceRef);
+  const occurrence=await readLedger.read(document.occurrenceRef);
   if(Math.max(parseTime(occurrence.row.data.candidate.knownAt),parseTime(occurrence.row.data.ruling.ruledAt))>parseTime(viewCutoff))fail('unavailable','Execution result was unavailable at view cutoff');
   // Bind permissions even for an empty normalized document. A zero-row source
   // must not evade expiry checks on cached delivery.
   const accessRows=[];
-  for(const ref of document.inputRefs){const item=await ledger.read(ref),m=item.row.data.candidate.assertion.metadata;accessRows.push({qualificationRef:m.qualificationRecordRef,sourceId:m.sourceId,...(requestedPurpose===undefined?{}:{requiredPurposes:[requestedPurpose]})});}
-  const guard={epoch,rows:accessRows,product,purpose:requestedPurpose};await fence(guard);return {retained,document,rows,guard};
+  for(const ref of document.inputRefs){const item=await readLedger.read(ref),m=item.row.data.candidate.assertion.metadata;accessRows.push({qualificationRef:m.qualificationRecordRef,sourceId:m.sourceId,...(requestedPurpose===undefined?{}:{requiredPurposes:[requestedPurpose]})});}
+  const guard={epoch,rows:accessRows,product,purpose:requestedPurpose};await fence(guard,readLedger,budget);budget();return {retained,document,rows,guard};
  }
  return {
-  async currentPolicyEpoch(){return policyEpoch(ledger);},
+  async currentPolicyEpoch(options={}){const b=boundedRead(ledger,options);return policyEpoch(b.ledger);},
   async frozenRetrieval(product,cutoff,registryRefs,scope,{argumentRefs=[],temporalScope=null,contractProfile=null,signal,deadline}={}){
    if(!scope||scope.product!==product||scope.action!=='internal-display'||typeof scope.purpose!=='string'||!scope.purpose.trim()||scope.purpose.length>256||scope.purpose.includes('\0'))fail('rights-blocked','Explicit retrieval purpose is required');
    const checkBudget=()=>{if(signal?.aborted)throw Error('cancelled');if(deadline!==undefined&&performance.now()>=deadline)throw Error('deadline');};checkBudget();
@@ -149,7 +153,17 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[]}){
    guard.retrievalCutoff=cutoff;deliveries.set(value,guard);return value;
   },
   async retrievalPacket(frozen,selected,options={}){const guard=deliveries.get(frozen);if(!guard)fail('rights-blocked','Packet is not bound to an authorized projection');if(Object.keys(options).some(k=>!['cutoff','createdAt','signal','deadline','occurrenceRefs'].includes(k))||options.cutoff!==guard.retrievalCutoff)throw Error('PACKET_FROZEN_SCOPE_REQUIRED');await fence(guard);const packet=await assembleNativePacket(ledger,frozen,selected,{product:guard.product,purpose:guard.purpose,...options});guard.packetChecks??=[];if(guard.packetChecks.length>=16)throw Error('PACKET_DELIVERY_BUDGET');guard.packetChecks.push(packet.authorizeBytes);await fence(guard);return packet;},
-  async authorizeDelivery(value){const guard=deliveries.get(value);if(!guard)fail('rights-blocked','Delivery is not bound to an authorized read');await fence(guard);},
+  async authorizeDelivery(value,options={}){const guard=deliveries.get(value);if(!guard)fail('rights-blocked','Delivery is not bound to an authorized read');const b=boundedRead(ledger,options);await fence(guard,b.ledger,b.check);},
+  async executionContext({product,projectionRef,cutoff},options={}){
+   if(projectionRefs[product]!==projectionRef)fail('unavailable','Execution history does not match the pinned product projection');
+   if(Object.keys(options).some(k=>!['ref','signal'].includes(k))||options.ref!==undefined&&(typeof options.ref!=='string'||!options.ref||options.ref.length>256||options.ref.includes('\0')))fail('malformed','Invalid execution inspection reference');
+   const deadline=performance.now()+3000;
+   const b=boundedRead(ledger,{signal:options.signal,deadline});b.check();
+   const {document,rows,guard}=await load(product,cutoff,purpose,{signal:options.signal,deadline,readLedger:b.ledger});
+   const value=await productExecutions(b.ledger,{document,rows,product,projectionRef,cutoff,purpose},{...options,deadline});
+   await deliver(value,guard,b.ledger,b.check);b.check();
+   return value;
+  },
   async analysisContext({product,projectionRef,cutoff}){
    if(projectionRefs[product]!==projectionRef)fail('unavailable','Analysis does not match the pinned product projection');
    const {document,guard}=await load(product,cutoff),native=await reopenRetained(ledger,document.occurrenceRef),result=native.result;

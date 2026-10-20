@@ -1,0 +1,20 @@
+{
+  "schema": "wls.retained-execution-browser-check.v1",
+  "status": "fail",
+  "scope": "Actual native Ledger/NCP and CPU Chromium with authored input/permission fixtures. No production authorization, genuine decision, physical GPU or named AT acceptance.",
+  "sourceRevision": "unfrozen-development",
+  "checks": [],
+  "errors": [],
+  "externalRequests": [],
+  "inspectionResponses": [
+    {
+      "path": "/api/executions",
+      "status": 400,
+      "code": "stale-inspection-generation"
+    }
+  ],
+  "backendErrors": [],
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "failure": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#execution-status').filter({ hasText: '3 admitted terminal occurrences' }) to be visible\u001b[22m\n"
+}

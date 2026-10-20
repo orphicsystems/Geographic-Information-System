@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:da7ccf24afe041d2d4e425690c20769e92fddb8b0dd8888be413161e64a3f84f",
+  "revision": "sha256:5d4b47583fa97c91cda0139f93d4e00ba203d52cd0ca72d24be767bf7c990c7e",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -809,7 +809,11 @@
     },
     {
       "path": "apps/map-workbench/app.ts",
-      "sha256": "1d6a89558a5ae7c9669463e3f6081affc55828ad9d097c2fbd84356e4763b5bb"
+      "sha256": "1ea5fdbdeadcd0f9ca9b2316350f1e8b349d14e0096bb974ef296a745369fc19"
+    },
+    {
+      "path": "apps/map-workbench/execution-panel.ts",
+      "sha256": "fcbb10df62100d5af2466015d8c673841d67b7e2d68ee9b9356e2be3fb84e2e7"
     },
     {
       "path": "apps/map-workbench/findings.ts",
@@ -821,7 +825,7 @@
     },
     {
       "path": "apps/map-workbench/index.html",
-      "sha256": "56539b38eab40c2b87d662293c697636c4f7e747fd8c94e3b2ed5a078d16662f"
+      "sha256": "654049211e4a85b4c707d0f033f300edfaf21983b56b5f540e7304161cad5632"
     },
     {
       "path": "apps/map-workbench/investigation.ts",
@@ -998,6 +1002,10 @@
     {
       "path": "contracts/map-workbench/annotation-revision.ts",
       "sha256": "47e9513f8c2165602840abe3d307e80b7d525111fa92e8ec0bae67753753d032"
+    },
+    {
+      "path": "contracts/map-workbench/executions.ts",
+      "sha256": "8c406990d164df16650f3b774f30536771159e3ddc4f1ffcf9ae6a5f1153e02f"
     },
     {
       "path": "contracts/map-workbench/layer-presentation.ts",
@@ -1365,7 +1373,7 @@
     },
     {
       "path": "python/wls/pipeline_worker.py",
-      "sha256": "5a65e6929b6a39925282b37251fd371b98dc6475ee731369e54d9d4e0d3497f1"
+      "sha256": "ad413b377a651add3f6e26fa42ccad12b6fa2fdef90fccd60f0897c4a960a45d"
     },
     {
       "path": "python/wls/private_package.py",
@@ -1382,6 +1390,10 @@
     {
       "path": "python/wls/read_analysis.py",
       "sha256": "4548c09579f68a2ca5587f6a0aebfcd08e087bc8a650b051cd8f25bb90de04bb"
+    },
+    {
+      "path": "python/wls/retained_execution.py",
+      "sha256": "c4d8394301394d0f7ef807a193ea3687340874711d5bff076728f0c107bd7c9c"
     },
     {
       "path": "python/wls/retrieval.py",
@@ -1489,7 +1501,7 @@
     },
     {
       "path": "services/map-browser-bff/layers.mjs",
-      "sha256": "1766575b886bece592bb5292b319b460e1dae857052b8c04a918f87949ef1544"
+      "sha256": "a504c6fd51ebb4884164127950a1473e1656d25241e982391c65bd7d38f9bba7"
     },
     {
       "path": "services/map-browser-bff/narratives.mjs",
@@ -1501,7 +1513,7 @@
     },
     {
       "path": "services/map-browser-bff/server.mjs",
-      "sha256": "e24bc6a21d11f74838b17f01d296e3101681205698adbbcbaaaaf6a557115a8c"
+      "sha256": "5f20621660d7463af6ad328ff36aa1fa4eddf83a158c783688d30cc925477a63"
     },
     {
       "path": "services/pipeline/access.mjs",
@@ -1544,8 +1556,12 @@
       "sha256": "bf7e2020bab0828a4563b0a2ccfa0717f02220daa0004c7e592ba9437a9ae8b3"
     },
     {
+      "path": "services/pipeline/read-budget.mjs",
+      "sha256": "162331b300eeb5b7f495bf4e036de33245adbe724c8388aeecdd3050e2d1e1b6"
+    },
+    {
       "path": "services/pipeline/runtime.mjs",
-      "sha256": "cf864f98f742bb522a117cf1be8401422566a1137b92b59b8c4b5a9aa8425ac4"
+      "sha256": "40101d0db62d5fe088bde7485b0a16ab47164d5a8304bfb33e1a04090205581a"
     },
     {
       "path": "services/pipeline/scenes.mjs",
@@ -1576,6 +1592,10 @@
       "sha256": "190186828795a74f97b446e51a905de2c20deafd58de8326a9eaf12045b736d7"
     },
     {
+      "path": "services/query-api/product-executions.mjs",
+      "sha256": "6783d2b296fd749f22848cb30ccac077968a25382411011a31d944681f5cf223"
+    },
+    {
       "path": "services/query-api/query.mjs",
       "sha256": "38cfd2cd31844bff913cad65c487bd13b4ea17d83929fd1f5fed0e37404eb4f7"
     },
@@ -1589,11 +1609,11 @@
     },
     {
       "path": "services/query-api/recorded-packets.mjs",
-      "sha256": "7f6153a0da03ebea2eb37c1851e48a66915ed1b97a0b48c4a0e57a641b78f5e3"
+      "sha256": "88b03f0f6fc36e08a611e9728b812fddc27d4e2a1d001fcbaf5da93a45648605"
     },
     {
       "path": "services/query-api/recorded.mjs",
-      "sha256": "d759ac64316d628a54c378eb22ebca40ff5e644e88153e3ca018b03a1fcfe3f5"
+      "sha256": "3b14c46ca01af2fb4cf9b3501f82b7e81aedcdc9b77c6aef5f09c2696160b7bf"
     },
     {
       "path": "services/query-api/retrieval-analysis.mjs",
@@ -1633,7 +1653,7 @@
     },
     {
       "path": "services/query-api/retrieval.mjs",
-      "sha256": "9c5ed2884bd1a77976f1c9a4d5658dc9563f4e7b45df4a0f68eeb2e40f938ece"
+      "sha256": "741ee7466ddc33d63f4a032d363050f609a57abbdb1d7cf5e4dbedb657a8b108"
     },
     {
       "path": "services/query-api/server.mjs",
@@ -1808,12 +1828,20 @@
       "sha256": "9059392c2eb856d0615f605bded61c80630bad49235da14f1a445932b269740e"
     },
     {
+      "path": "tests/product-executions.test.mjs",
+      "sha256": "e191e9396c7e7dbda9f7b4765faca6062674f1d56cd0c5a36cd9f688763ed418"
+    },
+    {
       "path": "tests/query.test.mjs",
       "sha256": "b57d563d016dcc3896f487083189f5a537170653f7980bfb0a2b9afecd10b43c"
     },
     {
       "path": "tests/read-analysis-retention.test.mjs",
       "sha256": "e268d076372e04be2c3f8f4fa1017b8dea67c8641122854670c12b6d25cd54e6"
+    },
+    {
+      "path": "tests/read-budget.test.mjs",
+      "sha256": "89af40437ebb8279ae50a9de86d5b5edee2a1385e33faf6a801548598dbd415d"
     },
     {
       "path": "tests/read-recipes.test.mjs",
@@ -1980,6 +2008,10 @@
       "sha256": "e738f93309628850ff659c71771ee757a36a15bfc285435473396fc434dacf6a"
     },
     {
+      "path": "tests/test_retained_execution.py",
+      "sha256": "e78f46a0452155f7f789548f4d7f5353a6550b0094295b0786e9f07c95d388eb"
+    },
+    {
       "path": "tests/test_retrieval.py",
       "sha256": "9087e169712a18194c069f72a10c5eee2aa7ca45d46ba8f4c4aa4d50ba9dc3a5"
     },
@@ -2050,6 +2082,10 @@
     {
       "path": "tools/audit_orders.py",
       "sha256": "5bc2bf907600894ed08a979df14fc58f6ef1766f4d6fcc00aba8b0be5a976bc9"
+    },
+    {
+      "path": "tools/browser_execution_walkthrough.mjs",
+      "sha256": "31018c73f6af540ac37b34b57d1dc57f15b49b3a247f50d3fb09a237128e71df"
     },
     {
       "path": "tools/browser_geometry_lifecycle.mjs",

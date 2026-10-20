@@ -15,7 +15,7 @@ from .runtime import ROOT
 
 def invoke(request):
     action=request['action']
-    fields={'normalize':{'action','capture','rawBytesHex'},'analyze':{'action','operation','inputRefs','payload'},'analyze-scientific':{'action','inputRef','request','documents'},'reopen':{'action','execution','result'},'reopen-retained':{'action','occurrence'}}
+    fields={'normalize':{'action','capture','rawBytesHex'},'analyze':{'action','operation','inputRefs','payload'},'analyze-scientific':{'action','inputRef','request','documents'},'reopen':{'action','execution','result'},'reopen-retained':{'action','occurrence'},'inspect-product-occurrence':{'action','occurrence'}}
     if action not in fields or set(request)!=fields[action]:raise ValueError('pipeline-action-fields')
     if action=='normalize':
         from .source_normalizers import normalize
@@ -51,6 +51,11 @@ def invoke(request):
         execution,result=execute(registry,run,{'revision':0,'channel':'event','interval_s':[0,1]},operation,payload)
         return {'schema':'wls.ncp-retained-occurrence.v1' if operation.startswith(('wls.geo.','wls.framemapper.')) else 'wls.ncp-domain-occurrence.v1','recording':run,'execution':execution,'result':result,
                 'disposition':{'worker_cancelled':'cancelled','worker_time-limited':'time-limited','worker_failed':'failed'}.get(execution.get('refusal',{}).get('code'),execution['status'])}
+    if action=='inspect-product-occurrence':
+        from .runtime import bind_ncp
+        bind_ncp() # Register validators; no worker is executed by inspection.
+        from .retained_execution import inspect_product_occurrence
+        return inspect_product_occurrence(request['occurrence'])
     if action=='reopen-retained':
         occurrence=request['occurrence']
         if occurrence.get('schema') not in {'wls.ncp-domain-occurrence.v1','wls.ncp-retained-occurrence.v1'}:raise ValueError('retained-occurrence-schema')

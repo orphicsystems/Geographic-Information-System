@@ -2,6 +2,7 @@
  * These functions are not exposed to browser credentials or the read-only MCP.
  */
 import {spawn} from 'node:child_process';
+import {performance} from 'node:perf_hooks';
 import {resolve} from 'node:path';
 import {parseStrict,digest} from '../../contracts/codec.ts';
 import {jsonWire} from '../../contracts/json-wire.ts';
@@ -11,17 +12,18 @@ import {permitsPurposes} from './access.mjs';
 const root=resolve(import.meta.dirname,'../..');
 const now=()=>new Date().toISOString();
 const nativeWires=new WeakMap();
-function nativeReopenWire(bytes){
- const wire=Buffer.concat([Buffer.from('{"action":"reopen-retained","occurrence":'),bytes,Buffer.from('}')]);
+function nativeReopenWire(bytes,action='reopen-retained'){
+ if(!['reopen-retained','inspect-product-occurrence'].includes(action))throw Error('RETAINED_READ_ACTION');
+ const wire=Buffer.concat([Buffer.from('{"action":"'+action+'","occurrence":'),bytes,Buffer.from('}')]);
  parseStrict(wire.toString('utf8'));return wire;
 }
 export function pipelineBytes(value){const wire=nativeWires.get(value);if(!wire)throw Error('NATIVE_PIPELINE_BYTES_UNAVAILABLE');return Buffer.from(wire);}
 export function pipelineCall(request,{signal,timeoutMs=20000,retainedOccurrence=null}={}){
  let raw;
  if(retainedOccurrence!==null){
-  if(request.action!=='reopen-retained'||Object.keys(request).join(',')!=='action'||!Buffer.isBuffer(retainedOccurrence))throw Error('RETAINED_REOPEN_ENVELOPE');
+  if(!['reopen-retained','inspect-product-occurrence'].includes(request.action)||Object.keys(request).join(',')!=='action'||!Buffer.isBuffer(retainedOccurrence))throw Error('RETAINED_REOPEN_ENVELOPE');
   parseStrict(retainedOccurrence.toString('utf8'));
-  raw=nativeReopenWire(retainedOccurrence);
+  raw=nativeReopenWire(retainedOccurrence,request.action);
  }else raw=Buffer.from(jsonWire(request));
  if(raw.length>1048576)throw Error('PIPELINE_INPUT_LIMIT');
  if(!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>60000)throw Error('PIPELINE_TIME_LIMIT');
@@ -63,10 +65,12 @@ export function eligible(qualification,sourceId,product,action,at){
  if(!['reviewedTermsRef','reviewer','rightsVersion','reviewedAt','effectiveFrom','expiresAt'].every(k=>typeof gate[k]==='string'&&gate[k]))return false;
  return parseTime(gate.reviewedAt)<=at&&parseTime(gate.effectiveFrom)<=at&&at<parseTime(gate.expiresAt);
 }
-export async function resolveSourceRows(ledger,inputRefs,{cutoff,product,purpose,qualificationAt=now()}){
+export async function resolveSourceRows(ledger,inputRefs,{cutoff,product,purpose,qualificationAt=now(),signal,deadline}){
+ const budget=()=>{if(signal?.aborted)throw Error('cancelled');if(deadline!==undefined&&performance.now()>=deadline)throw Error('source-read-time-budget');};budget();
  if(!Array.isArray(inputRefs)||!inputRefs.length||inputRefs.length>100||new Set(inputRefs).size!==inputRefs.length)throw Error('BOUNDED_UNIQUE_INPUT_REFS_REQUIRED');
  const boundary=parseTime(cutoff),current=parseTime(qualificationAt),rows=[];
  for(const id of inputRefs){
+  budget();
   const retained=await ledger.read(id),candidate=retained.row.data.candidate,metadata=candidate.assertion.metadata;
   if(candidate.assertion.predicate!=='wls:normalized-source-rows'||!metadata?.rawRecordRef||!metadata?.qualificationRecordRef)throw Error('SOURCE_ROW_BINDING_REQUIRED');
   if(Math.max(parseTime(candidate.knownAt),parseTime(retained.row.data.ruling.ruledAt))>boundary)throw Error('INPUT_NOT_AVAILABLE_AT_CUTOFF');
@@ -91,7 +95,9 @@ export async function resolveSourceRows(ledger,inputRefs,{cutoff,product,purpose
   if(normalized.schema!=='wls.normalized-candidates.v1'||normalized.rows.length>100)throw Error('NORMALIZED_ROW_CONTRACT');
   const capture=raw.row.data.candidate.assertion.metadata?.capture;
   if(!capture||capture.sourceId!==metadata.sourceId||capture.artifactDigest!==sha(raw.bytes))throw Error('RETAINED_CAPTURE_BINDING_REQUIRED');
-  const checked=await pipelineCall({action:'normalize',capture,rawBytesHex:raw.bytes.toString('hex')});
+  budget();
+  const checked=await pipelineCall({action:'normalize',capture,rawBytesHex:raw.bytes.toString('hex')},{signal,timeoutMs:deadline===undefined?20000:Math.max(1,Math.min(20000,Math.floor(deadline-performance.now())))});
+  budget();
   if(digest(checked)!==digest(normalized))throw Error('SOURCE_NORMALIZATION_REPLAY_MISMATCH');
   for(const row of normalized.rows){
    if(row.sourceId!==metadata.sourceId||row.product!==product)throw Error('SOURCE_PRODUCT_BINDING');
@@ -104,7 +110,7 @@ export async function resolveSourceRows(ledger,inputRefs,{cutoff,product,purpose
     admissionRef:id,qualificationRef:metadata.qualificationRecordRef});
   }
  }
- if(rows.length>100)throw Error('SOURCE_ROW_LIMIT');return rows;
+ budget();if(rows.length>100)throw Error('SOURCE_ROW_LIMIT');return rows;
 }
 export function requireExecutionAuthor(authority,conditions){
  if(typeof authority!=='string'||!authority.trim()||authority.length>256||authority.startsWith('notationsos.')||authority.startsWith('wls.')||!Array.isArray(conditions)||!conditions.length||conditions.length>32||conditions.some(c=>typeof c!=='string'||!c.trim()||c.length>4096))throw Error('EXPLICIT_EXECUTION_AUTHOR_SCOPE_REQUIRED');

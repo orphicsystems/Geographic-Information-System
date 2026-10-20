@@ -1,0 +1,104 @@
+"""Read validation for the existing three product operation families.
+
+This does not register a new operation, execute a worker or write an occurrence.
+The native envelope and WLS recording binding are both checked before projection.
+"""
+from copy import deepcopy
+import hashlib
+import json
+import math
+import re
+from .codec import digest, native_loads
+from .ncp import domain_recording, reopen
+
+PRODUCT_OPERATIONS = {
+    'corridor': 'wls.corridor-evidence.v1',
+    'materials': 'wls.material-exposure.v1',
+    'procurement': 'wls.procurement-revisions.v1',
+}
+
+def inspect_product_occurrence(occurrence):
+    from ciw.instruments import validate_run
+    from ciw.core.identities import validate_evidence_identity
+    from ciw.operations.runner import validate_execution
+    from ciw.operations.schemas import validate_payload, validate_role
+    if set(occurrence) != {'schema', 'recording', 'execution', 'result', 'disposition'}:
+        raise ValueError('product-occurrence-fields')
+    if occurrence['schema'] != 'wls.ncp-domain-occurrence.v1':
+        raise ValueError('product-occurrence-schema')
+    run, execution, result = occurrence['recording'], occurrence['execution'], occurrence['result']
+    if execution['operation_id'] not in PRODUCT_OPERATIONS.values():
+        raise ValueError('product-operation-scope')
+    validate_run(run)
+    validate_evidence_identity(run)
+    parameters = execution['parameters']
+    if set(parameters) != {'payload'} or not isinstance(parameters['payload'], dict):
+        raise ValueError('product-parameters-contract')
+    provenance = run['metadata']['provenance']
+    refs = provenance['artifactRefs']
+    if (not isinstance(refs, list) or not 1 <= len(refs) <= 132
+        or any(not isinstance(ref, str) or not ref or len(ref) > 256 or '\0' in ref for ref in refs)
+        or len(set(refs)) != len(refs)):
+        raise ValueError('product-input-references')
+    if digest(run) != digest(domain_recording(parameters['payload'], refs, mode='recorded')):
+        raise ValueError('product-recording-binding')
+    if execution['selection_revision'] != 0 or execution['channel'] != 'event' or execution['interval_s'] != [0, 1]:
+        raise ValueError('product-selection-binding')
+    runtime = execution.get('runtime')
+    if runtime is not None and (
+        not isinstance(runtime,dict) or set(runtime) != {'provider','codeDigest','operationId','isolation'}
+        or runtime['provider'] != 'wls.process-worker.v1'
+        or runtime['operationId'] != execution['operation_id']
+        or runtime['isolation'] != 'cpu/subprocess/resource-limits'
+        or not isinstance(runtime['codeDigest'],str) or not re.fullmatch(r'sha256:[0-9a-f]{64}',runtime['codeDigest'])
+    ):
+        raise ValueError('product-runtime-binding')
+    reopen(execution, result)
+    validate_execution(execution, run, 0, {} if result is None else {result['result_id']: result})
+    if result is not None:
+        if not isinstance(result.get('result_id'), str) or not re.fullmatch(r'result-[0-9a-f]{32}', result['result_id']):
+            raise ValueError('product-result-identity')
+        for field in ('evidence_id', 'run_id'):
+            if result.get(field) != execution[field]:
+                raise ValueError('product-result-source-binding')
+        if result.get('recording_file') != 'retained://caller-recording':
+            raise ValueError('product-result-recording-binding')
+        validate_role(execution['operation_id'], result['role'])
+        validate_payload(execution['operation_id'], result['data'], run, parameters,
+                         {'revision': 0, 'channel': 'event', 'interval_s': [0, 1]})
+        worker = result['data']['worker']
+        if worker['status'] != 'completed' or worker['codeDigest'] != execution['runtime']['codeDigest']:
+            raise ValueError('product-worker-binding')
+        encoded = worker.get('nativeOutputBytesHex')
+        if not isinstance(encoded, str) or len(encoded) > 2097152 or not re.fullmatch(r'(?:[0-9a-f]{2})*', encoded):
+            raise ValueError('product-worker-output-bytes')
+        raw = bytes.fromhex(encoded)
+        if worker.get('nativeOutputDigest') != 'sha256:'+hashlib.sha256(raw).hexdigest():
+            raise ValueError('product-worker-output-digest')
+        output = native_loads(raw.decode('utf-8'))
+        if digest(output) != digest(worker['output']) or digest(output) != digest(result['data']['nativeOutput']):
+            raise ValueError('product-worker-output-binding')
+        from .workers import Limits
+        policy = worker['resourcePolicy']
+        if (not isinstance(policy, dict) or set(policy) != {'input_bytes','output_bytes','memory_bytes','cpu_seconds','wall_seconds'}
+            or any(type(policy[k]) is not int for k in ('input_bytes','output_bytes','memory_bytes','cpu_seconds'))
+            or type(policy['wall_seconds']) not in (int,float)):
+            raise ValueError('product-resource-policy')
+        Limits(**policy)
+        request = {'operation':execution['operation_id'],'payload':parameters['payload']}
+        if len(json.dumps(request,allow_nan=False,ensure_ascii=False).encode())>policy['input_bytes']:
+            raise ValueError('product-worker-input-budget')
+        if len(raw)>policy['output_bytes']:
+            raise ValueError('product-worker-output-budget')
+        if (type(worker['exitCode']) is not int or worker['exitCode'] != 0
+            or type(worker['elapsedSeconds']) not in (int,float)
+            or not math.isfinite(worker['elapsedSeconds']) or worker['elapsedSeconds'] < 0):
+            raise ValueError('product-worker-receipt')
+    disposition = {
+        'worker_cancelled': 'cancelled',
+        'worker_time-limited': 'time-limited',
+        'worker_failed': 'failed',
+    }.get(execution.get('refusal', {}).get('code'), execution['status'])
+    if occurrence['disposition'] != disposition:
+        raise ValueError('product-disposition-binding')
+    return deepcopy(occurrence)
