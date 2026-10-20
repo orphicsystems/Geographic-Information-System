@@ -6,14 +6,14 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": "codex-20261019-source-workflows",
-  "lease_until": "2026-10-20T00:25:00Z",
+  "active_run": null,
+  "lease_until": null,
   "release_decision": "no-go",
   "next_step": "Read the full continuation and T/F/M/D1 audit. Continue remaining notice-body/attachment/PDF/archive and importer/mineral/material source adapters, qualified source terms/action/ACL/purpose and StatCan units/editions/partner profiles; reviewed route/entity/ownership/revision mappings and all three genuine dossiers. Current rail/Seaway/EPA profiles are context/metadata, TED references are not collected attachment content. EPA terms 503 is transient; research public terms independently. Complete native saved-read host/ordered narrative/graph/chart/imagery/layer/style/plugin workflows, broader temporal/spatial/model/index and production storage/authentication/recovery/CI/portable release criteria. Preserve exact retained identities/current access, no new journal or implicit downloads, thermal refusal and all 104 tasks/32 D1 sections.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
-  "last_implementation_checkpoint": "bc5fea331bf36b4da93d30343d4e0a4c79aafa7b",
+  "last_implementation_checkpoint": "b0b4f81858f11404add594e013d9fc8c5bcea138",
   "last_verification": {
     "stages_passed": 9,
     "python_tests": 408,
@@ -31,7 +31,7 @@
     "open_release_gates": 83
   },
   "source_revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
-  "last_checkpoint_at": "2026-10-20T00:00:40.279437Z",
+  "last_checkpoint_at": "2026-10-20T00:02:39Z",
   "last_verified_at": "2026-10-20T00:00:40.279437Z",
   "audit": "docs/order-audit.json"
 }
