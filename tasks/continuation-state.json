@@ -6,8 +6,8 @@
     "M01-M32",
     "D1"
   ],
-  "active_run": null,
-  "lease_until": null,
+  "active_run": "codex-attachments-0318166b8374",
+  "lease_until": "2026-10-20T01:24:56Z",
   "release_decision": "no-go",
   "next_step": "Read the full continuation and T/F/M/D1 audit. Continue remaining notice-body/attachment/PDF/archive and importer/mineral/material source adapters, qualified source terms/action/ACL/purpose and StatCan units/editions/partner profiles; reviewed route/entity/ownership/revision mappings and all three genuine dossiers. Current rail/Seaway/EPA profiles are context/metadata, TED references are not collected attachment content. EPA terms 503 is transient; research public terms independently. Complete native saved-read host/ordered narrative/graph/chart/imagery/layer/style/plugin workflows, broader temporal/spatial/model/index and production storage/authentication/recovery/CI/portable release criteria. Preserve exact retained identities/current access, no new journal or implicit downloads, thermal refusal and all 104 tasks/32 D1 sections.",
   "evidence": "docs/qualification/continuation/report.md",
@@ -33,5 +33,6 @@
   "source_revision": "sha256:4ed5fc76b155663f03868803fcba77a0f42666cfe632d7c783978754ea105b73",
   "last_checkpoint_at": "2026-10-20T00:02:39Z",
   "last_verified_at": "2026-10-20T00:00:40.279437Z",
-  "audit": "docs/order-audit.json"
+  "audit": "docs/order-audit.json",
+  "lease_base": "334c25ef563cf577d3cf3ecc3450e6df282ad2b4"
 }
