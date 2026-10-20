@@ -39,10 +39,19 @@ Other checkpoint paths are listed in `current.json`.
 
 ## Local runs
 
-`localRuns` in `current.json` records local commands for commit `a0361af5b413e00e9a5def61672f244f0722a9c6`. They are not CI. The machine Python is 3.12.3. The pinned toolchain is Python 3.12.14 and was not changed.
+`localRuns` in `current.json` records local commands. They are not CI.
 
-- Focused profile, governance, normalizer, order-audit, source-review, source-retry, and rights tests: 62 passed, 0 failed. Re-run on that commit.
-- `tests/test_*.py`: 628 passed, 93 failed, 111 errors in 17.51s, on the working tree that was committed as that SHA. Sampled causes are missing scipy, missing pypdf, and the pinned node binary. Those failures are not profile assertions.
+On commit `a0361af5b413e00e9a5def61672f244f0722a9c6`, system Python 3.12.3, without the hashed requirements installed:
+
+- Focused profile, governance, normalizer, order-audit, source-review, source-retry, and rights tests: 62 passed, 0 failed.
+- `tests/test_*.py`: 628 passed, 93 failed, 111 errors in 17.51s.
+
+The same wide command was then run on Python 3.12.14 after `uv pip install --require-hashes -r requirements.hashed.lock` (scipy 1.16.3, pypdf 6.21.1, numpy 2.4.3, pytest 8.4.2), with Node v24.19.0 whose digest matches the FrameMapper receipt, and with `cargo build --locked -p wls-geospatial-worker`. Locks and pins were not changed. The rebuilt FrameMapper bundle matched the committed digest.
+
+- Main `b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81`: **818 passed, 0 failed, 0 errors** in 87.35s.
+- PR head `07c27659a509ca63c88aa61c00db2044a24504dc`: **833 passed, 0 failed, 0 errors** in 87.05s.
+
+The set of failing test ids is empty on both. No test that passed on main failed on the PR head. Fifteen tests are new on the PR head and passed. The earlier 93 failures and 111 errors do not reproduce once those pinned tools are present.
 
 ## Records re-checked against the files
 
@@ -65,7 +74,7 @@ Other checkpoint paths are listed in `current.json`.
 | R03 | partial | Seaway reuse terms and Comtrade redistribution, both UNVERIFIED |
 | R04 | open | Independent CI |
 | R05 | partial | Owner actions in the lease proposal; settings were not changed |
-| R06 | partial | A fresh full-suite receipt for this branch |
+| R06 | partial | Node tests, Rust tests, and tools/qualify.py were not run |
 | R07 | open | Shared review-time draft, which is not in this tree |
 | R08 | open | Three genuine investigations |
 | R09 | open | 32 D1 sections |
