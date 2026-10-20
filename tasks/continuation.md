@@ -272,5 +272,8 @@ Next: review/integrate the draft, bind authorized notice/procedure/lot attachmen
 captures, qualify a separate pinned bounded PDF profile and genuine revision pairs.
 Continue every independent source/material/entity, UI/narrative/plugin, D1
 model/index/temporal/spatial and production/recovery/release obligation above.
-GitHub Git read/write and expected-head pushes work; metadata/PR API access was
-blocked by the cloud proxy. No new credentials or rights grants were created.
+GitHub Git read/write and expected-head pushes work. The initial REST metadata
+call returned Forbidden, but `gh api graphql` confirmed private visibility and
+repository ID 1424870323. Draft PR #1 is open at
+https://github.com/notationsystems/World-Logistics-System/pull/1. Use the working
+GraphQL/gh PR route; no new credentials or rights grants were created.
