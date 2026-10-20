@@ -10,6 +10,7 @@ import {openLedger,sha} from '../adapters/persistent-ledger.mjs';
 import {retainDocument} from '../services/pipeline/runtime.mjs';
 import {executeBenchRetained,reopenBenchRetained} from '../services/pipeline/bench.mjs';
 import {jsonWire} from '../contracts/json-wire.ts';
+import {exerciseScientificReads} from './support/scientific_read_fixture.mjs';
 
 const ROOT=resolve(import.meta.dirname,'..'),at='2026-10-19T00:00:00Z',purpose='fixture-bench-declared-reference';
 const authority='fixture:bench-owner',conditions=['Authored technical reference and rights declarations; no physical truth or production authority.'];
@@ -166,11 +167,18 @@ test('retained Bench preserves declared metrics, native indeterminate replay, ca
   await assert.rejects(executeBenchRetained(ledger,args('fixture:evaluate')),/expired|unavailable/);
   assert.equal((await ledger.list()).length,beforeDelivery+1,'Delivery refusal preserves already admitted native bytes');
   denyDelivery=false;
+  const scientific=await exerciseScientificReads(ledger,{
+   entries:[evaluated,verified,refused,cancelled],cutoff:at,purpose,authority,conditions,calls,
+  });
   await doc('fixture:bench-revoke','wls:rights-revocation',{qualificationRef:binding.qualificationRef},{},new Date().toISOString());
   const beforeRevoked=calls.length;
   await assert.rejects(executeBenchRetained(ledger,args('fixture:evaluate')),/CURRENT_ACCESS|SOURCE_RIGHTS/);
   await assert.rejects(reopenBenchRetained(ledger,{...args('fixture:evaluate'),resultRef:evaluated.id}),/CURRENT_ACCESS|SOURCE_RIGHTS/);
-  assert.equal(calls.length,beforeRevoked);assert.ok((await ledger.read(evaluated.id)).bytes.equals(originalBytes));
+  assert.equal(calls.length,beforeRevoked);
+  await assert.rejects(scientific.reader.authorizeDelivery(scientific.value));
+  await assert.rejects(scientific.reader.scientificContext({...scientific.scope,ref:evaluated.id}));
+  assert.ok(calls.slice(beforeRevoked).every(action=>action==='normalize'));
+  assert.ok((await ledger.read(evaluated.id)).bytes.equals(originalBytes));
  }finally{
   await ledger?.close();childProcess.spawn=originalSpawn;syncBuiltinESMExports();await rm(temp,{recursive:true,force:true});
  }

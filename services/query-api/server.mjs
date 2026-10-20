@@ -8,8 +8,8 @@ import {measurementReader} from './measurement.mjs';
 import {fixtureReader,QueryError} from './query.mjs';
 export function createServer(reader){
  return http.createServer({maxHeaderSize:8192,requestTimeout:3000,headersTimeout:3000},async(req,res)=>{
-  const send=async(status,value)=>{
-   const permit=status===200?await reader.authorizeDelivery?.(value):undefined;
+  const send=async(status,value,options={})=>{
+   const permit=status===200?await reader.authorizeDelivery?.(value,options):undefined;
    const bytes=jsonWire(value);
    if(Buffer.byteLength(bytes)>1048576)throw new QueryError('limit-exceeded','Response exceeds the bounded read profile');
    // Generic fixture readers can have no authorizer. A returned recorded permit
@@ -39,6 +39,17 @@ export function createServer(reader){
    }
    if(url.pathname==='/v1/projection') return await send(200,await reader.query(url.searchParams));
    if(url.pathname==='/v1/evidence'&&[...url.searchParams.keys()].join(',')==='id') return await send(200,await reader.evidence(url.searchParams.get('id')));
+   if(url.pathname==='/v2/scientific-context'){
+    if(typeof reader.scientificContext!=='function')throw new QueryError('unavailable','Scoped scientific reader unbound');
+    const args={};for(const[k,v]of url.searchParams){
+     if(Object.hasOwn(args,k)||!['product','cutoff','projectionRef','ref'].includes(k)||Buffer.byteLength(v)>256)
+      throw new QueryError('malformed','Bounded unique scientific arguments required');
+     args[k]=v;
+    }
+    const abort=new AbortController();req.once('aborted',()=>abort.abort());
+    res.once('close',()=>{if(!res.writableEnded)abort.abort();});
+    return await send(200,await reader.scientificContext(args,{signal:abort.signal}),{signal:abort.signal});
+   }
    if(url.pathname==='/v2/findings-context'){
     if(typeof reader.findingsContext!=='function')throw new QueryError('unavailable','Findings context unbound');
     const args={};for(const[k,v]of url.searchParams){if(Object.hasOwn(args,k)||!['product','cutoff','projectionRef'].includes(k)||v.length>256)throw new QueryError('malformed','Bounded unique findings arguments required');args[k]=v;}

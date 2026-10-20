@@ -13,6 +13,7 @@ import {deliveryPermit} from '../pipeline/delivery-permit.mjs';
 import {jsonWire} from '../../contracts/json-wire.ts';
 import {validateAssetScope} from '../../contracts/map-workbench/assets.ts';
 import {createRetainedSpatialAssets} from './spatial-assets.mjs';
+import {createRetainedScientificResults} from './scientific-results.mjs';
 const fail=(code,message)=>{throw new QueryError(code,message);};
 export async function retainProjection(ledger,{id,occurrenceRef,inputRefs,product,inputCutoff,authority,conditions}){
  const occurrence=await reopenRetained(ledger,occurrenceRef);
@@ -30,7 +31,7 @@ export async function retainProjection(ledger,{id,occurrenceRef,inputRefs,produc
   scope:'Canonical admission of documented capture/normalization/execution records is not independent authentication or physical-truth acceptance.'};
  return retainDocument(ledger,{id,kind:'wls:recorded-projection',bytes:Buffer.from(JSON.stringify(document)),metadata:{inputRefs:[...inputRefs,occurrenceRef],product,inputCutoff,...(purpose===undefined?{}:{purpose})},publishedAt:at,capturedAt:at,availableAt:at,authority,conditions,rightsDecision:'PERMITTED'});
 }
-export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spatialAssetPins=[]}){
+export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spatialAssetPins=[],scientificPins=[]}){
  if(!Array.isArray(domainRefs)||domainRefs.length>256||new Set(domainRefs).size!==domainRefs.length||domainRefs.some(ref=>typeof ref!=='string'||!ref||ref.length>256))throw Error('PINNED_DOMAIN_REFS_REQUIRED');
  if(!projectionRefs||Object.keys(projectionRefs).some(k=>!['corridor','materials','procurement'].includes(k)))throw Error('PINNED_PROJECTION_REFS_REQUIRED');
  if(purpose!==undefined&&(typeof purpose!=='string'||!purpose.trim()||purpose.length>256||purpose.includes('\0')))throw Error('EXPLICIT_READ_PURPOSE_REQUIRED');
@@ -38,6 +39,19 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
  // Object-spread adapters retain these lexical closures and original keys.
  projectionRefs=Object.freeze({...projectionRefs});
  const deliveries=new WeakMap();
+ const scientificBackend=createRetainedScientificResults(ledger,{pins:scientificPins,authorizeProjection:authorizeScientificProjection});
+ for(const pin of scientificPins){
+  if(purpose===undefined||pin.purpose!==purpose||projectionRefs[pin.product]!==pin.projectionRef)
+   fail('rights-blocked','Scientific pins must match the reader product, projection and explicit purpose');
+ }
+ async function authorizeScientificProjection(scope,options,readLedger){
+  if(scope.purpose!==purpose||projectionRefs[scope.product]!==scope.projectionRef)
+   fail('rights-blocked','Scientific projection is outside this reader scope');
+  const b=boundedRead(readLedger,options);
+  const {document,guard}=await load(scope.product,scope.cutoff,scope.purpose,{...options,readLedger:b.ledger});
+  const authorization=await fence(guard,b.ledger,b.check);b.check();
+  return {inputCutoff:document.inputCutoff,authorization};
+ }
  async function fence(guard,readLedger=ledger,budget=()=>{}){
   budget();
   try{
@@ -284,11 +298,13 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
   },
   async retrievalPacket(frozen,selected,options={}){const guard=deliveries.get(frozen);if(!guard)fail('rights-blocked','Packet is not bound to an authorized projection');if(Object.keys(options).some(k=>!['cutoff','createdAt','signal','deadline','occurrenceRefs'].includes(k))||options.cutoff!==guard.retrievalCutoff)throw Error('PACKET_FROZEN_SCOPE_REQUIRED');await fence(guard);const packet=await assembleNativePacket(ledger,frozen,selected,{product:guard.product,purpose:guard.purpose,...options});guard.packetChecks??=[];if(guard.packetChecks.length>=16)throw Error('PACKET_DELIVERY_BUDGET');guard.packetChecks.push(packet.authorizeBytes);deliveryPermit(await fence(guard));return packet;},
   async authorizeDelivery(value,options={}){
+   if(scientificBackend.has(value))return scientificBackend.authorizeDelivery(value,options);
    const guard=deliveries.get(value);if(!guard)fail('rights-blocked','Delivery is not bound to an authorized read');
    if(guard.kind==='spatial-asset')return authorizeSpatialAsset(guard.scope,guard.descriptor,value,options);
    if(guard.kind==='spatial-asset-view')fail('rights-blocked','Spatial view keys require their complete bound scope');
    const b=boundedRead(ledger,options);return fence(guard,b.ledger,b.check);
   },
+  scientificContext(args,options={}){return scientificBackend.context(args,options);},
   async executionContext({product,projectionRef,cutoff},options={}){
    if(projectionRefs[product]!==projectionRef)fail('unavailable','Execution history does not match the pinned product projection');
    if(Object.keys(options).some(k=>!['ref','signal'].includes(k))||options.ref!==undefined&&(typeof options.ref!=='string'||!options.ref||options.ref.length>256||options.ref.includes('\0')))fail('malformed','Invalid execution inspection reference');

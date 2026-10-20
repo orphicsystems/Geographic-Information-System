@@ -6,7 +6,7 @@ test('actual MCP initialize/list/call over bounded stdio; read-only capability',
  const transport=new StdioClientTransport({command:process.execPath,args:[fileURLToPath(new URL('../services/query-api/mcp.mjs',import.meta.url))],stderr:'pipe'});
  try{
   await client.connect(transport);
-  const tools=await client.listTools();assert.deepEqual(tools.tools.map(t=>t.name),['wls_projection','wls_dossier','wls_analysis','wls_findings','wls_findings_context','wls_evidence','wls_measurement_context','wls_retrieval','wls_retrieval_artifact']);
+  const tools=await client.listTools();assert.deepEqual(tools.tools.map(t=>t.name),['wls_projection','wls_dossier','wls_analysis','wls_findings','wls_findings_context','wls_scientific_context','wls_evidence','wls_measurement_context','wls_retrieval','wls_retrieval_artifact']);
   const r=await client.callTool({name:'wls_projection',arguments:{product:'procurement'}});
   assert.equal(r.isError,false);assert.equal(JSON.parse(r.content[0].text).dataMode,'synthetic-main');
   const retained=await client.callTool({name:'wls_analysis',arguments:{product:'materials'}});assert.equal(retained.isError,false);assert.equal(JSON.parse(retained.content[0].text).payload.observedTotal,'90');

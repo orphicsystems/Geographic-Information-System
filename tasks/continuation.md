@@ -608,3 +608,14 @@ pins, 17 rebind checks and maximum diagnostic bounds. Original candidates and na
 accepted/held/refused receipts remain distinct from malformed/cancelled NCP outcomes.
 Continue scientific read/linkage and remaining independent work; all 104 tasks and
 32 D1 sections remain tracked, release NO-GO with 83 open gates.
+
+
+## Scoped retained scientific reads
+
+Read docs/qualification/scientific-reads/report.md and verification.json. Frozen source `sha256:acb917a6b27d16506ab7d0a739a6434f6a10a68623e454588706b3804e1c5c42` passes nine stages
+(818 Python / 578 Node / 80 Rust), same-host offline reconstruction, 219 upstream
+pins, 17 rebind checks and a private archive. Bench/Recompiler original-byte reads
+now have owner-configured exact projection links, current source/view fences and
+HTTP/MCP access without scientific execution or admission. No renderer changed.
+Continue actual native/browser inspection and remaining independent work; all 104
+tasks and 32 D1 sections remain tracked, release NO-GO with 83 open gates.

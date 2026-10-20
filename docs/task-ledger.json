@@ -546,10 +546,15 @@
       "owner": "Codex implementation session; owner acceptance pending",
       "revision": "sha256:2add6b2a4949bfe50fba07d46594f655259e74a81f28fbffd4dbc403c7cdfefd",
       "status": "partial",
-      "workPerformed": "Original Bench validators/evaluate_samples/verify_replay_bundle execute in the bounded native worker. Closed owner-only retained evaluation and replay binding now resolve source/reference/model/calibration dependencies from Ledger, preserve native JSON bytes/identities and unavailable metrics, retain sealed terminal outcomes and reopen without dispatch. All 158 unchanged upstream checks and actual Ledger/NCP permission, corruption, cancellation and recovery checks pass. Numerical replay remains indeterminate without separately configured fresh producers.",
+      "workPerformed": "Original Bench validators/evaluate_samples/verify_replay_bundle execute in the bounded native worker. Closed owner-only retained evaluation and replay binding now resolve source/reference/model/calibration dependencies from Ledger, preserve native JSON bytes/identities and unavailable metrics, retain sealed terminal outcomes and reopen without dispatch. All 158 unchanged upstream checks and actual Ledger/NCP permission, corruption, cancellation and recovery checks pass. Numerical replay remains indeterminate without separately configured fresh producers. Added bounded owner-pinned scientific history/detail under exact projection/input cutoff/purpose, original byte and native receipt checks, current source/view permissions, private delivery bindings and HTTP/MCP reads. Actual Ledger/NCP outcomes, permission/expiry, corruption, no-analysis/no-admission and local configuration checks pass; UI integration and whole-task acceptance remain open.",
       "evidence": "docs/qualification/retained-bench/report.md",
       "commands": "Nine frozen stages; original 158 Bench checks; actual retained Ledger/NCP boundaries; same-host offline reconstruction; runtime pins/rebind and private archive: docs/qualification/retained-bench/verification.json.",
-      "nextAction": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review. Keep source/reference qualification distinct from native metric validation and binding-only replay."
+      "nextAction": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review. Keep source/reference qualification distinct from native metric validation and binding-only replay.",
+      "scientificReadEvidence": {
+        "revision": "sha256:acb917a6b27d16506ab7d0a739a6434f6a10a68623e454588706b3804e1c5c42",
+        "report": "docs/qualification/scientific-reads/report.md",
+        "verification": "docs/qualification/scientific-reads/verification.json"
+      }
     },
     {
       "task": "T33",
@@ -557,10 +562,15 @@
       "owner": "Codex implementation session; owner acceptance pending",
       "revision": "sha256:50075d736804168d5aeed4b3e18baac8f8f6af4b5c76bbf6db71d92670de1cd5",
       "status": "partial",
-      "workPerformed": "The original exact-affine kernel now executes from independently retained request/state/constraint/policy/evidence bindings under the existing Ledger/NCP. Original native Unicode/number identities, candidates, covariance and accepted/held/refused receipts survive; malformed/cancelled NCP outcomes remain separate. Read-only reopen checks native bindings without solver execution. Seventy original kernel/CLI checks pass in the offline suite, and four additional original comparisons pass against exact clean FlowState/Telemetry Git pins. Actual Bench tolerance versus Recompiler exact-PSD behavior, underflow, dimensional bounds, source substitution, permissions and restart pass.",
+      "workPerformed": "The original exact-affine kernel now executes from independently retained request/state/constraint/policy/evidence bindings under the existing Ledger/NCP. Original native Unicode/number identities, candidates, covariance and accepted/held/refused receipts survive; malformed/cancelled NCP outcomes remain separate. Read-only reopen checks native bindings without solver execution. Seventy original kernel/CLI checks pass in the offline suite, and four additional original comparisons pass against exact clean FlowState/Telemetry Git pins. Actual Bench tolerance versus Recompiler exact-PSD behavior, underflow, dimensional bounds, source substitution, permissions and restart pass. Added bounded owner-pinned scientific history/detail under exact projection/input cutoff/purpose, original byte and native receipt checks, current source/view permissions, private delivery bindings and HTTP/MCP reads. Actual Ledger/NCP outcomes, permission/expiry, corruption, no-analysis/no-admission and local configuration checks pass; UI integration and whole-task acceptance remain open.",
       "evidence": "docs/qualification/retained-recompiler/report.md",
       "commands": "Nine frozen stages; 70 original kernel/CLI checks and four separately pinned original provider comparisons; actual retained Ledger/NCP boundaries; same-host offline reconstruction; runtime pins/rebind and private archive: docs/qualification/retained-recompiler/verification.json.",
-      "nextAction": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review; compose only eligible declared states with qualified constraints and compatible units/frames. No physical action or stronger verification claim follows from numerical acceptance."
+      "nextAction": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review; compose only eligible declared states with qualified constraints and compatible units/frames. No physical action or stronger verification claim follows from numerical acceptance.",
+      "scientificReadEvidence": {
+        "revision": "sha256:acb917a6b27d16506ab7d0a739a6434f6a10a68623e454588706b3804e1c5c42",
+        "report": "docs/qualification/scientific-reads/report.md",
+        "verification": "docs/qualification/scientific-reads/verification.json"
+      }
     },
     {
       "task": "T34",
@@ -677,12 +687,17 @@
       "task": "T39",
       "title": "Expose least-privilege API and MCP reads",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:acb917a6b27d16506ab7d0a739a6434f6a10a68623e454588706b3804e1c5c42",
       "status": "partial",
-      "workPerformed": "A retained-only read endpoint refuses missing cache publications without ranking or claiming a new request. Browser restoration and native background/page delivery use it. Saved-view and active-read guards recheck current access before disclosing protected metadata.",
-      "evidence": "docs/qualification/continuation/report.md",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Complete production principal/entitlements, broader model/index/spatial profiles, native saved-query host qualification and genuine retrieval benchmark."
+      "workPerformed": "A retained-only read endpoint refuses missing cache publications without ranking or claiming a new request. Browser restoration and native background/page delivery use it. Saved-view and active-read guards recheck current access before disclosing protected metadata. Added bounded owner-pinned scientific history/detail under exact projection/input cutoff/purpose, original byte and native receipt checks, current source/view permissions, private delivery bindings and HTTP/MCP reads. Actual Ledger/NCP outcomes, permission/expiry, corruption, no-analysis/no-admission and local configuration checks pass; UI integration and whole-task acceptance remain open.",
+      "evidence": "docs/qualification/scientific-reads/report.md",
+      "commands": "Nine frozen stages; actual Ledger/NCP HTTP/MCP read boundaries; same-host offline reconstruction; 219 pins, runtime rebind and private archive: docs/qualification/scientific-reads/verification.json.",
+      "nextAction": "Complete production principal/entitlements, broader model/index/spatial profiles, native saved-query host qualification and genuine retrieval benchmark.",
+      "scientificReadEvidence": {
+        "revision": "sha256:acb917a6b27d16506ab7d0a739a6434f6a10a68623e454588706b3804e1c5c42",
+        "report": "docs/qualification/scientific-reads/report.md",
+        "verification": "docs/qualification/scientific-reads/verification.json"
+      }
     },
     {
       "task": "T40",

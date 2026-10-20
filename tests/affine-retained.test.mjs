@@ -10,6 +10,7 @@ import {openLedger,sha} from '../adapters/persistent-ledger.mjs';
 import {retainDocument} from '../services/pipeline/runtime.mjs';
 import {executeAffineRetained,reopenAffineRetained} from '../services/pipeline/affine.mjs';
 import {jsonWire} from '../contracts/json-wire.ts';
+import {exerciseScientificReads} from './support/scientific_read_fixture.mjs';
 
 const ROOT=resolve(import.meta.dirname,'..'),at='2026-10-19T00:00:00Z',purpose='fixture-affine-reconciliation';
 const authority='fixture:affine-owner',conditions=['Authored scientific and permission declarations; no physical validity or action authority.'];
@@ -132,11 +133,19 @@ test('retained affine declarations preserve native receipts, refusal distinction
   await assert.rejects(executeAffineRetained(ledger,args('accepted')),/expired|unavailable/);
   assert.equal((await ledger.list()).length,beforeAdmission+1);
   deny=null;
+  const scientific=await exerciseScientificReads(ledger,{
+   entries:[saved.get('accepted'),saved.get('held'),saved.get('unknown'),saved.get('malformed'),cancelled],
+   cutoff:at,purpose,authority,conditions,calls,
+  });
   await doc('fixture:affine-revoke','wls:rights-revocation',{qualificationRef:binding.qualificationRef},{},new Date().toISOString());
   const beforeRevocation=calls.length;
   await assert.rejects(executeAffineRetained(ledger,args('accepted')),/CURRENT_ACCESS|SOURCE_RIGHTS/);
   await assert.rejects(reopenAffineRetained(ledger,{...args('accepted'),resultRef:accepted.id}),/CURRENT_ACCESS|SOURCE_RIGHTS/);
-  assert.equal(calls.length,beforeRevocation);assert.ok((await ledger.read(accepted.id)).bytes.equals(originalBytes));
+  assert.equal(calls.length,beforeRevocation);
+  await assert.rejects(scientific.reader.authorizeDelivery(scientific.value));
+  await assert.rejects(scientific.reader.scientificContext({...scientific.scope,ref:accepted.id}));
+  assert.ok(calls.slice(beforeRevocation).every(action=>action==='normalize'));
+  assert.ok((await ledger.read(accepted.id)).bytes.equals(originalBytes));
  }finally{
   await ledger?.close();childProcess.spawn=originalSpawn;syncBuiltinESMExports();await rm(temp,{recursive:true,force:true});
  }

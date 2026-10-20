@@ -27,13 +27,19 @@ const operations=['bench.evaluate.v1','bench.verify-replay.v1'];
 const actions=['access','retention','transformation','internal-display'];
 let active=0;
 
-function options(value,reopen){
- if(!fields(value,['inputRef','product','cutoff','purpose','authority','conditions','authorizeOwner',...(reopen?['resultRef']:[])],['signal'])
+function options(value,reopen,readRole=false){
+ if(!fields(value,['inputRef','product','cutoff','purpose',
+  ...(readRole?['authorizeRead','viewCutoff']:['authority','conditions','authorizeOwner']),
+  ...(reopen?['resultRef']:[])],['signal'])
   ||!refs([value.inputRef],1)||reopen&&!refs([value.resultRef],1)
   ||!['materials','corridor','procurement'].includes(value.product)
   ||typeof value.purpose!=='string'||!value.purpose.trim()||value.purpose.length>256
-  ||typeof value.authorizeOwner!=='function'||value.signal!==undefined&&!(value.signal instanceof AbortSignal)
+  ||typeof value[readRole?'authorizeRead':'authorizeOwner']!=='function'||value.signal!==undefined&&!(value.signal instanceof AbortSignal)
   ||parseTime(value.cutoff)>Date.now())fail('OWNER_OPTIONS');
+ if(readRole){
+  if(parseTime(value.viewCutoff)<parseTime(value.cutoff)||parseTime(value.viewCutoff)>Date.now())fail('READ_CUTOFF');
+  return {...value};
+ }
  requireExecutionAuthor(value.authority,value.conditions);
  return {...value,conditions:clone(value.conditions)};
 }
@@ -45,9 +51,10 @@ async function ownerPermit(fixed,phase,signal){
   abort=()=>reject(Error('BENCH_CANCELLED'));signal?.addEventListener('abort',abort,{once:true});
  });
  const context=Object.freeze({phase,inputRef:fixed.inputRef,product:fixed.product,
-  cutoff:fixed.cutoff,purpose:fixed.purpose,authority:fixed.authority,
-  conditions:Object.freeze([...fixed.conditions])});
- try{return deliveryPermit(await Promise.race([Promise.resolve().then(()=>fixed.authorizeOwner(context)),interrupted]));}
+  cutoff:fixed.cutoff,purpose:fixed.purpose,...(fixed.authorizeRead
+   ?{resultRef:fixed.resultRef,viewCutoff:fixed.viewCutoff}
+   :{authority:fixed.authority,conditions:Object.freeze([...fixed.conditions])})});
+ try{return deliveryPermit(await Promise.race([Promise.resolve().then(()=>(fixed.authorizeRead??fixed.authorizeOwner)(context)),interrupted]));}
  finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
 }
 
@@ -235,7 +242,14 @@ export async function executeBenchRetained(ledger,args){
 }
 
 export async function reopenBenchRetained(ledger,args){
- const fixed=options(args,true);
+ return reopen(ledger,args,false);
+}
+/** Trusted read adapter seam. No execution-author identity or admission capability. */
+export async function inspectBenchRetained(ledger,args){
+ return reopen(ledger,args,true);
+}
+async function reopen(ledger,args,readRole){
+ const fixed=options(args,true,readRole);
  if(active>=2)fail('CAPACITY');active++;
  try{
   await ownerPermit(fixed,'reopen',fixed.signal);
@@ -246,7 +260,8 @@ export async function reopenBenchRetained(ledger,args){
    ||retained.row.recordId!==fixed.resultRef||c.recordId!==fixed.resultRef
    ||c.rightsDecision!=='PERMITTED'||c.provenance.artifactDigest!==sha(retained.bytes)
    ||!['ADMITTED','ADMITTED_WITH_CONDITIONS'].includes(retained.row.data.ruling.outcome)
-   ||Math.max(parseTime(c.knownAt),parseTime(retained.row.data.ruling.ruledAt))>Date.now()
+   ||Math.max(parseTime(c.knownAt),parseTime(retained.row.data.ruling.ruledAt))>(readRole?parseTime(fixed.viewCutoff):Date.now())
+   ||parseTime(c.provenance.capturedAt)>Math.min(parseTime(c.knownAt),parseTime(retained.row.data.ruling.ruledAt))
    ||retained.row.predicate!=='wls:ncp-occurrence'||m.profile!=='wls.retained-bench.v1'
    ||digest(m.inputRefs)!==digest([fixed.inputRef])||m.product!==fixed.product||m.purpose!==fixed.purpose
    ||m.cutoff!==fixed.cutoff||m.operation!==prepared.request.operation)fail('REOPEN_SCOPE');
@@ -256,6 +271,7 @@ export async function reopenBenchRetained(ledger,args){
   if(fixed.resultRef!=='wls:ncp:'+occurrence.execution.execution_id
    ||m.nativeExecutionId!==occurrence.execution.execution_id||m.nativeResultId!==(occurrence.result?.result_id??null))fail('REOPEN_IDENTITY');
   const permit=await fence(ledger,fixed,prepared,'delivery',fixed.signal);
-  return {id:fixed.resultRef,status:occurrence.execution.status,disposition:occurrence.disposition,occurrence,authorization:deliveryPermit(permit)};
+  return {id:fixed.resultRef,status:occurrence.execution.status,disposition:occurrence.disposition,occurrence,authorization:deliveryPermit(permit),
+   ...(readRole?{sourceGuard:prepared.guard,artifactDigest:sha(retained.bytes)}:{})};
  }finally{active--;}
 }

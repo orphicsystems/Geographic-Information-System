@@ -1,0 +1,31 @@
+✖ retained affine declarations preserve native receipts, refusal distinctions and original-byte restart (17153.148522ms)
+✔ affine capacity refuses excess work and abort releases both owner slots (2.28289ms)
+✖ retained Bench preserves declared metrics, native indeterminate replay, cancellation and read-only recovery (12743.773238ms)
+✔ Bench capacity is bounded before owner callbacks and is released on cancellation (1.884364ms)
+✔ actual MCP initialize/list/call over bounded stdio; read-only capability (257.955287ms)
+✔ read MCP dispatch shares projection semantics and refuses authority escalation (4.122229ms)
+✔ read role and external sharing fail closed (0.36015ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31910.361515
+
+✖ failing tests:
+
+test at tests/affine-retained.test.mjs:19:1
+✖ retained affine declarations preserve native receipts, refusal distinctions and original-byte restart (17153.148522ms)
+  Error: FUTURE_ADMISSION_REFUSED
+      at file:///workspace/World-Logistics-System/adapters/persistent-ledger.mjs:46:68
+      at file:///workspace/World-Logistics-System/adapters/persistent-ledger.mjs:38:131
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests/bench-retained.test.mjs:19:1
+✖ retained Bench preserves declared metrics, native indeterminate replay, cancellation and read-only recovery (12743.773238ms)
+  Error: FUTURE_ADMISSION_REFUSED
+      at file:///workspace/World-Logistics-System/adapters/persistent-ledger.mjs:46:68
+      at file:///workspace/World-Logistics-System/adapters/persistent-ledger.mjs:38:131
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

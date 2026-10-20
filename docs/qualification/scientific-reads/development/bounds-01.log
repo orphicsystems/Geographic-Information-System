@@ -1,0 +1,11 @@
+✔ scientific pin and request budgets fail before retained reads (6.770057ms)
+✔ scientific capacity stays bounded across awaited cancellation and releases afterward (5.2305ms)
+✔ empty scientific association still requires original projection bytes and current permission (2.297943ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 583.02074

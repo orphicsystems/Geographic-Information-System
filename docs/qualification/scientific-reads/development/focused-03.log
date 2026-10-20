@@ -1,0 +1,18 @@
+✔ retained affine declarations preserve native receipts, refusal distinctions and original-byte restart (29701.86253ms)
+✔ affine capacity refuses excess work and abort releases both owner slots (1.406442ms)
+✔ retained Bench preserves declared metrics, native indeterminate replay, cancellation and read-only recovery (24275.558461ms)
+✔ Bench capacity is bounded before owner callbacks and is released on cancellation (1.098778ms)
+✔ actual MCP initialize/list/call over bounded stdio; read-only capability (271.124684ms)
+✔ read MCP dispatch shares projection semantics and refuses authority escalation (2.480583ms)
+✔ read role and external sharing fail closed (0.280664ms)
+✔ scientific pin and request budgets fail before retained reads (7.238458ms)
+✔ scientific capacity stays bounded across awaited cancellation and releases afterward (5.856113ms)
+✔ empty scientific association still requires original projection bytes and current permission (2.856245ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56739.619069

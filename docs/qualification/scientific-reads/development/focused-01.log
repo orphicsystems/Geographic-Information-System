@@ -1,0 +1,53 @@
+✖ retained affine declarations preserve native receipts, refusal distinctions and original-byte restart (29649.218745ms)
+✔ affine capacity refuses excess work and abort releases both owner slots (1.950182ms)
+✖ retained Bench preserves declared metrics, native indeterminate replay, cancellation and read-only recovery (23302.970465ms)
+✔ Bench capacity is bounded before owner callbacks and is released on cancellation (1.655053ms)
+✔ actual MCP initialize/list/call over bounded stdio; read-only capability (238.461741ms)
+✔ read MCP dispatch shares projection semantics and refuses authority escalation (2.275225ms)
+✔ read role and external sharing fail closed (0.239272ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54946.801218
+
+✖ failing tests:
+
+test at tests/affine-retained.test.mjs:19:1
+✖ retained affine declarations preserve native receipts, refusal distinctions and original-byte restart (29649.218745ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  74 !== 72
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/affine-retained.test.mjs:146:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 74,
+    expected: 72,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/bench-retained.test.mjs:19:1
+✖ retained Bench preserves declared metrics, native indeterminate replay, cancellation and read-only recovery (23302.970465ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  60 !== 58
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/bench-retained.test.mjs:179:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 60,
+    expected: 58,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
