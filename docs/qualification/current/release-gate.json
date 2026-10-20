@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:0ec417a514585b076c6d94a4553e48cecef7dfd761ee12bd08b5cf91d7909e02",
+  "sourceRevision": "sha256:950449172537fe10c59cca994d7d06e1495efeed3f5f7cfe49be3bceff251db4",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -186,7 +186,7 @@
     {
       "requirement": "T36",
       "status": "open",
-      "reason": "Complete explicit world-effective graph adjudication/inference provenance, incident/source-age/results workflows, genuine geometry and approved large-data qualification."
+      "reason": "Complete shared semantic filter/as-of coordination, remaining incident tracks, explicit world-effective graph adjudication/inference provenance, genuine geometry and approved large-data qualification."
     },
     {
       "requirement": "T37",

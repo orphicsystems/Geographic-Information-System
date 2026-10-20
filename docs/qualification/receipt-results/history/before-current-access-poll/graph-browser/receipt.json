@@ -1,0 +1,32 @@
+{
+  "schema": "wls.domain-graph-browser-check.v1",
+  "status": "pass",
+  "scope": "Actual native Ledger, typed graph and relationship review reads with authored structural sources and fixture permission declarations. CPU Chromium; no genuine source, rights, physical or named assistive-technology qualification.",
+  "sourceRevision": "sha256:0abacd884b64f0969a726ebd2a62fbbee2bcbdb8e25b1ea2d2edd71f54f3e88f",
+  "checks": [
+    {
+      "originalTypedNodesAndRelationships": "pass",
+      "originalAcceptedRejectedReviewIntervals": "pass",
+      "noInferredAdjudication": "pass",
+      "keyboardRecordAndSourceTraversal": "pass",
+      "exactOriginalSourceContent": "pass",
+      "inspectorFocus": "pass"
+    },
+    {
+      "pendingRefreshClearsGraph": "pass",
+      "lateOldProductResponseIgnored": "pass",
+      "newProductExactProjection": "pass"
+    },
+    {
+      "independentGraphSourceRevocationClearsView": "pass",
+      "noAnalysisOrAdmissionOnRead": "pass"
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "ledgerRowsBeforeRead": 25,
+  "ledgerRowsAfterRevocation": 26,
+  "screenshotSha256": "94aa526e73d7aac4b492838f7144a341c4ed3a4ada871f0f1de0015032daecaf"
+}

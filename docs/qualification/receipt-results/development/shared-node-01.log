@@ -1,0 +1,43 @@
+✔ shared receipt results: record ascending (3.856749ms)
+✔ shared receipt results: record descending (0.553966ms)
+✔ shared receipt results: status ascending (0.556539ms)
+✔ shared receipt results: status descending (0.381742ms)
+✔ shared receipt results: usable ascending (0.61793ms)
+✔ shared receipt results: usable descending (0.447098ms)
+✔ shared receipt results: receipt-age ascending (0.477002ms)
+✔ shared receipt results: receipt-age descending (0.636146ms)
+✔ shared receipt results: filtered exact labels and ids (0.543761ms)
+✔ shared receipt results: no match preserves empty result (0.444294ms)
+✔ shared receipt results: case insensitive query (0.342544ms)
+✔ shared receipt results: empty page (0.162279ms)
+✔ shared receipt results: missing received clock (0.166305ms)
+✔ shared receipt results: unsupported receipt 2026-10-20T12:00:00.12Z (0.193195ms)
+✔ shared receipt results: unsupported receipt 2026-02-30T12:00:00Z (0.208938ms)
+✔ shared receipt results: unsupported receipt 0000-01-01T00:00:00Z (0.195548ms)
+✔ shared receipt results: unsupported receipt 7 (0.213354ms)
+✔ shared receipt results: unsupported receipt 2026-10-20T12:00:00.1251Z (0.171943ms)
+✔ shared receipt results: Gregorian century leap (0.180375ms)
+✔ shared receipt results: Gregorian nonleap century (0.141338ms)
+✔ shared receipt results: supported extreme years without overflow (0.371257ms)
+✔ shared receipt results: UTF8 exact identity tie order (0.222648ms)
+✔ shared receipt results: UTF8 labels (0.145955ms)
+✔ shared receipt results: maximum page (3.983786ms)
+✔ shared receipt results: duplicate original identity (0.451454ms)
+✔ shared receipt results: too many rows (0.216218ms)
+✔ shared receipt results: unknown sort mode (0.062943ms)
+✔ shared receipt results: unsupported cutoff precision (0.114879ms)
+✔ shared receipt results: bounded query bytes (0.067249ms)
+✔ shared receipt results: empty record identity (0.054801ms)
+✔ shared receipt results: NUL record identity (0.049322ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.207162
+
+> world-logistics-systems@0.1.0 typecheck
+> tsc --noEmit
+

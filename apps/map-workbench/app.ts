@@ -1,3 +1,4 @@
+import {ResultsPanel} from './results-panel.ts';
 import {DomainGraphPanel} from './domain-graph.ts';
 import {ProductCharts} from './product-charts.ts';
 import * as maplibregl from 'maplibre-gl';
@@ -28,6 +29,7 @@ let annotationPanel:AnnotationPanel|undefined;
 let executionPanel:ExecutionPanel|undefined;
 let scientificPanel:ScientificPanel|undefined;
 let productCharts:ProductCharts|undefined;
+let resultsPanel:ResultsPanel|undefined;
 let domainGraphPanel:DomainGraphPanel|undefined;
 let retainedSourcePanel:RetainedSourcePanel|undefined;
 const appController=new AbortController();
@@ -83,7 +85,7 @@ function event(action:string,payload:unknown){
   &&projection===binding&&access===accessGeneration&&generation===requestGeneration));
 }
 function inspect(id:string|null){
- renderFindings(id);
+ resultsPanel?.syncSelection();renderFindings(id);
  const row=projection?.rows.find((r:any)=>r.id===id);if(!row){for(const key of ['clocks','support','lineage'])el(key).replaceChildren();el('selection').textContent=state?.staleSelection?'Selected record is unavailable at this cutoff.':'Select a record.';return;}
  el('selection').textContent=row.summary;
  el('clocks').replaceChildren();for(const [key,clock]of Object.entries(row.assertion.clocks) as any){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=clock.value??'Unknown';el('clocks').append(dt,dd);}
@@ -111,11 +113,7 @@ async function select(id:string){try{if(await event('select',{domainId:id,projec
 function renderRows(){
  renderInvestigation(el('product-context'),projection,id=>void select(id));
  if(!projection)el('analysis').replaceChildren();
- const search=(el('search') as HTMLInputElement).value.toLowerCase();el('rows').replaceChildren();
- for(const row of projection?.rows??[]){if(!(row.summary+' '+row.id).toLowerCase().includes(search))continue;
-  const tr=document.createElement('tr');tr.dataset.id=row.id;const title=document.createElement('td'),button=document.createElement('button');button.textContent=row.summary;button.onclick=()=>select(row.id);title.append(button);
-  const time=document.createElement('td'),mode=document.createElement('td');time.textContent=row.availableAt;mode.textContent=row.status??row.evidenceStatus??projection.dataMode;tr.append(title,time,mode);el('rows').append(tr);
- }
+ resultsPanel?.render();
 }
 function features(rows:any[]){return {type:'FeatureCollection' as const,features:rows.filter(r=>typeof r.longitude==='number'&&typeof r.latitude==='number').map(r=>({type:'Feature' as const,properties:{domainId:r.id},geometry:{type:'Point' as const,coordinates:[r.longitude,r.latitude]}}))};}
 function syncMap(){
@@ -206,7 +204,7 @@ function startMap(){
   });
  }catch(e){status('Map unavailable · structured results remain available.');}
 }
-el('refresh').onclick=()=>void load();el('search').oninput=renderRows;
+el('refresh').onclick=()=>void load();el('search').oninput=()=>{resultsPanel?.resetWindow();renderRows();};
 el('cutoff').oninput=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate('Cutoff changed; load the requested revision to inspect its sources.');stopTime();};
 el('product').onchange=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate();stopTime();status('Product selection changed; load the requested revision.');};
 el('available-times').onchange=()=>{const value=(el('available-times') as HTMLSelectElement).value;if(value){(el('cutoff') as HTMLInputElement).value=value;void load();}};
@@ -305,6 +303,7 @@ async function saveNarrativeStep(action:'append'|'replace',index?:number,parentR
 el('narrative-append').onclick=()=>void saveNarrativeStep('append');
 el('compare').onclick=()=>{if(!previous){status('Load another revision before comparison.');return;}try{el('comparison').textContent=JSON.stringify(compareProjections(previous,projection),null,2);if(map){if(swipe){mapLifecycle?.removeControl('comparison');swipe=undefined;}else{swipe=new SwipeControl({leftLayers:['previous'],rightLayers:['records'],showPanel:false,basemapLayerIds:['background']});mapLifecycle?.control('comparison',swipe);}}}catch(e){status(String(e));}};
 executionPanel=new ExecutionPanel(()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration}),api);
+resultsPanel=new ResultsPanel(el('results'),el('rows'),el('search') as HTMLInputElement,()=>({projection,access:accessGeneration,selectedId:state?.selectedId??null}),id=>void select(id));
 domainGraphPanel=new DomainGraphPanel(el('domain-graph'),()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration}),api);
 scientificPanel=new ScientificPanel(()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration}),api);
 productCharts=new ProductCharts(el('product-charts'),el('analysis'),()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration,selectedId:state?.selectedId??null}),api,id=>void select(id));
@@ -354,7 +353,7 @@ async function start(){
  }catch(e){status('Session unavailable · reopen from the local launcher. '+String(e));}
 }
 void start();
-window.addEventListener('pagehide',async()=>{requestGeneration++;executionPanel?.dispose();scientificPanel?.dispose();productCharts?.dispose();domainGraphPanel?.dispose();retainedSourcePanel?.dispose();appController.abort();stopTime();timeNavigation?.dispose();timeNavigation=undefined;discardLayerIntent();refreshMapLayers=undefined;if(poll)clearInterval(poll);await annotationPanel?.dispose();mapLifecycle?.dispose();mapLifecycle=undefined;layersControl=undefined;if(map){map.remove();map=undefined;}swipe=undefined;timeline=undefined;projection=null;previous=null;
+window.addEventListener('pagehide',async()=>{requestGeneration++;executionPanel?.dispose();scientificPanel?.dispose();productCharts?.dispose();domainGraphPanel?.dispose();resultsPanel?.dispose();retainedSourcePanel?.dispose();appController.abort();stopTime();timeNavigation?.dispose();timeNavigation=undefined;discardLayerIntent();refreshMapLayers=undefined;if(poll)clearInterval(poll);await annotationPanel?.dispose();mapLifecycle?.dispose();mapLifecycle=undefined;layersControl=undefined;if(map){map.remove();map=undefined;}swipe=undefined;timeline=undefined;projection=null;previous=null;
  // MapLibre 6.15's RTL dispatcher retains a shared worker after map.remove().
  // It belongs to this page session; final teardown must release it as well.
  maplibregl.getGlobalDispatcher().remove(true);

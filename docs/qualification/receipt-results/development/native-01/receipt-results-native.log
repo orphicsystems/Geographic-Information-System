@@ -1,0 +1,6 @@
+RECEIPT_RESULTS_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) / Cpu / Vulkan
+RECEIPT_RESULTS_NATIVE_INSPECTED: corridor fixture:receipt:corridor:025
+RECEIPT_RESULTS_NATIVE_INSPECTED: materials fixture:receipt:materials:025
+RECEIPT_RESULTS_NATIVE_INSPECTED: procurement fixture:receipt:procurement:025
+RECEIPT_RESULTS_NATIVE_READY_FOR_REVOCATION
+RECEIPT_RESULTS_NATIVE_PASSED: three original pages, clock groups, shared sort/filter identity and denied-refresh clearing

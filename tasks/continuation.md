@@ -661,3 +661,14 @@ walkthroughs exercise original review/source identity and independent revocation
 Saved scientific browser/native restart checks also pass. Continue remaining
 incident/source-age/results, persisted graph selection, explicit effective-time
 adjudication/inference provenance and broader workflows. Release NO-GO; 83 gates.
+
+
+## Receipt-age and bounded-results checkpoint
+
+Read docs/qualification/receipt-results/report.md and verification.json. Frozen source `sha256:950449172537fe10c59cca994d7d06e1495efeed3f5f7cfe49be3bceff251db4` passes all nine
+stages (818 Python / 850 Node / 96 Rust), same-host offline reconstruction, 219
+upstream pins, 17 rebind tests and a private archive. CPU browser/native walks
+exercise three 100-row product pages, exact selection/support, clock categories
+and access loss. Linked graph/product/time browser regressions pass. Continue
+persisted graph selection, incident/shared-filter/as-of interactions and broader
+engineering/acceptance. Release remains NO-GO with 83 open gates.

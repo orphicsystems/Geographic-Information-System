@@ -1,0 +1,6346 @@
+{
+  "schema": "wls.receipt-results-cases.v1",
+  "scope": "Authored presentation cases; receipt age is not freshness, physical truth, publisher age or source coverage.",
+  "cases": [
+    {
+      "name": "record ascending",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "record",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "s",
+        "day",
+        "one",
+        "h",
+        "u",
+        "a",
+        "z",
+        "week"
+      ],
+      "labels": [
+        "unknown",
+        "after cutoff",
+        "unsupported",
+        "0h 0m 0.125s",
+        "0h 59m 59.999s",
+        "1h 0m 0s",
+        "24h 0m 0s",
+        "168h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [
+          "s",
+          "h"
+        ],
+        "hour-day": [
+          "one"
+        ],
+        "day-week": [
+          "day"
+        ],
+        "week-plus": [
+          "week"
+        ],
+        "unknown": [
+          "z"
+        ],
+        "unsupported": [
+          "u"
+        ],
+        "after-cutoff": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "record descending",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "record",
+      "descending": true,
+      "query": "",
+      "valid": true,
+      "order": [
+        "week",
+        "a",
+        "z",
+        "u",
+        "h",
+        "one",
+        "day",
+        "s"
+      ],
+      "labels": [
+        "unknown",
+        "after cutoff",
+        "unsupported",
+        "0h 0m 0.125s",
+        "0h 59m 59.999s",
+        "1h 0m 0s",
+        "24h 0m 0s",
+        "168h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [
+          "h",
+          "s"
+        ],
+        "hour-day": [
+          "one"
+        ],
+        "day-week": [
+          "day"
+        ],
+        "week-plus": [
+          "week"
+        ],
+        "unknown": [
+          "z"
+        ],
+        "unsupported": [
+          "u"
+        ],
+        "after-cutoff": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "status ascending",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "status",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "h",
+        "one",
+        "day",
+        "s",
+        "a",
+        "u",
+        "week",
+        "z"
+      ],
+      "labels": [
+        "unknown",
+        "after cutoff",
+        "unsupported",
+        "0h 0m 0.125s",
+        "0h 59m 59.999s",
+        "1h 0m 0s",
+        "24h 0m 0s",
+        "168h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [
+          "h",
+          "s"
+        ],
+        "hour-day": [
+          "one"
+        ],
+        "day-week": [
+          "day"
+        ],
+        "week-plus": [
+          "week"
+        ],
+        "unknown": [
+          "z"
+        ],
+        "unsupported": [
+          "u"
+        ],
+        "after-cutoff": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "status descending",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "status",
+      "descending": true,
+      "query": "",
+      "valid": true,
+      "order": [
+        "day",
+        "s",
+        "h",
+        "one",
+        "a",
+        "u",
+        "week",
+        "z"
+      ],
+      "labels": [
+        "unknown",
+        "after cutoff",
+        "unsupported",
+        "0h 0m 0.125s",
+        "0h 59m 59.999s",
+        "1h 0m 0s",
+        "24h 0m 0s",
+        "168h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [
+          "s",
+          "h"
+        ],
+        "hour-day": [
+          "one"
+        ],
+        "day-week": [
+          "day"
+        ],
+        "week-plus": [
+          "week"
+        ],
+        "unknown": [
+          "z"
+        ],
+        "unsupported": [
+          "u"
+        ],
+        "after-cutoff": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "usable ascending",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "usable",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "a",
+        "day",
+        "h",
+        "one",
+        "s",
+        "week",
+        "z",
+        "u"
+      ],
+      "labels": [
+        "unknown",
+        "after cutoff",
+        "unsupported",
+        "0h 0m 0.125s",
+        "0h 59m 59.999s",
+        "1h 0m 0s",
+        "24h 0m 0s",
+        "168h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [
+          "h",
+          "s"
+        ],
+        "hour-day": [
+          "one"
+        ],
+        "day-week": [
+          "day"
+        ],
+        "week-plus": [
+          "week"
+        ],
+        "unknown": [
+          "z"
+        ],
+        "unsupported": [
+          "u"
+        ],
+        "after-cutoff": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "usable descending",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "usable",
+      "descending": true,
+      "query": "",
+      "valid": true,
+      "order": [
+        "a",
+        "day",
+        "h",
+        "one",
+        "s",
+        "week",
+        "z",
+        "u"
+      ],
+      "labels": [
+        "unknown",
+        "after cutoff",
+        "unsupported",
+        "0h 0m 0.125s",
+        "0h 59m 59.999s",
+        "1h 0m 0s",
+        "24h 0m 0s",
+        "168h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [
+          "h",
+          "s"
+        ],
+        "hour-day": [
+          "one"
+        ],
+        "day-week": [
+          "day"
+        ],
+        "week-plus": [
+          "week"
+        ],
+        "unknown": [
+          "z"
+        ],
+        "unsupported": [
+          "u"
+        ],
+        "after-cutoff": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "receipt-age ascending",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "s",
+        "h",
+        "one",
+        "day",
+        "week",
+        "a",
+        "u",
+        "z"
+      ],
+      "labels": [
+        "unknown",
+        "after cutoff",
+        "unsupported",
+        "0h 0m 0.125s",
+        "0h 59m 59.999s",
+        "1h 0m 0s",
+        "24h 0m 0s",
+        "168h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [
+          "s",
+          "h"
+        ],
+        "hour-day": [
+          "one"
+        ],
+        "day-week": [
+          "day"
+        ],
+        "week-plus": [
+          "week"
+        ],
+        "unknown": [
+          "z"
+        ],
+        "unsupported": [
+          "u"
+        ],
+        "after-cutoff": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "receipt-age descending",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": true,
+      "query": "",
+      "valid": true,
+      "order": [
+        "week",
+        "day",
+        "one",
+        "h",
+        "s",
+        "a",
+        "u",
+        "z"
+      ],
+      "labels": [
+        "unknown",
+        "after cutoff",
+        "unsupported",
+        "0h 0m 0.125s",
+        "0h 59m 59.999s",
+        "1h 0m 0s",
+        "24h 0m 0s",
+        "168h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [
+          "h",
+          "s"
+        ],
+        "hour-day": [
+          "one"
+        ],
+        "day-week": [
+          "day"
+        ],
+        "week-plus": [
+          "week"
+        ],
+        "unknown": [
+          "z"
+        ],
+        "unsupported": [
+          "u"
+        ],
+        "after-cutoff": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "filtered exact labels and ids",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "Same",
+      "valid": true,
+      "order": [
+        "a",
+        "z"
+      ],
+      "labels": [
+        "unknown",
+        "after cutoff",
+        "unsupported",
+        "0h 0m 0.125s",
+        "0h 59m 59.999s",
+        "1h 0m 0s",
+        "24h 0m 0s",
+        "168h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [
+          "z"
+        ],
+        "unsupported": [],
+        "after-cutoff": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "no match preserves empty result",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "absent",
+      "valid": true,
+      "order": [],
+      "labels": [
+        "unknown",
+        "after cutoff",
+        "unsupported",
+        "0h 0m 0.125s",
+        "0h 59m 59.999s",
+        "1h 0m 0s",
+        "24h 0m 0s",
+        "168h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "case insensitive query",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "ALPHA",
+      "valid": true,
+      "order": [
+        "s"
+      ],
+      "labels": [
+        "unknown",
+        "after cutoff",
+        "unsupported",
+        "0h 0m 0.125s",
+        "0h 59m 59.999s",
+        "1h 0m 0s",
+        "24h 0m 0s",
+        "168h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [
+          "s"
+        ],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "empty page",
+      "rows": [],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [],
+      "labels": [],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "missing received clock",
+      "rows": [
+        {
+          "id": "missing",
+          "summary": "Original summary",
+          "evidenceStatus": "partial",
+          "availableAt": "2026-10-20T12:00:00.125Z"
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "missing"
+      ],
+      "labels": [
+        "unknown"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [
+          "missing"
+        ],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "unsupported receipt 2026-10-20T12:00:00.12Z",
+      "rows": [
+        {
+          "id": "r",
+          "title": "Original label",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.12Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "r"
+      ],
+      "labels": [
+        "unsupported"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [],
+        "unsupported": [
+          "r"
+        ],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "unsupported receipt 2026-02-30T12:00:00Z",
+      "rows": [
+        {
+          "id": "r",
+          "title": "Original label",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-02-30T12:00:00Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "r"
+      ],
+      "labels": [
+        "unsupported"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [],
+        "unsupported": [
+          "r"
+        ],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "unsupported receipt 0000-01-01T00:00:00Z",
+      "rows": [
+        {
+          "id": "r",
+          "title": "Original label",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "0000-01-01T00:00:00Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "r"
+      ],
+      "labels": [
+        "unsupported"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [],
+        "unsupported": [
+          "r"
+        ],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "unsupported receipt 7",
+      "rows": [
+        {
+          "id": "r",
+          "title": "Original label",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": 7
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "r"
+      ],
+      "labels": [
+        "unsupported"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [],
+        "unsupported": [
+          "r"
+        ],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "unsupported receipt 2026-10-20T12:00:00.1251Z",
+      "rows": [
+        {
+          "id": "r",
+          "title": "Original label",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.1251Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "r"
+      ],
+      "labels": [
+        "unsupported"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [],
+        "unsupported": [
+          "r"
+        ],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "Gregorian century leap",
+      "rows": [
+        {
+          "id": "r",
+          "title": "Leap",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2000-02-28T00:00:00Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2000-03-01T00:00:00Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "r"
+      ],
+      "labels": [
+        "48h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [
+          "r"
+        ],
+        "week-plus": [],
+        "unknown": [],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "Gregorian nonleap century",
+      "rows": [
+        {
+          "id": "r",
+          "title": "Nonleap",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "1900-02-28T00:00:00Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "1900-03-01T00:00:00Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "r"
+      ],
+      "labels": [
+        "24h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [
+          "r"
+        ],
+        "week-plus": [],
+        "unknown": [],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "supported extreme years without overflow",
+      "rows": [
+        {
+          "id": "r",
+          "title": "Long interval",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "0001-01-01T00:00:00Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "9999-12-31T23:59:59.999Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "r"
+      ],
+      "labels": [
+        "87649415h 59m 59.999s"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [
+          "r"
+        ],
+        "unknown": [],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "UTF8 exact identity tie order",
+      "rows": [
+        {
+          "id": "id:𐀀",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "id:",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "record",
+      "descending": true,
+      "query": "",
+      "valid": true,
+      "order": [
+        "id:",
+        "id:𐀀"
+      ],
+      "labels": [
+        "unknown",
+        "unknown"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [
+          "id:",
+          "id:𐀀"
+        ],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "UTF8 labels",
+      "rows": [
+        {
+          "id": "a",
+          "title": "𐀀",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "z",
+          "title": "",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "record",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "z",
+        "a"
+      ],
+      "labels": [
+        "unknown",
+        "unknown"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [
+          "z",
+          "a"
+        ],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "maximum page",
+      "rows": [
+        {
+          "id": "r:000",
+          "title": "Record 000",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:001",
+          "title": "Record 001",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:002",
+          "title": "Record 002",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:003",
+          "title": "Record 003",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:004",
+          "title": "Record 004",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:005",
+          "title": "Record 005",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:006",
+          "title": "Record 006",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:007",
+          "title": "Record 007",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:008",
+          "title": "Record 008",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:009",
+          "title": "Record 009",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:010",
+          "title": "Record 010",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:011",
+          "title": "Record 011",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:012",
+          "title": "Record 012",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:013",
+          "title": "Record 013",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:014",
+          "title": "Record 014",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:015",
+          "title": "Record 015",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:016",
+          "title": "Record 016",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:017",
+          "title": "Record 017",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:018",
+          "title": "Record 018",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:019",
+          "title": "Record 019",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:020",
+          "title": "Record 020",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:021",
+          "title": "Record 021",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:022",
+          "title": "Record 022",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:023",
+          "title": "Record 023",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:024",
+          "title": "Record 024",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:025",
+          "title": "Record 025",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:026",
+          "title": "Record 026",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:027",
+          "title": "Record 027",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:028",
+          "title": "Record 028",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:029",
+          "title": "Record 029",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:030",
+          "title": "Record 030",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:031",
+          "title": "Record 031",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:032",
+          "title": "Record 032",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:033",
+          "title": "Record 033",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:034",
+          "title": "Record 034",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:035",
+          "title": "Record 035",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:036",
+          "title": "Record 036",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:037",
+          "title": "Record 037",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:038",
+          "title": "Record 038",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:039",
+          "title": "Record 039",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:040",
+          "title": "Record 040",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:041",
+          "title": "Record 041",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:042",
+          "title": "Record 042",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:043",
+          "title": "Record 043",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:044",
+          "title": "Record 044",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:045",
+          "title": "Record 045",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:046",
+          "title": "Record 046",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:047",
+          "title": "Record 047",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:048",
+          "title": "Record 048",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:049",
+          "title": "Record 049",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:050",
+          "title": "Record 050",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:051",
+          "title": "Record 051",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:052",
+          "title": "Record 052",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:053",
+          "title": "Record 053",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:054",
+          "title": "Record 054",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:055",
+          "title": "Record 055",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:056",
+          "title": "Record 056",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:057",
+          "title": "Record 057",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:058",
+          "title": "Record 058",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:059",
+          "title": "Record 059",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:060",
+          "title": "Record 060",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:061",
+          "title": "Record 061",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:062",
+          "title": "Record 062",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:063",
+          "title": "Record 063",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:064",
+          "title": "Record 064",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:065",
+          "title": "Record 065",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:066",
+          "title": "Record 066",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:067",
+          "title": "Record 067",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:068",
+          "title": "Record 068",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:069",
+          "title": "Record 069",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:070",
+          "title": "Record 070",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:071",
+          "title": "Record 071",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:072",
+          "title": "Record 072",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:073",
+          "title": "Record 073",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:074",
+          "title": "Record 074",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:075",
+          "title": "Record 075",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:076",
+          "title": "Record 076",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:077",
+          "title": "Record 077",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:078",
+          "title": "Record 078",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:079",
+          "title": "Record 079",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:080",
+          "title": "Record 080",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:081",
+          "title": "Record 081",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:082",
+          "title": "Record 082",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:083",
+          "title": "Record 083",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:084",
+          "title": "Record 084",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:085",
+          "title": "Record 085",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:086",
+          "title": "Record 086",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:087",
+          "title": "Record 087",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:088",
+          "title": "Record 088",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:089",
+          "title": "Record 089",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:090",
+          "title": "Record 090",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:091",
+          "title": "Record 091",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:092",
+          "title": "Record 092",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:093",
+          "title": "Record 093",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:094",
+          "title": "Record 094",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:095",
+          "title": "Record 095",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:096",
+          "title": "Record 096",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:097",
+          "title": "Record 097",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:098",
+          "title": "Record 098",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:099",
+          "title": "Record 099",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "record",
+      "descending": true,
+      "query": "",
+      "valid": true,
+      "order": [
+        "r:099",
+        "r:098",
+        "r:097",
+        "r:096",
+        "r:095",
+        "r:094",
+        "r:093",
+        "r:092",
+        "r:091",
+        "r:090",
+        "r:089",
+        "r:088",
+        "r:087",
+        "r:086",
+        "r:085",
+        "r:084",
+        "r:083",
+        "r:082",
+        "r:081",
+        "r:080",
+        "r:079",
+        "r:078",
+        "r:077",
+        "r:076",
+        "r:075",
+        "r:074",
+        "r:073",
+        "r:072",
+        "r:071",
+        "r:070",
+        "r:069",
+        "r:068",
+        "r:067",
+        "r:066",
+        "r:065",
+        "r:064",
+        "r:063",
+        "r:062",
+        "r:061",
+        "r:060",
+        "r:059",
+        "r:058",
+        "r:057",
+        "r:056",
+        "r:055",
+        "r:054",
+        "r:053",
+        "r:052",
+        "r:051",
+        "r:050",
+        "r:049",
+        "r:048",
+        "r:047",
+        "r:046",
+        "r:045",
+        "r:044",
+        "r:043",
+        "r:042",
+        "r:041",
+        "r:040",
+        "r:039",
+        "r:038",
+        "r:037",
+        "r:036",
+        "r:035",
+        "r:034",
+        "r:033",
+        "r:032",
+        "r:031",
+        "r:030",
+        "r:029",
+        "r:028",
+        "r:027",
+        "r:026",
+        "r:025",
+        "r:024",
+        "r:023",
+        "r:022",
+        "r:021",
+        "r:020",
+        "r:019",
+        "r:018",
+        "r:017",
+        "r:016",
+        "r:015",
+        "r:014",
+        "r:013",
+        "r:012",
+        "r:011",
+        "r:010",
+        "r:009",
+        "r:008",
+        "r:007",
+        "r:006",
+        "r:005",
+        "r:004",
+        "r:003",
+        "r:002",
+        "r:001",
+        "r:000"
+      ],
+      "labels": [
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s",
+        "0h 0m 0s"
+      ],
+      "groups": {
+        "under-hour": [
+          "r:099",
+          "r:098",
+          "r:097",
+          "r:096",
+          "r:095",
+          "r:094",
+          "r:093",
+          "r:092",
+          "r:091",
+          "r:090",
+          "r:089",
+          "r:088",
+          "r:087",
+          "r:086",
+          "r:085",
+          "r:084",
+          "r:083",
+          "r:082",
+          "r:081",
+          "r:080",
+          "r:079",
+          "r:078",
+          "r:077",
+          "r:076",
+          "r:075",
+          "r:074",
+          "r:073",
+          "r:072",
+          "r:071",
+          "r:070",
+          "r:069",
+          "r:068",
+          "r:067",
+          "r:066",
+          "r:065",
+          "r:064",
+          "r:063",
+          "r:062",
+          "r:061",
+          "r:060",
+          "r:059",
+          "r:058",
+          "r:057",
+          "r:056",
+          "r:055",
+          "r:054",
+          "r:053",
+          "r:052",
+          "r:051",
+          "r:050",
+          "r:049",
+          "r:048",
+          "r:047",
+          "r:046",
+          "r:045",
+          "r:044",
+          "r:043",
+          "r:042",
+          "r:041",
+          "r:040",
+          "r:039",
+          "r:038",
+          "r:037",
+          "r:036",
+          "r:035",
+          "r:034",
+          "r:033",
+          "r:032",
+          "r:031",
+          "r:030",
+          "r:029",
+          "r:028",
+          "r:027",
+          "r:026",
+          "r:025",
+          "r:024",
+          "r:023",
+          "r:022",
+          "r:021",
+          "r:020",
+          "r:019",
+          "r:018",
+          "r:017",
+          "r:016",
+          "r:015",
+          "r:014",
+          "r:013",
+          "r:012",
+          "r:011",
+          "r:010",
+          "r:009",
+          "r:008",
+          "r:007",
+          "r:006",
+          "r:005",
+          "r:004",
+          "r:003",
+          "r:002",
+          "r:001",
+          "r:000"
+        ],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "duplicate original identity",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": false
+    },
+    {
+      "name": "too many rows",
+      "rows": [
+        {
+          "id": "r:0",
+          "title": "0",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:1",
+          "title": "1",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:2",
+          "title": "2",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:3",
+          "title": "3",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:4",
+          "title": "4",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:5",
+          "title": "5",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:6",
+          "title": "6",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:7",
+          "title": "7",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:8",
+          "title": "8",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:9",
+          "title": "9",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:10",
+          "title": "10",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:11",
+          "title": "11",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:12",
+          "title": "12",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:13",
+          "title": "13",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:14",
+          "title": "14",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:15",
+          "title": "15",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:16",
+          "title": "16",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:17",
+          "title": "17",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:18",
+          "title": "18",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:19",
+          "title": "19",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:20",
+          "title": "20",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:21",
+          "title": "21",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:22",
+          "title": "22",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:23",
+          "title": "23",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:24",
+          "title": "24",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:25",
+          "title": "25",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:26",
+          "title": "26",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:27",
+          "title": "27",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:28",
+          "title": "28",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:29",
+          "title": "29",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:30",
+          "title": "30",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:31",
+          "title": "31",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:32",
+          "title": "32",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:33",
+          "title": "33",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:34",
+          "title": "34",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:35",
+          "title": "35",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:36",
+          "title": "36",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:37",
+          "title": "37",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:38",
+          "title": "38",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:39",
+          "title": "39",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:40",
+          "title": "40",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:41",
+          "title": "41",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:42",
+          "title": "42",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:43",
+          "title": "43",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:44",
+          "title": "44",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:45",
+          "title": "45",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:46",
+          "title": "46",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:47",
+          "title": "47",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:48",
+          "title": "48",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:49",
+          "title": "49",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:50",
+          "title": "50",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:51",
+          "title": "51",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:52",
+          "title": "52",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:53",
+          "title": "53",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:54",
+          "title": "54",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:55",
+          "title": "55",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:56",
+          "title": "56",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:57",
+          "title": "57",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:58",
+          "title": "58",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:59",
+          "title": "59",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:60",
+          "title": "60",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:61",
+          "title": "61",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:62",
+          "title": "62",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:63",
+          "title": "63",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:64",
+          "title": "64",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:65",
+          "title": "65",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:66",
+          "title": "66",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:67",
+          "title": "67",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:68",
+          "title": "68",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:69",
+          "title": "69",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:70",
+          "title": "70",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:71",
+          "title": "71",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:72",
+          "title": "72",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:73",
+          "title": "73",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:74",
+          "title": "74",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:75",
+          "title": "75",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:76",
+          "title": "76",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:77",
+          "title": "77",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:78",
+          "title": "78",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:79",
+          "title": "79",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:80",
+          "title": "80",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:81",
+          "title": "81",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:82",
+          "title": "82",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:83",
+          "title": "83",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:84",
+          "title": "84",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:85",
+          "title": "85",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:86",
+          "title": "86",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:87",
+          "title": "87",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:88",
+          "title": "88",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:89",
+          "title": "89",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:90",
+          "title": "90",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:91",
+          "title": "91",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:92",
+          "title": "92",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:93",
+          "title": "93",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:94",
+          "title": "94",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:95",
+          "title": "95",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:96",
+          "title": "96",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:97",
+          "title": "97",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:98",
+          "title": "98",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:99",
+          "title": "99",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "r:100",
+          "title": "100",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": false
+    },
+    {
+      "name": "unknown sort mode",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "freshness",
+      "descending": false,
+      "query": "",
+      "valid": false
+    },
+    {
+      "name": "unsupported cutoff precision",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.12Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": false
+    },
+    {
+      "name": "bounded query bytes",
+      "rows": [
+        {
+          "id": "z",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "id": "a",
+          "title": "Same",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "u",
+          "title": "Offset",
+          "status": null,
+          "availableAt": "unsupported",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00+00:00"
+              }
+            }
+          }
+        },
+        {
+          "id": "s",
+          "title": "Alpha",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "h",
+          "title": "Near hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.126Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "one",
+          "title": "Hour",
+          "status": "active",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T11:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "day",
+          "title": "Day",
+          "status": "closed",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-19T12:00:00.125Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "week",
+          "title": "Week",
+          "status": "unknown",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-13T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "valid": false
+    },
+    {
+      "name": "empty record identity",
+      "rows": [
+        {
+          "id": "",
+          "title": "Original",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": false
+    },
+    {
+      "name": "NUL record identity",
+      "rows": [
+        {
+          "id": "r\u0000",
+          "title": "Original",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": "2026-10-20T12:00:00.125Z"
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": false
+    },
+    {
+      "name": "ECMAScript whitespace recordFalse",
+      "rows": [
+        {
+          "id": "white:0",
+          "title": "﻿",
+          "status": "﻿",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 0",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:1",
+          "title": "",
+          "status": "",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 1",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:2",
+          "title": "\u001c",
+          "status": "\u001c",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 2",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:3",
+          "title": " ",
+          "status": " ",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 3",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:4",
+          "title": "​",
+          "status": "​",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 4",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:5",
+          "title": " ",
+          "status": " ",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 5",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:6",
+          "title": " \t",
+          "status": " \t",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 6",
+          "evidenceStatus": "partial"
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "record",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "white:2",
+        "white:0",
+        "white:3",
+        "white:5",
+        "white:6",
+        "white:1",
+        "white:4"
+      ],
+      "labels": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [
+          "white:2",
+          "white:0",
+          "white:3",
+          "white:5",
+          "white:6",
+          "white:1",
+          "white:4"
+        ],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "ECMAScript whitespace recordTrue",
+      "rows": [
+        {
+          "id": "white:0",
+          "title": "﻿",
+          "status": "﻿",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 0",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:1",
+          "title": "",
+          "status": "",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 1",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:2",
+          "title": "\u001c",
+          "status": "\u001c",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 2",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:3",
+          "title": " ",
+          "status": " ",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 3",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:4",
+          "title": "​",
+          "status": "​",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 4",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:5",
+          "title": " ",
+          "status": " ",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 5",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:6",
+          "title": " \t",
+          "status": " \t",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 6",
+          "evidenceStatus": "partial"
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "record",
+      "descending": true,
+      "query": "",
+      "valid": true,
+      "order": [
+        "white:4",
+        "white:1",
+        "white:6",
+        "white:5",
+        "white:3",
+        "white:0",
+        "white:2"
+      ],
+      "labels": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [
+          "white:4",
+          "white:1",
+          "white:6",
+          "white:5",
+          "white:3",
+          "white:0",
+          "white:2"
+        ],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "ECMAScript whitespace statusFalse",
+      "rows": [
+        {
+          "id": "white:0",
+          "title": "﻿",
+          "status": "﻿",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 0",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:1",
+          "title": "",
+          "status": "",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 1",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:2",
+          "title": "\u001c",
+          "status": "\u001c",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 2",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:3",
+          "title": " ",
+          "status": " ",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 3",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:4",
+          "title": "​",
+          "status": "​",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 4",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:5",
+          "title": " ",
+          "status": " ",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 5",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:6",
+          "title": " \t",
+          "status": " \t",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 6",
+          "evidenceStatus": "partial"
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "status",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        "white:2",
+        "white:0",
+        "white:3",
+        "white:5",
+        "white:6",
+        "white:1",
+        "white:4"
+      ],
+      "labels": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [
+          "white:2",
+          "white:0",
+          "white:3",
+          "white:5",
+          "white:6",
+          "white:1",
+          "white:4"
+        ],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "ECMAScript whitespace statusTrue",
+      "rows": [
+        {
+          "id": "white:0",
+          "title": "﻿",
+          "status": "﻿",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 0",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:1",
+          "title": "",
+          "status": "",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 1",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:2",
+          "title": "\u001c",
+          "status": "\u001c",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 2",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:3",
+          "title": " ",
+          "status": " ",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 3",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:4",
+          "title": "​",
+          "status": "​",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 4",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:5",
+          "title": " ",
+          "status": " ",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 5",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:6",
+          "title": " \t",
+          "status": " \t",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 6",
+          "evidenceStatus": "partial"
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "status",
+      "descending": true,
+      "query": "",
+      "valid": true,
+      "order": [
+        "white:4",
+        "white:1",
+        "white:0",
+        "white:3",
+        "white:5",
+        "white:6",
+        "white:2"
+      ],
+      "labels": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [
+          "white:4",
+          "white:1",
+          "white:0",
+          "white:3",
+          "white:5",
+          "white:6",
+          "white:2"
+        ],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "Fallback whitespace filter",
+      "rows": [
+        {
+          "id": "white:0",
+          "title": "﻿",
+          "status": "﻿",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 0",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:1",
+          "title": "",
+          "status": "",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 1",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:2",
+          "title": "\u001c",
+          "status": "\u001c",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 2",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:3",
+          "title": " ",
+          "status": " ",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 3",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:4",
+          "title": "​",
+          "status": "​",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 4",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:5",
+          "title": " ",
+          "status": " ",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 5",
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "white:6",
+          "title": " \t",
+          "status": " \t",
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          },
+          "summary": "Fallback 6",
+          "evidenceStatus": "partial"
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "Fallback",
+      "valid": true,
+      "order": [
+        "white:0",
+        "white:3",
+        "white:5",
+        "white:6"
+      ],
+      "labels": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [
+          "white:0",
+          "white:3",
+          "white:5",
+          "white:6"
+        ],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "NEL is nonblank original identity",
+      "rows": [
+        {
+          "id": "",
+          "title": "Identity NEL",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": true,
+      "order": [
+        ""
+      ],
+      "labels": [
+        "unknown"
+      ],
+      "groups": {
+        "under-hour": [],
+        "hour-day": [],
+        "day-week": [],
+        "week-plus": [],
+        "unknown": [
+          ""
+        ],
+        "unsupported": [],
+        "after-cutoff": []
+      }
+    },
+    {
+      "name": "BOM is blank original identity",
+      "rows": [
+        {
+          "id": "﻿",
+          "title": "Identity BOM",
+          "status": null,
+          "availableAt": "2026-10-20T11:00:00Z",
+          "assertion": {
+            "clocks": {
+              "received": {
+                "value": null
+              }
+            }
+          }
+        }
+      ],
+      "cutoff": "2026-10-20T12:00:00.125Z",
+      "sort": "receipt-age",
+      "descending": false,
+      "query": "",
+      "valid": false
+    }
+  ]
+}

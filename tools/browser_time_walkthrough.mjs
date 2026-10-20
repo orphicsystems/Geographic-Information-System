@@ -94,9 +94,22 @@ try{
  await page.getByRole('button',{name:'Previous',exact:true}).click();await waitCommitted('2026-10-18T16:00:00.000Z');
  receipt.checks.push({previousCommittedLabel:'pass',supersededGetCancelled:'pass',lateReaderCannotCommit:'pass',explicitZeroPrecision:'pass'});
  receipt.screenshot=out+'/availability-navigation.png';await page.screenshot({path:receipt.screenshot,fullPage:true});
+ // A restore deliberately pauses new state polls. Hold an already-in-flight poll
+ // before restore, then perform its real authorization after revocation. This
+ // delivers current denial while the original restore response is still live,
+ // rather than waiting for the restore's client timeout to resume polling.
+ let pollArrived,releasePoll,pollHeld=false;
+ const inFlightPoll=new Promise(r=>pollArrived=r),pollGate=new Promise(r=>releasePoll=r);releases.push(releasePoll);
+ await page.route('**/api/state',async route=>{
+  if(pollHeld)return route.fallback();pollHeld=true;pollArrived();await pollGate;
+  const response=await route.fetch();
+  if(response.status()!==403)throw Error('CURRENT_ACCESS_POLL_NOT_DENIED');
+  await route.fulfill({response}).catch(()=>{});
+ });
+ await bounded(inFlightPoll);
  const restoring=await holdOnce('/api/saved-view/restore');
  await page.getByRole('button',{name:'Restore investigation',exact:true}).click();await restoring.seen();
- denied=true;await page.locator('#mode').filter({hasText:'ACCESS UNAVAILABLE'}).waitFor();
+ denied=true;releasePoll();await page.locator('#mode').filter({hasText:'ACCESS UNAVAILABLE'}).waitFor();
  if(await page.locator('#available-times').isEnabled()||await page.locator('#available-times option').count()!==1||await page.locator('#committed-cutoff').textContent()!=='No committed availability view.')throw Error('REVOKED_TIME_METADATA_RETAINED');
  if(await page.locator('.wls-availability-timeline').count())throw Error('REVOKED_TIMELINE_RETAINED');
  await page.evaluate(()=>{window.__wlsLateRows=0;new MutationObserver(changes=>{for(const change of changes)window.__wlsLateRows+=change.addedNodes.length;}).observe(document.querySelector('#rows'),{childList:true});});

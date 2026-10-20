@@ -19,6 +19,7 @@ struct Controls {
     inspector_findings:bool,
     results_sort:wls_dashboard::results::Sort,
     results_descending:bool,
+    results_filter:String,
 }
 impl Default for Controls {
     fn default() -> Self {
@@ -38,6 +39,7 @@ impl Default for Controls {
             inspector_findings:false,
             results_sort:Default::default(),
             results_descending:false,
+            results_filter:String::new(),
         }
     }
 }
@@ -385,10 +387,12 @@ fn draw(
             && !rows.is_empty()
         {
             let cutoff=projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("");
-            let order=wls_dashboard::results::row_order(rows,controls.results_sort,controls.results_descending,cutoff);
-            let index=order.iter().position(|&i|rows[i]["id"].as_str()==state.selected_id.as_deref());
-            let next=match index{None=>0,Some(i) if ctx.input(|i|i.key_pressed(egui::Key::ArrowDown))=>(i+1).min(order.len()-1),Some(i)=>i.saturating_sub(1)};
-            let _=state.select(text(&rows[order[next]],"id"));
+            let order=wls_dashboard::results::display_order(rows,controls.results_sort,controls.results_descending,cutoff,&controls.results_filter).unwrap_or_default();
+            if !order.is_empty(){
+                let index=order.iter().position(|&i|rows[i]["id"].as_str()==state.selected_id.as_deref());
+                let next=match index{None=>0,Some(i) if ctx.input(|i|i.key_pressed(egui::Key::ArrowDown))=>(i+1).min(order.len()-1),Some(i)=>i.saturating_sub(1)};
+                let _=state.select(text(&rows[order[next]],"id"));
+            }
         }
     }
     egui::SidePanel::right("evidence").min_width(360.0).default_width(420.0).show(ctx,|ui|{
@@ -499,21 +503,11 @@ fn draw(
                 let cutoff=projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("");
                 wls_dashboard::availability::draw(ui,rows,cutoff,state);
             });
-            ui.add_space(8.0);ui.strong(format!("{} available records · selection links map, table and evidence",rows.len()));
+            ui.add_space(8.0);
             let cutoff=projection.as_ref().map(|p|text(p,"cutoff")).unwrap_or("");
-            ui.horizontal(|ui|{ui.label("Sort results");for(sort,label)in wls_dashboard::results::Sort::ALL{ui.selectable_value(&mut controls.results_sort,sort,label);}ui.checkbox(&mut controls.results_descending,"Descending");});
-            ui.small("Receipt age is measured from received UTC to shown cutoff. Unknown or after-cutoff clocks are not freshness claims and sort last.");
-            let order=wls_dashboard::results::row_order(rows,controls.results_sort,controls.results_descending,cutoff);
-            let width=ui.available_width();let column=[(width-400.0).max(80.0),70.0,180.0,120.0];
-            ui.horizontal(|ui|{for(i,(_,label))in wls_dashboard::results::Sort::ALL.iter().enumerate(){ui.add_sized([column[i],20.0],egui::Label::new(*label));}});
-            egui::ScrollArea::vertical().id_salt("results-scroll").max_height(300.0).show_rows(ui,20.0,order.len(),|ui,range|{
-                for visible in range{let row=&rows[order[visible]];ui.push_id(text(row,"id"),|ui|{ui.horizontal(|ui|{
-                    if ui.add_sized([column[0],20.0],egui::Button::selectable(row["id"].as_str()==state.selected_id.as_deref(),text(row,"title")).truncate()).on_hover_text(text(row,"title")).clicked(){let _=state.select(text(row,"id"));}
-                    ui.add_sized([column[1],20.0],egui::Label::new(text(row,"status")).truncate());
-                    ui.add_sized([column[2],20.0],egui::Label::new(text(row,"availableAt")).truncate());
-                    ui.add_sized([column[3],20.0],egui::Label::new(wls_dashboard::results::receipt_age_label(row,cutoff)).truncate());
-                });});}
-            });
+            let more=projection.as_ref().is_some_and(|p|!p["nextCursor"].is_null());
+            if let Some(id)=wls_dashboard::results::draw(ui,rows,cutoff,more,state.selected_id.as_deref(),
+                &mut controls.results_sort,&mut controls.results_descending,&mut controls.results_filter){let _=state.select(&id);}
             if rows.is_empty(){ui.label("EMPTY AT THIS CUTOFF · This is not evidence that conditions were normal or demand was absent.");}
         }else{ui.label("No projection loaded. Start the local fixture service, then choose Refresh. A disconnected service is never replaced with invented live data.");}
     });

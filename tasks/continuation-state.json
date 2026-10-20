@@ -7,9 +7,9 @@
     "D1"
   ],
   "active_run": "codex-full-continuation-03152a33c8fd",
-  "lease_until": "2026-10-20T20:41:32.782612Z",
+  "lease_until": "2026-10-20T21:29:22.357064Z",
   "release_decision": "no-go",
-  "next_step": "Continue all 104 tasks/32 D1 sections. Scoped original domain graphs, review history and independently authorized source selection now work in both clients. Next: remaining incident/source-age/results and persisted graph selection; explicit world-effective adjudication/inference provenance, qualified composition and model/index/production/recovery workflows. Read docs/qualification/domain-graphs/verification.json. 83 gates remain open.",
+  "next_step": "Continue all 104 tasks/32 D1 sections. Shared receipt ages and bounded sortable results now preserve exact selection in both clients. Next: persisted graph selection, remaining incident/shared-filter/as-of interactions, explicit effective-time adjudication/inference provenance and broader qualified composition/model/index/production/recovery workflows. Read docs/qualification/receipt-results/verification.json. 83 gates remain open.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
@@ -36,15 +36,15 @@
   "audit": "docs/order-audit.json",
   "last_draft_checkpoint": {
     "branch": "codex/bounded-attachment-draft",
-    "source_revision": "sha256:0ec417a514585b076c6d94a4553e48cecef7dfd761ee12bd08b5cf91d7909e02",
-    "report": "docs/qualification/domain-graphs/report.md",
-    "verification": "docs/qualification/domain-graphs/verification.json",
+    "source_revision": "sha256:950449172537fe10c59cca994d7d06e1495efeed3f5f7cfe49be3bceff251db4",
+    "report": "docs/qualification/receipt-results/report.md",
+    "verification": "docs/qualification/receipt-results/verification.json",
     "status": "unmerged-review-draft",
     "python_tests": 818,
-    "node_tests": 812,
-    "rust_tests": 94,
-    "recorded_at": "2026-10-20T19:50:39.430202+00:00",
-    "scope": "Original scoped domain graphs, exact source bytes, explicit reviewer history, independently qualified dependency closure, bounded delivery/generation/access fences, browser/native and saved-scientific regressions. Full order remains open.",
+    "node_tests": 850,
+    "rust_tests": 96,
+    "recorded_at": "2026-10-20T20:31:20.647588+00:00",
+    "scope": "Exact shared receipt ages, sortable bounded result pages, preserved selection/support, keyboard browser windows, native virtualized widget and linked graph/product/time regressions. Full order remains open.",
     "pull_request": "https://github.com/notationsystems/World-Logistics-System/pull/1"
   }
 }
