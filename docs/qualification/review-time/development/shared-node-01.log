@@ -1,0 +1,259 @@
+✔ original review time: before-first-review (13.343224ms)
+✔ original review time: inclusive-first-start (5.442032ms)
+✔ original review time: later-available-successor-is-not-yet-effective (4.515809ms)
+✔ original review time: exclusive-first-end-minus-one-ms (5.086349ms)
+✔ original review time: exclusive-first-end (5.146166ms)
+✔ original review time: equivalent-offset-keeps-original-label (5.897783ms)
+✔ original review time: future-authored-testimony-is-not-physical-prediction (6.738741ms)
+✖ original review time: explicit-eligible-successor-removes-open-predecessor (4.93769ms)
+✔ original review time: ineligible-successor-does-not-remove-predecessor (3.468386ms)
+✔ original review time: unpinned-predecessor-remains-disclosed (4.487938ms)
+✔ original review time: missing-later-pinned-review-does-not-extend-earlier-end (4.182368ms)
+✔ original review time: single-pinned-review-is-still-incomplete-history (2.493041ms)
+✖ original review time: conflicting-effective-heads (3.432544ms)
+✖ original review time: matching-verdicts-do-not-merge-independent-heads (3.08402ms)
+✔ original review time: independent-review-scopes-remain-separate (8.229321ms)
+✔ original review time: successor-on-other-relation-removes-old-testimony (4.775931ms)
+✔ original review time: future-other-relation-does-not-replace-current-scope-head (4.091444ms)
+✔ original review time: exact-millisecond-before-boundary (4.709594ms)
+✔ original review time: exact-millisecond-at-boundary (3.514584ms)
+✔ original review time: no-pinned-review-is-not-a-negative (4.655093ms)
+✔ original review time: missing-time (4.577639ms)
+✔ original review time: numeric-time (5.26397ms)
+✔ original review time: empty-time (4.522688ms)
+✔ original review time: blank-time (4.170379ms)
+✔ original review time: calendar-invalid (5.070085ms)
+✔ original review time: leap-second (5.719506ms)
+✔ original review time: sub-millisecond (4.433298ms)
+✔ original review time: naive-time (4.656846ms)
+✔ original review time: surrounding-whitespace (3.952478ms)
+✔ original review time: predecessor-scope-mismatch (3.582324ms)
+✔ original review time: physical-truth-promotion-refused (3.310274ms)
+✔ original review time: original-graph-clock-cannot-be-repurposed (2.850927ms)
+✔ original review time: other-availability-scope-refused (2.969622ms)
+✖ original review time: maximum-pinned-review-roots (3.751433ms)
+✔ original review time: excessive-pinned-review-roots-refused (5.247731ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 31
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.166057
+
+✖ failing tests:
+
+test at tests/review-time.test.mjs:8:22
+✖ original review time: explicit-eligible-successor-removes-open-predecessor (4.93769ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      relations: [
+        {
+          relationRef: 'fixture:graph:owner',
+          scopes: [
+            {
+              scopeKey: 'fixture:graph:ownership',
+  +           status: 'accepted-testimony'
+  -           status: 'rejected-testimony'
+            }
+          ]
+        },
+        {
+          relationRef: 'fixture:graph:capability',
+  ...
+          eligibleRefs: [
+  -         'wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339',
+            'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+          ],
+          headRefs: [
+  +         'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+  -         'wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339'
+          ],
+          omittedPredecessorRefs: [],
+          pinnedRefs: [
+            'wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339',
+            'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+          ],
+          scopeKey: 'fixture:graph:ownership',
+  +       status: 'accepted-testimony'
+  -       status: 'rejected-testimony'
+        }
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/review-time.test.mjs:18:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { scopes: [ [Object] ], relations: [ [Object], [Object] ] },
+    expected: { scopes: [ [Object] ], relations: [ [Object], [Object] ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/review-time.test.mjs:8:22
+✖ original review time: conflicting-effective-heads (3.432544ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      relations: [
+        {
+          relationRef: 'fixture:graph:owner',
+          scopes: [
+            {
+  +           scopeKey: 'fixture:graph:other',
+  +           status: 'rejected-testimony'
+  +         },
+  +         {
+              scopeKey: 'fixture:graph:ownership',
+  +           status: 'accepted-testimony'
+  -           status: 'conflicting-pinned-reviews'
+            }
+          ]
+        },
+        {
+          relationRef: 'fixture:graph:capability',
+  ...
+            'wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339',
+  -         'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+          ],
+          headRefs: [
+            'wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339',
+  -         'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+          ],
+          omittedPredecessorRefs: [],
+          pinnedRefs: [
+            'wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339',
+  +       ],
+  +       scopeKey: 'fixture:graph:other',
+  +       status: 'rejected-testimony'
+  +     },
+  +     {
+  +       eligibleRefs: [
+            'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+          ],
+  +       headRefs: [
+  +         'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+  +       ],
+  +       omittedPredecessorRefs: [],
+  +       pinnedRefs: [
+  +         'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+  +       ],
+          scopeKey: 'fixture:graph:ownership',
+  +       status: 'accepted-testimony'
+  -       status: 'conflicting-pinned-reviews'
+        }
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/review-time.test.mjs:18:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { scopes: [ [Object], [Object] ], relations: [ [Object], [Object] ] },
+    expected: { scopes: [ [Object] ], relations: [ [Object], [Object] ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/review-time.test.mjs:8:22
+✖ original review time: matching-verdicts-do-not-merge-independent-heads (3.08402ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      relations: [
+        {
+          relationRef: 'fixture:graph:owner',
+          scopes: [
+            {
+  +           scopeKey: 'fixture:graph:other',
+  +           status: 'rejected-testimony'
+  +         },
+  +         {
+              scopeKey: 'fixture:graph:ownership',
+  +           status: 'accepted-testimony'
+  -           status: 'conflicting-pinned-reviews'
+            }
+          ]
+        },
+        {
+          relationRef: 'fixture:graph:capability',
+  ...
+            'wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339',
+  -         'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+          ],
+          headRefs: [
+            'wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339',
+  -         'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+          ],
+          omittedPredecessorRefs: [],
+          pinnedRefs: [
+            'wls:decision:add6fc7e550b2046f3e0740f49b02064c80c5a49ec05c16908ce2fd0f59b5339',
+  +       ],
+  +       scopeKey: 'fixture:graph:other',
+  +       status: 'rejected-testimony'
+  +     },
+  +     {
+  +       eligibleRefs: [
+            'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+          ],
+  +       headRefs: [
+  +         'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+  +       ],
+  +       omittedPredecessorRefs: [],
+  +       pinnedRefs: [
+  +         'wls:decision:b01b43d959221afc301bcd95f2c45bd7ca33b17505ba101b6443b59bfb12053a'
+  +       ],
+          scopeKey: 'fixture:graph:ownership',
+  +       status: 'accepted-testimony'
+  -       status: 'conflicting-pinned-reviews'
+        }
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/review-time.test.mjs:18:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { scopes: [ [Object], [Object] ], relations: [ [Object], [Object] ] },
+    expected: { scopes: [ [Object] ], relations: [ [Object], [Object] ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/review-time.test.mjs:8:22
+✖ original review time: maximum-pinned-review-roots (3.751433ms)
+  Error: domain-graph-contract
+      at fail (file:///workspace/World-Logistics-System/contracts/map-workbench/domain-graph.ts:9:29)
+      at array (file:///workspace/World-Logistics-System/contracts/map-workbench/domain-graph.ts:20:75)
+      at refs (file:///workspace/World-Logistics-System/contracts/map-workbench/domain-graph.ts:21:47)
+      at domainGraph (file:///workspace/World-Logistics-System/contracts/map-workbench/domain-graph.ts:63:36)
+      at reviewAt (file:///workspace/World-Logistics-System/contracts/map-workbench/review-time.ts:11:10)
+      at TestContext.<anonymous> (file:///workspace/World-Logistics-System/tests/review-time.test.mjs:17:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)

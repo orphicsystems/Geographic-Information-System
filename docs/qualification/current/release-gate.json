@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+  "sourceRevision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -186,7 +186,7 @@
     {
       "requirement": "T36",
       "status": "open",
-      "reason": "Complete shared semantic filter/as-of coordination, explicit world-effective graph adjudication/inference provenance, genuine geometry and approved large-data qualification."
+      "reason": "Complete shared semantic filter/as-of coordination, full physical effective-time graph semantics/inference provenance, genuine geometry and approved large-data qualification."
     },
     {
       "requirement": "T37",

@@ -10,13 +10,24 @@ type Read=Result<(Value,Option<Value>),String>;
 type Response=(Work,Read);
 #[derive(Default)]
 struct State{scope:Option<Scope>,view_generation:u64,generation:u64,reference:Option<String>,expected:Option<String>,
- graph:Option<Value>,detail:Option<Value>,error:Option<String>,wanted:bool}
+ graph:Option<Value>,detail:Option<Value>,error:Option<String>,wanted:bool,
+ review:Option<crate::saved_graph::GraphReviewSelection>,review_input:String,review_dirty:bool,review_error:Option<String>}
 impl State{
+ fn clear_review(&mut self){self.review=None;self.review_input.clear();self.review_dirty=false;self.review_error=None;}
+ fn set_review(&mut self,time:Option<&str>)->Result<(),String>{
+  let review=if let Some(time)=time{
+   let graph=self.graph.as_ref().ok_or("review_graph_unavailable")?;
+   let scope=self.scope.as_ref().ok_or("review_graph_unavailable")?;
+   crate::review_time::at(graph,scope,time)?;
+   Some(crate::saved_graph::GraphReviewSelection{schema:"wls.original-review-time.v1".into(),effective_at:time.into()})
+  }else{None};
+  self.review=review;self.review_input=time.unwrap_or("").into();self.review_dirty=false;self.review_error=None;Ok(())
+ }
  fn request(&mut self){self.generation=self.generation.wrapping_add(1);self.graph=None;self.detail=None;self.error=None;self.wanted=self.scope.is_some();}
  fn sync(&mut self,view:&Investigation){
   let scope=if view.loading{None}else{view.projection.as_ref().and_then(Scope::from_projection)};
   if self.scope!=scope||self.view_generation!=view.generation{
-   self.scope=scope;self.view_generation=view.generation;self.reference=None;self.expected=None;self.request();
+   self.scope=scope;self.view_generation=view.generation;self.reference=None;self.expected=None;self.clear_review();self.request();
   }
  }
  fn work(&self)->Option<Work>{Some(Work{scope:self.scope.clone()?,view_generation:self.view_generation,generation:self.generation,reference:self.reference.clone(),expected:self.expected.clone()})}
@@ -63,16 +74,22 @@ impl Default for RetainedGraph{
 }
 impl RetainedGraph{
  pub fn saved_selection(&mut self,view:&Investigation)->Result<Option<crate::saved_graph::SavedGraph>,String>{
-  self.state.sync(view);if self.state.reference.is_none(){return Ok(None);}
+  self.state.sync(view);
+  if self.state.review_dirty{return Err("saved_graph_review_pending".into());}
+  if self.state.reference.is_none(){
+   return if self.state.review.is_some(){Err("saved_graph_review_selection_required".into())}else{Ok(None)};
+  }
   let scope=self.state.scope.as_ref().ok_or("saved_graph_unavailable")?;
   let graph=self.state.graph.as_ref().ok_or("saved_graph_pending_or_unavailable")?;
   let detail=self.state.detail.as_ref().ok_or("saved_graph_pending_or_unavailable")?;
-  Ok(Some(crate::saved_graph::SavedGraph::pin(scope,graph,detail)?))
+  Ok(Some(crate::saved_graph::SavedGraph::pin_with_review(scope,graph,detail,self.state.review.clone())?))
  }
  pub fn install_saved(&mut self,view:&Investigation,saved:&crate::saved_graph::SavedGraph,graph:Value,detail:Value)->Result<(),String>{
   let scope=view.projection.as_ref().and_then(Scope::from_projection).filter(|_|!view.loading).ok_or("saved_graph_unavailable")?;
   saved.verify(&scope,&graph,&detail)?;
   self.state.sync(view);self.state.reference=Some(saved.record_ref.clone());self.state.expected=Some(saved.graph_digest.clone());self.state.request();
+  self.state.review=saved.review.clone();self.state.review_input=saved.review.as_ref().map(|r|r.effective_at.clone()).unwrap_or_default();
+  self.state.review_dirty=false;self.state.review_error=None;
   self.state.graph=Some(graph);self.state.detail=Some(detail);self.state.wanted=false;self.last_checked=Some(Instant::now());Ok(())
  }
  pub fn clear_saved(&mut self,view:&Investigation){self.state.sync(view);self.reload();self.last_checked=None;}
@@ -80,8 +97,10 @@ impl RetainedGraph{
  pub fn detail(&self)->Option<&Value>{self.state.detail.as_ref()}
  pub fn error(&self)->Option<&str>{self.state.error.as_deref()}
  pub fn selected(&self)->Option<&str>{self.state.reference.as_deref()}
+ pub fn review_time(&self)->Option<&str>{self.state.review.as_ref().map(|r|r.effective_at.as_str())}
+ pub fn set_review_time(&mut self,view:&Investigation,time:Option<&str>)->Result<(),String>{self.state.sync(view);self.state.set_review(time)}
  pub fn select(&mut self,id:&str)->Result<(),String>{self.state.select(id)}
- pub fn reload(&mut self){self.state.reference=None;self.state.expected=None;self.state.request();}
+ pub fn reload(&mut self){self.state.reference=None;self.state.expected=None;self.state.clear_review();self.state.request();}
  pub fn poll(&mut self,view:&Investigation){
   self.state.sync(view);let response=self.response.lock().ok().and_then(|mut slot|slot.take());
   if let Some((work,value))=response{
@@ -104,18 +123,33 @@ impl RetainedGraph{
   if self.state.scope.is_none(){ui.label("No admitted graph scope is available.");}
   if self.state.wanted||self.active.as_ref().is_some_and(|w|self.state.work().as_ref()==Some(w)){ui.label("Checking original graph records and current permission…");}
   if let Some(e)=&self.state.error{ui.label(format!("Graph unavailable: {e}"));}
+  ui.label("Review testimony effective at");
+  if ui.add_enabled(self.state.graph.is_some(),egui::TextEdit::singleline(&mut self.state.review_input)
+   .char_limit(64).hint_text("YYYY-MM-DDTHH:mm:ss.sssZ")).changed(){self.state.review_dirty=true;self.state.review_error=None;}
+  if ui.add_enabled(self.state.graph.is_some(),egui::Button::new("Apply review time")).clicked(){
+   let input=self.state.review_input.clone();
+   if let Err(e)=self.state.set_review(if input.is_empty(){None}else{Some(&input)}){self.state.review_dirty=true;self.state.review_error=Some(e);}
+  }
+  if ui.add_enabled(self.state.graph.is_some(),egui::Button::new("Clear review time")).clicked(){self.state.clear_review();}
+  if self.state.review_dirty{ui.label("Review time has unapplied changes. Apply or clear it before saving.");}
+  if let Some(e)=&self.state.review_error{ui.label(format!("Review time unavailable: {e}"));}
   let mut selected=None;
   if let Some(g)=&self.state.graph{
    egui::ScrollArea::vertical().id_salt("retained-domain-graph").max_height(500.0).show(ui,|ui|{
-    selected=draw_value(ui,g,self.state.detail.as_ref(),self.selected());
+    selected=draw_value_with_review(ui,g,self.state.detail.as_ref(),self.selected(),self.state.review.as_ref().filter(|_|!self.state.review_dirty));
    });
   }
   if let Some(id)=selected{if let Err(e)=self.select(&id){self.state.error=Some(e);}}
  }
 }
 pub fn draw_value(ui:&mut egui::Ui,g:&Value,detail:Option<&Value>,selected:Option<&str>)->Option<String>{
+ draw_value_with_review(ui,g,detail,selected,None)
+}
+pub fn draw_value_with_review(ui:&mut egui::Ui,g:&Value,detail:Option<&Value>,selected:Option<&str>,review:Option<&crate::saved_graph::GraphReviewSelection>)->Option<String>{
  let mut selection=None;for k in ["product","projectionRef","inputCutoff","cutoff"]{ui.small(format!("{k}: {}",text(g,k)));}
- ui.label("No world-effective time selected. Active adjudication: not evaluated. Inference basis: not recorded.");
+ ui.label("Original graph: active adjudication is not evaluated. Inference basis: not recorded.");
+ if let Some(review)=review{selection=crate::review_time::draw(ui,g,review,selected);}
+ else{ui.label("No review time is selected. The availability cutoff stays separate.");}
  let nodes=g["nodes"].as_array().unwrap();
  let(width,height)=(ui.available_width().min(720.0).max(160.0),280.0);
  let(rect,_)=ui.allocate_exact_size(egui::vec2(width,height),egui::Sense::hover());let center=rect.center();
@@ -166,6 +200,62 @@ mod tests{
   let c:Value=serde_json::from_str(include_str!("../../../contracts/golden-vectors/domain-graph-display-corpus.json")).unwrap();
   let s=&c["scope"];let scope=Scope{product:text(s,"product").into(),projection_ref:text(s,"projectionRef").into(),cutoff:text(s,"cutoff").into(),input_cutoff:text(s,"inputCutoff").into()};
   (State{scope:Some(scope),..Default::default()},c["graph"].clone(),c["detail"].clone())
+ }
+ fn review_fixture()->(RetainedGraph,Investigation,Value,Value){
+  let(s,g,d)=fixture();let scope=s.scope.unwrap();
+  let view=Investigation{projection:Some(serde_json::json!({"dataMode":"recorded","parameters":[{"value":scope.product}],
+   "admissionRef":scope.projection_ref,"cutoff":scope.cutoff,"inputCutoff":scope.input_cutoff})),..Default::default()};
+  let mut graph=RetainedGraph::default();graph.state.sync(&view);graph.state.graph=Some(g.clone());graph.state.detail=Some(d.clone());
+  graph.state.reference=Some(text(&d["record"],"id").into());graph.state.expected=Some(codec::digest(&g).unwrap());graph.state.wanted=false;
+  (graph,view,g,d)
+ }
+ #[test]fn review_intent_survives_reads_but_not_new_views_and_cannot_save_without_original_selection(){
+  let(mut graph,mut view,g,d)=review_fixture();let original=graph.saved_selection(&view).unwrap().unwrap();
+  graph.set_review_time(&view,Some("2026-10-19T11:59:59.999Z")).unwrap();
+  let saved=graph.saved_selection(&view).unwrap().unwrap();assert_eq!(saved.graph_digest,original.graph_digest);
+  assert_eq!(saved.scope,original.scope);assert_eq!(saved.record_ref,original.record_ref);
+  graph.state.request();let pending=graph.state.work().unwrap();assert!(graph.saved_selection(&view).is_err());
+  graph.state.review_input="2026-10-19T08:00:00-04:00".into();graph.state.review_dirty=true;
+  assert!(graph.state.accept(&pending,Ok((g.clone(),Some(d.clone())))));
+  assert_eq!(graph.state.review_input,"2026-10-19T08:00:00-04:00");assert!(graph.saved_selection(&view).is_err());
+  graph.set_review_time(&view,Some("2026-10-19T08:00:00-04:00")).unwrap();
+  assert_eq!(graph.saved_selection(&view).unwrap().unwrap().review.unwrap().effective_at,"2026-10-19T08:00:00-04:00");
+  graph.state.request();let denied=graph.state.work().unwrap();graph.state.accept(&denied,Err("rights_blocked".into()));
+  assert!(graph.saved_selection(&view).is_err());assert_eq!(graph.review_time(),Some("2026-10-19T08:00:00-04:00"));
+  graph.state.graph=Some(g);graph.state.detail=Some(d);graph.state.reference=None;
+  assert_eq!(graph.saved_selection(&view).unwrap_err(),"saved_graph_review_selection_required");
+  graph.reload();assert!(graph.review_time().is_none()&&graph.state.review_input.is_empty());
+  view.generation+=1;graph.state.sync(&view);assert!(graph.saved_selection(&view).unwrap().is_none());
+ }
+ #[test]fn actual_review_input_apply_clear_and_pending_save_controls(){
+  fn frame(ctx:&egui::Context,graph:&mut RetainedGraph,view:&Investigation,events:Vec<egui::Event>)->egui::FullOutput{
+   ctx.run(egui::RawInput{screen_rect:Some(egui::Rect::from_min_size(egui::Pos2::ZERO,egui::vec2(1440.0,1100.0))),events,..Default::default()},
+    |ctx|{egui::CentralPanel::default().show(ctx,|ui|graph.draw(ui,view));})
+  }
+  fn pos(out:&egui::FullOutput,label:&str)->egui::Pos2{
+   let t=out.shapes.iter().find_map(|s|match &s.shape{egui::epaint::Shape::Text(t)if t.galley.job.text==label=>Some(t),_=>None}).expect(label);
+   t.pos+egui::vec2(12.0,6.0)
+  }
+  fn click(ctx:&egui::Context,graph:&mut RetainedGraph,view:&Investigation,pos:egui::Pos2){
+   frame(ctx,graph,view,vec![egui::Event::PointerMoved(pos),egui::Event::PointerButton{pos,button:egui::PointerButton::Primary,pressed:true,modifiers:egui::Modifiers::NONE}]);
+   frame(ctx,graph,view,vec![egui::Event::PointerButton{pos,button:egui::PointerButton::Primary,pressed:false,modifiers:egui::Modifiers::NONE}]);
+  }
+  let(mut graph,view,_,_)=review_fixture();let ctx=egui::Context::default();
+  frame(&ctx,&mut graph,&view,vec![]);let output=frame(&ctx,&mut graph,&view,vec![]);
+  click(&ctx,&mut graph,&view,pos(&output,"YYYY-MM-DDTHH:mm:ss.sssZ"));
+  let output=frame(&ctx,&mut graph,&view,vec![egui::Event::Text("2026-10-19T11:59:59.999Z".into())]);
+  assert!(graph.state.review_dirty);assert!(graph.saved_selection(&view).is_err());
+  click(&ctx,&mut graph,&view,pos(&output,"Apply review time"));
+  assert_eq!(graph.review_time(),Some("2026-10-19T11:59:59.999Z"));
+  assert!(graph.saved_selection(&view).unwrap().unwrap().review.is_some());
+  let output=frame(&ctx,&mut graph,&view,vec![]);click(&ctx,&mut graph,&view,pos(&output,"Clear review time"));
+  assert!(graph.review_time().is_none());assert_eq!(graph.saved_selection(&view).unwrap().unwrap().schema,"wls.saved-graph-selection.v1");
+  let output=frame(&ctx,&mut graph,&view,vec![]);click(&ctx,&mut graph,&view,pos(&output,"YYYY-MM-DDTHH:mm:ss.sssZ"));
+  let output=frame(&ctx,&mut graph,&view,vec![egui::Event::Text("2026-10-19T12:00:00.1234Z".into())]);
+  click(&ctx,&mut graph,&view,pos(&output,"Apply review time"));
+  assert!(graph.state.review_dirty&&graph.state.review_error.is_some());assert!(graph.saved_selection(&view).is_err());
+  let output=frame(&ctx,&mut graph,&view,vec![]);click(&ctx,&mut graph,&view,pos(&output,"Clear review time"));
+  assert!(graph.saved_selection(&view).is_ok());
  }
  #[test]fn original_selection_late_reply_scope_and_access_are_fenced(){
   let(mut s,g,d)=fixture();s.request();let first=s.work().unwrap();s.request();

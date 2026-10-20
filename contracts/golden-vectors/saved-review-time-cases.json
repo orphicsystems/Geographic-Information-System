@@ -1,0 +1,475 @@
+[
+  {
+    "id": "exact original review time and graph",
+    "base": "v2",
+    "patches": [],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "legacy profile remains unchanged",
+    "base": "v1",
+    "patches": [],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "legacy rejects explicit null review",
+    "base": "v1",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review"
+        ],
+        "value": null
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "legacy rejects nonnull review",
+    "base": "v1",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review"
+        ],
+        "value": {
+          "schema": "wls.original-review-time.v1",
+          "effectiveAt": "2026-10-19T12:00:00Z"
+        }
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 requires review",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review"
+        ],
+        "remove": true
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects null review",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review"
+        ],
+        "value": null
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects array review",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review"
+        ],
+        "value": []
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects extra review field",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "authority"
+        ],
+        "value": "invented"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects extra selection field",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "effectiveAt"
+        ],
+        "value": "2026-10-19T12:00:00Z"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects wrong profile",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "schema"
+        ],
+        "value": "wls.original-review-time.v2"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 requires profile",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "schema"
+        ],
+        "remove": true
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 requires explicit time",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "remove": true
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects null",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": null
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects number",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": 42
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects empty",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": ""
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects blank",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": " "
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects date only",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": "2026-10-19"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects unsupported precision",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": "2026-10-19T12:00:00.1234Z"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects impossible date",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": "2026-02-30T00:00:00Z"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects leap second",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": "2026-10-19T12:00:60Z"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  },
+  {
+    "id": "v2 preserves 2026-10-19T12:00:00-00:00",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": "2026-10-19T12:00:00-00:00"
+      }
+    ],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "v2 preserves 2026-10-19T00:00:00Z",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": "2026-10-19T00:00:00Z"
+      }
+    ],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "v2 preserves 2026-10-19T11:59:59.999Z",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": "2026-10-19T11:59:59.999Z"
+      }
+    ],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "v2 preserves 2026-10-19T12:00:00+00:00",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": "2026-10-19T12:00:00+00:00"
+      }
+    ],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "v2 preserves 2026-10-19T08:00:00.125-04:00",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "review",
+          "effectiveAt"
+        ],
+        "value": "2026-10-19T08:00:00.125-04:00"
+      }
+    ],
+    "valid": true,
+    "restore": true
+  },
+  {
+    "id": "v2 rejects original graph substitution",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "graph",
+        "path": [
+          "limitations",
+          "0"
+        ],
+        "value": "Changed source disclosure"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects original content substitution",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "detail",
+        "path": [
+          "content",
+          "value"
+        ],
+        "value": "Changed source"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects changed commitment",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "graphDigest"
+        ],
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects changed purpose",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "purpose"
+        ],
+        "value": "different purpose"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects changed projection",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "projectionRef"
+        ],
+        "value": "different:projection"
+      }
+    ],
+    "valid": true,
+    "restore": false
+  },
+  {
+    "id": "v2 rejects changed cutoff",
+    "base": "v2",
+    "patches": [
+      {
+        "target": "saved",
+        "path": [
+          "scope",
+          "cutoff"
+        ],
+        "value": "2026-10-20T00:00:00Z"
+      }
+    ],
+    "valid": false,
+    "restore": false
+  }
+]

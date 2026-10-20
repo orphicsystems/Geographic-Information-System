@@ -99,7 +99,7 @@ impl Investigation {
     }
     pub fn restore(&mut self, saved: SavedView) -> Result<(), String> {
         let current = self.saved()?;
-        if !matches!(saved.schema.as_str(),"wls.view.v1"|"wls.view.v2"|"wls.view.v3"|"wls.view.v4")
+        if !matches!(saved.schema.as_str(),"wls.view.v1"|"wls.view.v2"|"wls.view.v3"|"wls.view.v4"|"wls.view.v5")
             || saved.projection_id != current.projection_id
             || saved.release_ref != current.release_ref
             || saved.cutoff != current.cutoff

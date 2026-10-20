@@ -57,11 +57,11 @@ fn prepare(view:SavedView)->Result<PreparedView,String>{
 #[derive(Resource)]
 pub struct SavedViews{tx:SyncSender<Request>,latest:Arc<Mutex<Option<Response>>>}
 fn validate(view:&SavedView)->Result<(),String>{
- if !matches!(view.schema.as_str(),"wls.view.v1"|"wls.view.v2"|"wls.view.v3"|"wls.view.v4")||view.schema=="wls.view.v1"&&view.read.is_some()||!matches!(view.product.as_str(),"corridor"|"materials"|"procurement")||view.projection_id.is_empty()||view.projection_id.len()>256||view.selected_id.as_ref().is_some_and(|id|id.len()>256){return Err("saved_view_contract".into());}
- if !matches!(view.schema.as_str(),"wls.view.v3"|"wls.view.v4")&&view.scientific.is_some()||view.schema=="wls.view.v3"&&view.scientific.is_none(){return Err("saved_view_contract".into());}
- if (view.schema=="wls.view.v4")!=view.graph.is_some(){return Err("saved_view_contract".into());}
+ if !matches!(view.schema.as_str(),"wls.view.v1"|"wls.view.v2"|"wls.view.v3"|"wls.view.v4"|"wls.view.v5")||view.schema=="wls.view.v1"&&view.read.is_some()||!matches!(view.product.as_str(),"corridor"|"materials"|"procurement")||view.projection_id.is_empty()||view.projection_id.len()>256||view.selected_id.as_ref().is_some_and(|id|id.len()>256){return Err("saved_view_contract".into());}
+ if !matches!(view.schema.as_str(),"wls.view.v3"|"wls.view.v4"|"wls.view.v5")&&view.scientific.is_some()||view.schema=="wls.view.v3"&&view.scientific.is_none(){return Err("saved_view_contract".into());}
+ if matches!(view.schema.as_str(),"wls.view.v4"|"wls.view.v5")!=view.graph.is_some(){return Err("saved_view_contract".into());}
  if let Some(science)=&view.scientific{science.validate(&view.product,&view.cutoff)?;}
- if let Some(graph)=&view.graph{graph.validate(&view.product,&view.cutoff)?;}
+ if let Some(graph)=&view.graph{graph.validate(&view.product,&view.cutoff)?;if (view.schema=="wls.view.v5")!=graph.review.is_some(){return Err("saved_view_contract".into());}}
  if let Some(read)=&view.read{read.validate(&view.product,&view.cutoff)?;}Ok(())
 }
 #[cfg(test)]
@@ -90,8 +90,8 @@ fn perform_guarded(path:&PathBuf,request:Request,expires:Option<std::time::Insta
    if raw.len()>16384{return Err("saved_view_size_limit".into());}
    let wire=std::str::from_utf8(&raw).map_err(|_|"saved_view_schema")?;
    let value=crate::codec::parse(wire).map_err(|_|"saved_view_schema")?;
-   if !matches!(value["schema"].as_str(),Some("wls.view.v3"|"wls.view.v4"))&&value.get("scientific").is_some()
-    ||value["schema"]!="wls.view.v4"&&value.get("graph").is_some(){return Err("saved_view_contract".into());}
+   if !matches!(value["schema"].as_str(),Some("wls.view.v3"|"wls.view.v4"|"wls.view.v5"))&&value.get("scientific").is_some()
+    ||!matches!(value["schema"].as_str(),Some("wls.view.v4"|"wls.view.v5"))&&value.get("graph").is_some(){return Err("saved_view_contract".into());}
    let view:SavedView=serde_json::from_value(value).map_err(|_|"saved_view_schema")?;
    validate(&view)?;
    Ok(Some(view))
@@ -245,6 +245,34 @@ impl SavedViews{
   let duplicate=wire.replacen("\"graphDigest\":","\"graphDigest\":\"duplicate\",\"graphDigest\":",1);
   fs::write(&path,duplicate).unwrap();assert!(perform(&path,Request::Load{generation:1}).is_err());
   fs::remove_dir_all(root).unwrap();
+ }
+ #[test]fn review_time_profile_is_closed_and_both_panes_restore_atomically(){
+  let (mut next,p,h,d,g,source)=graph_fixture();let original=next.clone();
+  let mut state=crate::view::Investigation{projection:Some(p.clone()),generation:12,..Default::default()};
+  state.restore(original.clone()).unwrap();
+  let mut science=crate::retained_science::RetainedScience::default();let mut graph=crate::retained_graph::RetainedGraph::default();
+  science.install_saved(&state,original.scientific.as_ref().unwrap(),h.clone(),d.clone()).unwrap();
+  graph.install_saved(&state,original.graph.as_ref().unwrap(),g.clone(),source.clone()).unwrap();
+  let scope=crate::retained_science::Scope::from_projection(&p).unwrap();
+  next.schema="wls.view.v5".into();next.graph=Some(crate::saved_graph::SavedGraph::pin_with_review(&scope,&g,&source,
+   Some(crate::saved_graph::GraphReviewSelection{schema:"wls.original-review-time.v1".into(),effective_at:"2026-10-19T08:00:00.125-04:00".into()})).unwrap());
+  assert!(validate(&next).is_ok());
+  let mut bad=next.clone();bad.schema="wls.view.v4".into();assert!(validate(&bad).is_err());
+  bad=original.clone();bad.schema="wls.view.v5".into();assert!(validate(&bad).is_err());
+  bad=next.clone();bad.graph=None;assert!(validate(&bad).is_err());
+  let prepare=|detail:serde_json::Value|PreparedView{view:next.clone(),projection:p.clone(),scientific:Some((h.clone(),d.clone())),
+   graph:Some((g.clone(),detail)),ready:std::time::Instant::now()};
+  let mut wrong=source.clone();wrong["content"]["value"]="Substituted original".into();
+  assert!(prepare(wrong).commit(&mut state,&mut science,&mut graph,12).is_err());
+  assert_eq!(graph.saved_selection(&state).unwrap(),original.graph);assert_eq!(science.saved_selection(&state).unwrap(),original.scientific);
+  prepare(source).commit(&mut state,&mut science,&mut graph,12).unwrap();
+  assert_eq!(graph.review_time(),Some("2026-10-19T08:00:00.125-04:00"));
+  assert_eq!(graph.saved_selection(&state).unwrap(),next.graph);assert_eq!(science.saved_selection(&state).unwrap(),next.scientific);
+  let root=std::env::temp_dir().join(format!("wls-review-view-{}",SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos()));let path=root.join("view.json");
+  perform(&path,Request::Save(next.clone())).unwrap();assert_eq!(perform(&path,Request::Load{generation:12}).unwrap().unwrap().graph,next.graph);
+  let bytes=fs::read(&path).unwrap();
+  assert!(perform_guarded(&path,Request::Save(original),Some(std::time::Instant::now()-std::time::Duration::from_secs(1))).is_err());
+  assert_eq!(fs::read(&path).unwrap(),bytes);fs::remove_dir_all(root).unwrap();
  }
 
 }

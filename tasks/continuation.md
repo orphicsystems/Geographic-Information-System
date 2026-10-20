@@ -682,3 +682,8 @@ Read docs/qualification/saved-graph/report.md and verification.json. Frozen sour
 ## Original corridor incident tracks checkpoint
 
 Read docs/qualification/corridor-tracks/report.md and verification.json. Frozen source `sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827` passes all nine stages (818 Python / 952 Node / 102 Rust), same-host offline reconstruction, 219 upstream pins, 17 rebind tests and a private archive. CPU corridor and original-product browser/native walks pass, as do saved-scientific and exact-time browser regressions. Continue shared semantic/as-of coordination, graph adjudication/inference provenance and broader independent engineering. Release remains NO-GO with 83 open gates.
+
+
+## Original review-time checkpoint
+
+Read docs/qualification/review-time/report.md and verification.json. Frozen source `sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7` passes all nine stages (818 Python / 1022 Node / 108 Rust), same-host offline reconstruction, 219 upstream pins, 17 rebind tests and a private archive. New and legacy graph browser/native restart/revocation walks, saved-scientific and exact-time browser regressions pass. Continue shared semantic/as-of coordination, complete physical graph semantics/inference provenance and broader independent engineering. Release remains NO-GO with 83 open gates.

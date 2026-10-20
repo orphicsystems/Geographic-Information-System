@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:a90e3b4b60f4830bc13f14fdb87693de154b122a4a3039472026b9de3bd51827",
+  "revision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -1016,6 +1016,10 @@
       "sha256": "4b5cc9a55c8f8b913a7e4ba5fdbf7b25c7ebeabe5e716ff8afeba1ab24803260"
     },
     {
+      "path": "apps/bevy-dashboard/examples/review_time.rs",
+      "sha256": "4510633e4ff0c15dadbe058529a6be5bea2ab78984024812533d7a551a7277f9"
+    },
+    {
       "path": "apps/bevy-dashboard/examples/saved_graph.rs",
       "sha256": "604b0be3c0afed8ad0a2888a4042b4876c8b6ef61f4de78411c39a9885a3b427"
     },
@@ -1057,11 +1061,11 @@
     },
     {
       "path": "apps/bevy-dashboard/src/lib.rs",
-      "sha256": "4ccbc197328fe1d50c122ddbaccc7399deafb2c09d45e39048098ea4410cf28e"
+      "sha256": "ec6b7e9bace073d36c792431ed9e200a731984094c4ec1d5a51ec7735a3d3b55"
     },
     {
       "path": "apps/bevy-dashboard/src/main.rs",
-      "sha256": "ac2b57c1a54d556719ea350d1bdf9e26e1795cfe9f3a4b0d74a5bf13a3a527e5"
+      "sha256": "9fe9c2114950072b75d870c5cf28e4700489db7bd682f25b2910edc47c46ab7b"
     },
     {
       "path": "apps/bevy-dashboard/src/map_bridge.rs",
@@ -1097,7 +1101,7 @@
     },
     {
       "path": "apps/bevy-dashboard/src/retained_graph.rs",
-      "sha256": "cb93989177fbb5cc58cf135c30a942cd2734ec5e69e9afbda73a1f8635581250"
+      "sha256": "17c43c6e12919c80ceb0148e0bd42d11fc3318b0d56858b9079f3086bdd6ffe8"
     },
     {
       "path": "apps/bevy-dashboard/src/retained_science.rs",
@@ -1108,8 +1112,12 @@
       "sha256": "fba28d282c4466feaad2615d96fbf0e1785bcf1598ec80d190e110b3539acb90"
     },
     {
+      "path": "apps/bevy-dashboard/src/review_time.rs",
+      "sha256": "dd6d6c7a994bda71d248aeddd1ad000c64f2bcf37f0dd32982df50815dbf9794"
+    },
+    {
       "path": "apps/bevy-dashboard/src/saved_graph.rs",
-      "sha256": "70346f9e811702f52178a61fd2610220a487c6e70d586666d8407e27ed9bcc47"
+      "sha256": "92e7a4dd69a9e4ce903893e0df6c8dc14409e3cae159c5c3850f99fad508c7bd"
     },
     {
       "path": "apps/bevy-dashboard/src/saved_read.rs",
@@ -1121,7 +1129,7 @@
     },
     {
       "path": "apps/bevy-dashboard/src/saved_views.rs",
-      "sha256": "a2df6f6240f3a26ae1398432a161caa0a318b98c157ce3f04d903c4ad737bd47"
+      "sha256": "68638bb9bc26af1d865dc7eae4b7f060d2b74fd54f246a34ba9918c4556ad89b"
     },
     {
       "path": "apps/bevy-dashboard/src/scientific.rs",
@@ -1129,7 +1137,7 @@
     },
     {
       "path": "apps/bevy-dashboard/src/view.rs",
-      "sha256": "f1d526ebfe9e5ec07d6686c94d181549bf2de9100626e7f37ac522ed6ddf28cb"
+      "sha256": "8a247089904ad70541067e8d147c3646559f61994743835b01715726f234bbef"
     },
     {
       "path": "apps/map-workbench/annotation-panel.ts",
@@ -1137,11 +1145,11 @@
     },
     {
       "path": "apps/map-workbench/app.ts",
-      "sha256": "7283f6b05e6d987e5191da401eec1b2436000e76b4c08ceacde0e37da5fbd96d"
+      "sha256": "78cc67ef48df8a84911d985da5a208bff5b38298f010a62642deb5dab672f78e"
     },
     {
       "path": "apps/map-workbench/domain-graph.ts",
-      "sha256": "95dad29611e71061f052c097fad5a51a9ace676354af711745578a194463f4f6"
+      "sha256": "c18c4fdb9d8b95fb7e0828cfea648c389759372dc567e65075c4ad89ac01890a"
     },
     {
       "path": "apps/map-workbench/execution-panel.ts",
@@ -1158,6 +1166,10 @@
     {
       "path": "apps/map-workbench/graph-paths.ts",
       "sha256": "3daf2ca8bb4a589370052cf24fd2fcffe078d9a516c6b6971687f26bc65aa06f"
+    },
+    {
+      "path": "apps/map-workbench/graph-review-controls.ts",
+      "sha256": "d10a3cb7a72477cd99ab669ba70efffe9d2d02dcb9e16454ab2fe4575d12fcc6"
     },
     {
       "path": "apps/map-workbench/index.html",
@@ -1205,7 +1217,7 @@
     },
     {
       "path": "apps/map-workbench/style.css",
-      "sha256": "1158aa74bbbfee9ab7fbaf2b2bae6d7b02c6fb5bf4e6c5336027a6c15c69b004"
+      "sha256": "bccbd812b039e40bd08d7cfb78552f010a86168e554a8e56cabda99ed255d73b"
     },
     {
       "path": "apps/map-workbench/time-navigation.ts",
@@ -1292,8 +1304,16 @@
       "sha256": "e42f7ab17cfe9bdbd9524604ef563611626a19bb0cea661930abeaf1b96a4447"
     },
     {
+      "path": "contracts/golden-vectors/review-time-cases.json",
+      "sha256": "e09edb944a145adf22feccd472c295b4be829bcebc1c0d73187c25b04afce705"
+    },
+    {
       "path": "contracts/golden-vectors/saved-graph-cases.json",
       "sha256": "d1a414d93d0e70c819d1b9792793a236458b0889bacc6fdde95109a875e1da69"
+    },
+    {
+      "path": "contracts/golden-vectors/saved-review-time-cases.json",
+      "sha256": "b15e70d4c8206ad12569a1cdbbaa0f97f29a75d01448d1579fb2147ba39e40e6"
     },
     {
       "path": "contracts/golden-vectors/saved-scientific-cases.json",
@@ -1432,8 +1452,12 @@
       "sha256": "015af1b07585116d48a5a815a6ea10f36725cc9e5206e99ea94dce021d650ce0"
     },
     {
+      "path": "contracts/map-workbench/review-time.ts",
+      "sha256": "1756c771704051825cd0f77456cfd1160930e5a135a36868be5947991fe527ea"
+    },
+    {
       "path": "contracts/map-workbench/saved-graph.ts",
-      "sha256": "7e5ac4610f46901d5850e293b2f91351b8fffe29e4b2758bfca45d8736891ecc"
+      "sha256": "da9d0912dc74831d58c9f98680fe7ba41cfbfbf1087d2806264efdd29426c88f"
     },
     {
       "path": "contracts/map-workbench/saved-scientific.ts",
@@ -2017,11 +2041,11 @@
     },
     {
       "path": "services/map-browser-bff/saved-investigation.mjs",
-      "sha256": "fe7ccc1c23f824e09caeec8a903083fc7ddd02112c8a60691e5201909032aac8"
+      "sha256": "b2fc04abfd55efd694a64d250bfccef2ca4eaca72d6f2e938f9ccad52f121861"
     },
     {
       "path": "services/map-browser-bff/server.mjs",
-      "sha256": "b66e6fcc0326d3836a8bacfa3b8042448f416bd0761c8e08043ac245871d064c"
+      "sha256": "32a930383e7cf4673ade973e1e48c0fcc634754cd24e341aff37b1aacb329eab"
     },
     {
       "path": "services/pipeline/access.mjs",
@@ -2660,12 +2684,20 @@
       "sha256": "c8b79da88f3fa3cdf21a12392267149ee9b15e7f66b14e95671bf1a9e137ad82"
     },
     {
+      "path": "tests/review-time.test.mjs",
+      "sha256": "626479ba23b65f151d079870ce9a394b164c30a4e41b01a3f6fdbd5ceb8368bf"
+    },
+    {
       "path": "tests/saved-graph-bff.test.mjs",
-      "sha256": "71e7de254212a392de8c5c174c82004e49d123a793b4f19bdaa6fc94a5b72062"
+      "sha256": "cbd18131bd8405c67f75d5edbe2a0834f95d96d89b7d36c554c93517369c73b7"
     },
     {
       "path": "tests/saved-graph.test.mjs",
       "sha256": "fad2f023ebadc5c14261755bf492025318710ce982ac87dbf8b4754bdd739ca6"
+    },
+    {
+      "path": "tests/saved-review-time.test.mjs",
+      "sha256": "694cc2b12af629e1a29fdd84bc6d60a3dfe998e17f59a2d53864bc44b1ed0202"
     },
     {
       "path": "tests/saved-scientific-bff.test.mjs",
@@ -3032,6 +3064,10 @@
       "sha256": "f74d01f32699da5c7d52d6896486bd2157394232f0680393aacb6e53d88ccece"
     },
     {
+      "path": "tools/browser_review_time_walkthrough.mjs",
+      "sha256": "09a50338e29b14f8c358c864b81844b9e8a0471a8bb0c635613b9b7cf80b7421"
+    },
+    {
       "path": "tools/browser_saved_graph_walkthrough.mjs",
       "sha256": "3c70bfef50f75f14324b6866e7c1cf61a83e2a8532716afae271311050832f36"
     },
@@ -3214,6 +3250,10 @@
     {
       "path": "tools/native_receipt_results_walkthrough.mjs",
       "sha256": "43ddcf8d66eb7d8907883fdbe14568079dcbe4c90e7244bd880a938fe4154ed0"
+    },
+    {
+      "path": "tools/native_review_time_walkthrough.mjs",
+      "sha256": "c09f7097ecb1ad76999ef11a47ee8a4fce36c8e2839d15f648461de6da43cb75"
     },
     {
       "path": "tools/native_saved_graph_walkthrough.mjs",

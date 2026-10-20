@@ -21,7 +21,7 @@ import {mapTime} from '../../contracts/map-workbench/time.ts';
 import {domainGraph,graphRecord} from '../../contracts/map-workbench/domain-graph.ts';
 import {scientificHistory,scientificDetail} from '../../contracts/map-workbench/scientific.ts';
 import {pinScientific,verifySavedScientific} from '../../contracts/map-workbench/saved-scientific.ts';
-import {pinGraph,verifySavedGraph} from '../../contracts/map-workbench/saved-graph.ts';
+import {pinGraph,verifySavedGraph,withGraphReview} from '../../contracts/map-workbench/saved-graph.ts';
 import {AnnotationStore} from './annotations.mjs';
 import {deliveryPermit} from '../pipeline/delivery-permit.mjs';
 import {createAssetTransport,AssetTransportError} from './assets.mjs';
@@ -550,7 +550,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     const session=sessions.get(req.headers['x-wls-session']);
     if(req.method==='POST'&&url.pathname==='/api/saved-view'){
      const input=await body(req),keys=Object.keys(input).sort().join(',');
-     if(!['projectionId','narrative,projectionId,readRequestId','narrative,projectionId,readRequestId,scientificRef','graphRef,narrative,projectionId,readRequestId,scientificRef'].includes(keys)||input.projectionId!==projection?.id||state.cutoff!==projection.cutoff)throw Error('saved-projection-binding');
+     if(!['projectionId','narrative,projectionId,readRequestId','narrative,projectionId,readRequestId,scientificRef','graphRef,narrative,projectionId,readRequestId,scientificRef','graphRef,graphReviewAt,narrative,projectionId,readRequestId,scientificRef'].includes(keys)||input.projectionId!==projection?.id||state.cutoff!==projection.cutoff)throw Error('saved-projection-binding');
      const binding=projection,generation=state.generation,hasScience=Object.hasOwn(input,'scientificRef'),hasGraph=Object.hasOwn(input,'graphRef');
      const selection=session.scientificSelection;
      let scientific=null;
@@ -567,6 +567,10 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
        ||graphSelection.guard.comparison!==comparisonProjection||graphSelection.guard.product!==state.product)throw Error('saved-graph-binding');
       graph=graphSelection.saved;
      }
+     if(Object.hasOwn(input,'graphReviewAt')){
+      if(graph)graph=await withGraphReview(graph,graphSelection.guard.value,input.graphReviewAt);
+      else if(input.graphReviewAt!==null)throw Error('saved-graph-review-binding');
+     }
      let retainedRead=null,retainedGuard=null;
      if(input.readRequestId!==undefined&&input.readRequestId!==null){
       if(input.readRequestId!==session.savedRead?.request.request_id||typeof reader.reopenRetrieval!=='function')throw Error('saved-read-binding');
@@ -576,7 +580,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
       if(!checked.outputs?.length||checked.attempt_id!==retainedRead.attemptId||checked.semantic_snapshot_ref!==retainedRead.semanticSnapshot)throw Error('saved-read-unavailable');authorization.add(await reader.authorizeDelivery?.(checked));
      }
      const comparison=comparisonProjection;
-     const saved=savedInvestigation({schema:hasGraph?'wls.map-saved-view.v6':hasScience?'wls.map-saved-view.v5':'wls.map-saved-view.v4',...(hasScience?{scientific}:{}),...(hasGraph?{graph}:{}),state:{product:state.product,cutoff:binding.cutoff,projectionId:binding.id,selectedId:state.selectedId,camera:state.camera},projectionRef:binding.admissionRef??null,dataMode:binding.dataMode,readOnly:true,narrative:input.narrative===undefined?{title:'Saved investigation',note:''}:narrative(input.narrative),read:retainedRead,layerPresentation:currentPresentation(state.layers),comparison:projectionBinding(comparison,state.product)});
+     const saved=savedInvestigation({schema:graph?.schema==='wls.saved-graph-selection.v2'?'wls.map-saved-view.v7':hasGraph?'wls.map-saved-view.v6':hasScience?'wls.map-saved-view.v5':'wls.map-saved-view.v4',...(hasScience?{scientific}:{}),...(hasGraph?{graph}:{}),state:{product:state.product,cutoff:binding.cutoff,projectionId:binding.id,selectedId:state.selectedId,camera:state.camera},projectionRef:binding.admissionRef??null,dataMode:binding.dataMode,readOnly:true,narrative:input.narrative===undefined?{title:'Saved investigation',note:''}:narrative(input.narrative),read:retainedRead,layerPresentation:currentPresentation(state.layers),comparison:projectionBinding(comparison,state.product)});
      const science=await reopenScience(scientific,binding,authorization,savedOptions);
      const graphRead=await reopenGraph(graph,binding,authorization,savedOptions);
      const guard=async()=>{

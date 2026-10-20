@@ -246,7 +246,7 @@ el('read-recipe').onchange=()=>{changedRead();const r=readRecipes.find(r=>r.id==
 el('save').onclick=()=>{timeNavigation?.flush();timeNavigation?.cancel();void enqueue(async()=>{try{
  await flushLayerIntent();
  if(!projection)throw Error('No pinned investigation');
- await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId,scientificRef:scientificPanel?.savedReference()??null,graphRef:domainGraphPanel?.savedReference()??null},12000);status('Saved pinned investigation, private note and retained read references.');
+ await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId,scientificRef:scientificPanel?.savedReference()??null,...(domainGraphPanel?.savedIntent()??{graphRef:null,graphReviewAt:null})},12000);status('Saved pinned investigation, private note and retained read references.');
 }catch(e){status(String(e));}});};
 async function restoreView(path='/api/saved-view/restore',payload:unknown={},annotationRefs:string[]=[]){stopTime();const generation=++requestGeneration;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate();viewRestores++;return enqueue(async()=>{try{
  if(generation!==requestGeneration)return;
@@ -297,7 +297,7 @@ el('narrative-previous').onclick=()=>{if(narrativeState?.parentRef)void enqueue(
 async function saveNarrativeStep(action:'append'|'replace',index?:number,parentRef=narrativeState?.ref??null){timeNavigation?.flush();timeNavigation?.cancel();return enqueue(async()=>{try{
  await flushLayerIntent();
  if(!projection)throw Error('Select an available investigation first');
- await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId,scientificRef:scientificPanel?.savedReference()??null,graphRef:domainGraphPanel?.savedReference()??null},12000);
+ await api('/api/saved-view',{projectionId:projection.id,narrative:{title:(el('investigation-title') as HTMLInputElement).value,note:(el('investigation-note') as HTMLTextAreaElement).value},readRequestId:completedReadId,scientificRef:scientificPanel?.savedReference()??null,...(domainGraphPanel?.savedIntent()??{graphRef:null,graphReviewAt:null})},12000);
  renderNarrative(await api('/api/narrative',action==='append'?{action,parentRef,title:(el('narrative-title') as HTMLInputElement).value}:{action,parentRef,index},12000));
 }catch(e){el('narrative-status').textContent='Step could not be saved · '+String(e);}});}
 el('narrative-append').onclick=()=>void saveNarrativeStep('append');

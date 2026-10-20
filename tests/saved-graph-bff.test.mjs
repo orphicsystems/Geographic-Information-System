@@ -36,7 +36,7 @@ async function fixture(t,options={}){
  const session=await send('/api/session',{client:'map-workbench'});headers={origin,'content-type':'application/json','x-wls-session':session.value.sessionToken};
  const load=()=>send('/api/projection?'+new URLSearchParams({product:scope.product,cutoff:scope.cutoff}));
  const select=async()=>{assert.equal((await send('/api/domain-graph')).status,200);assert.equal((await send('/api/domain-record?ref='+encodeURIComponent(reference))).status,200);};
- const save=(ref=reference)=>send('/api/saved-view',{projectionId:projection.id,narrative:{title:'Pinned graph selection',note:'Private graph note'},readRequestId:null,scientificRef:null,graphRef:ref});
+ const save=(ref=reference,...review)=>send('/api/saved-view',{projectionId:projection.id,narrative:{title:'Pinned graph selection',note:'Private graph note'},readRequestId:null,scientificRef:null,graphRef:ref,...(review.length?{graphReviewAt:review[0]}:{})});
  return {root,send,load,select,save,reads,projection,deny(){revoked=true;},change(){changed=true;},empty(){empty=true;},hook(fn){hook=fn;},
   hold(){let arrive,release;const arrived=new Promise(r=>arrive=r),wait=new Promise(r=>release=r);hold={arrive,wait};t.after(release);return {arrived,release};}};
 }
@@ -137,4 +137,54 @@ test('an older state poll cannot apply the replaced full graph guard',async t=>{
  const pending=f.send('/api/state');await arrived;await f.send('/api/domain-graph');release();
  const response=await pending;assert.equal(response.status,400);assert.equal(response.value.code,'stale-retained-view');
  f.hook(null);assert.equal((await f.send('/api/domain-record?ref='+encodeURIComponent(reference))).status,200);
+});
+test('review time is additive exact view intent across fresh sessions and narrative steps',async t=>{
+ const f=await fixture(t);await f.load();await f.select();
+ const at='2026-10-19T08:00:00.125-04:00',original=await pinGraph(corpus.graph,corpus.detail,scope);
+ const result=await f.save(reference,at);assert.equal(result.status,200);
+ assert.equal(result.value.schema,'wls.map-saved-view.v7');
+ assert.deepEqual(result.value.graph,{...original,schema:'wls.saved-graph-selection.v2',review:{schema:'wls.original-review-time.v1',effectiveAt:at}});
+ const bytes=await readFile(f.root+'/saved-view.json');
+ assert(!bytes.includes(Buffer.from(corpus.detail.content.value)));
+ const narrative=await f.send('/api/narrative',{action:'append',parentRef:null,title:'Review time steps'});assert.equal(narrative.status,200);
+ const fresh=await fixture(t,{root:f.root});const restored=await fresh.send('/api/saved-view/restore',{});assert.equal(restored.status,200);
+ assert.deepEqual(restored.value.saved.graph,result.value.graph);
+ // A legacy caller that does not provide a new time preserves restored intent.
+ assert.deepEqual((await fresh.save()).value.graph,result.value.graph);
+ assert.deepEqual((await fresh.save(reference,null)).value.graph,original);
+ assert.equal(JSON.parse(await readFile(f.root+'/saved-view.json')).schema,'wls.map-saved-view.v6');
+ const step=await fresh.send('/api/narrative/restore',{ref:narrative.value.ref,index:0});assert.equal(step.status,200);
+ assert.deepEqual(step.value.saved.graph,result.value.graph);
+ assert.deepEqual((await fresh.save()).value.graph,result.value.graph);
+ assert.deepEqual(await readFile(f.root+'/saved-view.json'),bytes);
+});
+test('new review profiles remain closed and require a delivered selected original record',async t=>{
+ const f=await fixture(t);await f.load();
+ const at='2026-10-19T12:00:00Z';
+ assert.equal((await f.save(reference,at)).status,400);
+ assert.equal((await f.save(null,at)).status,400);
+ await f.select();const result=await f.save(reference,at);assert.equal(result.status,200);
+ const before=await readFile(f.root+'/saved-view.json');
+ for(const bad of ['',null,{},42,'2026-10-19T12:00:00.0001Z','2026-10-19']){
+  if(bad===null)continue; // Explicit null is the supported clear operation.
+  assert.equal((await f.save(reference,bad)).status,400);
+  assert.deepEqual(await readFile(f.root+'/saved-view.json'),before);
+ }
+ const v=result.value;
+ for(const bad of [{...v,schema:'wls.map-saved-view.v6'},{...v,graph:null},
+  {...v,graph:{...v.graph,schema:'wls.saved-graph-selection.v1'}},
+  {...v,graph:{...v.graph,review:null}},{...v,graph:{...v.graph,review:{...v.graph.review,authority:'invented'}}}]){
+  assert.throws(()=>savedInvestigation(bad));
+ }
+ const held=f.hold(),pending=f.send('/api/domain-record?ref='+encodeURIComponent(reference));await held.arrived;
+ assert.equal((await f.save(reference,at)).status,400);assert.deepEqual(await readFile(f.root+'/saved-view.json'),before);
+ held.release();assert.equal((await pending).status,200);
+});
+test('review-time saves retain full graph revocation guards and prior file bytes',async t=>{
+ const f=await fixture(t);await f.load();await f.select();await f.save(reference,null);
+ const before=await readFile(f.root+'/saved-view.json');let checks=0;
+ f.hook(value=>{if(value.schema===corpus.graph.schema&&++checks===4)f.deny();});
+ assert.equal((await f.save(reference,'2026-10-19T12:00:00Z')).status,403);
+ assert.equal(checks,4);assert.deepEqual(await readFile(f.root+'/saved-view.json'),before);
+ assert.equal((await f.load()).status,200);
 });

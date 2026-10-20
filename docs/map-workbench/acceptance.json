@@ -47,11 +47,16 @@
       "task": "M05",
       "title": "Define temporal selection and atomic view state",
       "status": "partial",
-      "observed": "Shared exact availability profile and atomic generation/disconnection-fenced projection loads; displayed committed cutoff, retained comparison and saved precision verified on CPU.",
+      "observed": "Shared exact availability profile and atomic generation/disconnection-fenced projection loads; displayed committed cutoff, retained comparison and saved precision verified on CPU. Explicit original pinned reviewer-testimony time now remains separate from availability and survives exact saved graph restoration in both clients; original physical intervals and missing history remain unknown.",
       "nextAction": "Independent qualified effective interval/current-retained semantics, complete linked native panel and preview/committed state across all workflows.",
       "evidence": "docs/qualification/time-continuation/report.md",
       "dependencies": "M04; T08/T13/T36; F09/F11/F21.",
-      "governingOrder": "docs/map-workbench/work-order.md"
+      "governingOrder": "docs/map-workbench/work-order.md",
+      "reviewTimeEvidence": {
+        "revision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
+        "report": "docs/qualification/review-time/report.md",
+        "verification": "docs/qualification/review-time/verification.json"
+      }
     },
     {
       "task": "M06",

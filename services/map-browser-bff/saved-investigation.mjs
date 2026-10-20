@@ -21,11 +21,12 @@ export function savedInvestigation(value){
   const s=value.state;
   value={schema:'wls.map-saved-view.v2',state:{product:s.product,cutoff:s.cutoff,projectionId:s.projectionId,selectedId:s.selectedId,camera:s.camera},projectionRef:value.projectionRef,dataMode:value.dataMode,readOnly:value.readOnly,narrative:{title:'Saved investigation',note:''},read:null};
  }
- const hasGraph=value?.schema==='wls.map-saved-view.v6';
+ const hasReview=value?.schema==='wls.map-saved-view.v7';
+ const hasGraph=hasReview||value?.schema==='wls.map-saved-view.v6';
  const hasScience=hasGraph||value?.schema==='wls.map-saved-view.v5';
  const precise=hasScience||value?.schema==='wls.map-saved-view.v4';
  const hasLayers=precise||value?.schema==='wls.map-saved-view.v3';
- if(!fields(value,['schema','state','projectionRef','dataMode','readOnly','narrative','read',...(hasLayers?['layerPresentation','comparison']:[]),...(hasScience?['scientific']:[]),...(hasGraph?['graph']:[])])||!['wls.map-saved-view.v2','wls.map-saved-view.v3','wls.map-saved-view.v4','wls.map-saved-view.v5','wls.map-saved-view.v6'].includes(value.schema)||value.readOnly!==true)throw Error('saved-view-fields');
+ if(!fields(value,['schema','state','projectionRef','dataMode','readOnly','narrative','read',...(hasLayers?['layerPresentation','comparison']:[]),...(hasScience?['scientific']:[]),...(hasGraph?['graph']:[])])||!['wls.map-saved-view.v2','wls.map-saved-view.v3','wls.map-saved-view.v4','wls.map-saved-view.v5','wls.map-saved-view.v6','wls.map-saved-view.v7'].includes(value.schema)||value.readOnly!==true)throw Error('saved-view-fields');
  const s=value.state;
  if(!fields(s,['product','cutoff','projectionId','selectedId','camera'])||!['materials','corridor','procurement'].includes(s.product)||!text(s.projectionId)||s.selectedId!==null&&!text(s.selectedId)||!['recorded','synthetic-main'].includes(value.dataMode)||(value.dataMode==='recorded'?!text(value.projectionRef):value.projectionRef!==null))throw Error('saved-view-scope');
  const event={schema:'wls.map-event.v1',requestId:'saved:validate',session:'saved:inert',generation:0,capability:'view',origin:'restore'};
@@ -45,8 +46,10 @@ export function savedInvestigation(value){
  }
  if(hasGraph&&value.graph!==null){
   const graph=savedGraph(value.graph,s.product,s.cutoff);
-  if(value.dataMode!=='recorded'||graph.scope.projectionRef!==value.projectionRef)throw Error('saved-graph-scope');
+  if(value.dataMode!=='recorded'||graph.scope.projectionRef!==value.projectionRef
+   ||hasReview!==(graph.schema==='wls.saved-graph-selection.v2'))throw Error('saved-graph-scope');
  }
+ if(hasReview&&value.graph===null)throw Error('saved-graph-scope');
  if(value.read!==null){
   const r=value.read;
   if(value.dataMode!=='recorded'||!fields(r,['request','selection','attemptId','semanticSnapshot'])||!text(r.attemptId)||!text(r.semanticSnapshot))throw Error('saved-read-fields');

@@ -1,6 +1,7 @@
 import {domainGraph,graphRecord,verifyGraphContent} from '../../contracts/map-workbench/domain-graph.ts';
 import {pinGraph,verifySavedGraph,savedGraph,type SavedGraph} from '../../contracts/map-workbench/saved-graph.ts';
 import {browserDigest} from '../../contracts/browser-digest.ts';
+import {GraphReviewControls} from './graph-review-controls.ts';
 type Context={projection:any;product:string;generation:number;access:number};
 type Api=(path:string,body?:unknown,timeout?:number,signal?:AbortSignal)=>Promise<any>;
 export class DomainGraphPanel{
@@ -10,19 +11,24 @@ export class DomainGraphPanel{
  private body=document.createElement('div');private inspector=document.createElement('section');
  private selected:string|null=null;private links=new Map<HTMLButtonElement,string>();
  private selectedSaved?:SavedGraph;private selectedContext?:Context;
+ private graphContext?:Context;private review:GraphReviewControls;
  constructor(private host:HTMLElement,private context:()=>Context,private api:Api){
   this.button.textContent='Reload domain graph';this.button.onclick=()=>void this.refresh();
   this.status.setAttribute('role','status');this.status.setAttribute('aria-live','polite');
   this.inspector.setAttribute('aria-label','Original graph record');this.inspector.tabIndex=-1;
-  this.host.append(this.button,this.status,this.body,this.inspector);this.invalidate();
+  this.review=new GraphReviewControls(ref=>{const c=this.graphContext;if(c&&this.matches(c,this.epoch))void this.inspect(ref,c,this.epoch);},
+   ()=>!!this.graphContext&&this.matches(this.graphContext,this.epoch));
+  this.host.append(this.button,this.status,this.review.host,this.body,this.inspector);this.invalidate();
  }
  setEnabled(enabled:boolean){this.enabled=enabled;if(!enabled)this.invalidate('No retained graph is configured for this environment.');}
  invalidate(message='Graph awaits a committed retained view.'){
   this.epoch++;this.selection++;this.controller?.abort();this.detailController?.abort();this.controller=undefined;
   this.detailController=undefined;this.graph=null;this.selected=null;this.selectedSaved=undefined;this.selectedContext=undefined;this.links.clear();
+  this.graphContext=undefined;this.review.invalidate();
   this.body.replaceChildren();this.clearInspector();this.status.textContent=message;this.button.disabled=true;
  }
- unavailable(){const selected=this.selected;this.invalidate('Current graph access could not be checked. Reload to inspect it.');this.selected=selected;
+ unavailable(){const selected=this.selected,reviewIntent=this.review.hasIntent();this.invalidate('Current graph access could not be checked. Reload to inspect it.');this.selected=selected;
+  if(reviewIntent)this.review.retainUnavailableIntent();
   this.button.disabled=!this.enabled||this.disposed||!this.context().projection?.admissionRef;}
  private matches(c:Context,epoch:number){const now=this.context();return !this.disposed&&this.enabled&&epoch===this.epoch
   &&c.projection===now.projection&&c.product===now.product&&c.generation===now.generation&&c.access===now.access;}
@@ -32,6 +38,11 @@ export class DomainGraphPanel{
   if(!this.selectedSaved||!this.selectedContext||this.selectedSaved.recordRef!==this.selected
    ||!this.matches(this.selectedContext,this.epoch))throw Error('Selected original graph record is pending or unavailable.');
   return this.selected;
+ }
+ savedIntent(){
+  const graphReviewAt=this.review.savedTime(),graphRef=this.savedReference();
+  if(graphReviewAt!==null&&graphRef===null)throw Error('Select an exact original graph record before saving the review time.');
+  return {graphRef,graphReviewAt};
  }
  private note(host:HTMLElement,text:string){const p=document.createElement('p');p.textContent=text;host.append(p);}
  private link(host:HTMLElement,ref:string,label:string,c:Context,epoch:number){
@@ -52,10 +63,10 @@ export class DomainGraphPanel{
    if(expected&&(Object.keys(scope).some(k=>expected.scope[k as keyof typeof scope]!==scope[k as keyof typeof scope])
     ||expected.purpose!==g.purpose||await browserDigest(g)!==expected.graphDigest
     ||!g.records.some((r:any)=>r.id===expected.recordRef&&r.digest===expected.recordDigest)))throw Error('Original saved graph is unavailable.');
-   if(!this.matches(c,epoch))return;this.graph=g;
+   if(!this.matches(c,epoch))return;this.graph=g;this.graphContext=c;this.review.bind(g,scope,expected?.review);this.review.setSelected(this.selected);
    this.status.textContent=`Retained ${g.product} graph · ${g.nodes.length} nodes · ${g.relations.length} relationships`;
    this.note(this.body,'Projection: '+g.projectionRef+' · Input cutoff: '+g.inputCutoff+' · Availability cutoff: '+g.cutoff);
-   this.note(this.body,'No world-effective time is selected. Active adjudication is not evaluated. Relationship inference basis is not recorded.');
+   this.note(this.body,'Original graph: active adjudication is not evaluated. Relationship inference basis is not recorded. Review-time inspection keeps these original records intact.');
    const heading=document.createElement('h3');heading.textContent='Nodes and relationships';this.body.append(heading);
    // Every drawn element also has an ordinary keyboard-operable control below.
    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
@@ -89,15 +100,16 @@ export class DomainGraphPanel{
    this.body.append(disclosure);
    for(const s of g.limitations)this.note(this.body,s);
    if(expected)await this.inspect(expected.recordRef,c,epoch,expected);
-  }catch(error){if(this.matches(c,epoch)){this.graph=null;this.body.replaceChildren();this.clearInspector();this.status.textContent='Graph unavailable · '+String(error);}}
+  }catch(error){if(this.matches(c,epoch)){this.graph=null;this.graphContext=undefined;this.review.invalidate(true);this.body.replaceChildren();this.clearInspector();this.status.textContent='Graph unavailable · '+String(error);}}
   finally{if(this.matches(c,epoch))this.button.disabled=false;if(this.controller===controller)this.controller=undefined;}
  }
  private clearInspector(){for(const b of this.links.keys())if(this.inspector.contains(b))this.links.delete(b);this.inspector.replaceChildren();}
  private async inspect(ref:string,c:Context,epoch:number,saved?:SavedGraph){
   const graph=this.graph;if(!graph)return;const sequence=++this.selection;this.detailController?.abort();
   const controller=new AbortController();this.detailController=controller;this.selected=ref;this.selectedSaved=undefined;this.selectedContext=undefined;
-  this.clearInspector();this.note(this.inspector,'Checking original record and current access…');
+  this.clearInspector();this.review.setSelected(ref);this.note(this.inspector,'Checking original record and current access…');
   for(const[b,id]of this.links)b.setAttribute('aria-pressed',String(id===ref));
+  const initiatingFocus=document.activeElement;
   const current=()=>this.matches(c,epoch)&&sequence===this.selection&&this.graph===graph;
   try{
    const value=await this.api('/api/domain-record?ref='+encodeURIComponent(ref),undefined,10000,controller.signal);
@@ -114,9 +126,10 @@ export class DomainGraphPanel{
    else this.note(this.inspector,d.content.reason);
    for(const edge of graph.dependencies.filter((d:any)=>d.from===ref))
     this.link(this.inspector,edge.to,'Inspect original input '+edge.to,c,epoch);
-   this.inspector.focus({preventScroll:true});
+   // A completed read must not steal focus from newer keyboard work.
+   if(document.activeElement===initiatingFocus)this.inspector.focus({preventScroll:true});
   }catch(error){if(current()){this.clearInspector();this.note(this.inspector,'Record unavailable · '+String(error));}}
   finally{if(this.detailController===controller)this.detailController=undefined;}
  }
- dispose(){this.disposed=true;this.invalidate('Graph view closed.');this.button.onclick=null;}
+ dispose(){this.disposed=true;this.invalidate('Graph view closed.');this.review.dispose();this.button.onclick=null;}
 }

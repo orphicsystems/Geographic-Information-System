@@ -1,30 +1,30 @@
    Compiling wls-dashboard v0.1.0 (/workspace/World-Logistics-System/apps/bevy-dashboard)
-    Finished `test` profile [unoptimized] target(s) in 6.61s
+    Finished `test` profile [unoptimized] target(s) in 11.51s
      Running unittests src/lib.rs (target/debug/deps/rustgis_geom-b4ae215b2bb99fc2)
 
 running 10 tests
 test body::tests::bodies_scale_measurements_by_their_radius ... ok
-test tests::destination_lies_at_its_distance_and_bearing ... ok
 test tests::azimuthal_equidistant_keeps_distances_from_its_centre ... ok
-test tests::geodesic_destination_and_interpolation ... ok
+test tests::destination_lies_at_its_distance_and_bearing ... ok
 test tests::extent_ops ... ok
 test tests::haversine_paris_london ... ok
+test tests::geodesic_destination_and_interpolation ... ok
 test tests::nice_distances ... ok
-test tests::mercator_roundtrip ... ok
 test tests::ring_area_one_degree_square_at_equator ... ok
+test tests::mercator_roundtrip ... ok
 test triangulate::tests::concave_and_holed_polygons_cover_their_area ... ok
 
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.16s
 
      Running unittests src/lib.rs (target/debug/deps/wls_dashboard-19a88cdfc26cd739)
 
-running 67 tests
-test availability::tests::calendar_transitions_are_sparse_without_invented_zero_hours ... ok
+running 73 tests
 test availability::tests::exact_boundary_and_missing_unsupported_future_clocks_are_distinct ... ok
-test availability::tests::full_dates_never_merge_equal_hours_and_rows_remain_literal ... ok
+test availability::tests::calendar_transitions_are_sparse_without_invented_zero_hours ... ok
 test availability::tests::stale_response_cannot_replace_shown_calendar_or_selection ... ok
-test availability::tests::empty_unknown_invalid_cutoff_and_profile_bound_never_invent_counts ... ok
+test availability::tests::full_dates_never_merge_equal_hours_and_rows_remain_literal ... ok
 test codec::tests::unsigned_fields_use_numeric_policy_not_json_storage_variants ... ok
+test availability::tests::empty_unknown_invalid_cutoff_and_profile_bound_never_invent_counts ... ok
 test codec::tests::shared_golden_vectors ... ok
 test availability::tests::actual_ui_labels_full_date_cutoff_and_denominator ... ok
 test findings::tests::dimensions_scope_and_unknown_remain_distinct ... ok
@@ -33,43 +33,49 @@ test geography::tests::dateline_rebase_and_hidden_hemisphere ... ok
 test graph_paths::tests::actual_cpu_ui_reports_partial_scope_and_bounded_page_without_claiming_absence ... ok
 test corridor_tracks::tests::virtualized_corridor_widget_selects_exact_original_id_and_retains_absent_selection ... ok
 test graph_paths::tests::shared_vectors_reject_substitutions_and_preserve_distinct_revisions ... ok
+test graph_paths::tests::maximum_paths_are_preserved_and_larger_profiles_refuse ... ok
 test map_contract::tests::map_vectors_share_existing_canonical_policy ... ok
 test numeric::tests::shared_exact_number_vectors ... ok
 test product_analysis::tests::approximate_bar_and_exact_page_selection ... ok
-test graph_paths::tests::maximum_paths_are_preserved_and_larger_profiles_refuse ... ok
 test product_details::tests::names_do_not_create_revision_identity ... ok
 test product_details::tests::preserves_exact_strings_and_missing_fields ... ok
 test product_details::tests::ted_source_names_preserve_version_and_original_language ... ok
 test read_recipes::tests::shared_fixture_binds_host_scope_and_packet_budget ... ok
 test results::tests::receipt_age_uses_received_clock_and_real_calendar_without_fill ... ok
-test product_analysis::tests::shared_product_display_vectors ... ok
-test results::tests::sorting_is_stable_by_domain_id_and_unknown_age_never_becomes_fresh ... ok
 test results::tests::shared_receipt_result_vectors_preserve_clocks_order_and_page_scope ... ok
-test retained_analysis::tests::late_scope_reload_and_access_failure_cannot_restore_analysis ... ok
-test retained_graph::tests::original_selection_late_reply_scope_and_access_are_fenced ... ok
+test results::tests::sorting_is_stable_by_domain_id_and_unknown_age_never_becomes_fresh ... ok
 test results::tests::virtualized_widget_selects_exact_row_and_filter_does_not_replace_it ... ok
+test retained_analysis::tests::late_scope_reload_and_access_failure_cannot_restore_analysis ... ok
+test domain_graph::tests::shared_graph_contract_and_original_content_vectors ... ok
+test retained_graph::tests::original_selection_late_reply_scope_and_access_are_fenced ... ok
+test retained_graph::tests::review_intent_survives_reads_but_not_new_views_and_cannot_save_without_original_selection ... ok
+test retained_graph::tests::actual_review_input_apply_clear_and_pending_save_controls ... ok
 test retained_science::tests::microsecond_native_clocks_preserve_offsets_and_reject_invalid_calendar ... ok
-test retained_science::tests::cpu_egui_shows_receipt_scope_identities_and_dispositions ... ok
+test product_analysis::tests::shared_product_display_vectors ... ok
 test retained_science::tests::stale_same_scope_selection_and_view_generation_never_repopulate ... ok
 test retained_science::tests::view_navigation_clears_scientific_selection_before_render ... ok
 test retrieval_view::tests::changed_read_discards_delayed_response_and_revocation_clears_capabilities ... ok
 test retrieval_view::tests::native_page_preserves_request_identity_and_explicit_scope ... ok
 test retrieval_view::tests::native_search_is_document_read_only_and_purpose_explicit ... ok
-test domain_graph::tests::shared_graph_contract_and_original_content_vectors ... ok
 test retrieval_view::tests::path_pages_swap_with_their_read_and_clear_on_denial_or_changed_scope ... ok
 test retrieval_view::tests::retained_result_inspector_has_a_cpu_only_semantic_render_path ... ok
+test retained_science::tests::cpu_egui_shows_receipt_scope_identities_and_dispositions ... ok
 test retrieval_wire::tests::shared_wire_vectors ... ok
+test review_time::tests::actual_review_widget_links_exact_head_and_relationship ... ok
+test retained_science::tests::shared_display_contract_vectors ... ok
+test saved_graph::tests::shared_saved_graph_contract_cases ... ok
 test saved_read::tests::bookmark_is_pinned_to_scope_and_current_host_purpose ... ok
 test saved_read::tests::bookmark_rejects_old_capabilities_and_mixed_selection ... ok
 test saved_read::tests::reopen_response_must_keep_original_attempt_and_snapshot ... ok
-test saved_scientific::tests::shared_saved_selection_vectors ... ok
+test review_time::tests::shared_review_time_cases_preserve_original_graph_and_scoped_testimony ... ok
 test saved_views::tests::graph_and_scientific_restore_validate_together_before_any_pane_changes ... ok
 test saved_views::tests::native_graph_file_is_inert_closed_and_expired_preflight_cannot_replace_it ... ok
 test saved_views::tests::native_scientific_file_keeps_inert_identity_and_rejects_legacy_fields_and_duplicate_json ... ok
-test retained_science::tests::shared_display_contract_vectors ... ok
+test saved_scientific::tests::shared_saved_selection_vectors ... ok
 test saved_views::tests::native_v2_keeps_exact_typed_request_without_saved_delivery_capabilities ... ok
 test saved_views::tests::persistent_references_reopen_and_corrupt_view_refuses ... ok
 test saved_views::tests::scientific_restore_commits_exact_selection_and_rejects_stale_missing_or_substituted_preflight ... ok
+test saved_graph::tests::shared_saved_review_time_cases_and_duplicate_fields ... ok
 test scientific::tests::preview_rejects_schema_coercion_duplicates_and_wgs84 ... ok
 test scientific::tests::retained_store_and_preview_resolve_without_workers ... ok
 test scientific::tests::all_four_inspectors_render_cpu_and_keep_source_coordinates ... ok
@@ -79,15 +85,15 @@ test view::tests::failed_refresh_retains_view_and_reason ... ok
 test view::tests::modified_support_or_admission_fails ... ok
 test view::tests::obsolete_response_cannot_swap_panels ... ok
 test view::tests::recorded_support_uses_byte_spans_and_missing_coordinates_stay_missing ... ok
+test saved_views::tests::review_time_profile_is_closed_and_both_panes_restore_atomically ... ok
 test view::tests::rights_denial_removes_previously_visible_evidence ... ok
 test view::tests::saved_preflight_expiry_refuses_every_transport_before_connecting ... ok
-test view::tests::selection_and_saved_view_use_domain_ids ... ok
 test view::tests::unsupported_frames_refuse ... ok
-test saved_graph::tests::shared_saved_graph_contract_cases ... ok
+test view::tests::selection_and_saved_view_use_domain_ids ... ok
 test scientific::tests::unknown_result_or_coordinate_mutation_cannot_gain_evidence_link ... ok
 test corridor_tracks::tests::shared_original_corridor_cases_use_serde_and_strict_http_codec ... ok
 
-test result: ok. 67 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
 
      Running unittests src/main.rs (target/debug/deps/wls_dashboard-008501b03b9811a6)
 
@@ -103,11 +109,11 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 13 tests
 test codec::tests::unsigned_fields_use_numeric_policy_not_json_storage_variants ... ok
 test intersection::tests::dateline_branch_and_units ... ok
-test codec::tests::shared_golden_vectors ... ok
 test intersection::tests::refuses_invalid_polar_degenerate_self_crossing_and_off_grid ... ok
-test intersection::tests::crossing_touch_inside_outside_and_hole ... ok
+test codec::tests::shared_golden_vectors ... ok
 test intersection::tests::polygon_symmetry_holes_and_winding ... ok
 test raster::cog::tests::tile_budget_across_levels ... ok
+test intersection::tests::crossing_touch_inside_outside_and_hole ... ok
 test tests::dateline_bbox_and_field_allowlist ... ok
 test tests::distance_dateline_and_poles ... ok
 test tests::refuses_unsupported_frames_and_missing_raster_bytes ... ok
@@ -121,8 +127,8 @@ test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 
 running 9 tests
 test codec::tests::unsigned_fields_use_numeric_policy_not_json_storage_variants ... ok
-test tests::csr_is_sorted_and_preserves_parallel_support ... ok
 test codec::tests::shared_golden_vectors ... ok
+test tests::csr_is_sorted_and_preserves_parallel_support ... ok
 test tests::truncated_hops_never_claim_a_complete_negative ... ok
 test tests::typed_direction_and_simple_witnesses_prevent_relation_mixing ... ok
 test tests::truncated_neighbors_never_claim_complete ... ok

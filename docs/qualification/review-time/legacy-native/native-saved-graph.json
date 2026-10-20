@@ -1,0 +1,52 @@
+{
+  "schema": "wls.saved-graph-native-check.v1",
+  "status": "pass",
+  "scope": "Actual Ledger and native HTTP inspection with authored graph source/permission declarations and Xvfb/lavapipe software rendering. No physical GPU, production, genuine source rights or named AT qualification.",
+  "sourceRevision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
+  "binarySha256": "788778dbbf7992242db80ecc6cb053c0b160e5c081b0b9effee7cd2d3af9d3d5",
+  "xvfbSha256": "14e8ec7d8209bbaf105f9ade27a80b65f01709346690d18fbadb6116ada34912",
+  "softwareIcdSha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+  "processes": [
+    {
+      "mode": "save",
+      "status": "pass",
+      "softwareAdapter": "SAVED_GRAPH_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan",
+      "screenshot": "/workspace/World-Logistics-System/docs/qualification/review-time/legacy-native/native-saved-graph-save.png",
+      "screenshotSha256": "f90af4abeeec50aaac892c5d0c95e952f310ff5ea5dcbb9a82918e910ac5d5ba"
+    },
+    {
+      "mode": "reopen",
+      "status": "pass",
+      "softwareAdapter": "SAVED_GRAPH_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan",
+      "screenshot": "/workspace/World-Logistics-System/docs/qualification/review-time/legacy-native/native-saved-graph-reopen.png",
+      "screenshotSha256": "bcdfc5e8e1ff4ec83d853856af73459fe2606df08dbc4b2d6e1988c2f9f51890"
+    },
+    {
+      "mode": "revoked",
+      "status": "pass",
+      "softwareAdapter": "SAVED_GRAPH_NATIVE_ADAPTER: llvmpipe (LLVM 19.1.7, 256 bits) · Cpu · Vulkan"
+    }
+  ],
+  "savedSelection": {
+    "schema": "wls.saved-graph-selection.v1",
+    "scope": {
+      "product": "materials",
+      "projectionRef": "fixture:chart:materials:projection",
+      "cutoff": "2026-10-20T22:03:52.409Z",
+      "inputCutoff": "2026-10-19T00:20:00Z"
+    },
+    "purpose": "fixture:product-charts",
+    "graphDigest": "sha256:3f0f5de1e95b1454df68dbcb97650af0308f08cb2e8712545a0a71412f7ce663",
+    "recordRef": "fixture:graph:source",
+    "recordDigest": "sha256:eb060af41b534477ab7ab2d5a1f448891f43e8b5917844e3003c12ba96ebe338"
+  },
+  "savedFileSha256": "0e87941e5f2f17ee91daa35141b561dfcf7ca66c4af476f14ee342a353c1ca32",
+  "checks": {
+    "separateProcessReopen": "pass",
+    "sameOriginalGraphAndSource": "pass",
+    "privateFileUnchanged": "pass",
+    "pendingSaveRefused": "pass",
+    "graphSourceRevoked": "pass",
+    "noReadTimeAnalysisOrAdmission": "pass"
+  }
+}
