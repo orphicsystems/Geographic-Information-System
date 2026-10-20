@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:85fce4957bcc350e5a92342b96118a8ac6dfc710cb64417dc7a29a3a7baa9267",
+  "sourceRevision": "sha256:c171150eaae545125405fc279d2b6dcff4456ff65a3fd6d31b6adecc74d07b17",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -81,7 +81,7 @@
     {
       "requirement": "T15",
       "status": "open",
-      "reason": "Finish remaining registered families and production scope/recovery acceptance; PDF extraction is not canonical admission or source truth."
+      "reason": "Complete broader required worker/scientific families, failure/replay and production role/quota qualification, genuine product evidence and remaining whole-task acceptance."
     },
     {
       "requirement": "T16",
@@ -461,7 +461,7 @@
     {
       "requirement": "M17",
       "status": "open",
-      "reason": "Qualify diagnostic replay lineage, broader scientific/worker failure profiles, production roles/quotas and genuine/native/physical/named AT acceptance. Unbound or unavailable capture remains explicit."
+      "reason": "Qualify broader scientific/worker failure and replay profiles, production roles/quotas and genuine/native/physical/named AT acceptance. Unbound or unavailable capture remains explicit."
     },
     {
       "requirement": "M18",

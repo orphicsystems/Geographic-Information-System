@@ -70,6 +70,8 @@ class NativeAsyncAttemptOwner(NativeAttemptOwner):
     """
     INSTRUMENT_PROFILE = ASYNC_PROFILE
     PROVIDER = ASYNC_PROVIDER
+    REPLAY_PROFILE = 'wls.native-replay-point-4k.v1'
+    ORIGINAL_RETENTION_PREFIX = 'wls:ncp-attempt:'
 
     def __init__(self, worker_host, *, emit, **options):
         if not callable(emit):
@@ -213,7 +215,7 @@ class NativeAsyncAttemptOwner(NativeAttemptOwner):
                          'originalRetentionRef', 'sourceRefs', 'original', 'limitation'},
                   'native-replay-intent-fields')
             if (body['schema'] != 'wls.native-replay-intent.v1'
-                    or body['profile'] != 'wls.native-replay-point-4k.v1'
+                    or body['profile'] != self.REPLAY_PROFILE
                     or type(body['requestId']) is not str
                     or not re.fullmatch(r'replay-request-[0-9a-f]{32}', body['requestId'])
                     or body['operation'] != OPERATION
@@ -237,6 +239,8 @@ class NativeAsyncAttemptOwner(NativeAttemptOwner):
             original = body['original']
             _keys(original, {'attempt', 'sessionId', 'executionId', 'resultId', 'responseDigest'},
                   'native-replay-original-fields')
+            if type(original['attempt']) is not str or original['attempt'].startswith('replay_'):
+                _fail('native-replay-recursive-original')
             prior = self._readback(original['attempt'], reused=True)
             inspection = prior['inspection']
             if (prior['nativeState'] != 'finished' or prior['nativeResponse']['status'] != 'completed'
@@ -246,7 +250,7 @@ class NativeAsyncAttemptOwner(NativeAttemptOwner):
                     or original['executionId'] != inspection['executionId']
                     or original['resultId'] != inspection['resultId']
                     or original['responseDigest'] != prior['responseFile']['sha256']
-                    or body['originalRetentionRef'] != 'wls:ncp-attempt:' + inspection['executionId']):
+                    or body['originalRetentionRef'] != self.ORIGINAL_RETENTION_PREFIX + inspection['executionId']):
                 _fail('native-replay-original-binding')
             workspace = native_loads(base64.b64decode(
                 prior['artifacts']['workspace']['bytesBase64'], validate=True).decode('utf-8'))

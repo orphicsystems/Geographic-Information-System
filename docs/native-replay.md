@@ -69,5 +69,37 @@ completed-but-unretained lineage remain distinct dispositions.
 
 Qualification reports bind actual execution to frozen source. Authored permission
 fixtures establish technical behavior, not genuine rights or production roles.
-Broader scientific/replay profiles, complete failed-worker diagnostics, browser
+Broader scientific/replay profiles and failure families, browser
 submission, physical hardware and whole-order acceptance remain open.
+
+## Separate diagnostic replay profile
+
+`openNativeDiagnosticAttemptController` uses the separately pinned diagnostic
+profile and always requires an explicit current owner permit. Call
+`retainDiagnostics` for both the original and replay; legacy `retain` and
+`retainOutcome` refuse this profile. The original must be completed with an
+actual native result and no failed-worker capture. The controller verifies its
+eight canonical records, including its create-only retention intent, before
+admitting the replay guard and intent.
+
+The control intent retains schema `wls.native-replay-intent.v1` with fixed
+profile `wls.native-replay-point-4k-diagnostics.v1`. Its semantic digest separates
+it from legacy intents. The fixed Python CLI independently requires this profile
+and the `wls:ncp-diagnostic-attempt:` original retention reference; requests cannot
+select a worker, code profile, output root or resource limit. Original native
+execute/replay remain unchanged.
+
+A replay can finish with a completed result, a bound failed-worker capture and
+null result, or an explicit unbound/unavailable capture. Interrupted claims stay
+unknown. Retention of a finished replay returns
+`wls.native-diagnostic-replay-retained.v1` with a separately admitted
+`wls.native-diagnostic-replay-lineage.v1` document. That lineage states native
+disposition, diagnostic state and whether source inspection completed, and binds
+the original/replay response bytes and canonical references. Bound raw parts and
+receipts still travel through the existing bounded diagnostic reads.
+
+On restart, the same fixed profile reads original controls and both native
+attempts before delivering replay readback. Missing or changed canonical evidence
+withholds the result. Partial native retention or final lineage admission retries
+the exact intent and bytes without replaying. Owner/source revocation and close
+continue to fence each read, admission and delivery.

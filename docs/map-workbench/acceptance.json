@@ -40,7 +40,7 @@
       "observed": "Rust/TS/Python map event and retrieval wire profiles exist.",
       "nextAction": "Complete all asset, session and geometry contract families and their migration vectors.",
       "evidence": "contracts/map-workbench/state.ts",
-      "dependencies": "M01; T04/T05; F03–F08. M02/M03 are required before any reference-code reuse, not before independent shared-contract design.",
+      "dependencies": "M01; T04/T05; F03\u2013F08. M02/M03 are required before any reference-code reuse, not before independent shared-contract design.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
@@ -70,7 +70,7 @@
       "observed": "Explicit frame refusals and bounded geometry/window profiles exist.",
       "nextAction": "Opaque rights-aware raster/point-cloud/splat asset contracts and all frame cases.",
       "evidence": "services/geospatial-worker/src/main.rs",
-      "dependencies": "M06; T25/T26/T28; F04/F17–F20 where applicable.",
+      "dependencies": "M06; T25/T26/T28; F04/F17\u2013F20 where applicable.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
@@ -100,7 +100,7 @@
       "observed": "Map/results/evidence, temporal selection and native bridge integrated. Retained typed graph-path inspection preserves exact record/edge revisions, partial and unavailable semantics, bounded local pagination and keyboard focus. CPU browser observations cover narrow forced-colors layout, changed reads and late authorized replies after revocation; full genuine product and named AT acceptance remains open.",
       "nextAction": "Complete three genuine linked product paths and all interaction variants.",
       "evidence": "docs/qualification/graph-paths/report.md",
-      "dependencies": "M09; T06–T08; M04/M05.",
+      "dependencies": "M09; T06\u2013T08; M04/M05.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
@@ -167,9 +167,9 @@
       "task": "M17",
       "title": "Bind NCP jobs and retained results",
       "status": "partial",
-      "observed": "Owner-only bounded Point jobs now retain original non-successful native outcomes and separately typed replay outcome lineage, preserving native identities, clocks and bytes with an explicit null result. Actual native Ledger/NCP cancellation tests cover partial retry, restart and revocation; successful-retention vectors remain unchanged. No browser submission is enabled. A separate owner-only Point diagnostics profile now retains actual failed WorkerHost receipts and original binary/empty stdout/stderr through original native refusal bindings. Eight maximum attempts, shared process ownership, complete stream verification, native Ledger partial retry, restart and revocation pass; no browser submission is enabled.",
-      "nextAction": "Qualify diagnostic replay lineage, broader scientific/worker failure profiles, production roles/quotas and genuine/native/physical/named AT acceptance. Unbound or unavailable capture remains explicit.",
-      "evidence": "docs/qualification/native-diagnostics/report.md",
+      "observed": "Owner-only bounded Point jobs now retain original non-successful native outcomes and separately typed replay outcome lineage, preserving native identities, clocks and bytes with an explicit null result. Actual native Ledger/NCP cancellation tests cover partial retry, restart and revocation; successful-retention vectors remain unchanged. No browser submission is enabled. A separate owner-only Point diagnostics profile now retains actual failed WorkerHost receipts and original binary/empty stdout/stderr through original native refusal bindings. Eight maximum attempts, shared process ownership, complete stream verification, native Ledger partial retry, restart and revocation pass; no browser submission is enabled. Explicit owner-only diagnostic replay now verifies a completed canonical original and retains separately typed successful/non-successful lineage. Actual native/Ledger partial admission, read-only restart, cancellation, revocation and maximum replay bounds pass.",
+      "nextAction": "Qualify broader scientific/worker failure and replay profiles, production roles/quotas and genuine/native/physical/named AT acceptance. Unbound or unavailable capture remains explicit.",
+      "evidence": "docs/qualification/native-diagnostic-replay/report.md",
       "dependencies": "Gate B; M16; T15/T17/T18; F10.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
@@ -190,7 +190,7 @@
       "observed": "Original Point/Gray8 transport now has exact owner-configured opaque choices and bounded internal source metadata/text inspection. Current source/view status, fixed expiry, post-hash authorization, cancellation and session/access clearing pass actual Ledger/NCP HTTP and CPU Chromium checks. TIFF is metadata-only; original identities and clocks persist.",
       "nextAction": "Qualify rendered asset layers, broader media/decompression and genuine-source/production/hardware/AT criteria. Native accepted-attempt, asynchronous lifecycle and outcome retention are implemented at their bounded scope in docs/qualification/native-outcomes/report.md. Internal inspection grants no export permission; five-second status polling is not instantaneous revocation delivery.",
       "evidence": "docs/qualification/retained-source-ui/report.md",
-      "dependencies": "M18; T09–T12/T18; M07.",
+      "dependencies": "M18; T09\u2013T12/T18; M07.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
@@ -280,7 +280,7 @@
       "observed": "CPU browser walkthroughs cover three synthetic products, reads/packets and private save/restore.",
       "nextAction": "Three genuine source-to-product acceptance walkthroughs plus all selected discovery/job flows.",
       "evidence": "docs/qualification/continuation/browser-retrieval.json",
-      "dependencies": "M27; T22–T24/T31/T35–T37; F21/F22; enabled-feature gates. M22–M26 may remain explicitly blocked/not-enabled when a core product does not depend on them; this cannot close their outstanding enablement tasks.",
+      "dependencies": "M27; T22\u2013T24/T31/T35\u2013T37; F21/F22; enabled-feature gates. M22\u2013M26 may remain explicitly blocked/not-enabled when a core product does not depend on them; this cannot close their outstanding enablement tasks.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
@@ -300,7 +300,7 @@
       "observed": "Local contract/security/native/read integration checks exist; source-bound reports retained.",
       "nextAction": "Complete underlying full matrix including genuine inputs, lifecycle and supported hosts.",
       "evidence": "docs/qualification/current/checks.json",
-      "dependencies": "M29; T42–T44; F23; enabled feature/reference gates.",
+      "dependencies": "M29; T42\u2013T44; F23; enabled feature/reference gates.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },
     {
@@ -320,7 +320,7 @@
       "observed": "Private checkpoints, source package and rollback/NO-GO handovers retained.",
       "nextAction": "Close prerequisite acceptance and approved portable/private release matrix.",
       "evidence": "docs/qualification/continuation/report.md",
-      "dependencies": "M31; T43/T45–T48; F24; unresolved-gate register.",
+      "dependencies": "M31; T43/T45\u2013T48; F24; unresolved-gate register.",
       "governingOrder": "docs/map-workbench/work-order.md"
     }
   ]

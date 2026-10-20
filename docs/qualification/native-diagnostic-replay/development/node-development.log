@@ -1,0 +1,15 @@
+✔ diagnostic fixed CLI completes with original native result and separately authorized owner (954.378219ms)
+✔ actual maximum failed native bytes independently cross-bind in Node (1558.852789ms)
+✔ cancelled diagnostic replay retains null result and separate lineage across partial admission and restart (11429.895845ms)
+✔ legacy canonical replay intent precedes original native replay and immutable transport retries cannot execute twice (14542.301225ms)
+✔ diagnostic canonical replay intent precedes original native replay and immutable transport retries cannot execute twice (17105.082474ms)
+✔ replay intent is separate from native identity and keeps one immutable retry key (61.66843ms)
+✔ unknown original work, forged retention, changed authority and unbounded intent refuse (39.727613ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48360.582249

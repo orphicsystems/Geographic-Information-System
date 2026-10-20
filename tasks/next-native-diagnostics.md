@@ -1,7 +1,7 @@
-# Bounded failed-worker diagnostics: implementation under qualification
+# Bounded failed-worker diagnostics: qualified implementation and design history
 
-The separately pinned implementation is now present in the local checkout and
-undergoing frozen-source qualification. See `docs/native-worker-diagnostics.md`.
+The separately pinned implementation and its explicit diagnostic replay extension
+have completed their recorded frozen-source qualification. See `docs/native-worker-diagnostics.md`.
 This is not production activation or full T15/M17 acceptance.
 Existing v1 outcome receipts correctly say that failed WorkerHost receipts
 and original stdout/stderr are unavailable. Preserve those historical bytes and
@@ -51,8 +51,9 @@ metadata because the original restart reader rejects unknown top-level schemas.
 It keeps unbound captures separate from terminal refusal bindings, adds a fixed
 owner-only artifact-read transport, and uses the shared Node process/queue limits.
 Canonical retention uses a separately named document family and immutable intent;
-historical v1 receipts stay unchanged. New-profile replay remains disabled pending
-separate diagnostic replay-lineage qualification.
+historical v1 receipts stay unchanged. Explicit diagnostic replay is separately qualified in
+`docs/qualification/native-diagnostic-replay/report.md`; earlier design limitations
+below remain historical context.
 
 Qualification must use actual bounded failing, invalid-output, cancelled and timed
 out processes, including maximum original diagnostic bytes. Independently verify

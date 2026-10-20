@@ -53,6 +53,8 @@ class CapturingWorker:
 class NativeDiagnosticAttemptOwner(NativeAsyncAttemptOwner):
     INSTRUMENT_PROFILE = PROFILE
     PROVIDER = PROVIDER
+    REPLAY_PROFILE = 'wls.native-replay-point-4k-diagnostics.v1'
+    ORIGINAL_RETENTION_PREFIX = 'wls:ncp-diagnostic-attempt:'
 
     def __init__(self, worker_host, **options):
         self._active_host=None
@@ -234,6 +236,3 @@ class NativeDiagnosticAttemptOwner(NativeAsyncAttemptOwner):
         encode_native_attempt_reply(reply)
         self._check_live()
         return reply
-
-    def replay(self, *args, **kwargs):
-        _fail('native-diagnostic-replay-not-enabled')

@@ -7,9 +7,9 @@
     "D1"
   ],
   "active_run": "codex-full-continuation-03152a33c8fd",
-  "lease_until": "2026-10-20T15:40:31.771634Z",
+  "lease_until": "2026-10-20T16:26:05.577154Z",
   "release_decision": "no-go",
-  "next_step": "Continue all 104 tasks/32 D1 sections. Bounded original native worker diagnostics and canonical retention are verified. New-profile diagnostic replay lineage and remaining independent domain graph/chart/comparison, source/model/index/production/recovery/release engineering remain open. Read docs/qualification/native-diagnostics/verification.json. 83 gates remain open.",
+  "next_step": "Continue all 104 tasks/32 D1 sections. Bounded original native diagnostics and explicit diagnostic replay lineage are verified. Remaining independent domain graph/chart/comparison, source/model/index/production/recovery/release engineering remains open. Read docs/qualification/native-diagnostic-replay/verification.json. 83 gates remain open.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
@@ -36,15 +36,15 @@
   "audit": "docs/order-audit.json",
   "last_draft_checkpoint": {
     "branch": "codex/bounded-attachment-draft",
-    "source_revision": "sha256:85fce4957bcc350e5a92342b96118a8ac6dfc710cb64417dc7a29a3a7baa9267",
-    "report": "docs/qualification/native-diagnostics/report.md",
-    "verification": "docs/qualification/native-diagnostics/verification.json",
+    "source_revision": "sha256:c171150eaae545125405fc279d2b6dcff4456ff65a3fd6d31b6adecc74d07b17",
+    "report": "docs/qualification/native-diagnostic-replay/report.md",
+    "verification": "docs/qualification/native-diagnostic-replay/verification.json",
     "status": "unmerged-review-draft",
-    "python_tests": 777,
-    "node_tests": 568,
+    "python_tests": 790,
+    "node_tests": 570,
     "rust_tests": 80,
-    "recorded_at": "2026-10-20T15:13:56.735504+00:00",
-    "scope": "Original bounded native worker diagnostics, shared owner controls and canonical retention with immutable retry. Full order remains open.",
+    "recorded_at": "2026-10-20T15:39:20.925047+00:00",
+    "scope": "Explicit original native diagnostic replay and canonical lineage, bounded worker captures and immutable retry/recovery. Full order remains open.",
     "pull_request": "https://github.com/notationsystems/World-Logistics-System/pull/1"
   }
 }

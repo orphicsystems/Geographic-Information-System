@@ -16,7 +16,7 @@ import {decodeNativeAsyncAttemptReadback,decodeNativeDiagnosticAttemptReadback} 
 import {retainNativeReadback,retainNativeOutcomeReadback,verifyNativeDocument,admitNativeDocument} from './native-attempt-retention.mjs';
 import {parseTime} from '../query-api/query.mjs';
 import {boundedRead} from './read-budget.mjs';
-import {nativeReplayPlan,nativeReplayLineagePlan,nativeReplayOutcomeLineagePlan} from './native-replay-plan.mjs';
+import {nativeReplayPlan,nativeReplayLineagePlan,nativeReplayOutcomeLineagePlan,nativeDiagnosticReplayPlan,nativeDiagnosticReplayLineagePlan} from './native-replay-plan.mjs';
 import {sha} from '../../adapters/persistent-ledger.mjs';
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&[Object.prototype,null].includes(Object.getPrototypeOf(v));
 const fields=(v,required,optional=[])=>object(v)&&required.every(k=>Object.hasOwn(v,k))&&Reflect.ownKeys(v).every(k=>typeof k==='string'&&(required.includes(k)||optional.includes(k))&&'value'in Object.getOwnPropertyDescriptor(v,k));
@@ -45,6 +45,8 @@ async function openController(ledger,options,diagnostics){
  const decodeAttempt=diagnostics?decodeNativeDiagnosticAttemptReadback:decodeNativeAsyncAttemptReadback;
  const decodeAccepted=diagnostics?decodeDiagnosticAccepted:decodeNativeAccepted;
  const requestSchema=diagnostics?'wls.native-diagnostic-attempt-request.v1':'wls.native-async-attempt-request.v1';
+ const planReplay=diagnostics?nativeDiagnosticReplayPlan:nativeReplayPlan;
+ const originalRetentionPrefix=diagnostics?'wls:ncp-diagnostic-attempt:':'wls:ncp-attempt:';
  if(!fields(options,['inputRef','product','cutoff','purpose','operation','nativeOutputRoot','mode','authority','conditions','resourcePolicy'],['authorizeOwner','timeoutMs','signal'])||options.operation!=='wls.geo.inspect-source.v1'||options.resourcePolicy!==selectedPolicy||!['initialize','resume'].includes(options.mode)||typeof options.nativeOutputRoot!=='string'||!options.nativeOutputRoot.isWellFormed()||!isAbsolute(options.nativeOutputRoot)||resolve(options.nativeOutputRoot)!==options.nativeOutputRoot||Buffer.byteLength(options.nativeOutputRoot)>4096||options.nativeOutputRoot.includes('\0')||(diagnostics||options.authorizeOwner!==undefined)&&typeof options.authorizeOwner!=='function'||options.signal!==undefined&&!(options.signal instanceof AbortSignal)||options.timeoutMs!==undefined&&(!Number.isSafeInteger(options.timeoutMs)||options.timeoutMs<1||options.timeoutMs>60000))throw failure('NATIVE_ASYNC_OWNER_OPTIONS');
  if(!ledger||typeof ledger.read!=='function'||typeof ledger.list!=='function')throw failure('NATIVE_ASYNC_OWNER_LEDGER');
  const fixed=freeze(clone({inputRef:options.inputRef,product:options.product,cutoff:options.cutoff,purpose:options.purpose,operation:options.operation,nativeOutputRoot:options.nativeOutputRoot,mode:options.mode,authority:options.authority,conditions:options.conditions,resourcePolicy:options.resourcePolicy,timeoutMs:options.timeoutMs??20000}));
@@ -134,17 +136,17 @@ async function openController(ledger,options,diagnostics){
   live();cancelled(signal);deliveryPermit(permit);job.started=true;job.nativeAccepted=null;job.phase='dispatching';
   // Both processes in this recovery path are read-only. The existing global
   // and per-root slot remains held across them; no writer can overlap here.
-  const wire=await nativeAsyncAttemptProcess({schema:'wls.native-async-attempt-request.v1',
+  const wire=await processAttempt({schema:requestSchema,
    action:'reopen',attempt:original,authorizationValidUntil:permit.validUntil,configuration:current.configuration},
    {nativeOutputRoot:fixed.nativeOutputRoot,mode:'resume',signal,timeoutMs:fixed.timeoutMs,
     onObservation(){throw failure('NATIVE_REPLAY_READ_EMITTED_CLAIM');}});
-  const readback=decodeNativeAsyncAttemptReadback(wire,{attempt:original,nativeScope:pinned.nativeScope,prior:policy});
+  const readback=decodeAttempt(wire,{attempt:original,nativeScope:pinned.nativeScope,prior:policy});
   policy=freeze(clone(readback.policy));
-  const receiptRef='wls:ncp-attempt:'+readback.value.inspection?.executionId;
+  const receiptRef=originalRetentionPrefix+readback.value.inspection?.executionId;
   await authorize('reopen','original-canonical-read',job.attempt,signal,body);
   const receipt=await boundedRead(ledger,{signal,deadline:performance.now()+5000}).ledger.read(receiptRef);
   const value=parseStrict(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(receipt.bytes));
-  const plan=nativeReplayPlan(readback,pinned,value,
+  const plan=planReplay(readback,pinned,value,
    {requestId:body.requestId,at:body.at,authority:body.authority,conditions:body.conditions},fixed);
   if(plan.attempt!==job.attempt||plan.intentRef!==intentRef)throw failure('NATIVE_REPLAY_CONTROL_UNAVAILABLE');
   await verifyReplayRecords(plan,'reopen',signal,plan.body);
@@ -240,7 +242,6 @@ async function openController(ledger,options,diagnostics){
  function replay(args){
   try{
    live();
-   if(diagnostics)throw failure('NATIVE_DIAGNOSTIC_REPLAY_NOT_ENABLED');
    if(!fields(args,['job','intent'],['signal'])||!fields(args.intent,['requestId','at','authority','conditions']))throw failure('NATIVE_REPLAY_INTENT');
    const selector=jobArgs(args,['intent']),intent=freeze(clone(args.intent));
    requireExecutionAuthor(intent.authority,intent.conditions);
@@ -257,10 +258,10 @@ async function openController(ledger,options,diagnostics){
    const readback=originalJob.readback;originalJob.preparingReplay=true;
    const task=Promise.resolve().then(async()=>{
     await authorize('replay','original-retention',originalJob.attempt,selector.signal,intent);
-    const receiptRef='wls:ncp-attempt:'+readback.value.inspection?.executionId;
+    const receiptRef=originalRetentionPrefix+readback.value.inspection?.executionId;
     const receipt=await boundedRead(ledger,{signal:selector.signal,deadline:performance.now()+5000}).ledger.read(receiptRef);
     const value=parseStrict(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(receipt.bytes));
-    const plan=nativeReplayPlan(readback,pinned,value,intent,fixed);
+    const plan=planReplay(readback,pinned,value,intent,fixed);
     for(const request of plan.originalPlan.records){
      const {permit}=await authorize('replay','original-readback',plan.attempt,selector.signal,plan.body);
      live();cancelled(selector.signal);deliveryPermit(permit);await verifyNativeDocument(ledger,request);
@@ -361,13 +362,27 @@ async function openController(ledger,options,diagnostics){
     const captures=new Map();
     try{
      await authorize('retainDiagnostics','before-read',job.attempt,selector.signal,intent);
+     if(job.attempt.startsWith('replay_')){
+      if(!job.replayPlan)throw failure('NATIVE_REPLAY_CONTROL_UNAVAILABLE');
+      await verifyReplayRecords(job.replayPlan,'retainDiagnostics',selector.signal,intent);
+     }
      const d=readback.value.diagnostics;
      if(d.state==='bound')for(const b of [d.receipt,...Object.values(d.streams).flatMap(s=>s.parts)]){
       const delivered=await readDiagnosticArtifact({...selector,artifactId:b.artifact_id});
       captures.set(b.artifact_id,decodeDiagnosticArtifact(delivered.bytes,{readback,nativeScope:pinned.nativeScope,artifactId:b.artifact_id}));
      }
-     const result=await retainDiagnosticReadback({ledger,readback,pinned,intent,fixed,attempt:job.attempt,
+     let result=await retainDiagnosticReadback({ledger,readback,pinned,intent,fixed,attempt:job.attempt,
       signal:selector.signal,authorize,live:available,captures});
+     if(job.replayPlan){
+      const lineage=nativeDiagnosticReplayLineagePlan(readback,pinned,job.replayPlan,intent,fixed,captures);
+      const {permit}=await authorize('retainDiagnostics','lineage-admission',job.attempt,selector.signal,intent);
+      available();cancelled(selector.signal);deliveryPermit(permit);
+      const admission=await admitNativeDocument(ledger,lineage.request);
+      const {permit:delivery}=await authorize('retainDiagnostics','delivery',job.attempt,undefined,intent);
+      available();deliveryPermit(delivery);
+      result={...result,schema:'wls.native-diagnostic-replay-retained.v1',replayLineageRef:lineage.id,
+       lineageAdmission:admission,authorization:delivery};
+     }
      const delivered=freeze(clone(result));available();deliveryPermit(delivered.authorization);return delivered;
     }finally{captures.clear();}
    });

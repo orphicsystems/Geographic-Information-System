@@ -577,3 +577,12 @@ unbound captures do not establish terminal outcomes. Partial canonical retry and
 read-only recovery never execute. New-profile diagnostic replay remains disabled
 pending separate qualification. Continue all 104 tasks/32 D1 sections; release
 NO-GO with 83 gates open. Preserve the original scopes of prior browser evidence.
+
+
+## Explicit diagnostic replay
+
+Read docs/qualification/native-diagnostic-replay/report.md and verification.json. Frozen source `sha256:c171150eaae545125405fc279d2b6dcff4456ff65a3fd6d31b6adecc74d07b17`
+passes nine stages (790 Python / 570 Node / 80 Rust), same-host offline reconstruction,
+212 upstream pins, 17 rebind checks and maximum execute/replay diagnostics. Original
+native replay, null failed results, separate canonical lineage and read-only restart
+remain explicit. Continue all 104 tasks/32 D1 sections; release NO-GO, 83 open gates.

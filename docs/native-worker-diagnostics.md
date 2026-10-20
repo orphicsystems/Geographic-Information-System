@@ -45,7 +45,8 @@ stream limits remain unchanged.
 checks. It is an internal owner API; no browser submission or read-role endpoint
 is added.
 
-The controller supports submit, read-only reopen, inspect, wait, cancel and close.
+The controller supports submit, explicit replay, read-only reopen, inspect, wait,
+cancel and close.
 `readDiagnosticArtifact({job, artifactId, signal})` returns one original native
 artifact transport only after fresh owner/source authorization. Reads share the
 existing global two-process limit, per-root serialization, bounded queue and
@@ -65,8 +66,22 @@ A partial admission is retried with the same intent and original bytes. Recovery
 and retention have no execute/replay path. Revocation withholds further reads and
 admission while preserving already retained records.
 
-The new profile's replay method is explicitly disabled pending its own diagnostic
-lineage qualification. Existing separately qualified v1 replay remains available.
+Explicit replay requires a completed original already retained by
+`retainDiagnostics`. Its fixed replay profile is
+`wls.native-replay-point-4k-diagnostics.v1`. All eight original canonical records
+are verified before the immutable replay request guard and intent are admitted.
+The existing original NCP replay creates new native identities. Unknown,
+non-successful and recursive originals refuse.
+
+Retaining a replay also admits a separate
+`wls.native-diagnostic-replay-lineage.v1` document. It binds the immutable
+request/intent, original and replay native identities and response digests, and
+both diagnostic retention references. A cancelled or failed replay has an
+explicit null result and `sourceInspection: "not-completed"`. A partial final
+lineage admission retries the identical retention intent without execution.
+Restart verifies original canonical controls and reopens both native attempts
+read-only. See [the replay contract](native-replay.md).
+
 Failures before WorkerHost dispatch, supervisor failures and errors after output
 validation may have no diagnostic capture; unavailable or unbound metadata remains
 explicit. None of these documents promote source truth or establish scientific
@@ -83,6 +98,9 @@ Old roots retain their frozen code policy and cannot silently resume under this
 new identity.
 
 Qualification evidence belongs under `docs/qualification/native-diagnostics`.
+Diagnostic replay has its own evidence under
+`docs/qualification/native-diagnostic-replay`; earlier checkpoint evidence
+continues to describe the source revision it originally measured.
 Development tests use actual bounded failed, invalid-output, cancelled and
 timed-out processes, native recovery and seals, actual Ledger admission, and
 clearly labelled rights/transport doubles. The maximum-bound qualifier runs eight

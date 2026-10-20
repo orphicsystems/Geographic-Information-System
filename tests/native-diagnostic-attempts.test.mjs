@@ -13,6 +13,8 @@ import {decodeDiagnosticAccepted,decodeNativeAccepted} from '../services/pipelin
 import {decodeDiagnosticArtifact,verifyDiagnosticStreams} from '../services/pipeline/native-worker-diagnostics.mjs';
 import {jsonWire} from '../contracts/json-wire.ts';
 import {parseStrict} from '../contracts/codec.ts';
+import {nativeDiagnosticRetentionPlan} from '../services/pipeline/native-diagnostic-retention.mjs';
+import {nativeDiagnosticReplayPlan,nativeReplayPlan} from '../services/pipeline/native-replay-plan.mjs';
 const ROOT=resolve(import.meta.dirname,'..'),raw=v=>Buffer.from(jsonWire(v));
 const ownerOptions=(root,extra={})=>options(root,{resourcePolicy:'wls.point-native-attempt-4k.diagnostics.v1',authorizeOwner:async()=>({validUntil:Date.now()+60000}),...extra});
 async function createFixture(path,configuration,maximum){
@@ -32,7 +34,20 @@ test('diagnostic fixed CLI completes with original native result and separately 
  const inspected=await controller.inspect({job:submitted.job});
  assert.equal(inspected.readback.diagnostics.state,'unavailable');
  assert.equal(inspected.readback.inspection.retentionEligible,true);
- await assert.rejects(controller.replay({}),/REPLAY_NOT_ENABLED/);
+ const o=ownerOptions(join(temp,'native'));
+ const pinned=await resolveNativeAttemptScope(fixture.ledger,{inputRef:o.inputRef,product:o.product,cutoff:o.cutoff,purpose:o.purpose,operation:o.operation});
+ const readback=decodeNativeDiagnosticAttemptReadback(raw(inspected.readback),{attempt:'one',nativeScope:pinned.nativeScope});
+ const retention={at:new Date().toISOString(),authority:o.authority,conditions:o.conditions};
+ const retained=nativeDiagnosticRetentionPlan(readback,pinned,retention,o,new Map());
+ const receipt=parseStrict(retained.records.at(-1).bytes.toString());
+ const intent={...retention,requestId:'replay-request-'+'a'.repeat(32)};
+ const plan=nativeDiagnosticReplayPlan(readback,pinned,receipt,intent,o);
+ assert.equal(plan.body.profile,'wls.native-replay-point-4k-diagnostics.v1');
+ assert.equal(plan.originalPlan.records.length,8);
+ assert.throws(()=>nativeReplayPlan(readback,pinned,receipt,intent,o),/RETENTION_PROFILE/);
+ assert.throws(()=>nativeDiagnosticReplayPlan(readback,pinned,{...receipt,nativeResultId:'invented'},intent,o),/ORIGINAL_RETENTION/);
+ assert.throws(()=>nativeDiagnosticReplayPlan({...readback,value:{...readback.value,nativeState:'claimed'}},pinned,receipt,intent,o),/ORIGINAL_NOT_QUALIFIED/);
+ await assert.rejects(controller.replay({}),/REPLAY_INTENT/);
  await assert.rejects(controller.readDiagnosticArtifact({job:submitted.job,artifactId:'a-'+'0'.repeat(64)}),/RESULT_UNAVAILABLE/);
  assert.ok(phases.includes('construction')&&phases.includes('dispatch')&&phases.includes('delivery'));
  fixture.revoke();await assert.rejects(controller.inspect({job:submitted.job}));

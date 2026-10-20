@@ -21,9 +21,9 @@ from .native_diagnostic_attempts import DIAGNOSTIC_REQUIRED_CODE, NativeDiagnost
 def invoke(request, *, output_root, mode, emit):
     action=request.get('action') if type(request) is dict else None
     _keys(request,{'schema','action','attempt','authorizationValidUntil','configuration'}
-          | ({'artifactId'} if action=='read-artifact' else set()))
+          | ({'artifactId'} if action=='read-artifact' else {'replay'} if action=='replay' else set()))
     if (request['schema']!='wls.native-diagnostic-attempt-request.v1'
-        or action not in {'execute','reopen','read-artifact'}
+        or action not in {'execute','reopen','read-artifact','replay'}
         or mode not in {'initialize','resume'} or mode=='initialize' and action!='execute'):
         raise ValueError('native-diagnostic-action')
     config=request['configuration']
@@ -41,6 +41,11 @@ def invoke(request, *, output_root, mode, emit):
     ) as owner:
         if action=='read-artifact':
             return owner.read_artifact(request['attempt'],request['artifactId'])
+        if action=='replay':
+            replay=request['replay']
+            _keys(replay,{'intentRef','intentFile'})
+            return owner.replay(request['attempt'],intent_ref=replay['intentRef'],
+                                intent_file=replay['intentFile'])
         return owner.execute(request['attempt']) if action=='execute' else owner.reopen(request['attempt'])
 
 

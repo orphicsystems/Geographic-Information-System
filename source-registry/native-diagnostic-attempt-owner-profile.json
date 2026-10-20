@@ -316,7 +316,7 @@
     },
     {
       "name": "wls/native_async_attempts.py",
-      "sha256": "sha256:304c8cd352d986bbac20be69ca9326352a351e988db4f8774df93acb7c56039d"
+      "sha256": "sha256:60ef59646f8c2037183698b3fd1984516f0899d715b1e716236ab430f72c020c"
     },
     {
       "name": "wls/native_attempt_inspection.py",
@@ -332,11 +332,11 @@
     },
     {
       "name": "wls/native_diagnostic_attempt_worker.py",
-      "sha256": "sha256:4c88fa1eb2cb42001ca5dc8a6a8ec17aeb99d8d190526a90bf12685260b349f7"
+      "sha256": "sha256:7c9042ea8528a2ca886701555a80b83754e53340e374e78da820bd1ef1a54137"
     },
     {
       "name": "wls/native_diagnostic_attempts.py",
-      "sha256": "sha256:d2a66a40626d41e1bdf41495e63c17471111921f9b435084b231f5e7a8b7f504"
+      "sha256": "sha256:7dcb2d2f54f8902b4862cd2f7f1de1d4dcda5bcea06575fa965fdbc4e3bca6fa"
     },
     {
       "name": "wls/native_worker_diagnostics.py",

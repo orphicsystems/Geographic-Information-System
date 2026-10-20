@@ -316,7 +316,7 @@
     },
     {
       "name": "wls/native_async_attempts.py",
-      "sha256": "sha256:304c8cd352d986bbac20be69ca9326352a351e988db4f8774df93acb7c56039d"
+      "sha256": "sha256:60ef59646f8c2037183698b3fd1984516f0899d715b1e716236ab430f72c020c"
     },
     {
       "name": "wls/native_attempt_inspection.py",

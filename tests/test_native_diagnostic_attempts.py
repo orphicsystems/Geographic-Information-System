@@ -92,7 +92,6 @@ def test_success_keeps_original_completed_result_and_no_diagnostic_artifacts(tmp
         assert reply['diagnostics']['state']=='unavailable'
         state,artifacts,_=active._snapshot()
         assert len(artifacts)<=5
-        with pytest.raises(ValueError,match='replay-not-enabled'):active.replay('other')
 
 
 @pytest.mark.parametrize('stop',['cancelled','time-limited'])

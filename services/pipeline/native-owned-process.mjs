@@ -27,11 +27,11 @@ export function ownedNativeProcess(request,{nativeOutputRoot,mode,signal,timeout
   ||!['initialize','resume'].includes(mode))
   throw failure('NATIVE_ATTEMPT_PROCESS_SCOPE');
  const actionDescriptor=object(request)?Object.getOwnPropertyDescriptor(request,'action'):null;
- const replayRequest=protocol==='async'&&actionDescriptor&&'value'in actionDescriptor&&actionDescriptor.value==='replay';
+ const replayRequest=framed&&actionDescriptor&&'value'in actionDescriptor&&actionDescriptor.value==='replay';
  const artifactRequest=protocol==='diagnostic-artifact';
  if(!fields(request,['schema','action','attempt','authorizationValidUntil','configuration',...(replayRequest?['replay']:[]),...(artifactRequest?['artifactId']:[])])
   ||request.schema!==config.schema
-  ||!(artifactRequest?['read-artifact']:protocol==='async'?['execute','reopen','replay']:['execute','reopen']).includes(request.action)
+  ||!(artifactRequest?['read-artifact']:framed?['execute','reopen','replay']:['execute','reopen']).includes(request.action)
   ||artifactRequest&&(typeof request.artifactId!=='string'||!/^a-[0-9a-f]{64}$/.test(request.artifactId))
   ||typeof request.attempt!=='string'||!/^[A-Za-z][A-Za-z0-9_-]{0,79}$/.test(request.attempt)
   ||!fields(request.configuration,['scope','payload','artifactRefs','sourceBytesBase64'])
