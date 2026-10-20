@@ -1,0 +1,46 @@
+{
+  "schema": "wls.recompiler-upstream-compatibility.v1",
+  "scope": "Original 74 tests at the selected kernel revision, including four live pinned-provider comparisons; authored scientific fixtures, no physical or production acceptance.",
+  "kernelRevision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3",
+  "testsPassed": 74,
+  "testsSkipped": 0,
+  "providers": [
+    {
+      "provider": "fsrt",
+      "repository": "notationsystems/Notations-FlowState",
+      "commit": "56a2bea58ad2657e5aacf0181fe2d0b982b09f3b",
+      "declaredFilesVerified": 4,
+      "path": "/tmp/wls-recompiler-provider-review/fsrt",
+      "testsRun": true
+    },
+    {
+      "provider": "gte",
+      "repository": "notationsystems/Notations-Telemetry-Engine",
+      "commit": "2caabae87e467c61904df376271e6b50e36008eb",
+      "declaredFilesVerified": 3,
+      "path": "/tmp/wls-recompiler-provider-review/gte",
+      "testsRun": true
+    }
+  ],
+  "log": "docs/qualification/retained-recompiler/development/original-full-suite.log",
+  "externalCheckoutRequirement": "The four original cross-instrument tests require actual clean Git checkouts at their declared revisions; ordinary offline source-copy conformance runs the original 70 kernel/CLI checks separately.",
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "interpreterSha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "numpy": "2.4.3",
+    "pytest": "8.4.2"
+  },
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "/tmp/wls-recompiler-pinned-review/tests"
+  ],
+  "environmentBindings": {
+    "PYTHONPATH": "/tmp/wls-recompiler-pinned-review/src",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CBSR_FSRT_REPO": "/tmp/wls-recompiler-provider-review/fsrt",
+    "CBSR_GTE_REPO": "/tmp/wls-recompiler-provider-review/gte"
+  }
+}

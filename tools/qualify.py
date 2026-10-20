@@ -30,10 +30,10 @@ for name,cmd in commands:
     try:
         with (OUT/(name+'.log')).open('w') as log:
             with subprocess.Popen(cmd,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,start_new_session=True) as process:
-                # Prior full Node run: 222 s; retained Bench integration adds
-                # 15 s of measured actual Ledger/NCP work. Keep a finite suite
-                # budget with headroom; individual worker caps are unchanged.
-                try:code=process.wait(timeout=300 if name=='node' else 120)
+                # Prior Python/Node stages: 114/229 s. Recompiler adds measured
+                # native conformance and retained integration work. These finite
+                # suite budgets leave headroom; worker caps remain unchanged.
+                try:code=process.wait(timeout={'python':150,'node':300}.get(name,120))
                 except BaseException:
                     try:os.killpg(process.pid,signal.SIGKILL)
                     except ProcessLookupError:pass

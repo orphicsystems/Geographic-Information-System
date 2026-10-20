@@ -78,6 +78,107 @@ def validate_bench_payload(operation, payload):
         raise ValueError('retained-bench-payload-budget')
 
 
+def validate_affine_payload(payload):
+    required = {'state_id', 'estimate', 'covariance', 'state_labels', 'state_units',
+                'frame_ref', 'constraints', 'crosscov_policy',
+                'max_normalized_residual', 'evidence_refs', 'execution_id'}
+    if (type(payload) is not dict or required - set(payload)
+        or set(payload) - required - {'source_result_id', 'source_result_digest'}):
+        raise ValueError('retained-affine-request-fields')
+    if len(json.dumps(payload, ensure_ascii=False, allow_nan=False,
+                      separators=(',', ':')).encode()) > 131072:
+        raise ValueError('retained-affine-payload-budget')
+
+
+def _affine_read_contract():
+    """Load checked original contract/digest helpers; never call its solver."""
+    from types import ModuleType
+    from .runtime import ROOT
+    path = ROOT / 'adapters/vendor/recompiler/src/cbsr/affine.py'
+    source = path.read_bytes()
+    if hashlib.sha256(source).hexdigest() != 'f7e0340f8df2340e576813c817e12136c102fa2d81eff85b98b8810e0e8c89dd':
+        raise ValueError('retained-affine-native-source-pin')
+    module = ModuleType('_wls_affine_read_contract')
+    exec(compile(source, str(path), 'exec'), module.__dict__)
+    return module
+
+
+def inspect_affine_occurrence(occurrence):
+    retained = _inspect_occurrence(occurrence, operations=('cbsr.affine-exact.v1',),
+                                   schema='wls.ncp-domain-occurrence.v1')
+    payload = retained['execution']['parameters']['payload']
+    validate_affine_payload(payload)
+    if retained['result'] is None:
+        return retained
+    native = _affine_read_contract()
+    native._validated(payload)
+    output = retained['result']['data']['nativeOutput']
+    scientific_fields = {
+        'status', 'reason', 'candidate', 'reconciled', 'correction', 'residual_pre',
+        'residual_post', 'residual_covariance_pre', 'residual_covariance_post',
+        'normalized_residual', 'residual_rank', 'condition_inf_independent_rows',
+        'feasible', 'rational_constraint_residual_zero', 'output_constraint_residual_zero',
+        'arithmetic', 'claims'}
+    identity_fields = {
+        'schema', 'operation_id', 'execution_id', 'input_state_id', 'output_state_id',
+        'constraint_id', 'request_digest', 'request', 'evidence_refs',
+        'numerical_result_id', 'source_binding_verification', 'result_id'}
+    if (type(output) is not dict or set(output) != scientific_fields | identity_fields
+        or output['schema'] != 'cbsr.affine-exact-result.v1'
+        or output['operation_id'] != native.OPERATION_ID
+        or output['execution_id'] != payload['execution_id']
+        or output['input_state_id'] != payload['state_id']
+        or output['constraint_id'] != payload['constraints']['constraint_id']
+        or output['evidence_refs'] != payload['evidence_refs']
+        or native._digest(output['request']) != native._digest(payload)
+        or output['request_digest'] != native._digest(payload)
+        or output['source_binding_verification'] != 'caller_assertion_only'
+        or output['claims'] != dict.fromkeys(
+            ('physical_validity', 'fault_isolation', 'evidence_admission', 'stability'), False)
+        or any(type(value) is not bool for value in output['claims'].values())
+        or output['arithmetic'] != 'exact-rational-over-binary64;nearest-output;no-repair'
+        or output['status'] not in {'accepted', 'held', 'refused'}
+        or type(output['rational_constraint_residual_zero']) is not bool
+        or type(output['output_constraint_residual_zero']) is not bool
+        or output['feasible'] is not None and type(output['feasible']) is not bool
+        or native._digest(output['candidate']) != native._digest(
+            {'estimate': payload['estimate'], 'covariance': payload['covariance']})):
+        raise ValueError('retained-affine-native-binding')
+    if output['result_id'] != 'sha256:' + native._digest(
+        {key: value for key, value in output.items() if key != 'result_id'}
+    ):
+        raise ValueError('retained-affine-receipt-identity')
+    mathematical = {key: value for key, value in payload.items() if key not in {
+        'state_id', 'execution_id', 'evidence_refs', 'source_result_id', 'source_result_digest'}}
+    mathematical['constraints'] = {key: value for key, value in payload['constraints'].items()
+                                   if key != 'constraint_id'}
+    numerical = 'sha256:' + native._digest(native._normalized_numbers({
+        'operation_id': native.OPERATION_ID, 'input': mathematical,
+        'output': {key: output[key] for key in scientific_fields}}))
+    if output['numerical_result_id'] != numerical:
+        raise ValueError('retained-affine-numerical-identity')
+    expected_state = None
+    if output['status'] == 'accepted':
+        expected_state = 'sha256:' + native._digest({
+            'parent_state_id': payload['state_id'], 'numerical_result_id': numerical})
+        if (type(output['reconciled']) is not dict
+            or set(output['reconciled']) != {'estimate', 'covariance'}
+            or output['feasible'] is not True
+            or output['rational_constraint_residual_zero'] is not True):
+            raise ValueError('retained-affine-accepted-shape')
+        size = len(payload['estimate'])
+        native._vector(output['reconciled']['estimate'], 'delivered estimate', size)
+        native._matrix(output['reconciled']['covariance'], 'delivered covariance', size, size)
+        native._vector(output['correction'], 'delivered correction', size)
+    elif (output['reconciled'] is not None or output['correction'] is not None
+          or output['rational_constraint_residual_zero'] is not False
+          or output['output_constraint_residual_zero'] is not False):
+        raise ValueError('retained-affine-nonacceptance-shape')
+    if output['output_state_id'] != expected_state:
+        raise ValueError('retained-affine-state-identity')
+    return retained
+
+
 def _validate_native_attempt_runtime(runtime, operation):
     """Closed additive profile; persisted data cannot select providers or code."""
     from .workers import Limits

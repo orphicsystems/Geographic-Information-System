@@ -1,0 +1,26 @@
+[
+  {
+    "profile": "wls.native-attempt-point-4k.v1",
+    "files": 85,
+    "changedOwnedFiles": [
+      "wls/retained_execution.py"
+    ],
+    "upstreamFilesUnchanged": true
+  },
+  {
+    "profile": "wls.native-attempt-point-4k-async.v1",
+    "files": 87,
+    "changedOwnedFiles": [
+      "wls/retained_execution.py"
+    ],
+    "upstreamFilesUnchanged": true
+  },
+  {
+    "profile": "wls.native-attempt-point-4k-diagnostics.v1",
+    "files": 90,
+    "changedOwnedFiles": [
+      "wls/retained_execution.py"
+    ],
+    "upstreamFilesUnchanged": true
+  }
+]

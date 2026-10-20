@@ -1,0 +1,51 @@
+[
+  {
+    "path": "src/cbsr/affine.py",
+    "revision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3",
+    "gitBlob": "46fc269b49881a7fc0417ef192605a7a1110c6a1",
+    "sha256": "f7e0340f8df2340e576813c817e12136c102fa2d81eff85b98b8810e0e8c89dd",
+    "matchesVendored": true
+  },
+  {
+    "path": "tests/test_affine.py",
+    "revision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3",
+    "gitBlob": "bbb2675123fd46c162e1b09053d9da007ecf6626",
+    "sha256": "7a2585586d292910f4615a7d8cf6de97ba4c4bb253d83eae49cc9f478329f851",
+    "matchesVendored": false
+  },
+  {
+    "path": "tests/test_cross_instrument.py",
+    "revision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3",
+    "gitBlob": "3ad465b691351a3a22dca89c70fe69bc24480a4c",
+    "sha256": "0caa240b187e7487f68e0a2660594bf39ad4acf8c12c4d0740c9864cb3ef1a14",
+    "matchesVendored": false
+  },
+  {
+    "path": "validation/cross-instrument-pins.json",
+    "revision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3",
+    "gitBlob": "958a47b05a6dcb6adf7a56ad871093c192304252",
+    "sha256": "e50ff3299091bc667cb350636832073bbb3504b2d4d818cc71ab4ca74f813336",
+    "matchesVendored": false
+  },
+  {
+    "path": "docs/AFFINE_EXACT.md",
+    "revision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3",
+    "gitBlob": "f6c9836e6018e10931f931ec56ac91506ad15c8c",
+    "sha256": "f164c2acad292c37d85836032c73d69ada5210423dce3b22358dd7e1c2ace074",
+    "matchesVendored": false
+  },
+  {
+    "path": "docs/STACK_ROLE.md",
+    "revision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3",
+    "gitBlob": "0c608297a6bf68bc3eeb15b600f617a1a5764886",
+    "sha256": "19293aaed7ae20bc8bfa5aa32e545185bb8f43a59c0c78f57b0273a823699847",
+    "matchesVendored": false
+  },
+  {
+    "path": "src/cbsr/__main__.py",
+    "revision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3",
+    "gitBlob": "aa3f27d293c510c31370e68a781f622e3ec133ce",
+    "sha256": "38165887cfa1d732f2fc8396c6f8943bd0d4a35a72d4ad6acece7679bd8cf9ce",
+    "matchesVendored": false
+  }
+]

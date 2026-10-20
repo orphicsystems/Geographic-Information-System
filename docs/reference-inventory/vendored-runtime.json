@@ -953,5 +953,37 @@
     "sha256": "2dbf31fcf8c40430f2ea91ada4ca7de7d18008210a6e4f4301ac811ed3262671",
     "adaptation": "unmodified source bytes; selected upstream conformance tests and exchange inspector runtime manifest",
     "reviewedGitRevision": "861e29fa8f78e3f953991ca7f5f62790a3088df7"
+  },
+  {
+    "component": "recompiler",
+    "source": "Notations-State-Recompiler-main/src/cbsr/__main__.py",
+    "destination": "adapters/vendor/recompiler/src/cbsr/__main__.py",
+    "sha256": "38165887cfa1d732f2fc8396c6f8943bd0d4a35a72d4ad6acece7679bd8cf9ce",
+    "adaptation": "unmodified source bytes; selected original CLI and conformance tests",
+    "reviewedGitRevision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3"
+  },
+  {
+    "component": "recompiler",
+    "source": "Notations-State-Recompiler-main/tests/test_affine.py",
+    "destination": "adapters/vendor/recompiler/tests/test_affine.py",
+    "sha256": "7a2585586d292910f4615a7d8cf6de97ba4c4bb253d83eae49cc9f478329f851",
+    "adaptation": "unmodified source bytes; selected original CLI and conformance tests",
+    "reviewedGitRevision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3"
+  },
+  {
+    "component": "recompiler",
+    "source": "Notations-State-Recompiler-main/tests/test_cross_instrument.py",
+    "destination": "adapters/vendor/recompiler/tests/test_cross_instrument.py",
+    "sha256": "0caa240b187e7487f68e0a2660594bf39ad4acf8c12c4d0740c9864cb3ef1a14",
+    "adaptation": "unmodified source bytes; selected original CLI and conformance tests",
+    "reviewedGitRevision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3"
+  },
+  {
+    "component": "recompiler",
+    "source": "Notations-State-Recompiler-main/validation/cross-instrument-pins.json",
+    "destination": "adapters/vendor/recompiler/validation/cross-instrument-pins.json",
+    "sha256": "e50ff3299091bc667cb350636832073bbb3504b2d4d818cc71ab4ca74f813336",
+    "adaptation": "unmodified source bytes; selected original CLI and conformance tests",
+    "reviewedGitRevision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3"
   }
 ]

@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:2add6b2a4949bfe50fba07d46594f655259e74a81f28fbffd4dbc403c7cdfefd",
+  "revision": "sha256:50075d736804168d5aeed4b3e18baac8f8f6af4b5c76bbf6db71d92670de1cd5",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -784,8 +784,24 @@
       "sha256": "5c2ef2a43aa28abf88a9ba6a28e9e440fec25500168e4b19cfb3baa5f510f66d"
     },
     {
+      "path": "adapters/vendor/recompiler/src/cbsr/__main__.py",
+      "sha256": "38165887cfa1d732f2fc8396c6f8943bd0d4a35a72d4ad6acece7679bd8cf9ce"
+    },
+    {
       "path": "adapters/vendor/recompiler/src/cbsr/affine.py",
       "sha256": "f7e0340f8df2340e576813c817e12136c102fa2d81eff85b98b8810e0e8c89dd"
+    },
+    {
+      "path": "adapters/vendor/recompiler/tests/test_affine.py",
+      "sha256": "7a2585586d292910f4615a7d8cf6de97ba4c4bb253d83eae49cc9f478329f851"
+    },
+    {
+      "path": "adapters/vendor/recompiler/tests/test_cross_instrument.py",
+      "sha256": "0caa240b187e7487f68e0a2660594bf39ad4acf8c12c4d0740c9864cb3ef1a14"
+    },
+    {
+      "path": "adapters/vendor/recompiler/validation/cross-instrument-pins.json",
+      "sha256": "e50ff3299091bc667cb350636832073bbb3504b2d4d818cc71ab4ca74f813336"
     },
     {
       "path": "adapters/vendor/rustgis-cog/LICENSE",
@@ -1345,7 +1361,7 @@
     },
     {
       "path": "docs/reference-inventory/vendored-runtime.json",
-      "sha256": "650f82479d0c15555181fd8fe53f35b607482172cf757ac4c5deb0ebda55f9c9"
+      "sha256": "2d956b364f5f010c1bd1760f4529685241d00cf234b8fd5255b50049eb8c9f95"
     },
     {
       "path": "fixtures/followup/declarations.json",
@@ -1701,7 +1717,7 @@
     },
     {
       "path": "python/wls/pipeline_worker.py",
-      "sha256": "bd5652c0c46f0db15feb7764e64879b1496ad5d234a82ccfd7f0c078affb861f"
+      "sha256": "56cd8ecfe94d2a5ecdd2c95e3ebcfcd6b63624b38014a9d2e4a0c3217cdb2042"
     },
     {
       "path": "python/wls/private_package.py",
@@ -1725,7 +1741,7 @@
     },
     {
       "path": "python/wls/retained_execution.py",
-      "sha256": "ebf2d457b92d8a28e42bbc682aaeda8190cdc371087bd95e086aa947a543ef76"
+      "sha256": "884d9eac0132010d08fc14d4de5caa6377478793634bf59eff0b6bc52e77d72b"
     },
     {
       "path": "python/wls/retained_spatial.py",
@@ -1864,6 +1880,10 @@
       "sha256": "fdfecf1aaa0e30fbdd2edd0d49a77980aff2a263bb79f0c540a1c934d67d2b9a"
     },
     {
+      "path": "services/pipeline/affine.mjs",
+      "sha256": "ffc37c58ac3d55c8b5e03861990c8b6fc11b39d79063f5b3b4b70eb710fa0cff"
+    },
+    {
       "path": "services/pipeline/attachments.mjs",
       "sha256": "b7071f56588117de4edaf060316a827a252d824b75dcd10f193b94d4d98e8fb4"
     },
@@ -1969,7 +1989,7 @@
     },
     {
       "path": "services/pipeline/runtime.mjs",
-      "sha256": "987aa43ac76e2161c9451475a8b93ef525f74742b468e5eac514fa00a3430e35"
+      "sha256": "00983d370f630c3daf003c62dd34f62f9432e3d4f59de6a224a7d56bdf24a8d2"
     },
     {
       "path": "services/pipeline/scenes.mjs",
@@ -2105,15 +2125,15 @@
     },
     {
       "path": "source-registry/native-async-attempt-owner-profile.json",
-      "sha256": "9654c147e718e5f0237ebfe9fde0984e8388126d81349ede1637a65ed6ce54d3"
+      "sha256": "0350903bb8e5a99d8bfc1597366c9411123cf429fbbfade4558ce24aa7c0200c"
     },
     {
       "path": "source-registry/native-attempt-owner-profile.json",
-      "sha256": "bea151ad07bdc6e9be5cc83293236737e2161607ca598e73c41a948eb21ebb9a"
+      "sha256": "8598b088e0faa32cfae31dadf4f8784e59fd6717fd4e13e5bd68ec61203e1cf9"
     },
     {
       "path": "source-registry/native-diagnostic-attempt-owner-profile.json",
-      "sha256": "dc6059eb60af9b6cfe43e10acdb108a316e6d079726ba7532deda279fd141656"
+      "sha256": "aa4e3baccde92e835ff69807ddf31df5a94bf95e38887584e63319d8ebeb1654"
     },
     {
       "path": "source-registry/pdf-runtime.json",
@@ -2138,6 +2158,10 @@
     {
       "path": "tests/access-purpose.test.mjs",
       "sha256": "d15cc8c7e4db26751971fbec1d4871998fc1c35a20cdeebc5d2fe0ba009aaa81"
+    },
+    {
+      "path": "tests/affine-retained.test.mjs",
+      "sha256": "12cccaf9386f8bb986158e1e94d044f308f8bc94cfd7b85b8492c27bdf0ff5c1"
     },
     {
       "path": "tests/annotation-geometry.test.mjs",
@@ -2448,6 +2472,10 @@
       "sha256": "0887fa71008656ce3a608efe4d44e9df7c69c54cbf052c8ae4ff8f0af5ed0826"
     },
     {
+      "path": "tests/support/affine_fixture.py",
+      "sha256": "dacc0a1b89af10fcb776154e2df4a809e7eb35a5474ac16100630a4c725b97f1"
+    },
+    {
       "path": "tests/support/bench_fixture.py",
       "sha256": "cdcea400ae9a1ae20535b8451872373243b7dc6f8921d89bdf613d58c5d0b89a"
     },
@@ -2610,6 +2638,14 @@
     {
       "path": "tests/test_read_analysis.py",
       "sha256": "c8b3fc0aeee72d0577fdc0abb88bfcace6ebefe429fe5121b7aef5c4a3012935"
+    },
+    {
+      "path": "tests/test_recompiler_upstream.py",
+      "sha256": "56f6bcff54f676155636053db5c28c4a38462248835a31c6939827c872b971ef"
+    },
+    {
+      "path": "tests/test_retained_affine.py",
+      "sha256": "0352215bdf097eef8057e158d7316c7276dbf0a190f590cefa9111da1f3f3076"
     },
     {
       "path": "tests/test_retained_bench.py",
@@ -2917,7 +2953,7 @@
     },
     {
       "path": "tools/qualify.py",
-      "sha256": "967a10a6db64070564f305fcab14555435f8b4a7572428826ff172fa523d7060"
+      "sha256": "0db1e9e38c060babecac9ffbe630729c1b38ec72df7c4e8e52645df4d6a1bf82"
     },
     {
       "path": "tools/qualify_native_diagnostic_replay.py",

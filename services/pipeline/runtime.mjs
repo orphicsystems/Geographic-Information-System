@@ -13,7 +13,7 @@ const root=resolve(import.meta.dirname,'../..');
 const now=()=>new Date().toISOString();
 const nativeWires=new WeakMap();
 function nativeReopenWire(bytes,action='reopen-retained'){
- if(!['reopen-retained','inspect-product-occurrence','inspect-spatial-source-occurrence','inspect-bench-occurrence'].includes(action))throw Error('RETAINED_READ_ACTION');
+ if(!['reopen-retained','inspect-product-occurrence','inspect-spatial-source-occurrence','inspect-bench-occurrence','inspect-affine-occurrence'].includes(action))throw Error('RETAINED_READ_ACTION');
  const wire=Buffer.concat([Buffer.from('{"action":"'+action+'","occurrence":'),bytes,Buffer.from('}')]);
  parseStrict(wire.toString('utf8'));return wire;
 }
@@ -21,7 +21,7 @@ export function pipelineBytes(value){const wire=nativeWires.get(value);if(!wire)
 export function pipelineCall(request,{signal,timeoutMs=20000,retainedOccurrence=null}={}){
  let raw;
  if(retainedOccurrence!==null){
-  if(!['reopen-retained','inspect-product-occurrence','inspect-spatial-source-occurrence','inspect-bench-occurrence'].includes(request.action)||Object.keys(request).join(',')!=='action'||!Buffer.isBuffer(retainedOccurrence))throw Error('RETAINED_REOPEN_ENVELOPE');
+  if(!['reopen-retained','inspect-product-occurrence','inspect-spatial-source-occurrence','inspect-bench-occurrence','inspect-affine-occurrence'].includes(request.action)||Object.keys(request).join(',')!=='action'||!Buffer.isBuffer(retainedOccurrence))throw Error('RETAINED_REOPEN_ENVELOPE');
   parseStrict(retainedOccurrence.toString('utf8'));
   raw=nativeReopenWire(retainedOccurrence,request.action);
  }else raw=Buffer.from(jsonWire(request));

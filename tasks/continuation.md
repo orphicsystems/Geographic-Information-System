@@ -597,3 +597,14 @@ execute/replay bounds. Original native JSON, unavailable metrics, indeterminate
 numerical replay and read-only reopen remain explicit. Continue retained Recompiler
 and all remaining independent work; all 104 tasks/32 D1 sections remain tracked,
 release NO-GO with 83 open gates.
+
+
+## Retained Recompiler
+
+Read docs/qualification/retained-recompiler/report.md and verification.json. Frozen source `sha256:50075d736804168d5aeed4b3e18baac8f8f6af4b5c76bbf6db71d92670de1cd5` passes nine stages
+(818 Python / 574 Node / 80 Rust), with original kernel/CLI conformance, separate
+exact-pinned compatibility comparisons, same-host offline reconstruction, 219 upstream
+pins, 17 rebind checks and maximum diagnostic bounds. Original candidates and native
+accepted/held/refused receipts remain distinct from malformed/cancelled NCP outcomes.
+Continue scientific read/linkage and remaining independent work; all 104 tasks and
+32 D1 sections remain tracked, release NO-GO with 83 open gates.

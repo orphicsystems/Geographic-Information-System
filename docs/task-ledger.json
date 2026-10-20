@@ -555,12 +555,12 @@
       "task": "T33",
       "title": "Wrap State Recompiler exact-affine reconciliation",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:ef3065f3b6f357d46ca105687e35aab0083b8613a2dc94366d34f537fe67d154",
+      "revision": "sha256:50075d736804168d5aeed4b3e18baac8f8f6af4b5c76bbf6db71d92670de1cd5",
       "status": "partial",
-      "workPerformed": "Actual exact-affine process wrapper retains native accepted/held/refused receipts and original candidates.",
-      "evidence": "docs/qualification/current/python.log",
-      "commands": "See docs/qualification/current/checks.json and named logs; these are individual checks, not whole-task acceptance.",
-      "nextAction": "Complete full wrapper adversarial/dimensional/covariance policy composition under admitted evidence."
+      "workPerformed": "The original exact-affine kernel now executes from independently retained request/state/constraint/policy/evidence bindings under the existing Ledger/NCP. Original native Unicode/number identities, candidates, covariance and accepted/held/refused receipts survive; malformed/cancelled NCP outcomes remain separate. Read-only reopen checks native bindings without solver execution. Seventy original kernel/CLI checks pass in the offline suite, and four additional original comparisons pass against exact clean FlowState/Telemetry Git pins. Actual Bench tolerance versus Recompiler exact-PSD behavior, underflow, dimensional bounds, source substitution, permissions and restart pass.",
+      "evidence": "docs/qualification/retained-recompiler/report.md",
+      "commands": "Nine frozen stages; 70 original kernel/CLI checks and four separately pinned original provider comparisons; actual retained Ledger/NCP boundaries; same-host offline reconstruction; runtime pins/rebind and private archive: docs/qualification/retained-recompiler/verification.json.",
+      "nextAction": "Complete T05/T15/T17 prerequisite acceptance and remaining whole-task evidence review; compose only eligible declared states with qualified constraints and compatible units/frames. No physical action or stronger verification claim follows from numerical acceptance."
     },
     {
       "task": "T34",
