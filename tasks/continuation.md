@@ -505,3 +505,17 @@ independent role-qualified temporal views, native graph/chart/comparison linkage
 genuine source/model/dossier and index/production/recovery/release engineering.
 Whole-task statuses remain partial and release NO-GO with 83 open gates. Missing
 owner inputs gate only their own criteria. Preserve all earlier source bindings.
+
+
+## Bounded native asynchronous continuation
+
+Read docs/qualification/native-async-attempts/report.md, verification.json and docs/native-asynchronous-attempts.md.
+Frozen source `sha256:19fb351d1a824815c42e0477249e929595fb5447a2819ce68e07477f1e510cfa`: 698 files, 730 Python / 548 Node / 70 Rust, nine stages,
+212 upstream pins, same-host offline reconstruction, 17 rebind checks, three
+maximum framed native profiles and two CPU browser regressions. Native durable
+claims and original artifacts remain authoritative; ephemeral handles are not a
+journal. Explicit resume/reopen never executes missing work; retention retries
+only canonical admission. Async/sync profiles have separate 87/85 code pins.
+Continue all 104 tasks/32 D1 sections, explicit replay lineage/full diagnostics
+and remaining independent engineering. No browser submission or production role
+activation. Release NO-GO; 83 gates open. Preserve older exact evidence bindings.

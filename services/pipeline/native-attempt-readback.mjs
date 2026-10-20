@@ -71,6 +71,12 @@ function originalFile(value,{nativeArtifact=false}={}){
  * the original native seals, Session profile and worker/source binding inspector.
  */
 export function decodeNativeAttemptReadback(wire,{attempt,nativeScope,prior=null}){
+ return decodeReadback(wire,{attempt,nativeScope,prior},'wls.native-attempt-point-4k-worker.v1');
+}
+export function decodeNativeAsyncAttemptReadback(wire,{attempt,nativeScope,prior=null}){
+ return decodeReadback(wire,{attempt,nativeScope,prior},'wls.native-attempt-point-4k-async-worker.v1');
+}
+function decodeReadback(wire,{attempt,nativeScope,prior},provider){
  const value=document(wire);
  if(!fields(value,['schema','attempt','nativeState','nativeResponse','reusedResponse',
   'hostPolicyDigest','ownerScopeDigest','runtime','inputs','artifacts','responseFile','inspection'])
@@ -82,7 +88,7 @@ export function decodeNativeAttemptReadback(wire,{attempt,nativeScope,prior=null
  const runtime=value.runtime;
  if(!fields(runtime,['provider','codeDigest','operationId','isolation','resourcePolicy',
   'ownerScopeDigest','nativeCommit','adapterCodeDigest'])
-  ||runtime.provider!=='wls.native-attempt-point-4k-worker.v1'||!HASH.test(runtime.codeDigest)
+  ||runtime.provider!==provider||!HASH.test(runtime.codeDigest)
   ||runtime.operationId!==OPERATION||runtime.isolation!=='cpu/subprocess/resource-limits'
   ||!equal(runtime.resourcePolicy,nativeAttemptFixedResources)
   ||runtime.ownerScopeDigest!==value.ownerScopeDigest||runtime.nativeCommit!==NATIVE_COMMIT
@@ -186,7 +192,8 @@ export function nativeAttemptRetentionPlan(readback,pinned,intent,owner){
   requestRef:pinned.nativeScope.inputRef,sourceRef:pinned.nativeScope.sourceRef,
   sourceDigest:pinned.nativeScope.sourceDigest,
   inputClosureDigest:pinned.nativeScope.inputClosureDigest,
-  profile:'wls:native-attempt-point-4k-session.v1',
+  profile:value.runtime.provider==='wls.native-attempt-point-4k-async-worker.v1'
+   ?'wls:native-attempt-point-4k-async-session.v1':'wls:native-attempt-point-4k-session.v1',
   operation:OPERATION,product:pinned.nativeScope.product,
   purpose:pinned.nativeScope.purpose,cutoff:pinned.nativeScope.cutoff,
   nativeAttempt:value.attempt,nativeSessionId:inspected.sessionId,

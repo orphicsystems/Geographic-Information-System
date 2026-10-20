@@ -1,0 +1,15 @@
+✔ bounded queue, targeted pending cancellation, original observations and same-attempt handle retry (155.855074ms)
+✔ loss after a native claim is recovery-required, pending work stays unaccepted and no init retry occurs (36.903244ms)
+✔ loss before acknowledgment leaves acceptance unknown, never falsely unaccepted (27.954613ms)
+✔ current source revocation aborts owned work and withholds cached metadata/results (25.081001ms)
+✔ aborting a wait stops only consumption; explicit cancellation targets the owned job (35.839257ms)
+✔ job selectors are snapshotted before awaits and accessors/unknown fields never trigger source reads (33.209734ms)
+✔ actual native async controller returns without awaiting execution and resumes original result after close (1337.947113ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2206.837415

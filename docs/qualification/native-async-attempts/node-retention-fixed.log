@@ -1,0 +1,45 @@
+✔ bounded queue, targeted pending cancellation, original observations and same-attempt handle retry (207.650242ms)
+✔ loss after a native claim is recovery-required, pending work stays unaccepted and no init retry occurs (44.636657ms)
+✔ loss before acknowledgment leaves acceptance unknown, never falsely unaccepted (19.176488ms)
+✔ current source revocation aborts owned work and withholds cached metadata/results (25.232976ms)
+✔ aborting a wait stops only consumption; explicit cancellation targets the owned job (40.294339ms)
+✔ job selectors are snapshotted before awaits and accessors/unknown fields never trigger source reads (33.006823ms)
+✔ actual native async controller returns without awaiting execution and resumes original result after close (1579.435851ms)
+✔ initialization requires a native claim observation and read-only reopen cannot initialize (18.289832ms)
+✔ global asynchronous capacity is two and close waits for actual owned process settlement (83.679393ms)
+✔ queued descriptors expire without claiming native work (30.942853ms)
+✔ finished cache expiry removes only disposable handles and never initiates native work (32.959437ms)
+▶ actual async process delivers original durable claim before final native readback and never accepts twice
+  ✔ claim transport binds policy, original checkpoint bytes, inputs and native unknown response (7.17179ms)
+  ✔ native floating spelling is checked from exact sealed bytes, without JS reserialization (2.805872ms)
+  ✔ dispatch observation is bound to the exact original accepted checkpoint (0.217611ms)
+  ✔ stream keeps exact terminal bytes across every chunk boundary (92.150833ms)
+✔ actual async process delivers original durable claim before final native readback and never accepts twice (1519.292872ms)
+✔ framed transport refuses missing/truncated/duplicate/out-of-order or oversized messages (1.63711ms)
+✔ owner initialization and retry retain separate native actions and immutable candidates (174.780894ms)
+✔ post-native rights refusal withholds readback and blocks another dispatch (18.717662ms)
+✔ busy refuses overlap and close requests owned cancellation without replacement work (14.651073ms)
+✔ invalid native output retires owner and never retries automatically (9.117145ms)
+✔ missing trusted callback permit refuses before a native process (1.322347ms)
+✔ 4097 source bytes refuse before a native process (4.802661ms)
+✔ abort before readiness waits for the installed handler and preserves actual native reply (8.707061ms)
+✔ actual exit wins a late abort; success still waits for pipe close (2.383209ms)
+✔ hard deadline termination keeps ownership until actual child settlement (2.94727ms)
+▶ output and diagnostic limits kill only the owned live group and withhold bytes
+  ✔ stdout (1.554509ms)
+  ✔ stderr (1.241848ms)
+✔ output and diagnostic limits kill only the owned live group and withhold bytes (3.491271ms)
+✔ malformed first readiness bytes cannot authorize cooperative stop (1.420892ms)
+✔ bounded drain failure never signals a reaped process group (1.160158ms)
+▶ an error from a live owned child waits for actual exit; failed spawn needs no PID
+  ✔ live child (1.076495ms)
+  ✔ failed spawn (1.202601ms)
+✔ an error from a live owned child waits for actual exit; failed spawn needs no PID (2.873421ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2700.958301

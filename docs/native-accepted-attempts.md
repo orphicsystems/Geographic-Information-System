@@ -4,8 +4,10 @@ The owner-only `openNativeAttemptOwner` adapter binds one retained Point request
 to the existing pinned NCP `AgentHost` and `RecoveryStore`. It does not expose a
 browser, HTTP or MCP execution route. The current native host executes
 synchronously; this slice supplies durable accepted-attempt identity and recovery,
-not an asynchronous queue or live progress/cancellation service. M17 remains
-partial.
+not an asynchronous queue or live progress/cancellation service. A separate
+[bounded asynchronous controller](native-asynchronous-attempts.md) adds owned
+process observations and cancellation under a distinct fixed native profile.
+M17 remains partial.
 
 Use `services/pipeline/native-attempts.mjs` from the trusted owner boundary. Supply
 an absolute operator-owned output root, explicit `initialize` or `resume` mode,

@@ -9,7 +9,7 @@
   "active_run": "codex-full-continuation-03152a33c8fd",
   "lease_until": "2026-10-20T12:12:21.846625Z",
   "release_decision": "no-go",
-  "next_step": "Continue all 104 tasks/32 D1 sections. Native accepted-attempt bridge is verified; extend existing native authority for asynchronous lifecycle, then independent role-qualified temporal/native graph/chart/comparison, source/model/index/production/recovery/release engineering. Read docs/qualification/native-attempts/verification.json. 83 release gates remain open.",
+  "next_step": "Continue all 104 tasks/32 D1 sections. Bounded native async lifecycle is verified; complete explicit replay lineage/full diagnostics and independent role-qualified temporal/native graph/chart/comparison, source/model/index/production/recovery/release engineering. Read docs/qualification/native-async-attempts/verification.json. 83 release gates remain open.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
@@ -36,15 +36,15 @@
   "audit": "docs/order-audit.json",
   "last_draft_checkpoint": {
     "branch": "codex/bounded-attachment-draft",
-    "source_revision": "sha256:ca4d4502cf416bc043e06786bac27ef70687595a7b10f4019241024d4437dd8b",
-    "report": "docs/qualification/native-attempts/report.md",
-    "verification": "docs/qualification/native-attempts/verification.json",
+    "source_revision": "sha256:19fb351d1a824815c42e0477249e929595fb5447a2819ce68e07477f1e510cfa",
+    "report": "docs/qualification/native-async-attempts/report.md",
+    "verification": "docs/qualification/native-async-attempts/verification.json",
     "status": "unmerged-review-draft",
-    "python_tests": 720,
-    "node_tests": 531,
+    "python_tests": 730,
+    "node_tests": 548,
     "rust_tests": 70,
-    "recorded_at": "2026-10-20T11:12:28.534250+00:00",
-    "scope": "Native accepted-attempt identity/recovery and original-byte admission-only retry; earlier source/UI/product engineering preserved. Full order remains open.",
+    "recorded_at": "2026-10-20T11:52:37.668585+00:00",
+    "scope": "Bounded owner-only native asynchronous lifecycle and original-byte recovery/retention. Full order remains open.",
     "pull_request": "https://github.com/notationsystems/World-Logistics-System/pull/1"
   }
 }

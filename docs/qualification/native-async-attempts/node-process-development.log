@@ -1,0 +1,15 @@
+▶ actual async process delivers original durable claim before final native readback and never accepts twice
+  ✔ claim transport binds policy, original checkpoint bytes, inputs and native unknown response (7.739601ms)
+  ✔ native floating spelling is checked from exact sealed bytes, without JS reserialization (2.191805ms)
+  ✔ dispatch observation is bound to the exact original accepted checkpoint (0.247484ms)
+  ✔ stream keeps exact terminal bytes across every chunk boundary (80.530533ms)
+✔ actual async process delivers original durable claim before final native readback and never accepts twice (1448.931805ms)
+✔ framed transport refuses missing/truncated/duplicate/out-of-order or oversized messages (1.26429ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2038.14379

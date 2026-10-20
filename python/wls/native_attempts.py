@@ -213,6 +213,9 @@ class NativeAttemptOwner:
     adapter does not treat its constructor inputs as rights grants.
     """
 
+    INSTRUMENT_PROFILE = PROFILE
+    PROVIDER = "wls.native-attempt-point-4k-worker.v1"
+
     def __init__(self, worker_host, *, payload, artifact_refs, source_bytes,
                  owner_scope, output_root, code_pins, authorization_valid_until,
                  cancelled=None, resume=False):
@@ -276,13 +279,14 @@ class NativeAttemptOwner:
         def execute_scoped(run, parameters):
             self._authorization()
             if self._cancelled is not None and self._cancelled.is_set():
-                _fail("native-cancelled-before-provider")
+                from ciw.adapters.protocol import AdapterRefusal
+                raise AdapterRefusal("worker_cancelled", "Native request cancelled before provider dispatch")
             return operation.execute(run, parameters)
         scoped = Operation(OPERATION, "backend", execute_scoped, self._checked_runtime)
         self._registry = CapabilityRegistry()
         self._registry.advertise(
             InstrumentManifest(
-                PROFILE, role="backend",
+                self.INSTRUMENT_PROFILE, role="backend",
                 inputs=("run.v1",), outputs=("ciw.operation-result.v1",),
                 supported_operations=(OPERATION,),
             ),
@@ -292,7 +296,7 @@ class NativeAttemptOwner:
         self._registry.bind(scoped)
         self._run = domain_recording(self._payload, self._refs, mode="recorded")
         self._graph = experiment(
-            "wls-point-inspection", model_id=PROFILE,
+            "wls-point-inspection", model_id=self.INSTRUMENT_PROFILE,
             nodes=[{
                 "node_id": "inspect", "operation_id": OPERATION,
                 "parameters": {"payload": self._payload}, "inputs": {}, "depends_on": [],
@@ -373,7 +377,7 @@ class NativeAttemptOwner:
                 or not _HASH.fullmatch(base["codeDigest"])):
             _fail("native-base-runtime")
         return {
-            "provider": "wls.native-attempt-point-4k-worker.v1",
+            "provider": self.PROVIDER,
             "codeDigest": base["codeDigest"], "operationId": OPERATION,
             "isolation": "cpu/subprocess/resource-limits",
             "resourcePolicy": asdict(self._worker_host.limits),

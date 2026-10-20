@@ -59,7 +59,19 @@ def _arguments(values):
 
 def _profile():
     """Load only the fixed, owner-provisioned manifest; never self-approve hashes."""
-    path = ROOT / "source-registry/native-attempt-owner-profile.json"
+    return _load_profile("native-attempt-owner-profile.json", _REQUIRED_CODE)
+
+
+def _load_profile(filename, required_code):
+    # Only fixed owned entrypoints select one of these two literal profiles.
+    # No stdin field chooses a filename, required closure or instrument profile.
+    profiles = {
+        "native-attempt-owner-profile.json": PROFILE,
+        "native-async-attempt-owner-profile.json": "wls.native-attempt-point-4k-async.v1",
+    }
+    if filename not in profiles or type(required_code) is not frozenset or not _REQUIRED_CODE <= required_code:
+        raise ValueError("native-owner-fixed-profile-selector")
+    path = ROOT / "source-registry" / filename
     if any(part.is_symlink() for part in (path, *path.parents)):
         raise ValueError("native-owner-profile-symlink")
     value = native_loads(_file_bytes(path, MAX_PROFILE_BYTES).decode("utf-8"))
@@ -73,7 +85,7 @@ def _profile():
             or not math.isfinite(policy["wall_seconds"])):
         raise ValueError("native-owner-bootstrap-resource-types")
     if (value["schema"] != "wls.native-attempt-owner-profile.v1"
-            or value["profile"] != PROFILE or value["nativeCommit"] != NATIVE_COMMIT
+            or value["profile"] != profiles[filename] or value["nativeCommit"] != NATIVE_COMMIT
             or digest(value["resourcePolicy"]) != digest(expected_policy)
             or type(value["files"]) is not list
             or not 1 <= len(value["files"]) <= 128):
@@ -97,7 +109,7 @@ def _profile():
         if "sha256:" + hashlib.sha256(raw).hexdigest() != expected:
             raise ValueError("native-owner-bootstrap-source-pin")
         pins.append(CodePin(name, source, expected))
-    if not _REQUIRED_CODE <= seen:
+    if not required_code <= seen:
         raise ValueError("native-owner-bootstrap-source-closure")
     return tuple(pins), Limits(**value["resourcePolicy"])
 

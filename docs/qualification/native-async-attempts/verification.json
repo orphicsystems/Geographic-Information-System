@@ -1,0 +1,232 @@
+{
+  "schema": "wls.native-async-attempt-checkpoint.v1",
+  "sourceRevision": "sha256:19fb351d1a824815c42e0477249e929595fb5447a2819ce68e07477f1e510cfa",
+  "sourceFiles": 698,
+  "recordedAt": "2026-10-20T11:52:37.668585+00:00",
+  "localStages": 9,
+  "pythonTests": 730,
+  "nodeTests": 548,
+  "rustTests": 70,
+  "upstreamSourcePins": 212,
+  "fixedAsyncCodePins": 87,
+  "fixedSynchronousCodePins": 85,
+  "postReconstructionRuntimeTests": 17,
+  "maximumObserved": {
+    "wireBytes": 232291,
+    "framedBytes": 318431,
+    "claimFrameBytes": 8134,
+    "terminalFrameBytes": 309897
+  },
+  "privateSourcePackage": {
+    "schema": "wls.private-package-check.v1",
+    "status": "pass",
+    "source_revision": "sha256:19fb351d1a824815c42e0477249e929595fb5447a2819ce68e07477f1e510cfa",
+    "files": 704,
+    "archive_digest": "sha256:e5a0b42b65c9f6cbd8c12977dc08435dcc035f531dee1c1b9a6f4d14ece05f04",
+    "release_accepted": false
+  },
+  "artifacts": [
+    {
+      "path": "docs/qualification/native-async-attempts/base-node-development.log",
+      "sha256": "f4a1ad83345a34daec4b46f1fc1c698ed8f5b7d562fc79c303da63bc10ae96c3"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/base-python-development.log",
+      "sha256": "9075213b6ca8da3f0dbacae71101953af70364cf0368b57bae328345c2903164"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/bounds-driver.log",
+      "sha256": "22919a1186dbe5de1a3ea0943c368e46ff0142451606eb2f9c143d6e8b496773"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/bounds-node-development.log",
+      "sha256": "ee8f11ff6a6575516befb4edf52a66c4c2f3292c84b3c83f24bebb30d17bd3f4"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/bounds-node.log",
+      "sha256": "1ebdddc0dab252d696a34040c2a744297001311704e37bb09065713299afb5ea"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/bounds.json",
+      "sha256": "36b7938a84976f7021b2eaac5b1373377aad115cedf8a4ee22c584f6c7d395d0"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/execution-browser.json",
+      "sha256": "6a252f530d46375375a31c665f642bd202844a9405f27a5c31d09648f516fcb1"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/execution-browser.log",
+      "sha256": "9afeaa521b4b9c7b17929d17ed41f8efa9055abb28594e215f197f0bb96b8103"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/github-runner-discovery.json",
+      "sha256": "72248c956d569295daff423c3cfe30b71bb21683bc48968aad65c9f7b7c20aa6"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/measurement-driver.py.txt",
+      "sha256": "fc064f3a5fd1f9a1e82d7f2b175d305550c42df1b874094ffae3f3b03fdcae55"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/measurement-node-first.mjs.txt",
+      "sha256": "f2fb177bcdb3e7f9dc57fe8d66feb24dbf64e3e464d761a151d804f6dae8f1ce"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/measurement-node.mjs.txt",
+      "sha256": "d7fb6d3b950ae3564d295216b244f36151d100f3f6cdf5fb5fbfe952bd110f72"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/node-controller-development.log",
+      "sha256": "cd77db12319fe40cddea10b67ebd3485288a15df12f1cc46aae754a65d36ae46"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/node-controller-fixed.log",
+      "sha256": "c84f59057ee356a90fd9eca50539c03171037a2b70cb68e99f2bce3e477216f2"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/node-controller-recovery.log",
+      "sha256": "67efabefbbb16683181fe61e6f6d8c6bff9832b095785ad90c6993b4d7a2454a"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/node-process-development.log",
+      "sha256": "f754374be5e44f17df215cca685faf4faa1bb2458c69e021333a64d5bbe3c6b8"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/node-retention-development.log",
+      "sha256": "73baf2cd625cf31b72309cd3752b08812709ffafa07b867eb93bab288eb393e0"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/node-retention-fixed.log",
+      "sha256": "95c46c76464f4b21446e8c6a56d1fcfb79cf793f55e3f0728b6f115ec1d2d6ea"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/package-build.log",
+      "sha256": "a5f69dbe46ae522fc6ba7e1b70e33894a5d5a0b6695d2b150319d81e683f5e30"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/post-reconstruction-runtime.json",
+      "sha256": "6065b80b568345ef0d4311725b296ae3db87dee25bbf9b6430ab286f9d81abc5"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/post-reconstruction-runtime.log",
+      "sha256": "85859473370bc212c0a4a47e79039956e03fad5437f09cb5e54b9031e0050735"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/python-development.log",
+      "sha256": "c160f5b456b28b4a2f5ffea7ff7bf68684185f3509dba7a3d3e744035e164fba"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/python-targeted-final.log",
+      "sha256": "79a191d4439d8cbdf1136d2fbcb88bd76a1f3f8b941a57da99ea6642f4f727ef"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualification-driver.log",
+      "sha256": "589664ee4aff299c46bb54227d1929fe3232812c0e929ca36962c3be7aaff8c0"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/checks.json",
+      "sha256": "2be1966f11250a43a1ac5e4f0dc18f22c15762a8551508390941d40e6ba60bd1"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/clean-checkout.json",
+      "sha256": "0571560be14fafddfbb61759bdaf3010d5b7b2733e916c9e1d0f5a7e7d8537ff"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/clean-checkout.log",
+      "sha256": "b5c4f42d6a8327e7bf92594899980dda48710228f559c2f8d75448bf1fe5f13a"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/framemapper-build.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/map-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/native-build.log",
+      "sha256": "f694a9e074374d315f58b8a63ce849858b1b8708cf56b3d194218605bd2a9d6e"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/node.log",
+      "sha256": "53c0b3f7360b25a699074a6884857a4d635dd3bf58b37a3805f1b98b7005e236"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/private-package.json",
+      "sha256": "a5f69dbe46ae522fc6ba7e1b70e33894a5d5a0b6695d2b150319d81e683f5e30"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/python.log",
+      "sha256": "9f5a2b0aeab1456ecd0b44627397e9c458b3a39bff7bce39c174071fefc0205d"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/release-gate.json",
+      "sha256": "57df2f68255fec47ed72dbfa0d8b15d904fe691447a0ef0829b6bd71d8987a1d"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/retrieval-build.log",
+      "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/rust.log",
+      "sha256": "ce80c36f277d7980fc4a35779607f87f802c5acab952e9b281d73aa94534a782"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/source-manifest.json",
+      "sha256": "57dac99a3d308c422a4ef6775d761667481740a12ec45f78f6065ddbd302bcfe"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/spatial-build.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/qualified/typecheck.log",
+      "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/rebind-framemapper.log",
+      "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/rebind-retrieval.log",
+      "sha256": "63bd8a3ac13f8b1c160887cdaf9b30715b07e638d60df463cb8815f661518191"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/rebind-spatial.log",
+      "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/report.md",
+      "sha256": "c36aac639a0a1aac67e41e386f8d4f071fe002efa1eb5fb1a25bfbcee2bdfa00"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/retained-executions.png",
+      "sha256": "bc4f6737e6b1a8c95acfcfe7a733222b00f3ba810be983a4e0e79ca170e5d18b"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/retained-source-browser.json",
+      "sha256": "0622948f0aabbd6acfea5574d130d1b5a939493d9cb9e713bb00d73a0693d01d"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/retained-source-browser.log",
+      "sha256": "dd2ac9c40bfad47defd4e00a46f198f117b9afc07a2a554e8e6912d619a9ceb3"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/retained-source-forced-colors-390.png",
+      "sha256": "55e53a11b6217a408d34565776c6beb69683397b8c060ad799f10dd97fbe8003"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/retained-source.png",
+      "sha256": "9ee721d14c403a6a4f22ce087dbdfc7f39e7b6fc464e861b884187840cf9a994"
+    },
+    {
+      "path": "docs/qualification/native-async-attempts/runtime-pins.log",
+      "sha256": "8209781f08e9964e0e4241e4bd66ae9045e95b2c9877e9dcf5ca535e7fa21a13"
+    }
+  ],
+  "sourceOnlyOfflineReproduction": "pass; same Linux host and preprovisioned hashed wheel/npm/Cargo caches",
+  "wholeOrderAccepted": false,
+  "releaseDecision": "no-go",
+  "openReleaseGates": 83,
+  "taskInventory": 104,
+  "d1ReviewSections": 32
+}

@@ -29,7 +29,8 @@ def _validate_native_attempt_runtime(runtime, operation):
              'ownerScopeDigest', 'nativeCommit', 'adapterCodeDigest'}
     if (type(runtime) is not dict or set(runtime) != names
         or operation != 'wls.geo.inspect-source.v1'
-        or runtime['provider'] != 'wls.native-attempt-point-4k-worker.v1'
+        or runtime['provider'] not in {'wls.native-attempt-point-4k-worker.v1',
+                                       'wls.native-attempt-point-4k-async-worker.v1'}
         or runtime['operationId'] != operation
         or runtime['isolation'] != 'cpu/subprocess/resource-limits'
         or runtime['nativeCommit'] != '861e29fa8f78e3f953991ca7f5f62790a3088df7'

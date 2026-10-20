@@ -316,11 +316,11 @@
     },
     {
       "name": "wls/native_attempt_worker.py",
-      "sha256": "sha256:605910f72e7617b93d5bd82ac6eb79b037f6eaa0736391e45beb0cd8cee39c59"
+      "sha256": "sha256:e16b7dc0e13e28103953a4c954d73835573601f6420128240c0b2d7da7cd3928"
     },
     {
       "name": "wls/native_attempts.py",
-      "sha256": "sha256:c64df8cbd45d6ece9ccc140877f04a5d58eb4f5264895bf0ab04f96cbf0528bd"
+      "sha256": "sha256:9fcb671e5ff340a4a162ad32dd5ebe1017e9ae9376248babee8bb2cf4b7f0016"
     },
     {
       "name": "wls/ncp.py",
@@ -332,7 +332,7 @@
     },
     {
       "name": "wls/retained_execution.py",
-      "sha256": "sha256:97a8c1c40c9443226864e9a38e733f15217c65728c19a67ed49d190e7c2a6909"
+      "sha256": "sha256:ace426223a328541e2e7f24fa4956ab4e2e156d1d33f1afd42737c02ff70ca98"
     },
     {
       "name": "wls/retained_spatial.py",

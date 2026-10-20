@@ -1,0 +1,59 @@
+{
+  "schema": "wls.retained-execution-browser-check.v1",
+  "status": "pass",
+  "scope": "Actual native Ledger/NCP and CPU Chromium with authored input/permission fixtures. No production authorization, genuine decision, physical GPU or named AT acceptance.",
+  "sourceRevision": "sha256:19fb351d1a824815c42e0477249e929595fb5447a2819ce68e07477f1e510cfa",
+  "checks": [
+    {
+      "actualCompletedFailedCancelled": "pass",
+      "exactNativeIdentities": "pass",
+      "keyboardInspection": "pass",
+      "signedZeroParameter": "pass",
+      "missingReceiptUnknown": "pass",
+      "lateSelectionSuppressed": "pass"
+    },
+    {
+      "viewChangeInvalidatesHistory": "pass",
+      "inspectionNoAdmissions": "pass",
+      "revocationClearsAndFencesLateDetail": "pass"
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "inspectionResponses": [
+    {
+      "path": "/api/executions",
+      "status": 200,
+      "code": null
+    },
+    {
+      "path": "/api/execution",
+      "status": 200,
+      "code": null
+    },
+    {
+      "path": "/api/execution",
+      "status": 200,
+      "code": null
+    },
+    {
+      "path": "/api/execution",
+      "status": 200,
+      "code": null
+    },
+    {
+      "path": "/api/executions",
+      "status": 200,
+      "code": null
+    },
+    {
+      "path": "/api/execution",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "backendErrors": [],
+  "browser": "154.0.8037.57",
+  "binarySha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "screenshot": "docs/qualification/native-async-attempts/retained-executions.png"
+}

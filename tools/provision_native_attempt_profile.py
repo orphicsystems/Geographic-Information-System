@@ -22,11 +22,18 @@ from wls.workers import Limits
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--replace-existing', action='store_true')
+    parser.add_argument('--async-profile', action='store_true')
     args = parser.parse_args()
+    required, selected_profile = _REQUIRED_CODE, PROFILE
+    filename = 'native-attempt-owner-profile.json'
+    if args.async_profile:
+        from wls.native_async_attempts import ASYNC_REQUIRED_CODE, ASYNC_PROFILE
+        required, selected_profile = ASYNC_REQUIRED_CODE, ASYNC_PROFILE
+        filename = 'native-async-attempt-owner-profile.json'
     pins = json.loads((ROOT / 'docs/reference-inventory/vendored-runtime.json').read_text())
     pinned = {row['destination']: row['sha256'] for row in pins}
     files = []
-    for name in sorted(_REQUIRED_CODE):
+    for name in sorted(required):
         if not re.fullmatch(r'(?:wls/[a-z_][a-z0-9_]*\.py|ncp/src/ciw/[a-z_][a-z0-9_/]*\.py)', name):
             raise ValueError('invalid fixed logical code name')
         relative = 'python/' + name if name.startswith('wls/') else 'adapters/vendor/' + name
@@ -37,12 +44,12 @@ def main():
         if name.startswith('ncp/') and pinned.get(relative) != sha:
             raise ValueError('upstream source pin mismatch: ' + relative)
         files.append({'name': name, 'sha256': 'sha256:' + sha})
-    value = {'schema': 'wls.native-attempt-owner-profile.v1', 'profile': PROFILE,
+    value = {'schema': 'wls.native-attempt-owner-profile.v1', 'profile': selected_profile,
              'nativeCommit': NATIVE_COMMIT, 'resourcePolicy': vars(Limits()), 'files': files}
     raw = (json.dumps(value, indent=2) + '\n').encode()
     if len(raw) > 65536:
         raise ValueError('profile byte budget')
-    destination = ROOT / 'source-registry/native-attempt-owner-profile.json'
+    destination = ROOT / 'source-registry' / filename
     if destination.is_symlink():
         raise ValueError('profile symlink refused')
     if destination.exists() and not args.replace_existing:
