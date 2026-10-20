@@ -261,7 +261,16 @@ fn ui(
             if retrieval.loading{ui.label("Reading or refreshing current permission…");}
             if ui.add_enabled(retrieval.can_next_page(),egui::Button::new("Next evidence page")).clicked(){retrieval.next_page();}
             if let Some(error)=&retrieval.error{ui.label(format!("Unavailable: {error}"));}
-            if let Some(result)=&retrieval.result{egui::ScrollArea::vertical().id_salt("retrieval-detail").max_height(300.0).show(ui,|ui|{wls_dashboard::retrieval_view::draw_result(ui,result);});}
+            let mut navigation=std::mem::take(&mut retrieval.graph_navigation);
+            if let Some(result)=&retrieval.result{
+                // Parse/validate paths on the read worker. A frame renders only
+                // a fixed sixteen-path page from the committed read response.
+                egui::ScrollArea::vertical().id_salt("retrieval-detail").max_height(300.0).show(ui,|ui|{
+                    wls_dashboard::retrieval_view::draw_result(ui,result);
+                    wls_dashboard::graph_paths::draw(ui,retrieval.graph_paths.as_ref(),&mut navigation);
+                });
+            }
+            retrieval.graph_navigation=navigation;
         });
     });
     draw(ctx, &mut state, &mut controls, &bridge,&findings);

@@ -1,0 +1,134 @@
+from pathlib import Path
+from datetime import datetime,timezone
+import hashlib,json,re,shutil,subprocess,sys,zipfile
+root=Path('/workspace/World-Logistics-System');out=root/'docs/qualification/graph-paths';current=root/'docs/qualification/current'
+sys.path[:0]=[str(root/'python'),str(root/'tools')]
+from wls.private_package import source_files,verify
+from audit_orders import audit
+
+def load(p):return json.loads(p.read_text())
+def save(p,v):p.write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n')
+def require(v,m):
+ if not v:raise ValueError(m)
+def artifact(p):return {'path':str(p.relative_to(root)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+def count(p,kind):
+ s=p.read_text()
+ if kind=='python':
+  a=re.findall(r'(?m)^(\d+) passed in [\d.]+s(?: .*)?$',s);require(len(a)==1,'Python totals');return int(a[0])
+ if kind=='rust':
+  a=re.findall(r'test result: ok\. (\d+) passed; (\d+) failed;',s);require(a and all(int(f)==0 for _,f in a),'Rust failures');return sum(int(n) for n,_ in a)
+ def total(k):
+  a=re.findall(r'(?m)^(?:ℹ |# )?'+k+r' (\d+)\s*$',s);require(len(a)==1,'Node total '+k);return int(a[0])
+ n=total('tests');require(total('pass')==n and all(total(k)==0 for k in ['fail','cancelled','skipped','todo']),'Node failures');return n
+manifest=load(root/'docs/qualification/source-manifest.json');revision=Path('/tmp/wls-graph-paths-source.txt').read_text().strip();require(manifest['revision']==revision and len(manifest['files'])==714,'Frozen source');source_files(root,manifest)
+prior=load(root/'docs/qualification/access-loss-status/qualified/source-manifest.json');old={r['path']:r['sha256'] for r in prior['files']};new={r['path']:r['sha256'] for r in manifest['files']}
+added=sorted(set(new)-set(old));changed=sorted(p for p in old if old[p]!=new.get(p))
+require(added==['apps/bevy-dashboard/src/graph_paths.rs','apps/map-workbench/graph-paths.ts','contracts/retrieval/graph-paths.ts','fixtures/synthetic/graph-paths.json','tests/graph-paths.test.mjs','tools/browser_graph_paths_walkthrough.mjs'],'Unexpected additions')
+require(changed==['apps/bevy-dashboard/src/lib.rs','apps/bevy-dashboard/src/main.rs','apps/bevy-dashboard/src/retrieval_view.rs','apps/map-workbench/retrieval-details.ts','apps/map-workbench/style.css','tools/browser_retrieval_walkthrough.mjs'],'Unexpected source change')
+checks=load(current/'checks.json');require(checks['sourceRevision']==revision and len(checks['checks'])==9 and all(r['status']=='pass' and r['exitCode']==0 for r in checks['checks']),'Nine actual stages')
+counts={k:count(current/(k+'.log'),k) for k in ['python','node','rust']};require(counts=={'python':733,'node':561,'rust':80},'Current full counts')
+clean=load(current/'clean-checkout.json');require(clean['sourceRevision']==revision and clean['passed'] and len(clean['checks'])==5 and all(r['exitCode']==0 for r in clean['checks']),'Offline reconstruction')
+require(count(out/'post-reconstruction-runtime.log','python')==17,'Rebind checks');require((out/'runtime-pins.log').read_text().strip()=='PASS: 212 verbatim upstream file identities','Upstream pins')
+graph=load(out/'graph-paths-browser.json');require(graph['status']=='pass' and graph['sourceRevision']==revision and len(graph['checks'])==5 and graph['kernelCalls']==1,'Graph browser')
+require(graph['binarySha256']=='2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779' and not graph['errors'] and not graph['externalRequests'] and all(r['expected'] for r in graph['httpErrors']+graph['consoleErrors']),'Graph browser boundaries')
+require(graph['checks'][0]['shown']==16 and graph['checks'][0]['total']==21 and graph['checks'][1]['terminalPageKeyboardFocus']=='pass','Actual graph paging')
+legacy=load(out/'browser-retrieval.json');require(legacy['status']=='pass' and legacy['sourceRevision']==revision and len(legacy['checks'])==6 and legacy['kernelCalls']==3 and not legacy['consoleErrors'] and not legacy['externalRequests'],'Existing retrieval regression')
+require(len(load(root/'fixtures/synthetic/graph-paths.json')['cases'])==18,'Shared vectors')
+archive=root/'local-results'/('wls-private-'+revision[7:19]+'.zip');package=load(current/'private-package.json');require(verify(archive)==package and package['source_revision']==revision and package['release_accepted'] is False and package['files']==720,'Archive integrity')
+require(not (out/'qualified').exists() and not (out/'verification.json').exists(),'Finalizer is create-once')
+now=datetime.now(timezone.utc).isoformat();report='docs/qualification/graph-paths/report.md';verification='docs/qualification/graph-paths/verification.json'
+(out/'report.md').write_text(f'''# Retained graph-path inspection
+
+Frozen source `{revision}` contains 714 code/input files. Nine actual local stages
+pass: 733 Python / 561 Node / 80 Rust. Same-host source-only offline reconstruction
+passes with preprovisioned hashed wheel/npm/Cargo caches, followed by 17 runtime
+rebind checks and all 212 unchanged upstream identities. The separately verified
+private source archive contains 720 listed files plus its manifest. Hosted CI,
+portable installed binaries and fresh-machine restoration remain unqualified.
+
+The native and browser read inspectors now expose already returned typed graph
+paths with literal ordered record IDs/revisions and edge IDs/revisions. Same IDs
+with different revisions remain distinct. Source snapshot and delivered candidate/
+evidence-path artifact bindings are checked before presentation. Rendering performs
+no new retrieval, relation lookup, canonical admission or NCP execution. A first
+explicit typed read still performs the existing authorized Rust read algorithm.
+Retained restore and local path paging do not execute that algorithm again.
+
+No relation type, original edge direction or inferred/adjudicated state is supplied
+by this path artifact. Both inspectors disclose that absence instead of inferring
+ownership, shipments or physical causation from traversal order. Partial traversal
+status remains visible. Empty stages do not establish absence of relationships.
+Packets and ranked pages that do not contain graph paths explicitly say so; the
+inspector does not implicitly fetch another protected artifact. This is a structured
+path inspector, not completion of the full entity/facility/material graph workflow.
+
+The parser accepts the existing kernel limits: at most sixteen stages, 256 paths
+per stage, four records and three edges per path, with bounded exact identity
+strings. Eighteen shared browser/native vectors and maximum/over-bound cases pass.
+Both interfaces render at most sixteen paths per page. Native parsing runs on the
+read worker and commits with the matching read; ordinary permission refresh retains
+local page selection, while scope changes, refusals and delayed responses cannot
+restore a stale graph. The browser uses keyboard disclosures and local page controls;
+terminal-page focus transfers to the available previous-page button. Small screens
+use a stacked step list with literal values; wider screens use the ordered table.
+
+Two frozen CPU Chromium walkthroughs pass eleven observations. The graph walkthrough
+uses authored read/permission doubles and the actual Rust typed graph kernel: reverse
+traversal, a partial four-hop frontier, 21 retained paths, 16/5 local pages, hostile
+identity text, 390-pixel forced-colors layout, held successful artifact responses,
+changed read selection and current revocation. Its one actual kernel invocation
+remains one through paging and retries. The existing six-observation retrieval
+walkthrough covers ranked paging, typed recipes, packet mapping, saved investigation
+restore and revocation/late semantic events, using three actual kernel invocations.
+These authored doubles are not native Ledger admission, genuine adjudication,
+production authorization, physical hardware or named assistive-technology evidence.
+
+Development history preserves two failed console-audit observations. The trace
+identified a missing analysis-context method in the authored fixture; an explicit
+unavailable response corrected the fixture. These were not passing runs or product
+permission failures. The initial driver/app inputs and hashes are retained in
+history/initial-console-observation; the traced driver/receipt are retained in
+history/identified-missing-fixture-analysis. The corrected development and frozen
+receipts remain separate. Screenshot review replaced the cramped narrow table with
+a readable stacked alternative before the source freeze.
+
+Only native/browser presentation, shared path validation/vectors and walkthrough
+code changed from prior source `{prior['revision']}`. NCP execution/replay/retention,
+worker policy, source rights and native kernel algorithms are unchanged. Prior
+maximum native frame measurements remain bound to source 6100d71e467f and are not
+relabeled as measurements of this revision. Read earlier checkpoint reports for
+access-loss/time recovery, native outcomes and replay acceptance scope.
+
+All 104 tasks and 32 D1 sections remain tracked; release remains NO-GO with 83 open
+gates. Full domain graph semantics, genuine source/model/benchmark decisions,
+failed-worker diagnostics, production/storage/recovery, selected plugin workflows,
+physical hardware and named accessibility acceptance remain open. Environment
+configuration remains a saved draft requiring publication review.
+''')
+ledger=load(root/'docs/task-ledger.json');lines=(root/'docs/task-ledger.md').read_text().splitlines()
+for row in ledger['tasks']:
+ if row['task']!='T36':continue
+ require(row['status']=='partial','Whole-task acceptance changed')
+ row['workPerformed']+=' Native/browser inspectors now present retained typed graph paths with exact record/edge revisions, explicit partial/unknown semantics, bounded local pages and no implicit fetch or execution. Shared vectors, actual Rust traversal, CPU UI and delayed-response/revocation regressions pass; full domain graphs and genuine/physical/AT acceptance remain open.'
+ row.update(revision=revision,evidence=report,commands='Nine frozen stages, same-host offline reconstruction, 17 runtime rebind checks and two CPU browser walkthroughs: '+verification+'.')
+ for i,line in enumerate(lines):
+  if line.startswith('| T36 — '):lines[i]=f'| T36 — {row["title"]} | partial | {row["workPerformed"]} [evidence](qualification/graph-paths/report.md) | {row["nextAction"]} |'
+save(root/'docs/task-ledger.json',ledger);(root/'docs/task-ledger.md').write_text('\n'.join(lines)+'\n')
+acceptance=load(root/'docs/map-workbench/acceptance.json')
+for row in acceptance['tasks']:
+ if row['task'] in ['M10','M12']:
+  require(row['status']=='partial','Map acceptance changed');row['observed']+=' Retained typed graph-path inspection preserves exact record/edge revisions, partial and unavailable semantics, bounded local pagination and keyboard focus. CPU browser observations cover narrow forced-colors layout, changed reads and late authorized replies after revocation; full genuine product and named AT acceptance remains open.';row['evidence']=report
+ if row['task']=='M19':
+  row['nextAction']='Qualify rendered asset layers, broader media/decompression and genuine-source/production/hardware/AT criteria. Native accepted-attempt, asynchronous lifecycle and outcome retention are implemented at their bounded scope in docs/qualification/native-outcomes/report.md. Internal inspection grants no export permission; five-second status polling is not instantaneous revocation delivery.'
+save(root/'docs/map-workbench/acceptance.json',acceptance)
+subprocess.run([sys.executable,'tools/audit_orders.py'],cwd=root,check=True);subprocess.run([sys.executable,'tools/release_gate.py'],cwd=root,check=True)
+gate=load(current/'release-gate.json');require(gate['sourceRevision']==revision and gate['releaseDecision']=='no-go' and sum(r['status']=='open' for r in gate['gates'])==83,'Release gate')
+a=audit(root);require(len(a['tasks'])==104 and len(a['d1Sections'])==32 and not a['inventoryIssues'] and not a['allOrdersComplete'],'Inventory')
+qualified=out/'qualified';qualified.mkdir();shutil.copy2(root/'docs/qualification/source-manifest.json',qualified/'source-manifest.json')
+for name in ['checks.json','clean-checkout.json','clean-checkout.log','private-package.json','release-gate.json']+[r['check']+'.log' for r in checks['checks']]:shutil.copy2(current/name,qualified/name)
+receipt={'schema':'wls.graph-path-inspection-checkpoint.v1','sourceRevision':revision,'sourceFiles':714,'recordedAt':now,'localStages':9,'pythonTests':733,'nodeTests':561,'rustTests':80,'postReconstructionRuntimeTests':17,'upstreamSourcePins':212,'sharedPathVectors':18,'cpuBrowserWalkthroughs':2,'browserObservations':11,'sourceChangesFromPreviousCheckpoint':{'added':added,'changed':changed},'previousSourceRevision':prior['revision'],'privateSourcePackage':package,'artifacts':[artifact(p) for p in sorted(out.rglob('*')) if p.is_file() and p.name not in ['verification.json','checkpoint-driver.log','checkpoint-finish-driver.log']],'wholeOrderAccepted':False,'releaseDecision':'no-go','openReleaseGates':83,'taskInventory':104,'d1ReviewSections':32}
+save(out/'verification.json',receipt)
+state=load(root/'tasks/continuation-state.json');state['next_step']='Continue all 104 tasks/32 D1 sections. Native/browser retained graph-path inspection and access-loss/time-control recovery are verified. Full failed-worker diagnostics and remaining independent domain graph/chart/comparison, source/model/index/production/recovery/release engineering remain open. Read '+verification+'. 83 gates remain open.'
+state['last_draft_checkpoint'].update(source_revision=revision,report=report,verification=verification,python_tests=733,node_tests=561,rust_tests=80,recorded_at=now,scope='Native/browser retained typed graph-path inspection with exact revisions, bounded local paging and current-scope clearing. Full order remains open.');save(root/'tasks/continuation-state.json',state)
+with (root/'tasks/continuation.md').open('a') as f:f.write(f'\n\n## Retained graph-path inspection\n\nRead {report} and verification.json. Frozen source `{revision}`\npasses nine stages (733 Python / 561 Node / 80 Rust), same-host offline reconstruction,\n212 upstream pins, 17 rebind checks and two CPU browser walkthroughs. Shared path\nvectors and actual native traversal preserve exact revisions and partial status.\nThis is structured path inspection; complete domain graphs and genuine decisions\nremain open. Continue all 104 tasks/32 D1 sections; release NO-GO with 83 open gates.\n')
+source_files(root,manifest);print(json.dumps({'sourceRevision':revision,'counts':counts,'browserObservations':11,'openReleaseGates':83,'package':package}))

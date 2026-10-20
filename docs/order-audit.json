@@ -415,8 +415,8 @@
       "wholeTaskClosed": false,
       "statusScope": "T01–T48 unchanged",
       "governingOrder": "docs/work-order.md",
-      "evidence": "docs/qualification/native-outcomes/report.md",
-      "observed": "Native/browser details now retain TED source-version and original-language fields plus reviewed change/status evidence. Existing map/results/evidence linkage remains; read AST graph witnesses use exact relationship revisions. Corrected native availability chart grouping to full UTC dates/hours with explicit shown-row denominators and unknown/unsupported/after-cutoff groups; original-ID buttons link selection and stale generations preserve the shown chart. Six CPU calendar/UI semantic regressions pass; full graph/chart/product/physical/AT acceptance remains open.",
+      "evidence": "docs/qualification/graph-paths/report.md",
+      "observed": "Native/browser details now retain TED source-version and original-language fields plus reviewed change/status evidence. Existing map/results/evidence linkage remains; read AST graph witnesses use exact relationship revisions. Corrected native availability chart grouping to full UTC dates/hours with explicit shown-row denominators and unknown/unsupported/after-cutoff groups; original-ID buttons link selection and stale generations preserve the shown chart. Six CPU calendar/UI semantic regressions pass; full graph/chart/product/physical/AT acceptance remains open. Native/browser inspectors now present retained typed graph paths with exact record/edge revisions, explicit partial/unknown semantics, bounded local pages and no implicit fetch or execution. Shared vectors, actual Rust traversal, CPU UI and delayed-response/revocation regressions pass; full domain graphs and genuine/physical/AT acceptance remain open.",
       "nextAction": "Complete full native entity/facility/material graphs, concentration/revision charts, genuine geometry and approved large-data qualification."
     },
     {
@@ -921,8 +921,8 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "apps/map-workbench/app.ts",
-      "observed": "Map/results/evidence, temporal selection and native bridge integrated.",
+      "evidence": "docs/qualification/graph-paths/report.md",
+      "observed": "Map/results/evidence, temporal selection and native bridge integrated. Retained typed graph-path inspection preserves exact record/edge revisions, partial and unavailable semantics, bounded local pagination and keyboard focus. CPU browser observations cover narrow forced-colors layout, changed reads and late authorized replies after revocation; full genuine product and named AT acceptance remains open.",
       "nextAction": "Complete three genuine linked product paths and all interaction variants."
     },
     {
@@ -943,8 +943,8 @@
       "wholeTaskClosed": false,
       "statusScope": "All M01-M32; per-task engineering observations, not whole-order acceptance",
       "governingOrder": "docs/map-workbench/work-order.md",
-      "evidence": "apps/map-workbench/index.html",
-      "observed": "One existing structured shell; no imported rich HTML scripts.",
+      "evidence": "docs/qualification/graph-paths/report.md",
+      "observed": "One existing structured shell; no imported rich HTML scripts. Retained typed graph-path inspection preserves exact record/edge revisions, partial and unavailable semantics, bounded local pagination and keyboard focus. CPU browser observations cover narrow forced-colors layout, changed reads and late authorized replies after revocation; full genuine product and named AT acceptance remains open.",
       "nextAction": "Full selected-control keyboard/focus/escape and lifecycle matrix."
     },
     {
@@ -1022,7 +1022,7 @@
       "governingOrder": "docs/map-workbench/work-order.md",
       "evidence": "docs/qualification/retained-source-ui/report.md",
       "observed": "Original Point/Gray8 transport now has exact owner-configured opaque choices and bounded internal source metadata/text inspection. Current source/view status, fixed expiry, post-hash authorization, cancellation and session/access clearing pass actual Ledger/NCP HTTP and CPU Chromium checks. TIFF is metadata-only; original identities and clocks persist.",
-      "nextAction": "Continue the native accepted-attempt bridge, then asynchronous lifecycle; qualify rendered asset layers, broader media/decompression and genuine-source/production/hardware/AT criteria. Internal inspection grants no export permission; five-second status polling is not instantaneous revocation delivery."
+      "nextAction": "Qualify rendered asset layers, broader media/decompression and genuine-source/production/hardware/AT criteria. Native accepted-attempt, asynchronous lifecycle and outcome retention are implemented at their bounded scope in docs/qualification/native-outcomes/report.md. Internal inspection grants no export permission; five-second status polling is not instantaneous revocation delivery."
     },
     {
       "task": "M20",

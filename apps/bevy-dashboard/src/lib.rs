@@ -19,3 +19,4 @@ pub mod read_recipes;
 pub mod saved_read;
 
 pub mod availability;
+pub mod graph_paths;

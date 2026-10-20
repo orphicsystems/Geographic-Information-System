@@ -615,11 +615,11 @@
       "task": "T36",
       "title": "Complete linked graph, charts, timeline and results",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:6100d71e467f8d82058d0e10683e95ce1d67e163a7e3eef3b05f7e98b89edfa2",
+      "revision": "sha256:f80ab3d84e2ad73d9408029dd0b9bd34cba45f613b8ea475b7add3d6b23cf5db",
       "status": "partial",
-      "workPerformed": "Native/browser details now retain TED source-version and original-language fields plus reviewed change/status evidence. Existing map/results/evidence linkage remains; read AST graph witnesses use exact relationship revisions. Corrected native availability chart grouping to full UTC dates/hours with explicit shown-row denominators and unknown/unsupported/after-cutoff groups; original-ID buttons link selection and stale generations preserve the shown chart. Six CPU calendar/UI semantic regressions pass; full graph/chart/product/physical/AT acceptance remains open.",
-      "evidence": "docs/qualification/native-outcomes/report.md",
-      "commands": "Nine frozen stages, 33 targeted Node checks, same-host offline reconstruction, 17 rebind checks, twelve maximum framed native profiles and two CPU browser regressions: docs/qualification/native-outcomes/verification.json.",
+      "workPerformed": "Native/browser details now retain TED source-version and original-language fields plus reviewed change/status evidence. Existing map/results/evidence linkage remains; read AST graph witnesses use exact relationship revisions. Corrected native availability chart grouping to full UTC dates/hours with explicit shown-row denominators and unknown/unsupported/after-cutoff groups; original-ID buttons link selection and stale generations preserve the shown chart. Six CPU calendar/UI semantic regressions pass; full graph/chart/product/physical/AT acceptance remains open. Native/browser inspectors now present retained typed graph paths with exact record/edge revisions, explicit partial/unknown semantics, bounded local pages and no implicit fetch or execution. Shared vectors, actual Rust traversal, CPU UI and delayed-response/revocation regressions pass; full domain graphs and genuine/physical/AT acceptance remain open.",
+      "evidence": "docs/qualification/graph-paths/report.md",
+      "commands": "Nine frozen stages, same-host offline reconstruction, 17 runtime rebind checks and two CPU browser walkthroughs: docs/qualification/graph-paths/verification.json.",
       "nextAction": "Complete full native entity/facility/material graphs, concentration/revision charts, genuine geometry and approved large-data qualification.",
       "supplementalEvidence": {
         "tasks": [

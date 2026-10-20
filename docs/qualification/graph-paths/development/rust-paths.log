@@ -1,0 +1,17 @@
+   Compiling wls-dashboard v0.1.0 (/workspace/World-Logistics-System/apps/bevy-dashboard)
+    Finished `test` profile [unoptimized] target(s) in 3.40s
+     Running unittests src/lib.rs (target/debug/deps/wls_dashboard-19a88cdfc26cd739)
+
+running 3 tests
+test graph_paths::tests::shared_vectors_reject_substitutions_and_preserve_distinct_revisions ... ok
+test graph_paths::tests::actual_cpu_ui_reports_partial_scope_and_bounded_page_without_claiming_absence ... ok
+test graph_paths::tests::maximum_paths_are_preserved_and_larger_profiles_refuse ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 42 filtered out; finished in 0.11s
+
+     Running unittests src/main.rs (target/debug/deps/wls_dashboard-008501b03b9811a6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+

@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:a30e9cc2a885484f6dd6650ab962bede48d91f5fae2844899d1cd31b9b0fe4e2",
+  "revision": "sha256:f80ab3d84e2ad73d9408029dd0b9bd34cba45f613b8ea475b7add3d6b23cf5db",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -988,12 +988,16 @@
       "sha256": "8578af71b4eed4169051b25fece570b1629268d202ec3fcda7228f363d8fcb9f"
     },
     {
+      "path": "apps/bevy-dashboard/src/graph_paths.rs",
+      "sha256": "b0eea51205ab8ddc0608cbeadf2e83180ffcb828ce594d8177d747ac83417d1e"
+    },
+    {
       "path": "apps/bevy-dashboard/src/lib.rs",
-      "sha256": "3ce7ecb205ff4c469977174ce56fb5f6dbd9542330f063962c6f1b432982af3f"
+      "sha256": "7286a90850e4c37ab4ff2b283f415816cceee962825e45a8aeb12edde9f4744a"
     },
     {
       "path": "apps/bevy-dashboard/src/main.rs",
-      "sha256": "3cfa2c7245951840b1d4c9c166b4293d3d037292993c12fad17b94190780234f"
+      "sha256": "68da873f1e63452406b87ed3cc358b1646c0d1e4654ee5b3063941bea0f9a83f"
     },
     {
       "path": "apps/bevy-dashboard/src/map_bridge.rs",
@@ -1021,7 +1025,7 @@
     },
     {
       "path": "apps/bevy-dashboard/src/retrieval_view.rs",
-      "sha256": "6639aefd7f8131fb840fdda12aa85e204b660ca1c93e12f4f822e0bc270ab838"
+      "sha256": "fba28d282c4466feaad2615d96fbf0e1785bcf1598ec80d190e110b3539acb90"
     },
     {
       "path": "apps/bevy-dashboard/src/saved_read.rs",
@@ -1060,6 +1064,10 @@
       "sha256": "9a1852372f6496d6cda803b66a4ed7fbd5494393d98cf0adeed7dc50c97039c7"
     },
     {
+      "path": "apps/map-workbench/graph-paths.ts",
+      "sha256": "3daf2ca8bb4a589370052cf24fd2fcffe078d9a516c6b6971687f26bc65aa06f"
+    },
+    {
       "path": "apps/map-workbench/index.html",
       "sha256": "74b8ced19e0b1a2137dc4795ae6f159c6214e734ef2880f037afea81fc516edd"
     },
@@ -1089,11 +1097,11 @@
     },
     {
       "path": "apps/map-workbench/retrieval-details.ts",
-      "sha256": "b92b11bed13ac06b840b05c4de31593123dcbef67c5b7d2d6b6aeed2c12f01b6"
+      "sha256": "a24375fae07953e32b9f8be4d5f527a2830867b0542868c5ffba1cbd8de7c631"
     },
     {
       "path": "apps/map-workbench/style.css",
-      "sha256": "041aa5d1fcdbc7520d2e8971c55613478beff2f11628871bdae51874ecd52230"
+      "sha256": "179fa2d9cf1b02b7b3a55439aa030649c7bef29daa26597acfe7b3ca9ea62966"
     },
     {
       "path": "apps/map-workbench/time-navigation.ts",
@@ -1282,6 +1290,10 @@
     {
       "path": "contracts/retrieval/conformance.json",
       "sha256": "1daae2dc604762d4aa3fe2591e448f235040dd34889d4fdefe17815ff7065ae4"
+    },
+    {
+      "path": "contracts/retrieval/graph-paths.ts",
+      "sha256": "59be309da8b473dc3afe785963123bbf4984854e27462ea991a17a5c23c5844b"
     },
     {
       "path": "contracts/retrieval/manifests.ts",
@@ -1550,6 +1562,10 @@
     {
       "path": "fixtures/source-schema/ontario511-sample-provenance.json",
       "sha256": "27215328bf9eec999b2c1fe1b55d3014f94d0026c6564f3e3d7148ff7571538e"
+    },
+    {
+      "path": "fixtures/synthetic/graph-paths.json",
+      "sha256": "e872b6a1cfeea2228a582df1eda0913d995d58a64f8d6279d678039cf9fb5bc9"
     },
     {
       "path": "fixtures/synthetic/investigations.json",
@@ -2136,6 +2152,10 @@
       "sha256": "a2ac78e7593f84f62b00ac03b1db75711d109a17609db38e53dc751d0a1b37c4"
     },
     {
+      "path": "tests/graph-paths.test.mjs",
+      "sha256": "800102007fb0018fcfe97f7cfe489e16ca30150dbd610a2dfd87c6d7485115d0"
+    },
+    {
       "path": "tests/imagery-retention.test.mjs",
       "sha256": "d34bd044701fd085ff8b12eae585c0e46ac068c3e599421ca5da44b8f349ff3a"
     },
@@ -2596,6 +2616,10 @@
       "sha256": "6916fc894d0564fc27bcbb2858e0e6421a4fe5c07f5a926237bf79c204c594b5"
     },
     {
+      "path": "tools/browser_graph_paths_walkthrough.mjs",
+      "sha256": "baeeab2ebe53323903b85f7b4a3f62c4adab2632d5cb40a30b438a149e450507"
+    },
+    {
       "path": "tools/browser_layer_walkthrough.mjs",
       "sha256": "e7f7884701e9b9949464a724ea1bb41ee562e7b91629522dddcefc7115ff314a"
     },
@@ -2613,7 +2637,7 @@
     },
     {
       "path": "tools/browser_retrieval_walkthrough.mjs",
-      "sha256": "ee6198ad6220efc90d7245e8ef847699375d7ea62565ec30e6bf13ae88849f06"
+      "sha256": "f74d01f32699da5c7d52d6896486bd2157394232f0680393aacb6e53d88ccece"
     },
     {
       "path": "tools/browser_source_panel_lifecycle.mjs",

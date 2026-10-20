@@ -555,3 +555,13 @@ passes nine stages (733 Python / 558 Node / 76 Rust), same-host offline reconstr
 regressions and exact inputs are preserved. Native execution/retention source is
 unchanged from the prior outcome checkpoint; prior bounds keep their own revision.
 Continue all 104 tasks/32 D1 sections. Release NO-GO; 83 gates remain open.
+
+
+## Retained graph-path inspection
+
+Read docs/qualification/graph-paths/report.md and verification.json. Frozen source `sha256:f80ab3d84e2ad73d9408029dd0b9bd34cba45f613b8ea475b7add3d6b23cf5db`
+passes nine stages (733 Python / 561 Node / 80 Rust), same-host offline reconstruction,
+212 upstream pins, 17 rebind checks and two CPU browser walkthroughs. Shared path
+vectors and actual native traversal preserve exact revisions and partial status.
+This is structured path inspection; complete domain graphs and genuine decisions
+remain open. Continue all 104 tasks/32 D1 sections; release NO-GO with 83 open gates.

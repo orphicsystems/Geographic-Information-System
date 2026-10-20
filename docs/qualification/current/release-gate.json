@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:a30e9cc2a885484f6dd6650ab962bede48d91f5fae2844899d1cd31b9b0fe4e2",
+  "sourceRevision": "sha256:f80ab3d84e2ad73d9408029dd0b9bd34cba45f613b8ea475b7add3d6b23cf5db",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -471,7 +471,7 @@
     {
       "requirement": "M19",
       "status": "open",
-      "reason": "Continue the native accepted-attempt bridge, then asynchronous lifecycle; qualify rendered asset layers, broader media/decompression and genuine-source/production/hardware/AT criteria. Internal inspection grants no export permission; five-second status polling is not instantaneous revocation delivery."
+      "reason": "Qualify rendered asset layers, broader media/decompression and genuine-source/production/hardware/AT criteria. Native accepted-attempt, asynchronous lifecycle and outcome retention are implemented at their bounded scope in docs/qualification/native-outcomes/report.md. Internal inspection grants no export permission; five-second status polling is not instantaneous revocation delivery."
     },
     {
       "requirement": "M20",

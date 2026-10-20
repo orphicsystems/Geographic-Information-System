@@ -11,7 +11,7 @@ import {digest} from '../contracts/codec.ts';
 import {sha} from '../adapters/persistent-ledger.mjs';
 const {chromium}=await import(process.env.WLS_PLAYWRIGHT_MODULE??'playwright');
 const executable=process.env.WLS_CHROMIUM_EXECUTABLE;if(!executable)throw Error('EXPLICIT_CPU_BROWSER_EXECUTABLE_REQUIRED');
-const temp=await mkdtemp('/tmp/wls-browser-retrieval-'),out='docs/qualification/continuation';await mkdir(out,{recursive:true});
+const temp=await mkdtemp('/tmp/wls-browser-retrieval-'),out=process.env.WLS_OBSERVATION_DIRECTORY??'docs/qualification/continuation';await mkdir(out,{recursive:true});
 const original=fixtureReader(await readFile('fixtures/synthetic/investigations.json','utf8'));
 const records=[{record:{id:'fixture:ontology',revision:'r:1'},kind:'wls:retrieval-ontology',value:{schema:'wls.document-retrieval-ontology.v1',revision:'r:1',relation_types:[]}},{record:{id:'fixture:roles',revision:'r:1'},kind:'wls:dependency-role-registry',value:{schema:'wls.dependency-role-registry.v1',roles:Object.fromEntries(['derived-from','execution-input','extracted-from','model-input'].map(k=>[k,{world_valid_required:false}]))}}];
 let kernelCalls=0,denied=false;
@@ -29,7 +29,7 @@ reader.retrievalPacket=fixturePacket;
 const readRecipes=JSON.parse(await readFile('fixtures/synthetic/read-recipes.json','utf8'));
 const app=createMapServer(reader,{storageRoot:temp,retrievalPurpose:'fixture-ui-only',readRecipes});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+app.server.address().port,errors=[],external=[];
-const receipt={schema:'wls.browser-retrieval-walkthrough.v1',scope:'Synthetic UI read doubles plus actual Rust ranking; not native Ledger, genuine product, hardware GPU or assistive-technology qualification',checks:[],status:'not-run'};
+const receipt={schema:'wls.browser-retrieval-walkthrough.v1',sourceRevision:process.env.WLS_DEVELOPMENT_CHECK?'unfrozen-development':JSON.parse(await readFile('docs/qualification/source-manifest.json','utf8')).revision,scope:'Synthetic UI read doubles plus actual Rust ranking; not native Ledger, genuine product, hardware GPU or assistive-technology qualification',checks:[],status:'not-run'};
 let browser,page;const expectedDenials=[];
 let releaseQueuedEvent=()=>{},queuedEventSettled=Promise.resolve();
 try{

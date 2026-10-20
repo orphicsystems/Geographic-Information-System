@@ -1,0 +1,25 @@
+{
+  "sourceRevision": "unfrozen-development",
+  "inputs": [
+    {
+      "path": "contracts/retrieval/graph-paths.ts",
+      "sha256": "59be309da8b473dc3afe785963123bbf4984854e27462ea991a17a5c23c5844b"
+    },
+    {
+      "path": "apps/map-workbench/graph-paths.ts",
+      "sha256": "7838f297e4daeebe7f84acae9352b15ec373c725f07b0d33f02fbd4b2e7474d7"
+    },
+    {
+      "path": "apps/map-workbench/retrieval-details.ts",
+      "sha256": "a24375fae07953e32b9f8be4d5f527a2830867b0542868c5ffba1cbd8de7c631"
+    },
+    {
+      "path": "apps/map-workbench/style.css",
+      "sha256": "38078d7c9e81eae0abe245a6fe81db4293ee478826d1970523562a76ed2301e9"
+    },
+    {
+      "path": "tools/browser_graph_paths_walkthrough.mjs",
+      "sha256": "bbb961f63f21e995fc12b31912cfbb106ca338f5fa8986a4029225d218469afd"
+    }
+  ]
+}

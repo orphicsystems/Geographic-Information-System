@@ -1,0 +1,34 @@
+set -e
+cd /workspace/World-Logistics-System
+source /workspace/.wls-tools/activate.sh
+python tools/freeze_source_manifest.py
+python - <<'PY'
+from pathlib import Path
+import json
+m=json.loads(Path('docs/qualification/source-manifest.json').read_text())
+assert len(m['files'])==714,len(m['files'])
+Path('/tmp/wls-graph-paths-source.txt').write_text(m['revision']+'\n')
+PY
+python tools/qualify.py > docs/qualification/graph-paths/qualification-driver.log 2>&1
+python tools/clean_checkout_check.py > docs/qualification/graph-paths/reconstruction-driver.log 2>&1
+python tools/build_spatial.py > docs/qualification/graph-paths/rebind-spatial.log 2>&1
+python tools/build_retrieval.py > docs/qualification/graph-paths/rebind-retrieval.log 2>&1
+node tools/build_framemapper_runtime.mjs > docs/qualification/graph-paths/rebind-framemapper.log 2>&1
+python -m pytest -q tests/test_pdf_attachments.py tests/test_spatial_ncp.py tests/test_framemapper_ncp.py > docs/qualification/graph-paths/post-reconstruction-runtime.log 2>&1
+python tools/check_runtime_pins.py > docs/qualification/graph-paths/runtime-pins.log 2>&1
+export WLS_PLAYWRIGHT_MODULE=/workspace/.wls-tools/browser/node_modules/playwright/index.mjs WLS_CHROMIUM_EXECUTABLE=/usr/bin/chromium WLS_OBSERVATION_DIRECTORY=docs/qualification/graph-paths
+unset WLS_DEVELOPMENT_CHECK
+node tools/browser_graph_paths_walkthrough.mjs > docs/qualification/graph-paths/graph-browser-driver.log 2>&1
+node tools/browser_retrieval_walkthrough.mjs > docs/qualification/graph-paths/retrieval-browser-driver.log 2>&1
+PYTHONPATH=python python - <<'PY'
+from pathlib import Path
+import json,subprocess,sys
+from wls.private_package import verify
+revision=Path('/tmp/wls-graph-paths-source.txt').read_text().strip()
+archive='local-results/wls-private-'+revision[7:19]+'.zip'
+with Path('docs/qualification/graph-paths/package-build.log').open('w') as log:subprocess.run([sys.executable,'tools/build_private_package.py',archive],stdout=log,check=True)
+receipt=verify(archive)
+assert receipt['status']=='pass' and receipt['source_revision']==revision
+Path('docs/qualification/current/private-package.json').write_text(json.dumps(receipt,indent=2)+'\n')
+print(json.dumps(receipt))
+PY
