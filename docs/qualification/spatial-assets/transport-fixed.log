@@ -1,0 +1,47 @@
+✔ original bytes, bounded ranges and provenance survive opaque authorization cloning (28.741079ms)
+✔ malformed ranges fail after authorization and before source reading (14.770373ms)
+✔ corrupt original bytes never populate cache or send a response (5.006557ms)
+✔ matching digest does not override original MIME/content consistency (2.652322ms)
+✔ retained TIFF MIME cannot be assigned to non-TIFF bytes with matching hashes (3.403818ms)
+✔ a private cold-read snapshot precedes the post-read authorization await (5.268653ms)
+✔ eight maximum-size objects fit exactly; ninth evicts only the least recently used (45.148972ms)
+✔ cache hits update LRU but never extend the original cache TTL (5.234031ms)
+✔ handle quota is exact; reissue preserves expiry; monotonic expiry survives wall rollback (32.79251ms)
+✔ short session lifetime and forward wall jumps expire issued handles (3.31659ms)
+✔ cross-session/view/server use fails before bytes and never destroys the real handle (3.880891ms)
+✔ cache sharing remains content-only; each descriptor still needs its own current authorization (4.759593ms)
+✔ reissued handle replaces an obsolete authorization key without extending TTL (6.697755ms)
+✔ session invalidation removes its handles and disposable cache while preserving another session (5.17252ms)
+✔ current access is fenced after final awaited authorization (cold) (2.039892ms)
+✔ current access is fenced after final awaited authorization (cached) (2.923241ms)
+✔ access expiry during final authorization refuses even a successful callback result (3.234299ms)
+✔ a clock reaching the returned authorization horizon before commit prevents send (2.837555ms)
+✔ expiry during final synchronous inspectContext is resampled before send (3.403508ms)
+✔ capacity is acquired before context/resolve awaits and an ignored abort retains its permit (2.425809ms)
+✔ already aborted work performs no host calls and failed callbacks release permits (1.600044ms)
+✔ two held byte reads retain permits until the underlying reads settle (3.689349ms)
+✔ disconnect during resolve cannot commit or repopulate cleared handles (0.599572ms)
+✔ replace-view during resolve cannot commit or repopulate cleared handles (0.542739ms)
+✔ invalidate during resolve cannot commit or repopulate cleared handles (1.327854ms)
+✔ close during resolve cannot commit or repopulate cleared handles (0.423373ms)
+✔ disconnect during read cannot commit or repopulate cleared handles (1.972632ms)
+✔ replace-view during read cannot commit or repopulate cleared handles (1.43413ms)
+✔ invalidate during read cannot commit or repopulate cleared handles (2.885366ms)
+✔ close during read cannot commit or repopulate cleared handles (1.873587ms)
+✔ disconnect during final-authorization cannot commit or repopulate cleared handles (1.913646ms)
+✔ replace-view during final-authorization cannot commit or repopulate cleared handles (2.063586ms)
+✔ invalidate during final-authorization cannot commit or repopulate cleared handles (3.569211ms)
+✔ close during final-authorization cannot commit or repopulate cleared handles (2.062605ms)
+✔ a deadline passed while a callback ignores cancellation cannot commit (0.55733ms)
+✔ HTTP response finish, not header commit, releases bounded capacity (5.507284ms)
+✔ final authorization and synchronous response commit precede deferred response completion (2.832007ms)
+✔ an async sender is refused at construction, before any authorization or disclosure (0.339029ms)
+✔ browser retrieval binds host purpose and pinned projection, limits artifact reads and rejects authority fields (73.825736ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 577.489385

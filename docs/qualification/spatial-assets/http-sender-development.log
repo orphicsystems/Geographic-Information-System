@@ -1,0 +1,19 @@
+✔ sender synchronously commits exact bytes but owns completion through finish (5.229524ms)
+✔ listeners precede end even when the response finishes synchronously (0.992961ms)
+✔ early close rejects held response; close after native writableFinished succeeds (1.391918ms)
+✔ socket failure and owner cancellation reject and release all listeners (1.241607ms)
+✔ late host failure before write is rejected without committing bytes (0.486997ms)
+✔ source expiry reached during either synchronous host check prevents commit (0.683225ms)
+✔ serialization precedes the last actual wall-clock check (0.753418ms)
+✔ already unavailable response, signal, deadline or rights never writes (0.850611ms)
+✔ pre-header and post-header write exceptions settle ownership without another write (0.793287ms)
+✔ unfinished responses close at the earlier source/session horizon or monotonic deadline (0.921265ms)
+✔ completion and early close clear expiry timers instead of destroying later responses (0.441389ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.247252

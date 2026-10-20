@@ -43,8 +43,17 @@ async function api(path:string,body?:unknown,timeout=4000,signal?:AbortSignal){
  const value=await response.json();if(['access-revoked','session-expired-or-absent'].includes(value.code)){accessGeneration++;requestGeneration++;projection=null;previous=null;executionPanel?.invalidate('Execution inspection is unavailable after access loss.');annotationPanel?.sync();clearTime();discardLayerIntent();retrievalEnabled=false;(el('investigation-title') as HTMLInputElement).value='Saved investigation';(el('investigation-note') as HTMLTextAreaElement).value='';void loadReadRecipes(requestGeneration,null);(el('retrieve') as HTMLButtonElement).disabled=true;clearEvidencePage();renderRows();if(state)state={...state,layers:[],selectedId:null,projectionId:'unavailable'};el('mode').textContent='ACCESS UNAVAILABLE';el('coverage').textContent='Current permission is unavailable.';for(const id of ['clocks','support','lineage','comparison','findings','retrieval-result','retrieval-details','read-status','analysis','narrative-steps','pinned-annotations'])el(id).replaceChildren();el('selection').textContent='Access unavailable; retained evidence removed from this view.';syncMap();if(map?.isStyleLoaded()){(map.getSource('records') as maplibregl.GeoJSONSource)?.setData(features([]));(map.getSource('previous') as maplibregl.GeoJSONSource)?.setData(features([]));}}if(!response.ok)throw Error(value.code??'request-unavailable');if(access!==accessGeneration)throw Error('stale-access-generation');return value;
 }
 function enqueue<T>(operation:()=>Promise<T>){const work=eventTail.then(operation);eventTail=work.catch(()=>{});return work;}
-async function eventNow(action:string,payload:unknown){const response=await api('/api/event',{schema:action==='layer-presentation'?'wls.map-layer-event.v1':action==='set-cutoff'?'wls.map-time-event.v1':'wls.map-event.v1',requestId:crypto.randomUUID(),session:state.session,generation:state.generation+1,capability:'view',origin:'web',action,payload});state=response.state;return state;}
-function event(action:string,payload:unknown){return enqueue(()=>eventNow(action,payload));}
+async function eventNow(action:string,payload:unknown,current=()=>true){
+ if(!current())return null;
+ const response=await api('/api/event',{schema:action==='layer-presentation'?'wls.map-layer-event.v1':action==='set-cutoff'?'wls.map-time-event.v1':'wls.map-event.v1',requestId:crypto.randomUUID(),session:state.session,generation:state.generation+1,capability:'view',origin:'web',action,payload});
+ if(!current())return null;
+ state=response.state;return state;
+}
+function event(action:string,payload:unknown){
+ const binding=projection,access=accessGeneration,generation=requestGeneration;
+ return enqueue(()=>eventNow(action,payload,()=>!appController.signal.aborted&&!!binding
+  &&projection===binding&&access===accessGeneration&&generation===requestGeneration));
+}
 function inspect(id:string|null){
  renderFindings(id);
  const row=projection?.rows.find((r:any)=>r.id===id);if(!row){for(const key of ['clocks','support','lineage'])el(key).replaceChildren();el('selection').textContent=state?.staleSelection?'Selected record is unavailable at this cutoff.':'Select a record.';return;}
@@ -69,7 +78,7 @@ async function loadFindings(generation:number){
  catch{if(generation!==requestGeneration||projection!==binding)return;findingsContext=null;renderFindings(state?.selectedId);}
 }
 function syncCamera(){if(!map||!state?.camera)return;const c=state.camera;applyingCamera=true;try{map.jumpTo({center:[c.longitude,c.latitude],zoom:c.zoom});}finally{applyingCamera=false;}}
-async function select(id:string){try{await event('select',{domainId:id,projectionId:projection.id});inspect(id);}catch(e){status(String(e));}}
+async function select(id:string){try{if(await event('select',{domainId:id,projectionId:projection.id}))inspect(id);}catch(e){status(String(e));}}
 function renderRows(){
  renderInvestigation(el('product-context'),projection,id=>void select(id));
  if(!projection)el('analysis').replaceChildren();
@@ -157,7 +166,13 @@ function startMap(){
   map=new maplibregl.Map({container:'map',center:[state.camera.longitude,state.camera.latitude],zoom:state.camera.zoom,style:{version:8,sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#e0ebec'}}]},attributionControl:false});
   mapLifecycle=new MapLifecycle(map,status);
   refreshMapLayers=mapLifecycle.localPointLayers(name=>features(name==='records'?projection?.rows??[]:previous?.rows??[]),()=>state.layers?.length?presentationOf(state.layers):defaultLayerPresentation());
-  mapLifecycle.listen('moveend',()=>{if(applyingCamera||!map)return;const c=map.getCenter();void event('camera',{longitude:((c.lng+180)%360+360)%360-180,latitude:c.lat,zoom:map.getZoom()}).catch(e=>status('Camera synchronization unavailable · '+String(e)));});
+  mapLifecycle.listen('moveend',()=>{
+   if(applyingCamera||!map||!projection)return;
+   const c=map.getCenter(),camera={longitude:((c.lng+180)%360+360)%360-180,latitude:c.lat,zoom:map.getZoom()};
+   // Layout/source updates can emit moveend without any camera movement.
+   if(Object.entries(camera).every(([key,value])=>state.camera[key]===value))return;
+   void event('camera',camera).catch(e=>{if(projection)status('Camera synchronization unavailable · '+String(e));});
+  });
   mapLifecycle.listen('error',()=>status('Map unavailable; use the results table and exact evidence inspector.'));
   mapLifecycle.listen('load',()=>{
    layersControl=localLayerControl(status,{intent:requestLayerIntent,describe:describeLayer});mapLifecycle!.control('layers',layersControl,'top-right');

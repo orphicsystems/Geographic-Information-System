@@ -1,0 +1,8 @@
+file:///workspace/World-Logistics-System/tools/browser_retrieval_walkthrough.mjs:65
+ if(errors.length||external.length)throw Error('BROWSER_CONSOLE_OR_EXTERNAL_REQUEST');receipt.status='pass';
+                                         ^
+
+Error: BROWSER_CONSOLE_OR_EXTERNAL_REQUEST
+    at file:///workspace/World-Logistics-System/tools/browser_retrieval_walkthrough.mjs:65:42
+
+Node.js v24.19.0

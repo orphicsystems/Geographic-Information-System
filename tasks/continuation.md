@@ -440,3 +440,24 @@ Native queued/backpressured jobs, generic raster/decompression/point-cloud profi
 genuine source/model/dossier, UI/domain/index/production/recovery/release engineering
 remain active. Missing inputs gate only their corresponding criteria; 83 release
 gates remain open. Earlier UI/browser evidence retains its own source binding.
+
+
+## Retained asset transport continuation
+
+Read docs/qualification/spatial-assets/report.md, verification.json and
+docs/retained-spatial-assets.md. Exact owner pins and original private query/asset
+keys authorize original Point/Gray8 bytes, not product-wide occurrence discovery.
+All view/source IO shares bounded transport concurrency/deadline and per-operation
+read budgets. Finite rights/redistribution horizons survive all awaits and final
+serialization; invalidation cancels pending HTTP delivery without dropping worker
+permits early. Cache eviction never changes canonical records or original clocks.
+All nine stages pass for 604 files: 617 Python / 479 Node / 70 Rust,
+154 pins, same-host offline reconstruction, 17 runtime checks and three CPU browser
+walkthroughs. No new asset panel/layer, export grant or physical-source claim.
+
+Continue all 104 tasks/32 D1 sections. Next explicit owner asset choice list, metadata
+and in-app source inspection with stale-view cancellation/current-access removal;
+then native asynchronous job lifecycle and remaining independently buildable
+engineering. Generic media/decompression and genuine source/model/dossier, UI/domain/
+index/production/recovery/release requirements remain open. 83 release gates remain
+open. Missing owner inputs gate their own criteria only.

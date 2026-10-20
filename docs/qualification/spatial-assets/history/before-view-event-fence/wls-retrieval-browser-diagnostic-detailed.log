@@ -1,0 +1,36 @@
+EVENT_REQUEST 1792469486924 set-cutoff 1 {"cutoff":"2026-10-18T17:00:00Z","mode":"system-available-as-of"}
+VIEW_RESPONSE 1792469486926 http://127.0.0.1:33573/api/state 200 0 undefined
+VIEW_RESPONSE 1792469486980 http://127.0.0.1:33573/api/event 200 1 undefined
+VIEW_RESPONSE 1792469486980 http://127.0.0.1:33573/api/projection?product=corridor&cutoff=2026-10-18T17%3A00%3A00Z&limit=100 200 2 undefined
+EVENT_REQUEST 1792469487159 camera 3 {"longitude":-81,"latitude":43,"zoom":6}
+EVENT_REQUEST 1792469487187 camera 4 {"longitude":-81,"latitude":43,"zoom":6}
+VIEW_RESPONSE 1792469487192 http://127.0.0.1:33573/api/event 200 3 undefined
+EVENT_REQUEST 1792469487193 camera 5 {"longitude":-81,"latitude":43,"zoom":6}
+VIEW_RESPONSE 1792469487200 http://127.0.0.1:33573/api/event 200 4 undefined
+VIEW_RESPONSE 1792469487213 http://127.0.0.1:33573/api/event 200 5 undefined
+VIEW_RESPONSE 1792469488016 http://127.0.0.1:33573/api/saved-view 200 undefined undefined
+VIEW_RESPONSE 1792469488173 http://127.0.0.1:33573/api/saved-view/restore 200 6 undefined
+VIEW_RESPONSE 1792469488503 http://127.0.0.1:33573/api/state 200 6 undefined
+EVENT_REQUEST 1792469488571 set-cutoff 7 {"cutoff":"2026-10-18T17:00:00Z","mode":"system-available-as-of"}
+VIEW_RESPONSE 1792469488578 http://127.0.0.1:33573/api/state 200 6 undefined
+VIEW_RESPONSE 1792469488600 http://127.0.0.1:33573/api/event 200 7 undefined
+VIEW_RESPONSE 1792469488606 http://127.0.0.1:33573/api/projection?product=materials&cutoff=2026-10-18T17%3A00%3A00Z&limit=100 200 8 undefined
+EVENT_REQUEST 1792469488715 set-cutoff 9 {"cutoff":"2026-10-18T17:00:00Z","mode":"system-available-as-of"}
+VIEW_RESPONSE 1792469488717 http://127.0.0.1:33573/api/state 200 8 undefined
+VIEW_RESPONSE 1792469488742 http://127.0.0.1:33573/api/event 200 9 undefined
+VIEW_RESPONSE 1792469488742 http://127.0.0.1:33573/api/projection?product=corridor&cutoff=2026-10-18T17%3A00%3A00Z&limit=100 200 10 undefined
+EVENT_REQUEST 1792469488950 camera 11 {"longitude":-81,"latitude":43,"zoom":6}
+HTTP_FAILURE http://127.0.0.1:33573/api/retrieval 403 {"schema":"wls.map-error.v1","status":"refused","code":"access-revoked","retryable":false}
+EVENT_REQUEST 1792469488969 camera 11 {"longitude":-81,"latitude":43,"zoom":6}
+VIEW_RESPONSE 1792469488970 http://127.0.0.1:33573/api/event 400 undefined stale_generation
+HTTP_FAILURE http://127.0.0.1:33573/api/event 400 {"schema":"wls.map-error.v1","status":"refused","code":"stale_generation","retryable":false}
+VIEW_RESPONSE 1792469488975 http://127.0.0.1:33573/api/event 400 undefined stale_generation
+HTTP_FAILURE http://127.0.0.1:33573/api/event 400 {"schema":"wls.map-error.v1","status":"refused","code":"stale_generation","retryable":false}
+file:///tmp/wls-browser-retrieval-diagnostic.mjs:65
+ if(errors.length||external.length)throw Error('BROWSER_CONSOLE_OR_EXTERNAL_REQUEST');receipt.status='pass';
+                                         ^
+
+Error: BROWSER_CONSOLE_OR_EXTERNAL_REQUEST
+    at file:///tmp/wls-browser-retrieval-diagnostic.mjs:65:42
+
+Node.js v24.19.0

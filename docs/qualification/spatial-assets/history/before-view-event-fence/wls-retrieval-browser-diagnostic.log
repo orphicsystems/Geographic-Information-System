@@ -1,0 +1,11 @@
+HTTP_FAILURE http://127.0.0.1:37683/api/retrieval 403 {"schema":"wls.map-error.v1","status":"refused","code":"access-revoked","retryable":false}
+HTTP_FAILURE http://127.0.0.1:37683/api/event 400 {"schema":"wls.map-error.v1","status":"refused","code":"stale_generation","retryable":false}
+HTTP_FAILURE http://127.0.0.1:37683/api/event 400 {"schema":"wls.map-error.v1","status":"refused","code":"stale_generation","retryable":false}
+file:///tmp/wls-browser-retrieval-diagnostic.mjs:65
+ if(errors.length||external.length)throw Error('BROWSER_CONSOLE_OR_EXTERNAL_REQUEST');receipt.status='pass';
+                                         ^
+
+Error: BROWSER_CONSOLE_OR_EXTERNAL_REQUEST
+    at file:///tmp/wls-browser-retrieval-diagnostic.mjs:65:42
+
+Node.js v24.19.0

@@ -69,7 +69,7 @@ test('comparison policy revocation removes both layers and refuses saved histori
 test('recorded pair requires a stable policy epoch and saved comparison metadata cannot cross scope',async()=>{
  const p={id:'recorded:current',dataMode:'recorded'},c={id:'recorded:previous',dataMode:'recorded'};
  await assert.rejects(authorizePair({},p,c),/policy-fence/);
- let epoch=0;await assert.rejects(authorizePair({currentPolicyEpoch:async()=>epoch++,authorizeDelivery:async()=>{}},p,c),e=>e.code==='rights-blocked');
+ let epoch=0;await assert.rejects(authorizePair({currentPolicyEpoch:async()=>epoch++,authorizeDelivery:async()=>Object.freeze({validUntil:Number.MAX_SAFE_INTEGER})},p,c),e=>e.code==='rights-blocked');
  const saved={schema:'wls.map-saved-view.v3',state:{product:'corridor',cutoff,projectionId:p.id,selectedId:null,camera:{longitude:-0,latitude:43,zoom:6}},projectionRef:'admission:current',dataMode:'recorded',readOnly:true,narrative:{title:'Fixture',note:''},read:null,layerPresentation:defaultLayerPresentation(),comparison:{product:'corridor',cutoff,projectionId:c.id,projectionRef:'admission:previous',dataMode:'recorded'}};
  assert(Object.is(savedInvestigation(saved).state.camera.longitude,-0));
  for(const change of [{product:'materials'},{projectionId:p.id},{dataMode:'synthetic-main',projectionRef:null},{sourceUrl:'https://example.invalid'}])assert.throws(()=>savedInvestigation({...saved,comparison:{...saved.comparison,...change}}));

@@ -7,6 +7,7 @@ import {eligible,reopenRetained} from '../pipeline/runtime.mjs';
 import {permitsPurposes} from '../pipeline/access.mjs';
 import {parseTime} from './query.mjs';
 import {performance} from 'node:perf_hooks';
+import {deliveryPermit} from '../pipeline/delivery-permit.mjs';
 const nativeSchema=z.fromJSONSchema(JSON.parse(readFileSync(new URL('../../contracts/json-schema/wls.retrieval-native-packet-member.v1.json',import.meta.url),'utf8')));
 const mappingSchema=z.fromJSONSchema(JSON.parse(readFileSync(new URL('../../contracts/json-schema/wls.retrieval-packet-mapping.v1.json',import.meta.url),'utf8')));
 const sidecarSchema=z.fromJSONSchema(JSON.parse(readFileSync(new URL('../../contracts/json-schema/wls.retrieval-packet-sidecar.v1.json',import.meta.url),'utf8')));
@@ -73,5 +74,12 @@ export async function assembleNativePacket(ledger,frozen,selected,{product,purpo
  }
  const body={schema:'wls.evidence-packet.v1',investigation:{schema:'wls.retrieval-investigation.v1',selectedRefs:selected,occurrenceRefs},manifest,artifactsHex,createdAt,externalDelivery:false,limitations:['A packet is an export view, not canonical admission or trusted time.','This adapter maps evidence artifacts only. Claims are not inferred. Transitive permissions and source anchors are in the retrieval sidecar; reference-only bytes require separate authorization.']};
  const native=verifyNativePacket({...body,packetDigest:digest(body)}),mapping={schema:'wls.retrieval-packet-mapping.v1',adapter_profile_ref:PACKET_ADAPTER,native_packet_digest:native.packetDigest,entries,execution_bindings:executionBindings,native_claim_refs:[],unrepresented_native_fields:['retrieval-status','rankings','source-anchors','policy-audit','current-access'],limitations:['Mappings identify retained documented evidence and exact byte locators; they do not assert physical truth, source independence or trusted time.']};mappingSchema.parse(mapping);parseStrict(JSON.stringify(mapping));
- const authorizeBytes=()=>{for(const q of includedPolicies.values())if(!permitsPurposes(q,[purpose])||!eligible(q,q.sourceId,product,'redistribution',Date.now()))throw Error('PACKET_CURRENT_REDISTRIBUTION_BLOCKED');};authorizeBytes();budget();return {native,mapping,authorizeBytes};
+ const authorizeBytes=()=>{
+  let validUntil=Number.MAX_SAFE_INTEGER;
+  for(const q of includedPolicies.values()){
+   if(!permitsPurposes(q,[purpose])||!eligible(q,q.sourceId,product,'redistribution',Date.now()))throw Error('PACKET_CURRENT_REDISTRIBUTION_BLOCKED');
+   validUntil=Math.min(validUntil,parseTime(q.gates.redistribution.expiresAt));
+  }
+  return deliveryPermit({validUntil});
+ };authorizeBytes();budget();return {native,mapping,authorizeBytes};
 }

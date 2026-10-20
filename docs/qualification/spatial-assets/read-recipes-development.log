@@ -1,0 +1,12 @@
+✔ closed host recipes bind typed reads without accepting principal, clocks, commands or source parameters (7.544353ms)
+✔ packet recipes are terminal nonpaged read plans and never a replay or external-send capability (0.640873ms)
+✔ shared native/browser fixture and bounded owner config reject duplicate keys, malformed UTF-8 and oversized files (15.816147ms)
+✔ browser recipes are product/session scoped and packet mapping handles cannot be supplied by the caller (71.365749ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 296.735519

@@ -187,9 +187,9 @@
       "task": "M19",
       "title": "Build bounded asset delivery and retention boundaries",
       "status": "partial",
-      "observed": "Issued read-artifact handles are session/view/current-access bound.",
-      "nextAction": "General media/raster/point range delivery, quotas/eviction and decompression policy.",
-      "evidence": "services/map-browser-bff/server.mjs",
+      "observed": "Exact owner-pinned original Point/Gray8 asset handles, rights-aware full/range delivery, fixed media, 32-handle/8-entry cache quotas, 2-request concurrency, cancellation/invalidation and fixed expirations pass actual Ledger/NCP HTTP tests. Original source/native identities and clocks persist; cache hits fresh-check canonical source and current source/view rights.",
+      "nextAction": "Integrate bounded user-facing asset selection/inspection and current-access removal; qualify layer metadata/rendered previews, broader media/decompression profiles and genuine-source/production acceptance. No export permission is granted by internal asset delivery.",
+      "evidence": "docs/qualification/spatial-assets/report.md",
       "dependencies": "M18; T09\u2013T12/T18; M07.",
       "governingOrder": "docs/map-workbench/work-order.md"
     },

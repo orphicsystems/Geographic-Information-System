@@ -57,9 +57,9 @@ test('v2 writes bind empty-link drafts, retry exactly, conflict and survive rest
  await c.send('/api/projection?product=corridor&cutoff='+view.cutoff);assert.equal((await c.send('/api/state')).value.annotations[0].assertionId,saved.value.assertionId);
  }finally{await c?.close();await rm(root,{recursive:true,force:true});}
 });
-for(const tripAt of [3,5])test('rights revocation at check '+tripAt+' refuses and cleans staged geometry',async()=>{
- const root=await mkdtemp('/tmp/wls-annotation-access-'),base=fixtureReader(await readFile('fixtures/synthetic/investigations.json','utf8'));let revoked=false,trip=false,count=0;
- const reader={...base,authorizeDelivery:async()=>{if(trip&&++count===tripAt)revoked=true;if(revoked)throw Object.assign(Error('revoked'),{code:'rights-blocked'});}};let c;
+for(const phase of ['before-stage','after-stage'])test('rights revocation '+phase+' refuses and cleans staged geometry',async()=>{
+ const root=await mkdtemp('/tmp/wls-annotation-access-'),base=fixtureReader(await readFile('fixtures/synthetic/investigations.json','utf8'));let revoked=false,trip=false;
+ const reader={...base,authorizeDelivery:async()=>{if(trip){const files=await readdir(root),staged=files.some(name=>name.endsWith('.tmp'));if(phase==='after-stage'?staged:files.includes('annotation-write.lock')&&!staged)revoked=true;}if(revoked)throw Object.assign(Error('revoked'),{code:'rights-blocked'});}};let c;
  try{c=await client(reader,root);const p=(await c.send('/api/projection?product=corridor&cutoff='+view.cutoff)).value;trip=true;const result=await c.send('/api/annotation',request(p));assert.equal(result.status,403);assert.deepEqual(await readdir(root),[]);
  }finally{await c?.close();await rm(root,{recursive:true,force:true});}
 });
@@ -71,7 +71,7 @@ test('two HTTP servers sharing storage publish one child and surface the other c
  }finally{await a?.close();await b?.close();await rm(root,{recursive:true,force:true});}
 });
 test('session expiry after staging refuses publication',async()=>{
- const root=await mkdtemp('/tmp/wls-annotation-expiry-'),base=fixtureReader(await readFile('fixtures/synthetic/investigations.json','utf8'));let now=0,trip=false,count=0,c;
- const reader={...base,authorizeDelivery:async()=>{if(trip&&++count===5)now=1001;}};
+ const root=await mkdtemp('/tmp/wls-annotation-expiry-'),base=fixtureReader(await readFile('fixtures/synthetic/investigations.json','utf8'));let now=0,trip=false,c;
+ const reader={...base,authorizeDelivery:async()=>{if(trip&&(await readdir(root)).some(name=>name.endsWith('.tmp')))now=1001;}};
  try{c=await client(reader,root,{clock:()=>now,sessionTtlMs:1000});const p=(await c.send('/api/projection?product=corridor&cutoff='+view.cutoff)).value;trip=true;const saved=await c.send('/api/annotation',request(p));assert.equal(saved.status,400);assert.deepEqual(await readdir(root),[]);}finally{await c?.close();await rm(root,{recursive:true,force:true});}
 });

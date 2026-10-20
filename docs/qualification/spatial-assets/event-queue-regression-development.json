@@ -1,0 +1,53 @@
+{
+  "schema": "wls.browser-retrieval-walkthrough.v1",
+  "scope": "Synthetic UI read doubles plus actual Rust ranking; not native Ledger, genuine product, hardware GPU or assistive-technology qualification",
+  "checks": [
+    {
+      "name": "two-pages-one-native-ranking",
+      "status": "pass",
+      "firstCount": 10,
+      "secondCount": 7,
+      "sameAttempt": true,
+      "sameSnapshot": true
+    },
+    {
+      "name": "typed-read-and-packet-recipes-with-keyboard-source-inspection",
+      "status": "pass",
+      "exactCandidates": 2,
+      "packetEntries": 2,
+      "allReferenceOnly": true,
+      "externalDelivery": false
+    },
+    {
+      "name": "private-note-and-typed-packet-restore-without-ranking",
+      "status": "pass",
+      "sameAttempt": true,
+      "samePacket": true,
+      "scriptTextInert": true
+    },
+    {
+      "name": "product-change-clears-recipe-selection-and-restores-text-input",
+      "status": "pass"
+    },
+    {
+      "name": "changed-query-and-rights-denial-clear-page-capabilities",
+      "status": "pass"
+    },
+    {
+      "name": "authorized-event-response-and-queued-selection-fenced-after-revocation",
+      "status": "pass",
+      "lateSuccessfulResponse": true,
+      "queuedEventPosted": false,
+      "resizeEventPosted": false,
+      "clearedViewRepopulated": false
+    }
+  ],
+  "status": "pass",
+  "screenshot": "/tmp/wls-retrieval-browser-queue-development/browser-read-recipes.png",
+  "consoleErrors": [],
+  "expectedRightsDenialDiagnostics": [
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "externalRequests": [],
+  "kernelCalls": 3
+}

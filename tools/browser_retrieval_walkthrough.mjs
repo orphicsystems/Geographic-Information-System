@@ -24,13 +24,14 @@ async function fixturePacket(_frozen,selected){
  const body={schema:'wls.evidence-packet.v1',investigation:{selectedRefs:selected},manifest,artifactsHex:{},createdAt:'2026-10-19T01:00:00Z',externalDelivery:false,limitations:['Authored UI double; not Ledger admission, source rights or product qualification.']},packet={...body,packetDigest:digest(body)};
  const mapping={schema:'wls.retrieval-packet-mapping.v1',adapter_profile_ref:'wls:retrieval-native-evidence-packet.v1',native_packet_digest:packet.packetDigest,entries:manifest.map(e=>({native_evidence_ref:e.id,retrieval_record:{id:e.id,revision:e.digest},source_anchors:[{normalized_record:null,row_ref:null,source_record:{id:e.id,revision:e.digest},locator:{kind:'artifact-bytes',artifactDigest:e.digest,byteStart:0,byteEnd:e.sizeBytes,spanDigest:e.digest}}],source_anchor_disposition:'retained-byte-locators',qualification_refs:[],byte_disposition:e.disposition,omission_reasons:[e.disposition]})),execution_bindings:[],native_claim_refs:[],unrepresented_native_fields:[],limitations:['Synthetic UI-double mappings only. Actual Ledger/native assembly is separately tested.']};return {native:packet,mapping,authorizeBytes(){}};
 }
-const reader=attachRetrieval({...original,async query(params){return {...await original.query(params),dataMode:'recorded',admissionRef:'fixture:ui-binding-not-a-canonical-admission'};},async findingsContext(scope){return {schema:'wls.findings-context.v1',...scope,reports:[],physicalTruthAttested:false,limitations:['This UI read double contains no verification findings.']};},async analysisContext(scope){return {schema:'wls.analysis-context.v1',...scope,payload:null,coverage:{state:'unavailable'},physicalAcceptance:'not-established'};},async authorizeDelivery(){if(denied)throw Object.assign(Error('fixture revoked'),{code:'rights-blocked'});},async frozenRetrieval(){return {records,documents,relations:[],prerequisites:[],coverage:{state:'partial',reason:'Authored UI fixtures only; source qualification is not exercised.'},currentAccessEpoch:'fixture:epoch',guardProjectionRef:'fixture:ui-binding-not-a-canonical-admission'};}},{kernel:{...native,execute:async(...args)=>{kernelCalls++;return native.execute(...args);}},principalRef:'fixture:ui-role',ontologyRef:'fixture:ontology',roleRegistryRef:'fixture:roles'});
+const reader=attachRetrieval({...original,async currentPolicyEpoch(){return 'fixture:ui-policy';},async query(params){return {...await original.query(params),dataMode:'recorded',admissionRef:'fixture:ui-binding-not-a-canonical-admission'};},async findingsContext(scope){return {schema:'wls.findings-context.v1',...scope,reports:[],physicalTruthAttested:false,limitations:['This UI read double contains no verification findings.']};},async analysisContext(scope){return {schema:'wls.analysis-context.v1',...scope,payload:null,coverage:{state:'unavailable'},physicalAcceptance:'not-established'};},async authorizeDelivery(){if(denied)throw Object.assign(Error('fixture revoked'),{code:'rights-blocked'});return Object.freeze({validUntil:Number.MAX_SAFE_INTEGER});},async frozenRetrieval(){return {records,documents,relations:[],prerequisites:[],coverage:{state:'partial',reason:'Authored UI fixtures only; source qualification is not exercised.'},currentAccessEpoch:'fixture:epoch',guardProjectionRef:'fixture:ui-binding-not-a-canonical-admission'};}},{kernel:{...native,execute:async(...args)=>{kernelCalls++;return native.execute(...args);}},principalRef:'fixture:ui-role',ontologyRef:'fixture:ontology',roleRegistryRef:'fixture:roles'});
 reader.retrievalPacket=fixturePacket;
 const readRecipes=JSON.parse(await readFile('fixtures/synthetic/read-recipes.json','utf8'));
 const app=createMapServer(reader,{storageRoot:temp,retrievalPurpose:'fixture-ui-only',readRecipes});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+app.server.address().port,errors=[],external=[];
 const receipt={schema:'wls.browser-retrieval-walkthrough.v1',scope:'Synthetic UI read doubles plus actual Rust ranking; not native Ledger, genuine product, hardware GPU or assistive-technology qualification',checks:[],status:'not-run'};
 let browser,page;const expectedDenials=[];
+let releaseQueuedEvent=()=>{},queuedEventSettled=Promise.resolve();
 try{
  browser=await chromium.launch({executablePath:executable,headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
  page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});page.setDefaultTimeout(12000);
@@ -59,9 +60,39 @@ try{
  receipt.checks.push({name:'product-change-clears-recipe-selection-and-restores-text-input',status:'pass'});
  await page.locator('#read-recipe').selectOption('');
  await page.locator('#evidence-query').fill('changed query');if(!await page.locator('#retrieval-next').isDisabled())throw Error('STALE_QUERY_PAGE');
+ // A real selection is committed by the host, but its successful response is
+ // held while another selection waits behind the app's semantic event queue.
+ const queuedWires=[];page.on('request',request=>{if(new URL(request.url()).pathname==='/api/event')queuedWires.push(request.postDataJSON());});
+ let selectionHeld=false,resolveHeld;
+ const held=new Promise(resolve=>{resolveHeld=resolve;});
+ await page.route('**/api/event',async route=>{
+  if(route.request().postDataJSON().action!=='select'||selectionHeld)return route.continue();
+  selectionHeld=true;let settled;
+  queuedEventSettled=new Promise(resolve=>{settled=resolve;});
+  const release=new Promise(resolve=>{releaseQueuedEvent=resolve;});
+  try{
+   const response=await route.fetch();if(response.status()!==200)throw Error('QUEUED_SELECTION_HOST_REFUSED');
+   resolveHeld();await release;await route.fulfill({response});
+  }finally{settled();}
+ });
+ await page.locator('#rows button').nth(0).click();
+ let heldTimeout;try{await Promise.race([held,new Promise((_,reject)=>{heldTimeout=setTimeout(()=>reject(Error('QUEUED_SELECTION_NOT_REACHED')),12000);})]);}finally{clearTimeout(heldTimeout);}
+ const wireCount=queuedWires.length;
+ await page.locator('#rows button').nth(1).click();
+ if(queuedWires.length!==wireCount)throw Error('SEMANTIC_QUEUE_BYPASSED');
  denied=true;await page.locator('#evidence-query').fill('polymer');await page.getByRole('button',{name:'Search pinned evidence',exact:true}).click();
  await page.locator('#mode').filter({hasText:'ACCESS UNAVAILABLE'}).waitFor();if(!(await page.locator('#retrieval-next').isDisabled())||!(await page.locator('#evidence-query').isDisabled())||await page.locator('#retrieval-details').textContent()||await page.locator('#read-recipe option').count()!==1)throw Error('REVOKED_PAGE_CAPABILITY');
  receipt.checks.push({name:'changed-query-and-rights-denial-clear-page-capabilities',status:'pass'});
+ const revokedGeneration=app.state().generation;
+ releaseQueuedEvent();await queuedEventSettled;
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ // Resizing can emit moveend without changing the normalized camera. It must
+ // not publish an event for an unavailable projection or revive queued input.
+ await page.setViewportSize({width:1464,height:1000});
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ if(queuedWires.length!==wireCount||app.state().generation!==revokedGeneration)throw Error('REVOKED_SEMANTIC_QUEUE_POSTED');
+ if(app.state().projectionId!=='unavailable'||await page.locator('#rows tr').count()||await page.locator('#support').textContent()||!(await page.locator('#mode').textContent()).includes('ACCESS UNAVAILABLE'))throw Error('LATE_EVENT_REPOPULATED_ACCESS');
+ receipt.checks.push({name:'authorized-event-response-and-queued-selection-fenced-after-revocation',status:'pass',lateSuccessfulResponse:true,queuedEventPosted:false,resizeEventPosted:false,clearedViewRepopulated:false});
  if(errors.length||external.length)throw Error('BROWSER_CONSOLE_OR_EXTERNAL_REQUEST');receipt.status='pass';
 }catch(e){receipt.status='fail';receipt.failure=e.message;throw e;}
-finally{receipt.consoleErrors=errors;receipt.expectedRightsDenialDiagnostics=expectedDenials;receipt.externalRequests=external;receipt.kernelCalls=kernelCalls;if(browser)await browser.close();await new Promise(r=>app.server.close(r));await rm(temp,{recursive:true,force:true});await writeFile(out+'/browser-retrieval.json',JSON.stringify(receipt,null,2)+'\n');}
+finally{releaseQueuedEvent();await queuedEventSettled;receipt.consoleErrors=errors;receipt.expectedRightsDenialDiagnostics=expectedDenials;receipt.externalRequests=external;receipt.kernelCalls=kernelCalls;if(browser)await browser.close();await new Promise(r=>app.server.close(r));await rm(temp,{recursive:true,force:true});await writeFile(out+'/browser-retrieval.json',JSON.stringify(receipt,null,2)+'\n');}

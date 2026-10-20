@@ -1,4 +1,5 @@
 import {jsonWire} from '../../contracts/json-wire.ts';
+import {optionalDeliveryPermit} from '../pipeline/delivery-permit.mjs';
 import http from 'node:http';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -7,7 +8,16 @@ import {measurementReader} from './measurement.mjs';
 import {fixtureReader,QueryError} from './query.mjs';
 export function createServer(reader){
  return http.createServer({maxHeaderSize:8192,requestTimeout:3000,headersTimeout:3000},async(req,res)=>{
-  const send=async(status,value)=>{if(status===200)await reader.authorizeDelivery?.(value);const bytes=jsonWire(value);if(Buffer.byteLength(bytes)>1048576)throw new QueryError('limit-exceeded','Response exceeds the bounded read profile');res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Connection':'close'});res.end(bytes);};
+  const send=async(status,value)=>{
+   const permit=status===200?await reader.authorizeDelivery?.(value):undefined;
+   const bytes=jsonWire(value);
+   if(Buffer.byteLength(bytes)>1048576)throw new QueryError('limit-exceeded','Response exceeds the bounded read profile');
+   // Generic fixture readers can have no authorizer. A returned recorded permit
+   // must still be live after serialization, immediately before HTTP commit.
+   try{optionalDeliveryPermit(permit);}catch{throw new QueryError('rights-blocked','Current access permission expired before delivery');}
+   if(res.destroyed)return;
+   res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Connection':'close'});res.end(bytes);
+  };
   try{
    if(req.method!=='GET'&&!(req.method==='POST'&&['/v1/retrieval','/v1/retrieval/reopen'].includes(req.url))) throw new QueryError('unauthorized','Fixture service is read-only');
    if(![`127.0.0.1:${req.socket.localPort}`,`localhost:${req.socket.localPort}`].includes(req.headers.host)) throw new QueryError('unauthorized','Host not allowed');
@@ -46,8 +56,8 @@ export function createServer(reader){
    }
    throw new QueryError('not-found','Unknown read route');
   }catch(error){
-   const code=error instanceof QueryError?error.code:'unavailable';
-   send(['unauthorized','rights-blocked'].includes(code)?403:code==='not-found'?404:400,{schemaId:'wls.ErrorEnvelope.v1',schemaVersion:'1.0.0',id:'fixture-error:request',code,message:error instanceof QueryError?error.message:'Fixture request unavailable',retryable:false});
+   const code=error instanceof QueryError||error.code==='rights-blocked'?error.code:'unavailable';
+   return await send(['unauthorized','rights-blocked'].includes(code)?403:code==='not-found'?404:400,{schemaId:'wls.ErrorEnvelope.v1',schemaVersion:'1.0.0',id:'fixture-error:request',code,message:error instanceof QueryError?error.message:'Fixture request unavailable',retryable:false});
   }
  });
 }

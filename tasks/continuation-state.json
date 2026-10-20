@@ -9,7 +9,7 @@
   "active_run": "codex-full-continuation-03152a33c8fd",
   "lease_until": "2026-10-20T05:04:52.028383Z",
   "release_decision": "no-go",
-  "next_step": "Continue all 104 tasks/32 D1 sections. Next M19 bounded retained asset handles, exact projection/purpose scope, safe media/ranges/cache/concurrency/expiry and current delivery fences; then native async jobs and remaining source/domain/UI/model/index/production/release engineering. Current verified draft: docs/qualification/spatial-source/verification.json. All 83 release gates remain open.",
+  "next_step": "Continue all 104 tasks/32 D1 sections. Next bounded asset selection/metadata and in-app inspection with current-access removal; then existing-native asynchronous jobs and remaining source/domain/UI/model/index/production/release engineering. Current verified draft: docs/qualification/spatial-assets/verification.json. 83 release gates remain open.",
   "evidence": "docs/qualification/continuation/report.md",
   "automatic_task_id": "6ad613b54bfc8191902fea57dbbc0e19",
   "automatic_schedule": "Existing hourly schedule retained; enabled and prompt updated to consult the full-order audit. No guaranteed next-run time was returned.",
@@ -36,15 +36,15 @@
   "audit": "docs/order-audit.json",
   "last_draft_checkpoint": {
     "branch": "codex/bounded-attachment-draft",
-    "source_revision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
-    "report": "docs/qualification/spatial-source/report.md",
-    "verification": "docs/qualification/spatial-source/verification.json",
+    "source_revision": "sha256:8b0f589c1ffe1350932e0643ab06d9cc8f95e1a76d1dd54d6c8caf637ca8b08d",
+    "report": "docs/qualification/spatial-assets/report.md",
+    "verification": "docs/qualification/spatial-assets/verification.json",
     "status": "unmerged-review-draft",
     "python_tests": 617,
-    "node_tests": 384,
+    "node_tests": 479,
     "rust_tests": 70,
-    "recorded_at": "2026-10-20T03:48:46.926653+00:00",
-    "scope": "Owner-only retained Point/Gray8 TIFF preparation, strict native/source inspection, independent subset/sample validation and bounded sealed transport; prior product/UI/worker engineering preserved. Full order remains open.",
+    "recorded_at": "2026-10-20T04:22:10.610663+00:00",
+    "scope": "Owner-pinned original spatial asset transport, bounded cache/ranges/HTTP ownership and compound permission horizons; prior product/UI/worker engineering preserved. Full order remains open.",
     "pull_request": "https://github.com/notationsystems/World-Logistics-System/pull/1"
   }
 }

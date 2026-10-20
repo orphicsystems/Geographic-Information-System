@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
+  "revision": "sha256:8b0f589c1ffe1350932e0643ab06d9cc8f95e1a76d1dd54d6c8caf637ca8b08d",
   "files": [
     {
       "path": ".github/workflows/private-qualification.yml",
@@ -809,7 +809,7 @@
     },
     {
       "path": "apps/map-workbench/app.ts",
-      "sha256": "1ea5fdbdeadcd0f9ca9b2316350f1e8b349d14e0096bb974ef296a745369fc19"
+      "sha256": "c54d42dde482aedd91b4fd3475a38508da2e5d102049fdeb0ebdc1bc712ea8e7"
     },
     {
       "path": "apps/map-workbench/execution-panel.ts",
@@ -825,7 +825,7 @@
     },
     {
       "path": "apps/map-workbench/index.html",
-      "sha256": "654049211e4a85b4c707d0f033f300edfaf21983b56b5f540e7304161cad5632"
+      "sha256": "b574147cf36e87902bc21dcec0a21b124c4cdeb1220cf46c0b893dd7f1761c2a"
     },
     {
       "path": "apps/map-workbench/investigation.ts",
@@ -1002,6 +1002,10 @@
     {
       "path": "contracts/map-workbench/annotation-revision.ts",
       "sha256": "47e9513f8c2165602840abe3d307e80b7d525111fa92e8ec0bae67753753d032"
+    },
+    {
+      "path": "contracts/map-workbench/assets.ts",
+      "sha256": "b2dcd06d898883b502415e3bfea2390324857764c7fe062af36cbbcc08a7cb6b"
     },
     {
       "path": "contracts/map-workbench/executions.ts",
@@ -1508,8 +1512,16 @@
       "sha256": "80105f3ef5e9b0a6060ef0c7caa54e5677a6ec1bc52145fc0b128194437e59b0"
     },
     {
+      "path": "services/map-browser-bff/asset-http.mjs",
+      "sha256": "211ba01076d3665e42e1df4ed1b0124621e35a76096e952d7426ca624a727bc9"
+    },
+    {
+      "path": "services/map-browser-bff/assets.mjs",
+      "sha256": "b9ec563d78be37c18d7b6e81d9f1f71b183ad8bcf6cee0c4ccd7b77a013d05c8"
+    },
+    {
       "path": "services/map-browser-bff/layers.mjs",
-      "sha256": "a504c6fd51ebb4884164127950a1473e1656d25241e982391c65bd7d38f9bba7"
+      "sha256": "84b63933b2e42814aeaf2a751dffb0b2304315740c4d895312f08fb69815e6a4"
     },
     {
       "path": "services/map-browser-bff/narratives.mjs",
@@ -1521,7 +1533,7 @@
     },
     {
       "path": "services/map-browser-bff/server.mjs",
-      "sha256": "5f20621660d7463af6ad328ff36aa1fa4eddf83a158c783688d30cc925477a63"
+      "sha256": "9f55ff4f6a150b7d32354c51b1e1831ae628c361068c29bf5c1515a6c4c1cc40"
     },
     {
       "path": "services/pipeline/access.mjs",
@@ -1534,6 +1546,10 @@
     {
       "path": "services/pipeline/decisions.mjs",
       "sha256": "8ae1f99146a02106b67d4ec12ea876dce43c466061688179b41190c9231133d4"
+    },
+    {
+      "path": "services/pipeline/delivery-permit.mjs",
+      "sha256": "c769efb122f96b519bc10378ba43f4d01a32922f8bce85992b8821328ef309aa"
     },
     {
       "path": "services/pipeline/framemapper.mjs",
@@ -1553,7 +1569,7 @@
     },
     {
       "path": "services/pipeline/packets.mjs",
-      "sha256": "e643693e475a0051f68827e06d5519fb605481ba57c379d45184b40418141425"
+      "sha256": "3d51b8c3b7de69350eeeb8e1ff99eb19c3f79227aff4647e76b0dc277a2685dc"
     },
     {
       "path": "services/pipeline/procurement.mjs",
@@ -1597,7 +1613,7 @@
     },
     {
       "path": "services/query-api/mcp.mjs",
-      "sha256": "32ce5c8b5b99cfd1d8ccfd90026a778a472da1f7e9d23fa43cbf6f6933afb03e"
+      "sha256": "e831d67ae70c7993194cbfd0f8fd3a8f3010ff83f0ce83121a12c1c43ca19f03"
     },
     {
       "path": "services/query-api/measurement.mjs",
@@ -1621,11 +1637,11 @@
     },
     {
       "path": "services/query-api/recorded-packets.mjs",
-      "sha256": "88b03f0f6fc36e08a611e9728b812fddc27d4e2a1d001fcbaf5da93a45648605"
+      "sha256": "78d925eec96ee96c20d8dea4121d5369228ea614b11ce7d755c080395e674907"
     },
     {
       "path": "services/query-api/recorded.mjs",
-      "sha256": "3b14c46ca01af2fb4cf9b3501f82b7e81aedcdc9b77c6aef5f09c2696160b7bf"
+      "sha256": "4b79ca2957cd6a7a49e53a05fe7a325812bd83f4421a48d9fa8fdeb40b5ca77f"
     },
     {
       "path": "services/query-api/retrieval-analysis.mjs",
@@ -1645,7 +1661,7 @@
     },
     {
       "path": "services/query-api/retrieval-packet.mjs",
-      "sha256": "214bd246e7f203400b75c8cf0f2a859c4b33d03ab351e1e7477ba9038d29f487"
+      "sha256": "f1c2a98ad9ea7c9597aaa5d002eb55e58021321c21f2a3da09c8a3b3d25a5386"
     },
     {
       "path": "services/query-api/retrieval-pages.mjs",
@@ -1665,11 +1681,15 @@
     },
     {
       "path": "services/query-api/retrieval.mjs",
-      "sha256": "741ee7466ddc33d63f4a032d363050f609a57abbdb1d7cf5e4dbedb657a8b108"
+      "sha256": "7a8ec29c2df2e717ba90bd195ce5640c5da3419d9738d36dec4b541c50a7cdf1"
     },
     {
       "path": "services/query-api/server.mjs",
-      "sha256": "43a5de6c00cab2f009411424d780696742ce012e96fc542e9c772aafdace41c9"
+      "sha256": "000f940eeaef72198c41ddbd69c170cb81034d462e83edb11b3948514b541a7c"
+    },
+    {
+      "path": "services/query-api/spatial-assets.mjs",
+      "sha256": "f9b145634a52b42204ac9d9e25081a925e42397adce065a1742885af46b28d75"
     },
     {
       "path": "services/retrieval-engine/Cargo.toml",
@@ -1725,15 +1745,31 @@
     },
     {
       "path": "tests/annotation-geometry.test.mjs",
-      "sha256": "a62bd6705279c8f279ae9dd7fdd225a687fa8de839604edc604a0ae941365a8f"
+      "sha256": "f8412e78e8fde5ad6da4e70915a4ef54b49b8697d05abac276679f949b0ec193"
+    },
+    {
+      "path": "tests/asset-http.test.mjs",
+      "sha256": "8a47c0019afda2648a6755e7c918601eb1d15145bfc87d9bbad94733e214a134"
+    },
+    {
+      "path": "tests/asset-transport.test.mjs",
+      "sha256": "b695e29a96ce261e97213a364d9d595d8abaa5e9ceea55e8e252b6a38d22aa6f"
     },
     {
       "path": "tests/attachment-retention.test.mjs",
       "sha256": "27680382a7e7fb111ab8f82bdbc582d14eead34bfa2f53f739108a22648685f0"
     },
     {
+      "path": "tests/bff-delivery-horizons.test.mjs",
+      "sha256": "d932adfd6707504f89bb0a16cc6c92afbdea20c8357867b61cb6c96df73c409b"
+    },
+    {
       "path": "tests/decisions.test.mjs",
       "sha256": "ed2230d4627634f640d9814cb3089598ac21f86c85a8fa04a9033544c5c80290"
+    },
+    {
+      "path": "tests/delivery-horizon.test.mjs",
+      "sha256": "f46a7329ff718a686f12eac1f4f4fb8092deb407f6c918520fe6d882119d3b0f"
     },
     {
       "path": "tests/dossiers.test.mjs",
@@ -1781,7 +1817,7 @@
     },
     {
       "path": "tests/map-bff.test.mjs",
-      "sha256": "272198dfa1e917724f3919a2519ee15fa98d1577f6e1bfb1cc87a70f174ae8e6"
+      "sha256": "5342f2d413f1e0cbaf9c1934a3f241b2153d0f38721a8dbf743cd621c64a55da"
     },
     {
       "path": "tests/map-contract.test.mjs",
@@ -1789,7 +1825,7 @@
     },
     {
       "path": "tests/map-layers.test.mjs",
-      "sha256": "a4a48c0d6edb86d6c05d16b9fb22ccfdc3e797a006aee34b4d0d47ac4763a831"
+      "sha256": "278a3c9ce332fc90ef6097676a2838a51946bf5e3c4294019ac68d50f7dc54b4"
     },
     {
       "path": "tests/map-lifecycle.test.mjs",
@@ -1797,7 +1833,7 @@
     },
     {
       "path": "tests/map-retrieval.test.mjs",
-      "sha256": "9b53d765cec2c17e46df1ef9d9fee6adae023d3fa09bfc65b133f5c6d06e6eb4"
+      "sha256": "535a1d09d1e5acbe1bd8845240baa09732e931f00f2e80930b269f7974c76921"
     },
     {
       "path": "tests/map-time.test.mjs",
@@ -1817,7 +1853,7 @@
     },
     {
       "path": "tests/narratives.test.mjs",
-      "sha256": "0386ce4a0bb0a36a73c199afca1008f64c442edf1b45f5ebe7a080b4c15c66bd"
+      "sha256": "92e7e3fefcf73e8bf73151a611f5a0916a2d749a6fccfd7a9d437f95ec26ccf0"
     },
     {
       "path": "tests/numeric.test.mjs",
@@ -1849,7 +1885,7 @@
     },
     {
       "path": "tests/product-executions.test.mjs",
-      "sha256": "e191e9396c7e7dbda9f7b4765faca6062674f1d56cd0c5a36cd9f688763ed418"
+      "sha256": "6846dcb26cd762161ad9a10ce269b85f9cc43c996d843e24c2facc88e739b633"
     },
     {
       "path": "tests/query.test.mjs",
@@ -1865,7 +1901,7 @@
     },
     {
       "path": "tests/read-recipes.test.mjs",
-      "sha256": "9a29be30eb570a0ba5160af2e830d1a3413ea201066b7f4291a402c7b6847c4d"
+      "sha256": "45c396d2bf23b92771dde61d97d8d8f4c62818a911a80b04c06bdf58e79ccff2"
     },
     {
       "path": "tests/read-surface.test.mjs",
@@ -1876,12 +1912,16 @@
       "sha256": "cf06d2fb797a391f64f553896c6d49f915408020274d9f77255fc9726ae84b70"
     },
     {
+      "path": "tests/retained-spatial-assets.test.mjs",
+      "sha256": "1830f8b91ad303e2cd9ef20fd480c540845343aec2c785963d8ef98c5315f8b4"
+    },
+    {
       "path": "tests/retained-spatial.test.mjs",
       "sha256": "55fd4c2ef744080e45b59254d91611f27b6b25774423049fe87093d3dcb1b21a"
     },
     {
       "path": "tests/retrieval-cache.test.mjs",
-      "sha256": "3efac37b95fb3091ecaa76b228de5cae0c0d378e7d42675ce862d4a343b18a50"
+      "sha256": "9a44a029802636d220fa42b0eb592b9fce33f3adcafa1d4fc66007adaf64b64b"
     },
     {
       "path": "tests/retrieval-contract.test.mjs",
@@ -1905,7 +1945,7 @@
     },
     {
       "path": "tests/retrieval-pages.test.mjs",
-      "sha256": "6097481d0f14574b7df776045d1248d277367f81e6b672850440195b96768318"
+      "sha256": "3e1684b4a9412394d32d5ca186b8324d4b1b9a784aea4231e39f8d48e93405da"
     },
     {
       "path": "tests/retrieval-plan.test.mjs",
@@ -1934,6 +1974,10 @@
     {
       "path": "tests/source-packs-retention.test.mjs",
       "sha256": "df65cf388b2535fcf2603485a3fef0412fc57ae859c09bcdb0aa8597a32622ba"
+    },
+    {
+      "path": "tests/spatial-asset-bindings.test.mjs",
+      "sha256": "b1e2b5ba347c493b0b3df4137cecfa5e223360b649f674f3da3e1cea7c90926c"
     },
     {
       "path": "tests/spatial-source-retention.test.mjs",
@@ -2161,7 +2205,7 @@
     },
     {
       "path": "tools/browser_retrieval_walkthrough.mjs",
-      "sha256": "19569388943642f4a38905d789fd31a6ccb4d516c705f0619521819ca17d2f0a"
+      "sha256": "ee6198ad6220efc90d7245e8ef847699375d7ea62565ec30e6bf13ae88849f06"
     },
     {
       "path": "tools/browser_time_walkthrough.mjs",
@@ -2345,7 +2389,7 @@
     },
     {
       "path": "tools/run_recorded.mjs",
-      "sha256": "0e2ca02b90bde8a6d554971869929cbddf615655440b34b4b08cfa977c81a1f8"
+      "sha256": "6503dfd319414ebc5d5ed333079d8afc140d1bbbf0c2a3781640c69d03288d27"
     },
     {
       "path": "tools/update_closeout_evidence.py",

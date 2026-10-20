@@ -437,11 +437,11 @@
       "task": "T25",
       "title": "Implement bounded RustGIS source inspection",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
+      "revision": "sha256:8b0f589c1ffe1350932e0643ab06d9cc8f95e1a76d1dd54d6c8caf637ca8b08d",
       "status": "partial",
-      "workPerformed": "Native RustGIS tiled COG decoder runs unchanged under bounded EPSG4326 window adapter and native NCP occurrence; selected tile/byte lineage tested. Added original-Ledger-source preparation and reopening for closed Point collections and single-image uncompressed Gray8 TIFF windows. Strict source/frame/storage budgets, independent subset/sample validation, maximum sealed transport and resealed substitution refusal pass; no generic COG/source-truth claim.",
-      "evidence": "docs/qualification/spatial-source/report.md",
-      "commands": "See docs/qualification/spatial-source/verification.json for exact snapshot, local tests, reconstruction and transport measurements. Whole-task acceptance remains open.",
+      "workPerformed": "Native RustGIS tiled COG decoder runs unchanged under bounded EPSG4326 window adapter and native NCP occurrence; selected tile/byte lineage tested. Added original-Ledger-source preparation and reopening for closed Point collections and single-image uncompressed Gray8 TIFF windows. Strict source/frame/storage budgets, independent subset/sample validation, maximum sealed transport and resealed substitution refusal pass; no generic COG/source-truth claim. Owner-pinned original spatial asset handles now deliver exact retained Point/Gray8 bytes and bounded ranges with unchanged source/native identities and clocks. Real Ledger/NCP-to-HTTP tests cover original opaque keys, cache corruption, scopes, cancellation, expiry and revocation; no new execution or admission occurs during delivery.",
+      "evidence": "docs/qualification/spatial-assets/report.md",
+      "commands": "Exact snapshot, local tests, same-host reconstruction and three CPU browser receipts: docs/qualification/spatial-assets/verification.json. Whole-task acceptance remains open.",
       "nextAction": "Finish genuine image pair, polygon workflows, qualified datum transforms and range-source qualification.",
       "supplementalEvidence": {
         "tasks": [
@@ -710,11 +710,11 @@
       "task": "T42",
       "title": "Run integrated adversarial, recovery and replay qualification",
       "owner": "Codex implementation session; owner acceptance pending",
-      "revision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
+      "revision": "sha256:8b0f589c1ffe1350932e0643ab06d9cc8f95e1a76d1dd54d6c8caf637ca8b08d",
       "status": "partial",
-      "workPerformed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit. Reproduced and fixed four mid-read expiry/scheduled-revocation races with unchanged policy epochs. Common fences now return a finite validity horizon, rechecked by retained spatial delivery; compound browser/source authorizations remain in the next integration scope.",
-      "evidence": "docs/qualification/spatial-source/report.md",
-      "commands": "See docs/qualification/spatial-source/verification.json for exact snapshot, local tests, reconstruction and transport measurements. Whole-task acceptance remains open.",
+      "workPerformed": "Local contract/security/recovery/numeric/CRS cases and all three offline synthetic packets pass; complete Section 9 matrix not executed. Draft adversarial attachment and retention tests cover boundary corruption, forged short ZIP sizes, maximum sealed transport, purpose/history denial, expiry, revocation, cancellation and restart. The dated packet fixture now uses its authored test clock. Linux fixed-worker parent-death guards and unreaped-leader group cleanup now cover nested children, supervisor failures and same-group descendants. Actual owner-loss and deterministic completion/cancellation races pass; JavaScript releases signal ownership at exit. Reproduced and fixed four mid-read expiry/scheduled-revocation races with unchanged policy epochs. Common fences now return a finite validity horizon, rechecked by retained spatial delivery; compound browser/source authorizations remain in the next integration scope. Finite grant/redistribution expiry bounds now propagate through recorded/retrieval/packet/comparison/BFF/HTTP/MCP handler reads. Asset concurrency covers all source/view IO, final serialization checks earliest bounds, invalidation aborts unfinished responses and permits remain owned until settlement. Existing CPU browser flows are rechecked; production security and later MCP SDK wire scheduling remain outside this claim.",
+      "evidence": "docs/qualification/spatial-assets/report.md",
+      "commands": "Exact snapshot, local tests, same-host reconstruction and three CPU browser receipts: docs/qualification/spatial-assets/verification.json. Whole-task acceptance remains open.",
       "nextAction": "Finish every matrix disposition and genuine canonical crash/recovery/replay tests.",
       "supplementalEvidence": {
         "tasks": [

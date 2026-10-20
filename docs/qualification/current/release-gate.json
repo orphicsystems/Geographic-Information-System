@@ -1,6 +1,6 @@
 {
   "schema": "wls.release-reconciliation.v1",
-  "sourceRevision": "sha256:837992b0d1bbd213a609f025fa1a1cfc136aed6697a22e143b169195c320f759",
+  "sourceRevision": "sha256:8b0f589c1ffe1350932e0643ab06d9cc8f95e1a76d1dd54d6c8caf637ca8b08d",
   "releaseDecision": "no-go",
   "gates": [
     {
@@ -471,7 +471,7 @@
     {
       "requirement": "M19",
       "status": "open",
-      "reason": "General media/raster/point range delivery, quotas/eviction and decompression policy."
+      "reason": "Integrate bounded user-facing asset selection/inspection and current-access removal; qualify layer metadata/rendered previews, broader media/decompression profiles and genuine-source/production acceptance. No export permission is granted by internal asset delivery."
     },
     {
       "requirement": "M20",

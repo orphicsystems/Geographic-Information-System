@@ -86,7 +86,7 @@ for(const endpoint of ['/api/analysis','/api/findings','/api/executions','/api/e
  test('final delivery fences session and view after authorization: '+endpoint,async()=>{
   let time=0,hold=false,entered,release;
   const projection={id:'projection:inspection',admissionRef:'fixture:projection',dataMode:'recorded',cutoff:at,rows:[]},value={schema:'fixture:inspection',private:'retained private outcome'};
-  const reader={query:async()=>projection,analysisContext:async()=>value,findingsContext:async()=>value,executionContext:async()=>value,authorizeDelivery:async v=>{if(v===value&&hold){entered();await new Promise(r=>release=r);}}};
+  const reader={query:async()=>projection,currentPolicyEpoch:async()=>'fixture:inspection-policy',analysisContext:async()=>value,findingsContext:async()=>value,executionContext:async()=>value,authorizeDelivery:async v=>{if(v===value&&hold){entered();await new Promise(r=>release=r);}return Object.freeze({validUntil:Number.MAX_SAFE_INTEGER});}};
   const app=createMapServer(reader,{clock:()=>time,sessionTtlMs:1000});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+app.server.address().port;
   try{
    const boot=await(await fetch(origin+'/api/session',{method:'POST',headers:{origin,'content-type':'application/json','x-wls-bootstrap':app.bootstrap},body:JSON.stringify({client:'map-workbench'})})).json();

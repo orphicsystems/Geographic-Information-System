@@ -80,7 +80,7 @@ test('recorded narrative reopen calls only retained reads; revocation hides note
  let readCalls=0,reopenCalls=0,denied=false,epoch='policy:1',result;
  const projection={id:'projection:retained',admissionRef:'admission:retained',dataMode:'recorded',cutoff,rows:[]};
  const reader={query:async()=>projection,currentPolicyEpoch:async()=>epoch,
-  authorizeDelivery:async()=>{if(denied)throw Object.assign(Error('revoked'),{code:'rights-blocked'});},
+  authorizeDelivery:async()=>{if(denied)throw Object.assign(Error('revoked'),{code:'rights-blocked'});return Object.freeze({validUntil:Number.MAX_SAFE_INTEGER});},
   retrieval:async raw=>{readCalls++;return result={schema:'wls.retrieval-result.v1',request_id:JSON.parse(raw).request_id,attempt_id:'attempt:original',semantic_snapshot_ref:'snapshot:original',operation_status:'partial',outputs:[{ref:'artifact:original'}]};},
   reopenRetrieval:async()=>{reopenCalls++;return result;}};
  const {send,root}=await server(t,reader,{retrievalPurpose:'fixture:purpose'});
