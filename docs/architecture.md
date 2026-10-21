@@ -1,5 +1,15 @@
 # Authority and implementation boundaries
 
+## Current data-vendor architecture direction — 21 October 2026
+
+The primary deliverable is a maintained canonical industrial data product. Internal interoperability supports customer-facing coherence and scoped verification. [The dated decision](adr/20261021-canonical-data-vendor.md), [capability mapping](vendor-refit.md) and [module inventory](vendor-refit-inventory.json) refit the full engineering system, including all shared components; they do not replace or remove it.
+
+Source-specific assertions retain their original IDs, source lineage and time semantics. Ledger review decisions and FrameMapper projections preserve alternative identities and conflicts separately from those assertions. Reversible merge/split work issues new superseding decisions and release versions, preserving prior IDs, rulings and snapshots. WLS release composition references native evidence packets, source assertions, reviewed projections, verification reports and NCP occurrences; it creates no alternate canonical store. Canonical does not mean absolute truth. Every verification must specify checked targets, evidence, method and limitations.
+
+The local `services/pipeline/data-release.mjs` implementation provides versioned release composition/reopening, record-selection diff and review transitions, quality/missingness/freshness fields, and current rights/purpose/commercial-use checks for local export preparation. Its implementation and test status are tracked in the current status index, not inferred from this design paragraph. `python/wls/ledger_snapshot.py` implements bounded local cold backup/verified restore; it is not production PostgreSQL/PostGIS or independent disaster-recovery acceptance. Broader ontology/concordance, delivery/entitlement integration, genuine data and customer evaluations remain engineering work.
+
+Repository identity was checked as ID 1424870323, private `orphicsystems/World-Logistics-System`, main `8b457fb9dcf700043214859398bfb5ab898be3b4` on 21 October. Later commits described in the local status are integration work, not remote main. Older identity/baseline paragraphs below are historical.
+
 The owner authorized implementation on 18 October 2026. The governing work order
 remains `work-order.md`; no task or product has been removed from its scope.
 

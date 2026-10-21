@@ -1,0 +1,25 @@
+{
+  "schema": "wls.local-continuation.v1",
+  "date": "2026-10-21",
+  "branch": "codex/local-integration-20261021",
+  "preservedCommit": "d8f30c490a1c82ce7894a722450eb4dbd0d53565",
+  "sourceRevision": "sha256:47f87c06b311f7a2422ca1b93570465c24fe80c1a3bebb4d339c2c511339638c",
+  "runtimePins": {
+    "python": "3.12.14",
+    "node": "24.19.0",
+    "rust": "1.90.0"
+  },
+  "tests": {
+    "python": 849,
+    "node": 1033,
+    "rust": 109
+  },
+  "stages": 9,
+  "hostedCI": false,
+  "uploadedArtifacts": false,
+  "liveDeployment": false,
+  "genuineThreeFunctionRelease": false,
+  "releaseDecision": "NO-GO",
+  "taskCount": 104,
+  "d1Sections": 32
+}

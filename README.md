@@ -1,5 +1,7 @@
 # World Logistics System
 
+Current direction: **commercial canonical industrial data product**—engineer interoperability internally and sell coherence and scoped verification. The complete analytical, spatial, modeling, retrieval, visualization and shared capability set is retained and refitted. Start with [AGENTS.md](AGENTS.md), the [dated decision](docs/adr/20261021-canonical-data-vendor.md), and the [full capability mapping](docs/vendor-refit.md). Historical implementation/checkpoint text below remains evidence, not a scope reduction.
+
 Private Materials and Logistics Data Intelligence System, repository ID **1424870323**
 (`notationsystems/World-Logistics-System`).
 

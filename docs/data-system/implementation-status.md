@@ -1,5 +1,11 @@
 # D1 implementation evidence — 19 October 2026
 
+## Current governing direction — 21 October 2026
+
+Read [the canonical data-vendor decision](../adr/20261021-canonical-data-vendor.md), [full-system mapping](../vendor-refit.md), [module inventory](../vendor-refit-inventory.json) and [startup guidance](../../AGENTS.md). D1 remains full scope: preserve all 32 normative sections and the implemented bounded eleven-tag AST, paging, science, packets, temporal/spatial/profile semantics and both clients. Older introductory implementation counts below are checkpoints, not instructions to regress current paths.
+
+Refit retrieval and analysis as internal interoperability and reconciliation for maintained, versioned industrial data releases. Stable identities, reversible reviewed mappings, contradictions, provenance/time/correction history, rights-controlled delivery and exact reproduction are implementation requirements. The local release and cold-recovery additions are covered by dated continuation receipts; genuine dataset qualification, broader ontology/model evaluation, independent hosts and customer value remain open. No D1 section is marked accepted by this refit.
+
 The three design inputs in `design-inputs/` remain governing scope. This document
 records implemented paths and open qualification; it is not blanket D1 acceptance.
 

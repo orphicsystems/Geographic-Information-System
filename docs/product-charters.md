@@ -1,5 +1,13 @@
 # Three investigation charters
 
+## Commercial data-product purpose — 21 October 2026
+
+These three charters are retained analytical/domain functions of one maintained canonical industrial data product. Engineer internal interoperability and expose coherent, versioned and rights-controlled records with scoped verification. Read [the governing refit decision](adr/20261021-canonical-data-vendor.md) and [full-system mapping](vendor-refit.md). This is a full-capability refit, not a reduction to a workbench or removal of existing analysis, models, spatial functions or shared components.
+
+Materials releases carry classification/quantity/source versions and explicitly unresolved entity/facility relationships; corridor releases carry direction/mode/time-qualified conditions, revisions and missingness; procurement releases carry stable procedure/lot identities and evidence-backed requirement/status changes. Link the functions through reviewed industrial relationships without inferring shipments, stock, clearance, eligibility or truth from aggregate data alone. Retain source assertions, contradictory candidates, review evidence and reversible correction history. Keep exact earlier releases reproducible.
+
+Measure freshness, source and field coverage, consequential-change detection, independently adjudicated false links, citation coverage, reproducibility and user value. Accumulated reviewed relationships/history/reconciliation methods are a moat hypothesis to test, not established advantage, demand or savings. The original charter details below and all uncompleted qualification requirements remain in force.
+
 All customer assumptions below are hypothetical. These are investigation scopes,
 not statements that a shipment, inventory position, supplier or tender exists.
 

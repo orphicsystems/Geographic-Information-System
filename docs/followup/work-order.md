@@ -1,5 +1,9 @@
 # World Logistics Systems: Measurement, Time and Scientific-Contract Follow-up Work Order
 
+## Current refit direction — 21 October 2026
+
+Read [the owner decision](../adr/20261021-canonical-data-vendor.md), [full-system mapping](../vendor-refit.md) and [startup guidance](../../AGENTS.md). All F01–F24 remain in force with their original history and acceptance. Preserve every selected ClockSync, Calibration, Metrology, Surface, Bench/Recompiler and shared contract capability. Refit them as applicable verification/modeling methods for maintained industrial data releases, including explicit units, covariance, time domains, provenance, applicability and limitations. Source numbers do not automatically become calibrated physical measurements. Keep unavailable inputs visible while continuing independently buildable engineering. Original drafting statements below are historical; this later local implementation direction does not grant external distribution or broaden access.
+
 **Prepared:** 18 October 2026  
 **Target:** https://github.com/notationsystems/World-Logistics-Systems  
 **Status:** Planning deliverable only. No implementation, installation, uploaded-code execution, repository change or publication is authorized or represented as completed.  

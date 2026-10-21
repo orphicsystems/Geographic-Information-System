@@ -1,0 +1,1 @@
+This directory retains only the nine freshly executed stage logs, their checks receipt and the source manifest for d8f30c490a1c82ce7894a722450eb4dbd0d53565. Other historical files from docs/qualification/current are intentionally not part of this receipt. All nine stages passed; Python 844, Node 1030, Rust 109. CPU Linux only.

@@ -16,8 +16,8 @@ Inventory issues: none.
 | Task | Status in owning ledger | Remaining action | Evidence |
 |---|---|---|
 | T01 — Freeze references and authority ownership | pass | Continue with retained ownership boundaries. | [retained reference](reference-inventory/received-verification.json) |
-| T02 — Pin the polyglot build and license matrix | pass | Complete distribution-level hash/wheelhouse/CI work at T43. | [retained reference](qualification/toolchain-and-licenses.md) |
-| T03 — Charter all three product investigations | pass | Qualify candidate source packs. | [retained reference](product-charters.md) |
+| T02 — Pin the polyglot build and license matrix | pass | Historical pass retained. Re-review the vendored-code licence inventory under R02; this pass is not current distribution clearance. Complete distribution-level hash/wheelhouse/CI work at T43. | [retained reference](qualification/toolchain-and-licenses.md) |
+| T03 — Charter all three product investigations | pass | Historical pass retained. Re-review the TRADEWIND pilot scope under R01. The Chairman decided the pilot is polyethylene, HS 3901, for imports into Canada. The historical polypropylene charter is not that delivery. | [retained reference](product-charters.md) |
 | T04 — Specify domain records and shared envelopes | partial | Finish exact-support span, operation reader and complete migration acceptance. | [retained reference](contracts.md) |
 | T05 — Build numerical and migration conformance harness | partial | Finish complete retained migration/semantic-port parity and dependency gates. | [retained reference](reference-inventory/vendored-runtime.json) |
 | T06 — Build recorded projection service contract | partial | Complete production authentication/roles, general index/model lifecycle and the remaining query requirements. | [retained reference](qualification/continuation/report.md) |

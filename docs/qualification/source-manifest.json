@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:4ae5c812d58f03bdd92d955f5e21af78c815b77fbb2d458013e27d258fe83c7f",
+  "revision": "sha256:47f87c06b311f7a2422ca1b93570465c24fe80c1a3bebb4d339c2c511339638c",
   "files": [
     {
       "path": ".github/workflows/independent-cpu.yml",
@@ -1388,6 +1388,10 @@
       "sha256": "48f38dbe4507ff487ed0d2aab5c7a432f5ea6e2a0f022050545adf3e29cc9516"
     },
     {
+      "path": "contracts/json-schema/wls.industrial-data-release.v1.json",
+      "sha256": "88b6e59a838036818d5ab0538fca6b336a9bb579da99d1747d50a6fdcd501eb8"
+    },
+    {
       "path": "contracts/json-schema/wls.quantity-basis.v2.json",
       "sha256": "115d7bd73cf02ed7711c3b052eee96060b30937ecb63e30e4e3c2751de041791"
     },
@@ -2144,6 +2148,10 @@
       "sha256": "b30a883947dd3ecc0bd1e3a097513973dc840183c655609fb25b1cc6b93e8083"
     },
     {
+      "path": "services/pipeline/data-release.mjs",
+      "sha256": "58d043344a4a6f881ca7af996f993fec6fc52b26de8d7860c3889b07a7e2147a"
+    },
+    {
       "path": "services/pipeline/decisions.mjs",
       "sha256": "8ae1f99146a02106b67d4ec12ea876dce43c466061688179b41190c9231133d4"
     },
@@ -2153,7 +2161,7 @@
     },
     {
       "path": "services/pipeline/framemapper.mjs",
-      "sha256": "d237de225a6d3fd380f67d0cb97fb81c80a22ad18d2f8cb96dc3917d4ee721bc"
+      "sha256": "56ac3bae161e4087a72518fef325d626f66d463b9bf9c7601134f2e465137554"
     },
     {
       "path": "services/pipeline/imagery.mjs",
@@ -2225,7 +2233,7 @@
     },
     {
       "path": "services/pipeline/packets.mjs",
-      "sha256": "3d51b8c3b7de69350eeeb8e1ff99eb19c3f79227aff4647e76b0dc277a2685dc"
+      "sha256": "4a70d1d16c8af92254c12e0da5dc524a163d540aeff97d1ed1a9f8cad59cdd5f"
     },
     {
       "path": "services/pipeline/procurement.mjs",
@@ -2538,6 +2546,10 @@
     {
       "path": "tests/imagery-retention.test.mjs",
       "sha256": "d34bd044701fd085ff8b12eae585c0e46ac068c3e599421ca5da44b8f349ff3a"
+    },
+    {
+      "path": "tests/industrial-data-release.test.mjs",
+      "sha256": "64efe399f741837f6a1f9f3033f460820a6ab351f63fd8ee8bdcd3389e645d63"
     },
     {
       "path": "tests/investigation-view.test.mjs",
@@ -3378,6 +3390,10 @@
     {
       "path": "tools/install_cpu_offline.sh",
       "sha256": "e22bbd37e3a8eff6590d7f53864d96b60a316b6099792b79d7259658c11442d2"
+    },
+    {
+      "path": "tools/inventory_vendor_refit.py",
+      "sha256": "763a7ade830e9b95b6b4097a1e5bf42c3f21f579d4257770e06b078010947c3b"
     },
     {
       "path": "tools/ledger_snapshot.py",

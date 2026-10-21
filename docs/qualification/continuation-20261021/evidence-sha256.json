@@ -1,0 +1,114 @@
+[
+  {
+    "path": "docs/qualification/continuation-20261021/README.md",
+    "sha256": "6d2cb27c63405514d607bc88f61c1c5f06e4c301bd1f430f433920514cfcc2d8"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/cold-recovery-focused.log",
+    "sha256": "27069dee94d3f7bb1015381a9061f45220f9177e1bec1decd0367ec1b5806644"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/README.md",
+    "sha256": "6b43dcff8150a9f031e580565f1595274d71f5964100d8640637e7b3052aba37"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/checks.json",
+    "sha256": "3a17b314e2d95744d3fede4cce1ea8fc767a3ba812216f53fde7148f49dc66ae"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/framemapper-build.log",
+    "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/map-build.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/native-build.log",
+    "sha256": "f694a9e074374d315f58b8a63ce849858b1b8708cf56b3d194218605bd2a9d6e"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/node.log",
+    "sha256": "9a7176a278c17b1c46a6a3ac7c35d623a4dc7156e3dfd6ca529393d78303c86b"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/python.log",
+    "sha256": "55bf751ada658f1b1ae24d55ba151c0d0081833e1f41434459b349cad979ae89"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/retrieval-build.log",
+    "sha256": "1094a36867300c1838cdc4ee40efe961d83bac574665f8ee57a40d5b1e88698c"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/rust.log",
+    "sha256": "47034b820be75a3d5caf02321b594abfb9103ecca3c935992565e5f523769411"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/source-manifest.json",
+    "sha256": "f1910f12671ded1ed5d1a541853c8200c9efd7767da6d474fd85a6e247b2b5a2"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/spatial-build.log",
+    "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/d8f30c4-full/typecheck.log",
+    "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/data-release-focused.log",
+    "sha256": "1a244082efe60bcd152ac198160d95e68a974cc0bbfef6d510a6c6938df72fa7"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/final-full/checks.json",
+    "sha256": "d1906fe9b4c6983c69f2af07d3a92f391549a21643afee5d699d03371352c189"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/final-full/framemapper-build.log",
+    "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/final-full/map-build.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/final-full/native-build.log",
+    "sha256": "6a981e4e2a0c9af6dead9afee0224555ade213f42082f62ec9b38c4d1fc0dd36"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/final-full/node.log",
+    "sha256": "29bf60910caa3122c3308ce7fb29cab640a7530d02d160533f642d2e934a47ee"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/final-full/python.log",
+    "sha256": "6e75fba272e083c684e723554c63514464ee913b241e2f296526550c2bd7375a"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/final-full/retrieval-build.log",
+    "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/final-full/rust.log",
+    "sha256": "ca5e4af05faf5dfc2b0eb4747eed76f159640c5b85b821ad61f2faf9685400ff"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/final-full/source-manifest.json",
+    "sha256": "78104153ac70e553a8a88d823e3879a2af5e6a039075931015cd2edf525fe12a"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/final-full/spatial-build.log",
+    "sha256": "bd78efc584786aedeff4a2938ba22269233ac68fe183a1ecbdd47ccc783b7a43"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/final-full/typecheck.log",
+    "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/receipt.json",
+    "sha256": "b107ed093bb4e5e1e3d3493005fe1536a435bf05f9f331d4067c845aed344c00"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/synthetic-data-release.json",
+    "sha256": "bd316bceed0b094824d606581a963ddeaf330ec21be9469338ff9af6a3d93beb"
+  }
+]

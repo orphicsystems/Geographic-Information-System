@@ -1,5 +1,15 @@
 # World Logistics Systems: Consolidated End-to-End Implementation Work Order
 
+## Current execution direction — 21 October 2026
+
+The owner directs a **full-capability refit as a commercial canonical industrial data vendor**: engineer interoperability internally and sell coherence and scoped verification. Read [the dated decision](adr/20261021-canonical-data-vendor.md), [full capability mapping](vendor-refit.md), [module inventory](vendor-refit-inventory.json), and [startup guidance](../AGENTS.md) before execution.
+
+This later instruction refits all T01–T48, F01–F24, M01–M32 and all 32 D1 sections; it omits no analytical, modeling, scientific, spatial, acquisition, retrieval, visualization, operational or partage/shared capability. The original task definitions, acceptance obligations and historical planning text below are preserved. Their original drafting-only statements describe their preparation checkpoint, not a prohibition on the subsequently authorized local implementation.
+
+Canonical records must preserve stable source/assertion/entity identifiers, source-specific claims separate from reviewed projections, evidence-backed reversible identity reconciliation, conflicts/unknowns, valid-time and recorded-time, versioned corrections and exact prior snapshots. Verification names targets, evidence, methods and limitations. Rights-controlled versioned data releases—with schema, lineage, change feed, quality/missingness/freshness and reproducibility—are the commercial deliverable. The browser/native workbench remains a fully retained client and review surface.
+
+Maintain Data Intake acquisition, Ledger canonical admission/rights/history, NCP registered execution and WLS domain/release/presentation ownership. Do not create a second canonical store or treat source reports as absolute truth. Preserve the three charters and Canada polyethylene TRADEWIND, with PP separate. Missing inputs create specific engineering/acceptance work, not reduced scope or invented evidence. The five-step execution order and existing authorization/GPU/publication holds remain in effect. No task is closed by this refit.
+
 **Prepared:** 18 October 2026  
 **Target repository:** https://github.com/notationsystems/World-Logistics-Systems  
 **Repository identity:** GitHub repository ID `1424870323`; reviewed as PRIVATE and EMPTY. This is the renamed repository previously addressed as World-Logistics-Protocol, not a second destination. Recheck identity, access and contents before any future write.  

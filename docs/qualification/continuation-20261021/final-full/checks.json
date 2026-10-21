@@ -1,6 +1,7 @@
 {
   "schema": "wls.local-qualification.v1",
-  "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
+  "sourceRevision": "sha256:47f87c06b311f7a2422ca1b93570465c24fe80c1a3bebb4d339c2c511339638c",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
   "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
   "checks": [
     {
@@ -11,27 +12,27 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.5189145540061872
+      "elapsedSeconds": 0.31497757599981924
     },
     {
       "check": "spatial-build",
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792426386511738157/.venv/bin/python",
+        "/workspace/wls-integration/.venv/bin/python",
         "tools/build_spatial.py"
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.5665027520008152
+      "elapsedSeconds": 0.36966514100004133
     },
     {
       "check": "retrieval-build",
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792426386511738157/.venv/bin/python",
+        "/workspace/wls-integration/.venv/bin/python",
         "tools/build_retrieval.py"
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.3663404319959227
+      "elapsedSeconds": 0.16461526100010815
     },
     {
       "check": "map-build",
@@ -41,12 +42,12 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.6693445440032519
+      "elapsedSeconds": 0.4675124870000218
     },
     {
       "check": "python",
       "command": [
-        "/workspace/scratch/ab55aa0861cc/World-Logistics-Systems/local-results/clean-checkout-1792426386511738157/.venv/bin/python",
+        "/workspace/wls-integration/.venv/bin/python",
         "-m",
         "pytest",
         "-q",
@@ -54,7 +55,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 28.142772491002688
+      "elapsedSeconds": 100.76954503399975
     },
     {
       "check": "node",
@@ -64,7 +65,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 117.81164540100144
+      "elapsedSeconds": 326.6506478170004
     },
     {
       "check": "typecheck",
@@ -75,7 +76,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 2.640429770995979
+      "elapsedSeconds": 1.9287192589999904
     },
     {
       "check": "rust",
@@ -88,7 +89,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 7.490811088006012
+      "elapsedSeconds": 4.265985277999789
     },
     {
       "check": "native-build",
@@ -104,7 +105,7 @@
       ],
       "status": "pass",
       "exitCode": 0,
-      "elapsedSeconds": 0.366445728999679
+      "elapsedSeconds": 0.21469704399987677
     }
   ],
   "scope": "CPU offline tests and build; no genuine-source, inference, hosted CI or physical GPU qualification"

@@ -4,17 +4,17 @@
     {
       "family": "T",
       "path": "docs/work-order.md",
-      "sha256": "43d389d7d63385c0fb352e78ffb62e93317b6eb53b1c2cbfb6d0e86bbbb08a52"
+      "sha256": "a04901528cb768bfe088017ff7dda415819306a4359d0a687add6c99a1e40565"
     },
     {
       "family": "F",
       "path": "docs/followup/work-order.md",
-      "sha256": "dbc8e4b899941cb94f250ad91ab6f0274e42169ba0f0d88ca12c178783a89eb6"
+      "sha256": "190a26f497331e799719cc9d265f7537bd4f2cc681261a77fd94e9ecb62c5af7"
     },
     {
       "family": "M",
       "path": "docs/map-workbench/work-order.md",
-      "sha256": "0d184c6b44e9a29531347dd55e9aa88c887676a3a20c0415b5c2e10451489945"
+      "sha256": "3857f0ac46b8db97bd94e20d21f97dc67a9f078a9b1cc812650dfcb30501269d"
     },
     {
       "family": "D1",
@@ -43,7 +43,7 @@
       "governingOrder": "docs/work-order.md",
       "evidence": "docs/qualification/toolchain-and-licenses.md",
       "observed": "Selected Linux Rust/Bevy/egui/Node/Python matrix built and pinned; dependency and license inventory recorded.",
-      "nextAction": "Complete distribution-level hash/wheelhouse/CI work at T43."
+      "nextAction": "Historical pass retained. Re-review the vendored-code licence inventory under R02; this pass is not current distribution clearance. Complete distribution-level hash/wheelhouse/CI work at T43."
     },
     {
       "task": "T03",
@@ -54,7 +54,7 @@
       "governingOrder": "docs/work-order.md",
       "evidence": "docs/product-charters.md",
       "observed": "All three investigation charters defined with real geography and explicit hypothetical customer assumptions.",
-      "nextAction": "Qualify candidate source packs."
+      "nextAction": "Historical pass retained. Re-review the TRADEWIND pilot scope under R01. The Chairman decided the pilot is polyethylene, HS 3901, for imports into Canada. The historical polypropylene charter is not that delivery."
     },
     {
       "task": "T04",

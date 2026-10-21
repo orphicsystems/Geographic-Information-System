@@ -1,10 +1,12 @@
 # Current status index
 
+Current governing direction: [commercial data-vendor refit](../adr/20261021-canonical-data-vendor.md), [full capability inventory/mapping](../vendor-refit.md). The continuation preserves `d8f30c4`; its complete pinned CPU run passed 844 Python, 1030 Node and 109 Rust tests plus all build/typecheck stages ([receipt](../qualification/continuation-20261021/d8f30c4-full/checks.json)). The final integrated cold-recovery and industrial-data-release tree passed all nine stages: 849 Python, 1033 Node and 109 Rust tests ([final receipt](../qualification/continuation-20261021/final-full/checks.json)). No hosted CI, deployment or genuine three-function release is implied. All acceptance ledgers remain unchanged.
+
 Local execution continuation (21 October 2026): [integration evidence](../qualification/integration-20261021/README.md). This later local integration keeps release NO-GO and all task/D1 acceptance ledgers unchanged. The branch and counts below remain historical checkpoint information, not the current local branch.
 
 This is the current status index for World Logistics System. Older qualification reports are checkpoints. Their counts belong to the checkpoint that wrote them.
 
-The machine-readable binding is [current.json](current.json). Release decision: **NO-GO**.
+The older checkpoint machine-readable binding is [current.json](current.json); the current local continuation is bound by [its final receipt](../qualification/continuation-20261021/final-full/checks.json). Release decision: **NO-GO**.
 
 ## Branch and commits
 

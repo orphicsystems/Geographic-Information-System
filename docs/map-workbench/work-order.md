@@ -1,5 +1,9 @@
 # WLS MapLibre Workbench: Middle-Out Integration Work Order
 
+## Current refit direction — 21 October 2026
+
+Read [the owner decision](../adr/20261021-canonical-data-vendor.md), [full-system mapping](../vendor-refit.md) and [startup guidance](../../AGENTS.md). All M01–M32, all shared/partage references and both clients remain in scope. Refit the map, graph, chart, timeline, table, evidence, model, accessibility, annotation, narrative and saved-replay functions as consumption and review surfaces for the maintained canonical data product. The workbench is not the commercial scope boundary. Keep the selected mounted controls and excluded/disabled reference decisions distinct; omission is not authorized. The original planning/attachment statements below remain historical checkpoints and do not erase subsequent implemented functions or open obligations.
+
 Prepared 18 October 2026. **Status: draft planning deliverable; no implementation authorized or performed by this order.**
 
 Target: https://github.com/notationsystems/World-Logistics-System — private repository ID **1424870323**. Planning baseline supplied by the current read-only repository review: implementation commit `04f0a13339a64ae52ea167f6266eb704c94218b4`, pushed 18 October 2026 at 7:11 p.m. EDT. A subsequent read-only check found main at `16ab2b3865331a2181c861f90a531a770bba0522`, a README-title-only change at 7:42 p.m. EDT; the source anchors below intentionally remain pinned to the implementation revision. Verify identity, privacy, revision and working-tree state again before any future write. The older plural repository links in prior planning artifacts are historical; identity, rather than spelling alone, determines the destination.

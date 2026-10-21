@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wls.industrial-data-release.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "input", "snapshot", "previousReleaseRef", "changeFeed", "createdAt", "physicalTruthAttested", "externalDelivery", "limitations", "releaseDigest"],
+  "properties": {
+    "schema": {"const": "wls.industrial-data-release.v1"},
+    "input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["datasetId", "revision", "purpose", "materialProfileId", "cutoff", "packetRefs"],
+      "properties": {
+        "datasetId": {"type": "string", "minLength": 1, "maxLength": 256},
+        "revision": {"type": "string", "minLength": 1, "maxLength": 256},
+        "purpose": {"type": "string", "minLength": 1, "maxLength": 256},
+        "materialProfileId": {"enum": ["tradewind-polyethylene", "polypropylene-historical"]},
+        "cutoff": {"type": "string"},
+        "packetRefs": {
+          "type": "object", "additionalProperties": false, "required": ["materials", "corridor", "procurement"],
+          "properties": {"materials": {"type": ["string", "null"]}, "corridor": {"type": ["string", "null"]}, "procurement": {"type": ["string", "null"]}}
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "slots", "records", "sourceAssertions", "reviewedProjections", "reviewHistory", "verificationReports", "freshness", "quality", "verification", "physicalTruthAttested"],
+      "properties": {
+        "schema": {"const": "wls.industrial-release-snapshot.v1"},
+        "slots": {"type": "object"}, "records": {"type": "array", "maxItems": 128},
+        "sourceAssertions": {"type": "array", "maxItems": 512}, "reviewedProjections": {"type": "array", "maxItems": 128},
+        "reviewHistory": {"type": "array", "maxItems": 128}, "verificationReports": {"type": "array", "maxItems": 128},
+        "freshness": {"type": "array", "maxItems": 128}, "quality": {"type": "object"}, "verification": {"type": "object"},
+        "physicalTruthAttested": {"const": false}
+      }
+    },
+    "previousReleaseRef": {"type": ["string", "null"]}, "changeFeed": {"type": "object"}, "createdAt": {"type": "string"},
+    "physicalTruthAttested": {"const": false}, "externalDelivery": {"const": false},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "releaseDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}
