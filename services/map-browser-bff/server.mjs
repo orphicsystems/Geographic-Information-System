@@ -345,6 +345,11 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
     const value=await reader.findingsContext({product:state.product,projectionRef:binding.admissionRef,cutoff:binding.cutoff});
     return await deliverInspection(value,binding,product,comparison);
    }
+   if(req.method==='GET'&&url.pathname==='/api/investigation'&&!url.search){
+    if(!projection?.cutoff||typeof reader.investigationContext!=='function')throw Error('investigation-unavailable');
+    const value=await reader.investigationContext({cutoff:projection.cutoff},{signal:requestAbort.signal,deadline:inspectionDeadline});
+    return send(200,value);
+   }
    if(req.method==='GET'&&url.pathname==='/api/analysis'&&!url.search){
     if(!projection?.admissionRef||typeof reader.analysisContext!=='function')throw Error('analysis-unavailable');
     const binding=projection,product=state.product,comparison=comparisonProjection,deadline=inspectionDeadline;
