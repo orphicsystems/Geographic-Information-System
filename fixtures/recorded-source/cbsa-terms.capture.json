@@ -1,0 +1,28 @@
+{
+  "schema": "wls.source-capture.v1",
+  "sourceId": "cbsa-terms",
+  "url": "https://www.cbsa-asfc.gc.ca/help-aide/in-ai-eng.html",
+  "collector": "wls.fixed-managed-https.v1",
+  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+  "requestStartedAt": "2026-10-21T14:13:23.998Z",
+  "receivedAt": "2026-10-21T14:13:24.271Z",
+  "publishedAt": null,
+  "status": "captured",
+  "request": {
+    "method": "GET",
+    "bodyDigest": null,
+    "redirects": "refused",
+    "maximumBytes": 262144,
+    "timeoutSeconds": 15
+  },
+  "canonicalAdmission": false,
+  "byteLength": 39143,
+  "artifactDigest": "sha256:329796061ddb4fbf18598d5da4a65abf4ada61d01bfecbf513e4fd49772f605e",
+  "response": {
+    "status": 200,
+    "mediaType": "text/html",
+    "etag": null,
+    "lastModified": null
+  },
+  "qualificationScope": "Public source terms research; does not grant or adjudicate product action permissions."
+}

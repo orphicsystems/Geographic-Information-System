@@ -26,6 +26,42 @@
       "commercialUse": "UNVERIFIED",
       "remediationPlan": "docs/source-rights/comtrade-remediation.md",
       "note": "These committed preview-response bytes stay under the historical polypropylene profile. They are not relabeled as polyethylene. Policy URLs are registered on the transport and no terms-page bytes are retained in fixtures."
+    },
+    {
+      "sourceId": "cbsa-terms",
+      "documentClass": "publisher-terms-page",
+      "url": "https://www.cbsa-asfc.gc.ca/help-aide/in-ai-eng.html",
+      "retainedCapture": "fixtures/recorded-source/cbsa-terms.capture.json",
+      "retainedBytes": "fixtures/recorded-source/cbsa-terms.raw",
+      "reuseTerms": "UNVERIFIED",
+      "commercialUse": "UNVERIFIED",
+      "note": "Fixed-collector capture on 2026-10-21. The page title is Terms and conditions. This entry is not a reuse grant or an admission."
+    },
+    {
+      "sourceId": "gleif-terms",
+      "documentClass": "publisher-terms-page",
+      "url": "https://www.gleif.org/en/meta/lei-data-terms-of-use/",
+      "retainedCapture": "fixtures/recorded-source/gleif-terms.capture.json",
+      "retainedBytes": "fixtures/recorded-source/gleif-terms.raw",
+      "reuseTerms": "UNVERIFIED",
+      "commercialUse": "UNVERIFIED",
+      "note": "Fixed-collector capture on 2026-10-21. The page title is LEI Data Terms of Use. This entry is not a reuse grant or an admission."
+    },
+    {
+      "sourceId": "statcan-terms",
+      "documentClass": "unavailable-attempt",
+      "url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "retainedCapture": "fixtures/recorded-source/statcan-terms.capture.json",
+      "reuseTerms": "UNVERIFIED",
+      "note": "HTTP 503 from the fixed collector. No terms bytes were invented."
+    },
+    {
+      "sourceId": "ted-terms",
+      "documentClass": "unavailable-attempt",
+      "url": "https://ted.europa.eu/en/legal-notice",
+      "retainedCapture": "fixtures/recorded-source/ted-terms.capture.json",
+      "reuseTerms": "UNVERIFIED",
+      "note": "The fixed collector refused a non-document response and did not follow a redirect. No terms bytes were invented."
     }
   ]
 }
