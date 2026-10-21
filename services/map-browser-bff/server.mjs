@@ -233,7 +233,7 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    if(req.headers.host!==`127.0.0.1:${port}`)throw Error('host-refused');
    if(!req.url?.startsWith('/')||req.url.startsWith('//')||req.url.length>4096)throw Error('request-target-refused');
    const url=new URL(req.url,origin);
-   const inspectionDeadline=['/api/scientific-results','/api/scientific-result','/api/analysis','/api/domain-graph','/api/domain-record'].includes(url.pathname)
+   const inspectionDeadline=['/api/investigation','/api/scientific-results','/api/scientific-result','/api/analysis','/api/domain-graph','/api/domain-record'].includes(url.pathname)
     ?performance.now()+8000:url.pathname==='/api/state'?performance.now()+4000:
      ['/api/saved-view','/api/saved-view/restore','/api/narrative','/api/narrative/restore'].includes(url.pathname)?performance.now()+10000:undefined;
    const savedOptions={signal:requestAbort.signal,deadline:inspectionDeadline};
@@ -347,8 +347,9 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
    }
    if(req.method==='GET'&&url.pathname==='/api/investigation'&&!url.search){
     if(!projection?.cutoff||typeof reader.investigationContext!=='function')throw Error('investigation-unavailable');
-    const value=await reader.investigationContext({cutoff:projection.cutoff},{signal:requestAbort.signal,deadline:inspectionDeadline});
-    return send(200,value);
+    const binding=projection,product=state.product,comparison=comparisonProjection;
+    const value=await reader.investigationContext({cutoff:binding.cutoff},{signal:requestAbort.signal,deadline:inspectionDeadline});
+    return await deliverInspection(value,binding,product,comparison,inspectionDeadline);
    }
    if(req.method==='GET'&&url.pathname==='/api/analysis'&&!url.search){
     if(!projection?.admissionRef||typeof reader.analysisContext!=='function')throw Error('analysis-unavailable');

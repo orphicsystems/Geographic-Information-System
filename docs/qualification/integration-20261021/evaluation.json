@@ -1,0 +1,43 @@
+{
+  "schema": "wls.decision-evaluation.v1",
+  "baseline": "manual-document-search-and-spreadsheet-v1",
+  "mode": "human-observations",
+  "inputDigest": "sha256:ddfdb1656c6a38552519355a0dcd41c4e92a16c0a0a12e5f6dd0861f383aabe5",
+  "cases": 0,
+  "meanPairedSecondsSaved": null,
+  "changePrecision": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "changeRecall": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "falseEntityLinkRate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "citationCoverage": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "exactReplayRate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "limitations": [
+    "Evaluator identities and judgments are supplied observations, not authenticated by this program.",
+    "No demand, pricing or monetary savings inference. No acceptance threshold has been approved.",
+    "Synthetic contract tests do not measure analyst benefit."
+  ],
+  "missingInputs": [
+    "Paired timed sessions on identical frozen evidence and cutoff",
+    "Independent consequential-change and false-link adjudications",
+    "Claim/support inventory and retained replay digests"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "sourceRevision": "sha256:80a868b19f1a4327dd456c80e6913ebb86fbcec40012b6f42149eb7e58325c42",
+  "host": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "command": "WLS_WHEELHOUSE=/workspace/World-Logistics-System/local-results/wheelhouse bash tools/install_cpu_offline.sh",
+  "location": "/workspace/wls-clean-install-20261021",
+  "initialState": "source-only copy; no .venv, node_modules, target or local-results",
+  "dependencies": "hashed Python wheelhouse and npm offline cache",
+  "selectedUpstreamFilesVerified": 219,
+  "independentHost": false,
+  "hostedCI": false,
+  "liveDeployment": false,
+  "limitations": [
+    "Same Linux host and preprovisioned caches; no fresh-machine or independent-runner claim.",
+    "No production credentials configured."
+  ]
+}

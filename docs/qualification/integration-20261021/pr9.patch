@@ -1,0 +1,171 @@
+diff --git a/apps/bevy-dashboard/src/lib.rs b/apps/bevy-dashboard/src/lib.rs
+index 1715191..92a302b 100644
+--- a/apps/bevy-dashboard/src/lib.rs
++++ b/apps/bevy-dashboard/src/lib.rs
+@@ -11,6 +11,7 @@ pub mod retained_science;
+ pub mod product_analysis;
+ pub mod corridor_tracks;
+ pub mod review_time;
++pub mod recorded_effective_time;
+ pub mod retained_analysis;
+ pub mod saved_scientific;
+ 
+diff --git a/apps/bevy-dashboard/src/recorded_effective_time.rs b/apps/bevy-dashboard/src/recorded_effective_time.rs
+new file mode 100644
+index 0000000..122f4bf
+--- /dev/null
++++ b/apps/bevy-dashboard/src/recorded_effective_time.rs
+@@ -0,0 +1,42 @@
++//! Recorded effective intervals. Not world-effective adjudication or inference.
++use serde_json::{Value,json};
++use crate::{domain_graph,retained_science::{Scope,instant}};
++
++fn status(row:&Value,at:Option<i64>)->Result<&'static str,String>{
++ if row.get("inferenceBasis").is_some_and(|v|v!="not-recorded"){return Err("recorded-effective-time".into());}
++ if row["effectiveFrom"].is_null()&&row["effectiveTo"].is_null(){return Ok("effective-interval-not-recorded");}
++ let Some(at)=at else {return Ok("recorded-interval-present-uninspected");};
++ if row["effectiveFrom"].is_null(){return Ok("recorded-interval-present-uninspected");}
++ let start=instant(&row["effectiveFrom"],false)?;
++ let end=if row["effectiveTo"].is_null(){None}else{Some(instant(&row["effectiveTo"],false)?)};
++ if at<start{return Ok("recorded-interval-before");}
++ if end.is_some_and(|end|at>=end){return Ok("recorded-interval-after");}
++ Ok("recorded-interval-covers")
++}
++
++pub fn inspect(graph:&Value,scope:&Scope,inspection_at:Option<&str>)->Result<Value,String>{
++ let g=domain_graph::validate(graph.clone(),scope)?;
++ if g["timeMode"]!="system-available-as-of"||!g["effectiveAt"].is_null()||g["activeAdjudication"]!="not-evaluated"{return Err("recorded-effective-time".into());}
++ let at=match inspection_at{None=>None,Some(text)=>Some(instant(&Value::String(text.into()),false)?)};
++ let mut nodes=Vec::new();let mut relations=Vec::new();
++ for n in g["nodes"].as_array().unwrap(){nodes.push(json!({"id":n["id"],"status":status(n,at)?}));}
++ for e in g["relations"].as_array().unwrap(){relations.push(json!({"id":e["id"],"status":status(e,at)?,"inferenceBasis":"not-recorded"}));}
++ let result=json!({"schema":"wls.recorded-effective-inspection.v1","inspectionAt":inspection_at,
++  "availabilityCutoff":g["cutoff"],"availabilityCutoffUsedAsEffectiveTime":false,
++  "physicalEffectiveTime":"not-established","inferenceProvenance":"not-recorded","activeAdjudication":"not-evaluated",
++  "nodes":nodes,"relations":relations});
++ crate::codec::parse(&serde_json::to_string(&result).map_err(|_|"recorded-effective-time")?)?;Ok(result)
++}
++
++#[cfg(test)]mod tests{
++ use super::*;
++ #[test]fn golden_graph_does_not_use_the_cutoff_as_effective_time(){
++  let corpus:Value=serde_json::from_str(include_str!("../../../contracts/golden-vectors/domain-graph-display-corpus.json")).unwrap();
++  let scope=Scope{product:corpus["scope"]["product"].as_str().unwrap().into(),projection_ref:corpus["scope"]["projectionRef"].as_str().unwrap().into(),
++   cutoff:corpus["scope"]["cutoff"].as_str().unwrap().into(),input_cutoff:corpus["scope"]["inputCutoff"].as_str().unwrap().into()};
++  let inspection=inspect(&corpus["graph"],&scope,None).unwrap();
++  assert_eq!(inspection["availabilityCutoffUsedAsEffectiveTime"],false);
++  assert_eq!(inspection["physicalEffectiveTime"],"not-established");
++  assert!(inspection["relations"].as_array().unwrap().iter().all(|row|row["status"]=="effective-interval-not-recorded"&&row["inferenceBasis"]=="not-recorded"));
++ }
++}
+diff --git a/apps/bevy-dashboard/src/retained_graph.rs b/apps/bevy-dashboard/src/retained_graph.rs
+index d24a890..a126dbd 100644
+--- a/apps/bevy-dashboard/src/retained_graph.rs
++++ b/apps/bevy-dashboard/src/retained_graph.rs
+@@ -148,6 +148,11 @@ pub fn draw_value(ui:&mut egui::Ui,g:&Value,detail:Option<&Value>,selected:Optio
+ pub fn draw_value_with_review(ui:&mut egui::Ui,g:&Value,detail:Option<&Value>,selected:Option<&str>,review:Option<&crate::saved_graph::GraphReviewSelection>)->Option<String>{
+  let mut selection=None;for k in ["product","projectionRef","inputCutoff","cutoff"]{ui.small(format!("{k}: {}",text(g,k)));}
+  ui.label("Original graph: active adjudication is not evaluated. Inference basis: not recorded.");
++ if let Ok(recorded)=crate::recorded_effective_time::inspect(g,&crate::retained_science::Scope{product:text(g,"product").into(),projection_ref:text(g,"projectionRef").into(),cutoff:text(g,"cutoff").into(),input_cutoff:text(g,"inputCutoff").into()},None){
++  let relations=recorded["relations"].as_array().unwrap();
++  let missing=relations.iter().filter(|row|row["status"]=="effective-interval-not-recorded").count();
++  ui.label(format!("Recorded effective intervals are not a physical effective time. {missing} of {} relationships have no recorded interval. Availability cutoff {} is not used as effective time.",relations.len(),recorded["availabilityCutoff"].as_str().unwrap_or("")));
++ }
+  if let Some(review)=review{selection=crate::review_time::draw(ui,g,review,selected);}
+  else{ui.label("No review time is selected. The availability cutoff stays separate.");}
+  let nodes=g["nodes"].as_array().unwrap();
+diff --git a/apps/map-workbench/domain-graph.ts b/apps/map-workbench/domain-graph.ts
+index 10d17c8..9def490 100644
+--- a/apps/map-workbench/domain-graph.ts
++++ b/apps/map-workbench/domain-graph.ts
+@@ -1,4 +1,5 @@
+ import {domainGraph,graphRecord,verifyGraphContent} from '../../contracts/map-workbench/domain-graph.ts';
++import {recordedEffectiveInspection} from '../../contracts/map-workbench/recorded-effective-time.ts';
+ import {pinGraph,verifySavedGraph,savedGraph,type SavedGraph} from '../../contracts/map-workbench/saved-graph.ts';
+ import {browserDigest} from '../../contracts/browser-digest.ts';
+ import {GraphReviewControls} from './graph-review-controls.ts';
+@@ -67,6 +68,8 @@ export class DomainGraphPanel{
+    this.status.textContent=`Retained ${g.product} graph · ${g.nodes.length} nodes · ${g.relations.length} relationships`;
+    this.note(this.body,'Projection: '+g.projectionRef+' · Input cutoff: '+g.inputCutoff+' · Availability cutoff: '+g.cutoff);
+    this.note(this.body,'Original graph: active adjudication is not evaluated. Relationship inference basis is not recorded. Review-time inspection keeps these original records intact.');
++   const recorded=recordedEffectiveInspection(g,scope,null);
++   this.note(this.body,`Recorded effective intervals are not a physical effective time. ${recorded.relations.filter((row:any)=>row.status==='effective-interval-not-recorded').length} of ${recorded.relations.length} relationships have no recorded interval. Availability cutoff ${recorded.availabilityCutoff} is not used as effective time.`);
+    const heading=document.createElement('h3');heading.textContent='Nodes and relationships';this.body.append(heading);
+    // Every drawn element also has an ordinary keyboard-operable control below.
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+diff --git a/contracts/map-workbench/recorded-effective-time.ts b/contracts/map-workbench/recorded-effective-time.ts
+new file mode 100644
+index 0000000..de5c070
+--- /dev/null
++++ b/contracts/map-workbench/recorded-effective-time.ts
+@@ -0,0 +1,31 @@
++/** Recorded effective intervals. Not world-effective adjudication or inference. */
++import {domainGraph} from './domain-graph.ts';
++import {retainedInstant,type ScientificScope} from './scientific.ts';
++import {jsonWire} from '../json-wire.ts';
++
++function status(row:any,instant:number|null){
++ if(row.inferenceBasis!==undefined&&row.inferenceBasis!=='not-recorded')throw Error('recorded-effective-time');
++ if(row.effectiveFrom===null&&row.effectiveTo===null)return 'effective-interval-not-recorded';
++ if(instant===null||row.effectiveFrom===null)return 'recorded-interval-present-uninspected';
++ const start=retainedInstant(row.effectiveFrom),end=row.effectiveTo===null?null:retainedInstant(row.effectiveTo);
++ if(instant<start)return 'recorded-interval-before';
++ if(end!==null&&instant>=end)return 'recorded-interval-after';
++ return 'recorded-interval-covers';
++}
++
++export function recordedEffectiveInspection(graph:unknown,scope:ScientificScope,inspectionAt:string|null){
++ const g=domainGraph(graph,scope);
++ if(g.timeMode!=='system-available-as-of'||g.effectiveAt!==null||g.activeAdjudication!=='not-evaluated')throw Error('recorded-effective-time');
++ const instant=inspectionAt===null?null:retainedInstant(inspectionAt);
++ const result={schema:'wls.recorded-effective-inspection.v1',scope:{...scope},inspectionAt,
++  availabilityCutoff:g.cutoff,availabilityCutoffUsedAsEffectiveTime:false,
++  physicalEffectiveTime:'not-established',inferenceProvenance:'not-recorded',activeAdjudication:'not-evaluated',
++  nodes:g.nodes.map((n:any)=>({id:n.id,status:status(n,instant)})),
++  relations:g.relations.map((e:any)=>({id:e.id,status:status(e,instant),inferenceBasis:'not-recorded' as const})),
++  limitations:[
++   'Recorded effective intervals are source fields, not a physical effective time.',
++   'Availability cutoff is not substituted for world-effective time.',
++   'Inference provenance is not recorded. Active adjudication is not evaluated.',
++  ]};
++ jsonWire(result);return result;
++}
+diff --git a/tests/recorded-effective-time.test.mjs b/tests/recorded-effective-time.test.mjs
+new file mode 100644
+index 0000000..d273403
+--- /dev/null
++++ b/tests/recorded-effective-time.test.mjs
+@@ -0,0 +1,33 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFile} from 'node:fs/promises';
++import {recordedEffectiveInspection} from '../contracts/map-workbench/recorded-effective-time.ts';
++
++const corpus = JSON.parse(await readFile(new URL('../contracts/golden-vectors/domain-graph-display-corpus.json', import.meta.url), 'utf8'));
++
++test('a graph inspection does not treat the availability cutoff as physical effective time', () => {
++  const inspection = recordedEffectiveInspection(corpus.graph, corpus.scope, null);
++  assert.equal(inspection.schema, 'wls.recorded-effective-inspection.v1');
++  assert.equal(inspection.inspectionAt, null);
++  assert.equal(inspection.availabilityCutoff, corpus.scope.cutoff);
++  assert.equal(inspection.availabilityCutoffUsedAsEffectiveTime, false);
++  assert.equal(inspection.physicalEffectiveTime, 'not-established');
++  assert.equal(inspection.inferenceProvenance, 'not-recorded');
++  assert.equal(inspection.activeAdjudication, 'not-evaluated');
++  assert.ok(inspection.relations.every(row => row.status === 'effective-interval-not-recorded' && row.inferenceBasis === 'not-recorded'));
++});
++
++test('a recorded interval is classified without upgrading inference or adjudication', () => {
++  const graph = structuredClone(corpus.graph);
++  graph.relations[0].effectiveFrom = '2026-10-19T00:00:00Z';
++  graph.relations[0].effectiveTo = '2026-10-19T12:00:00Z';
++  const covered = recordedEffectiveInspection(graph, corpus.scope, '2026-10-19T06:00:00Z');
++  assert.equal(covered.relations[0].status, 'recorded-interval-covers');
++  assert.equal(covered.relations[0].inferenceBasis, 'not-recorded');
++  assert.equal(covered.physicalEffectiveTime, 'not-established');
++  assert.equal(covered.availabilityCutoffUsedAsEffectiveTime, false);
++  assert.equal(recordedEffectiveInspection(graph, corpus.scope, '2026-10-18T00:00:00Z').relations[0].status, 'recorded-interval-before');
++  assert.equal(recordedEffectiveInspection(graph, corpus.scope, '2026-10-19T12:00:00Z').relations[0].status, 'recorded-interval-after');
++  graph.relations[0].inferenceBasis = 'inferred-from-review';
++  assert.throws(() => recordedEffectiveInspection(graph, corpus.scope, '2026-10-19T06:00:00Z'), /domain-graph-contract|recorded-effective-time/);
++});

@@ -1,0 +1,9 @@
+{
+  "docs/qualification/license-inventory.json": "e01e12b4055f1368fbe6bb4e98227360c113b79e45be85e58c96de7c59cb67f2",
+  "docs/qualification/toolchain-and-licenses.md": "9ac553357e9cf6ee5dc6d8f8f24430e3fb62a36496521274389c2b2abfa7328a",
+  "source-registry/rights-register.json": "ee17ed83174696c28fc5e592d2947552e9f368585aa4ad0834fb5976e18475df",
+  "fixtures/recorded-source/cbsa-terms.raw": "329796061ddb4fbf18598d5da4a65abf4ada61d01bfecbf513e4fd49772f605e",
+  "fixtures/recorded-source/gleif-terms.raw": "e27bd88acf5ae727077b84626b096fe052954a3788049a8dfb39a25f057898a2",
+  "fixtures/recorded-source/comtrade-preview.capture.json": "085ca5209effb6a1ae28a01ec2a5109ea051d34be9b31c2c4820b02708676d7c",
+  "fixtures/recorded-source/canadabuys-new.capture.json": "d01bafc3d7138ac144bcb9c86364beb45a66127ba2f8b79f6622f13fd67b43d5"
+}

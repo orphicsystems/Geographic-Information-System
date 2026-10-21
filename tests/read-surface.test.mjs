@@ -5,7 +5,7 @@ const reader=fixtureReader(readFileSync(new URL('../fixtures/synthetic/investiga
 test('read MCP dispatch shares projection semantics and refuses authority escalation',()=>{
  const p=read(reader,'wls_projection',{product:'corridor'});assert.equal(p.dataMode,'synthetic-main');
  for(const name of ['execute','admit','fetch','sql','shell','send','export','freight_write'])assert.throws(()=>read(reader,name,{}),/not registered/);
- assert.throws(()=>read(reader,'wls_projection',{url:'https://example.org'}));assert.equal(descriptors().length,12);
+ assert.throws(()=>read(reader,'wls_projection',{url:'https://example.org'}));assert.deepEqual(descriptors().map(d=>d.name).sort(), ['wls_projection','wls_dossier','wls_analysis','wls_findings','wls_findings_context','wls_scientific_context','wls_analysis_context','wls_investigation_context','wls_domain_context','wls_evidence','wls_measurement_context','wls_retrieval','wls_retrieval_artifact'].sort());
  for(const args of [{execute:'yes'},{purpose:'owner'},{url:'https://example.invalid'}])
   for(const name of ['wls_analysis_context','wls_domain_context'])assert.throws(()=>read(reader,name,args),/Bounded read arguments/);
 });

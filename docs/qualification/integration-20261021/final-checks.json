@@ -1,0 +1,84 @@
+{
+  "schema": "wls.local-execution-evidence.v1",
+  "release": "no-go",
+  "broadSuiteSource": "sha256:80a868b19f1a4327dd456c80e6913ebb86fbcec40012b6f42149eb7e58325c42",
+  "finalSource": "sha256:65903baabcf9e85b81830721b817426c8bfc9331122a53bf7a9c14cd4dbee2e5",
+  "finalDelta": [
+    "contracts/map-workbench/semantic-filter.ts",
+    "tests/read-surface.test.mjs"
+  ],
+  "checks": [
+    {
+      "name": "broad-python",
+      "passed": 844,
+      "failed": 0,
+      "log": "broad-python.log"
+    },
+    {
+      "name": "broad-node",
+      "passed": 1029,
+      "failed": 1,
+      "total": 1030,
+      "log": "integrated-node-before-test-fix.log",
+      "failure": "Stale descriptor count in read-surface.test.mjs; production dispatch already contained 13 tools."
+    },
+    {
+      "name": "final-focused-node",
+      "passed": 11,
+      "failed": 0,
+      "log": "final-focused-node.log",
+      "scope": "Corrected closed tool-name assertion, MCP, semantic filter, time navigation, investigation"
+    },
+    {
+      "name": "final-focused-python",
+      "passed": 6,
+      "failed": 0,
+      "log": "final-focused-python.log"
+    },
+    {
+      "name": "rust-workspace",
+      "passed": 109,
+      "failed": 0,
+      "log": "final-rust.log"
+    },
+    {
+      "name": "typecheck",
+      "status": "pass",
+      "log": "final-typecheck.log"
+    },
+    {
+      "name": "map-build",
+      "status": "pass",
+      "log": "final-map-build.log"
+    },
+    {
+      "name": "native-build",
+      "status": "pass",
+      "log": "final-native-build.log"
+    },
+    {
+      "name": "upstream-file-identities",
+      "passed": 219,
+      "log": "final-upstream-pins.log"
+    },
+    {
+      "name": "fresh-local-install",
+      "status": "pass",
+      "receipt": "clean-install.json"
+    },
+    {
+      "name": "combined-read-regression",
+      "passed": 3,
+      "log": "combined-read.log"
+    }
+  ],
+  "notClaimed": [
+    "A single all-green full-suite run on the final manifest",
+    "Independent host or hosted CI execution",
+    "Genuine three-product collection-to-decision workflow",
+    "Production deployment/storage/authentication/restore qualification",
+    "Human evaluation or measured savings",
+    "Windows qualification"
+  ],
+  "disposition": "Broad suite plus targeted corrections; all observed failures addressed and retested. Original failures preserved."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "wls.production-readiness.v1",
+  "activation": "blocked",
+  "configuredLiveServices": [],
+  "implementedLocalBoundary": {
+    "storage": "PGlite native Ledger admission; immutable artifact readback",
+    "ownership": "Linux flock; explicit dead-owner recovery",
+    "access": "purpose-scoped rights, revocation epochs, bounded final delivery permits",
+    "recovery": "native record/artifact verification before recovered ownership"
+  },
+  "localValidationTests": [
+    "tests/ledger-recovery.test.mjs",
+    "tests/persistent-pipeline.test.mjs",
+    "tests/product-analysis-read.test.mjs",
+    "tests/test_rights.py"
+  ],
+  "productionAcceptanceRequired": [
+    "Independent PostgreSQL/PostGIS target and migration/restore tests",
+    "Approved identity provider and service/operator role mapping",
+    "Approved backup destination, retention and encryption/key ownership",
+    "Documented RPO/RTO with timed restore on a separate host",
+    "Fault tests for service/process/host loss and concurrent ownership"
+  ],
+  "credentialsCreated": false,
+  "credentialsConfigured": false,
+  "accessExpanded": false,
+  "independentCIConfig": ".github/workflows/independent-cpu.yml",
+  "independentCIRun": null
+}

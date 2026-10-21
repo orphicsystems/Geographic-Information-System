@@ -1,0 +1,107 @@
+diff --git a/apps/map-workbench/app.ts b/apps/map-workbench/app.ts
+index df9a6a3..b1cfd5d 100644
+--- a/apps/map-workbench/app.ts
++++ b/apps/map-workbench/app.ts
+@@ -48,14 +48,16 @@ function ensureTime(){
+  timeNavigation=new TimeNavigation(timeline,cutoff=>{(el('cutoff') as HTMLInputElement).value=cutoff;void load(true);},()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate();projectionController?.abort();});mapLifecycle.control('time',timeline);
+ }
+ function syncTime(reanchor=true){
+- el('committed-cutoff').textContent=projection?'Displayed availability cutoff: '+projection.cutoff:'No committed availability view.';
++ const retained=(el('time-mode') as HTMLSelectElement).value==='current-retained';
++ el('committed-cutoff').textContent=!projection?'No committed availability view.':retained?'Current retained cutoff: '+projection.cutoff+'. This is not a world-effective time and does not change the cutoff.':'Displayed availability cutoff: '+projection.cutoff;
+  const select=el('available-times') as HTMLSelectElement;select.replaceChildren();
+- const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose an exact available record time';select.append(placeholder);select.disabled=!projection;
++ const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose an exact available record time';select.append(placeholder);select.disabled=!projection||retained;
++ (el('cutoff') as HTMLInputElement).disabled=retained;
+  if(!projection){timeNavigation?.cancel();el('time-coverage').textContent='No source times are exposed without an available view.';return;}
+  const {times,unsupported}=availableTimes(projection.rows,projection.cutoff);
+  for(const time of times){const option=document.createElement('option');option.value=time;option.textContent=time;select.append(option);}
+- el('time-coverage').textContent='Times belong to the displayed records only; missing revisions remain unknown.'+(unsupported?' '+unsupported+' source times cannot be navigated at this supported precision.':'');
+- ensureTime();timeNavigation?.commit(projection.cutoff,reanchor);
++ el('time-coverage').textContent=retained?'Current retained mode keeps this committed cutoff. Historical navigation is paused.':'Times belong to the displayed records only; missing revisions remain unknown.'+(unsupported?' '+unsupported+' source times cannot be navigated at this supported precision.':'');
++ ensureTime();timeNavigation?.setMode(retained?'current-retained':'system-available-as-of');timeNavigation?.commit(projection.cutoff,reanchor);
+ }
+ // Access loss owns the status until a fresh authorized projection is committed.
+ // Late local callbacks cannot restore counts or claim the old view remains visible.
+@@ -208,6 +210,7 @@ el('refresh').onclick=()=>void load();el('search').oninput=()=>{resultsPanel?.re
+ el('cutoff').oninput=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate('Cutoff changed; load the requested revision to inspect its sources.');stopTime();};
+ el('product').onchange=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate();stopTime();status('Product selection changed; load the requested revision.');};
+ el('available-times').onchange=()=>{const value=(el('available-times') as HTMLSelectElement).value;if(value){(el('cutoff') as HTMLInputElement).value=value;void load();}};
++el('time-mode').onchange=()=>{timeNavigation?.setMode((el('time-mode') as HTMLSelectElement).value as 'system-available-as-of'|'current-retained');syncTime(false);};
+ let readAttempt:{binding:string,text:string,id:string}|null=null,completedReadId:string|null=null;
+ let readRecipes:any[]=[],retrievalEnabled=false,findingsEnabled=false;
+ async function loadReadRecipes(generation:number,binding:any){
+diff --git a/apps/map-workbench/index.html b/apps/map-workbench/index.html
+index 4a5b875..d63c851 100644
+--- a/apps/map-workbench/index.html
++++ b/apps/map-workbench/index.html
+@@ -2,7 +2,7 @@
+ <a class="skip" href="#results">Skip to results</a>
+ <header><span class="eyebrow">WORLD LOGISTICS SYSTEMS</span><h1>Evidence workbench</h1><p id="mode">Local session · authenticating</p></header>
+ <nav aria-label="Investigation"><label>Product <select id="product"><option value="corridor">Corridor evidence</option><option value="materials">Materials exposure</option><option value="procurement">Procurement revisions</option></select></label><label>System available as of <input id="cutoff" value="2026-10-18T17:00:00Z" size="23"></label><button id="refresh">Load revision</button><label>Investigation title <input id="investigation-title" maxlength="160" value="Saved investigation"></label><button id="save">Save investigation</button><button id="restore">Restore investigation</button><button id="compare">Compare previous revision</button></nav>
+-<section aria-label="Availability navigation"><p id="committed-cutoff">No committed availability view.</p><label>Exact available record time <select id="available-times" disabled></select></label><p id="time-coverage">Times belong to displayed records only.</p><p>The map timeline navigates hourly within a bounded 16-hour window. Effective and observed source clocks remain separate in the evidence inspector; world-validity filtering is not enabled for this view.</p></section>
++<section aria-label="Availability navigation"><p id="committed-cutoff">No committed availability view.</p><label>Time mode <select id="time-mode"><option value="system-available-as-of">Historical availability</option><option value="current-retained">Current retained cutoff</option></select></label><label>Exact available record time <select id="available-times" disabled></select></label><p id="time-coverage">Times belong to displayed records only.</p><p>The map timeline navigates hourly within a bounded 16-hour window. Effective and observed source clocks remain separate in the evidence inspector; world-validity filtering is not enabled for this view.</p></section>
+ <p id="status" role="status" aria-live="polite">Starting local view…</p>
+ <main><section class="workspace" aria-label="Geographic view"><div class="map-panel"><div id="map" role="region" aria-label="Map; the same records are available in the results table"></div></div><div id="results" tabindex="-1"><h2>Available records</h2><p id="coverage"></p><label>Find record <input id="search" type="search"></label><table><thead><tr><th>Record</th><th>Available at</th><th>State</th></tr></thead><tbody id="rows"></tbody></table></div><section aria-label="Retained evidence search" id="retrieval-panel"><h2>Retained evidence search</h2><p id="retrieval-state">Unavailable until the owner binds an admitted search scope.</p><label>Read mode <select id="read-recipe"><option value="">Text search</option></select></label><p id="recipe-scope"></p><label>Search retained source text <input id="evidence-query" maxlength="4096" disabled></label><button id="retrieve" disabled>Search pinned evidence</button><button id="retrieval-next" disabled>Next evidence page</button><p id="read-status" role="status"></p><div id="retrieval-details"></div><details><summary>Read identities, coverage and limitations</summary><pre id="retrieval-result"></pre></details></section><div id="product-context" tabindex="-1"></div><section aria-label="Retained product charts"><h2>Retained product analysis</h2><div id="product-charts"></div></section><details><summary>Retained registered analysis</summary><pre id="analysis"></pre></details><section aria-label="Retained executions"><h2>Retained executions</h2><p>Inspect admitted terminal outcomes for the displayed product and exact inputs. Reopening an occurrence performs no analysis.</p><button id="execution-refresh" disabled>Reload retained executions</button><p id="execution-status" role="status">No committed retained view.</p><ol id="execution-list"></ol><p id="execution-limits"></p><div id="execution-detail"></div></section>
+ <section aria-label="Retained domain graph"><h2>Retained domain graph</h2><div id="domain-graph"></div></section>
+diff --git a/apps/map-workbench/time-navigation.ts b/apps/map-workbench/time-navigation.ts
+index 3db130a..2e2ec5e 100644
+--- a/apps/map-workbench/time-navigation.ts
++++ b/apps/map-workbench/time-navigation.ts
+@@ -16,7 +16,7 @@ type Slider={pause:()=>void;setLoop:(loop:boolean)=>void;setSpeed:(ms:number)=>v
+ /** Owns only navigation intent; source clocks and availability stay with the host. */
+ export class TimeNavigation{
+  private slider:Slider;private request:(cutoff:string)=>void;private invalidate:()=>void;
+- private applying=false;private disposed=false;private timer:ReturnType<typeof setTimeout>|undefined;private pending:string|null=null;private steps=0;private precise=false;
++ private applying=false;private disposed=false;private timer:ReturnType<typeof setTimeout>|undefined;private pending:string|null=null;private steps=0;private precise=false;private selected:'system-available-as-of'|'current-retained'='system-available-as-of';
+  constructor(slider:Slider,request:(cutoff:string)=>void,invalidate:()=>void=()=>{}){
+   this.slider=slider;this.request=request;this.invalidate=invalidate;
+   const speed=slider.setSpeed.bind(slider),loop=slider.setLoop.bind(slider);
+@@ -27,6 +27,7 @@ export class TimeNavigation{
+  private play=()=>{this.steps=0;this.slider.setLoop(false);};
+  private change=()=>{
+   if(this.applying||this.disposed)return;
++  if(this.selected==='current-retained'){this.cancel();return;}
+   const s=this.slider.getState();
+   if(s.isPlaying&&++this.steps>=16)this.slider.pause();
+   const iso=s.currentDate.toISOString();this.pending=this.precise?iso:iso.replace('.000Z','Z');
+@@ -35,7 +36,12 @@ export class TimeNavigation{
+   this.timer=setTimeout(()=>this.flush(),150);
+  };
+  flush(){if(this.timer)clearTimeout(this.timer);this.timer=undefined;const next=this.pending;this.pending=null;if(next&&!this.disposed)this.request(next);}
++ get mode(){return this.selected;}
+  get hasPending(){return this.pending!==null;}
++ setMode(mode:'system-available-as-of'|'current-retained'){
++  if(mode!=='system-available-as-of'&&mode!=='current-retained')throw Error('unsupported_time_mode');
++  this.selected=mode;if(mode==='current-retained')this.cancel();
++ }
+  cancel(){if(this.timer)clearTimeout(this.timer);this.timer=undefined;this.pending=null;this.slider.pause();}
+  commit(cutoff:string,reanchor=true){
+   if(this.disposed)return;
+diff --git a/tests/map-time.test.mjs b/tests/map-time.test.mjs
+index ef2b0f7..56c7146 100644
+--- a/tests/map-time.test.mjs
++++ b/tests/map-time.test.mjs
+@@ -35,6 +35,22 @@ test('navigation coalesces, cancels, preserves the anchored window and bounds pl
+  navigation.commit('2026-10-18T17:00:00.000Z');slider.goTo(new Date('2026-10-18T16:00:00Z'));navigation.flush();assert.equal(requests.at(-1),'2026-10-18T16:00:00.000Z');
+  navigation.dispose();assert.equal(slider.listeners.size,0);slider.goTo(new Date());navigation.flush();assert.equal(requests.length,2);
+ });
++test('current-retained mode keeps the committed cutoff and does not emit a cutoff event',()=>{
++ const slider=new Slider(),requests=[],navigation=new TimeNavigation(slider,t=>requests.push(t));
++ navigation.commit(cutoff);
++ navigation.setMode('current-retained');
++ slider.goTo(new Date('2026-10-18T12:00:00.000Z'));
++ navigation.flush();
++ assert.equal(navigation.mode,'current-retained');
++ assert.equal(navigation.hasPending,false);
++ assert.deepEqual(requests,[]);
++ assert.equal(slider.state.isPlaying,false);
++ assert.throws(()=>navigation.setMode('valid-at-system-as-of'));
++ navigation.setMode('system-available-as-of');
++ slider.goTo(new Date('2026-10-18T16:42:19.123Z'));
++ navigation.flush();
++ assert.deepEqual(requests,['2026-10-18T16:42:19.123Z']);
++});
+ async function serve(t,reader,root){
+  const app=createMapServer(reader,{storageRoot:root});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+  const origin='http://127.0.0.1:'+app.server.address().port;let headers={origin,'content-type':'application/json','x-wls-bootstrap':app.bootstrap};

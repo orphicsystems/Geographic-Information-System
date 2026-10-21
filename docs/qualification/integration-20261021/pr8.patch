@@ -1,0 +1,278 @@
+diff --git a/.gitattributes b/.gitattributes
+new file mode 100644
+index 0000000..ed8bb21
+--- /dev/null
++++ b/.gitattributes
+@@ -0,0 +1 @@
++fixtures/recorded-source/*.raw binary
+diff --git a/fixtures/recorded-source/README.md b/fixtures/recorded-source/README.md
+index aa90375..b6dbba3 100644
+--- a/fixtures/recorded-source/README.md
++++ b/fixtures/recorded-source/README.md
+@@ -50,3 +50,9 @@ these exact responses; no automatic source refresh is performed by tests.
+ See `docs/source-packs.md` for bounded profiles and remaining gates. No rail delay,
+ navigation restriction, supplier capability, ownership link or usable attachment
+ content is inferred from these metadata sources.
++
++21 October terms continuation: `cbsa-terms` and `gleif-terms` retain exact public
++page bytes from the fixed collector. Reuse and commercial use stay UNVERIFIED.
++`statcan-terms` returned HTTP 503. `ted-terms` was a non-document response and
++was not followed. Comtrade policy pages were not fetched; that remains the
++separate owner choice in `docs/source-rights/comtrade-remediation.md`.
+diff --git a/fixtures/recorded-source/cbsa-terms.capture.json b/fixtures/recorded-source/cbsa-terms.capture.json
+new file mode 100644
+index 0000000..f7173ab
+--- /dev/null
++++ b/fixtures/recorded-source/cbsa-terms.capture.json
+@@ -0,0 +1,28 @@
++{
++  "schema": "wls.source-capture.v1",
++  "sourceId": "cbsa-terms",
++  "url": "https://www.cbsa-asfc.gc.ca/help-aide/in-ai-eng.html",
++  "collector": "wls.fixed-managed-https.v1",
++  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
++  "requestStartedAt": "2026-10-21T14:13:23.998Z",
++  "receivedAt": "2026-10-21T14:13:24.271Z",
++  "publishedAt": null,
++  "status": "captured",
++  "request": {
++    "method": "GET",
++    "bodyDigest": null,
++    "redirects": "refused",
++    "maximumBytes": 262144,
++    "timeoutSeconds": 15
++  },
++  "canonicalAdmission": false,
++  "byteLength": 39143,
++  "artifactDigest": "sha256:329796061ddb4fbf18598d5da4a65abf4ada61d01bfecbf513e4fd49772f605e",
++  "response": {
++    "status": 200,
++    "mediaType": "text/html",
++    "etag": null,
++    "lastModified": null
++  },
++  "qualificationScope": "Public source terms research; does not grant or adjudicate product action permissions."
++}
+diff --git a/fixtures/recorded-source/cbsa-terms.raw b/fixtures/recorded-source/cbsa-terms.raw
+new file mode 100644
+index 0000000..91ee111
+Binary files /dev/null and b/fixtures/recorded-source/cbsa-terms.raw differ
+diff --git a/fixtures/recorded-source/gleif-terms.capture.json b/fixtures/recorded-source/gleif-terms.capture.json
+new file mode 100644
+index 0000000..cb95c4e
+--- /dev/null
++++ b/fixtures/recorded-source/gleif-terms.capture.json
+@@ -0,0 +1,28 @@
++{
++  "schema": "wls.source-capture.v1",
++  "sourceId": "gleif-terms",
++  "url": "https://www.gleif.org/en/meta/lei-data-terms-of-use/",
++  "collector": "wls.fixed-managed-https.v1",
++  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
++  "requestStartedAt": "2026-10-21T14:13:24.272Z",
++  "receivedAt": "2026-10-21T14:13:27.573Z",
++  "publishedAt": null,
++  "status": "captured",
++  "request": {
++    "method": "GET",
++    "bodyDigest": null,
++    "redirects": "refused",
++    "maximumBytes": 262144,
++    "timeoutSeconds": 15
++  },
++  "canonicalAdmission": false,
++  "byteLength": 198055,
++  "artifactDigest": "sha256:e27bd88acf5ae727077b84626b096fe052954a3788049a8dfb39a25f057898a2",
++  "response": {
++    "status": 200,
++    "mediaType": "text/html",
++    "etag": null,
++    "lastModified": null
++  },
++  "qualificationScope": "Public source terms research; does not grant or adjudicate product action permissions."
++}
+diff --git a/fixtures/recorded-source/gleif-terms.raw b/fixtures/recorded-source/gleif-terms.raw
+new file mode 100644
+index 0000000..a0a800d
+Binary files /dev/null and b/fixtures/recorded-source/gleif-terms.raw differ
+diff --git a/fixtures/recorded-source/statcan-terms.capture.json b/fixtures/recorded-source/statcan-terms.capture.json
+new file mode 100644
+index 0000000..d4e0b67
+--- /dev/null
++++ b/fixtures/recorded-source/statcan-terms.capture.json
+@@ -0,0 +1,23 @@
++{
++  "schema": "wls.source-capture.v1",
++  "sourceId": "statcan-terms",
++  "url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
++  "collector": "wls.fixed-managed-https.v1",
++  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
++  "requestStartedAt": "2026-10-21T14:13:27.575Z",
++  "receivedAt": null,
++  "publishedAt": null,
++  "status": "source-unavailable",
++  "request": {
++    "method": "GET",
++    "bodyDigest": null,
++    "redirects": "refused",
++    "maximumBytes": 262144,
++    "timeoutSeconds": 15
++  },
++  "canonicalAdmission": false,
++  "httpStatus": 503,
++  "diagnostic": "http-status:503",
++  "finishedAt": "2026-10-21T14:13:27.782Z",
++  "qualificationScope": "Public source terms research; does not grant or adjudicate product action permissions."
++}
+diff --git a/fixtures/recorded-source/ted-terms.capture.json b/fixtures/recorded-source/ted-terms.capture.json
+new file mode 100644
+index 0000000..d109c8d
+--- /dev/null
++++ b/fixtures/recorded-source/ted-terms.capture.json
+@@ -0,0 +1,22 @@
++{
++  "schema": "wls.source-capture.v1",
++  "sourceId": "ted-terms",
++  "url": "https://ted.europa.eu/en/legal-notice",
++  "collector": "wls.fixed-managed-https.v1",
++  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
++  "requestStartedAt": "2026-10-21T14:13:27.783Z",
++  "receivedAt": null,
++  "publishedAt": null,
++  "status": "failed",
++  "request": {
++    "method": "GET",
++    "bodyDigest": null,
++    "redirects": "refused",
++    "maximumBytes": 262144,
++    "timeoutSeconds": 15
++  },
++  "canonicalAdmission": false,
++  "diagnostic": "non-document-response",
++  "finishedAt": "2026-10-21T14:13:28.036Z",
++  "qualificationScope": "Public source terms research; does not grant or adjudicate product action permissions."
++}
+diff --git a/source-registry/rights-register.json b/source-registry/rights-register.json
+index 52a3e17..4c52b68 100644
+--- a/source-registry/rights-register.json
++++ b/source-registry/rights-register.json
+@@ -26,6 +26,42 @@
+       "commercialUse": "UNVERIFIED",
+       "remediationPlan": "docs/source-rights/comtrade-remediation.md",
+       "note": "These committed preview-response bytes stay under the historical polypropylene profile. They are not relabeled as polyethylene. Policy URLs are registered on the transport and no terms-page bytes are retained in fixtures."
++    },
++    {
++      "sourceId": "cbsa-terms",
++      "documentClass": "publisher-terms-page",
++      "url": "https://www.cbsa-asfc.gc.ca/help-aide/in-ai-eng.html",
++      "retainedCapture": "fixtures/recorded-source/cbsa-terms.capture.json",
++      "retainedBytes": "fixtures/recorded-source/cbsa-terms.raw",
++      "reuseTerms": "UNVERIFIED",
++      "commercialUse": "UNVERIFIED",
++      "note": "Fixed-collector capture on 2026-10-21. The page title is Terms and conditions. This entry is not a reuse grant or an admission."
++    },
++    {
++      "sourceId": "gleif-terms",
++      "documentClass": "publisher-terms-page",
++      "url": "https://www.gleif.org/en/meta/lei-data-terms-of-use/",
++      "retainedCapture": "fixtures/recorded-source/gleif-terms.capture.json",
++      "retainedBytes": "fixtures/recorded-source/gleif-terms.raw",
++      "reuseTerms": "UNVERIFIED",
++      "commercialUse": "UNVERIFIED",
++      "note": "Fixed-collector capture on 2026-10-21. The page title is LEI Data Terms of Use. This entry is not a reuse grant or an admission."
++    },
++    {
++      "sourceId": "statcan-terms",
++      "documentClass": "unavailable-attempt",
++      "url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
++      "retainedCapture": "fixtures/recorded-source/statcan-terms.capture.json",
++      "reuseTerms": "UNVERIFIED",
++      "note": "HTTP 503 from the fixed collector. No terms bytes were invented."
++    },
++    {
++      "sourceId": "ted-terms",
++      "documentClass": "unavailable-attempt",
++      "url": "https://ted.europa.eu/en/legal-notice",
++      "retainedCapture": "fixtures/recorded-source/ted-terms.capture.json",
++      "reuseTerms": "UNVERIFIED",
++      "note": "The fixed collector refused a non-document response and did not follow a redirect. No terms bytes were invented."
+     }
+   ]
+ }
+diff --git a/tests/test_terms_captures.py b/tests/test_terms_captures.py
+new file mode 100644
+index 0000000..16ded1d
+--- /dev/null
++++ b/tests/test_terms_captures.py
+@@ -0,0 +1,28 @@
++import hashlib
++import json
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++FIXTURES = ROOT / 'fixtures' / 'recorded-source'
++
++
++def test_retained_terms_bytes_match_receipts_and_grant_nothing():
++    register = json.loads((ROOT / 'source-registry' / 'rights-register.json').read_text(encoding='utf-8'))
++    by_id = {row['sourceId']: row for row in register['entries']}
++    assert register['role'] == 'register-not-a-grant'
++    for source_id in ('cbsa-terms', 'gleif-terms'):
++        raw = (FIXTURES / f'{source_id}.raw').read_bytes()
++        receipt = json.loads((FIXTURES / f'{source_id}.capture.json').read_text(encoding='utf-8'))
++        assert receipt['status'] == 'captured'
++        assert receipt['canonicalAdmission'] is False
++        assert receipt['artifactDigest'] == 'sha256:' + hashlib.sha256(raw).hexdigest()
++        assert receipt['byteLength'] == len(raw)
++        assert by_id[source_id]['reuseTerms'] == 'UNVERIFIED'
++        assert by_id[source_id]['commercialUse'] == 'UNVERIFIED'
++    for source_id in ('statcan-terms', 'ted-terms'):
++        receipt = json.loads((FIXTURES / f'{source_id}.capture.json').read_text(encoding='utf-8'))
++        assert receipt['status'] != 'captured'
++        assert receipt['canonicalAdmission'] is False
++        assert not (FIXTURES / f'{source_id}.raw').exists()
++        assert by_id[source_id]['reuseTerms'] == 'UNVERIFIED'
++        assert 'retainedBytes' not in by_id[source_id]
+diff --git a/tools/capture_registered_terms.py b/tools/capture_registered_terms.py
+new file mode 100644
+index 0000000..f367152
+--- /dev/null
++++ b/tools/capture_registered_terms.py
+@@ -0,0 +1,37 @@
++"""Capture already-registered public terms endpoints. Receipts are not rights grants."""
++import json
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'python'))
++from wls.source_transport import capture
++
++SOURCES = ('cbsa-terms', 'gleif-terms', 'statcan-terms', 'ted-terms')
++OUT = ROOT / 'fixtures' / 'recorded-source'
++SCOPE = 'Public source terms research; does not grant or adjudicate product action permissions.'
++
++
++def main():
++    summary = []
++    for source_id in SOURCES:
++        manifest, raw = capture(source_id, max_bytes=262144, timeout=15)
++        manifest['qualificationScope'] = SCOPE
++        receipt = OUT / f'{source_id}.capture.json'
++        receipt.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
++        if raw is not None:
++            (OUT / f'{source_id}.raw').write_bytes(raw)
++        summary.append({
++            'sourceId': source_id,
++            'status': manifest.get('status'),
++            'httpStatus': manifest.get('httpStatus'),
++            'diagnostic': manifest.get('diagnostic'),
++            'byteLength': manifest.get('byteLength'),
++            'artifactDigest': manifest.get('artifactDigest'),
++        })
++    print(json.dumps(summary, indent=2))
++    return 0
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())

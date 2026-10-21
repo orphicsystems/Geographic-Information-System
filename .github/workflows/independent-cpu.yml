@@ -1,0 +1,21 @@
+name: Independent CPU acceptance (configuration only until run)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-only:
+    # Requires separately approved runner provisioning. Does not create credentials.
+    runs-on: [self-hosted, wls-independent-cpu]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install exact dependencies from provisioned caches
+        env:
+          WLS_WHEELHOUSE: /opt/wls/wheelhouse
+        run: bash tools/install_cpu_offline.sh
+      - name: Verify committed source manifest and run CPU qualification
+        run: .venv/bin/python tools/qualify.py
+      # No automatic trigger, artifact upload, credentials, GPU or deployment.

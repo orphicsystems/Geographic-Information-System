@@ -26,6 +26,10 @@ def _materials(profile, records, cutoff):
         key = (row.get('edition'), row.get('cmdCode'))
         if key not in admitted or row.get('unit') != profile['units']['primaryValue']['unit']:
             raise ValueError('premise-classification' if key not in admitted else 'premise-unit')
+        if row.get('partnerCode') not in profile['partners']['admittedCodes']:
+            raise ValueError('premise-partner-unqualified')
+        if row.get('reporterCode') != profile['reporterCode'] or row.get('flowCode') != profile['flowCode']:
+            raise ValueError('premise-reporter-or-flow')
         if row.get('partnerCode') == profile['partners']['worldAggregateCode'] or row.get('region') in ('0', 'world'):
             aggregate.append(row['id'])
             continue

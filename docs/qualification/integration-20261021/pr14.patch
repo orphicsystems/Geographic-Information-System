@@ -1,0 +1,307 @@
+diff --git a/adapters/ledger-owner.mjs b/adapters/ledger-owner.mjs
+index 7c5ecbc..5acc7bf 100644
+--- a/adapters/ledger-owner.mjs
++++ b/adapters/ledger-owner.mjs
+@@ -1,16 +1,21 @@
+-/** Linux single-owner process guard. No canonical evidence is written here.
+- * flock owns the actual exclusion; owner.json is diagnostic/recovery metadata.
+- * The child holds the lock until its stdin closes, including parent death.
++/** Single-owner process guard. No canonical evidence is written here.
++ * Linux exclusion is flock. Windows exclusion is msvcrt.locking in a holder
++ * that exits when stdin closes. Neither path is a release qualification.
++ * owner.json is diagnostic/recovery metadata.
+  */
+ import {spawn} from 'node:child_process';
+ import {mkdir,readFile,writeFile,rm,rename} from 'node:fs/promises';
+-import {join} from 'node:path';
++import {join,resolve} from 'node:path';
+ import {randomUUID,createHash} from 'node:crypto';
+ const holderCode="process.stdout.write('locked\\n');process.stdin.resume();";
++const winLock="import msvcrt,sys\nf=open(sys.argv[1],'a+b')\ntry:\n msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)\nexcept OSError:\n sys.exit(73)\nsys.stdout.buffer.write(b'locked\\n');sys.stdout.flush();sys.stdin.buffer.read()";
+ const alive=pid=>{if(!Number.isSafeInteger(pid)||pid<1)throw Error('LEDGER_LOCK_INVALID_PID');try{process.kill(pid,0);return true;}catch(e){if(e.code==='ESRCH')return false;throw e;}};
+ export async function acquireOwner(root,{recovery=null}={}){
+- if(process.platform!=='linux')throw Error('LEDGER_OWNER_PLATFORM_UNQUALIFIED');
+- const holder=spawn('/usr/bin/flock',['--exclusive','--nonblock','--no-fork','--conflict-exit-code','73',join(root,'ownership.flock'),process.execPath,'-e',holderCode],{stdio:['pipe','pipe','ignore']});
++ if(process.platform!=='linux'&&process.platform!=='win32')throw Error('LEDGER_OWNER_PLATFORM_UNQUALIFIED');
++ const lockPath=join(root,'ownership.flock');
++ const holder=process.platform==='linux'
++  ?spawn('/usr/bin/flock',['--exclusive','--nonblock','--no-fork','--conflict-exit-code','73',lockPath,process.execPath,'-e',holderCode],{stdio:['pipe','pipe','ignore']})
++  :spawn(resolve(import.meta.dirname,'../.venv/bin/python'),['-c',winLock,lockPath],{stdio:['pipe','pipe','ignore']});
+  let ready=false;
+  try{
+   await new Promise((ok,no)=>{
+diff --git a/python/wls/process_ownership.py b/python/wls/process_ownership.py
+index 6b32d47..45c9b73 100644
+--- a/python/wls/process_ownership.py
++++ b/python/wls/process_ownership.py
+@@ -1,7 +1,8 @@
+-"""Linux lifetime binding for fixed, trusted worker subprocesses.
++"""Lifetime binding for fixed, trusted worker subprocesses.
+ 
+-This is process ownership, not a sandbox for untrusted code. No request selects
+-the parent PID or termination signal. Load libc in the supervisor before fork.
++Linux uses PR_SET_PDEATHSIG. Windows waits on the parent process handle and
++exits when that process ends. This is process ownership, not a sandbox and not
++a release qualification. No request selects the parent PID or termination signal.
+ """
+ import ctypes
+ import os
+@@ -10,10 +11,16 @@ import sys
+ 
+ 
+ def parent_death_guard(expected_parent):
+-    if sys.platform != 'linux':
+-        raise RuntimeError('worker-parent-guard-linux-required')
+     if type(expected_parent) is not int or expected_parent <= 0:
+         raise ValueError('worker-parent-identity-required')
++    if sys.platform == 'linux':
++        return _linux_parent_death_guard(expected_parent)
++    if sys.platform == 'win32':
++        return _windows_parent_death_guard(expected_parent)
++    raise RuntimeError('worker-parent-guard-linux-required')
++
++
++def _linux_parent_death_guard(expected_parent):
+     try:
+         libc = ctypes.CDLL(None, use_errno=True)
+         prctl = libc.prctl
+@@ -35,6 +42,36 @@ def parent_death_guard(expected_parent):
+     return install
+ 
+ 
++def _windows_parent_death_guard(expected_parent):
++    import threading
++    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
++    kernel.OpenProcess.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
++    kernel.OpenProcess.restype = ctypes.c_void_p
++    kernel.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
++    kernel.WaitForSingleObject.restype = ctypes.c_uint32
++    kernel.CloseHandle.argtypes = [ctypes.c_void_p]
++    if os.getppid() != expected_parent:
++        raise RuntimeError('worker-parent-changed')
++    handle = kernel.OpenProcess(0x00100000, 0, expected_parent)
++    if not handle:
++        raise OSError(ctypes.get_last_error(), 'worker-parent-guard-failed')
++    if os.getppid() != expected_parent:
++        kernel.CloseHandle(handle)
++        raise RuntimeError('worker-parent-changed')
++
++    def watch():
++        kernel.WaitForSingleObject(handle, 0xFFFFFFFF)
++        os._exit(1)
++
++    threading.Thread(target=watch, name='wls-parent-death', daemon=True).start()
++
++    def install():
++        if os.getppid() != expected_parent:
++            raise RuntimeError('worker-parent-changed')
++
++    return install
++
++
+ def bind_pipeline_owner(arguments):
+     if (len(arguments) != 2 or arguments[0] != '--owner-pid'
+         or not isinstance(arguments[1], str) or not arguments[1].isascii()
+diff --git a/services/durable-directory.mjs b/services/durable-directory.mjs
+new file mode 100644
+index 0000000..d906946
+--- /dev/null
++++ b/services/durable-directory.mjs
+@@ -0,0 +1,8 @@
++/** Directory entry flush. Windows rejects FlushFileBuffers on a directory handle. */
++import {open} from 'node:fs/promises';
++export async function syncDirectory(path){
++ const dir=await open(path,'r');
++ try{await dir.sync();}
++ catch(e){if(process.platform!=='win32'||e.code!=='EPERM'&&e.code!=='EINVAL')throw e;}
++ finally{await dir.close();}
++}
+diff --git a/services/map-browser-bff/annotations.mjs b/services/map-browser-bff/annotations.mjs
+index 643e1d1..a190f1e 100644
+--- a/services/map-browser-bff/annotations.mjs
++++ b/services/map-browser-bff/annotations.mjs
+@@ -1,6 +1,7 @@
+ /** Private immutable authored revisions; this is not a source/admission journal. */
+ import {constants} from 'node:fs';
+ import {open,mkdir,readdir,link,unlink} from 'node:fs/promises';
++import {syncDirectory} from '../durable-directory.mjs';
+ import {resolve} from 'node:path';
+ import {randomUUID} from 'node:crypto';
+ import {parseStrict,digest} from '../../contracts/codec.ts';
+@@ -38,7 +39,7 @@ export class AnnotationStore{
+    if(!previous&&this.heads.size>=256)throw Error('annotation_budget');if([...this.histories.values()].reduce((n,h)=>n+h.length,0)>=2048)throw Error('annotation_file_budget');
+    if(this.root){temporary=resolve(this.root,'annotation-'+randomUUID()+'.tmp');const f=await open(temporary,'wx',0o600);try{await f.writeFile(raw);await f.sync();}finally{await f.close();}
+     await guard(previous);await link(temporary,resolve(this.root,result.assertionId.slice(7)+'.json'));await unlink(temporary);temporary=null;
+-    const dir=await open(this.root,'r');try{await dir.sync();}finally{await dir.close();}
++    await syncDirectory(this.root);
+    }else await guard(previous);
+    this.heads.set(result.id,result);this.histories.set(result.id,[...(this.histories.get(result.id)??[]),result]);return result;
+   }finally{if(temporary)await unlink(temporary).catch(()=>{});if(lock){await lock.close();await unlink(resolve(this.root,'annotation-write.lock'));}}
+diff --git a/services/map-browser-bff/narratives.mjs b/services/map-browser-bff/narratives.mjs
+index 4a56c35..e873824 100644
+--- a/services/map-browser-bff/narratives.mjs
++++ b/services/map-browser-bff/narratives.mjs
+@@ -1,6 +1,7 @@
+ /** Versioned private presentation state, never a source or execution journal. */
+ import {constants} from 'node:fs';
+ import {mkdir,open,rename,unlink} from 'node:fs/promises';
++import {syncDirectory} from '../durable-directory.mjs';
+ import {resolve} from 'node:path';
+ import {randomUUID} from 'node:crypto';
+ import {digest,parseStrict} from '../../contracts/codec.ts';
+@@ -78,7 +79,7 @@ export async function reviseNarrative(root,expectedRef,mutation,guard=async()=>{
+   temporary=resolve(dir,'head-'+randomUUID()+'.tmp');const pointer=await open(temporary,'wx',0o600);
+   try{await pointer.writeFile(jsonWire({ref:newRef}));await pointer.sync();}finally{await pointer.close();}
+   await guard();await rename(temporary,resolve(dir,'head.json'));temporary=null;
+-  const directory=await open(dir,'r');try{await directory.sync();}finally{await directory.close();}
++  await syncDirectory(dir);
+   return {ref:newRef,value};
+  }finally{if(temporary)await unlink(temporary).catch(()=>{});await lock.close();await unlink(resolve(dir,'write.lock'));}
+ }
+diff --git a/services/map-browser-bff/saved-investigation.mjs b/services/map-browser-bff/saved-investigation.mjs
+index 51a9bec..6595634 100644
+--- a/services/map-browser-bff/saved-investigation.mjs
++++ b/services/map-browser-bff/saved-investigation.mjs
+@@ -1,6 +1,7 @@
+ /** Private UI notes and immutable read references. Never evidence or authority. */
+ import {randomUUID} from 'node:crypto';
+ import {mkdir,open,rename,unlink} from 'node:fs/promises';
++import {syncDirectory} from '../durable-directory.mjs';
+ import {resolve} from 'node:path';
+ import {jsonWire} from '../../contracts/json-wire.ts';
+ import {request as validateRead} from '../../contracts/retrieval/validate.ts';
+@@ -67,6 +68,6 @@ export function publicSaved(value){
+ export async function writeSaved(root,value,guard=async()=>{}){
+  savedInvestigation(value);await mkdir(root,{recursive:true,mode:0o700});
+  const temporary=resolve(root,'saved-view-'+randomUUID()+'.tmp'),destination=resolve(root,'saved-view.json');
+- let file;try{file=await open(temporary,'wx',0o600);await file.writeFile(jsonWire(value));await file.sync();await file.close();file=null;await guard();await rename(temporary,destination);const directory=await open(root,'r');try{await directory.sync();}finally{await directory.close();}}
++ let file;try{file=await open(temporary,'wx',0o600);await file.writeFile(jsonWire(value));await file.sync();await file.close();file=null;await guard();await rename(temporary,destination);await syncDirectory(root);}
+  finally{if(file)await file.close();await unlink(temporary).catch(e=>{if(e.code!=='ENOENT')throw e;});}
+ }
+diff --git a/services/query-api/retrieval-cache.mjs b/services/query-api/retrieval-cache.mjs
+index a4be33d..353c3db 100644
+--- a/services/query-api/retrieval-cache.mjs
++++ b/services/query-api/retrieval-cache.mjs
+@@ -4,6 +4,7 @@
+  */
+ import {constants} from 'node:fs';
+ import {open,mkdir,readdir,rename,unlink} from 'node:fs/promises';
++import {syncDirectory} from '../durable-directory.mjs';
+ import {resolve} from 'node:path';
+ import {randomUUID,createHash} from 'node:crypto';
+ import {parseStrict,digest} from '../../contracts/codec.ts';
+@@ -33,7 +34,7 @@ export function retrievalCache(root){
+   // publishes only a complete, synced file; incomplete claims cannot be stolen.
+   const tmp=exclusive?file:resolve(root,hash(Buffer.from(file))+'.'+randomUUID()+'.tmp');let f;
+   try{f=await open(tmp,constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);await f.writeFile(bytes);await f.sync();await f.close();f=null;if(!exclusive)await rename(tmp,file);
+-   const dir=await open(root,constants.O_RDONLY);try{await dir.sync();}finally{await dir.close();}
++   await syncDirectory(root);
+   }catch(e){if(f)await f.close();if(!exclusive)await unlink(tmp).catch(()=>{});throw e;}
+  }
+  return {
+diff --git a/services/query-api/retrieval-index.mjs b/services/query-api/retrieval-index.mjs
+index 8c6ac0a..33cd057 100644
+--- a/services/query-api/retrieval-index.mjs
++++ b/services/query-api/retrieval-index.mjs
+@@ -5,6 +5,7 @@
+  */
+ import {constants} from 'node:fs';
+ import {open,mkdir,readdir,lstat,link,unlink} from 'node:fs/promises';
++import {syncDirectory} from '../durable-directory.mjs';
+ import {resolve} from 'node:path';
+ import {randomUUID} from 'node:crypto';
+ import {parseStrict,digest} from '../../contracts/codec.ts';
+@@ -36,7 +37,9 @@ export function retrievalIndex(root){
+  const serial=fn=>{const p=tail.then(fn);tail=p.catch(()=>{});return p;};
+  const path=(id,suffix)=>{if(!/^[a-f0-9]{64}$/.test(id))throw Error('index-generation-ref');return resolve(root,id+suffix);};
+  async function read(file){
+-  let f;try{f=await open(file,constants.O_RDONLY|constants.O_NOFOLLOW);}catch(e){if(e.code==='ENOENT')return null;throw e;}
++  let link;try{link=await lstat(file);}catch(e){if(e.code==='ENOENT')return null;throw e;}
++  if(link.isSymbolicLink()||!link.isFile())throw Error('index-file');
++  let f;try{f=await open(file,constants.O_RDONLY|constants.O_NOFOLLOW);}catch(e){if(e.code==='ELOOP'||e.code==='EPERM')throw Error('index-file');throw e;}
+   try{const stat=await f.stat();if(!stat.isFile()||stat.size>MAX_BYTES)throw Error('index-budget');
+    const b=Buffer.alloc(MAX_BYTES+1),{bytesRead:n}=await f.read(b,0,b.length,0);if(n>MAX_BYTES)throw Error('index-budget');
+    const envelope=parseStrict(b.subarray(0,n).toString('utf8'));
+@@ -58,7 +61,7 @@ export function retrievalIndex(root){
+   await capacity(bytes.length);const temp=resolve(root,randomUUID()+'.tmp');let f;
+   try{f=await open(temp,constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);await f.writeFile(bytes);await f.sync();await f.close();f=null;
+    try{await link(temp,file);}catch(e){if(e.code!=='EEXIST')throw e;const old=await read(file);if(digest(old)!==digest(value))throw Error('index-publication-conflict');}
+-   const dir=await open(root,constants.O_RDONLY);try{await dir.sync();}finally{await dir.close();}
++   await syncDirectory(root);
+   }finally{if(f)await f.close();await unlink(temp).catch(()=>{});}
+  }
+  return {resolve(context,corpus,{exact}={}){return serial(async()=>{
+diff --git a/tools/build_ledger_harness.mjs b/tools/build_ledger_harness.mjs
+index 8c52b66..4344524 100644
+--- a/tools/build_ledger_harness.mjs
++++ b/tools/build_ledger_harness.mjs
+@@ -4,12 +4,13 @@ import {resolve} from 'node:path';
+ import {mkdirSync} from 'node:fs';
+ const root=resolve(import.meta.dirname,'..');
+ const reference=resolve(process.argv[2]??root+'/adapters/vendor/ledger');
++const slash=p=>p.replace(/\\/g,'/');
+ mkdirSync(resolve(root,'local-results'),{recursive:true});
+ await build({stdin:{contents:`export {admitRecords} from ${JSON.stringify(reference+'/src/db/admitRecords.ts')};
+ export * as schema from ${JSON.stringify(reference+'/src/db/schema.ts')};
+ export {readImmutableFile,publishImmutableFile} from ${JSON.stringify(reference+'/src/data-os/local-files.ts')};`,resolveDir:root,loader:'ts'},
+  bundle:true,platform:'node',format:'esm',outfile:resolve(root,'local-results/ledger-native.mjs'),
+  nodePaths:[resolve(root,'node_modules')],alias:{'@':reference+'/src'},external:['drizzle-orm','drizzle-orm/*','zod'],
+- plugins:[{name:'operator-db-binding',setup(b){b.onResolve({filter:/^\.\/index$/},args=>args.importer===reference+'/src/db/admitRecords.ts'?{path:'operator-db',namespace:'wls'}:null);
++ plugins:[{name:'operator-db-binding',setup(b){b.onResolve({filter:/^\.\/index$/},args=>slash(args.importer)===slash(reference+'/src/db/admitRecords.ts')?{path:'operator-db',namespace:'wls'}:null);
+  b.onLoad({filter:/.*/,namespace:'wls'},()=>({contents:'export const db = new Proxy({}, {get(_target,key){ const db=globalThis.__wlsQualificationLedgerDb;if(!db) throw Error("LEDGER_NOT_BOUND"); const value=db[key]; return typeof value==="function"?value.bind(db):value; }});',loader:'js'}));}}]});
+ console.log('Built actual Ledger admission and retention harness; database binding required.');
+diff --git a/tools/build_ledger_runtime.mjs b/tools/build_ledger_runtime.mjs
+index 850784c..f7da8aa 100644
+--- a/tools/build_ledger_runtime.mjs
++++ b/tools/build_ledger_runtime.mjs
+@@ -1,12 +1,14 @@
+ /** Bundle the pinned, unmodified native admission path against a scoped DB binding. */
+ import {build} from 'esbuild';
+ import {resolve} from 'node:path';
++import {pathToFileURL} from 'node:url';
+ import {mkdirSync} from 'node:fs';
+ const root=resolve(import.meta.dirname,'..'),reference=resolve(root,'adapters/vendor/ledger');
++const context=pathToFileURL(resolve(root,'adapters/ledger-context.mjs')).href;
+ mkdirSync(resolve(root,'local-results'),{recursive:true});
+ await build({stdin:{contents:`export {admitRecords} from ${JSON.stringify(reference+'/src/db/admitRecords.ts')};
+ export * as schema from ${JSON.stringify(reference+'/src/db/schema.ts')};
+ export {readImmutableFile,publishImmutableFile} from ${JSON.stringify(reference+'/src/data-os/local-files.ts')};`,resolveDir:root,loader:'ts'},
+  bundle:true,platform:'node',format:'esm',outfile:resolve(root,'local-results/ledger-runtime.mjs'),nodePaths:[root+'/node_modules'],
+- alias:{'@':reference+'/src'},external:['drizzle-orm','drizzle-orm/*','zod',root+'/adapters/ledger-context.mjs'],
+- plugins:[{name:'scoped-ledger-database',setup(b){b.onResolve({filter:/^\.\/index$/},args=>args.importer===reference+'/src/db/admitRecords.ts'?{path:root+'/adapters/ledger-context.mjs',external:true}:null);}}]});
++ alias:{'@':reference+'/src'},external:['drizzle-orm','drizzle-orm/*','zod',context],
++ plugins:[{name:'scoped-ledger-database',setup(b){b.onResolve({filter:/^\.\/index$/},args=>{const same=p=>p.split(String.fromCharCode(92)).join("/");return same(args.importer)===same(reference+'/src/db/admitRecords.ts')?{path:context,external:true}:null;});}}]});
+diff --git a/tools/build_retrieval.py b/tools/build_retrieval.py
+index 24ed6c7..f22f662 100644
+--- a/tools/build_retrieval.py
++++ b/tools/build_retrieval.py
+@@ -2,10 +2,11 @@
+ import os,shutil,subprocess,hashlib,json
+ from pathlib import Path
+ ROOT=Path(__file__).resolve().parents[1]
++binary='wls-retrieval-engine.exe' if os.name=='nt' else 'wls-retrieval-engine'
+ subprocess.run(['cargo','build','--locked','--offline','-p','wls-retrieval-engine'],cwd=ROOT,check=True,timeout=120)
+ target=Path(os.environ.get('CARGO_TARGET_DIR',str(ROOT/'target')))
+ if not target.is_absolute():target=ROOT/target
+-source=target/'debug/wls-retrieval-engine';destination=ROOT/'target/debug/wls-retrieval-engine'
++source=target/'debug'/binary;destination=ROOT/'target/debug'/binary
+ if source.resolve()!=destination.resolve():
+  destination.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,destination)
+ 
+diff --git a/tools/build_spatial.py b/tools/build_spatial.py
+index 0d4b4cd..a7e76b0 100644
+--- a/tools/build_spatial.py
++++ b/tools/build_spatial.py
+@@ -4,10 +4,11 @@ from pathlib import Path
+ import shutil
+ import subprocess
+ ROOT=Path(__file__).resolve().parents[1]
++binary='wls-geospatial-worker.exe' if os.name=='nt' else 'wls-geospatial-worker'
+ subprocess.run(['cargo','build','--locked','--offline','-p','wls-geospatial-worker'],cwd=ROOT,check=True,timeout=120)
+ target=Path(os.environ.get('CARGO_TARGET_DIR',str(ROOT/'target')))
+ if not target.is_absolute():target=ROOT/target
+-source=target/'debug/wls-geospatial-worker';destination=ROOT/'target/debug/wls-geospatial-worker'
++source=target/'debug'/binary;destination=ROOT/'target/debug'/binary
+ if source.resolve()!=destination.resolve():
+     destination.parent.mkdir(parents=True,exist_ok=True)
+     shutil.copy2(source,destination)

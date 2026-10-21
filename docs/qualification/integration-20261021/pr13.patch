@@ -1,0 +1,84 @@
+diff --git a/apps/map-workbench/lifecycle.ts b/apps/map-workbench/lifecycle.ts
+index 6186db2..c25931f 100644
+--- a/apps/map-workbench/lifecycle.ts
++++ b/apps/map-workbench/lifecycle.ts
+@@ -1,5 +1,6 @@
+ /** Own one map's fixed local sources, controls and listeners through replacement. */
+ import {layerPresentation,type LayerPresentation} from '../../contracts/map-workbench/layer-presentation.ts';
++import {partageDecision} from '../../contracts/map-workbench/partage.ts';
+ export class MapLifecycle {
+  private disposed=false;
+  private listeners:Array<()=>void>=[];
+@@ -20,6 +21,8 @@ export class MapLifecycle {
+  }
+  control(key:string,control:any,position?:string){
+   if(this.disposed)throw Error('map-lifecycle-disposed');
++  if(key==='legend'){const decision=partageDecision({id:'MREF-01',export:'legend',label:'Retained coverage'});if(!decision.mounted)throw Error('partage-unmounted');}
++  if(['html-widget','react','components','extend'].includes(key))throw Error('partage-excluded');
+   if(this.controls.has(key))return;
+   try{this.map.addControl(control,position);this.controls.set(key,control);}
+   catch{try{control.onRemove?.(this.map);}catch{}this.report('A map control is unavailable; other investigation controls remain available.');}
+diff --git a/contracts/map-workbench/partage.ts b/contracts/map-workbench/partage.ts
+new file mode 100644
+index 0000000..7988b79
+--- /dev/null
++++ b/contracts/map-workbench/partage.ts
+@@ -0,0 +1,25 @@
++/** Selective control reuse. Not a package install or a second shell. */
++const fail = (code: string): never => { throw Error(code); };
++const text = (value: unknown) => {
++  if (typeof value !== 'string' || !value.trim() || value.length > 160 || /[<>]/.test(value) || /[\u0000-\u001f]/.test(value))
++    fail('partage-label');
++  return value;
++};
++
++export function partageDecision(input: unknown) {
++  const value = input as any;
++  if (!value || typeof value !== 'object' || Array.isArray(value)) fail('partage-request');
++  if (value.owner !== undefined && value.owner !== 'host') fail('partage-owner');
++  if (value.id !== 'MREF-01' || value.export !== 'legend') fail('partage-excluded');
++  return {
++    schema: 'wls.map-partage.v1' as const,
++    id: 'MREF-01' as const,
++    export: 'legend' as const,
++    role: 'structured-display' as const,
++    label: text(value.label),
++    mounted: false,
++    packageInstalled: false,
++    owners: { command: 'host', status: 'host', layout: 'host' } as const,
++    excluded: ['react', 'html-control', 'maplibre-gl-extend', 'maplibre-gl-html-widget'],
++  };
++}
+diff --git a/tests/partage.test.mjs b/tests/partage.test.mjs
+new file mode 100644
+index 0000000..970b6c5
+--- /dev/null
++++ b/tests/partage.test.mjs
+@@ -0,0 +1,27 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {partageDecision} from '../contracts/map-workbench/partage.ts';
++import {MapLifecycle} from '../apps/map-workbench/lifecycle.ts';
++
++test('shared controls keep one host shell and do not mount an unqualified package', () => {
++  const decision = partageDecision({id: 'MREF-01', export: 'legend', label: 'Retained coverage'});
++  assert.equal(decision.schema, 'wls.map-partage.v1');
++  assert.equal(decision.mounted, false);
++  assert.equal(decision.packageInstalled, false);
++  assert.equal(decision.owners.command, 'host');
++  assert.equal(decision.role, 'structured-display');
++  assert.equal(decision.label, 'Retained coverage');
++  for (const request of [
++    {id: 'MREF-01', export: 'react'},
++    {id: 'MREF-01', export: 'html-control'},
++    {id: 'MREF-03', export: '.'},
++    {id: 'MREF-05', export: '.'},
++    {id: 'MREF-01', export: 'legend', label: '<script>alert(1)</script>'},
++    {id: 'MREF-01', export: 'legend', owner: 'plugin'},
++  ]) assert.throws(() => partageDecision(request), /partage-/);
++  let mounted = 0;
++  const map = {addControl(){mounted++;}, on(){}, off(){}};
++  const life = new MapLifecycle(map, () => {});
++  assert.throws(() => life.control('legend', {}), /partage-unmounted/);
++  assert.equal(mounted, 0);
++});

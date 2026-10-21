@@ -36,14 +36,14 @@ def test_grade_claim_dispatch_and_win_probability_stay_refused():
         investigate(CUTOFF, procurement_records=[{'id': 'p', 'availableAt': CUTOFF, 'winProbability': 0.4}])
 
 def test_world_aggregate_is_not_a_polyethylene_concentration():
-    common = dict(availableAt=CUTOFF, productProfileId='tradewind-polyethylene', edition='H6', cmdCode='390110', period='2024', unit='USD')
-    packet = investigate(CUTOFF, materials=[
-        {'id': 'world', 'partnerCode': '0', 'region': 'world', 'value': '9', **common},
-        {'id': 'ca', 'partnerCode': '124', 'region': 'CA', 'value': '1', **common},
-        {'id': 'us', 'partnerCode': '842', 'region': 'US', 'value': '3', **common},
-    ])
-    materials = packet['products']['materials']
+    common = dict(availableAt=CUTOFF, productProfileId='tradewind-polyethylene', edition='H6', cmdCode='390110', period='2024', unit='USD', reporterCode='124', flowCode='M')
+    world = {'id': 'world', 'partnerCode': '0', 'region': 'world', 'value': '9', **common}
+    materials = investigate(CUTOFF, materials=[world])['products']['materials']
     assert materials['worldAggregateRefs'] == ['world']
     assert materials['worldAggregateIsConcentrationDenominator'] is False
-    assert materials['observedTotal'] == '4'
-    assert materials['exposures'][0]['hhi'] == '5/8'
+    assert materials['observedTotal'] is None
+    with pytest.raises(ValueError, match='premise-partner-unqualified'):
+        investigate(CUTOFF, materials=[{**world, 'partnerCode': '842'}])
+    for field, value in [('reporterCode', '842'), ('flowCode', 'X')]:
+        with pytest.raises(ValueError, match='premise-reporter-or-flow'):
+            investigate(CUTOFF, materials=[{**world, field: value}])

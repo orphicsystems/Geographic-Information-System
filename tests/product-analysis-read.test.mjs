@@ -76,3 +76,25 @@ test('original material and reviewed procurement results survive reads and resta
   await ledger.close();await rm(root,{recursive:true,force:true});
  }
 });
+
+test('combined investigation binds real retained children and rechecks every child before delivery',{timeout:60000},async()=>{
+ const root=await mkdtemp('/tmp/wls-combined-read-');const ledger=await openLedger(root);let http;
+ try{
+  const f=await productChartFixture(ledger);let changed=false;
+  const reader=f.makeReader({...ledger,read:async id=>{
+   const value=await ledger.read(id);
+   if(changed&&id===f.runs.materials.id)value.row.data.candidate.assertion.metadata.cutoff='2026-10-18T00:00:00Z';
+   return value;
+  }});
+  const value=await reader.investigationContext({cutoff:f.cutoff});
+  assert.equal(value.products.materials.status,'retained');
+  assert.equal(value.products.procurement.status,'retained');
+  assert.equal(value.products.corridor.status,'unavailable');
+  await reader.authorizeDelivery(value);
+  await assert.rejects(reader.authorizeDelivery(structuredClone(value)),/bound/);
+  http=createServer(reader);await new Promise(r=>http.listen(0,'127.0.0.1',r));
+  const response=await fetch('http://127.0.0.1:'+http.address().port+'/v2/investigation-context?'+new URLSearchParams({cutoff:f.cutoff}));
+  assert.equal(response.status,200);
+  changed=true;await assert.rejects(reader.authorizeDelivery(value),/changed/);
+ }finally{if(http)await new Promise(r=>http.close(r));await ledger.close();await rm(root,{recursive:true,force:true});}
+});

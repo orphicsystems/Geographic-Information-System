@@ -1,0 +1,28 @@
+{
+  "repositoryId": 1424870323,
+  "repository": "orphicsystems/World-Logistics-System",
+  "visibility": "private",
+  "main": "8b457fb9dcf700043214859398bfb5ab898be3b4",
+  "heads": {
+    "6": "bf158618a960b532e120b4f46e38c2ddb4be017b",
+    "7": "c7eac004065200b2b1e12a909c8941a6eb3bf6e7",
+    "8": "b861bf76fbf40e82682f6be06ac2eb0d5a07848c",
+    "9": "12196cc42eeb6d7624e933b3ea832c2a1d5e3bc2",
+    "10": "62aecb83d6c2416658d0359d5e75f624bd189095",
+    "11": "b74a84877667c662e30704f17abcc19cd0f50bf6",
+    "12": "f178396b14f2ddffc3b73a8fddeff5d1077459a5",
+    "13": "a8c80a0e01ef661fae02403c9bd681865b58b00d",
+    "14": "eb5e7a4f6c37759c034310d84449aeb3ed5be6f7"
+  },
+  "excluded": [
+    14
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "node": "24.19.0",
+    "rust": "1.90.0",
+    "platform": "Linux x86_64",
+    "GPU": "not used"
+  },
+  "AGENTS": "No repository or workspace AGENTS.md found; vendor dependency AGENTS outside selected repository was not applicable."
+}

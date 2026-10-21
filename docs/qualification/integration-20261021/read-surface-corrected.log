@@ -1,0 +1,11 @@
+✔ actual MCP initialize/list/call over bounded stdio; read-only capability (269.427675ms)
+✔ read MCP dispatch shares projection semantics and refuses authority escalation (5.009737ms)
+✔ read role and external sharing fail closed (0.457601ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 494.754053

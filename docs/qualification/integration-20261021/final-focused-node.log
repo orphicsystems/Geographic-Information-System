@@ -1,0 +1,19 @@
+✔ one investigation presents three products and does not fill a missing pin (1.892458ms)
+✔ available record times preserve distinct same-hour instants and original precision with bounded unknown coverage (9.011968ms)
+✔ navigation coalesces, cancels, preserves the anchored window and bounds playback without feedback events (201.148953ms)
+✔ current-retained mode keeps the committed cutoff and does not emit a cutoff event (0.602908ms)
+✔ millisecond projection and comparison cutoffs survive save/restart while legacy profiles remain strict (86.290083ms)
+✔ disconnected projection receives cancellation and cannot commit even when a reader completes after abort (18.296353ms)
+✔ actual MCP initialize/list/call over bounded stdio; read-only capability (276.679302ms)
+✔ read MCP dispatch shares projection semantics and refuses authority escalation (10.42426ms)
+✔ read role and external sharing fail closed (0.400996ms)
+✔ results and map use one query and one as-of (2.290937ms)
+✔ evidence tags filter without upgrade and a foreign cutoff is refused (0.346964ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 575.796961

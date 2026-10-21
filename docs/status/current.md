@@ -1,5 +1,7 @@
 # Current status index
 
+Local execution continuation (21 October 2026): [integration evidence](../qualification/integration-20261021/README.md). This later local integration keeps release NO-GO and all task/D1 acceptance ledgers unchanged. The branch and counts below remain historical checkpoint information, not the current local branch.
+
 This is the current status index for World Logistics System. Older qualification reports are checkpoints. Their counts belong to the checkpoint that wrote them.
 
 The machine-readable binding is [current.json](current.json). Release decision: **NO-GO**.

@@ -29,11 +29,12 @@ export function semanticView(input: unknown): SemanticView {
   let tags: EvidenceTag[] | null = null;
   if (value.evidenceTags !== null && value.evidenceTags !== undefined) {
     if (!Array.isArray(value.evidenceTags) || value.evidenceTags.length > evidenceTags.length) throw Error('semantic-evidence-tag');
-    tags = value.evidenceTags.map((tag: unknown) => {
+    const selected: EvidenceTag[] = value.evidenceTags.map((tag: unknown) => {
       if (!evidenceTags.includes(tag as EvidenceTag)) throw Error('semantic-evidence-tag');
       return tag as EvidenceTag;
     });
-    if (new Set(tags).size !== tags.length) throw Error('semantic-evidence-tag');
+    if (new Set(selected).size !== selected.length) throw Error('semantic-evidence-tag');
+    tags = selected;
   }
   return {schema: 'wls.semantic-filter.v1', product: value.product, cutoff, query, evidenceTags: tags};
 }

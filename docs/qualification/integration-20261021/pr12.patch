@@ -1,0 +1,210 @@
+diff --git a/apps/map-workbench/app.ts b/apps/map-workbench/app.ts
+index df9a6a3..f128163 100644
+--- a/apps/map-workbench/app.ts
++++ b/apps/map-workbench/app.ts
+@@ -175,10 +175,20 @@ async function load(fromTimeline=false){
+   el('coverage').textContent=projection.coverage?.reason??'Synthetic fixture coverage; no operational completeness claim.';
+   clearPinnedAnnotations();renderRows();inspect(state.selectedId);syncMap();syncTime(!fromTimeline);void loadFindings(generation);status(projection.rows.length+' records · '+projection.cutoff);
+   void loadAnalysis(generation,projection);
++  void loadInvestigation(generation);
+   });
+  }catch(e){if(generation!==requestGeneration||controller.signal.aborted)return;timeNavigation?.cancel();status('View unavailable · '+String(e)+' · previous revision retained.');}
+  finally{if(projectionController===controller)projectionController=undefined;}
+ }
++async function loadInvestigation(generation:number){
++ const node=el('investigation');
++ try{
++  const view=await api('/api/investigation',undefined,4000);
++  if(generation!==requestGeneration)return;
++  const line=(name:string)=>`${name} ${view.products[name].status}`;
++  node.textContent=`Investigation ${view.coverage} · ${line('materials')} · ${line('corridor')} · ${line('procurement')} · release ${view.release}`;
++ }catch(error){if(generation===requestGeneration)node.textContent='Investigation desk unavailable · '+String(error);}
++}
+ async function loadAnalysis(generation:number,binding:any,savedScientific?:import('../../contracts/map-workbench/saved-scientific.ts').SavedScientific,savedGraph?:import('../../contracts/map-workbench/saved-graph.ts').SavedGraph){
+  if(generation!==requestGeneration||projection!==binding)return;
+  void executionPanel?.refresh();void scientificPanel?.refresh(savedScientific);void retainedSourcePanel?.refresh();
+@@ -260,7 +270,7 @@ async function restoreView(path='/api/saved-view/restore',payload:unknown={},ann
+  el('retrieval-result').replaceChildren();el('retrieval-details').replaceChildren();
+  el('mode').textContent=projection.dataMode==='recorded'?'RECORDED · DOCUMENT ADMISSION · PARTIAL COVERAGE':'SYNTHETIC · NO CANONICAL ADMISSION';el('coverage').textContent=projection.coverage?.reason??'Synthetic fixture coverage; no operational completeness claim.';
+  if(value.annotations)renderPinnedAnnotations(el('pinned-annotations'),value.annotations,projection.rows.map((r:any)=>r.id),annotationRefs,id=>void select(id));else clearPinnedAnnotations();
+- renderRows();inspect(state.selectedId);syncMap();syncCamera();syncTime();await loadReadRecipes(generation,projection);void loadFindings(generation);void loadAnalysis(generation,projection,value.saved.scientific??undefined,value.saved.graph??undefined);
++ renderRows();inspect(state.selectedId);syncMap();syncCamera();syncTime();await loadReadRecipes(generation,projection);void loadFindings(generation);void loadInvestigation(generation);void loadAnalysis(generation,projection,value.saved.scientific??undefined,value.saved.graph??undefined);
+  if(value.result&&value.saved.read){const selection=value.saved.read.selection;readAttempt={binding:projection.id,text:JSON.stringify(selection),id:value.result.request_id};
+   (el('evidence-query') as HTMLInputElement).value=selection.text??'';
+   if(selection.recipeId){const select=el('read-recipe') as HTMLSelectElement;if(!readRecipes.some(r=>r.id===selection.recipeId)){const option=document.createElement('option');option.value=selection.recipeId;option.textContent='Retained template (not currently configured)';select.append(option);}select.value=selection.recipeId;(el('evidence-query') as HTMLInputElement).disabled=true;}
+diff --git a/apps/map-workbench/index.html b/apps/map-workbench/index.html
+index 4a5b875..00e43eb 100644
+--- a/apps/map-workbench/index.html
++++ b/apps/map-workbench/index.html
+@@ -4,6 +4,7 @@
+ <nav aria-label="Investigation"><label>Product <select id="product"><option value="corridor">Corridor evidence</option><option value="materials">Materials exposure</option><option value="procurement">Procurement revisions</option></select></label><label>System available as of <input id="cutoff" value="2026-10-18T17:00:00Z" size="23"></label><button id="refresh">Load revision</button><label>Investigation title <input id="investigation-title" maxlength="160" value="Saved investigation"></label><button id="save">Save investigation</button><button id="restore">Restore investigation</button><button id="compare">Compare previous revision</button></nav>
+ <section aria-label="Availability navigation"><p id="committed-cutoff">No committed availability view.</p><label>Exact available record time <select id="available-times" disabled></select></label><p id="time-coverage">Times belong to displayed records only.</p><p>The map timeline navigates hourly within a bounded 16-hour window. Effective and observed source clocks remain separate in the evidence inspector; world-validity filtering is not enabled for this view.</p></section>
+ <p id="status" role="status" aria-live="polite">Starting local view…</p>
++<p id="investigation">Investigation desk unavailable until a committed view loads.</p>
+ <main><section class="workspace" aria-label="Geographic view"><div class="map-panel"><div id="map" role="region" aria-label="Map; the same records are available in the results table"></div></div><div id="results" tabindex="-1"><h2>Available records</h2><p id="coverage"></p><label>Find record <input id="search" type="search"></label><table><thead><tr><th>Record</th><th>Available at</th><th>State</th></tr></thead><tbody id="rows"></tbody></table></div><section aria-label="Retained evidence search" id="retrieval-panel"><h2>Retained evidence search</h2><p id="retrieval-state">Unavailable until the owner binds an admitted search scope.</p><label>Read mode <select id="read-recipe"><option value="">Text search</option></select></label><p id="recipe-scope"></p><label>Search retained source text <input id="evidence-query" maxlength="4096" disabled></label><button id="retrieve" disabled>Search pinned evidence</button><button id="retrieval-next" disabled>Next evidence page</button><p id="read-status" role="status"></p><div id="retrieval-details"></div><details><summary>Read identities, coverage and limitations</summary><pre id="retrieval-result"></pre></details></section><div id="product-context" tabindex="-1"></div><section aria-label="Retained product charts"><h2>Retained product analysis</h2><div id="product-charts"></div></section><details><summary>Retained registered analysis</summary><pre id="analysis"></pre></details><section aria-label="Retained executions"><h2>Retained executions</h2><p>Inspect admitted terminal outcomes for the displayed product and exact inputs. Reopening an occurrence performs no analysis.</p><button id="execution-refresh" disabled>Reload retained executions</button><p id="execution-status" role="status">No committed retained view.</p><ol id="execution-list"></ol><p id="execution-limits"></p><div id="execution-detail"></div></section>
+ <section aria-label="Retained domain graph"><h2>Retained domain graph</h2><div id="domain-graph"></div></section>
+ <section aria-label="Retained scientific results">
+diff --git a/services/map-browser-bff/server.mjs b/services/map-browser-bff/server.mjs
+index e85fe25..3f76b28 100644
+--- a/services/map-browser-bff/server.mjs
++++ b/services/map-browser-bff/server.mjs
+@@ -345,6 +345,11 @@ export function createMapServer(reader,{storageRoot=null,sessionTtlMs=900000,clo
+     const value=await reader.findingsContext({product:state.product,projectionRef:binding.admissionRef,cutoff:binding.cutoff});
+     return await deliverInspection(value,binding,product,comparison);
+    }
++   if(req.method==='GET'&&url.pathname==='/api/investigation'&&!url.search){
++    if(!projection?.cutoff||typeof reader.investigationContext!=='function')throw Error('investigation-unavailable');
++    const value=await reader.investigationContext({cutoff:projection.cutoff},{signal:requestAbort.signal,deadline:inspectionDeadline});
++    return send(200,value);
++   }
+    if(req.method==='GET'&&url.pathname==='/api/analysis'&&!url.search){
+     if(!projection?.admissionRef||typeof reader.analysisContext!=='function')throw Error('analysis-unavailable');
+     const binding=projection,product=state.product,comparison=comparisonProjection,deadline=inspectionDeadline;
+diff --git a/services/query-api/investigation.mjs b/services/query-api/investigation.mjs
+new file mode 100644
+index 0000000..9c35b50
+--- /dev/null
++++ b/services/query-api/investigation.mjs
+@@ -0,0 +1,33 @@
++/** One investigation presentation. Reads retained products; admits nothing. */
++const products = ['materials', 'corridor', 'procurement'];
++
++export async function loadInvestigation({cutoff, purpose, projectionRefs, load}) {
++  const presented = {};
++  for (const product of products) {
++    if (!projectionRefs?.[product]) {
++      presented[product] = {status: 'unavailable', reason: 'pin-absent'};
++      continue;
++    }
++    try {
++      presented[product] = await load(product, projectionRefs[product]);
++    } catch (error) {
++      if (error?.code === 'rights-blocked') throw error;
++      presented[product] = {status: 'unavailable', reason: error?.code || error?.message || 'unavailable'};
++    }
++  }
++  const retained = products.filter(product => presented[product].status === 'retained');
++  return {
++    schema: 'wls.investigation.v1',
++    pilot: 'TRADEWIND',
++    cutoff,
++    purpose: purpose ?? null,
++    products: presented,
++    coverage: retained.length === products.length ? 'complete-pins' : 'partial',
++    physicalAcceptance: 'not-established',
++    release: 'no-go',
++    limitations: [
++      'Retained product occurrences are presented together. This read does not acquire sources, execute analysis, or admit records.',
++      'A missing pin or failed product read stays unavailable. It is not replaced with fixture evidence.',
++    ],
++  };
++}
+diff --git a/services/query-api/read-surface.mjs b/services/query-api/read-surface.mjs
+index 10f73e4..028751a 100644
+--- a/services/query-api/read-surface.mjs
++++ b/services/query-api/read-surface.mjs
+@@ -8,6 +8,7 @@ const TOOLS=Object.freeze({
+  'wls_findings_context':{description:'Read scoped retained finding dimensions for an exact admitted projection and view cutoff; no computation.',allowed:['product','projectionRef','cutoff']},
+  'wls_scientific_context':{description:'Inspect owner-linked retained Bench or Recompiler receipts under an exact projection and cutoff; no computation or physical-validity claim.',allowed:['product','projectionRef','cutoff','ref']},
+  'wls_analysis_context':{description:'Inspect an original retained product analysis for an exact projection and cutoff; no analytical execution or admission.',allowed:['product','projectionRef','cutoff']},
++ 'wls_investigation_context':{description:'Present the three retained product systems for one cutoff. Missing pins stay unavailable. No execution or admission.',allowed:['cutoff']},
+  'wls_domain_context':{description:'Read original owner-linked typed graph records, review history and bounded source support under an exact projection/cutoff; no active world adjudication or execution.',allowed:['product','projectionRef','cutoff','ref']},
+  'wls_evidence':{description:'Inspect exact retained evidence under its display rights.',allowed:['id']}
+  ,'wls_measurement_context':{description:'Read scoped clocks, quality, quantity basis and uncertainty for an exact selection or a retained scientific fixture.',allowed:['product','cutoff','id','walkthrough']},
+@@ -31,6 +32,7 @@ export function read(reader,name,args,{signal}={}){
+   const method=name.slice(4);if(typeof reader[method]!=='function')throw new QueryError('unavailable','Retained dossier reader is not bound');
+   return reader[method](args.product);
+  }
++ if(name==='wls_investigation_context'){if(Object.keys(args).join(',')!=='cutoff'||typeof reader.investigationContext!=='function')throw new QueryError('unavailable','Investigation reader unbound');return reader.investigationContext(args,{signal});}
+  if(name==='wls_findings_context'){if(Object.keys(args).sort().join(',')!=='cutoff,product,projectionRef'||typeof reader.findingsContext!=='function')throw new QueryError('unavailable','Scoped findings reader unbound');return reader.findingsContext(args);}
+  if(['wls_scientific_context','wls_analysis_context','wls_domain_context'].includes(name)){
+   const method={wls_scientific_context:'scientificContext',wls_analysis_context:'analysisContext',wls_domain_context:'domainContext'}[name];
+diff --git a/services/query-api/recorded.mjs b/services/query-api/recorded.mjs
+index 0035a20..a65f02d 100644
+--- a/services/query-api/recorded.mjs
++++ b/services/query-api/recorded.mjs
+@@ -16,6 +16,7 @@ import {createRetainedSpatialAssets} from './spatial-assets.mjs';
+ import {createRetainedScientificResults} from './scientific-results.mjs';
+ import {createRetainedProductAnalysis} from './product-analysis.mjs';
+ import {createRetainedDomainGraph} from './domain-graph.mjs';
++import {loadInvestigation} from './investigation.mjs';
+ const fail=(code,message)=>{throw new QueryError(code,message);};
+ export async function retainProjection(ledger,{id,occurrenceRef,inputRefs,product,inputCutoff,authority,conditions}){
+  const occurrence=await reopenRetained(ledger,occurrenceRef);
+@@ -337,6 +338,10 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
+    return value;
+   },
+   analysisContext(args,options={}){return productAnalysis.context(args,options);},
++  investigationContext({cutoff}={},options={}){
++   if(typeof cutoff!=='string'||!cutoff)fail('malformed','Investigation cutoff required');
++   return loadInvestigation({cutoff,purpose,projectionRefs,load:(product,projectionRef)=>productAnalysis.context({product,projectionRef,cutoff},options)});
++  },
+   async query(params){
+    for(const key of params.keys())if(!['product','cutoff','mode','limit','cursor','snapshot'].includes(key)||params.getAll(key).length!==1)fail('malformed','Unknown or duplicate parameter');
+    const product=params.get('product')??'corridor',cutoff=params.get('cutoff');
+diff --git a/services/query-api/server.mjs b/services/query-api/server.mjs
+index 3ceb9a4..648b80c 100644
+--- a/services/query-api/server.mjs
++++ b/services/query-api/server.mjs
+@@ -42,11 +42,11 @@ export function createServer(reader){
+    }
+    if(url.pathname==='/v1/projection') return await send(200,await reader.query(url.searchParams));
+    if(url.pathname==='/v1/evidence'&&[...url.searchParams.keys()].join(',')==='id') return await send(200,await reader.evidence(url.searchParams.get('id')));
+-   if(['/v2/scientific-context','/v2/analysis-context','/v2/domain-context'].includes(url.pathname)){
+-    const method={'/v2/scientific-context':'scientificContext','/v2/analysis-context':'analysisContext','/v2/domain-context':'domainContext'}[url.pathname];
++   if(['/v2/scientific-context','/v2/analysis-context','/v2/domain-context','/v2/investigation-context'].includes(url.pathname)){
++    const method={'/v2/scientific-context':'scientificContext','/v2/analysis-context':'analysisContext','/v2/domain-context':'domainContext','/v2/investigation-context':'investigationContext'}[url.pathname];
+     if(typeof reader[method]!=='function')throw new QueryError('unavailable','Scoped retained reader unbound');
+     const args={};for(const[k,v]of url.searchParams){
+-     if(Object.hasOwn(args,k)||!['product','cutoff','projectionRef',...(method!=='analysisContext'?['ref']:[])].includes(k)||Buffer.byteLength(v)>256)
++     if(Object.hasOwn(args,k)||!(method==='investigationContext'?['cutoff']:['product','cutoff','projectionRef',...(method!=='analysisContext'?['ref']:[])]).includes(k)||Buffer.byteLength(v)>256)
+       throw new QueryError('malformed','Bounded unique retained arguments required');
+      args[k]=v;
+     }
+diff --git a/tests/investigation.test.mjs b/tests/investigation.test.mjs
+new file mode 100644
+index 0000000..5848adc
+--- /dev/null
++++ b/tests/investigation.test.mjs
+@@ -0,0 +1,28 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {loadInvestigation} from '../services/query-api/investigation.mjs';
++
++const cutoff = '2026-10-19T01:00:00Z';
++const retained = product => ({status:'retained', product, projectionRef:'pin:'+product, executionRef:'occ:'+product, resultRef:'result:'+product, coverage:{state:'partial'}, physicalAcceptance:'not-established'});
++
++test('one investigation presents three products and does not fill a missing pin', async () => {
++  const calls = [];
++  const view = await loadInvestigation({
++    cutoff,
++    purpose: 'owner:tradewind',
++    projectionRefs: {materials:'pin:materials', corridor:'pin:corridor'},
++    load: async product => {calls.push(product); return retained(product);},
++  });
++  assert.deepEqual(calls, ['materials', 'corridor']);
++  assert.equal(view.schema, 'wls.investigation.v1');
++  assert.equal(view.release, 'no-go');
++  assert.equal(view.physicalAcceptance, 'not-established');
++  assert.equal(view.products.procurement.status, 'unavailable');
++  assert.equal(view.products.procurement.reason, 'pin-absent');
++  assert.equal(view.products.materials.resultRef, 'result:materials');
++  assert.equal(view.coverage, 'partial');
++  await assert.rejects(loadInvestigation({
++    cutoff, purpose:'owner:tradewind', projectionRefs:{materials:'pin:materials', corridor:'pin:corridor', procurement:'pin:procurement'},
++    load: async product => {if(product==='corridor'){const error=Error('blocked'); error.code='rights-blocked'; throw error;} return retained(product);},
++  }), error => error.code === 'rights-blocked');
++});
+diff --git a/tests/mcp.test.mjs b/tests/mcp.test.mjs
+index 4fb338b..7771128 100644
+--- a/tests/mcp.test.mjs
++++ b/tests/mcp.test.mjs
+@@ -6,7 +6,7 @@ test('actual MCP initialize/list/call over bounded stdio; read-only capability',
+  const transport=new StdioClientTransport({command:process.execPath,args:[fileURLToPath(new URL('../services/query-api/mcp.mjs',import.meta.url))],stderr:'pipe'});
+  try{
+   await client.connect(transport);
+-  const tools=await client.listTools();assert.deepEqual(tools.tools.map(t=>t.name),['wls_projection','wls_dossier','wls_analysis','wls_findings','wls_findings_context','wls_scientific_context','wls_analysis_context','wls_domain_context','wls_evidence','wls_measurement_context','wls_retrieval','wls_retrieval_artifact']);
++  const tools=await client.listTools();assert.deepEqual(tools.tools.map(t=>t.name),['wls_projection','wls_dossier','wls_analysis','wls_findings','wls_findings_context','wls_scientific_context','wls_analysis_context','wls_investigation_context','wls_domain_context','wls_evidence','wls_measurement_context','wls_retrieval','wls_retrieval_artifact']);
+   const scoped=tools.tools.find(t=>t.name==='wls_analysis_context');
+   assert.equal(scoped.inputSchema.additionalProperties,false);
+   assert.deepEqual(Object.keys(scoped.inputSchema.properties),['product','projectionRef','cutoff']);

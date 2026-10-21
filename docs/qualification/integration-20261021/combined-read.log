@@ -1,0 +1,11 @@
+✔ one investigation presents three products and does not fill a missing pin (1.821331ms)
+✔ original material and reviewed procurement results survive reads and restart without admission (16281.856296ms)
+✔ combined investigation binds real retained children and rechecks every child before delivery (9979.119159ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26894.320237

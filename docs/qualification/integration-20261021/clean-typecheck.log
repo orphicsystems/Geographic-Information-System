@@ -1,0 +1,5 @@
+
+> world-logistics-systems@0.1.0 typecheck
+> tsc --noEmit
+
+contracts/map-workbench/semantic-filter.ts(36,32): error TS18047: 'tags' is possibly 'null'.

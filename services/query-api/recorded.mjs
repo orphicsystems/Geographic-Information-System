@@ -41,7 +41,7 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
  // Constructor configuration and original query identities remain private.
  // Object-spread adapters retain these lexical closures and original keys.
  projectionRefs=Object.freeze({...projectionRefs});
- const deliveries=new WeakMap();
+ const deliveries=new WeakMap(), investigations=new WeakMap();
  const productAnalysis=createRetainedProductAnalysis(ledger,{projectionRefs,purpose,
   async loadProjection(scope,options,readLedger){
    const {document,rows,guard}=await load(scope.product,scope.cutoff,purpose,{...options,readLedger});
@@ -317,6 +317,13 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
   },
   async retrievalPacket(frozen,selected,options={}){const guard=deliveries.get(frozen);if(!guard)fail('rights-blocked','Packet is not bound to an authorized projection');if(Object.keys(options).some(k=>!['cutoff','createdAt','signal','deadline','occurrenceRefs'].includes(k))||options.cutoff!==guard.retrievalCutoff)throw Error('PACKET_FROZEN_SCOPE_REQUIRED');await fence(guard);const packet=await assembleNativePacket(ledger,frozen,selected,{product:guard.product,purpose:guard.purpose,...options});guard.packetChecks??=[];if(guard.packetChecks.length>=16)throw Error('PACKET_DELIVERY_BUDGET');guard.packetChecks.push(packet.authorizeBytes);deliveryPermit(await fence(guard));return packet;},
   async authorizeDelivery(value,options={}){
+   if(investigations.has(value)){
+    const saved=investigations.get(value);
+    if(digest(value)!==saved.digest)fail('rights-blocked','Original investigation required');
+    const permits=[];
+    for(const child of saved.children)permits.push(await productAnalysis.authorizeDelivery(child,options));
+    return deliveryPermit(...permits);
+   }
    if(graphBackend.has(value))return graphBackend.authorizeDelivery(value,options);
    if(productAnalysis.has(value))return productAnalysis.authorizeDelivery(value,options);
    if(scientificBackend.has(value))return scientificBackend.authorizeDelivery(value,options);
@@ -338,9 +345,13 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
    return value;
   },
   analysisContext(args,options={}){return productAnalysis.context(args,options);},
-  investigationContext({cutoff}={},options={}){
+  async investigationContext({cutoff}={},options={}){
    if(typeof cutoff!=='string'||!cutoff)fail('malformed','Investigation cutoff required');
-   return loadInvestigation({cutoff,purpose,projectionRefs,load:(product,projectionRef)=>productAnalysis.context({product,projectionRef,cutoff},options)});
+   parseTime(cutoff);const children=[];
+   const value=await loadInvestigation({cutoff,purpose,projectionRefs,load:async(product,projectionRef)=>{
+    const child=await productAnalysis.context({product,projectionRef,cutoff},options);children.push(child);return child;
+   }});
+   investigations.set(value,{children,digest:digest(value)});return value;
   },
   async query(params){
    for(const key of params.keys())if(!['product','cutoff','mode','limit','cursor','snapshot'].includes(key)||params.getAll(key).length!==1)fail('malformed','Unknown or duplicate parameter');

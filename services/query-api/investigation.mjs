@@ -9,7 +9,7 @@ export async function loadInvestigation({cutoff, purpose, projectionRefs, load})
       continue;
     }
     try {
-      presented[product] = await load(product, projectionRefs[product]);
+      presented[product] = {status:'retained', ...await load(product, projectionRefs[product])};
     } catch (error) {
       if (error?.code === 'rights-blocked') throw error;
       presented[product] = {status: 'unavailable', reason: error?.code || error?.message || 'unavailable'};

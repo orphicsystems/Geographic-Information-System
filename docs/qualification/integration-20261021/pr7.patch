@@ -1,0 +1,390 @@
+diff --git a/apps/map-workbench/app.ts b/apps/map-workbench/app.ts
+index df9a6a3..a6fa2d9 100644
+--- a/apps/map-workbench/app.ts
++++ b/apps/map-workbench/app.ts
+@@ -19,6 +19,8 @@ import {readDetails,renderReadDetails} from './retrieval-details.ts';
+ import {MapLifecycle} from './lifecycle.ts';
+ import {pinnedAnnotationRows,renderPinnedAnnotations} from './pinned-annotations.ts';
+ import {defaultLayerPresentation,presentationOf} from '../../contracts/map-workbench/layer-presentation.ts';
++import {recordLabel} from '../../contracts/map-workbench/results.ts';
++import {semanticMatch,semanticView} from '../../contracts/map-workbench/semantic-filter.ts';
+ maplibregl.setWorkerUrl('/map-worker.js');
+ const el=(id:string)=>document.getElementById(id)!;
+ let sessionToken='',state:any,projection:any,previous:any,map:maplibregl.Map|undefined,swipe:SwipeControl|undefined,timeline:TimeSliderControl|undefined,requestGeneration=0,findingsContext:any=null,eventTail:Promise<unknown>=Promise.resolve(),applyingCamera=false;
+@@ -115,7 +117,11 @@ function renderRows(){
+  if(!projection)el('analysis').replaceChildren();
+  resultsPanel?.render();
+ }
+-function features(rows:any[]){return {type:'FeatureCollection' as const,features:rows.filter(r=>typeof r.longitude==='number'&&typeof r.latitude==='number').map(r=>({type:'Feature' as const,properties:{domainId:r.id},geometry:{type:'Point' as const,coordinates:[r.longitude,r.latitude]}}))};}
++function features(rows:any[],cutoff?:string){
++ const query=(el('search') as HTMLInputElement).value;
++ const shown=cutoff&&state?.product?rows.filter(r=>semanticMatch(r,semanticView({product:state.product,cutoff,query,evidenceTags:null}),recordLabel)):rows;
++ return {type:'FeatureCollection' as const,features:shown.filter(r=>typeof r.longitude==='number'&&typeof r.latitude==='number').map(r=>({type:'Feature' as const,properties:{domainId:r.id},geometry:{type:'Point' as const,coordinates:[r.longitude,r.latitude]}}))};
++}
+ function syncMap(){
+  annotationPanel?.sync();
+  if(!map?.isStyleLoaded())return;
+@@ -188,7 +194,7 @@ function startMap(){
+  try{
+   map=new maplibregl.Map({container:'map',center:[state.camera.longitude,state.camera.latitude],zoom:state.camera.zoom,style:{version:8,sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#e0ebec'}}]},attributionControl:false});
+   mapLifecycle=new MapLifecycle(map,status);
+-  refreshMapLayers=mapLifecycle.localPointLayers(name=>features(name==='records'?projection?.rows??[]:previous?.rows??[]),()=>state.layers?.length?presentationOf(state.layers):defaultLayerPresentation());
++  refreshMapLayers=mapLifecycle.localPointLayers(name=>features(name==='records'?projection?.rows??[]:previous?.rows??[],name==='records'?projection?.cutoff:previous?.cutoff),()=>state.layers?.length?presentationOf(state.layers):defaultLayerPresentation());
+   mapLifecycle.listen('moveend',()=>{
+    if(applyingCamera||!map||!projection)return;
+    const c=map.getCenter(),camera={longitude:((c.lng+180)%360+360)%360-180,latitude:c.lat,zoom:map.getZoom()};
+@@ -204,7 +210,7 @@ function startMap(){
+   });
+  }catch(e){status('Map unavailable · structured results remain available.');}
+ }
+-el('refresh').onclick=()=>void load();el('search').oninput=()=>{resultsPanel?.resetWindow();renderRows();};
++el('refresh').onclick=()=>void load();el('search').oninput=()=>{resultsPanel?.resetWindow();renderRows();refreshMapLayers?.();domainGraphPanel?.syncFilter();productCharts?.syncFilter();scientificPanel?.syncFilter();executionPanel?.syncFilter();};
+ el('cutoff').oninput=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate('Cutoff changed; load the requested revision to inspect its sources.');stopTime();};
+ el('product').onchange=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate();stopTime();status('Product selection changed; load the requested revision.');};
+ el('available-times').onchange=()=>{const value=(el('available-times') as HTMLSelectElement).value;if(value){(el('cutoff') as HTMLInputElement).value=value;void load();}};
+@@ -302,11 +308,11 @@ async function saveNarrativeStep(action:'append'|'replace',index?:number,parentR
+ }catch(e){el('narrative-status').textContent='Step could not be saved · '+String(e);}});}
+ el('narrative-append').onclick=()=>void saveNarrativeStep('append');
+ el('compare').onclick=()=>{if(!previous){status('Load another revision before comparison.');return;}try{el('comparison').textContent=JSON.stringify(compareProjections(previous,projection),null,2);if(map){if(swipe){mapLifecycle?.removeControl('comparison');swipe=undefined;}else{swipe=new SwipeControl({leftLayers:['previous'],rightLayers:['records'],showPanel:false,basemapLayerIds:['background']});mapLifecycle?.control('comparison',swipe);}}}catch(e){status(String(e));}};
+-executionPanel=new ExecutionPanel(()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration}),api);
++executionPanel=new ExecutionPanel(()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration,query:(el('search') as HTMLInputElement).value}),api);
+ resultsPanel=new ResultsPanel(el('results'),el('rows'),el('search') as HTMLInputElement,()=>({projection,access:accessGeneration,selectedId:state?.selectedId??null}),id=>void select(id));
+-domainGraphPanel=new DomainGraphPanel(el('domain-graph'),()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration}),api);
+-scientificPanel=new ScientificPanel(()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration}),api);
+-productCharts=new ProductCharts(el('product-charts'),el('analysis'),()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration,selectedId:state?.selectedId??null}),api,id=>void select(id));
++domainGraphPanel=new DomainGraphPanel(el('domain-graph'),()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration,query:(el('search') as HTMLInputElement).value}),api);
++scientificPanel=new ScientificPanel(()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration,query:(el('search') as HTMLInputElement).value}),api);
++productCharts=new ProductCharts(el('product-charts'),el('analysis'),()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration,selectedId:state?.selectedId??null,query:(el('search') as HTMLInputElement).value}),api,id=>void select(id));
+ retainedSourcePanel=new RetainedSourcePanel(
+  ()=>({projection,comparison:previous,product:state?.product,generation:requestGeneration,access:accessGeneration}),
+  api,retainedSourceBytes(()=>sessionToken,appController.signal,accessFailure),
+diff --git a/apps/map-workbench/domain-graph.ts b/apps/map-workbench/domain-graph.ts
+index 10d17c8..067a30f 100644
+--- a/apps/map-workbench/domain-graph.ts
++++ b/apps/map-workbench/domain-graph.ts
+@@ -1,8 +1,9 @@
+ import {domainGraph,graphRecord,verifyGraphContent} from '../../contracts/map-workbench/domain-graph.ts';
+ import {pinGraph,verifySavedGraph,savedGraph,type SavedGraph} from '../../contracts/map-workbench/saved-graph.ts';
+ import {browserDigest} from '../../contracts/browser-digest.ts';
++import {applySemanticVisibility,markSemantic} from './semantic-display.ts';
+ import {GraphReviewControls} from './graph-review-controls.ts';
+-type Context={projection:any;product:string;generation:number;access:number};
++type Context={projection:any;product:string;generation:number;access:number;query?:string};
+ type Api=(path:string,body?:unknown,timeout?:number,signal?:AbortSignal)=>Promise<any>;
+ export class DomainGraphPanel{
+  private enabled=false;private disposed=false;private epoch=0;private selection=0;
+@@ -77,16 +78,17 @@ export class DomainGraphPanel{
+     const line=document.createElementNS(ns,'line');for(const[k,v]of Object.entries({x1,y1,x2,y2}))line.setAttribute(k,String(v));
+     line.setAttribute('stroke','#64748b');line.setAttribute('stroke-dasharray','5 4');svg.append(line);
+    }
+-   for(const [i,n]of g.nodes.entries()){const [cx,cy]=positions.get(n.id)!;
++   for(const [i,n] of g.nodes.entries()){const [cx,cy]=positions.get(n.id)!;
++    const group=document.createElementNS(ns,'g');markSemantic(group,n.nodeType+': '+n.text,n.id);
+     const circle=document.createElementNS(ns,'circle');for(const[k,v]of Object.entries({cx,cy,r:16}))circle.setAttribute(k,String(v));
+-    circle.setAttribute('fill','#176b74');svg.append(circle);
++    circle.setAttribute('fill','#176b74');group.append(circle);
+     const label=document.createElementNS(ns,'text');label.setAttribute('x',String(cx));label.setAttribute('y',String(cy+34));
+-    label.setAttribute('text-anchor','middle');label.textContent=String(i+1)+'. '+n.nodeType;svg.append(label);
++    label.setAttribute('text-anchor','middle');label.textContent=String(i+1)+'. '+n.nodeType;group.append(label);svg.append(group);
+    }this.body.append(svg);this.note(this.body,'Layout is for navigation only. Dashed lines have no recorded inference basis.');
+    const list=document.createElement('ol');
+-   for(const n of g.nodes){const item=document.createElement('li');this.link(item,n.id,n.nodeType+': '+n.text,c,epoch);list.append(item);}this.body.append(list);
++   for(const n of g.nodes){const item=document.createElement('li');markSemantic(item,n.nodeType+': '+n.text,n.id);this.link(item,n.id,n.nodeType+': '+n.text,c,epoch);list.append(item);}this.body.append(list);
+    const relations=document.createElement('ul');
+-   for(const edge of g.relations){const item=document.createElement('li');
++   for(const edge of g.relations){const item=document.createElement('li');markSemantic(item,edge.sourceRef+' '+edge.relationType+' '+edge.targetRef,edge.id);
+     this.link(item,edge.id,edge.sourceRef+' → '+edge.relationType+' → '+edge.targetRef,c,epoch);
+     this.note(item,'Inference basis: not recorded · Review history: '+edge.reviewRefs.length+' · Active adjudication: not evaluated');
+     for(const id of edge.reviewRefs){const r=g.reviewHistory.find((x:any)=>x.id===id);
+@@ -99,10 +101,16 @@ export class DomainGraphPanel{
+    for(const r of g.records)this.link(disclosure,r.id,r.kind+' · '+r.id,c,epoch);
+    this.body.append(disclosure);
+    for(const s of g.limitations)this.note(this.body,s);
++   this.syncFilter();
+    if(expected)await this.inspect(expected.recordRef,c,epoch,expected);
+   }catch(error){if(this.matches(c,epoch)){this.graph=null;this.graphContext=undefined;this.review.invalidate(true);this.body.replaceChildren();this.clearInspector();this.status.textContent='Graph unavailable · '+String(error);}}
+   finally{if(this.matches(c,epoch))this.button.disabled=false;if(this.controller===controller)this.controller=undefined;}
+  }
++ syncFilter(){
++  const c=this.context();
++  if(this.graph&&c.projection&&this.graph.cutoff!==c.projection.cutoff){this.status.textContent='Graph as-of differs from the committed cutoff. Reload the graph.';return;}
++  applySemanticVisibility(this.host,c.query??'');
++ }
+  private clearInspector(){for(const b of this.links.keys())if(this.inspector.contains(b))this.links.delete(b);this.inspector.replaceChildren();}
+  private async inspect(ref:string,c:Context,epoch:number,saved?:SavedGraph){
+   const graph=this.graph;if(!graph)return;const sequence=++this.selection;this.detailController?.abort();
+diff --git a/apps/map-workbench/execution-panel.ts b/apps/map-workbench/execution-panel.ts
+index fd235bd..bb2a265 100644
+--- a/apps/map-workbench/execution-panel.ts
++++ b/apps/map-workbench/execution-panel.ts
+@@ -1,6 +1,7 @@
+ import {executionHistory,executionDetail,type ExecutionScope,type ExecutionSummary} from '../../contracts/map-workbench/executions.ts';
+ import {jsonWire} from '../../contracts/json-wire.ts';
+-type Context={projection:any;product:string;generation:number;access:number};
++import {applySemanticVisibility,markSemantic} from './semantic-display.ts';
++type Context={projection:any;product:string;generation:number;access:number;query?:string};
+ type Api=(path:string,body?:unknown,timeout?:number,signal?:AbortSignal)=>Promise<any>;
+ /** Local selection and read cancellation only; no execution or replay capability. */
+ export class ExecutionPanel{
+@@ -35,9 +36,10 @@ export class ExecutionPanel{
+    for(const entry of history.entries){
+     const li=document.createElement('li'),button=document.createElement('button');
+     button.textContent=entry.disposition+' · '+entry.createdAt+(entry.currentProjection?' · displayed result':'');
+-    button.dataset.occurrenceRef=entry.occurrenceRef;
++    button.dataset.occurrenceRef=entry.occurrenceRef;markSemantic(li,button.textContent??entry.occurrenceRef,entry.occurrenceRef);
+     button.onclick=()=>void this.inspect(c,scope,entry);li.append(button);this.list.append(li);
+    }
++   this.syncFilter();
+    this.limits.textContent=history.limitations.join(' ');
+   }catch{if(this.matches(c,epoch))this.status.textContent='Retained execution history is unavailable at this cutoff or permission scope.';}
+   finally{if(this.matches(c,epoch)){this.button.disabled=false;this.controller=undefined;}}
+@@ -67,5 +69,6 @@ export class ExecutionPanel{
+   }catch{if(this.matches(c,epoch)){this.detail.replaceChildren();this.status.textContent='Selected execution is unavailable; reload history for the current view.';}}
+   finally{if(this.matches(c,epoch)){this.button.disabled=false;this.controller=undefined;}}
+  }
++ syncFilter(){applySemanticVisibility(this.list,this.context().query??'');}
+  dispose(){this.disposed=true;this.invalidate();this.button.onclick=null;}
+ }
+diff --git a/apps/map-workbench/product-charts.ts b/apps/map-workbench/product-charts.ts
+index e658dd7..1b6a757 100644
+--- a/apps/map-workbench/product-charts.ts
++++ b/apps/map-workbench/product-charts.ts
+@@ -1,6 +1,7 @@
+ import {productAnalysis,shareBar,materialSelection} from '../../contracts/map-workbench/product-analysis.ts';
+ import {corridorTracks,trackClock,corridorAxes,type CorridorAxis,type TrackClock} from '../../contracts/map-workbench/corridor-tracks.ts';
+-type Context={projection:any;product:string;generation:number;access:number;selectedId:string|null};
++import {applySemanticVisibility,markSemantic} from './semantic-display.ts';
++type Context={projection:any;product:string;generation:number;access:number;selectedId:string|null;query?:string};
+ type Api=(path:string,body?:unknown,timeout?:number,signal?:AbortSignal)=>Promise<any>;
+ export class ProductCharts{
+  private epoch=0;private disposed=false;private controller?:AbortController;
+@@ -71,7 +72,7 @@ export class ProductCharts{
+     :'No corridor reports occur in this retained analysis.';
+    previous.disabled=page===0;next.disabled=end===ordered.length;
+    for(const t of ordered.slice(start,end)){
+-    const row=t.original,tr=document.createElement('tr');tr.dataset.corridorRef=row.id;
++    const row=t.original,tr=document.createElement('tr');tr.dataset.corridorRef=row.id;markSemantic(tr,row.summary??row.id,row.id);
+     for(const value of [clockLabel(t.clock),row.id,classification(t.classification)]){
+      const td=document.createElement('td');td.textContent=value;tr.append(td);
+     }
+@@ -90,7 +91,7 @@ export class ProductCharts{
+     if(present.has(row.id))this.link(evidence,row.id,c,epoch);
+     else this.note(evidence,'This exact record is absent from the displayed input page.');
+     tr.append(clocks,evidence);body.append(tr);
+-   }this.syncSelection();
++   }this.syncSelection();this.syncFilter();
+   };
+   this.corridorSync=sync;
+   axis.onchange=()=>{if(this.matches(c,epoch)){ordered=corridorTracks(p,axis.value as CorridorAxis);page=0;render();}};
+@@ -129,7 +130,7 @@ export class ProductCharts{
+      const th=document.createElement('th');th.textContent=title;head.append(th);
+     }table.append(head);
+     for(const r of p.regions){
+-     const tr=document.createElement('tr');
++     const tr=document.createElement('tr');markSemantic(tr,r.region,r.region);
+      for(const value of [r.region,r.value+' '+p.unit,r.share??'Unavailable']){
+       const td=document.createElement('td');td.textContent=value;tr.append(td);
+      }
+@@ -147,6 +148,7 @@ export class ProductCharts{
+    }else if(c.product==='procurement'){
+     for(const o of p.opportunities){
+      const section=document.createElement('section'),title=document.createElement('h3');
++     markSemantic(section,o.identity.map((s:string|null)=>s||'').join(' '),o.identity.join('|')||'opportunity');
+      title.textContent=o.identity.map((s:string|null)=>s||'Unknown identity').join(' · ');section.append(title);
+      this.note(section,'Recorded status: '+o.status+' · Recorded actionable: '+String(o.actionable)
+       +' · Matched capabilities: '+(o.matchedCapabilities?.join(', ')||'None reported'));
+@@ -171,10 +173,11 @@ export class ProductCharts{
+     }
+     if(!p.opportunities.length)this.note(this.body,'No opportunities occur in this retained analysis.');
+    }else this.corridor(p,c,epoch);
+-   this.raw.textContent=JSON.stringify(v,null,2);this.syncSelection();
++   this.raw.textContent=JSON.stringify(v,null,2);this.syncSelection();this.syncFilter();
+   }catch{if(this.matches(c,epoch)){this.body.replaceChildren();this.raw.replaceChildren();
+    this.status.textContent='Pinned analysis is unavailable at this cutoff or permission scope.';}}
+   finally{if(this.matches(c,epoch)){this.controller=undefined;this.button.disabled=false;}}
+  }
++ syncFilter(){applySemanticVisibility(this.host,this.context().query??'');}
+  dispose(){this.disposed=true;this.invalidate();this.button.onclick=null;}
+ }
+diff --git a/apps/map-workbench/scientific-panel.ts b/apps/map-workbench/scientific-panel.ts
+index 08c8fa2..555f629 100644
+--- a/apps/map-workbench/scientific-panel.ts
++++ b/apps/map-workbench/scientific-panel.ts
+@@ -2,7 +2,8 @@ import {scientificHistory,scientificDetail,scientificStatus,
+  type ScientificScope,type ScientificHistory,type ScientificSummary} from '../../contracts/map-workbench/scientific.ts';
+ import {jsonWire} from '../../contracts/json-wire.ts';
+ import {pinScientific,verifySavedScientific,type SavedScientific} from '../../contracts/map-workbench/saved-scientific.ts';
+-type Context={projection:any;product:string;generation:number;access:number};
++import {applySemanticVisibility,markSemantic} from './semantic-display.ts';
++type Context={projection:any;product:string;generation:number;access:number;query?:string};
+ type Api=(path:string,body?:unknown,timeout?:number,signal?:AbortSignal)=>Promise<any>;
+ 
+ /** Owner-linked retained receipts. All controls select or reload existing evidence. */
+@@ -62,9 +63,10 @@ export class ScientificPanel{
+    for(const entry of history.entries){
+     const li=document.createElement('li'),button=document.createElement('button');
+     button.textContent=scientificStatus(entry)+' · '+entry.operationId+' · '+entry.occurrenceRef;
+-    button.dataset.occurrenceRef=entry.occurrenceRef;
++    button.dataset.occurrenceRef=entry.occurrenceRef;markSemantic(li,button.textContent??entry.occurrenceRef,entry.occurrenceRef);
+     button.onclick=()=>void this.inspect(c,scope,history,response,entry);li.append(button);this.list.append(li);
+    }
++   this.syncFilter();
+    this.limitations.textContent=history.limitations.join(' ');
+    if(saved){
+     const entry=history.entries.find(e=>e.occurrenceRef===saved.entry.occurrenceRef);
+@@ -130,5 +132,6 @@ export class ScientificPanel{
+    if(this.matches(c,epoch)){this.detail.replaceChildren();this.status.textContent='Selected scientific result is unavailable. Reload history for the current view.';}
+   }finally{if(this.matches(c,epoch)){this.controller=undefined;this.button.disabled=false;}}
+  }
++ syncFilter(){applySemanticVisibility(this.list,this.context().query??'');}
+  dispose(){this.disposed=true;this.invalidate();this.button.onclick=null;}
+ }
+diff --git a/apps/map-workbench/semantic-display.ts b/apps/map-workbench/semantic-display.ts
+new file mode 100644
+index 0000000..be178f0
+--- /dev/null
++++ b/apps/map-workbench/semantic-display.ts
+@@ -0,0 +1,19 @@
++/** Browser display binding for the shared semantic filter. Not admission. */
++import {semanticTextMatch} from '../../contracts/map-workbench/semantic-filter.ts';
++
++export function markSemantic(el: Element, label: string, id: string) {
++  el.setAttribute('data-semantic-label', label);
++  el.setAttribute('data-semantic-id', id);
++}
++
++export function applySemanticVisibility(root: ParentNode, query: string) {
++  let shown = 0, total = 0;
++  for (const el of root.querySelectorAll('[data-semantic-id]')) {
++    total++;
++    const match = semanticTextMatch(el.getAttribute('data-semantic-label') ?? '', el.getAttribute('data-semantic-id') ?? '', query);
++    if (match) shown++;
++    if (el instanceof SVGElement) el.style.display = match ? '' : 'none';
++    else (el as HTMLElement).hidden = !match;
++  }
++  return {shown, total};
++}
+diff --git a/contracts/map-workbench/results.ts b/contracts/map-workbench/results.ts
+index e4783bf..d3cfaca 100644
+--- a/contracts/map-workbench/results.ts
++++ b/contracts/map-workbench/results.ts
+@@ -1,5 +1,6 @@
+ /** Presentation over one original bounded page; never a freshness or coverage judgment. */
+ import {mapTime} from './time.ts';
++import {semanticTextMatch} from './semantic-filter.ts';
+ export type ResultSort='record'|'status'|'usable'|'receipt-age';
+ export const resultSorts:ResultSort[]=['record','status','usable','receipt-age'];
+ export const ageGroups=['under-hour','hour-day','day-week','week-plus','unknown','unsupported','after-cutoff'] as const;
+@@ -46,7 +47,7 @@ export function resultOrder(rows:any[],sort:ResultSort,descending:boolean,cutoff
+    ||new TextEncoder().encode(row.id).length>256||ids.has(row.id))throw Error('results-display-identity');
+   ids.add(row.id);
+  }
+- const needle=query.toLowerCase(),indices=rows.map((_,i)=>i).filter(i=>(recordLabel(rows[i])+' '+rows[i].id).toLowerCase().includes(needle));
++ const indices=rows.map((_,i)=>i).filter(i=>semanticTextMatch(recordLabel(rows[i]), rows[i].id, query));
+  const key=(row:any):string|number|null=>{
+   if(sort==='record')return known(recordLabel(row));
+   if(sort==='status')return known(resultStatus(row));
+diff --git a/contracts/map-workbench/semantic-filter.ts b/contracts/map-workbench/semantic-filter.ts
+new file mode 100644
+index 0000000..8b2890f
+--- /dev/null
++++ b/contracts/map-workbench/semantic-filter.ts
+@@ -0,0 +1,64 @@
++/** Shared semantic filter for one committed as-of. Display only; no admission or tag upgrade. */
++import {mapTime} from './time.ts';
++
++export const evidenceTags = ['VERIFIED', 'INFERRED', 'ASSUMED', 'DERIVED'] as const;
++export type EvidenceTag = typeof evidenceTags[number];
++export type SemanticView = {
++  schema: 'wls.semantic-filter.v1';
++  product: 'materials' | 'corridor' | 'procurement';
++  cutoff: string;
++  query: string;
++  evidenceTags: EvidenceTag[] | null;
++};
++
++const products = ['materials', 'corridor', 'procurement'];
++
++export function semanticQuery(query: unknown): string {
++  if (typeof query !== 'string' || !query.isWellFormed() || new TextEncoder().encode(query).length > 4096)
++    throw Error('semantic-query');
++  return query.toLowerCase();
++}
++
++export function semanticView(input: unknown): SemanticView {
++  const value = input as any;
++  if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('semantic-view');
++  if (!products.includes(value.product)) throw Error('semantic-view');
++  const cutoff = mapTime(value.cutoff, true);
++  const query = typeof value.query === 'string' ? value.query : (() => { throw Error('semantic-query'); })();
++  semanticQuery(query);
++  let tags: EvidenceTag[] | null = null;
++  if (value.evidenceTags !== null && value.evidenceTags !== undefined) {
++    if (!Array.isArray(value.evidenceTags) || value.evidenceTags.length > evidenceTags.length) throw Error('semantic-evidence-tag');
++    tags = value.evidenceTags.map((tag: unknown) => {
++      if (!evidenceTags.includes(tag as EvidenceTag)) throw Error('semantic-evidence-tag');
++      return tag as EvidenceTag;
++    });
++    if (new Set(tags).size !== tags.length) throw Error('semantic-evidence-tag');
++  }
++  return {schema: 'wls.semantic-filter.v1', product: value.product, cutoff, query, evidenceTags: tags};
++}
++
++export function semanticTextMatch(label: string, id: string, query: string): boolean {
++  return (label + ' ' + id).toLowerCase().includes(semanticQuery(query));
++}
++
++export function semanticMatch(record: any, view: SemanticView, label: (record: any) => string): boolean {
++  const committed = semanticView(view);
++  if (record?.cutoff !== undefined && record.cutoff !== null && record.cutoff !== committed.cutoff)
++    throw Error('semantic-as-of-diverged');
++  if (committed.evidenceTags) {
++    if (!committed.evidenceTags.includes(record?.evidenceTag)) return false;
++  }
++  return semanticTextMatch(label(record), String(record?.id ?? ''), committed.query);
++}
++
++export function coordinateSemanticViews(views: unknown[]): SemanticView {
++  if (!Array.isArray(views) || views.length < 1 || views.length > 8) throw Error('semantic-view');
++  const [first, ...rest] = views.map(semanticView);
++  for (const view of rest) {
++    if (view.product !== first.product || view.cutoff !== first.cutoff || view.query !== first.query
++      || JSON.stringify(view.evidenceTags) !== JSON.stringify(first.evidenceTags))
++      throw Error('semantic-view-diverged');
++  }
++  return first;
++}
+diff --git a/tests/semantic-filter.test.mjs b/tests/semantic-filter.test.mjs
+new file mode 100644
+index 0000000..4331302
+--- /dev/null
++++ b/tests/semantic-filter.test.mjs
+@@ -0,0 +1,28 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {resultOrder, recordLabel} from '../contracts/map-workbench/results.ts';
++import {coordinateSemanticViews, semanticMatch, semanticView} from '../contracts/map-workbench/semantic-filter.ts';
++
++const cutoff = '2026-10-21T13:40:00.000Z';
++const rows = [
++  {id: 'halifax', title: 'Halifax port count', evidenceTag: 'VERIFIED'},
++  {id: 'windsor', summary: 'Windsor wait', evidenceTag: 'INFERRED'},
++  {id: 'assumed-lane', title: 'Internal note', evidenceTag: 'ASSUMED'},
++];
++
++test('results and map use one query and one as-of', () => {
++  const view = semanticView({product: 'corridor', cutoff, query: 'Halifax', evidenceTags: null});
++  const ordered = resultOrder(rows, 'record', false, cutoff, view.query).map(i => rows[i].id);
++  const mapped = rows.filter(row => semanticMatch(row, view, recordLabel)).map(row => row.id);
++  assert.deepEqual(ordered, ['halifax']);
++  assert.deepEqual(mapped, ordered);
++  assert.throws(() => coordinateSemanticViews([view, {...view, cutoff: '2026-10-21T13:41:00.000Z'}]), /semantic-view-diverged/);
++});
++
++test('evidence tags filter without upgrade and a foreign cutoff is refused', () => {
++  const view = semanticView({product: 'corridor', cutoff, query: '', evidenceTags: ['VERIFIED']});
++  assert.deepEqual(rows.filter(row => semanticMatch(row, view, recordLabel)).map(row => row.id), ['halifax']);
++  assert.equal(rows[1].evidenceTag, 'INFERRED');
++  assert.throws(() => semanticMatch({id: 'late', cutoff: '2026-10-21T13:41:00.000Z'}, view, recordLabel), /semantic-as-of-diverged/);
++  assert.throws(() => semanticView({product: 'corridor', cutoff, query: '', evidenceTags: ['UNVERIFIED']}), /semantic-evidence-tag/);
++});
