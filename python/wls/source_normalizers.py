@@ -83,21 +83,45 @@ def eccc_water(raw,capture):
     return rows
 
 def comtrade(raw,capture):
+    from .material_profiles import GRADE_OR_STOCK, profile_for_source
     document=_json(raw);rows=[]
     if len(document['data'])>100:raise ValueError('trade-row-limit')
+    loaded,profile=profile_for_source(capture['sourceId'])
     for i,p in enumerate(document['data']):
-        if p['flowCode']!='M' or str(p['reporterCode'])!='124' or str(p['cmdCode'])!='390210' or p['classificationCode']!='H6':raise ValueError('unreviewed-trade-scope')
+        if p['flowCode']!=profile['flowCode'] or str(p['reporterCode'])!=profile['reporterCode']:raise ValueError('unreviewed-trade-scope')
+        try:codes=profile['editions'][p['classificationCode']]['codes']
+        except KeyError:raise ValueError('unreviewed-trade-scope') from None
+        found=[item for item in codes if item['cmdCode']==str(p['cmdCode'])]
+        if len(found)!=1:raise ValueError('unreviewed-trade-scope')
+        member=found[0]
+        if not profile['preserveHistoricalRow']:
+            if p['freqCode']!=profile['frequencyCode']:raise ValueError('unreviewed-trade-scope')
+            period=str(p['period'])
+            if not re.fullmatch(profile['periodPattern'], period):raise ValueError('unreviewed-trade-period')
+            if str(p['partnerCode']) not in profile['partners']['admittedCodes']:raise ValueError('unreviewed-trade-partner')
         value=p.get('primaryValue')
         row=base(raw,capture,i)
-        row.update(product='materials',kind='trade-aggregate',material='polypropylene-base-polymer',classification=p['classificationCode']+':'+p['cmdCode'],
-                   period=p['period'],frequency=p['freqCode'],unit='USD',value=str(value) if value is not None else None,
-                   region=None if p['partnerCode']==0 else 'comtrade:partner:'+str(p['partnerCode']),
-                   partnerCode=str(p['partnerCode']),reporterCode=str(p['reporterCode']),suppressed=value is None,
-                   aggregate=p.get('isAggregate'),reported=p.get('isReported'),
-                   netWeight={'value':str(p['netWgt']) if p.get('netWgt') is not None else None,'unit':'kg','estimated':p.get('isNetWgtEstimated')},
-                   support=[support(raw,pointer='/data/'+str(i))],latitude=None,longitude=None,
-                   summary='Canada imports, '+p['classificationCode']+' '+p['cmdCode']+', '+p['period']+': '+str(value)+' USD',
-                   limitations=['World total is not a regional breakdown or concentration denominator.','HS base polymer is not reinforced-compound grade or supplier capability.','Preview coverage and publisher publication time remain unqualified.'])
+        if profile['preserveHistoricalRow']:
+            row.update(product='materials',kind='trade-aggregate',material=member['materialId'],classification=p['classificationCode']+':'+p['cmdCode'],
+                       period=p['period'],frequency=p['freqCode'],unit='USD',value=str(value) if value is not None else None,
+                       region=None if p['partnerCode']==0 else 'comtrade:partner:'+str(p['partnerCode']),
+                       partnerCode=str(p['partnerCode']),reporterCode=str(p['reporterCode']),suppressed=value is None,
+                       aggregate=p.get('isAggregate'),reported=p.get('isReported'),
+                       netWeight={'value':str(p['netWgt']) if p.get('netWgt') is not None else None,'unit':'kg','estimated':p.get('isNetWgtEstimated')},
+                       support=[support(raw,pointer='/data/'+str(i))],latitude=None,longitude=None,
+                       summary='Canada imports, '+p['classificationCode']+' '+p['cmdCode']+', '+p['period']+': '+str(value)+' USD',
+                       limitations=['World total is not a regional breakdown or concentration denominator.','HS base polymer is not reinforced-compound grade or supplier capability.','Preview coverage and publisher publication time remain unqualified.'])
+        else:
+            row.update(product='materials',kind='trade-aggregate',productProfileId=profile['id'],productProfileVersion=loaded['profileVersion'],
+                       material=member['materialId'],materialRole=member['role'],gradeClaim=False,supplierStockClaim=False,
+                       classification=p['classificationCode']+':'+str(p['cmdCode']),
+                       period=str(p['period']),frequency=p['freqCode'],unit='USD',value=str(value) if value is not None else None,
+                       region=None,partnerCode=str(p['partnerCode']),reporterCode=str(p['reporterCode']),suppressed=value is None,
+                       aggregate=p.get('isAggregate'),reported=p.get('isReported'),
+                       netWeight={'value':str(p['netWgt']) if p.get('netWgt') is not None else None,'unit':'kg','estimated':p.get('isNetWgtEstimated')},
+                       support=[support(raw,pointer='/data/'+str(i))],latitude=None,longitude=None,
+                       summary='Canada imports, '+p['classificationCode']+' '+str(p['cmdCode'])+', '+str(p['period'])+': '+str(value)+' USD. '+GRADE_OR_STOCK,
+                       limitations=[GRADE_OR_STOCK,'World total is not a regional breakdown or concentration denominator.','Heading membership is not a concordance across HS editions. Cross-edition concordance is UNVERIFIED.','Preview coverage and publisher publication time remain unqualified.'])
         rows.append(row)
     return rows
 
@@ -199,7 +223,7 @@ def ted_notice(raw,capture):
         rows.append(row)
     return rows
 
-NORMALIZERS={'cbsa-waits':cbsa,'eccc-water':eccc_water,'comtrade-preview':comtrade,'gleif-identity':gleif,'ted-search':ted,'ted-notice':ted_notice}
+NORMALIZERS={'cbsa-waits':cbsa,'eccc-water':eccc_water,'comtrade-preview':comtrade,'comtrade-polyethylene':comtrade,'gleif-identity':gleif,'ted-search':ted,'ted-notice':ted_notice}
 def normalize(raw,capture):
     try:normalizer=NORMALIZERS[capture['sourceId']]
     except KeyError:raise ValueError('source-normalizer-unqualified')
@@ -283,7 +307,7 @@ def statcan_series(raw,capture):
                 summary='StatCan '+str(p['vectorId'])+' '+point['refPerRaw']+': '+(str(value) if value is not None else 'unavailable')+' (source scalar/unit require qualification)',
                 support=[support(raw,pointer='/'+str(series_index)+'/object/vectorDataPoint/'+str(j))],
                 analysisEligibility='blocked-unqualified-unit-classification-and-partner-breakdown',
-                limitations=['Broad chemical/plastic/rubber aggregate is not polypropylene or a grade.','Release time has no offset in the response; it is not converted into a publication instant.','Scalar code and decimal precision are retained separately, not applied without a qualified unit profile.','All-country total cannot be a partner concentration denominator.'])
+                limitations=['Broad chemical/plastic/rubber aggregate is not polypropylene, not polyethylene, and not a resin grade or supplier stock.','Release time has no offset in the response; it is not converted into a publication instant.','Scalar code and decimal precision are retained separately, not applied without a qualified unit profile.','All-country total cannot be a partner concentration denominator.'])
             rows.append(row)
     return rows
 

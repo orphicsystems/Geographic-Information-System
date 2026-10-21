@@ -1,5 +1,13 @@
 # Qualified development matrix and licensing inventory
 
+**Authoritative inventory:** [license-inventory.json](license-inventory.json), byte-checked against the vendored LICENSE files. This section supersedes the contradictory cells below. No root LICENSE is chosen here. That decision remains the owner's.
+
+FrameMapper `adapters/framemapper/LICENSE` is GNU GPL-3.0. It is not AGPL-3.0. A later note called that vendored text AGPL. The heading was re-read: GNU GENERAL PUBLIC LICENSE, Version 3, 29 June 2007. The only Affero wording is GPL section 13, which is not the grant. NCP `adapters/vendor/ncp/LICENSE` and Recompiler `adapters/vendor/recompiler/LICENSE` are AGPL-3.0. `docs/reference-inventory/planned-manifest.json` records those three under `github.com/notationsystems` repositories. That is the documented origin. Ownership confirmation remains an owner decision. Ledger `adapters/vendor/ledger` and the nested SCOUT tree `adapters/vendor/data-intake/vendor/scout-retrieval-agent` have no LICENSE, COPYING, or NOTICE file. Their permission is unlicensed/unknown, and redistribution stays blocked. Selected code from all five is vendored. An earlier table said that code had not been copied. Those sentences are withdrawn.
+
+`requirements.hashed.lock` pins 14 distributions, each with one sha256. `docs/qualification/current/wheelhouse.json` lists 13 wheels. pypdf is the fourteenth lock pin and is not a wheelhouse.json entry. The earlier "all 12 wheel files", "wheelhouse contains 14 distributions", and "pins versions, not hashes" sentences are withdrawn.
+
+
+
 Observed environment: Linux x86_64, Python 3.12.14, Node 24.19.0,
 Rust/Cargo 1.90.0. Native Bevy 0.17.2 resolves Bevy subcrates 0.17.3 through
 the committed Cargo.lock; bevy_egui is 0.38.0 and egui is 0.33.3. This is a
@@ -20,15 +28,16 @@ Xvfb uses a transient authenticated display and is stopped by the harness.
 
 | Reference | Boundary in this checkpoint |
 |---|---|
-| Estimator Bench / Apache-2.0 | Source-reviewed; original upstream tests executed; no code vendored |
-| Globe / GPL-3.0 | Source-reviewed; original view/recheck/scene tests executed; WLS semantic tests separately implemented |
-| FrameMapper / GPL-3.0 plus notices | Source-reviewed; no code or frontend write surface copied |
-| Recompiler / AGPL-3.0 | Source-reviewed; original affine suite executed; native digest distinction checked; no code vendored |
-| RustGIS / Apache-2.0 | Inventory only; lower-worker integration not performed; renderer excluded |
-| GeoAI / MIT plus model/data terms | Inventory only; no model, Torch/GDAL environment or imagery activated |
-| Data Intake / Apache-2.0 | Pinned request/result/orchestrator/license/package source reviewed; runtime not installed |
-| NCP / AGPL-3.0 root | Pinned documentation and license reviewed; runtime/provider binding not installed |
-| Ledger | Supplemental archive matches pinned commit comment, but comment is not Git proof. No root LICENSE found; no code copied or distribution clearance asserted |
+| Estimator Bench / Apache-2.0 | `adapters/vendor/bench/LICENSE` is Apache-2.0. Code is vendored. The earlier claim that no code was vendored is withdrawn. |
+| Globe / GPL-3.0 | Source-reviewed; original view/recheck/scene tests executed; WLS semantic tests separately implemented. No Globe tree is vendored under `adapters/`. |
+| FrameMapper / GPL-3.0 | `adapters/framemapper/LICENSE` is GNU GPL-3.0, not AGPL. The industrial quality validator is vendored. The earlier claim that no code was copied is withdrawn. |
+| Recompiler / AGPL-3.0 | `adapters/vendor/recompiler/LICENSE` is AGPL-3.0. Code is vendored. The earlier claim that no code was vendored is withdrawn. |
+| RustGIS / Apache-2.0 | `adapters/rustgis-geom/LICENSE` and `adapters/vendor/rustgis-cog/LICENSE` are Apache-2.0. Geometry code is vendored. The renderer stays excluded. |
+| GeoAI / MIT plus model/data terms | No GeoAI LICENSE is vendored under `adapters/`. No model, Torch/GDAL environment or imagery is activated. |
+| Data Intake / Apache-2.0 | `adapters/vendor/data-intake/LICENSE` is Apache-2.0 and selected runtime code is vendored. The nested SCOUT tree has no LICENSE. |
+| NCP / AGPL-3.0 | `adapters/vendor/ncp/LICENSE` is AGPL-3.0 and code is vendored. |
+| Ledger | `adapters/vendor/ledger` has no LICENSE. Selected source is vendored. Permission is unlicensed/unknown. Distribution remains blocked. |
+| SCOUT | `adapters/vendor/data-intake/vendor/scout-retrieval-agent` has no LICENSE. Permission is unlicensed/unknown. Redistribution remains blocked. |
 
 Original WLS source remains private development content. No new public license
 or combined distribution permission is granted here. Upstream numerical code
@@ -40,8 +49,7 @@ record the selected dependency versions. Built-in egui fonts follow their
 packaged notices. No external map tiles, imagery, icons, models or fonts are used.
 The synthetic text and schematic geometry were authored for this fixture.
 
-The Python lock currently pins versions, not a complete offline wheelhouse with
-artifact hashes. A reproducible offline distribution remains T43 work. No CI
+`requirements.hashed.lock` pins a sha256 for each listed distribution. A reproducible offline distribution remains T43 work. No CI
 workflow was activated and no install-time scripts were enabled for npm.
 
 ## Current continuation (supersedes earlier integration inventory)
@@ -56,7 +64,7 @@ tree have no reviewed root licence; distribution/deployment clearance remains op
 Node dependencies now pin MCP SDK 1.32.1 and esbuild 0.28.2 after the audit fixes,
 plus PGlite 0.5.8, drizzle-orm 0.45.2 and zod 4.4.3. Python adds numpy 2.4.3 for the
 actual NCP contract runtime. requirements.hashed.lock and current/wheelhouse.json bind
-all 12 Linux/CPython3.12 wheel files. These bytes were installed offline in a source-only
+the 14 lock pins and the 13 wheelhouse.json entries named above. These bytes were installed offline in a source-only
 copy. This is one-platform reproduction with provisioned caches, not universal portability.
 Private manual CI is configured but no runner execution is claimed.
 
@@ -65,7 +73,7 @@ Private manual CI is configured but no runner execution is claimed.
 The additive static PDF operation pins pypdf 6.21.1 (BSD-3-Clause), exact wheel
 SHA-256 and all 59 installed Python source files. Its notice is retained in
 `pypdf-LICENSE.txt`; no PDF renderer, OCR or implicit model dependency is enabled.
-The current hashed Linux/Python 3.12 wheelhouse contains 14 distributions. Current
+The wheelhouse file lists 13 wheels. The hashed lock lists 14 pins, including pypdf. Current
 qualification receipts distinguish this checkpoint from older counts above.
 
 The current cloud machine builds and tests the full Rust workspace, including

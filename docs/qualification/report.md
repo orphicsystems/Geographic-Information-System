@@ -1,3 +1,5 @@
+> **Checkpoint.** This report is not the current status index. The 464/284/246 and 437/251/228 figures below belong to the checkpoints that wrote them. The sentence that says there are 17 core registered operations is also this checkpoint's count. `python/wls/ncp.py` now registers 23 operations; the reconciliation is in [the current status index](../status/current.md).
+
 Current continuation: [PDF, fixed capture, private narratives and actual map lifecycle](full-continuation/report.md). Earlier sections below retain their original scope.
 
 # Current validated extension

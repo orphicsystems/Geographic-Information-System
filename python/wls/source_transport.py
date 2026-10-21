@@ -14,6 +14,7 @@ import threading
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPSHandler, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
+from .material_profiles import historical_comtrade_preview_url
 
 @dataclass(frozen=True)
 class Endpoint:
@@ -51,7 +52,7 @@ ENDPOINTS={
     'gleif-terms':Endpoint('https://www.gleif.org/en/meta/lei-data-terms-of-use/','terms','text/html'),
     'statcan-trade':Endpoint('https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210017501','materials','text/html'),
     'statcan-terms':Endpoint('https://www.statcan.gc.ca/en/terms-conditions/open-licence','terms','text/html'),
-    'comtrade-preview':Endpoint('https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=124&cmdCode=390210&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&maxRecords=100','materials','application/json'),
+    'comtrade-preview':Endpoint(historical_comtrade_preview_url(),'materials','application/json'),
     'comtrade-terms':Endpoint('https://uncomtrade.org/docs/policy-on-comtrade-data-use/','terms','text/html'),
     'comtrade-redistribution':Endpoint('https://uncomtrade.org/docs/re-dissemination-of-data/','terms','text/html'),
     'ted-terms':Endpoint('https://ted.europa.eu/en/legal-notice','terms','text/html'),

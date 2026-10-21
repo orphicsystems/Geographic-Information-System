@@ -34,9 +34,10 @@ there is no inferred attachment digest or claim that its requirements were read.
 exact retained captures and source evidence. Its six action gates, product/purpose
 scope and reviewer fields remain unqualified. It cannot authorize collection,
 commercial use, redistribution, ACL access or admission. The STB metadata currently
-has null licence fields. The retained Seaway terms discuss unchanged distribution;
-that is recorded for scope review rather than treated as universal transformation
-permission. EPA service documentation was captured; the separate terms transport
+has null licence fields. The retained `seaway-terms` capture is the publisher privacy policy at
+`https://greatlakes-seaway.com/en/privacy-policy/`. The endpoint id is unchanged
+so the capture binding still matches. Reuse terms are UNVERIFIED. An ownership
+paragraph inside that privacy policy is not a reviewed reuse instrument. EPA service documentation was captured; the separate terms transport
 returned HTTP 503 and its failure receipt is retained. Official terms were also
 inspected through the linked primary page, without substituting that browser
 representation for a successful exact-byte collector receipt.
@@ -46,7 +47,7 @@ Primary references inspected on 19 October 2026:
 - [STB rail service reports](https://www.stb.gov/reports-data/rail-service-data/)
   and [EP 724 portal metadata](https://opendata.stb.gov/api/explore/v2.1/catalog/datasets/ep724-public-data).
 - [Seaway notices](https://greatlakes-seaway.com/en/news-and-information/notices/seaway-notices/)
-  and [site terms](https://greatlakes-seaway.com/en/privacy-policy/).
+  and the [privacy policy](https://greatlakes-seaway.com/en/privacy-policy/) captured under the id `seaway-terms`. Reuse terms remain UNVERIFIED.
 - [EPA ECHO services](https://echo.epa.gov/tools/web-services)
   and [EPA disclaimers](https://www.epa.gov/web-policies-and-procedures/epa-disclaimers).
 - [TED eForms 1.13 schema, procurement documents §8.3.12](https://docs.ted.europa.eu/eforms/1.13/schema/all-in-one.html).

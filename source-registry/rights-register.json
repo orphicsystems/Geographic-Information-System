@@ -1,0 +1,31 @@
+{
+  "schema": "wls.source-rights-register.v1",
+  "role": "register-not-a-grant",
+  "entries": [
+    {
+      "sourceId": "seaway-terms",
+      "documentClass": "privacy-policy",
+      "url": "https://greatlakes-seaway.com/en/privacy-policy/",
+      "retainedCapture": "fixtures/recorded-source/seaway-terms.capture.json",
+      "retainedBytes": "fixtures/recorded-source/seaway-terms.raw",
+      "endpointIdUnchanged": true,
+      "reuseTerms": "UNVERIFIED",
+      "note": "The registered endpoint id remains seaway-terms so the retained capture binding stays valid. The URL is the publisher privacy policy. An ownership paragraph inside that page is not a reviewed reuse instrument. No reuse terms were selected or fetched by this register."
+    },
+    {
+      "sourceId": "comtrade-preview",
+      "documentClass": "committed-publisher-bytes",
+      "publisher": "United Nations Comtrade",
+      "paths": [
+        "fixtures/recorded-source/comtrade-preview.raw",
+        "fixtures/recorded-source/comtrade-preview.capture.json"
+      ],
+      "profile": "polypropylene-historical",
+      "classification": "H6:390210",
+      "redistribution": "UNVERIFIED",
+      "commercialUse": "UNVERIFIED",
+      "remediationPlan": "docs/source-rights/comtrade-remediation.md",
+      "note": "These committed preview-response bytes stay under the historical polypropylene profile. They are not relabeled as polyethylene. Policy URLs are registered on the transport and no terms-page bytes are retained in fixtures."
+    }
+  ]
+}

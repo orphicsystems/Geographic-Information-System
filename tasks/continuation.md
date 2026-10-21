@@ -252,31 +252,39 @@ trained model, actual-source rights decision, public release or numerical/physic
 claim is fabricated. The entire order remains active and unaccepted.
 
 
-## Unmerged attachment inspection draft
+## Attachment inspection draft (checkpoint)
 
-The `codex/bounded-attachment-draft` branch contains a tested review checkpoint.
-Consult its `docs/qualification/attachments/report.md` and `verification.json`
+The `codex/bounded-attachment-draft` branch contained this review checkpoint.
+Its tree now matches `main` at `b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81`.
+Consult `docs/qualification/attachments/report.md` and `verification.json`
 before duplicating or extending the work. It adds owner-only bounded retained
 text/ZIP inspection through the existing Ledger/NCP path, exact original/decoded
 byte identities, whole-input quarantine, cancellation and current-access-fenced
-reopening without execution. PDF remains explicitly not enabled. The packet
+reopening without execution. That draft's text/ZIP operation left PDF extraction
+disabled. That sentence is not the current pin: `pypdf==6.21.1` is in
+`requirements.lock` and `requirements.hashed.lock`, and
+`wls.attachment.inspect-pdf.v1` is registered in `python/wls/ncp.py`. The packet
 fixture clock is fixed while its explicit expiry check is retained.
 
 The draft passed 429 Python tests, 292 Node tests, type checking and 154 upstream
 pins. All 104 tasks/32 D1 sections remain; release remains NO-GO. These are local
 authored-fixture checks. Full native/GUI, source-only reproduction, hosted CI and
 production/genuine-source acceptance were not rerun. The existing historical
-verification fields refer to their original checkpoint, not this unmerged draft.
+verification fields refer to their original checkpoint, not to the attachment
+draft recorded in this section.
 
-Next: review/integrate the draft, bind authorized notice/procedure/lot attachment
+The draft's own next step was to review and integrate it. That merge is recorded
+above. Do not treat this section as an open draft. The remaining work it named was
+to bind authorized notice/procedure/lot attachment
 captures, qualify a separate pinned bounded PDF profile and genuine revision pairs.
 Continue every independent source/material/entity, UI/narrative/plugin, D1
 model/index/temporal/spatial and production/recovery/release obligation above.
 GitHub Git read/write and expected-head pushes work. The initial REST metadata
 call returned Forbidden, but `gh api graphql` confirmed private visibility and
-repository ID 1424870323. Draft PR #1 is open at
-https://github.com/notationsystems/World-Logistics-System/pull/1. Use the working
-GraphQL/gh PR route; no new credentials or rights grants were created.
+repository ID 1424870323. Draft PR #1 merged as
+`b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81`:
+https://github.com/notationsystems/World-Logistics-System/pull/1. No new
+credentials or rights grants were created.
 
 ## PDF, private narrative and actual map lifecycle checkpoint
 

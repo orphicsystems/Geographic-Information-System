@@ -30,7 +30,14 @@
       "workPerformed": "Selected Linux Rust/Bevy/egui/Node/Python matrix built and pinned; dependency and license inventory recorded.",
       "evidence": "docs/qualification/toolchain-and-licenses.md",
       "commands": "See docs/qualification/commands.json for executed commands; none claimed for not-run tasks.",
-      "nextAction": "Complete distribution-level hash/wheelhouse/CI work at T43.",
+      "nextAction": "Historical pass retained. Re-review the vendored-code licence inventory under R02; this pass is not current distribution clearance. Complete distribution-level hash/wheelhouse/CI work at T43.",
+      "reReview": {
+        "required": true,
+        "topic": "licensing",
+        "historicalStatus": "pass",
+        "currentAcceptance": false,
+        "reason": "The historical pass recorded a licence inventory. Byte checks show vendored AGPL and unlicensed code, and early inventory rows contradicted later integration notes. The historical status value remains pass."
+      },
       "supplementalEvidence": {
         "tasks": [
           "F01"
@@ -48,7 +55,14 @@
       "workPerformed": "All three investigation charters defined with real geography and explicit hypothetical customer assumptions.",
       "evidence": "docs/product-charters.md",
       "commands": "See docs/qualification/commands.json for executed commands; none claimed for not-run tasks.",
-      "nextAction": "Qualify candidate source packs.",
+      "nextAction": "Historical pass retained. Re-review the TRADEWIND pilot scope under R01. The Chairman decided the pilot is polyethylene, HS 3901, for imports into Canada. The historical polypropylene charter is not that delivery.",
+      "reReview": {
+        "required": true,
+        "topic": "pilot-scope",
+        "historicalStatus": "pass",
+        "currentAcceptance": false,
+        "reason": "The historical pass chartered polypropylene. The Chairman's TRADEWIND decision is polyethylene, HS 3901, imports into Canada. The historical status value remains pass."
+      },
       "supplementalEvidence": {
         "tasks": [
           "F02"

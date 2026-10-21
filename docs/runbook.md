@@ -15,7 +15,7 @@ npm ci --ignore-scripts
 npm test
 npm run typecheck
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m pip install --require-hashes -r requirements.hashed.lock
 .venv/bin/python -m pytest tests/test_contracts.py -q
 cargo test --locked --offline --lib
 cargo build --locked --offline

@@ -1,0 +1,275 @@
+{
+  "schema": "wls.current-status-index.v1",
+  "role": "current-status-index",
+  "releaseDecision": "no-go",
+  "branch": "cursor/tradewind-profile-status-c7b8",
+  "baseBranch": "main",
+  "baseCommit": "b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81",
+  "indexCommit": null,
+  "ciClaimed": false,
+  "handoverBranch": "codex/project-work-order-2026-10-20",
+  "handoverBranchPolicy": "referenced, not modified",
+  "pilotDecision": {
+    "authority": "Chairman, Notation Systems",
+    "decidedOn": "2026-10-20",
+    "statement": "The TRADEWIND pilot is polyethylene, HS 3901, for imports into Canada.",
+    "basis": "Chairman decision. Not an audit inference.",
+    "profile": "contracts/materials/product-profiles.v1.json",
+    "activePilotProfileId": "tradewind-polyethylene"
+  },
+  "frozenManifest": {
+    "role": "checkpoint",
+    "sourceRevision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
+    "implementationCheckpoint": "13207eb4a8481f0f1e8c991a51725c252c7f15bd",
+    "mergedAs": "b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81",
+    "report": "docs/qualification/review-time/report.md",
+    "verification": "docs/qualification/review-time/verification.json",
+    "sourceFiles": 839,
+    "localStages": 9,
+    "pythonTests": 818,
+    "nodeTests": 1022,
+    "rustTests": 108,
+    "note": "These counts belong to that frozen checkpoint. They are not this branch's test results and they are not CI."
+  },
+  "releaseGateCheckpoint": {
+    "role": "checkpoint",
+    "path": "docs/qualification/current/release-gate.json",
+    "sourceRevision": "sha256:05f0db41f1d8e907f2c4029fcbf508cb99729b2d53a95ef468950d6761ec4fc7",
+    "openGates": 83,
+    "passGates": 33,
+    "totalGates": 116
+  },
+  "ledgerCounts": {
+    "tasks": 104,
+    "recordedPasses": 27,
+    "d1ReviewSections": 32,
+    "d1Open": 32,
+    "note": "Recorded passes are owning-ledger status values. T02 and T03 remain pass and require re-review. This is not effort, acceptance, or CI.",
+    "byFamily": {
+      "T": {"pass": 3, "partial": 42, "not-run": 3},
+      "F": {"pass": 24},
+      "M": {"partial": 27, "not-enabled": 5}
+    }
+  },
+  "reReview": [
+    {
+      "task": "T02",
+      "ledger": "docs/task-ledger.json",
+      "historicalStatus": "pass",
+      "topic": "licensing",
+      "currentAcceptance": false
+    },
+    {
+      "task": "T03",
+      "ledger": "docs/task-ledger.json",
+      "historicalStatus": "pass",
+      "topic": "pilot-scope",
+      "currentAcceptance": false
+    }
+  ],
+  "continuationState": {
+    "path": "tasks/continuation-state.json",
+    "lastImplementationCheckpoint": "13207eb4a8481f0f1e8c991a51725c252c7f15bd",
+    "implementationOnMain": "b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81",
+    "draftStatus": "merged",
+    "draftHistoricalStatus": "unmerged-review-draft",
+    "leaseAndScheduleUntouched": true,
+    "olderVerification": {
+      "role": "checkpoint",
+      "pythonTests": 408,
+      "nodeTests": 286,
+      "rustTests": 70,
+      "note": "These continuation-file counts are an earlier checkpoint. They are not the review-time freeze and not this branch."
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "docs/qualification/report.md",
+      "role": "checkpoint",
+      "note": "README now points here only as a checkpoint. Its 464/284/246 and 437/251/228 figures stay in that file as the figures of the checkpoints that wrote them."
+    },
+    {
+      "path": "docs/qualification/review-time/report.md",
+      "role": "checkpoint"
+    },
+    {
+      "path": "docs/qualification/review-time/verification.json",
+      "role": "checkpoint"
+    },
+    {
+      "path": "docs/qualification/current/release-gate.json",
+      "role": "checkpoint"
+    },
+    {
+      "path": "docs/qualification/ci-status.md",
+      "role": "checkpoint",
+      "note": "No workflow run is claimed."
+    },
+    {
+      "path": "tasks/continuation-state.json",
+      "role": "administrative-checkpoint",
+      "note": "Lease and schedule fields were not edited. Checkpoint identity and the merged-draft label were corrected."
+    }
+  ],
+  "historicalPolypropyleneCodeFiles": [
+    "tools/product_chart_fixture.mjs",
+    "tests/test_source_normalizers.py",
+    "tests/decisions.test.mjs",
+    "fixtures/recorded-source/README.md",
+    "fixtures/recorded-source/comtrade-preview.capture.json",
+    "fixtures/recorded-source/comtrade-preview.raw",
+    "contracts/golden-vectors/product-analysis-corpus.json",
+    "docs/qualification/product-charts/development/analysis-reads-02.log"
+  ],
+  "failures": [
+    {
+      "id": "clients-07",
+      "status": "not-in-this-tree",
+      "note": "The handover describes an uncommitted shared-review-time failure. Those paths are not on main at b8276d7. This branch does not reproduce that run and does not call it passed."
+    }
+  ],
+  "localRuns": [
+    {
+      "commit": "a0361af5b413e00e9a5def61672f244f0722a9c6",
+      "ci": false,
+      "python": "3.12.3",
+      "pytest": "8.4.2",
+      "pinnedPython": "3.12.14",
+      "command": "python3 -m pytest tests/test_material_profiles.py tests/test_governance_records.py tests/test_source_normalizers.py tests/test_order_audit.py tests/test_source_review.py tests/test_source_retry.py tests/test_rights.py -q",
+      "passed": 62,
+      "failed": 0,
+      "errors": 0,
+      "note": "Re-run on this commit. Not CI. The machine Python is 3.12.3; the pinned toolchain is 3.12.14 and was not changed."
+    },
+    {
+      "commit": "a0361af5b413e00e9a5def61672f244f0722a9c6",
+      "ci": false,
+      "python": "3.12.3",
+      "pytest": "8.4.2",
+      "command": "python3 -m pytest tests/test_*.py -q",
+      "passed": 628,
+      "failed": 93,
+      "errors": 111,
+      "elapsedSeconds": 17.51,
+      "note": "Run on the working tree committed as this SHA, immediately before the commit, with no further edits. Not CI. The interpreter was system Python 3.12.3 without the hashed requirements, without Node 24.19.0, and without the geospatial worker. The same command on the provisioned toolchain is recorded below."
+    },
+    {
+      "commit": "b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81",
+      "role": "baseline",
+      "ci": false,
+      "python": "3.12.14",
+      "pythonBuild": "3.12.14 (main, Sep 29 2026, 15:01:18) [Clang 22.1.3 ]",
+      "pytest": "8.4.2",
+      "command": "python -m pytest tests/test_*.py -q --tb=line",
+      "passed": 818,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSeconds": 87.35,
+      "failingTestIds": [],
+      "environment": {
+        "requirementsCommand": "uv pip install --python 3.12.14 --require-hashes -r requirements.hashed.lock",
+        "scipy": "1.16.3",
+        "pypdf": "6.21.1",
+        "numpy": "2.4.3",
+        "node": "v24.19.0",
+        "nodeExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "nodeDigest": "sha256:bc17c508ffeed0ec622934f9b7fa72f8e78da65350e63c3eceb56fa688aa5e12",
+        "nodeDigestMatchesReceipt": true,
+        "rustc": "1.90.0",
+        "nativeWorker": "cargo build --locked -p wls-geospatial-worker",
+        "framemapperBundleDigestMatchesReceipt": true
+      },
+      "note": "Baseline on main, in a separate worktree. Not CI. Locks and pins were not modified. The FrameMapper bundle was rebuilt and matched the committed digest; the committed receipt file was restored."
+    },
+    {
+      "commit": "07c27659a509ca63c88aa61c00db2044a24504dc",
+      "role": "pull-request-head",
+      "ci": false,
+      "python": "3.12.14",
+      "pythonBuild": "3.12.14 (main, Sep 29 2026, 15:01:18) [Clang 22.1.3 ]",
+      "pytest": "8.4.2",
+      "command": "python -m pytest tests/test_*.py -q --tb=line",
+      "passed": 833,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSeconds": 87.05,
+      "failingTestIds": [],
+      "passedOnBaselineFailedHere": [],
+      "failedHereNotOnBaseline": [],
+      "erroredHereNotOnBaseline": [],
+      "newPassingTests": 15,
+      "environment": {
+        "requirementsCommand": "uv pip install --python 3.12.14 --require-hashes -r requirements.hashed.lock",
+        "scipy": "1.16.3",
+        "pypdf": "6.21.1",
+        "numpy": "2.4.3",
+        "node": "v24.19.0",
+        "nodeExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "nodeDigest": "sha256:bc17c508ffeed0ec622934f9b7fa72f8e78da65350e63c3eceb56fa688aa5e12",
+        "nodeDigestMatchesReceipt": true,
+        "rustc": "1.90.0",
+        "nativeWorker": "cargo build --locked -p wls-geospatial-worker",
+        "framemapperBundleDigestMatchesReceipt": true
+      },
+      "note": "Same command and provisioned toolchain as the main baseline. Not CI. Every test that passed on b8276d7 also passed here. Fifteen tests exist only on this commit and passed. No regression."
+    }
+  ],
+  "verifiedRecords": {
+    "frameMapperLicense": {
+      "path": "adapters/framemapper/LICENSE",
+      "heading": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007",
+      "classification": "GPL-3.0",
+      "laterClaim": "A read-only note called this vendored text AGPL. The heading does not match that claim. Affero wording is GPL section 13."
+    },
+    "documentedOrigins": {
+      "record": "docs/reference-inventory/planned-manifest.json",
+      "repositories": {
+        "FrameMapper": "https://github.com/notationsystems/Notations-FrameMapper-RunTime",
+        "NCP": "https://github.com/notationsystems/Notations-Control-Protocol",
+        "Recompiler": "https://github.com/notationsystems/Notations-State-Recompiler"
+      },
+      "ownershipConfirmation": "owner-decision"
+    },
+    "unlicensedVendoredTrees": ["adapters/vendor/ledger", "adapters/vendor/data-intake/vendor/scout-retrieval-agent"],
+    "ncpOperations": {
+      "registry": "python/wls/ncp.py",
+      "field": "OPERATIONS",
+      "count": 23,
+      "optionalScientificRegistry": "python/wls/scientific_worker.py",
+      "optionalScientificCount": 8,
+      "olderCounts": {"integrationGates": 14, "qualificationReport": 17}
+    },
+    "architectureBaseline": {
+      "olderCitation": "602b3ea912b298a6e2216b7c1592d4c1ff5755ea",
+      "currentBase": "b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81"
+    },
+    "boundedAttachmentDraft": {
+      "branch": "codex/bounded-attachment-draft",
+      "commit": "dd38f000707e068369de430ddb688f34b951121c",
+      "treeMatchesMain": true,
+      "leaseFieldsEdited": false
+    },
+    "pythonInstall": {
+      "operatorRunbook": "docs/operations.md",
+      "file": "requirements.hashed.lock",
+      "flag": "--require-hashes",
+      "unhashedList": "requirements.lock"
+    }
+  },
+  "executionPackages": [
+    {"id": "R01", "status": "partial", "remaining": "Genuine polyethylene dossier, native and browser drilldown, and exact replay are still open."},
+    {"id": "R02", "status": "partial", "remaining": "Root licence is not chosen. AGPL and unlicensed component ownership is an owner decision. Distribution stays blocked where rights are unknown."},
+    {"id": "R03", "status": "partial", "remaining": "Seaway reuse terms remain UNVERIFIED. Comtrade redistribution remains UNVERIFIED. The remediation plan is not executed."},
+    {"id": "R04", "status": "open", "remaining": "No independent CI run, run URL, or self-hosted runner result is claimed."},
+    {"id": "R05", "status": "partial", "remaining": "Proposal only. Credential scope, the hourly schedule, commit identity, and any GitHub Pro upgrade remain owner actions."},
+    {"id": "R06", "status": "partial", "remaining": "Python tests/test_*.py passed locally on the pinned toolchain for main and for this branch. Node tests, Rust tests, and tools/qualify.py were not run. This is not CI."},
+    {"id": "R07", "status": "open", "remaining": "The shared review-time draft is not in this tree."},
+    {"id": "R08", "status": "open", "remaining": "Three genuine source-to-decision investigations are not accepted."},
+    {"id": "R09", "status": "open", "remaining": "All 32 D1 review sections remain open."},
+    {"id": "R10", "status": "open", "remaining": "Production storage, security, and recovery are not qualified."},
+    {"id": "R11", "status": "open", "remaining": "Named assistive technology and supported-host acceptance are absent."},
+    {"id": "R12", "status": "open", "remaining": "Release remains NO-GO."}
+  ]
+}

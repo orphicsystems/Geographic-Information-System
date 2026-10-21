@@ -1,0 +1,217 @@
+{
+  "schema": "wls.material-product-profiles.v1",
+  "profileVersion": "2026-10-20.1",
+  "activePilotProfileId": "tradewind-polyethylene",
+  "gradeOrStockClaimPermitted": false,
+  "gradeOrStockProhibition": "An HS heading or subheading is not proof of a resin grade or of supplier stock.",
+  "pilotDecision": {
+    "authority": "Chairman, Notation Systems",
+    "decidedOn": "2026-10-20",
+    "pilot": "TRADEWIND",
+    "material": "polyethylene",
+    "heading": "3901",
+    "flow": "imports",
+    "reporter": "Canada",
+    "statement": "The TRADEWIND pilot is polyethylene, HS 3901, for imports into Canada.",
+    "basis": "Chairman decision. Not an audit inference."
+  },
+  "comtradePreview": {
+    "baseUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS",
+    "partner2Code": "0",
+    "customsCode": "C00",
+    "motCode": "0",
+    "maxRecords": "100"
+  },
+  "sourceBindings": {
+    "comtrade-preview": "polypropylene-historical",
+    "comtrade-polyethylene": "tradewind-polyethylene"
+  },
+  "profiles": {
+    "polypropylene-historical": {
+      "id": "polypropylene-historical",
+      "role": "historical-capture",
+      "preserveHistoricalRow": true,
+      "gradeOrStockClaimPermitted": false,
+      "flowCode": "M",
+      "reporterCode": "124",
+      "frequencyCode": "A",
+      "fetchPeriods": ["2024"],
+      "partners": {
+        "admittedCodes": ["0"],
+        "worldAggregateCode": "0",
+        "worldAggregateIsConcentrationDenominator": false
+      },
+      "retainedPreview": {
+        "edition": "H6",
+        "cmdCode": "390210",
+        "period": "2024",
+        "partnerCode": "0"
+      },
+      "editions": {
+        "H6": {
+          "nomenclature": "HS 2022",
+          "codes": [
+            {
+              "cmdCode": "390210",
+              "materialId": "polypropylene-base-polymer",
+              "role": "historical-base-polymer",
+              "classificationText": "Polypropylene"
+            }
+          ]
+        }
+      },
+      "note": "Retained Canada import capture for HS H6:390210. This profile is not the TRADEWIND pilot and its rows are not relabeled."
+    },
+    "tradewind-polyethylene": {
+      "id": "tradewind-polyethylene",
+      "role": "active-pilot",
+      "pilot": "TRADEWIND",
+      "preserveHistoricalRow": false,
+      "gradeOrStockClaimPermitted": false,
+      "flowCode": "M",
+      "reporterCode": "124",
+      "reporter": "Canada",
+      "frequencyCode": "A",
+      "periodPattern": "^[0-9]{4}$",
+      "periodQualification": "Annual calendar-year format only. No polyethylene vintage is a retained capture.",
+      "concordance": "UNVERIFIED",
+      "concordanceNote": "Subheading membership is listed from the published HS nomenclature for each edition. No WLS-reviewed WCO correlation table is retained. Movement of trade between 390190 and 390140 across editions is UNVERIFIED.",
+      "partners": {
+        "admittedCodes": ["0"],
+        "worldAggregateCode": "0",
+        "worldAggregateIsConcentrationDenominator": false
+      },
+      "units": {
+        "primaryValue": {
+          "unit": "USD",
+          "meaning": "Comtrade primary trade value",
+          "qualifiedMass": false
+        },
+        "netWeight": {
+          "unit": "kg",
+          "meaning": "Comtrade netWgt field",
+          "estimatedIsQualifiedMass": false
+        }
+      },
+      "editions": {
+        "H4": {
+          "nomenclature": "HS 2012",
+          "codes": [
+            {
+              "cmdCode": "3901",
+              "materialId": "tradewind:heading-3901:aggregate",
+              "role": "heading-aggregate",
+              "classificationText": "Polymers of ethylene, in primary forms"
+            },
+            {
+              "cmdCode": "390110",
+              "materialId": "tradewind:polyethylene:specific-gravity-below-0.94",
+              "role": "specific-gravity-band",
+              "classificationText": "Polyethylene having a specific gravity of less than 0.94"
+            },
+            {
+              "cmdCode": "390120",
+              "materialId": "tradewind:polyethylene:specific-gravity-at-least-0.94",
+              "role": "specific-gravity-band",
+              "classificationText": "Polyethylene having a specific gravity of 0.94 or more"
+            },
+            {
+              "cmdCode": "390130",
+              "materialId": "tradewind:heading-3901:ethylene-vinyl-acetate-copolymer",
+              "role": "heading-member",
+              "classificationText": "Ethylene-vinyl acetate copolymers"
+            },
+            {
+              "cmdCode": "390190",
+              "materialId": "tradewind:heading-3901:residual-other",
+              "role": "heading-member",
+              "classificationText": "Other"
+            }
+          ]
+        },
+        "H5": {
+          "nomenclature": "HS 2017",
+          "codes": [
+            {
+              "cmdCode": "3901",
+              "materialId": "tradewind:heading-3901:aggregate",
+              "role": "heading-aggregate",
+              "classificationText": "Polymers of ethylene, in primary forms"
+            },
+            {
+              "cmdCode": "390110",
+              "materialId": "tradewind:polyethylene:specific-gravity-below-0.94",
+              "role": "specific-gravity-band",
+              "classificationText": "Polyethylene having a specific gravity of less than 0.94"
+            },
+            {
+              "cmdCode": "390120",
+              "materialId": "tradewind:polyethylene:specific-gravity-at-least-0.94",
+              "role": "specific-gravity-band",
+              "classificationText": "Polyethylene having a specific gravity of 0.94 or more"
+            },
+            {
+              "cmdCode": "390130",
+              "materialId": "tradewind:heading-3901:ethylene-vinyl-acetate-copolymer",
+              "role": "heading-member",
+              "classificationText": "Ethylene-vinyl acetate copolymers"
+            },
+            {
+              "cmdCode": "390140",
+              "materialId": "tradewind:heading-3901:ethylene-alpha-olefin-copolymer",
+              "role": "heading-member",
+              "classificationText": "Ethylene-alpha-olefin copolymers, having a specific gravity of less than 0.94"
+            },
+            {
+              "cmdCode": "390190",
+              "materialId": "tradewind:heading-3901:residual-other",
+              "role": "heading-member",
+              "classificationText": "Other"
+            }
+          ]
+        },
+        "H6": {
+          "nomenclature": "HS 2022",
+          "codes": [
+            {
+              "cmdCode": "3901",
+              "materialId": "tradewind:heading-3901:aggregate",
+              "role": "heading-aggregate",
+              "classificationText": "Polymers of ethylene, in primary forms"
+            },
+            {
+              "cmdCode": "390110",
+              "materialId": "tradewind:polyethylene:specific-gravity-below-0.94",
+              "role": "specific-gravity-band",
+              "classificationText": "Polyethylene having a specific gravity of less than 0.94"
+            },
+            {
+              "cmdCode": "390120",
+              "materialId": "tradewind:polyethylene:specific-gravity-at-least-0.94",
+              "role": "specific-gravity-band",
+              "classificationText": "Polyethylene having a specific gravity of 0.94 or more"
+            },
+            {
+              "cmdCode": "390130",
+              "materialId": "tradewind:heading-3901:ethylene-vinyl-acetate-copolymer",
+              "role": "heading-member",
+              "classificationText": "Ethylene-vinyl acetate copolymers"
+            },
+            {
+              "cmdCode": "390140",
+              "materialId": "tradewind:heading-3901:ethylene-alpha-olefin-copolymer",
+              "role": "heading-member",
+              "classificationText": "Ethylene-alpha-olefin copolymers, having a specific gravity of less than 0.94"
+            },
+            {
+              "cmdCode": "390190",
+              "materialId": "tradewind:heading-3901:residual-other",
+              "role": "heading-member",
+              "classificationText": "Other"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

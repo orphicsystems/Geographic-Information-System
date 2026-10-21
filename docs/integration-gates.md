@@ -12,9 +12,17 @@ checks below are bounded evidence, not whole-milestone acceptance or release.
   byte readback. OS flock excludes competing owners; explicit dead-owner recovery
   verifies every native row and artifact. Production PostgreSQL/PostGIS, backup,
   distributed roles and durability guarantees remain unqualified.
-- Native NCP registers fourteen fixed operations: three domain products, temporal
-  features, Bench evaluation/replay, Recompiler, six spatial operations and the
-  SciPy spectral reference. Cooperative cancellation seals native refusals. A hard
+- `python/wls/ncp.py` registers 23 operations in `OPERATIONS`. An older sentence
+  on this page counted fourteen: three domain products, temporal features, Bench
+  evaluation/replay, Recompiler, six spatial operations and the SciPy spectral
+  reference. Those fourteen identifiers are still in the tuple.
+  `docs/qualification/report.md` says 17 core registered operations. That count is
+  the fourteen plus the three FrameMapper inspections, which are also still in the
+  tuple. The six further identifiers are `wls.attachment.inspect-pdf.v1`,
+  `wls.attachment.inspect.v1`, `wls.read.aggregate.v1`, `wls.read.temporal-join.v1`,
+  `wls.read.chronological-paths.v1` and `wls.imagery.absolute-difference.v1`.
+  Eight optional scientific operations stay in `python/wls/scientific_worker.py`
+  and are not part of the 23. Cooperative cancellation seals native refusals. A hard
   termination before sealing still needs native accepted-attempt handling.
 - Versioned review documents preserve rival identities and effective branches.
   Classification v2 has explicitly namespaced edition mappings, multiple targets

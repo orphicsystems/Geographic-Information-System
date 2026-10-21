@@ -4,13 +4,31 @@ All customer assumptions below are hypothetical. These are investigation scopes,
 not statements that a shipment, inventory position, supplier or tender exists.
 
 ## Materials exposure
-Investigate polypropylene resins and reinforced polypropylene compounds for an
-Ontario industrial-design/manufacturing capability. Keep base-polymer trade
-classification separate from glass reinforcement, additives, grades and finished
-parts. A candidate HS mapping requires edition-specific review; no default code
-is a verified grade-level mapping. Measure period/unit/denominator reconciliation,
-unmapped share, concentration, evidence coverage and analyst review effort.
-Supplier/facility links remain candidates; aggregate trade is not company stock.
+The Chairman of Notation Systems decided on 20 October 2026 that the TRADEWIND
+pilot is polyethylene, HS 3901, for imports into Canada. That is the pilot
+scope. It is not an inference from the October 2026 audit.
+
+`contracts/materials/product-profiles.v1.json` is the versioned material scope.
+The active pilot profile is `tradewind-polyethylene`. Edition maps cover HS 2012
+(H4), HS 2017 (H5) and HS 2022 (H6). HS 2012 has no 3901.40. Cross-edition
+concordance is UNVERIFIED. The qualified reporter is Canada (Comtrade 124), the
+flow is imports, the period grain is annual, and the only admitted partner code
+is the world aggregate. Primary value is USD. Net weight stays on the Comtrade
+kilogram field and an estimated weight is not qualified mass. An HS heading or
+subheading is not proof of a resin grade or of supplier stock. Specific-gravity
+bands, copolymer subheadings, the residual "other" subheading and the heading
+aggregate are classification membership only.
+
+The historical profile `polypropylene-historical` keeps the retained Canada
+import capture and earlier polypropylene outputs on their original meaning.
+Those rows are not relabeled as polyethylene. The earlier polypropylene
+investigation, resins and reinforced compounds for a hypothetical Ontario
+industrial-design capability, stays that separate profile. Base-polymer trade
+classification stays separate from glass reinforcement, additives, grades and
+finished parts. A candidate HS mapping requires edition-specific review. Measure
+period, unit and denominator reconciliation, unmapped share, concentration,
+evidence coverage and analyst review effort. Supplier and facility links remain
+candidates. Aggregate trade is not company stock.
 
 ## Ontario–Great Lakes corridor
 Investigate a hypothetical inbound-Canada road movement Detroit, Michigan →
