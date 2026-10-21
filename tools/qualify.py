@@ -30,10 +30,10 @@ for name,cmd in commands:
     try:
         with (OUT/(name+'.log')).open('w') as log:
             with subprocess.Popen(cmd,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,start_new_session=True) as process:
-                # Prior Python/Node stages: 114/229 s. Recompiler adds measured
-                # native conformance and retained integration work. These finite
-                # suite budgets leave headroom; worker caps remain unchanged.
-                try:code=process.wait(timeout={'python':150,'node':300}.get(name,120))
+                # Integrated Node suite measured 291 s before cold-recovery tests.
+                # Leave bounded suite headroom; individual worker resource caps
+                # and all GPU holds remain unchanged.
+                try:code=process.wait(timeout={'python':180,'node':450}.get(name,120))
                 except BaseException:
                     try:os.killpg(process.pid,signal.SIGKILL)
                     except ProcessLookupError:pass

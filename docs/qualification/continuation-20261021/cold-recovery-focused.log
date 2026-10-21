@@ -1,0 +1,10 @@
+{"scope":"synthetic local cold recovery only","backupSeconds":0.2023478220000925,"restoreSeconds":1.3377257319998535,"files":1008,"bytes":40349616,"verifiedRecords":15}
+✔ cold restore preserves native evidence, current revocation and private access without replacing a destination (12212.95464ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12817.555283

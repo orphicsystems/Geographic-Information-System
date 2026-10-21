@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:65903baabcf9e85b81830721b817426c8bfc9331122a53bf7a9c14cd4dbee2e5",
+  "revision": "sha256:4ae5c812d58f03bdd92d955f5e21af78c815b77fbb2d458013e27d258fe83c7f",
   "files": [
     {
       "path": ".github/workflows/independent-cpu.yml",
@@ -1896,6 +1896,10 @@
       "sha256": "cb8dcd005b7e4b23e9a478640f9b962272e757c8027692c552a359beeb464c62"
     },
     {
+      "path": "python/wls/ledger_snapshot.py",
+      "sha256": "46a522d47a65417a5e958c137d60609f77403cc55629a6fac92cc9d0da71bed7"
+    },
+    {
       "path": "python/wls/manifests.py",
       "sha256": "76822bfe613baa2ba316bd734a012d4490de1c66c27ab12346b8a22dc01430e3"
     },
@@ -2548,6 +2552,10 @@
       "sha256": "d2daf660f8c6cc1569ed2aafa94a0b380e55d79eb6aebb31011ed0da78b3fb83"
     },
     {
+      "path": "tests/ledger-backup.test.mjs",
+      "sha256": "c1137dde7ad736ec394f1cfbe9ba1d5b0f05f06e9f2314a48376bfba7a040c8e"
+    },
+    {
       "path": "tests/ledger-integration.test.mjs",
       "sha256": "f7654f45cdf064d6a2465392bf5ba106642facaf409c141c6720f88cc5f3496e"
     },
@@ -2950,6 +2958,10 @@
     {
       "path": "tests/test_intake.py",
       "sha256": "ceeacde5f1516f2d3803a8cbd81ca0857276c4687b430e98edd0e3d596fd971a"
+    },
+    {
+      "path": "tests/test_ledger_snapshot.py",
+      "sha256": "22d0c01930f424e4a6ff9953ceb56901aaa17d79f7ebbf6a6d602646b2a7e838"
     },
     {
       "path": "tests/test_manifests.py",
@@ -3368,6 +3380,10 @@
       "sha256": "e22bbd37e3a8eff6590d7f53864d96b60a316b6099792b79d7259658c11442d2"
     },
     {
+      "path": "tools/ledger_snapshot.py",
+      "sha256": "be6abacda4a1c5d939a0d42b7bd279eddbe54b862044ce1229791758b38bc5ca"
+    },
+    {
       "path": "tools/link_followup_preview.mjs",
       "sha256": "6d56153b2d987c70c37189daf7c8c2cdb92e6fc5837ae22e65702c845ca07b80"
     },
@@ -3437,7 +3453,7 @@
     },
     {
       "path": "tools/qualify.py",
-      "sha256": "0db1e9e38c060babecac9ffbe630729c1b38ec72df7c4e8e52645df4d6a1bf82"
+      "sha256": "cdc7390a6f9149570a5ce2879cd9260d6812dbd806ea9a15d61253a43b007eb0"
     },
     {
       "path": "tools/qualify_native_diagnostic_replay.py",
@@ -3490,6 +3506,10 @@
     {
       "path": "tools/vendor_runtime_references.py",
       "sha256": "d317af1734054d378a4e3aeaadc630d0ad0ae4020897248831cbea8a1c4fb3ce"
+    },
+    {
+      "path": "tools/verify_ledger_restore.mjs",
+      "sha256": "c14dc6f38f194ad87ea37ee9667a234750457f2b243efddcdabc60be8ca02175"
     },
     {
       "path": "tools/verify_packet.py",
