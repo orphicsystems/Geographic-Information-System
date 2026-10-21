@@ -1,5 +1,6 @@
 /** Presentation over one original bounded page; never a freshness or coverage judgment. */
 import {mapTime} from './time.ts';
+import {semanticTextMatch} from './semantic-filter.ts';
 export type ResultSort='record'|'status'|'usable'|'receipt-age';
 export const resultSorts:ResultSort[]=['record','status','usable','receipt-age'];
 export const ageGroups=['under-hour','hour-day','day-week','week-plus','unknown','unsupported','after-cutoff'] as const;
@@ -46,7 +47,7 @@ export function resultOrder(rows:any[],sort:ResultSort,descending:boolean,cutoff
    ||new TextEncoder().encode(row.id).length>256||ids.has(row.id))throw Error('results-display-identity');
   ids.add(row.id);
  }
- const needle=query.toLowerCase(),indices=rows.map((_,i)=>i).filter(i=>(recordLabel(rows[i])+' '+rows[i].id).toLowerCase().includes(needle));
+ const indices=rows.map((_,i)=>i).filter(i=>semanticTextMatch(recordLabel(rows[i]), rows[i].id, query));
  const key=(row:any):string|number|null=>{
   if(sort==='record')return known(recordLabel(row));
   if(sort==='status')return known(resultStatus(row));

@@ -19,6 +19,8 @@ import {readDetails,renderReadDetails} from './retrieval-details.ts';
 import {MapLifecycle} from './lifecycle.ts';
 import {pinnedAnnotationRows,renderPinnedAnnotations} from './pinned-annotations.ts';
 import {defaultLayerPresentation,presentationOf} from '../../contracts/map-workbench/layer-presentation.ts';
+import {recordLabel} from '../../contracts/map-workbench/results.ts';
+import {semanticMatch,semanticView} from '../../contracts/map-workbench/semantic-filter.ts';
 maplibregl.setWorkerUrl('/map-worker.js');
 const el=(id:string)=>document.getElementById(id)!;
 let sessionToken='',state:any,projection:any,previous:any,map:maplibregl.Map|undefined,swipe:SwipeControl|undefined,timeline:TimeSliderControl|undefined,requestGeneration=0,findingsContext:any=null,eventTail:Promise<unknown>=Promise.resolve(),applyingCamera=false;
@@ -115,7 +117,11 @@ function renderRows(){
  if(!projection)el('analysis').replaceChildren();
  resultsPanel?.render();
 }
-function features(rows:any[]){return {type:'FeatureCollection' as const,features:rows.filter(r=>typeof r.longitude==='number'&&typeof r.latitude==='number').map(r=>({type:'Feature' as const,properties:{domainId:r.id},geometry:{type:'Point' as const,coordinates:[r.longitude,r.latitude]}}))};}
+function features(rows:any[],cutoff?:string){
+ const query=(el('search') as HTMLInputElement).value;
+ const shown=cutoff&&state?.product?rows.filter(r=>semanticMatch(r,semanticView({product:state.product,cutoff,query,evidenceTags:null}),recordLabel)):rows;
+ return {type:'FeatureCollection' as const,features:shown.filter(r=>typeof r.longitude==='number'&&typeof r.latitude==='number').map(r=>({type:'Feature' as const,properties:{domainId:r.id},geometry:{type:'Point' as const,coordinates:[r.longitude,r.latitude]}}))};
+}
 function syncMap(){
  annotationPanel?.sync();
  if(!map?.isStyleLoaded())return;
@@ -188,7 +194,7 @@ function startMap(){
  try{
   map=new maplibregl.Map({container:'map',center:[state.camera.longitude,state.camera.latitude],zoom:state.camera.zoom,style:{version:8,sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#e0ebec'}}]},attributionControl:false});
   mapLifecycle=new MapLifecycle(map,status);
-  refreshMapLayers=mapLifecycle.localPointLayers(name=>features(name==='records'?projection?.rows??[]:previous?.rows??[]),()=>state.layers?.length?presentationOf(state.layers):defaultLayerPresentation());
+  refreshMapLayers=mapLifecycle.localPointLayers(name=>features(name==='records'?projection?.rows??[]:previous?.rows??[],name==='records'?projection?.cutoff:previous?.cutoff),()=>state.layers?.length?presentationOf(state.layers):defaultLayerPresentation());
   mapLifecycle.listen('moveend',()=>{
    if(applyingCamera||!map||!projection)return;
    const c=map.getCenter(),camera={longitude:((c.lng+180)%360+360)%360-180,latitude:c.lat,zoom:map.getZoom()};
@@ -204,7 +210,7 @@ function startMap(){
   });
  }catch(e){status('Map unavailable · structured results remain available.');}
 }
-el('refresh').onclick=()=>void load();el('search').oninput=()=>{resultsPanel?.resetWindow();renderRows();};
+el('refresh').onclick=()=>void load();el('search').oninput=()=>{resultsPanel?.resetWindow();renderRows();refreshMapLayers?.();};
 el('cutoff').oninput=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate('Cutoff changed; load the requested revision to inspect its sources.');stopTime();};
 el('product').onchange=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate();stopTime();status('Product selection changed; load the requested revision.');};
 el('available-times').onchange=()=>{const value=(el('available-times') as HTMLSelectElement).value;if(value){(el('cutoff') as HTMLInputElement).value=value;void load();}};
