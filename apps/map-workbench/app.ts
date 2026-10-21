@@ -210,7 +210,7 @@ function startMap(){
   });
  }catch(e){status('Map unavailable · structured results remain available.');}
 }
-el('refresh').onclick=()=>void load();el('search').oninput=()=>{resultsPanel?.resetWindow();renderRows();refreshMapLayers?.();};
+el('refresh').onclick=()=>void load();el('search').oninput=()=>{resultsPanel?.resetWindow();renderRows();refreshMapLayers?.();domainGraphPanel?.syncFilter();productCharts?.syncFilter();scientificPanel?.syncFilter();executionPanel?.syncFilter();};
 el('cutoff').oninput=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate('Cutoff changed; load the requested revision to inspect its sources.');stopTime();};
 el('product').onchange=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate();stopTime();status('Product selection changed; load the requested revision.');};
 el('available-times').onchange=()=>{const value=(el('available-times') as HTMLSelectElement).value;if(value){(el('cutoff') as HTMLInputElement).value=value;void load();}};
@@ -308,11 +308,11 @@ async function saveNarrativeStep(action:'append'|'replace',index?:number,parentR
 }catch(e){el('narrative-status').textContent='Step could not be saved · '+String(e);}});}
 el('narrative-append').onclick=()=>void saveNarrativeStep('append');
 el('compare').onclick=()=>{if(!previous){status('Load another revision before comparison.');return;}try{el('comparison').textContent=JSON.stringify(compareProjections(previous,projection),null,2);if(map){if(swipe){mapLifecycle?.removeControl('comparison');swipe=undefined;}else{swipe=new SwipeControl({leftLayers:['previous'],rightLayers:['records'],showPanel:false,basemapLayerIds:['background']});mapLifecycle?.control('comparison',swipe);}}}catch(e){status(String(e));}};
-executionPanel=new ExecutionPanel(()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration}),api);
+executionPanel=new ExecutionPanel(()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration,query:(el('search') as HTMLInputElement).value}),api);
 resultsPanel=new ResultsPanel(el('results'),el('rows'),el('search') as HTMLInputElement,()=>({projection,access:accessGeneration,selectedId:state?.selectedId??null}),id=>void select(id));
-domainGraphPanel=new DomainGraphPanel(el('domain-graph'),()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration}),api);
-scientificPanel=new ScientificPanel(()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration}),api);
-productCharts=new ProductCharts(el('product-charts'),el('analysis'),()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration,selectedId:state?.selectedId??null}),api,id=>void select(id));
+domainGraphPanel=new DomainGraphPanel(el('domain-graph'),()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration,query:(el('search') as HTMLInputElement).value}),api);
+scientificPanel=new ScientificPanel(()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration,query:(el('search') as HTMLInputElement).value}),api);
+productCharts=new ProductCharts(el('product-charts'),el('analysis'),()=>({projection,product:state?.product,generation:requestGeneration,access:accessGeneration,selectedId:state?.selectedId??null,query:(el('search') as HTMLInputElement).value}),api,id=>void select(id));
 retainedSourcePanel=new RetainedSourcePanel(
  ()=>({projection,comparison:previous,product:state?.product,generation:requestGeneration,access:accessGeneration}),
  api,retainedSourceBytes(()=>sessionToken,appController.signal,accessFailure),

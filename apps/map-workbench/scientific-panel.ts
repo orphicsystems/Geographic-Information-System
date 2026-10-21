@@ -2,7 +2,8 @@ import {scientificHistory,scientificDetail,scientificStatus,
  type ScientificScope,type ScientificHistory,type ScientificSummary} from '../../contracts/map-workbench/scientific.ts';
 import {jsonWire} from '../../contracts/json-wire.ts';
 import {pinScientific,verifySavedScientific,type SavedScientific} from '../../contracts/map-workbench/saved-scientific.ts';
-type Context={projection:any;product:string;generation:number;access:number};
+import {applySemanticVisibility,markSemantic} from './semantic-display.ts';
+type Context={projection:any;product:string;generation:number;access:number;query?:string};
 type Api=(path:string,body?:unknown,timeout?:number,signal?:AbortSignal)=>Promise<any>;
 
 /** Owner-linked retained receipts. All controls select or reload existing evidence. */
@@ -62,9 +63,10 @@ export class ScientificPanel{
    for(const entry of history.entries){
     const li=document.createElement('li'),button=document.createElement('button');
     button.textContent=scientificStatus(entry)+' · '+entry.operationId+' · '+entry.occurrenceRef;
-    button.dataset.occurrenceRef=entry.occurrenceRef;
+    button.dataset.occurrenceRef=entry.occurrenceRef;markSemantic(li,button.textContent??entry.occurrenceRef,entry.occurrenceRef);
     button.onclick=()=>void this.inspect(c,scope,history,response,entry);li.append(button);this.list.append(li);
    }
+   this.syncFilter();
    this.limitations.textContent=history.limitations.join(' ');
    if(saved){
     const entry=history.entries.find(e=>e.occurrenceRef===saved.entry.occurrenceRef);
@@ -130,5 +132,6 @@ export class ScientificPanel{
    if(this.matches(c,epoch)){this.detail.replaceChildren();this.status.textContent='Selected scientific result is unavailable. Reload history for the current view.';}
   }finally{if(this.matches(c,epoch)){this.controller=undefined;this.button.disabled=false;}}
  }
+ syncFilter(){applySemanticVisibility(this.list,this.context().query??'');}
  dispose(){this.disposed=true;this.invalidate();this.button.onclick=null;}
 }

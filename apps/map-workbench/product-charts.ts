@@ -1,6 +1,7 @@
 import {productAnalysis,shareBar,materialSelection} from '../../contracts/map-workbench/product-analysis.ts';
 import {corridorTracks,trackClock,corridorAxes,type CorridorAxis,type TrackClock} from '../../contracts/map-workbench/corridor-tracks.ts';
-type Context={projection:any;product:string;generation:number;access:number;selectedId:string|null};
+import {applySemanticVisibility,markSemantic} from './semantic-display.ts';
+type Context={projection:any;product:string;generation:number;access:number;selectedId:string|null;query?:string};
 type Api=(path:string,body?:unknown,timeout?:number,signal?:AbortSignal)=>Promise<any>;
 export class ProductCharts{
  private epoch=0;private disposed=false;private controller?:AbortController;
@@ -71,7 +72,7 @@ export class ProductCharts{
     :'No corridor reports occur in this retained analysis.';
    previous.disabled=page===0;next.disabled=end===ordered.length;
    for(const t of ordered.slice(start,end)){
-    const row=t.original,tr=document.createElement('tr');tr.dataset.corridorRef=row.id;
+    const row=t.original,tr=document.createElement('tr');tr.dataset.corridorRef=row.id;markSemantic(tr,row.summary??row.id,row.id);
     for(const value of [clockLabel(t.clock),row.id,classification(t.classification)]){
      const td=document.createElement('td');td.textContent=value;tr.append(td);
     }
@@ -90,7 +91,7 @@ export class ProductCharts{
     if(present.has(row.id))this.link(evidence,row.id,c,epoch);
     else this.note(evidence,'This exact record is absent from the displayed input page.');
     tr.append(clocks,evidence);body.append(tr);
-   }this.syncSelection();
+   }this.syncSelection();this.syncFilter();
   };
   this.corridorSync=sync;
   axis.onchange=()=>{if(this.matches(c,epoch)){ordered=corridorTracks(p,axis.value as CorridorAxis);page=0;render();}};
@@ -129,7 +130,7 @@ export class ProductCharts{
      const th=document.createElement('th');th.textContent=title;head.append(th);
     }table.append(head);
     for(const r of p.regions){
-     const tr=document.createElement('tr');
+     const tr=document.createElement('tr');markSemantic(tr,r.region,r.region);
      for(const value of [r.region,r.value+' '+p.unit,r.share??'Unavailable']){
       const td=document.createElement('td');td.textContent=value;tr.append(td);
      }
@@ -147,6 +148,7 @@ export class ProductCharts{
    }else if(c.product==='procurement'){
     for(const o of p.opportunities){
      const section=document.createElement('section'),title=document.createElement('h3');
+     markSemantic(section,o.identity.map((s:string|null)=>s||'').join(' '),o.identity.join('|')||'opportunity');
      title.textContent=o.identity.map((s:string|null)=>s||'Unknown identity').join(' · ');section.append(title);
      this.note(section,'Recorded status: '+o.status+' · Recorded actionable: '+String(o.actionable)
       +' · Matched capabilities: '+(o.matchedCapabilities?.join(', ')||'None reported'));
@@ -171,10 +173,11 @@ export class ProductCharts{
     }
     if(!p.opportunities.length)this.note(this.body,'No opportunities occur in this retained analysis.');
    }else this.corridor(p,c,epoch);
-   this.raw.textContent=JSON.stringify(v,null,2);this.syncSelection();
+   this.raw.textContent=JSON.stringify(v,null,2);this.syncSelection();this.syncFilter();
   }catch{if(this.matches(c,epoch)){this.body.replaceChildren();this.raw.replaceChildren();
    this.status.textContent='Pinned analysis is unavailable at this cutoff or permission scope.';}}
   finally{if(this.matches(c,epoch)){this.controller=undefined;this.button.disabled=false;}}
  }
+ syncFilter(){applySemanticVisibility(this.host,this.context().query??'');}
  dispose(){this.disposed=true;this.invalidate();this.button.onclick=null;}
 }

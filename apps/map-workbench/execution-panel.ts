@@ -1,6 +1,7 @@
 import {executionHistory,executionDetail,type ExecutionScope,type ExecutionSummary} from '../../contracts/map-workbench/executions.ts';
 import {jsonWire} from '../../contracts/json-wire.ts';
-type Context={projection:any;product:string;generation:number;access:number};
+import {applySemanticVisibility,markSemantic} from './semantic-display.ts';
+type Context={projection:any;product:string;generation:number;access:number;query?:string};
 type Api=(path:string,body?:unknown,timeout?:number,signal?:AbortSignal)=>Promise<any>;
 /** Local selection and read cancellation only; no execution or replay capability. */
 export class ExecutionPanel{
@@ -35,9 +36,10 @@ export class ExecutionPanel{
    for(const entry of history.entries){
     const li=document.createElement('li'),button=document.createElement('button');
     button.textContent=entry.disposition+' · '+entry.createdAt+(entry.currentProjection?' · displayed result':'');
-    button.dataset.occurrenceRef=entry.occurrenceRef;
+    button.dataset.occurrenceRef=entry.occurrenceRef;markSemantic(li,button.textContent??entry.occurrenceRef,entry.occurrenceRef);
     button.onclick=()=>void this.inspect(c,scope,entry);li.append(button);this.list.append(li);
    }
+   this.syncFilter();
    this.limits.textContent=history.limitations.join(' ');
   }catch{if(this.matches(c,epoch))this.status.textContent='Retained execution history is unavailable at this cutoff or permission scope.';}
   finally{if(this.matches(c,epoch)){this.button.disabled=false;this.controller=undefined;}}
@@ -67,5 +69,6 @@ export class ExecutionPanel{
   }catch{if(this.matches(c,epoch)){this.detail.replaceChildren();this.status.textContent='Selected execution is unavailable; reload history for the current view.';}}
   finally{if(this.matches(c,epoch)){this.button.disabled=false;this.controller=undefined;}}
  }
+ syncFilter(){applySemanticVisibility(this.list,this.context().query??'');}
  dispose(){this.disposed=true;this.invalidate();this.button.onclick=null;}
 }
