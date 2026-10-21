@@ -1,8 +1,9 @@
 import {domainGraph,graphRecord,verifyGraphContent} from '../../contracts/map-workbench/domain-graph.ts';
 import {pinGraph,verifySavedGraph,savedGraph,type SavedGraph} from '../../contracts/map-workbench/saved-graph.ts';
 import {browserDigest} from '../../contracts/browser-digest.ts';
+import {applySemanticVisibility,markSemantic} from './semantic-display.ts';
 import {GraphReviewControls} from './graph-review-controls.ts';
-type Context={projection:any;product:string;generation:number;access:number};
+type Context={projection:any;product:string;generation:number;access:number;query?:string};
 type Api=(path:string,body?:unknown,timeout?:number,signal?:AbortSignal)=>Promise<any>;
 export class DomainGraphPanel{
  private enabled=false;private disposed=false;private epoch=0;private selection=0;
@@ -77,16 +78,17 @@ export class DomainGraphPanel{
     const line=document.createElementNS(ns,'line');for(const[k,v]of Object.entries({x1,y1,x2,y2}))line.setAttribute(k,String(v));
     line.setAttribute('stroke','#64748b');line.setAttribute('stroke-dasharray','5 4');svg.append(line);
    }
-   for(const [i,n]of g.nodes.entries()){const [cx,cy]=positions.get(n.id)!;
+   for(const [i,n] of g.nodes.entries()){const [cx,cy]=positions.get(n.id)!;
+    const group=document.createElementNS(ns,'g');markSemantic(group,n.nodeType+': '+n.text,n.id);
     const circle=document.createElementNS(ns,'circle');for(const[k,v]of Object.entries({cx,cy,r:16}))circle.setAttribute(k,String(v));
-    circle.setAttribute('fill','#176b74');svg.append(circle);
+    circle.setAttribute('fill','#176b74');group.append(circle);
     const label=document.createElementNS(ns,'text');label.setAttribute('x',String(cx));label.setAttribute('y',String(cy+34));
-    label.setAttribute('text-anchor','middle');label.textContent=String(i+1)+'. '+n.nodeType;svg.append(label);
+    label.setAttribute('text-anchor','middle');label.textContent=String(i+1)+'. '+n.nodeType;group.append(label);svg.append(group);
    }this.body.append(svg);this.note(this.body,'Layout is for navigation only. Dashed lines have no recorded inference basis.');
    const list=document.createElement('ol');
-   for(const n of g.nodes){const item=document.createElement('li');this.link(item,n.id,n.nodeType+': '+n.text,c,epoch);list.append(item);}this.body.append(list);
+   for(const n of g.nodes){const item=document.createElement('li');markSemantic(item,n.nodeType+': '+n.text,n.id);this.link(item,n.id,n.nodeType+': '+n.text,c,epoch);list.append(item);}this.body.append(list);
    const relations=document.createElement('ul');
-   for(const edge of g.relations){const item=document.createElement('li');
+   for(const edge of g.relations){const item=document.createElement('li');markSemantic(item,edge.sourceRef+' '+edge.relationType+' '+edge.targetRef,edge.id);
     this.link(item,edge.id,edge.sourceRef+' → '+edge.relationType+' → '+edge.targetRef,c,epoch);
     this.note(item,'Inference basis: not recorded · Review history: '+edge.reviewRefs.length+' · Active adjudication: not evaluated');
     for(const id of edge.reviewRefs){const r=g.reviewHistory.find((x:any)=>x.id===id);
@@ -99,9 +101,15 @@ export class DomainGraphPanel{
    for(const r of g.records)this.link(disclosure,r.id,r.kind+' · '+r.id,c,epoch);
    this.body.append(disclosure);
    for(const s of g.limitations)this.note(this.body,s);
+   this.syncFilter();
    if(expected)await this.inspect(expected.recordRef,c,epoch,expected);
   }catch(error){if(this.matches(c,epoch)){this.graph=null;this.graphContext=undefined;this.review.invalidate(true);this.body.replaceChildren();this.clearInspector();this.status.textContent='Graph unavailable · '+String(error);}}
   finally{if(this.matches(c,epoch))this.button.disabled=false;if(this.controller===controller)this.controller=undefined;}
+ }
+ syncFilter(){
+  const c=this.context();
+  if(this.graph&&c.projection&&this.graph.cutoff!==c.projection.cutoff){this.status.textContent='Graph as-of differs from the committed cutoff. Reload the graph.';return;}
+  applySemanticVisibility(this.host,c.query??'');
  }
  private clearInspector(){for(const b of this.links.keys())if(this.inspector.contains(b))this.links.delete(b);this.inspector.replaceChildren();}
  private async inspect(ref:string,c:Context,epoch:number,saved?:SavedGraph){
