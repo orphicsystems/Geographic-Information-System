@@ -45,6 +45,9 @@ def invoke(request):
     if op=='wls.procurement-revisions.v1':
         from .products import procurement
         return procurement(**p)
+    if op=='wls.premise-investigation.v1':
+        from .premise import investigate
+        return investigate(**p)
     if op=='wls.temporal-features.v1':
         from .products import temporal_features
         return temporal_features(**p)
