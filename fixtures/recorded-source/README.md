@@ -50,3 +50,9 @@ these exact responses; no automatic source refresh is performed by tests.
 See `docs/source-packs.md` for bounded profiles and remaining gates. No rail delay,
 navigation restriction, supplier capability, ownership link or usable attachment
 content is inferred from these metadata sources.
+
+21 October terms continuation: `cbsa-terms` and `gleif-terms` retain exact public
+page bytes from the fixed collector. Reuse and commercial use stay UNVERIFIED.
+`statcan-terms` returned HTTP 503. `ted-terms` was a non-document response and
+was not followed. Comtrade policy pages were not fetched; that remains the
+separate owner choice in `docs/source-rights/comtrade-remediation.md`.
