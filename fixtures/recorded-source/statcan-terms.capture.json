@@ -1,0 +1,23 @@
+{
+  "schema": "wls.source-capture.v1",
+  "sourceId": "statcan-terms",
+  "url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "collector": "wls.fixed-managed-https.v1",
+  "transportTrust": "environment-managed-proxy-routing-and-dns; verified-target-tls",
+  "requestStartedAt": "2026-10-21T14:13:27.575Z",
+  "receivedAt": null,
+  "publishedAt": null,
+  "status": "source-unavailable",
+  "request": {
+    "method": "GET",
+    "bodyDigest": null,
+    "redirects": "refused",
+    "maximumBytes": 262144,
+    "timeoutSeconds": 15
+  },
+  "canonicalAdmission": false,
+  "httpStatus": 503,
+  "diagnostic": "http-status:503",
+  "finishedAt": "2026-10-21T14:13:27.782Z",
+  "qualificationScope": "Public source terms research; does not grant or adjudicate product action permissions."
+}
