@@ -1,6 +1,7 @@
 /** Versioned private presentation state, never a source or execution journal. */
 import {constants} from 'node:fs';
 import {mkdir,open,rename,unlink} from 'node:fs/promises';
+import {syncDirectory} from '../durable-directory.mjs';
 import {resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {digest,parseStrict} from '../../contracts/codec.ts';
@@ -78,7 +79,7 @@ export async function reviseNarrative(root,expectedRef,mutation,guard=async()=>{
   temporary=resolve(dir,'head-'+randomUUID()+'.tmp');const pointer=await open(temporary,'wx',0o600);
   try{await pointer.writeFile(jsonWire({ref:newRef}));await pointer.sync();}finally{await pointer.close();}
   await guard();await rename(temporary,resolve(dir,'head.json'));temporary=null;
-  const directory=await open(dir,'r');try{await directory.sync();}finally{await directory.close();}
+  await syncDirectory(dir);
   return {ref:newRef,value};
  }finally{if(temporary)await unlink(temporary).catch(()=>{});await lock.close();await unlink(resolve(dir,'write.lock'));}
 }

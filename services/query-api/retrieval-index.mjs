@@ -5,6 +5,7 @@
  */
 import {constants} from 'node:fs';
 import {open,mkdir,readdir,lstat,link,unlink} from 'node:fs/promises';
+import {syncDirectory} from '../durable-directory.mjs';
 import {resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {parseStrict,digest} from '../../contracts/codec.ts';
@@ -36,7 +37,9 @@ export function retrievalIndex(root){
  const serial=fn=>{const p=tail.then(fn);tail=p.catch(()=>{});return p;};
  const path=(id,suffix)=>{if(!/^[a-f0-9]{64}$/.test(id))throw Error('index-generation-ref');return resolve(root,id+suffix);};
  async function read(file){
-  let f;try{f=await open(file,constants.O_RDONLY|constants.O_NOFOLLOW);}catch(e){if(e.code==='ENOENT')return null;throw e;}
+  let link;try{link=await lstat(file);}catch(e){if(e.code==='ENOENT')return null;throw e;}
+  if(link.isSymbolicLink()||!link.isFile())throw Error('index-file');
+  let f;try{f=await open(file,constants.O_RDONLY|constants.O_NOFOLLOW);}catch(e){if(e.code==='ELOOP'||e.code==='EPERM')throw Error('index-file');throw e;}
   try{const stat=await f.stat();if(!stat.isFile()||stat.size>MAX_BYTES)throw Error('index-budget');
    const b=Buffer.alloc(MAX_BYTES+1),{bytesRead:n}=await f.read(b,0,b.length,0);if(n>MAX_BYTES)throw Error('index-budget');
    const envelope=parseStrict(b.subarray(0,n).toString('utf8'));
@@ -58,7 +61,7 @@ export function retrievalIndex(root){
   await capacity(bytes.length);const temp=resolve(root,randomUUID()+'.tmp');let f;
   try{f=await open(temp,constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);await f.writeFile(bytes);await f.sync();await f.close();f=null;
    try{await link(temp,file);}catch(e){if(e.code!=='EEXIST')throw e;const old=await read(file);if(digest(old)!==digest(value))throw Error('index-publication-conflict');}
-   const dir=await open(root,constants.O_RDONLY);try{await dir.sync();}finally{await dir.close();}
+   await syncDirectory(root);
   }finally{if(f)await f.close();await unlink(temp).catch(()=>{});}
  }
  return {resolve(context,corpus,{exact}={}){return serial(async()=>{

@@ -1,7 +1,8 @@
-"""Linux lifetime binding for fixed, trusted worker subprocesses.
+"""Lifetime binding for fixed, trusted worker subprocesses.
 
-This is process ownership, not a sandbox for untrusted code. No request selects
-the parent PID or termination signal. Load libc in the supervisor before fork.
+Linux uses PR_SET_PDEATHSIG. Windows waits on the parent process handle and
+exits when that process ends. This is process ownership, not a sandbox and not
+a release qualification. No request selects the parent PID or termination signal.
 """
 import ctypes
 import os
@@ -10,10 +11,16 @@ import sys
 
 
 def parent_death_guard(expected_parent):
-    if sys.platform != 'linux':
-        raise RuntimeError('worker-parent-guard-linux-required')
     if type(expected_parent) is not int or expected_parent <= 0:
         raise ValueError('worker-parent-identity-required')
+    if sys.platform == 'linux':
+        return _linux_parent_death_guard(expected_parent)
+    if sys.platform == 'win32':
+        return _windows_parent_death_guard(expected_parent)
+    raise RuntimeError('worker-parent-guard-linux-required')
+
+
+def _linux_parent_death_guard(expected_parent):
     try:
         libc = ctypes.CDLL(None, use_errno=True)
         prctl = libc.prctl
@@ -29,6 +36,36 @@ def parent_death_guard(expected_parent):
             raise OSError(ctypes.get_errno(), 'worker-parent-guard-failed')
         # A parent can die between fork and installation. It must not leave a
         # newly orphaned worker running just because no signal was installed yet.
+        if os.getppid() != expected_parent:
+            raise RuntimeError('worker-parent-changed')
+
+    return install
+
+
+def _windows_parent_death_guard(expected_parent):
+    import threading
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.OpenProcess.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+    kernel.OpenProcess.restype = ctypes.c_void_p
+    kernel.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+    kernel.WaitForSingleObject.restype = ctypes.c_uint32
+    kernel.CloseHandle.argtypes = [ctypes.c_void_p]
+    if os.getppid() != expected_parent:
+        raise RuntimeError('worker-parent-changed')
+    handle = kernel.OpenProcess(0x00100000, 0, expected_parent)
+    if not handle:
+        raise OSError(ctypes.get_last_error(), 'worker-parent-guard-failed')
+    if os.getppid() != expected_parent:
+        kernel.CloseHandle(handle)
+        raise RuntimeError('worker-parent-changed')
+
+    def watch():
+        kernel.WaitForSingleObject(handle, 0xFFFFFFFF)
+        os._exit(1)
+
+    threading.Thread(target=watch, name='wls-parent-death', daemon=True).start()
+
+    def install():
         if os.getppid() != expected_parent:
             raise RuntimeError('worker-parent-changed')
 
