@@ -16,7 +16,7 @@ type Slider={pause:()=>void;setLoop:(loop:boolean)=>void;setSpeed:(ms:number)=>v
 /** Owns only navigation intent; source clocks and availability stay with the host. */
 export class TimeNavigation{
  private slider:Slider;private request:(cutoff:string)=>void;private invalidate:()=>void;
- private applying=false;private disposed=false;private timer:ReturnType<typeof setTimeout>|undefined;private pending:string|null=null;private steps=0;private precise=false;
+ private applying=false;private disposed=false;private timer:ReturnType<typeof setTimeout>|undefined;private pending:string|null=null;private steps=0;private precise=false;private selected:'system-available-as-of'|'current-retained'='system-available-as-of';
  constructor(slider:Slider,request:(cutoff:string)=>void,invalidate:()=>void=()=>{}){
   this.slider=slider;this.request=request;this.invalidate=invalidate;
   const speed=slider.setSpeed.bind(slider),loop=slider.setLoop.bind(slider);
@@ -27,6 +27,7 @@ export class TimeNavigation{
  private play=()=>{this.steps=0;this.slider.setLoop(false);};
  private change=()=>{
   if(this.applying||this.disposed)return;
+  if(this.selected==='current-retained'){this.cancel();return;}
   const s=this.slider.getState();
   if(s.isPlaying&&++this.steps>=16)this.slider.pause();
   const iso=s.currentDate.toISOString();this.pending=this.precise?iso:iso.replace('.000Z','Z');
@@ -35,7 +36,12 @@ export class TimeNavigation{
   this.timer=setTimeout(()=>this.flush(),150);
  };
  flush(){if(this.timer)clearTimeout(this.timer);this.timer=undefined;const next=this.pending;this.pending=null;if(next&&!this.disposed)this.request(next);}
+ get mode(){return this.selected;}
  get hasPending(){return this.pending!==null;}
+ setMode(mode:'system-available-as-of'|'current-retained'){
+  if(mode!=='system-available-as-of'&&mode!=='current-retained')throw Error('unsupported_time_mode');
+  this.selected=mode;if(mode==='current-retained')this.cancel();
+ }
  cancel(){if(this.timer)clearTimeout(this.timer);this.timer=undefined;this.pending=null;this.slider.pause();}
  commit(cutoff:string,reanchor=true){
   if(this.disposed)return;

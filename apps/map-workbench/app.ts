@@ -48,14 +48,16 @@ function ensureTime(){
  timeNavigation=new TimeNavigation(timeline,cutoff=>{(el('cutoff') as HTMLInputElement).value=cutoff;void load(true);},()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate();projectionController?.abort();});mapLifecycle.control('time',timeline);
 }
 function syncTime(reanchor=true){
- el('committed-cutoff').textContent=projection?'Displayed availability cutoff: '+projection.cutoff:'No committed availability view.';
+ const retained=(el('time-mode') as HTMLSelectElement).value==='current-retained';
+ el('committed-cutoff').textContent=!projection?'No committed availability view.':retained?'Current retained cutoff: '+projection.cutoff+'. This is not a world-effective time and does not change the cutoff.':'Displayed availability cutoff: '+projection.cutoff;
  const select=el('available-times') as HTMLSelectElement;select.replaceChildren();
- const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose an exact available record time';select.append(placeholder);select.disabled=!projection;
+ const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose an exact available record time';select.append(placeholder);select.disabled=!projection||retained;
+ (el('cutoff') as HTMLInputElement).disabled=retained;
  if(!projection){timeNavigation?.cancel();el('time-coverage').textContent='No source times are exposed without an available view.';return;}
  const {times,unsupported}=availableTimes(projection.rows,projection.cutoff);
  for(const time of times){const option=document.createElement('option');option.value=time;option.textContent=time;select.append(option);}
- el('time-coverage').textContent='Times belong to the displayed records only; missing revisions remain unknown.'+(unsupported?' '+unsupported+' source times cannot be navigated at this supported precision.':'');
- ensureTime();timeNavigation?.commit(projection.cutoff,reanchor);
+ el('time-coverage').textContent=retained?'Current retained mode keeps this committed cutoff. Historical navigation is paused.':'Times belong to the displayed records only; missing revisions remain unknown.'+(unsupported?' '+unsupported+' source times cannot be navigated at this supported precision.':'');
+ ensureTime();timeNavigation?.setMode(retained?'current-retained':'system-available-as-of');timeNavigation?.commit(projection.cutoff,reanchor);
 }
 // Access loss owns the status until a fresh authorized projection is committed.
 // Late local callbacks cannot restore counts or claim the old view remains visible.
@@ -208,6 +210,7 @@ el('refresh').onclick=()=>void load();el('search').oninput=()=>{resultsPanel?.re
 el('cutoff').oninput=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate('Cutoff changed; load the requested revision to inspect its sources.');stopTime();};
 el('product').onchange=()=>{requestGeneration++;executionPanel?.invalidate();scientificPanel?.invalidate();productCharts?.invalidate();domainGraphPanel?.invalidate();retainedSourcePanel?.invalidate();stopTime();status('Product selection changed; load the requested revision.');};
 el('available-times').onchange=()=>{const value=(el('available-times') as HTMLSelectElement).value;if(value){(el('cutoff') as HTMLInputElement).value=value;void load();}};
+el('time-mode').onchange=()=>{timeNavigation?.setMode((el('time-mode') as HTMLSelectElement).value as 'system-available-as-of'|'current-retained');syncTime(false);};
 let readAttempt:{binding:string,text:string,id:string}|null=null,completedReadId:string|null=null;
 let readRecipes:any[]=[],retrievalEnabled=false,findingsEnabled=false;
 async function loadReadRecipes(generation:number,binding:any){
