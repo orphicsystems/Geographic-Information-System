@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wls.tradesignal-asset-join.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "assetClass", "rows"],
+  "properties": {
+    "schema": {"const": "wls.tradesignal-asset-join.v1"},
+    "assetClass": {"enum": ["corridor", "hub", "border-site", "windsor-parcel"]},
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["externalId", "nsId", "agency", "officeCode", "evidenceTag", "sourceRef", "sourceDigest"],
+        "properties": {
+          "externalId": {"type": "string", "minLength": 1, "maxLength": 128},
+          "nsId": {"type": ["string", "null"]},
+          "agency": {"enum": ["CBSA", "CBP", null]},
+          "officeCode": {"type": ["string", "null"]},
+          "evidenceTag": {"enum": ["VERIFIED", "INFERRED", "ASSUMED", "DERIVED"]},
+          "sourceRef": {"type": "string", "minLength": 1, "maxLength": 512},
+          "sourceDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}
