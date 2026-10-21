@@ -1,5 +1,6 @@
 /** Own one map's fixed local sources, controls and listeners through replacement. */
 import {layerPresentation,type LayerPresentation} from '../../contracts/map-workbench/layer-presentation.ts';
+import {partageDecision} from '../../contracts/map-workbench/partage.ts';
 export class MapLifecycle {
  private disposed=false;
  private listeners:Array<()=>void>=[];
@@ -20,6 +21,8 @@ export class MapLifecycle {
  }
  control(key:string,control:any,position?:string){
   if(this.disposed)throw Error('map-lifecycle-disposed');
+  if(key==='legend'){const decision=partageDecision({id:'MREF-01',export:'legend',label:'Retained coverage'});if(!decision.mounted)throw Error('partage-unmounted');}
+  if(['html-widget','react','components','extend'].includes(key))throw Error('partage-excluded');
   if(this.controls.has(key))return;
   try{this.map.addControl(control,position);this.controls.set(key,control);}
   catch{try{control.onRemove?.(this.map);}catch{}this.report('A map control is unavailable; other investigation controls remain available.');}
