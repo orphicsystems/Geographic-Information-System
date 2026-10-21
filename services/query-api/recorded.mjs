@@ -16,6 +16,7 @@ import {createRetainedSpatialAssets} from './spatial-assets.mjs';
 import {createRetainedScientificResults} from './scientific-results.mjs';
 import {createRetainedProductAnalysis} from './product-analysis.mjs';
 import {createRetainedDomainGraph} from './domain-graph.mjs';
+import {loadInvestigation} from './investigation.mjs';
 const fail=(code,message)=>{throw new QueryError(code,message);};
 export async function retainProjection(ledger,{id,occurrenceRef,inputRefs,product,inputCutoff,authority,conditions}){
  const occurrence=await reopenRetained(ledger,occurrenceRef);
@@ -337,6 +338,10 @@ export function recordedReader(ledger,{projectionRefs,purpose,domainRefs=[],spat
    return value;
   },
   analysisContext(args,options={}){return productAnalysis.context(args,options);},
+  investigationContext({cutoff}={},options={}){
+   if(typeof cutoff!=='string'||!cutoff)fail('malformed','Investigation cutoff required');
+   return loadInvestigation({cutoff,purpose,projectionRefs,load:(product,projectionRef)=>productAnalysis.context({product,projectionRef,cutoff},options)});
+  },
   async query(params){
    for(const key of params.keys())if(!['product','cutoff','mode','limit','cursor','snapshot'].includes(key)||params.getAll(key).length!==1)fail('malformed','Unknown or duplicate parameter');
    const product=params.get('product')??'corridor',cutoff=params.get('cutoff');

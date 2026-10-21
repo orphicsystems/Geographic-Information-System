@@ -8,6 +8,7 @@ const TOOLS=Object.freeze({
  'wls_findings_context':{description:'Read scoped retained finding dimensions for an exact admitted projection and view cutoff; no computation.',allowed:['product','projectionRef','cutoff']},
  'wls_scientific_context':{description:'Inspect owner-linked retained Bench or Recompiler receipts under an exact projection and cutoff; no computation or physical-validity claim.',allowed:['product','projectionRef','cutoff','ref']},
  'wls_analysis_context':{description:'Inspect an original retained product analysis for an exact projection and cutoff; no analytical execution or admission.',allowed:['product','projectionRef','cutoff']},
+ 'wls_investigation_context':{description:'Present the three retained product systems for one cutoff. Missing pins stay unavailable. No execution or admission.',allowed:['cutoff']},
  'wls_domain_context':{description:'Read original owner-linked typed graph records, review history and bounded source support under an exact projection/cutoff; no active world adjudication or execution.',allowed:['product','projectionRef','cutoff','ref']},
  'wls_evidence':{description:'Inspect exact retained evidence under its display rights.',allowed:['id']}
  ,'wls_measurement_context':{description:'Read scoped clocks, quality, quantity basis and uncertainty for an exact selection or a retained scientific fixture.',allowed:['product','cutoff','id','walkthrough']},
@@ -31,6 +32,7 @@ export function read(reader,name,args,{signal}={}){
   const method=name.slice(4);if(typeof reader[method]!=='function')throw new QueryError('unavailable','Retained dossier reader is not bound');
   return reader[method](args.product);
  }
+ if(name==='wls_investigation_context'){if(Object.keys(args).join(',')!=='cutoff'||typeof reader.investigationContext!=='function')throw new QueryError('unavailable','Investigation reader unbound');return reader.investigationContext(args,{signal});}
  if(name==='wls_findings_context'){if(Object.keys(args).sort().join(',')!=='cutoff,product,projectionRef'||typeof reader.findingsContext!=='function')throw new QueryError('unavailable','Scoped findings reader unbound');return reader.findingsContext(args);}
  if(['wls_scientific_context','wls_analysis_context','wls_domain_context'].includes(name)){
   const method={wls_scientific_context:'scientificContext',wls_analysis_context:'analysisContext',wls_domain_context:'domainContext'}[name];
