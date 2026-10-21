@@ -175,9 +175,19 @@ async function load(fromTimeline=false){
   el('coverage').textContent=projection.coverage?.reason??'Synthetic fixture coverage; no operational completeness claim.';
   clearPinnedAnnotations();renderRows();inspect(state.selectedId);syncMap();syncTime(!fromTimeline);void loadFindings(generation);status(projection.rows.length+' records · '+projection.cutoff);
   void loadAnalysis(generation,projection);
+  void loadInvestigation(generation);
   });
  }catch(e){if(generation!==requestGeneration||controller.signal.aborted)return;timeNavigation?.cancel();status('View unavailable · '+String(e)+' · previous revision retained.');}
  finally{if(projectionController===controller)projectionController=undefined;}
+}
+async function loadInvestigation(generation:number){
+ const node=el('investigation');
+ try{
+  const view=await api('/api/investigation',undefined,4000);
+  if(generation!==requestGeneration)return;
+  const line=(name:string)=>`${name} ${view.products[name].status}`;
+  node.textContent=`Investigation ${view.coverage} · ${line('materials')} · ${line('corridor')} · ${line('procurement')} · release ${view.release}`;
+ }catch(error){if(generation===requestGeneration)node.textContent='Investigation desk unavailable · '+String(error);}
 }
 async function loadAnalysis(generation:number,binding:any,savedScientific?:import('../../contracts/map-workbench/saved-scientific.ts').SavedScientific,savedGraph?:import('../../contracts/map-workbench/saved-graph.ts').SavedGraph){
  if(generation!==requestGeneration||projection!==binding)return;
@@ -260,7 +270,7 @@ async function restoreView(path='/api/saved-view/restore',payload:unknown={},ann
  el('retrieval-result').replaceChildren();el('retrieval-details').replaceChildren();
  el('mode').textContent=projection.dataMode==='recorded'?'RECORDED · DOCUMENT ADMISSION · PARTIAL COVERAGE':'SYNTHETIC · NO CANONICAL ADMISSION';el('coverage').textContent=projection.coverage?.reason??'Synthetic fixture coverage; no operational completeness claim.';
  if(value.annotations)renderPinnedAnnotations(el('pinned-annotations'),value.annotations,projection.rows.map((r:any)=>r.id),annotationRefs,id=>void select(id));else clearPinnedAnnotations();
- renderRows();inspect(state.selectedId);syncMap();syncCamera();syncTime();await loadReadRecipes(generation,projection);void loadFindings(generation);void loadAnalysis(generation,projection,value.saved.scientific??undefined,value.saved.graph??undefined);
+ renderRows();inspect(state.selectedId);syncMap();syncCamera();syncTime();await loadReadRecipes(generation,projection);void loadFindings(generation);void loadInvestigation(generation);void loadAnalysis(generation,projection,value.saved.scientific??undefined,value.saved.graph??undefined);
  if(value.result&&value.saved.read){const selection=value.saved.read.selection;readAttempt={binding:projection.id,text:JSON.stringify(selection),id:value.result.request_id};
   (el('evidence-query') as HTMLInputElement).value=selection.text??'';
   if(selection.recipeId){const select=el('read-recipe') as HTMLSelectElement;if(!readRecipes.some(r=>r.id===selection.recipeId)){const option=document.createElement('option');option.value=selection.recipeId;option.textContent='Retained template (not currently configured)';select.append(option);}select.value=selection.recipeId;(el('evidence-query') as HTMLInputElement).disabled=true;}
