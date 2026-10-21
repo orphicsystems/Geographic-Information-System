@@ -4,6 +4,7 @@
  */
 import {constants} from 'node:fs';
 import {open,mkdir,readdir,rename,unlink} from 'node:fs/promises';
+import {syncDirectory} from '../durable-directory.mjs';
 import {resolve} from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
 import {parseStrict,digest} from '../../contracts/codec.ts';
@@ -33,7 +34,7 @@ export function retrievalCache(root){
   // publishes only a complete, synced file; incomplete claims cannot be stolen.
   const tmp=exclusive?file:resolve(root,hash(Buffer.from(file))+'.'+randomUUID()+'.tmp');let f;
   try{f=await open(tmp,constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);await f.writeFile(bytes);await f.sync();await f.close();f=null;if(!exclusive)await rename(tmp,file);
-   const dir=await open(root,constants.O_RDONLY);try{await dir.sync();}finally{await dir.close();}
+   await syncDirectory(root);
   }catch(e){if(f)await f.close();if(!exclusive)await unlink(tmp).catch(()=>{});throw e;}
  }
  return {

@@ -1,6 +1,7 @@
 /** Private UI notes and immutable read references. Never evidence or authority. */
 import {randomUUID} from 'node:crypto';
 import {mkdir,open,rename,unlink} from 'node:fs/promises';
+import {syncDirectory} from '../durable-directory.mjs';
 import {resolve} from 'node:path';
 import {jsonWire} from '../../contracts/json-wire.ts';
 import {request as validateRead} from '../../contracts/retrieval/validate.ts';
@@ -67,6 +68,6 @@ export function publicSaved(value){
 export async function writeSaved(root,value,guard=async()=>{}){
  savedInvestigation(value);await mkdir(root,{recursive:true,mode:0o700});
  const temporary=resolve(root,'saved-view-'+randomUUID()+'.tmp'),destination=resolve(root,'saved-view.json');
- let file;try{file=await open(temporary,'wx',0o600);await file.writeFile(jsonWire(value));await file.sync();await file.close();file=null;await guard();await rename(temporary,destination);const directory=await open(root,'r');try{await directory.sync();}finally{await directory.close();}}
+ let file;try{file=await open(temporary,'wx',0o600);await file.writeFile(jsonWire(value));await file.sync();await file.close();file=null;await guard();await rename(temporary,destination);await syncDirectory(root);}
  finally{if(file)await file.close();await unlink(temporary).catch(e=>{if(e.code!=='ENOENT')throw e;});}
 }

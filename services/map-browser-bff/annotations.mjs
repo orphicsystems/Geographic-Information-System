@@ -1,6 +1,7 @@
 /** Private immutable authored revisions; this is not a source/admission journal. */
 import {constants} from 'node:fs';
 import {open,mkdir,readdir,link,unlink} from 'node:fs/promises';
+import {syncDirectory} from '../durable-directory.mjs';
 import {resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {parseStrict,digest} from '../../contracts/codec.ts';
@@ -38,7 +39,7 @@ export class AnnotationStore{
    if(!previous&&this.heads.size>=256)throw Error('annotation_budget');if([...this.histories.values()].reduce((n,h)=>n+h.length,0)>=2048)throw Error('annotation_file_budget');
    if(this.root){temporary=resolve(this.root,'annotation-'+randomUUID()+'.tmp');const f=await open(temporary,'wx',0o600);try{await f.writeFile(raw);await f.sync();}finally{await f.close();}
     await guard(previous);await link(temporary,resolve(this.root,result.assertionId.slice(7)+'.json'));await unlink(temporary);temporary=null;
-    const dir=await open(this.root,'r');try{await dir.sync();}finally{await dir.close();}
+    await syncDirectory(this.root);
    }else await guard(previous);
    this.heads.set(result.id,result);this.histories.set(result.id,[...(this.histories.get(result.id)??[]),result]);return result;
   }finally{if(temporary)await unlink(temporary).catch(()=>{});if(lock){await lock.close();await unlink(resolve(this.root,'annotation-write.lock'));}}

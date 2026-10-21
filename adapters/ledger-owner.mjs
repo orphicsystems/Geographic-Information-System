@@ -1,16 +1,21 @@
-/** Linux single-owner process guard. No canonical evidence is written here.
- * flock owns the actual exclusion; owner.json is diagnostic/recovery metadata.
- * The child holds the lock until its stdin closes, including parent death.
+/** Single-owner process guard. No canonical evidence is written here.
+ * Linux exclusion is flock. Windows exclusion is msvcrt.locking in a holder
+ * that exits when stdin closes. Neither path is a release qualification.
+ * owner.json is diagnostic/recovery metadata.
  */
 import {spawn} from 'node:child_process';
 import {mkdir,readFile,writeFile,rm,rename} from 'node:fs/promises';
-import {join} from 'node:path';
+import {join,resolve} from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
 const holderCode="process.stdout.write('locked\\n');process.stdin.resume();";
+const winLock="import msvcrt,sys\nf=open(sys.argv[1],'a+b')\ntry:\n msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)\nexcept OSError:\n sys.exit(73)\nsys.stdout.buffer.write(b'locked\\n');sys.stdout.flush();sys.stdin.buffer.read()";
 const alive=pid=>{if(!Number.isSafeInteger(pid)||pid<1)throw Error('LEDGER_LOCK_INVALID_PID');try{process.kill(pid,0);return true;}catch(e){if(e.code==='ESRCH')return false;throw e;}};
 export async function acquireOwner(root,{recovery=null}={}){
- if(process.platform!=='linux')throw Error('LEDGER_OWNER_PLATFORM_UNQUALIFIED');
- const holder=spawn('/usr/bin/flock',['--exclusive','--nonblock','--no-fork','--conflict-exit-code','73',join(root,'ownership.flock'),process.execPath,'-e',holderCode],{stdio:['pipe','pipe','ignore']});
+ if(process.platform!=='linux'&&process.platform!=='win32')throw Error('LEDGER_OWNER_PLATFORM_UNQUALIFIED');
+ const lockPath=join(root,'ownership.flock');
+ const holder=process.platform==='linux'
+  ?spawn('/usr/bin/flock',['--exclusive','--nonblock','--no-fork','--conflict-exit-code','73',lockPath,process.execPath,'-e',holderCode],{stdio:['pipe','pipe','ignore']})
+  :spawn(resolve(import.meta.dirname,'../.venv/bin/python'),['-c',winLock,lockPath],{stdio:['pipe','pipe','ignore']});
  let ready=false;
  try{
   await new Promise((ok,no)=>{
