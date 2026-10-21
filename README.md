@@ -1,5 +1,12 @@
 # World Logistics System
 
+## Required product scope
+
+WLS covers maritime/international trade (AIS and port calls, terminal twins, routing/resilience, chokepoints and port hydrography), agriculture, infrastructure/asset twins, coastal/inland hydrography, GNSS, land valuation and Earth/Atmospheric Science, meteorology, climate and advanced geomatics, alongside the original materials, inland corridor and procurement investigations. Maritime is the first implementation priority; these are required capabilities, not optional opportunity ideas.
+
+See the [current scope/work orders](docs/work-orders/README.md), [required expansion](docs/work-orders/WLS-Product-Scope-Expansion-2026-10-21.md) and [195-row combined register](docs/work-orders/WLS-Expanded-Task-Register-2026-10-21.csv). Scope inclusion does not claim implementation or acceptance; X01–X59 are planned/not started.
+
+
 Private Materials and Logistics Data Intelligence System, repository ID **1424870323**
 (`notationsystems/World-Logistics-System`).
 
