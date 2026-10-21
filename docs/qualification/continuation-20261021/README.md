@@ -1,5 +1,7 @@
 # Local continuation — 21 October 2026
 
+Later semantic-review continuation: [review and findings](semantic-review.md), [complete revalidation](semantic-full/checks.json), and [all R01–R12 refitted packages](../../commercial-execution-packages.md). The original final-full receipt below remains evidence for its earlier source tree. No package is closed.
+
 Release remains **NO-GO**. Work is local to `codex/local-integration-20261021`
 in `/workspace/wls-integration`. Nothing was pushed, uploaded, sent or deployed.
 Windows PR14 remains excluded. GPU and disabled-extension holds remain in place.

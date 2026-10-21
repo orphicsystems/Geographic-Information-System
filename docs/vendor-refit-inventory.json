@@ -8277,7 +8277,7 @@
     },
     {
       "path": "services/pipeline/data-release.mjs",
-      "sha256": "58d043344a4a6f881ca7af996f993fec6fc52b26de8d7860c3889b07a7e2147a",
+      "sha256": "84ba385a3fe03aa51383c5984fafe9500b2124bef68fbd28e95ab6a41add8b17",
       "group": "delivery",
       "authorityOwner": "WLS retained packets / product release projection",
       "dataProductPurpose": "Rights-controlled reusable data artifacts and delivery previews",

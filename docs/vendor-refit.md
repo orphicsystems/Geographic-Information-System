@@ -1,5 +1,7 @@
 # Full-system refit for the commercial canonical data product
 
+The [commercial R01–R12 execution ledger](commercial-execution-packages.md) refits every package’s scope, dependencies, deliverables and acceptance tests. Execute in that order; retain every unresolved obligation and original task. Independent preparation is not ordered acceptance.
+
 Read [the dated owner decision](adr/20261021-canonical-data-vendor.md) and
 [agent startup guidance](../AGENTS.md). This maps the full existing implementation
 to the commercial system; it does not delete tasks, capabilities or shared sources.

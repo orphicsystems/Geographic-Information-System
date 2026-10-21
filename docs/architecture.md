@@ -1,5 +1,7 @@
 # Authority and implementation boundaries
 
+The [commercial R01–R12 execution ledger](commercial-execution-packages.md) refits every package’s scope, dependencies, deliverables and acceptance tests. Execute in that order; retain every unresolved obligation and original task. Independent preparation is not ordered acceptance.
+
 ## Current data-vendor architecture direction — 21 October 2026
 
 The primary deliverable is a maintained canonical industrial data product. Internal interoperability supports customer-facing coherence and scoped verification. [The dated decision](adr/20261021-canonical-data-vendor.md), [capability mapping](vendor-refit.md) and [module inventory](vendor-refit-inventory.json) refit the full engineering system, including all shared components; they do not replace or remove it.

@@ -2,7 +2,7 @@
 
 Read this sequence before changing the system:
 
-1. `docs/adr/20261021-canonical-data-vendor.md` and `docs/vendor-refit.md`.
+1. `docs/adr/20261021-canonical-data-vendor.md`, `docs/vendor-refit.md`, and the ordered `docs/commercial-execution-packages.md` / `.json` ledger.
 2. `docs/architecture.md`, `docs/product-charters.md`, `docs/status/current.md`.
 3. `docs/work-order.md`, `docs/followup/work-order.md`, `docs/map-workbench/work-order.md`, `docs/order-audit.json`, and all D1 design inputs/implementation status.
 4. `.python-version`, `.node-version`, `rust-toolchain.toml`, source/runtime manifests, `tasks/continuation-state.json`, and current holds.
@@ -24,6 +24,10 @@ source-specific assertions, reversible evidence-backed identity decisions,
 contradictions/unknowns, valid-time and recorded-time, and exact prior snapshots.
 Name the method, targets, evidence and limitations of every verification claim.
 
+Execute R01–R12 in order under the commercial package ledger. A blocked prerequisite
+allows independent preparation, not acceptance of skipped packages. Keep the R07
+failed two-client check unresolved until the exact scenario is retested with evidence.
+Keep Seaway reuse and Comtrade redistribution UNVERIFIED without genuine new evidence.
 Preserve T01–T48, F01–F24, M01–M32 and all 32 D1 sections. Existing pass labels are
 bounded historical evidence. Gaps are engineering work; continue independent work
 while identifying exact missing inputs. No proposed work becomes accepted by prose.

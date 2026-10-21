@@ -1,7 +1,7 @@
 {
   "schema": "wls.implementation-source-manifest.v1",
   "scope": "code, tests, inputs and build configuration; reports excluded",
-  "revision": "sha256:47f87c06b311f7a2422ca1b93570465c24fe80c1a3bebb4d339c2c511339638c",
+  "revision": "sha256:1c0efee6af941b25775e74c12a4eaa4fb33174f5a8c70663148a6acae68222e6",
   "files": [
     {
       "path": ".github/workflows/independent-cpu.yml",
@@ -2149,7 +2149,7 @@
     },
     {
       "path": "services/pipeline/data-release.mjs",
-      "sha256": "58d043344a4a6f881ca7af996f993fec6fc52b26de8d7860c3889b07a7e2147a"
+      "sha256": "84ba385a3fe03aa51383c5984fafe9500b2124bef68fbd28e95ab6a41add8b17"
     },
     {
       "path": "services/pipeline/decisions.mjs",
@@ -2549,7 +2549,7 @@
     },
     {
       "path": "tests/industrial-data-release.test.mjs",
-      "sha256": "64efe399f741837f6a1f9f3033f460820a6ab351f63fd8ee8bdcd3389e645d63"
+      "sha256": "f587f9e0078c0f468a8689d01ab528d0aafc8bd7bb55cc3ef51e0409cb7d0c64"
     },
     {
       "path": "tests/investigation-view.test.mjs",

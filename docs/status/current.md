@@ -1,5 +1,7 @@
 # Current status index
 
+Latest local continuation: all R01–R12 packages refitted for the commercial mandate; [semantic review](../qualification/continuation-20261021/semantic-review.md) fixed export-byte binding and successor scope. The subsequent [complete pinned run](../qualification/continuation-20261021/semantic-full/checks.json) passed 849 Python, 1033 Node and 109 Rust tests plus all build/typecheck stages. Nine additional governance checks validate the documentation refit. This is local evidence only; package acceptance and release NO-GO remain unchanged.
+
 Current governing direction: [commercial data-vendor refit](../adr/20261021-canonical-data-vendor.md), [full capability inventory/mapping](../vendor-refit.md). The continuation preserves `d8f30c4`; its complete pinned CPU run passed 844 Python, 1030 Node and 109 Rust tests plus all build/typecheck stages ([receipt](../qualification/continuation-20261021/d8f30c4-full/checks.json)). The final integrated cold-recovery and industrial-data-release tree passed all nine stages: 849 Python, 1033 Node and 109 Rust tests ([final receipt](../qualification/continuation-20261021/final-full/checks.json)). No hosted CI, deployment or genuine three-function release is implied. All acceptance ledgers remain unchanged.
 
 Local execution continuation (21 October 2026): [integration evidence](../qualification/integration-20261021/README.md). This later local integration keeps release NO-GO and all task/D1 acceptance ledgers unchanged. The branch and counts below remain historical checkpoint information, not the current local branch.
@@ -69,7 +71,11 @@ The set of failing test ids is empty on both. No test that passed on main failed
 - `docs/operations.md` installs Python from `requirements.hashed.lock` with `--require-hashes`, matching the private qualification workflow. `requirements.lock` is the unhashed list.
 - `origin/codex/bounded-attachment-draft` (`dd38f000707e068369de430ddb688f34b951121c`) has the same tree as main. The continuation state file still names that branch. Lease and schedule fields were not edited. The note is in the lease proposal.
 
-## Open execution packages
+## Current commercial execution packages
+
+The [R01–R12 package ledger](../commercial-execution-packages.md) and [machine-readable counterpart](../commercial-execution-packages.json) define current scope, dependencies, deliverables, acceptance tests, existing evidence, new work and remaining acceptance for every package. No package is complete. R07’s reported failed two-client check remains unresolved; earlier checkpoint passes do not retest that scenario.
+
+## Historical package summary (retained checkpoint)
 
 | Package | Status | Still open |
 |---|---|---|

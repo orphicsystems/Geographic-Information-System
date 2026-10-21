@@ -1,5 +1,7 @@
 # Three investigation charters
 
+The [commercial R01–R12 execution ledger](commercial-execution-packages.md) refits every package’s scope, dependencies, deliverables and acceptance tests. Execute in that order; retain every unresolved obligation and original task. Independent preparation is not ordered acceptance.
+
 ## Commercial data-product purpose — 21 October 2026
 
 These three charters are retained analytical/domain functions of one maintained canonical industrial data product. Engineer internal interoperability and expose coherent, versioned and rights-controlled records with scoped verification. Read [the governing refit decision](adr/20261021-canonical-data-vendor.md) and [full-system mapping](vendor-refit.md). This is a full-capability refit, not a reduction to a workbench or removal of existing analysis, models, spatial functions or shared components.

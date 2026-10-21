@@ -80,6 +80,11 @@ test('versioned industrial data releases preserve conflicts, reversible identity
   const exported=await prepareIndustrialExport(ledger,first.id,{recipient:'fixture:local-review-only',actor:authority,purpose});
   assert.equal(exported.preview.transmitted,false);assert.equal(exported.preview.enabled,false);
   assert.equal(exported.preview.contentDigest,sha(exported.bytes));
+  exported.bytes[0]=0;
+  await assert.rejects(exported.authorizeDelivery(),/EXPORT_BYTES_CHANGED/);
+  for(const changed of [{purpose:'fixture:other-purpose'},{materialProfileId:'polypropylene-historical'}]){
+   await assert.rejects(retainIndustrialRelease(ledger,{input:{...input('incompatible-successor',{materials:null,corridor:null,procurement:null}),...changed},previousReleaseRef:first.id,authority,conditions}),/DATA_RELEASE_VERSION/);
+  }
   await assert.rejects(prepareIndustrialExport(ledger,first.id,{recipient:'fixture',actor:authority,purpose:'wrong'}),/EXPORT_PURPOSE/);
   const splitB=await f.decision(1,'site-B','2026-10-19T00:30:00Z','2026-10-19T00:20:00Z',[mergedB.id]);
   pins.corridor=await f.packet('corridor','2','2026-10-19T00:40:00Z');

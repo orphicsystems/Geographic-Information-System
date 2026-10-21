@@ -1,5 +1,7 @@
 # D1 implementation evidence — 19 October 2026
 
+The [commercial R01–R12 execution ledger](../commercial-execution-packages.md) refits every package’s scope, dependencies, deliverables and acceptance tests. Execute in that order; retain every unresolved obligation and original task. Independent preparation is not ordered acceptance.
+
 ## Current governing direction — 21 October 2026
 
 Read [the canonical data-vendor decision](../adr/20261021-canonical-data-vendor.md), [full-system mapping](../vendor-refit.md), [module inventory](../vendor-refit-inventory.json) and [startup guidance](../../AGENTS.md). D1 remains full scope: preserve all 32 normative sections and the implemented bounded eleven-tag AST, paging, science, packets, temporal/spatial/profile semantics and both clients. Older introductory implementation counts below are checkpoints, not instructions to regress current paths.

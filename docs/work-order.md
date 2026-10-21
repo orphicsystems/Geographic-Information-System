@@ -1,5 +1,7 @@
 # World Logistics Systems: Consolidated End-to-End Implementation Work Order
 
+The [commercial R01–R12 execution ledger](commercial-execution-packages.md) refits every package’s scope, dependencies, deliverables and acceptance tests. Execute in that order; retain every unresolved obligation and original task. Independent preparation is not ordered acceptance.
+
 ## Current execution direction — 21 October 2026
 
 The owner directs a **full-capability refit as a commercial canonical industrial data vendor**: engineer interoperability internally and sell coherence and scoped verification. Read [the dated decision](adr/20261021-canonical-data-vendor.md), [full capability mapping](vendor-refit.md), [module inventory](vendor-refit-inventory.json), and [startup guidance](../AGENTS.md) before execution.

@@ -1,0 +1,407 @@
+{
+  "schema": "wls.commercial-execution-packages.v1",
+  "date": "2026-10-21",
+  "mandate": "Canonical industrial data products selling coherence and scoped verification through internal interoperability; retain every engineering/shared capability.",
+  "executionOrder": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12"
+  ],
+  "ordering": "Execute R01\u2013R12 in order. Blocked prerequisites permit independent preparation only, not ordered acceptance.",
+  "originalTasks": 104,
+  "d1Sections": 32,
+  "allPackagesAccepted": false,
+  "releaseDecision": "NO-GO",
+  "packages": [
+    {
+      "id": "R01",
+      "title": "Genuine Canadian polyethylene data product",
+      "status": "partial",
+      "scope": "Deliver a versioned Canada PE HS3901 data release with source assertions, reviewed entities, scoped verification, customer drilldown and exact analytical replay; retain the dossier as a product explanation surface.",
+      "dependencies": [
+        "Permitted PE source vintage and source-specific profile",
+        "Named canonical admission decisions",
+        "R02/R03 rights prerequisites for intended delivery"
+      ],
+      "deliverables": [
+        "Versioned PE release, schema, lineage, change feed and missingness",
+        "Both-client source/assertion/review drilldown",
+        "Original and replayed NCP identities and comparison receipt"
+      ],
+      "acceptanceTests": [
+        "Trace every displayed claim to admitted permitted bytes and its scoped review",
+        "Reexecute the retained original analysis and compare declared deterministic outputs; distinguish reopening",
+        "Reject PP substitution, grade inference and supplier-stock claims from HS headings"
+      ],
+      "existingEvidence": [
+        "python/wls/premise.py",
+        "contracts/materials/product-profiles.v1.json",
+        "docs/qualification/integration-20261021/workflow-preflight.json"
+      ],
+      "newWork": [
+        "Native release projection, schema, purpose fences and synthetic three-function tests implemented",
+        "Version successor purpose/profile boundary hardened"
+      ],
+      "remainingAcceptance": [
+        "Genuine PE vintage, admission, complete drilldown and analytical replay not accepted"
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "Code and product distribution rights",
+      "status": "partial",
+      "scope": "Make the selected commercial hosting/distribution model reviewable for all retained shared components without silently removing functionality.",
+      "dependencies": [
+        "Owner selection of distribution/hosting model",
+        "Ownership or licensing evidence for unlicensed components"
+      ],
+      "deliverables": [
+        "Root license decision",
+        "Ledger/SCOUT ownership or licenses",
+        "Reviewed GPL/AGPL obligations and attribution/source-offer plan for selected delivery"
+      ],
+      "acceptanceTests": [
+        "Match every shipped/hosted component to exact source/license evidence",
+        "Owner/legal approval covers selected model and unresolved components; no private-test inference of rights"
+      ],
+      "existingEvidence": [
+        "docs/qualification/license-inventory.json",
+        "docs/qualification/integration-20261021/rights-review.md"
+      ],
+      "newWork": [
+        "327-module/218-shared-file refit inventory and documentary rights review retained"
+      ],
+      "remainingAcceptance": [
+        "Root license and owner/legal decisions remain missing"
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "Source rights and permitted product use",
+      "status": "partial",
+      "scope": "Bind acquisition, retention, transformation, display, redistribution and commercial-use permissions to source vintages, products and purposes, preserving uncertainty.",
+      "dependencies": [
+        "Actual source terms or licenses",
+        "Named authorized source-rights reviewer and validity bounds"
+      ],
+      "deliverables": [
+        "Reviewed action-specific profiles with terms hashes and attribution",
+        "Seaway reuse determination and Comtrade redistribution decision",
+        "Revocable export gates for release and predecessor evidence"
+      ],
+      "acceptanceTests": [
+        "Keep Seaway reuse and Comtrade redistribution UNVERIFIED until real evidence establishes them",
+        "Do not treat Seaway privacy policy, missing terms or historical PP bytes as new grants or PE collection",
+        "Expired/revoked/missing commercial permissions block exports and retain visible missingness"
+      ],
+      "existingEvidence": [
+        "source-registry/rights-register.json",
+        "docs/source-rights/comtrade-remediation.md",
+        "docs/qualification/integration-20261021/rights-document-fingerprints.json"
+      ],
+      "newWork": [
+        "Commercial export preparation enforces current source/authored qualifications",
+        "Exact mutable export bytes now bound to final authorization"
+      ],
+      "remainingAcceptance": [
+        "Seaway reuse and Comtrade redistribution remain UNVERIFIED; no new Comtrade fetch",
+        "CBSA commercial permission and applicable terms/admission inputs remain unresolved"
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "Independent reproducible CI",
+      "status": "open",
+      "scope": "Qualify the canonical product code and full retained engineering stack on an independent pinned CPU runner.",
+      "dependencies": [
+        "Approved independent host and pinned offline caches",
+        "Exact authorization to publish workflow/run it"
+      ],
+      "deliverables": [
+        "Independent run URL, exact commit SHA and immutable logs",
+        "Pinned dependency verification and full integrated suite"
+      ],
+      "acceptanceTests": [
+        "An independent runner actually executes the reviewed commit with all required stages",
+        "Report local configuration separately from hosted execution; no count-only acceptance"
+      ],
+      "existingEvidence": [
+        ".github/workflows/independent-cpu.yml",
+        "tools/install_cpu_offline.sh",
+        "docs/qualification/continuation-20261021/final-full/checks.json"
+      ],
+      "newWork": [
+        "Manual-only no-upload workflow configuration and local clean-source installation prepared",
+        "Final local integration suite and subsequent semantic-fix revalidation"
+      ],
+      "remainingAcceptance": [
+        "No approved independent runner execution, run URL or hosted commit receipt"
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "Branch and continuation governance",
+      "status": "partial",
+      "scope": "Protect reviewed canonical product history and ensure future agents use the full mandate without overriding ownership/lease controls.",
+      "dependencies": [
+        "Owner branch-protection policy",
+        "Existing continuation owner and lease authority",
+        "Repository publication approval"
+      ],
+      "deliverables": [
+        "Approved protection/review/check requirements",
+        "Continuation lease/recovery policy and audit evidence",
+        "Agent startup direction available in approved repository checkout"
+      ],
+      "acceptanceTests": [
+        "Verify owner-applied protection and lease rules on the exact repository",
+        "No silent lease takeover, scheduler change or branch deletion",
+        "Future checkout contains approved AGENTS and authoritative package ledger"
+      ],
+      "existingEvidence": [
+        "tasks/continuation-state.json",
+        "docs/status/current.json"
+      ],
+      "newWork": [
+        "Local AGENTS/startup cross-links and exact private review packet prepared; lease fields unchanged"
+      ],
+      "remainingAcceptance": [
+        "Owner branch protection and continuation-lease governance remain unapplied",
+        "No push or repository publication approved"
+      ]
+    },
+    {
+      "id": "R06",
+      "title": "Reproducible authoritative status",
+      "status": "partial",
+      "scope": "Provide one status entry point binding code, product scope, evidence, rights limits and all remaining execution packages to an exact local commit.",
+      "dependencies": [
+        "Known repository identity/PR heads",
+        "Frozen source inputs and complete receipts"
+      ],
+      "deliverables": [
+        "Current status links to ordered R01\u2013R12 ledger",
+        "Exact commit/source manifest, test logs and artifact hashes",
+        "Historical checkpoint labels retained without presenting stale counts as current"
+      ],
+      "acceptanceTests": [
+        "Reproduce hashes and counts from the named commit and receipt",
+        "All 104 tasks and 32 D1 sections remain accounted for",
+        "Distinguish local, uploaded privately, hosted CI and live deployment"
+      ],
+      "existingEvidence": [
+        "docs/status/current.md",
+        "docs/status/current.json",
+        "docs/qualification/continuation-20261021/final-full/checks.json"
+      ],
+      "newWork": [
+        "Local status cross-links, source manifest, full suite and artifact hash package",
+        "Per-package existing-evidence/new-work/remaining-acceptance ledger"
+      ],
+      "remainingAcceptance": [
+        "Remote main does not contain this local status or integrated PRs",
+        "Independent reader reproduction and publication remain unaccepted"
+      ]
+    },
+    {
+      "id": "R07",
+      "title": "Shared review-time product walkthrough",
+      "status": "open",
+      "scope": "Demonstrate both clients inspecting the same canonical release, evidence, correction history and effective review time without admission or hidden execution.",
+      "dependencies": [
+        "Exact original clients-07 failure recipe and runnable setup",
+        "Same retained release and review roots for both clients",
+        "R01/R08 genuine inputs for commercial walkthrough"
+      ],
+      "deliverables": [
+        "Observed browser and native walkthrough tied to commit and source roots",
+        "Before/after failure evidence and saved/reopened selection equivalence"
+      ],
+      "acceptanceTests": [
+        "Retest the actual failed two-client scenario and retain both failure and corrected observations",
+        "Verify source clocks, review time, conflicts, access loss and exact reopen in both clients",
+        "Programmatic fixtures and unrelated checkpoint passes do not close the reported failure"
+      ],
+      "existingEvidence": [
+        "docs/status/current.json#failures",
+        "docs/qualification/review-time/report.md"
+      ],
+      "newWork": [
+        "Existing shared contracts/client behavior preserved; semantic release/reconciliation review performed"
+      ],
+      "remainingAcceptance": [
+        "clients-07 failed shared review-time check remains unresolved",
+        "Original failed recipe/uncommitted setup or equivalent exact reproduction evidence is missing"
+      ]
+    },
+    {
+      "id": "R08",
+      "title": "Three genuine source-to-decision investigations",
+      "status": "open",
+      "scope": "Validate the maintained data product through all three charters, producing three genuine investigations and a coherent versioned cross-function release.",
+      "dependencies": [
+        "R01 PE inputs and R03 source permissions",
+        "Corridor scope with explicit missing coverage",
+        "Procurement original/amendment pair and canonical admission"
+      ],
+      "deliverables": [
+        "Materials, corridor and procurement investigation records",
+        "Cross-function release with lineage, reconciliation, correction history and change feed",
+        "Exact original/replay evidence and scoped decision explanations"
+      ],
+      "acceptanceTests": [
+        "Three genuine investigations actually run; one composed fixture is insufficient",
+        "All claims and entity links have retained provenance and explicit uncertainty",
+        "Permitted-use metadata survives release/export; exact replay is demonstrated"
+      ],
+      "existingEvidence": [
+        "docs/product-charters.md",
+        "docs/qualification/integration-20261021/workflow-preflight.json"
+      ],
+      "newWork": [
+        "Synthetic three-function release/identity lifecycle and missingness/export regression tests"
+      ],
+      "remainingAcceptance": [
+        "No genuine three-investigation acceptance; source/admission and analytical replay inputs absent"
+      ]
+    },
+    {
+      "id": "R09",
+      "title": "Full D1 and measured retrieval value",
+      "status": "open",
+      "scope": "Use all 32 D1 sections and retained eleven-tag AST, paging, science, temporal/spatial/profile functions to improve retrieval and reconciliation of canonical product evidence.",
+      "dependencies": [
+        "All original D1 requirements",
+        "Genuine independently adjudicated evaluation set and matching baseline"
+      ],
+      "deliverables": [
+        "Section-by-section implementation/acceptance evidence",
+        "Reproducible baseline comparison with effort, change detection, false links, citations, freshness/coverage and replay",
+        "Retained browser/native and scientific/spatial regression coverage"
+      ],
+      "acceptanceTests": [
+        "No D1 section is dropped or closed by aggregate tests",
+        "Show retrieval benefit with independent observations; PR7 display matching is not learned semantic search",
+        "Preserve numeric/digest/permission/bounds contracts and all engineering aspects"
+      ],
+      "existingEvidence": [
+        "docs/data-system/design-inputs/WLS-Data-System-Design-D1.md",
+        "docs/data-system/implementation-status.md",
+        "tools/evaluate_decision_workflow.py"
+      ],
+      "newWork": [
+        "Full-stack regression retained; structural release quality/freshness and unknown metrics surfaced",
+        "Deterministic evaluation harness and paired baseline definition"
+      ],
+      "remainingAcceptance": [
+        "All 32 D1 sections remain open; demonstrated retrieval benefit absent",
+        "Genuine 120-question set and independent labels/timings unavailable"
+      ]
+    },
+    {
+      "id": "R10",
+      "title": "Production product storage, security and recovery",
+      "status": "open",
+      "scope": "Operate canonical releases, source history, rights and corrections durably under approved identity, access and recovery policies.",
+      "dependencies": [
+        "Selected storage/service topology and owner-approved identities",
+        "Backup custodian/destination/retention and RPO/RTO",
+        "Approved production/independent environment"
+      ],
+      "deliverables": [
+        "Production storage/access design and qualification",
+        "Backup/restore procedures with retained identity and revocation",
+        "Measured independent loss/recovery evidence"
+      ],
+      "acceptanceTests": [
+        "Restore admitted records and releases under approved access controls after representative loss",
+        "Reject tampering, live ownership and stale permissions without broadening access",
+        "Local PGlite recovery is not production PostgreSQL/PostGIS/distributed authentication acceptance"
+      ],
+      "existingEvidence": [
+        "python/wls/ledger_snapshot.py",
+        "docs/cold-recovery.md",
+        "tests/ledger-backup.test.mjs"
+      ],
+      "newWork": [
+        "Bounded cold backup/native-verified create-only restore and failure tests implemented",
+        "Local rights/revocation and private-file behavior exercised"
+      ],
+      "remainingAcceptance": [
+        "Production topology, service identity policy, off-host recovery and actual qualified deployment absent"
+      ]
+    },
+    {
+      "id": "R11",
+      "title": "Accessible and supported customer clients",
+      "status": "open",
+      "scope": "Retain full browser/native visualization and review functions while proving accessible consumption of coherent product evidence on supported hosts.",
+      "dependencies": [
+        "Named assistive technology and evaluator",
+        "Explicit supported-host matrix",
+        "Qualified release fixture/input and client builds"
+      ],
+      "deliverables": [
+        "Observed AT walkthroughs and supported-host evidence",
+        "Keyboard/focus/contrast/selection/readback equivalence",
+        "Separately qualified Windows guarantees if included"
+      ],
+      "acceptanceTests": [
+        "Named human/AT observations cover evidence, conflicts, time, drilldown and rights loss",
+        "Actual supported hosts pass required guarantees",
+        "PR14 mergeability or CPU Linux tests cannot qualify Windows"
+      ],
+      "existingEvidence": [
+        "docs/map-workbench/work-order.md",
+        "docs/map-workbench/acceptance.json"
+      ],
+      "newWork": [
+        "Existing client and accessibility contracts/regressions preserved; PR14 remains isolated"
+      ],
+      "remainingAcceptance": [
+        "Named AT and supported-host acceptance absent; Windows draft unqualified"
+      ]
+    },
+    {
+      "id": "R12",
+      "title": "Commercial product handover and release decision",
+      "status": "open",
+      "scope": "Deliver a reviewable product package and handover containing canonical release contracts, operation/recovery guidance, rights boundaries and exact acceptance state.",
+      "dependencies": [
+        "R01\u2013R11 acceptance evidence in order",
+        "Explicit owner release decision",
+        "Exact publication/destination approval"
+      ],
+      "deliverables": [
+        "Hashed code/evidence package and complete capability inventory",
+        "Agent guidance, customer delivery limits and operational handover",
+        "Explicit signed-off release decision with unresolved gates"
+      ],
+      "acceptanceTests": [
+        "No fabricated demand, pricing, savings, human review or commercial advantage",
+        "Package contents and provenance reproduce; rights and deployment scopes are explicit",
+        "Release remains NO-GO until required qualification and explicit decision warrant change"
+      ],
+      "existingEvidence": [
+        "docs/qualification/continuation-20261021/README.md",
+        "docs/vendor-refit-inventory.json"
+      ],
+      "newWork": [
+        "Local patches, Git bundle and evidence archive verified; private owner-review packet prepared"
+      ],
+      "remainingAcceptance": [
+        "Earlier package acceptance remains open; release remains NO-GO",
+        "No publication, merge or deployment authorized"
+      ]
+    }
+  ]
+}

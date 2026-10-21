@@ -124,7 +124,7 @@ async function load(ledger,id){
 async function fence(contexts){const permits=[];for(const c of contexts)permits.push(await c.authorizeContext());return deliveryPermit(...permits);}
 export async function retainIndustrialRelease(ledger,{input,previousReleaseRef=null,authority,conditions,at=new Date().toISOString()}){
  const composed=await compose(ledger,input),prior=previousReleaseRef?await load(ledger,previousReleaseRef):null;
- if(parseTime(input.cutoff)>parseTime(at)||prior&&(prior.release.input.datasetId!==input.datasetId||prior.release.input.revision===input.revision||parseTime(prior.release.input.cutoff)>parseTime(input.cutoff)))throw Error('DATA_RELEASE_VERSION');
+ if(parseTime(input.cutoff)>parseTime(at)||prior&&(['datasetId','purpose','materialProfileId'].some(key=>prior.release.input[key]!==input[key])||prior.release.input.revision===input.revision||parseTime(prior.release.input.cutoff)>parseTime(input.cutoff)))throw Error('DATA_RELEASE_VERSION');
  const body=bound({schema:'wls.industrial-data-release.v1',input:composed.input,snapshot:composed.snapshot,previousReleaseRef,
   changeFeed:changes(prior?.snapshot,composed.snapshot),createdAt:at,physicalTruthAttested:false,externalDelivery:false,
   limitations:['Canonical means a maintained reviewed record, not absolute truth. Source assertions and reviewed projections remain separate.',
@@ -156,6 +156,7 @@ export async function prepareIndustrialExport(ledger,id,{recipient,actor,purpose
  const current=await load(ledger,id);
  if(purpose!==current.input.purpose)throw Error('DATA_RELEASE_EXPORT_PURPOSE');
  async function authorizeDelivery(){
+  if(sha(bytes)!==contentDigest)throw Error('DATA_RELEASE_EXPORT_BYTES_CHANGED');
   const fresh=await load(ledger,id),permits=[];
   const prior=fresh.release.previousReleaseRef?await load(ledger,fresh.release.previousReleaseRef):null;
   for(const context of [...fresh.contexts,...(prior?.contexts??[])]){
@@ -170,9 +171,11 @@ export async function prepareIndustrialExport(ledger,id,{recipient,actor,purpose
   if(fresh.contexts.length!==3)throw Error('DATA_RELEASE_EXPORT_MISSING_PRODUCT');
   // Diff data also requires the predecessor's current rights.
   permits.push(await (await reopenIndustrialRelease(ledger,id)).authorizeDelivery());
+  if(sha(bytes)!==contentDigest)throw Error('DATA_RELEASE_EXPORT_BYTES_CHANGED');
   return deliveryPermit(...permits);
  }
  const bytes=Buffer.from(JSON.stringify(bound({schema:'wls.industrial-data-export.v1',release:current.release,packets:current.contexts.map(c=>c.packet)})));
+ const contentDigest=sha(bytes);
  const preview=previewExport({actor,recipient,bytes,rightsAllowed:true});
  await authorizeDelivery();return {bytes,preview,authorizeDelivery};
 }

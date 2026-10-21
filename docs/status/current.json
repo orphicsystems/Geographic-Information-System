@@ -46,9 +46,18 @@
     "d1Open": 32,
     "note": "Recorded passes are owning-ledger status values. T02 and T03 remain pass and require re-review. This is not effort, acceptance, or CI.",
     "byFamily": {
-      "T": {"pass": 3, "partial": 42, "not-run": 3},
-      "F": {"pass": 24},
-      "M": {"partial": 27, "not-enabled": 5}
+      "T": {
+        "pass": 3,
+        "partial": 42,
+        "not-run": 3
+      },
+      "F": {
+        "pass": 24
+      },
+      "M": {
+        "partial": 27,
+        "not-enabled": 5
+      }
     }
   },
   "reReview": [
@@ -232,14 +241,20 @@
       },
       "ownershipConfirmation": "owner-decision"
     },
-    "unlicensedVendoredTrees": ["adapters/vendor/ledger", "adapters/vendor/data-intake/vendor/scout-retrieval-agent"],
+    "unlicensedVendoredTrees": [
+      "adapters/vendor/ledger",
+      "adapters/vendor/data-intake/vendor/scout-retrieval-agent"
+    ],
     "ncpOperations": {
       "registry": "python/wls/ncp.py",
       "field": "OPERATIONS",
       "count": 23,
       "optionalScientificRegistry": "python/wls/scientific_worker.py",
       "optionalScientificCount": 8,
-      "olderCounts": {"integrationGates": 14, "qualificationReport": 17}
+      "olderCounts": {
+        "integrationGates": 14,
+        "qualificationReport": 17
+      }
     },
     "architectureBaseline": {
       "olderCitation": "602b3ea912b298a6e2216b7c1592d4c1ff5755ea",
@@ -259,17 +274,166 @@
     }
   },
   "executionPackages": [
-    {"id": "R01", "status": "partial", "remaining": "Genuine polyethylene dossier, native and browser drilldown, and exact replay are still open."},
-    {"id": "R02", "status": "partial", "remaining": "Root licence is not chosen. AGPL and unlicensed component ownership is an owner decision. Distribution stays blocked where rights are unknown."},
-    {"id": "R03", "status": "partial", "remaining": "Seaway reuse terms remain UNVERIFIED. Comtrade redistribution remains UNVERIFIED. The remediation plan is not executed."},
-    {"id": "R04", "status": "open", "remaining": "No independent CI run, run URL, or self-hosted runner result is claimed."},
-    {"id": "R05", "status": "partial", "remaining": "Proposal only. Credential scope, the hourly schedule, commit identity, and any GitHub Pro upgrade remain owner actions."},
-    {"id": "R06", "status": "partial", "remaining": "Python tests/test_*.py passed locally on the pinned toolchain for main and for this branch. Node tests, Rust tests, and tools/qualify.py were not run. This is not CI."},
-    {"id": "R07", "status": "open", "remaining": "The shared review-time draft is not in this tree."},
-    {"id": "R08", "status": "open", "remaining": "Three genuine source-to-decision investigations are not accepted."},
-    {"id": "R09", "status": "open", "remaining": "All 32 D1 review sections remain open."},
-    {"id": "R10", "status": "open", "remaining": "Production storage, security, and recovery are not qualified."},
-    {"id": "R11", "status": "open", "remaining": "Named assistive technology and supported-host acceptance are absent."},
-    {"id": "R12", "status": "open", "remaining": "Release remains NO-GO."}
-  ]
+    {
+      "id": "R01",
+      "status": "partial",
+      "scope": "Deliver a versioned Canada PE HS3901 data release with source assertions, reviewed entities, scoped verification, customer drilldown and exact analytical replay; retain the dossier as a product explanation surface.",
+      "remaining": "Genuine PE vintage, admission, complete drilldown and analytical replay not accepted",
+      "authority": "docs/commercial-execution-packages.json#R01"
+    },
+    {
+      "id": "R02",
+      "status": "partial",
+      "scope": "Make the selected commercial hosting/distribution model reviewable for all retained shared components without silently removing functionality.",
+      "remaining": "Root license and owner/legal decisions remain missing",
+      "authority": "docs/commercial-execution-packages.json#R02"
+    },
+    {
+      "id": "R03",
+      "status": "partial",
+      "scope": "Bind acquisition, retention, transformation, display, redistribution and commercial-use permissions to source vintages, products and purposes, preserving uncertainty.",
+      "remaining": "Seaway reuse and Comtrade redistribution remain UNVERIFIED; no new Comtrade fetch CBSA commercial permission and applicable terms/admission inputs remain unresolved",
+      "authority": "docs/commercial-execution-packages.json#R03"
+    },
+    {
+      "id": "R04",
+      "status": "open",
+      "scope": "Qualify the canonical product code and full retained engineering stack on an independent pinned CPU runner.",
+      "remaining": "No approved independent runner execution, run URL or hosted commit receipt",
+      "authority": "docs/commercial-execution-packages.json#R04"
+    },
+    {
+      "id": "R05",
+      "status": "partial",
+      "scope": "Protect reviewed canonical product history and ensure future agents use the full mandate without overriding ownership/lease controls.",
+      "remaining": "Owner branch protection and continuation-lease governance remain unapplied No push or repository publication approved",
+      "authority": "docs/commercial-execution-packages.json#R05"
+    },
+    {
+      "id": "R06",
+      "status": "partial",
+      "scope": "Provide one status entry point binding code, product scope, evidence, rights limits and all remaining execution packages to an exact local commit.",
+      "remaining": "Remote main does not contain this local status or integrated PRs Independent reader reproduction and publication remain unaccepted",
+      "authority": "docs/commercial-execution-packages.json#R06"
+    },
+    {
+      "id": "R07",
+      "status": "open",
+      "scope": "Demonstrate both clients inspecting the same canonical release, evidence, correction history and effective review time without admission or hidden execution.",
+      "remaining": "clients-07 failed shared review-time check remains unresolved Original failed recipe/uncommitted setup or equivalent exact reproduction evidence is missing",
+      "authority": "docs/commercial-execution-packages.json#R07"
+    },
+    {
+      "id": "R08",
+      "status": "open",
+      "scope": "Validate the maintained data product through all three charters, producing three genuine investigations and a coherent versioned cross-function release.",
+      "remaining": "No genuine three-investigation acceptance; source/admission and analytical replay inputs absent",
+      "authority": "docs/commercial-execution-packages.json#R08"
+    },
+    {
+      "id": "R09",
+      "status": "open",
+      "scope": "Use all 32 D1 sections and retained eleven-tag AST, paging, science, temporal/spatial/profile functions to improve retrieval and reconciliation of canonical product evidence.",
+      "remaining": "All 32 D1 sections remain open; demonstrated retrieval benefit absent Genuine 120-question set and independent labels/timings unavailable",
+      "authority": "docs/commercial-execution-packages.json#R09"
+    },
+    {
+      "id": "R10",
+      "status": "open",
+      "scope": "Operate canonical releases, source history, rights and corrections durably under approved identity, access and recovery policies.",
+      "remaining": "Production topology, service identity policy, off-host recovery and actual qualified deployment absent",
+      "authority": "docs/commercial-execution-packages.json#R10"
+    },
+    {
+      "id": "R11",
+      "status": "open",
+      "scope": "Retain full browser/native visualization and review functions while proving accessible consumption of coherent product evidence on supported hosts.",
+      "remaining": "Named AT and supported-host acceptance absent; Windows draft unqualified",
+      "authority": "docs/commercial-execution-packages.json#R11"
+    },
+    {
+      "id": "R12",
+      "status": "open",
+      "scope": "Deliver a reviewable product package and handover containing canonical release contracts, operation/recovery guidance, rights boundaries and exact acceptance state.",
+      "remaining": "Earlier package acceptance remains open; release remains NO-GO No publication, merge or deployment authorized",
+      "authority": "docs/commercial-execution-packages.json#R12"
+    }
+  ],
+  "historicalExecutionPackages": [
+    {
+      "id": "R01",
+      "status": "partial",
+      "remaining": "Genuine polyethylene dossier, native and browser drilldown, and exact replay are still open."
+    },
+    {
+      "id": "R02",
+      "status": "partial",
+      "remaining": "Root licence is not chosen. AGPL and unlicensed component ownership is an owner decision. Distribution stays blocked where rights are unknown."
+    },
+    {
+      "id": "R03",
+      "status": "partial",
+      "remaining": "Seaway reuse terms remain UNVERIFIED. Comtrade redistribution remains UNVERIFIED. The remediation plan is not executed."
+    },
+    {
+      "id": "R04",
+      "status": "open",
+      "remaining": "No independent CI run, run URL, or self-hosted runner result is claimed."
+    },
+    {
+      "id": "R05",
+      "status": "partial",
+      "remaining": "Proposal only. Credential scope, the hourly schedule, commit identity, and any GitHub Pro upgrade remain owner actions."
+    },
+    {
+      "id": "R06",
+      "status": "partial",
+      "remaining": "Python tests/test_*.py passed locally on the pinned toolchain for main and for this branch. Node tests, Rust tests, and tools/qualify.py were not run. This is not CI."
+    },
+    {
+      "id": "R07",
+      "status": "open",
+      "remaining": "The shared review-time draft is not in this tree."
+    },
+    {
+      "id": "R08",
+      "status": "open",
+      "remaining": "Three genuine source-to-decision investigations are not accepted."
+    },
+    {
+      "id": "R09",
+      "status": "open",
+      "remaining": "All 32 D1 review sections remain open."
+    },
+    {
+      "id": "R10",
+      "status": "open",
+      "remaining": "Production storage, security, and recovery are not qualified."
+    },
+    {
+      "id": "R11",
+      "status": "open",
+      "remaining": "Named assistive technology and supported-host acceptance are absent."
+    },
+    {
+      "id": "R12",
+      "status": "open",
+      "remaining": "Release remains NO-GO."
+    }
+  ],
+  "localContinuation": {
+    "branch": "codex/local-integration-20261021",
+    "preservedCheckpoint": "690112b2e9c1fbd9dd87e08979d9d01a0d36ad6f",
+    "sourceRevision": "sha256:1c0efee6af941b25775e74c12a4eaa4fb33174f5a8c70663148a6acae68222e6",
+    "packageLedger": "docs/commercial-execution-packages.json",
+    "qualification": "docs/qualification/continuation-20261021/semantic-full/checks.json",
+    "hostedCI": false,
+    "releaseDecision": "NO-GO",
+    "legacyFieldsScope": "Top-level branch/base and historical runs retain their original checkpoint identity; this localContinuation and package ledger govern current local work.",
+    "localTestCounts": {
+      "python": 849,
+      "node": 1033,
+      "rust": 109
+    }
+  }
 }

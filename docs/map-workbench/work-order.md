@@ -1,5 +1,7 @@
 # WLS MapLibre Workbench: Middle-Out Integration Work Order
 
+The [commercial R01–R12 execution ledger](../commercial-execution-packages.md) refits every package’s scope, dependencies, deliverables and acceptance tests. Execute in that order; retain every unresolved obligation and original task. Independent preparation is not ordered acceptance.
+
 ## Current refit direction — 21 October 2026
 
 Read [the owner decision](../adr/20261021-canonical-data-vendor.md), [full-system mapping](../vendor-refit.md) and [startup guidance](../../AGENTS.md). All M01–M32, all shared/partage references and both clients remain in scope. Refit the map, graph, chart, timeline, table, evidence, model, accessibility, annotation, narrative and saved-replay functions as consumption and review surfaces for the maintained canonical data product. The workbench is not the commercial scope boundary. Keep the selected mounted controls and excluded/disabled reference decisions distinct; omission is not authorized. The original planning/attachment statements below remain historical checkpoints and do not erase subsequent implemented functions or open obligations.

@@ -1,0 +1,1750 @@
+
+> world-logistics-systems@0.1.0 pretest
+> node tools/build_ledger_harness.mjs && node tools/build_ledger_runtime.mjs && node tools/build_framemapper_runtime.mjs
+
+Built actual Ledger admission and retention harness; database binding required.
+Pinned FrameMapper worker: Node v24.19.0; 10 fixed source files.
+
+> world-logistics-systems@0.1.0 test
+> node --test --test-concurrency=2 tests/*.test.mjs
+
+✔ an earlier qualification cannot expire while a later qualification is being read (17.23285ms)
+ℹ {"lists":3,"reads":["fixture:q-a","fixture:q-b"],"now":1792497600500,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ required access permission is included in the final delivery expiry bound (1.247922ms)
+ℹ {"lists":3,"reads":["fixture:q-a","fixture:q-b"],"now":1792497600500,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ a grant expiring during the final awaited policy epoch scan refuses delivery (0.837646ms)
+ℹ {"lists":3,"reads":["fixture:q-a"],"now":1792497600500,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ an already retained scheduled revocation becoming active during final scan refuses delivery (0.875829ms)
+ℹ {"lists":3,"reads":["fixture:scheduled-revocation","fixture:q-a"],"now":1792497600500,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ already effective revocations remain blocked (0.842742ms)
+ℹ {"lists":2,"reads":["fixture:active-revocation"],"now":1792497600000,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ grant expiry is exclusive at the exact current instant (0.685438ms)
+ℹ {"lists":2,"reads":["fixture:q-a"],"now":1792497600000,"epochUnchanged":true,"returned":"CURRENT_ACCESS_FENCE"}
+✔ healthy fence returns the earliest relevant permission expiry as epoch milliseconds (1.972723ms)
+ℹ {"lists":3,"reads":["fixture:q-a","fixture:q-b"],"now":1792497600000,"epochUnchanged":true,"returned":{"validUntil":1792497600500}}
+✔ healthy fence horizon stops at a relevant retained scheduled revocation (1.198607ms)
+ℹ {"lists":3,"reads":["fixture:scheduled-revocation","fixture:q-a"],"now":1792497600000,"epochUnchanged":true,"returned":{"validUntil":1792497600500}}
+✔ unrelated grant expiries and scheduled revocations do not shorten the serving horizon (2.169149ms)
+ℹ {"lists":3,"reads":["fixture:unrelated-revocation","fixture:q-a"],"now":1792497600000,"epochUnchanged":true,"returned":{"validUntil":1792497660000}}
+✔ empty dependency sets return the explicit finite no-expiry sentinel (1.0724ms)
+ℹ {"lists":3,"reads":["fixture:active-unrelated-revocation"],"now":1792497600000,"epochUnchanged":true,"returned":{"validUntil":9007199254740991}}
+✔ purpose grants are explicit, typed and exact; legacy profiles assert no scoped grant (1.073552ms)
+(node:23126) TimeoutOverflowWarning: 100850646139 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23126) TimeoutOverflowWarning: 100850646137 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646137 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646135 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646134 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646133 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646132 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646132 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646130 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646128 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646127 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646126 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646125 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646124 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646123 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646121 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646120 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646119 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646119 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646118 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646116 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646115 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646114 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646113 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646113 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646112 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646110 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646109 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646108 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646107 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646106 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646104 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646103 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646102 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646101 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646100 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646099 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646097 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646096 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646095 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646094 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646093 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646092 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646091 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646089 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646085 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646084 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646082 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646081 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646080 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646080 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646078 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646077 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646076 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646075 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850646074 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645988 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645850 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645849 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645848 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645847 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645846 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645845 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645843 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645842 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645841 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645840 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645839 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645839 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645838 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645836 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645835 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645834 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645833 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645832 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645832 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645830 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645829 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645828 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645827 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645826 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645826 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645825 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645823 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645822 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645821 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645820 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645819 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645818 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645817 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645815 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645814 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645813 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645812 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645811 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645810 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645809 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645807 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645806 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645805 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645804 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645803 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645802 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645800 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645799 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645798 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645797 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645796 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645796 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645795 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645793 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645792 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645791 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645790 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645789 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645788 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645787 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645785 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645784 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645783 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645782 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645781 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645780 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645779 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645778 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645777 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645776 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645775 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645774 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645772 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645771 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645770 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645769 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645768 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645767 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645766 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645765 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645763 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645762 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645761 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645760 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645759 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645757 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645755 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645754 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645752 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645751 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645750 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645749 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645749 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645747 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645746 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645745 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645744 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645743 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645742 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645741 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645740 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645738 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645737 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645736 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645735 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645734 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645733 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645732 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645730 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645729 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645728 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645727 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645726 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645725 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645725 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645724 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645722 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645721 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645720 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645719 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645718 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645717 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645716 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645714 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645713 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645712 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645711 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645710 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645709 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645708 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645707 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645705 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645704 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645703 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645702 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645701 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645700 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645699 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645698 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645696 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645695 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645694 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645693 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645692 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645691 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645689 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645688 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645687 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645686 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645686 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645684 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645683 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645682 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645681 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645680 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645612 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645611 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645610 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645608 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645607 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645607 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645605 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645604 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645604 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645602 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645601 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645599 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645598 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645596 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645595 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645593 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645591 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645591 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645589 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645588 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645585 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645583 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645582 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645581 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645579 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645579 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645577 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645573 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645571 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645570 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645570 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645568 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645567 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645566 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645565 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645563 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645562 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645562 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645560 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645557 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645556 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645556 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645554 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645553 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645549 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645547 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645545 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645544 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645543 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645541 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645541 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645540 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645538 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645537 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645536 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645535 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645534 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645533 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645532 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645531 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645529 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645528 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645527 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645526 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645525 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645524 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645523 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645522 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645521 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645520 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645518 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645517 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645516 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645515 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645514 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645513 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645511 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645510 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645509 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645508 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645506 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645505 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645504 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645502 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645501 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645500 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645498 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645497 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645496 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645496 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645494 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645493 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645492 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645490 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645489 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645487 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645486 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645485 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645483 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645482 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645481 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645479 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645478 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645477 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645474 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645473 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645472 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645469 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645468 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645466 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645465 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645464 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645464 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645462 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645461 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645460 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645460 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645458 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645457 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645456 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645456 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645454 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645453 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645452 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645452 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645450 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645449 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(node:23126) TimeoutOverflowWarning: 100850645449 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+✔ retained affine declarations preserve native receipts, refusal distinctions and original-byte restart (51251.190923ms)
+✔ affine capacity refuses excess work and abort releases both owner slots (1.231396ms)
+✔ bounded geometry preserves coordinates and refuses crossings, ambiguity, touching and degeneracy (2.054009ms)
+✔ v1 hashes stay stable; v2 parent hashes, policy, scope and downgrade are strict (2.780794ms)
+✔ independent stores serialize a parent, preserve old bytes and reject a forged mixed history (60.886352ms)
+✔ v2 writes bind empty-link drafts, retry exactly, conflict and survive restart without cross-product exposure (119.972769ms)
+✔ rights revocation before-stage refuses and cleans staged geometry (15.354586ms)
+✔ rights revocation after-stage refuses and cleans staged geometry (26.622275ms)
+✔ two HTTP servers sharing storage publish one child and surface the other conflict (30.201396ms)
+✔ session expiry after staging refuses publication (10.715492ms)
+✔ sender synchronously commits exact bytes but owns completion through finish (9.170982ms)
+✔ listeners precede end even when the response finishes synchronously (1.357097ms)
+✔ early close rejects held response; close after native writableFinished succeeds (1.943776ms)
+✔ socket failure and owner cancellation reject and release all listeners (1.181128ms)
+✔ late host failure before write is rejected without committing bytes (0.843988ms)
+✔ source expiry reached during either synchronous host check prevents commit (1.373832ms)
+✔ serialization precedes the last actual wall-clock check (1.181922ms)
+✔ already unavailable response, signal, deadline or rights never writes (2.188919ms)
+✔ pre-header and post-header write exceptions settle ownership without another write (1.898973ms)
+✔ unfinished responses close at the earlier source/session horizon or monotonic deadline (1.426058ms)
+✔ completion and early close clear expiry timers instead of destroying later responses (0.941241ms)
+✔ configured choices expose only opaque selectors and do not qualify source access (27.168439ms)
+✔ empty configured choices remain empty and do not discover retained records (1.575437ms)
+✔ choice quota is global across sessions and repeated listing consumes no extra entries (9.454907ms)
+✔ choice refresh preserves fixed expiry and monotonic expiry survives wall rollback (3.882633ms)
+✔ a shorter view horizon replaces choices without reusing their later advertised expiry (4.494059ms)
+✔ choice lookup binds actual session and every view scope field before source resolution (5.818069ms)
+✔ a choice that expires during a held resolver cannot create an undisclosed handle (53.457329ms)
+✔ a choice that is replaced during a held resolver cannot create an undisclosed handle (58.867831ms)
+✔ a replaced choice cannot retire a previously issued handle while its resolver is held (3.740959ms)
+✔ list expiry during the final synchronous context check is 410 rather than rights revocation (1.336918ms)
+✔ choice issuance uses one permit and can proceed beside one unfinished status response (4.172017ms)
+✔ status reauthorizes without resolving, reading bytes, or changing immutable handle expiry (4.972548ms)
+✔ status does not touch byte-cache LRU or create a cache hit (25.671053ms)
+✔ status lookup refuses another session or comparison before authorization (1.849459ms)
+✔ status cannot use an earlier byte-cache grant after current source access is refused (3.027426ms)
+✔ two status responses retain shared capacity through finish and explicit invalidation (3.463218ms)
+✔ new handles are clipped by rights and shorter reissue retires the old advertised expiry (3.520095ms)
+✔ status with a newly shorter rights horizon retires the handle with 410 and does not renew it (2.679209ms)
+✔ status cannot commit when its handle expires during authorization (1.91454ms)
+✔ session invalidation discards opaque choices before resolution (0.695046ms)
+✔ all invalidation discards opaque choices before resolution (0.505831ms)
+✔ close invalidation discards opaque choices before resolution (0.629297ms)
+✔ original bytes, bounded ranges and provenance survive opaque authorization cloning (35.231506ms)
+✔ malformed ranges fail after authorization and before source reading (13.935894ms)
+✔ corrupt original bytes never populate cache or send a response (4.821195ms)
+✔ matching digest does not override original MIME/content consistency (3.938344ms)
+✔ retained TIFF MIME cannot be assigned to non-TIFF bytes with matching hashes (3.111354ms)
+✔ a private cold-read snapshot precedes the post-read authorization await (5.277757ms)
+✔ eight maximum-size objects fit exactly; ninth evicts only the least recently used (59.920797ms)
+✔ cache hits update LRU but never extend the original cache TTL (5.714662ms)
+✔ handle quota is exact; reissue preserves expiry; monotonic expiry survives wall rollback (35.147417ms)
+✔ short session lifetime and forward wall jumps expire issued handles (3.055788ms)
+✔ cross-session/view/server use fails before bytes and never destroys the real handle (5.144254ms)
+✔ cache sharing remains content-only; each descriptor still needs its own current authorization (5.78151ms)
+✔ reissued handle replaces an obsolete authorization key without extending TTL (4.224796ms)
+✔ session invalidation removes its handles and disposable cache while preserving another session (7.002196ms)
+✔ current access is fenced after final awaited authorization (cold) (3.356654ms)
+✔ current access is fenced after final awaited authorization (cached) (4.18266ms)
+✔ access expiry during final authorization refuses even a successful callback result (4.855943ms)
+✔ a later grant cannot extend an earlier expired request horizon (cold) (2.576095ms)
+✔ a later grant cannot extend an earlier expired request horizon (cached) (3.537767ms)
+✔ a clock reaching the returned authorization horizon before commit prevents send (3.94303ms)
+✔ expiry during final synchronous inspectContext is resampled before send (3.359514ms)
+✔ capacity is acquired before context/resolve awaits and an ignored abort retains its permit (2.594579ms)
+✔ already aborted work performs no host calls and failed callbacks release permits (1.902918ms)
+✔ two held byte reads retain permits until the underlying reads settle (3.43554ms)
+✔ disconnect during resolve cannot commit or repopulate cleared handles (0.740045ms)
+✔ replace-view during resolve cannot commit or repopulate cleared handles (0.595459ms)
+✔ invalidate during resolve cannot commit or repopulate cleared handles (2.223322ms)
+✔ close during resolve cannot commit or repopulate cleared handles (0.391267ms)
+✔ disconnect during read cannot commit or repopulate cleared handles (2.02203ms)
+✔ replace-view during read cannot commit or repopulate cleared handles (1.567267ms)
+✔ invalidate during read cannot commit or repopulate cleared handles (3.446929ms)
+✔ close during read cannot commit or repopulate cleared handles (1.5492ms)
+✔ disconnect during final-authorization cannot commit or repopulate cleared handles (3.58554ms)
+✔ replace-view during final-authorization cannot commit or repopulate cleared handles (2.235996ms)
+✔ invalidate during final-authorization cannot commit or repopulate cleared handles (3.9057ms)
+✔ close during final-authorization cannot commit or repopulate cleared handles (2.385454ms)
+✔ a deadline passed while a callback ignores cancellation cannot commit (0.561561ms)
+✔ HTTP response finish, not header commit, releases bounded capacity (5.463117ms)
+✔ all invalidation cancels queued responses without releasing unfinished permits (6.062813ms)
+✔ session invalidation cancels queued responses without releasing unfinished permits (4.672402ms)
+✔ close invalidation cancels queued responses without releasing unfinished permits (3.464259ms)
+✔ final authorization and synchronous response commit precede deferred response completion (3.737553ms)
+✔ an async sender is refused at construction, before any authorization or disclosure (0.333997ms)
+✔ retained attachment inspection keeps original text and exact NCP identities across restart and reopen (7210.835052ms)
+✔ maximum escaped attachment fits the actual sealed pipeline and retained reopen wire (3582.140077ms)
+✔ attachment authority, purpose, historical rights and record scope refuse before NCP execution (1926.448882ms)
+✔ attachment qualification must include the exact immutable record (1739.715147ms)
+✔ PDF quarantine and cancellation retain distinct inspectable outcomes (5008.539665ms)
+✔ policy change during outcome retention preserves occurrence but refuses its delivery (2609.392904ms)
+✔ explicit pinned PDF profile retains page derivation and reopens exact identities after restart (3868.041614ms)
+✔ retained Bench preserves declared metrics, native indeterminate replay, cancellation and read-only recovery (40560.758723ms)
+✔ Bench capacity is bounded before owner callbacks and is released on cancellation (1.194179ms)
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/findings (58.710827ms)
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/analysis (14.165783ms)
+✔ inspection keeps its own earlier expiry while view authorization waits: /api/executions (10.858205ms)
+✔ state polling rechecks the original analysis guard and removes it on projection replacement (29.114153ms)
+✔ analysis and state polling budgets start before initial projection authorization (17.028019ms)
+✔ saved view retains an earlier grant bound across later projection checks: read (16.669317ms)
+✔ saved view retains an earlier grant bound across later projection checks: restore (13.589597ms)
+✔ final response fence checks rights after synchronous session-clock preparation (12.782035ms)
+✔ an expired earlier narrative step is hidden while independently permitted steps survive (28.088597ms)
+✔ portable existing commitment: unicode (5.853246ms)
+✔ portable existing commitment: large-integer-string (0.760791ms)
+✔ portable existing commitment: binary64 (0.963436ms)
+✔ portable existing commitment: null (0.479524ms)
+✔ portable existing commitment: omitted (0.559297ms)
+✔ portable existing commitment: matrix (0.798912ms)
+✔ portable existing commitment: timestamp (0.536352ms)
+✔ portable existing commitment: rational (0.500976ms)
+✔ portable commitment preserves UTF8 key order and distinguishes negative zero (4.887096ms)
+✔ portable graph and source commitments match the existing codec (6.303507ms)
+✔ portable commitment refuses unsupported values and bounded wire violations (4.257767ms)
+✔ original corridor tracks: original-reported-event-order (8.482561ms)
+✔ original corridor tracks: availability-is-a-separate-axis (4.387879ms)
+✔ original corridor tracks: original-effective-start-order (1.480447ms)
+✔ original corridor tracks: missing-event-never-uses-availability (2.470055ms)
+✔ original corridor tracks: unrecorded-event-never-uses-effective (3.149613ms)
+✔ original corridor tracks: unsupported-submillisecond-event-retains-text (1.63236ms)
+✔ original corridor tracks: unsupported-calendar-retains-text (1.556361ms)
+✔ original corridor tracks: unsupported-leap-second-retains-text (1.401658ms)
+✔ original corridor tracks: empty-event-is-unsupported-not-zero (2.233499ms)
+✔ original corridor tracks: equivalent-offsets-tie-by-original-id (1.420746ms)
+✔ original corridor tracks: millisecond-label-and-order-preserved (1.386524ms)
+✔ original corridor tracks: unknown-publication-does-not-replace-event (1.81097ms)
+✔ original corridor tracks: unrecognized-publication-is-preserved (1.600648ms)
+✔ original corridor tracks: original-finite-applicable-list (1.989444ms)
+✔ original corridor tracks: unrecorded-end-kind-is-not-invented (1.383516ms)
+✔ original corridor tracks: unlisted-superseded-original-is-retained (2.129064ms)
+✔ original corridor tracks: outside-predecessor-is-not-substituted (1.113039ms)
+✔ original corridor tracks: empty-original-result (0.901672ms)
+✔ original corridor tracks: unicode-id-tie-is-utf8 (1.641458ms)
+✔ original corridor tracks: nel-is-an-original-nonblank-id (1.5923ms)
+✔ original corridor tracks: unknown-payload-field (0.592179ms)
+✔ original corridor tracks: wrong-input-cutoff (0.35922ms)
+✔ original corridor tracks: invalid-dispatch-clock (0.470433ms)
+✔ original corridor tracks: duplicate-event-id (0.425353ms)
+✔ original corridor tracks: unknown-applicable-reference (0.521443ms)
+✔ original corridor tracks: conflicting-applicability-lists (0.623862ms)
+✔ original corridor tracks: duplicate-possible-reference (0.466591ms)
+✔ original corridor tracks: unknown-end-overclaimed-applicable (0.48002ms)
+✔ original corridor tracks: known-end-mislabeled-possible (0.458776ms)
+✔ original corridor tracks: superseded-overclaimed-possible (0.499727ms)
+✔ original corridor tracks: available-after-input-cutoff (0.892403ms)
+✔ original corridor tracks: start-after-dispatch (0.466403ms)
+✔ original corridor tracks: exclusive-end-at-dispatch (0.377364ms)
+✔ original corridor tracks: mode-scope-mismatch (0.33062ms)
+✔ original corridor tracks: direction-scope-mismatch (0.406958ms)
+✔ original corridor tracks: missing-route-scope (0.427217ms)
+✔ original corridor tracks: duplicate-mode (0.444768ms)
+✔ original corridor tracks: bom-only-id (0.517371ms)
+✔ original corridor tracks: long-utf8-id (0.57268ms)
+✔ original corridor tracks: embedded-nul-id (0.326921ms)
+✔ original corridor tracks: nonstring-source-clock (0.329127ms)
+✔ original corridor tracks: unbounded-source-clock (0.388233ms)
+✔ original corridor tracks: nontext-wait (0.32921ms)
+✔ original corridor tracks: unbounded-summary (1.163768ms)
+✔ original corridor tracks: event-bound-2048 (144.697571ms)
+✔ original corridor tracks: event-bound-2049 (36.202723ms)
+✔ original report text and all independent clocks remain available without a fallback (0.314172ms)
+✔ versioned review preserves rival identities and historical/future-effective branches (3054.422708ms)
+✔ many-to-many classification retains editions, quantity bases and suppression without backward revision leakage (2408.330577ms)
+✔ HTTP checks the returned access horizon after serialization: true (34.171567ms)
+✔ HTTP checks the returned access horizon after serialization: false (6.285764ms)
+✔ MCP checks the returned access horizon after serialization: true (14.112712ms)
+✔ MCP checks the returned access horizon after serialization: false (2.69519ms)
+✔ packet context carries the first source grant across a later authored-grant read (18.282081ms)
+✔ included packet source redistribution expiry survives later context awaits (9.545419ms)
+✔ included packet authored redistribution expiry survives later context awaits (5.219724ms)
+✔ recorded packet attachment returns the original earliest current permit (6.714089ms)
+✔ native packet byte checks expose redistribution expiry synchronously (5.441197ms)
+✔ browser graph inspection requires its full delivered original graph and retains that broad guard (87.753733ms)
+✔ graph read and every delivery fence share one bounded deadline (19.288884ms)
+✔ late graph response cannot overwrite a newly committed view (17.702959ms)
+✔ late record response cannot overwrite a newly delivered graph selection (24.039194ms)
+✔ graph-specific rights loss between record read and delivery removes the retained view (21.89432ms)
+✔ shared domain graph display: original scoped graph (4.69101ms)
+✔ shared domain graph display: original exact source bytes (12.351803ms)
+✔ shared domain graph display: /schema (1.453889ms)
+✔ shared domain graph display: /product (0.700027ms)
+✔ shared domain graph display: /projectionRef (0.674864ms)
+✔ shared domain graph display: /purpose (0.780246ms)
+✔ shared domain graph display: /cutoff (3.283059ms)
+✔ shared domain graph display: /inputCutoff (0.445916ms)
+✔ shared domain graph display: /association (0.426206ms)
+✔ shared domain graph display: /timeMode (0.439645ms)
+✔ shared domain graph display: /effectiveAt (0.488419ms)
+✔ shared domain graph display: /activeAdjudication (0.384486ms)
+✔ shared domain graph display: /limits/nodes (0.414771ms)
+✔ shared domain graph display: /nodes/0/text (1.066079ms)
+✔ shared domain graph display: /nodes/0/nodeType (0.620874ms)
+✔ shared domain graph display: /nodes/0/digest (0.592589ms)
+✔ shared domain graph display: /nodes/0/effectiveTo (0.505794ms)
+✔ shared domain graph display: /nodes/0/effectiveFrom (0.649499ms)
+✔ shared domain graph display: /nodes/0/sourceId (1.174933ms)
+✔ shared domain graph display: /relations/0/sourceRef (1.33559ms)
+✔ shared domain graph display: /relations/0/targetRef (0.916903ms)
+✔ shared domain graph display: /relations/0/inferenceBasis (0.647309ms)
+✔ shared domain graph display: /relations/0/reviewRefs (1.049064ms)
+✔ shared domain graph display: /reviewHistory/0/status (1.408915ms)
+✔ shared domain graph display: /reviewHistory/0/physicalTruthAttested (1.062817ms)
+✔ shared domain graph display: /reviewHistory/0/evidenceRefs (1.1086ms)
+✔ shared domain graph display: /reviewHistory/0/relationRefs (1.264075ms)
+✔ shared domain graph display: /reviewHistory/0/authority (1.510536ms)
+✔ shared domain graph display: /reviewHistory/0/authoredAt (1.240599ms)
+✔ shared domain graph display: /reviewHistory/1/scopeKey (1.328688ms)
+✔ shared domain graph display: /dependencies (1.145505ms)
+✔ shared domain graph display: /dependencies/0/role (1.210203ms)
+✔ shared domain graph display: /records/0/availableAt (0.828474ms)
+✔ shared domain graph display: /records/0/kind (0.741447ms)
+✔ shared domain graph display: /nodes (1.138281ms)
+✔ shared domain graph display: /records (1.005323ms)
+✔ shared domain graph display: /dependencies (1.468821ms)
+✔ shared domain graph display: /schema (1.853283ms)
+✔ shared domain graph display: /purpose (1.268219ms)
+✔ shared domain graph display: /record/id (1.553265ms)
+✔ shared domain graph display: /record/digest (2.024474ms)
+✔ shared domain graph display: /content/value (1.570891ms)
+✔ shared domain graph display: /content/encoding (1.444392ms)
+✔ shared domain graph display: /content/byteLength (1.286872ms)
+✔ shared domain graph display: /content/complete (1.834288ms)
+✔ shared domain graph display: /content/reason (1.286184ms)
+✔ shared domain graph display: /content/value (9.262188ms)
+✔ shared domain graph display: original hex bytes (2.570189ms)
+✔ shared domain graph display: explicit oversized record inspector (1.491484ms)
+✔ shared domain graph display: empty pinned graph (0.272651ms)
+✔ shared domain graph display: cyclic document inputs (1.206957ms)
+✔ shared domain graph display: extra public execution field (0.266371ms)
+✔ native Ledger graph reads preserve original records across restart and refuse independent source revocation (11954.209489ms)
+✔ normalized graph source access contributes its own delivery horizon and cannot survive expiry (9698.99468ms)
+✔ graph preserves exact original typed records and review intervals without active adjudication (37.307444ms)
+✔ graph record inspection returns original text or bytes and explicitly refuses oversized content (32.058835ms)
+✔ owner graph pins are immutable and cannot widen public request authority (12.363549ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:owner',v=>v.source_ref='fixture:absent') (5.092701ms)
+✔ malformed or substituted graph semantics refuse: f=>f.docs.get('fixture:owner').row.data.candidate.assertion.metadata.inputRefs=['fixture:source'] (3.708983ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:owner',v=>v.effective_to=at) (4.228513ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:owner',v=>v.relation_type='fixture:same-looking-owner') (3.668914ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:accepted',v=>v.value.subjectId='fixture:material') (2.915191ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:accepted',v=>v.physicalTruthAttested=true) (2.413998ms)
+✔ malformed or substituted graph semantics refuse: f=>f.mutate('fixture:rejected',v=>v.scopeKey='fixture:different') (2.763599ms)
+✔ malformed or substituted graph semantics refuse: f=>f.docs.get('fixture:entity').row.data.candidate.knownAt='2026-10-19T02:00:00Z' (1.124251ms)
+✔ malformed or substituted graph semantics refuse: f=>f.docs.get('fixture:source').bytes[0]^=1 (0.906204ms)
+✔ malformed or substituted graph semantics refuse: f=>f.docs.get('fixture:source').row.data.candidate.assertion.metadata.inputRefs=['fixture:entity'] (1.022421ms)
+✔ independent graph record permission is required: f=>delete f.docs.get('fixture:entity').row.data.candidate.assertion.metadata.accessBinding (1.219019ms)
+✔ independent graph record permission is required: f=>f.mutate('fixture:rights',q=>q.recordRefs=q.recordRefs.filter(id=>id!=='fixture:entity')) (1.153494ms)
+✔ independent graph record permission is required: f=>f.mutate('fixture:rights',q=>q.allowedPurposes=['fixture:other']) (1.038909ms)
+✔ independent graph record permission is required: f=>f.mutate('fixture:rights',q=>q.gates.access.state='denied') (1.757938ms)
+✔ independent graph record permission is required: f=>f.mutate('fixture:rights',q=>q.gates['internal-display'].expiresAt='2026-10-19T00:30:00Z') (1.143128ms)
+✔ independent graph record permission is required: f=>f.revoke() (3.572863ms)
+✔ original graph guard detects later metadata changes and independent revocation (28.128862ms)
+✔ empty graph still checks original projection bytes and current permission (1.673969ms)
+✔ graph cancellation and two-request capacity remain bounded across awaited reads (11.724519ms)
+✔ graph budgets bound calls, unique records, individual bytes, metadata, inventory and dependency depth (141.129778ms)
+✔ unqualified internal-looking dependencies and malformed original review predecessors cannot bypass access (2.327481ms)
+✔ graph delivery intersects original projection permission and current independent source expiry (7.994982ms)
+✔ graph HTTP final serialization remains inside its original deadline: false (40.6653ms)
+✔ graph HTTP final serialization remains inside its original deadline: true (12.556305ms)
+✔ retained dossiers, analyses and findings share bounded read surface without replay (8.720286ms)
+✔ mutated retained result is refused; no regenerated fixture fallback (2.186323ms)
+✔ internal findings stay available when export bytes are excluded; exact projection/cutoff and revocation bind native/browser/MCP reads (6551.122616ms)
+✔ FrameMapper pure rules retain exact upstream source identity and original parity vectors (11.224277ms)
+✔ magnitude normalization preserves basis, separates prices/stocks, refuses unknown units and overflow (3.095452ms)
+✔ native Ledger-bound TypeScript NCP inspection retains proposed provider IDs, bindings, seals and rights refusal (3797.72116ms)
+✔ Unchanged upstream industrial rule: an empty feed is represented without inventing an absent transmission or cause (3.201368ms)
+✔ Unchanged upstream industrial rule: source/version and artifact identities survive independently (1.165255ms)
+✔ Unchanged upstream industrial rule: output copies do not alias supplied metadata or payload (0.352646ms)
+✔ Unchanged upstream industrial rule: refuse natural_person despite industrial labels (0.2375ms)
+✔ Unchanged upstream industrial rule: refuse mixed despite industrial labels (0.213328ms)
+✔ Unchanged upstream industrial rule: refuse person_level source content (0.20519ms)
+✔ Unchanged upstream industrial rule: refuse mixed source content (0.189407ms)
+✔ Unchanged upstream industrial rule: a person dependency cannot be laundered through an industrial derived node (0.465804ms)
+✔ Unchanged upstream industrial rule: eligibility failure precedes payload getters (0.298102ms)
+✔ Unchanged upstream industrial rule: unknown subjectClass is not eligibility (0.291749ms)
+✔ Unchanged upstream industrial rule: unknown evidenceClass is not eligibility (0.178198ms)
+✔ Unchanged upstream industrial rule: reject raw input or caller authority fields: posting,likes (0.119829ms)
+✔ Unchanged upstream industrial rule: reject raw input or caller authority fields: schemaVersion,evidenceId,occupancy_excluded (0.066792ms)
+✔ Unchanged upstream industrial rule: reject raw input or caller authority fields: schemaVersion,evidenceId,sourceId (0.046723ms)
+✔ Unchanged upstream industrial rule: unknown references produce only a fixed refusal code (0.082629ms)
+✔ Unchanged upstream industrial rule: missing dependency is not silently ignored (0.105385ms)
+✔ Unchanged upstream industrial rule: cycles fail closed (0.07657ms)
+✔ Unchanged upstream industrial rule: deep lineage is bounded (0.671098ms)
+✔ Unchanged upstream industrial rule: synthetic data cannot enter operational mode (0.117402ms)
+✔ Unchanged upstream industrial rule: open access without a built registered adapter is not operational eligibility (0.154112ms)
+✔ Unchanged upstream industrial rule: operational view can consume an eligible built source without changing registry (0.178669ms)
+✔ Unchanged upstream industrial rule: reject registry posture {"accessClass":"blocked"} (0.158064ms)
+✔ Unchanged upstream industrial rule: reject registry posture {"yields":["person"]} (0.068844ms)
+✔ Unchanged upstream industrial rule: reject registry posture {"yields":[]} (0.051391ms)
+✔ Unchanged upstream industrial rule: reject fabricated or ambiguous time 2026-02-30T00:00:00Z (0.100926ms)
+✔ Unchanged upstream industrial rule: reject fabricated or ambiguous time 2026-01-01 (0.056113ms)
+✔ Unchanged upstream industrial rule: reject fabricated or ambiguous time 2026-01-01T00:00:00 (0.054371ms)
+✔ Unchanged upstream industrial rule: reject fabricated or ambiguous time 2026-01-01T25:00:00Z (0.143384ms)
+✔ Unchanged upstream industrial rule: zero-duration and reversed windows are rejected (0.177697ms)
+✔ Unchanged upstream industrial rule: a feed gap requires a supplied measurement interval (0.13559ms)
+✔ Unchanged upstream industrial rule: reject unsupported payload field confidence (0.126759ms)
+✔ Unchanged upstream industrial rule: reject unsupported payload field probability (0.107627ms)
+✔ Unchanged upstream industrial rule: reject unsupported payload field radius (0.105545ms)
+✔ Unchanged upstream industrial rule: reject unsupported payload field reason (0.097639ms)
+✔ Unchanged upstream industrial rule: reject unsupported payload field occupancy_excluded (0.105718ms)
+✔ Unchanged upstream industrial rule: coverage requires its own matching evidence (0.490367ms)
+✔ Unchanged upstream industrial rule: coverage evidence must match subject and measurement interval (0.299986ms)
+✔ Unchanged upstream industrial rule: operating collection health requires matching diagnostics (0.239445ms)
+✔ Unchanged upstream industrial rule: quality metrics preserve separate method and execution refs without confidence (0.256771ms)
+✔ Unchanged upstream industrial rule: invalid diagnostic value NaN (0.125252ms)
+✔ Unchanged upstream industrial rule: invalid diagnostic value Infinity (0.111954ms)
+✔ Unchanged upstream industrial rule: invalid diagnostic value -0.1 (0.098682ms)
+✔ Unchanged upstream industrial rule: invalid diagnostic value 1.1 (0.118857ms)
+✔ Unchanged upstream industrial rule: method and run identity cannot collapse (0.175831ms)
+✔ Unchanged upstream industrial rule: verification references must bind the artifact and execution (0.289057ms)
+✔ Unchanged upstream industrial rule: reported schedule is a constraint, never a sensor diagnosis (0.18393ms)
+✔ Unchanged upstream industrial rule: residual sign, quantity and measurement binding are checked (0.339283ms)
+✔ Unchanged upstream industrial rule: uncertainty requires a result bound to the same execution (0.241488ms)
+✔ Unchanged upstream industrial rule: hypothesis remains explicitly unverified and has alternatives plus required test (0.256926ms)
+✔ Unchanged upstream industrial rule: an event notice alone cannot support a sensor hypothesis (0.155492ms)
+✔ Unchanged upstream industrial rule: hypotheses need explicit alternatives (0.129495ms)
+✔ Unchanged upstream industrial rule: insufficient evidence uses fixed missing categories instead of made-up values (0.132545ms)
+✔ Unchanged upstream industrial rule: unexpected upstream failures cannot leak exception messages (0.145945ms)
+✔ Unchanged upstream industrial rule: source versions cannot be omitted (0.072749ms)
+✔ Unchanged upstream industrial rule: duplicate source IDs cannot silently choose a policy entry (0.177691ms)
+✔ Unchanged upstream industrial rule: large cancelling operands do not excuse a fabricated residual (0.159291ms)
+✔ Unchanged upstream industrial rule: absent collection-health and coverage information remains explicitly unknown (0.164299ms)
+✔ Unchanged upstream industrial rule: a positive result count is not an empty feed (0.114689ms)
+✔ industrial ingress retains upstream missingness and exact source/lineage refusals (3.549387ms)
+✔ Ledger resolves industrial context, NCP retains rejected representations, restart/revocation remain gated (7784.939431ms)
+✔ scene import-only migration retains the exact original rule body (6.427593ms)
+✔ original scene parity: selected-metadata (5.498127ms)
+✔ original scene parity: empty-page (2.016332ms)
+✔ original scene parity: cloud-unknown (1.524766ms)
+✔ original scene parity: duplicate-item (1.366396ms)
+✔ original scene parity: conflicting-item (1.205547ms)
+✔ original scene parity: invalid-geometry (0.98996ms)
+✔ original scene parity: next-page (1.022137ms)
+✔ original scene parity: wrong-collection (1.122582ms)
+✔ original scene parity: historical-cutoff (1.028879ms)
+✔ scene ingress fails duplicate keys, bad UTF-8, authority additions and transient-source leakage (2.169762ms)
+✔ qualified Ledger STAC metadata inspection retains native NCP output and never promotes receipt into WLS availability (5132.183545ms)
+✔ headless FrameMapper projection preserves both provider candidates and failed source coverage (2.139921ms)
+✔ actual upstream industrial validator refuses unregistered evidence and invented confidence (1.160595ms)
+✔ shared native/browser path vectors preserve revisions and reject scope/shape substitutions (2.826494ms)
+✔ path presentation enforces kernel bounds before rendering without truncating valid maxima (104.511896ms)
+✔ actual Rust reverse traversal and bounded partial frontier remain literal in the path inspector (82.500019ms)
+✔ Ledger-resolved paired imagery -> bounded NCP -> exact reopen and purpose revocation (5598.109149ms)
+✔ versioned industrial data releases preserve conflicts, reversible identity history, rights and exact recomposition (30318.327709ms)
+✔ commercial export refuses unqualified use while source-backed local release remains readable (14886.420737ms)
+✔ source field views preserve unknowns, original text, exact values and source support (0.821049ms)
+✔ revision comparison pairs only immutable IDs or explicit predecessor links (1.164542ms)
+✔ original TED field names and a status-only cancellation remain visible (0.289378ms)
+✔ one investigation presents three products and does not fill a missing pin (1.660921ms)
+✔ WLS JSON transport preserves canonical values, negative zero and exact numeric failures (2.334594ms)
+✔ actual native NCP input binding retains signed-zero coordinate values (906.565528ms)
+{"scope":"synthetic local cold recovery only","backupSeconds":0.2502344749996155,"restoreSeconds":1.4979575910001586,"files":1008,"bytes":40349617,"verifiedRecords":15}
+✔ cold restore preserves native evidence, current revocation and private access without replacing a destination (13980.807242ms)
+✔ actual Ledger transaction, immutable retention, duplicate retry, conflict rollback and readback corruption (2763.394879ms)
+✔ actual process death releases OS exclusion; explicit recovery verifies native rows (3594.399621ms)
+✔ corrupted retained bytes refuse crash recovery and preserve the previous owner (3963.072237ms)
+✔ browser and native capabilities stay separate; drafts and saved views cannot admit evidence (144.440214ms)
+✔ draft revisions survive restart and corrupt history refuses without partial recovery (35.304295ms)
+✔ saved views reauthorize their own projection after restart before disclosing identifiers (18.635038ms)
+✔ saved-view schema rejects executable fields, malformed clocks, cross-product reads and session copies (1.34016ms)
+✔ a saved read revoked while its view is persisted is not delivered (17.701342ms)
+✔ semantic selection is idempotent, namespaced, snapshot-bound and preserves missing selections (4.4519ms)
+✔ one layer registry preserves rights and source refs; annotations conflict and spatial transforms refuse (0.852186ms)
+✔ 18 immutable review snapshots remain separate from the four selected runtime controls (1.701911ms)
+✔ shared map event selection (0.989922ms)
+✔ shared map event execution (0.481081ms)
+✔ shared map event future-version (0.334388ms)
+✔ shared map event boolean-generation (0.263624ms)
+✔ shared map event fraction-generation (0.582157ms)
+✔ shared map event floating-integer (0.365964ms)
+✔ shared map event null-selection (0.413765ms)
+✔ shared map event camera-negative-zero (0.487691ms)
+✔ shared map event layer-presentation (0.568659ms)
+✔ shared map event layer-v1-profile-refused (0.222547ms)
+✔ shared map event layer-profile-command-refused (0.314456ms)
+✔ shared map event layer-rights-injection (0.266714ms)
+✔ shared map event layer-duplicate-id (0.192607ms)
+✔ shared map event layer-duplicate-order (0.134081ms)
+✔ shared map event layer-boolean-opacity (0.169443ms)
+✔ shared map event layer-negative-opacity (0.118558ms)
+✔ shared map event layer-order-beyond-profile (0.784491ms)
+✔ shared map event layer-hidden-source-injection (0.200188ms)
+✔ shared map event precise-time-milliseconds (0.715005ms)
+✔ shared map event precise-time-whole (0.73369ms)
+✔ shared map event precise-time-explicit-zero (0.271837ms)
+✔ shared map event precise-time-leap (0.165774ms)
+✔ shared map event precise-time-short-fraction (0.097917ms)
+✔ shared map event precise-time-fine-fraction (0.076759ms)
+✔ shared map event precise-time-invalid-day (0.149441ms)
+✔ shared map event precise-time-year-zero (0.134174ms)
+✔ shared map event precise-time-offset (0.121406ms)
+✔ shared map event precise-time-leap-second (0.087053ms)
+✔ shared map event precise-time-utf8 (0.071628ms)
+✔ shared map event precise-time-legacy-refuses-milliseconds (0.180384ms)
+✔ shared map event precise-time-camera-refused (0.107348ms)
+✔ shared map event precise-time-world-mode-refused (0.11398ms)
+✔ shared map event precise-time-authority-field-refused (0.133925ms)
+✔ shared map event array-schema-wls.map-event.v1 (0.170718ms)
+✔ shared map event array-schema-wls.map-time-event.v1 (0.113179ms)
+✔ shared map event array-schema-wls.map-layer-event.v1 (0.082745ms)
+✔ shared map event array-origin-refused (0.080536ms)
+✔ a distinct view event must advance exactly one generation; retries remain idempotent (0.649445ms)
+✔ presentation changes preserve immutable host provenance and reject stale scopes or injected authority (5.697499ms)
+✔ saved layer presentation and exact comparison survive restart without substituting a later loaded view (121.320995ms)
+✔ comparison policy revocation removes both layers and refuses saved historical scope (31.134892ms)
+✔ recorded pair requires a stable policy epoch and saved comparison metadata cannot cross scope (1.661291ms)
+✔ owner style replacement captures presentation changes before the next styledata frame (3.441733ms)
+✔ style replacement restores bounded source data, visibility, opacity and ordering without duplicate controls (0.841622ms)
+✔ repeated replacement and failed plugins leave no active listeners, resources or duplicate controls (2.785169ms)
+✔ host-owned presentation overrides transient map edits through style replacement (0.688138ms)
+✔ browser retrieval binds host purpose and pinned projection, limits artifact reads and rejects authority fields (79.02334ms)
+✔ available record times preserve distinct same-hour instants and original precision with bounded unknown coverage (16.951488ms)
+✔ navigation coalesces, cancels, preserves the anchored window and bounds playback without feedback events (201.680322ms)
+✔ current-retained mode keeps the committed cutoff and does not emit a cutoff event (0.529322ms)
+✔ millisecond projection and comparison cutoffs survive save/restart while legacy profiles remain strict (90.338139ms)
+✔ disconnected projection receives cancellation and cannot commit even when a reader completes after abort (44.161052ms)
+✔ actual MCP awaits read results, passes cancellation, bounds arguments and fences artifact delivery (56.294792ms)
+✔ actual MCP initialize/list/call over bounded stdio; read-only capability (322.120497ms)
+✔ three public products keep original projections and get separately identified scoped v2 inspectors with no worker (18.457265ms)
+✔ four retained scientific contexts reopen read-only and reject execution arguments or digest substitution (6.229727ms)
+✔ private narrative revisions preserve old bytes, ordering and signed zero; stale writers and corruption refuse (141.093315ms)
+✔ narrative state excludes commands, transient sessions, external URLs and unbounded growth (119.442453ms)
+✔ ordered browser steps retain exact products/cutoffs and restore old revisions with a fresh session (106.267979ms)
+✔ recorded narrative reopen calls only retained reads; revocation hides notes and never substitutes data (51.689301ms)
+✔ narrative routes require their feature gate and cannot accept arbitrary saved bodies (14.858604ms)
+✔ explicit narrative update pins new annotation revisions while older steps reopen original bytes (86.809725ms)
+✔ a narrative commit guard blocks head advancement after staging and leaves old bytes intact (11.117816ms)
+✔ bounded queue, targeted pending cancellation, original observations and same-attempt handle retry (211.103748ms)
+✔ loss after a native claim is recovery-required, pending work stays unaccepted and no init retry occurs (33.635702ms)
+✔ loss before acknowledgment leaves acceptance unknown, never falsely unaccepted (23.793813ms)
+✔ current source revocation aborts owned work and withholds cached metadata/results (32.148563ms)
+✔ aborting a wait stops only consumption; explicit cancellation targets the owned job (41.32224ms)
+✔ job selectors are snapshotted before awaits and accessors/unknown fields never trigger source reads (29.965015ms)
+✔ actual native async controller returns without awaiting execution and resumes original result after close (1656.270543ms)
+✔ initialization requires a native claim observation and read-only reopen cannot initialize (29.072829ms)
+✔ global asynchronous capacity is two and close waits for actual owned process settlement (69.591378ms)
+✔ queued descriptors expire without claiming native work (33.36238ms)
+✔ finished cache expiry removes only disposable handles and never initiates native work (38.75386ms)
+▶ actual async process delivers original durable claim before final native readback and never accepts twice
+  ✔ claim transport binds policy, original checkpoint bytes, inputs and native unknown response (5.978138ms)
+  ✔ native floating spelling is checked from exact sealed bytes, without JS reserialization (2.454074ms)
+  ✔ dispatch observation is bound to the exact original accepted checkpoint (0.226534ms)
+  ✔ stream keeps exact terminal bytes across every chunk boundary (103.043237ms)
+✔ actual async process delivers original durable claim before final native readback and never accepts twice (1588.401695ms)
+✔ framed transport refuses missing/truncated/duplicate/out-of-order or oversized messages (1.185003ms)
+✔ replay protocol selection rejects accessors before reading or spawning (0.393122ms)
+✔ actual native completion and partial canonical retention retry preserve original artifacts without execution (8341.527473ms)
+✔ owner initialization and retry retain separate native actions and immutable candidates (227.303328ms)
+✔ synchronous outcome retention stays read-only and uses its own authorization action (166.038778ms)
+✔ post-native rights refusal withholds readback and blocks another dispatch (20.439395ms)
+✔ busy refuses overlap and close requests owned cancellation without replacement work (16.662443ms)
+✔ invalid native output retires owner and never retries automatically (22.278265ms)
+✔ missing trusted callback permit refuses before a native process (1.580115ms)
+✔ 4097 source bytes refuse before a native process (4.271429ms)
+✔ abort before readiness waits for the installed handler and preserves actual native reply (5.90604ms)
+✔ actual exit wins a late abort; success still waits for pipe close (12.43461ms)
+✔ hard deadline termination keeps ownership until actual child settlement (9.416754ms)
+▶ output and diagnostic limits kill only the owned live group and withhold bytes
+  ✔ stdout (2.851007ms)
+  ✔ stderr (1.71712ms)
+✔ output and diagnostic limits kill only the owned live group and withhold bytes (5.715474ms)
+✔ malformed first readiness bytes cannot authorize cooperative stop (1.507632ms)
+✔ bounded drain failure never signals a reaped process group (1.244373ms)
+▶ an error from a live owned child waits for actual exit; failed spawn needs no PID
+  ✔ live child (1.219069ms)
+  ✔ failed spawn (1.638752ms)
+✔ an error from a live owned child waits for actual exit; failed spawn needs no PID (3.432444ms)
+✔ transport keeps original artifact spelling and separate reuse status (7.795545ms)
+✔ transport refuses noncanonical base64 and byte-hash substitution (4.029998ms)
+✔ original response file cannot be replaced by retry-modified response (2.666752ms)
+✔ claimed unknown cannot take a terminal file as checkpoint authority (3.398406ms)
+✔ frozen runtime differs when fixed resource policy changes (1.225782ms)
+✔ retention preserves exact native bytes and explicit immutable intent (9.02676ms)
+✔ native microseconds never round behind an earlier millisecond intent (6.276399ms)
+✔ diagnostic fixed CLI completes with original native result and separately authorized owner (1835.673145ms)
+✔ actual maximum failed native bytes independently cross-bind in Node (2275.488343ms)
+✔ diagnostic reads share legacy global capacity and serialize within their native root (2426.274997ms)
+✔ revocation during an owned diagnostic read withholds bytes and clears cached result (3154.167371ms)
+✔ all four original stream parts are verified before partial canonical admission and same-intent retry (3922.725622ms)
+✔ completed raw reads retain their two global slots through delivery and close waits for them (2121.801457ms)
+✔ native cancelled diagnostics retain exact bytes through partial canonical admission, retry, restart and revocation (14860.085902ms)
+✔ cancelled diagnostic replay retains null result and separate lineage across partial admission and restart (16883.816823ms)
+✔ original cancelled native outcome retains exact bytes and missing diagnostics through partial admission and restart (6879.099696ms)
+✔ cancelled replay retains non-success lineage without a result or reexecution (14693.557344ms)
+✔ completed canonical retention keeps all seven pre-outcome migration identities and bytes (207.357409ms)
+✔ non-success retention preserves original artifacts, null result and explicit missing diagnostics (17.749322ms)
+✔ unknown claims, missing native identities and contradictory result claims cannot mint an outcome (12.463513ms)
+✔ legacy canonical replay intent precedes original native replay and immutable transport retries cannot execute twice (19353.791823ms)
+✔ diagnostic canonical replay intent precedes original native replay and immutable transport retries cannot execute twice (19225.937624ms)
+✔ replay intent is separate from native identity and keeps one immutable retry key (84.888357ms)
+✔ unknown original work, forged retention, changed authority and unbounded intent refuse (38.491544ms)
+✔ exact rational/decimal strings never pass through binary64 (3.495788ms)
+✔ shared exact numeric: rational-large (0.326268ms)
+✔ shared exact numeric: rational-unreduced-preserved (0.159913ms)
+✔ shared exact numeric: rational-negative (0.247037ms)
+✔ shared exact numeric: zero-denominator (0.151161ms)
+✔ shared exact numeric: negative-denominator (0.236232ms)
+✔ shared exact numeric: negative-zero-numerator (0.110705ms)
+✔ shared exact numeric: noncanonical-integer (0.108179ms)
+✔ shared exact numeric: decimal-precise (0.231324ms)
+✔ shared exact numeric: decimal-money (0.277632ms)
+✔ shared exact numeric: decimal-exponent (3.677196ms)
+✔ shared exact numeric: decimal-boolean (0.268726ms)
+✔ canonical Ledger observation retries do not add samples; conflicting bytes have their own retained admission (2285.60673ms)
+✔ shared controls keep one host shell and do not mount an unqualified package (1.103204ms)
+✔ persistent native Ledger -> retained genuine source bytes -> NCP -> recorded readback survives restart (13286.813979ms)
+✔ pinned annotation inspection preserves exact revision, signed-zero coordinates and evidence selection (6.584423ms)
+✔ malformed, wrong-projection and duplicate pinned annotation displays refuse (1.055856ms)
+✔ pinned geometry v2 displays full line, parent and scope without changing v1 interpretation (2.715281ms)
+✔ cooperative cancellation retains a sealed native NCP occurrence (1485.376307ms)
+✔ pipeline exit ends timeout and abort ownership before buffered output closes (5.721342ms)
+✔ cooperative cancellation grace ends at exit while its sealed response drains (1.350861ms)
+✔ a buffered readiness handshake cannot deliver a queued stop after exit (1.139363ms)
+✔ late oversized stdout still refuses delivery without signaling after exit (2.87122ms)
+✔ late oversized stderr still refuses delivery without signaling after exit (0.795119ms)
+✔ known exitCode prevents group signaling before the exit event is dispatched (2.012375ms)
+✔ known signalCode prevents group signaling before the exit event is dispatched (1.912985ms)
+✔ reviewed source revisions enter actual NCP, retain original rows, and reopen without execution (9318.84308ms)
+✔ analysis closed scopes and host budgets refuse before retained access (5.595098ms)
+✔ analysis cancellation retains two bounded slots until outstanding reads return (1.795097ms)
+✔ analysis refuses invalid or oversized original dependencies: bytes (0.611075ms)
+✔ analysis refuses invalid or oversized original dependencies: metadata (1.332713ms)
+✔ analysis refuses invalid or oversized original dependencies: availability (0.860082ms)
+✔ analysis refuses invalid or oversized original dependencies: digest (0.388951ms)
+✔ analysis refuses invalid or oversized original dependencies: count (10.056094ms)
+✔ analysis refuses invalid or oversized original dependencies: inventory (1.125988ms)
+✔ analysis refuses invalid or oversized original dependencies: input-count (1.032827ms)
+✔ analysis HTTP final serialization shares its read deadline: false (30.759423ms)
+✔ analysis HTTP final serialization shares its read deadline: true (5.422474ms)
+✔ product analysis shared display: materials-retained (2.968149ms)
+✔ product analysis shared display: materials-wrong-product (0.467642ms)
+✔ product analysis shared display: materials-wrong-projection (0.355103ms)
+✔ product analysis shared display: materials-wrong-cutoff (0.405972ms)
+✔ product analysis shared display: materials-physical-overclaim (0.316882ms)
+✔ product analysis shared display: materials-unknown-field (0.266021ms)
+✔ product analysis shared display: materials-bad-execution (0.397814ms)
+✔ product analysis shared display: materials-bad-result (0.252049ms)
+✔ product analysis shared display: materials-future-input (0.470525ms)
+✔ product analysis shared display: procurement-retained (1.287914ms)
+✔ product analysis shared display: procurement-wrong-product (0.680684ms)
+✔ product analysis shared display: procurement-wrong-projection (2.818647ms)
+✔ product analysis shared display: procurement-wrong-cutoff (0.43185ms)
+✔ product analysis shared display: procurement-physical-overclaim (0.802906ms)
+✔ product analysis shared display: procurement-unknown-field (0.380187ms)
+✔ product analysis shared display: procurement-bad-execution (0.403485ms)
+✔ product analysis shared display: procurement-bad-result (0.338189ms)
+✔ product analysis shared display: procurement-future-input (1.014016ms)
+✔ product analysis shared display: materials-negative-share (0.288573ms)
+✔ product analysis shared display: materials-over-one-share (0.18535ms)
+✔ product analysis shared display: materials-bad-denominator (0.155562ms)
+✔ product analysis shared display: materials-leading-zero (0.140968ms)
+✔ product analysis shared display: materials-decimal-share (0.130908ms)
+✔ product analysis shared display: materials-numeric-share (0.188818ms)
+✔ product analysis shared display: materials-bad-total (0.136234ms)
+✔ product analysis shared display: materials-bad-hhi (0.122789ms)
+✔ product analysis shared display: materials-wrong-denominator (0.114724ms)
+✔ product analysis shared display: materials-unbound-unresolved (0.232912ms)
+✔ product analysis shared display: materials-duplicate-inputs (0.169044ms)
+✔ product analysis shared display: materials-unavailable-not-zero (0.209351ms)
+✔ product analysis shared display: materials-missing-share (0.288043ms)
+✔ product analysis shared display: materials-duplicate-regions (0.240709ms)
+✔ product analysis shared display: materials-region-budget (0.82382ms)
+✔ product analysis shared display: materials-large-exact-share (0.22825ms)
+✔ product analysis shared display: materials-no-observations (0.378821ms)
+✔ product analysis shared display: materials-zero-total (0.684603ms)
+✔ product analysis shared display: procurement-actionable-type (0.390533ms)
+✔ product analysis shared display: procurement-future-revision (0.360165ms)
+✔ product analysis shared display: procurement-wrong-provider (0.531346ms)
+✔ product analysis shared display: procurement-wrong-lot (0.65819ms)
+✔ product analysis shared display: procurement-missing-support (0.37372ms)
+✔ product analysis shared display: procurement-unknown-diff (0.388888ms)
+✔ product analysis shared display: revision-gap-retained (0.365973ms)
+✔ product analysis shared display: revision-gap-overclaim (0.672591ms)
+✔ product analysis shared display: revision-conflict-retained (0.460113ms)
+✔ product analysis shared display: revision-conflict-overclaim (0.511702ms)
+✔ product analysis shared display: procurement-unknown-procedureId (0.359573ms)
+✔ product analysis shared display: procurement-unknown-lotId (0.31801ms)
+✔ exact shares and identities survive approximate bars and incomplete visible pages (0.876135ms)
+✔ original material and reviewed procurement results survive reads and restart without admission (20512.276471ms)
+✔ combined investigation binds real retained children and rechecks every child before delivery (12535.992133ms)
+✔ actual admitted terminal product history is scoped, immutable and read-only across restart (25364.441067ms)
+✔ final delivery fences session and view after authorization: /api/analysis (32.532423ms)
+✔ final delivery fences session and view after authorization: /api/findings (19.487871ms)
+✔ final delivery fences session and view after authorization: /api/executions (19.835767ms)
+✔ final delivery fences session and view after authorization: /api/execution?ref=fixture:occurrence (18.363587ms)
+✔ codec: unicode (2.430221ms)
+✔ codec: large-integer-string (0.209733ms)
+✔ codec: binary64 (2.863021ms)
+✔ codec: null (0.185701ms)
+✔ codec: omitted (0.124894ms)
+✔ codec: matrix (0.130038ms)
+✔ codec: timestamp (0.096857ms)
+✔ codec: rational (0.101635ms)
+✔ codec: duplicate (4.301711ms)
+✔ codec: nested-duplicate (0.217103ms)
+✔ codec: unsafe-integer (0.111366ms)
+✔ codec: overflow (0.117291ms)
+✔ codec: underflow (0.06994ms)
+✔ codec: nan (0.068644ms)
+✔ codec: surrogate (0.091423ms)
+✔ codec: trailing (0.041556ms)
+✔ codec: leading-zero (0.089162ms)
+✔ codec: trailing-comma (0.051433ms)
+✔ received 12:04 but usable 13:10 excluded at 13:00 (1.01227ms)
+✔ amendment does not leak historical status (6.23478ms)
+✔ snapshot-bound pagination rejects cutoff and limit changes (3.77163ms)
+✔ empty and unknown knowledge modes remain explicit (0.506108ms)
+✔ duplicate/malformed filters and calendar dates fail (0.332272ms)
+✔ cancelled request produces no successful projection (0.182879ms)
+✔ effective interval is half-open and unknown start is not silently included (5.847746ms)
+✔ corrupt bytes fail without fallback; namespace is not admission (8.908639ms)
+✔ restricted fixture evidence refuses bytes and affected projections (23.992077ms)
+✔ HTTP interface permits only bounded reads (178.187461ms)
+✔ owner-resolved NCP sums and interval joins retain native identities; rights/cutoff/input failures refuse (23324.8029ms)
+✔ mid-scan cancellation stops procurement review and current rights reads at the awaited boundary (15.327753ms)
+✔ expired deadline performs no read and no alternate write interface is provided (0.418352ms)
+✔ closed host recipes bind typed reads without accepting principal, clocks, commands or source parameters (12.678927ms)
+✔ packet recipes are terminal nonpaged read plans and never a replay or external-send capability (0.902271ms)
+✔ shared native/browser fixture and bounded owner config reject duplicate keys, malformed UTF-8 and oversized files (76.661791ms)
+✔ browser recipes are product/session scoped and packet mapping handles cannot be supplied by the caller (70.235511ms)
+✔ read MCP dispatch shares projection semantics and refuses authority escalation (2.874382ms)
+✔ read role and external sharing fail closed (0.282864ms)
+✔ shared receipt results: record ascending (4.681556ms)
+✔ shared receipt results: record descending (0.555879ms)
+✔ shared receipt results: status ascending (0.412715ms)
+✔ shared receipt results: status descending (0.383229ms)
+✔ shared receipt results: usable ascending (1.093625ms)
+✔ shared receipt results: usable descending (1.032986ms)
+✔ shared receipt results: receipt-age ascending (0.46296ms)
+✔ shared receipt results: receipt-age descending (0.484655ms)
+✔ shared receipt results: filtered exact labels and ids (1.109572ms)
+✔ shared receipt results: no match preserves empty result (0.605209ms)
+✔ shared receipt results: case insensitive query (0.741929ms)
+✔ shared receipt results: empty page (0.127826ms)
+✔ shared receipt results: missing received clock (0.098326ms)
+✔ shared receipt results: unsupported receipt 2026-10-20T12:00:00.12Z (0.173425ms)
+✔ shared receipt results: unsupported receipt 2026-02-30T12:00:00Z (0.181578ms)
+✔ shared receipt results: unsupported receipt 0000-01-01T00:00:00Z (0.180351ms)
+✔ shared receipt results: unsupported receipt 7 (0.238815ms)
+✔ shared receipt results: unsupported receipt 2026-10-20T12:00:00.1251Z (0.34593ms)
+✔ shared receipt results: Gregorian century leap (0.116608ms)
+✔ shared receipt results: Gregorian nonleap century (0.204035ms)
+✔ shared receipt results: supported extreme years without overflow (0.130227ms)
+✔ shared receipt results: UTF8 exact identity tie order (0.240058ms)
+✔ shared receipt results: UTF8 labels (0.135762ms)
+✔ shared receipt results: maximum page (4.056603ms)
+✔ shared receipt results: duplicate original identity (0.323665ms)
+✔ shared receipt results: too many rows (0.228325ms)
+✔ shared receipt results: unknown sort mode (0.060596ms)
+✔ shared receipt results: unsupported cutoff precision (0.072495ms)
+✔ shared receipt results: bounded query bytes (0.060068ms)
+✔ shared receipt results: empty record identity (0.048846ms)
+✔ shared receipt results: NUL record identity (0.043279ms)
+✔ shared receipt results: ECMAScript whitespace recordFalse (0.529031ms)
+✔ shared receipt results: ECMAScript whitespace recordTrue (0.225295ms)
+✔ shared receipt results: ECMAScript whitespace statusFalse (0.193532ms)
+✔ shared receipt results: ECMAScript whitespace statusTrue (0.275739ms)
+✔ shared receipt results: Fallback whitespace filter (0.137573ms)
+✔ shared receipt results: NEL is nonblank original identity (0.1ms)
+✔ shared receipt results: BOM is blank original identity (0.096035ms)
+✔ a graph inspection does not treat the availability cutoff as physical effective time (6.773891ms)
+✔ a recorded interval is classified without upgrading inference or adjudication (9.301926ms)
+✔ native recorded decisions -> FrameMapper -> scoped findings -> reference-only packet -> restart and current revocation (7362.104005ms)
+✔ fully permitted packet preserves native result bytes; closure refuses cycles, late dependencies and invalid group reviews (4413.861839ms)
+▶ original retained spatial sources require exact private view keys and bounded HTTP ownership
+  ✔ owner pins and original query identity fail closed before storage reads (510.818798ms)
+  ✔ original key survives spread and descriptor cloning; source clocks and result identity stay literal (1908.380501ms)
+  ✔ actual HTTP full and bounded ranges deliver original GeoJSON and TIFF only (2672.534051ms)
+  ✔ status checks current canonical identity without resolving, native inspection or byte delivery (101.362326ms)
+  ✔ capability defaults off and keys remain local to the issuing server/session (2153.012544ms)
+  ✔ strict HTTP selectors and Range headers refuse ambiguous or over-budget reads (941.698991ms)
+  ✔ two held asset reads acquire permits before all Ledger access; a third performs none (246.720211ms)
+  ✔ status shares the two acquired permits with byte delivery before every Ledger read (134.717757ms)
+  ✔ camera changes preserve source scope while cutoff intent and comparison changes revoke handles (1801.821822ms)
+  ✔ session expiration refuses an already cached source (1145.951348ms)
+  ✔ cache cannot mask changed native source bytes (2081.741489ms)
+  ✔ request-rights expiry during an awaited fresh check refuses already cached bytes (1187.879997ms)
+  ✔ fresh transitive and source revocations block held/cache reads and clear visible projection (2785.772496ms)
+✔ original retained spatial sources require exact private view keys and bounded HTTP ownership (29048.450837ms)
+✔ Ledger-bound geometry -> NCP -> verification/packet preserves exact inputs and refuses rights and unit escalation (6783.091002ms)
+✔ atomic retrieval publication survives restart without ranking and reattests delivery (48.709906ms)
+✔ interrupted, missing, corrupted or changed publications never silently rerank (65.560661ms)
+✔ cache preserves signed zero, refuses mutation, and claims once across writers (5.76993ms)
+✔ index-bound retrieval honors exact generations, restart, missing publication and rights before ranking (123.565429ms)
+✔ retained-only reopen cannot create a ranking or claim when the saved result is absent (27.168343ms)
+✔ D1 valid-request (5.451353ms)
+✔ D1 preexecution-unavailable-omits-snapshot (2.495005ms)
+✔ D1 missing-request-schema (0.895414ms)
+✔ D1 missing-request-contract_profile_ref (0.453549ms)
+✔ D1 missing-request-request_id (1.831109ms)
+✔ D1 missing-request-intent (0.419677ms)
+✔ D1 missing-request-entity_refs (0.442599ms)
+✔ D1 missing-request-relation_type_refs (0.562693ms)
+✔ D1 missing-request-temporal_scope (0.500302ms)
+✔ D1 missing-request-requested_scope (0.70113ms)
+✔ D1 missing-request-snapshot_requirement (0.706721ms)
+✔ D1 missing-request-data_mode (0.49634ms)
+✔ D1 missing-request-output_kind (0.445349ms)
+✔ D1 missing-request-budget_profile_ref (0.236664ms)
+✔ D1 missing-request-analytical_operation_refs (0.63237ms)
+✔ D1 missing-request-branch_policy_ref (0.283265ms)
+✔ D1 principal-spoof (0.5019ms)
+✔ D1 sql-command (0.478391ms)
+✔ D1 shell-command (0.434905ms)
+✔ D1 arbitrary-url (0.218915ms)
+✔ D1 schema-upgrade (0.167019ms)
+✔ D1 unknown-data-mode (0.124679ms)
+✔ D1 profile-null (0.174718ms)
+✔ D1 effective-at-required (0.157129ms)
+✔ D1 unexpected-effective-at (0.132243ms)
+✔ D1 unsupported-source-knowledge (0.169957ms)
+✔ D1 invalid-calendar-date (0.171029ms)
+✔ D1 timezone-not-in-profile (0.293967ms)
+✔ D1 duplicate-reference (0.234479ms)
+✔ D1 too-many-seeds (0.390922ms)
+✔ D1 utf8-byte-query-budget (0.582777ms)
+✔ D1 exact-snapshot-ref-missing (0.658692ms)
+✔ D1 unknown-ast-tag (0.749713ms)
+✔ D1 semantic-model-profile-required (0.330454ms)
+✔ D1 cyclic-plan (0.35554ms)
+✔ D1 valid-effective-mode (0.173483ms)
+✔ D1 complete-zero-matches-insufficient-support (0.318656ms)
+✔ D1 failed-required-branch-cannot-complete (0.580813ms)
+✔ D1 incomplete-required-coverage-cannot-complete (0.177657ms)
+✔ D1 optional-spectral-omission-preserves-complete-baseline (0.147306ms)
+✔ D1 cancelled-operation-cannot-complete-answer (0.195187ms)
+✔ D1 delivery-requires-bindings (0.505977ms)
+✔ D1 null-conditional-ref-is-not-omission (0.439918ms)
+✔ D1 terminal-page-cannot-have-token (0.423069ms)
+✔ D1 nonterminal-page-requires-token (0.449268ms)
+✔ D1 integer-page-not-boolean (0.280997ms)
+✔ D1 hidden-count-field-refused (0.257609ms)
+✔ D1 unknown-operation-status (0.244517ms)
+✔ D1 negative-budget-consumption (0.828082ms)
+✔ D1 small-year-utc-profile (0.206808ms)
+✔ D1 execution-result-id-collision (0.196951ms)
+✔ D1 cancelled-result-cannot-complete-coverage (0.180314ms)
+✔ D1 temporal-profile-valid-at (0.233944ms)
+✔ D1 temporal-profile-current-retained (0.296945ms)
+✔ D1 retained-chronological-plan (0.326406ms)
+✔ D1 duplicate-wire-key (0.067561ms)
+✔ read presentation preserves exact revisions, byte exclusions, source locators and separate NCP identities (1.70031ms)
+✔ exact-scan generation is atomically published, deterministic and restart-readable (29.667041ms)
+✔ exact requests refuse absent, uncommitted, changed, cross-principal and corrupt generations (20.464582ms)
+✔ generation build refuses dangling references, duplicates, symlinks and oversized corpora (37.79182ms)
+✔ actual Rust kernel preserves ranks, typed witnesses and exact evidence lane (49.828835ms)
+✔ TypeScript and Python manifest roots and deterministic wire bytes agree (23.865792ms)
+✔ actual Rust IPC preserves signed-zero snapshot and vector identities (24.016255ms)
+✔ AssemblePacket binds native bytes, source revisions/locators, restart and fresh delivery without admission (11710.814271ms)
+✔ negotiated native member rejects rehashed shape/byte/authority forgeries (10.375248ms)
+✔ opaque candidate pages reopen after restart without reranking and recheck current rights (50.052037ms)
+✔ an unknown page cannot start ranking or become a new request identity (2.394729ms)
+✔ actual Rust executes resolved DAG, typed paths, filtered corpus and deterministic fusion (64.685315ms)
+✔ native AST refuses unknown parameters, disconnected/forward nodes and widened budgets (172.805458ms)
+✔ argument records and relation allowlists are resolved before native execution (1.075208ms)
+✔ a pruned alternate simple-path history cannot produce a complete negative (19.780534ms)
+✔ native arithmetic reads bind an explicit complete set and cannot total ranked or truncated evidence (149.482149ms)
+✔ native semantic reads require complete normalized vectors and retain relevance separately (92.04561ms)
+✔ native packet stage is terminal, bounded and cannot silently truncate mandatory evidence (202.27449ms)
+✔ native chronological reads preserve partial coverage and exact retained event membership (56.787047ms)
+✔ source purpose alone gates ranking; a reader without a fixed purpose cannot widen it (631.825056ms)
+✔ legacy product-only profiles retain old reads and refuse an asserted D1 purpose (645.578253ms)
+✔ a restricted ontology dependency cannot enter lexical features or ranking (393.356074ms)
+✔ empty source projections retain a current expiry fence on cached deliveries (236.259831ms)
+✔ an authorized argument cannot launder a copied source: true (346.217434ms)
+✔ an authorized argument cannot launder a copied source: wrong-source (364.370978ms)
+✔ semantic profile binds retained model, preprocessing, query and individual document content (5.651094ms)
+✔ semantic profile refuses wrong query text (0.549786ms)
+✔ semantic profile refuses changed document (0.290175ms)
+✔ semantic profile refuses zero vector (0.333358ms)
+✔ semantic profile refuses dimension mismatch (0.246308ms)
+✔ semantic profile refuses different bundle (0.189681ms)
+✔ semantic profile refuses hidden corpus context (0.205888ms)
+✔ semantic profile refuses unqualified WLS training (0.13705ms)
+✔ semantic profile refuses missing source dependency (0.253755ms)
+✔ semantic profile refuses different model (0.308668ms)
+✔ semantic profile refuses duplicate document embedding (0.14569ms)
+✔ role-qualified validity precedes Rust features, preserves false-role history and excludes unrelated future roots (8133.712405ms)
+✔ validity metadata binds the native interval and never changes unknown into open (4.152099ms)
+✔ half-open boundaries, unknowns and false-role prerequisites keep distinct meanings (0.555827ms)
+✔ world gates recurse through required roles but do not treat artifacts or policies as world subjects (1.623137ms)
+✔ original review time: before-first-review (10.160863ms)
+✔ original review time: inclusive-first-start (5.218974ms)
+✔ original review time: later-available-successor-is-not-yet-effective (9.212984ms)
+✔ original review time: exclusive-first-end-minus-one-ms (4.676723ms)
+✔ original review time: exclusive-first-end (7.462172ms)
+✔ original review time: equivalent-offset-keeps-original-label (4.706452ms)
+✔ original review time: future-authored-testimony-is-not-physical-prediction (3.842996ms)
+✔ original review time: explicit-eligible-successor-removes-open-predecessor (3.139375ms)
+✔ original review time: ineligible-successor-does-not-remove-predecessor (3.323052ms)
+✔ original review time: unpinned-predecessor-remains-disclosed (3.177069ms)
+✔ original review time: missing-later-pinned-review-does-not-extend-earlier-end (3.01942ms)
+✔ original review time: single-pinned-review-is-still-incomplete-history (2.875255ms)
+✔ original review time: conflicting-effective-heads (3.134654ms)
+✔ original review time: matching-verdicts-do-not-merge-independent-heads (3.3321ms)
+✔ original review time: independent-review-scopes-remain-separate (2.905967ms)
+✔ original review time: successor-on-other-relation-removes-old-testimony (2.467568ms)
+✔ original review time: future-other-relation-does-not-replace-current-scope-head (2.783627ms)
+✔ original review time: exact-millisecond-before-boundary (2.40699ms)
+✔ original review time: exact-millisecond-at-boundary (2.703604ms)
+✔ original review time: no-pinned-review-is-not-a-negative (2.422855ms)
+✔ original review time: missing-time (2.684396ms)
+✔ original review time: numeric-time (2.710788ms)
+✔ original review time: empty-time (2.773836ms)
+✔ original review time: blank-time (2.473891ms)
+✔ original review time: calendar-invalid (2.751202ms)
+✔ original review time: leap-second (2.863116ms)
+✔ original review time: sub-millisecond (2.444924ms)
+✔ original review time: naive-time (4.481457ms)
+✔ original review time: surrounding-whitespace (2.83652ms)
+✔ original review time: predecessor-scope-mismatch (3.333114ms)
+✔ original review time: physical-truth-promotion-refused (5.97696ms)
+✔ original review time: original-graph-clock-cannot-be-repurposed (2.028196ms)
+✔ original review time: other-availability-scope-refused (2.332258ms)
+✔ original review time: maximum-pinned-review-roots (7.333805ms)
+✔ original review time: excessive-pinned-review-roots-refused (4.982409ms)
+✔ saved graph v6 keeps only original fingerprints and closes legacy profiles (104.43065ms)
+✔ save requires a delivered original graph selection and refuses pending selection (54.508382ms)
+✔ fresh sessions reopen exact graph selections and narratives without substituting changed graphs (126.457074ms)
+✔ independent graph source loss refuses reopening and hides private narrative notes (70.576006ms)
+✔ narrative mutation reopens immutable graph once and reauthorizes every file guard (70.741242ms)
+✔ a late graph restore cannot overwrite newer host navigation (42.486166ms)
+✔ a changed graph selection during save preserves the previous saved file (46.695176ms)
+✔ current full graph permission is rechecked after narrow preflight reads (41.796735ms)
+✔ graph restore keeps one deadline through final authorization without a visible commit (44.857012ms)
+✔ session expiry during graph preflight exposes no saved metadata (30.263821ms)
+✔ graph revocation at the file commit guard preserves previous saved bytes (26.702897ms)
+✔ an older state poll cannot apply the replaced full graph guard (23.865972ms)
+✔ review time is additive exact view intent across fresh sessions and narrative steps (112.334039ms)
+✔ new review profiles remain closed and require a delivered selected original record (58.963607ms)
+✔ review-time saves retain full graph revocation guards and prior file bytes (43.601244ms)
+✔ saved graph contract: original-source-selection (13.232302ms)
+✔ saved graph contract: unknown-schema (0.751619ms)
+✔ saved graph contract: extra-authority (0.287845ms)
+✔ saved graph contract: extra-source-content (0.271341ms)
+✔ saved graph contract: effective-time-is-not-saved-authority (0.31931ms)
+✔ saved graph contract: missing-purpose (0.257762ms)
+✔ saved graph contract: empty-purpose (0.286185ms)
+✔ saved graph contract: blank-reference (0.313503ms)
+✔ saved graph contract: NUL-reference (0.271624ms)
+✔ saved graph contract: oversize-reference (0.484032ms)
+✔ saved graph contract: oversize-purpose (0.375913ms)
+✔ saved graph contract: invalid-graph-digest (0.462261ms)
+✔ saved graph contract: uppercase-record-digest (0.282142ms)
+✔ saved graph contract: unknown-product (0.264029ms)
+✔ saved graph contract: unsupported-input-precision (0.184436ms)
+✔ saved graph contract: future-input-after-display (0.211993ms)
+✔ saved graph contract: changed-purpose (11.65388ms)
+✔ saved graph contract: changed-original-graph (4.074181ms)
+✔ saved graph contract: changed-original-source (4.390814ms)
+✔ saved graph contract: different-record (7.91255ms)
+✔ saved graph contract: NEL-is-nonblank-but-not-original (4.776951ms)
+✔ saved graph contract: changed-projection (3.604295ms)
+✔ saved graph contract: changed-input-cutoff (4.339601ms)
+✔ saved graph contract: supported-short-fraction-keeps-original-identity (3.754205ms)
+✔ saved graph contract: different-view-cutoff (0.383218ms)
+✔ saved graph contract: different-view-product (0.304958ms)
+✔ saved graph contract: changed-graph-disclosure (8.932078ms)
+✔ saved graph contract: changed-graph-node (3.257267ms)
+✔ saved graph contract: invented-effective-adjudication (0.568171ms)
+✔ saved graph contract: corrupted-original-bytes (1.939732ms)
+✔ saved graph contract: changed-source-descriptor (2.53731ms)
+✔ saved graph pins retain original identity without source content or runtime permission (4.159963ms)
+✔ saved review time: exact original review time and graph (24.904002ms)
+✔ saved review time: legacy profile remains unchanged (4.958407ms)
+✔ saved review time: legacy rejects explicit null review (0.828958ms)
+✔ saved review time: legacy rejects nonnull review (0.523555ms)
+✔ saved review time: v2 requires review (0.452364ms)
+✔ saved review time: v2 rejects null review (0.566938ms)
+✔ saved review time: v2 rejects array review (0.606188ms)
+✔ saved review time: v2 rejects extra review field (0.529654ms)
+✔ saved review time: v2 rejects extra selection field (0.677422ms)
+✔ saved review time: v2 rejects wrong profile (0.631628ms)
+✔ saved review time: v2 requires profile (0.727495ms)
+✔ saved review time: v2 requires explicit time (1.208951ms)
+✔ saved review time: v2 rejects null (0.415009ms)
+✔ saved review time: v2 rejects number (0.386078ms)
+✔ saved review time: v2 rejects empty (0.303008ms)
+✔ saved review time: v2 rejects blank (0.294486ms)
+✔ saved review time: v2 rejects date only (0.3579ms)
+✔ saved review time: v2 rejects unsupported precision (0.291356ms)
+✔ saved review time: v2 rejects impossible date (0.281878ms)
+✔ saved review time: v2 rejects leap second (0.367977ms)
+✔ saved review time: v2 preserves 2026-10-19T12:00:00-00:00 (11.292089ms)
+✔ saved review time: v2 preserves 2026-10-19T00:00:00Z (5.957444ms)
+✔ saved review time: v2 preserves 2026-10-19T11:59:59.999Z (4.963245ms)
+✔ saved review time: v2 preserves 2026-10-19T12:00:00+00:00 (6.080312ms)
+✔ saved review time: v2 preserves 2026-10-19T08:00:00.125-04:00 (4.943187ms)
+✔ saved review time: v2 rejects original graph substitution (4.789662ms)
+✔ saved review time: v2 rejects original content substitution (2.674777ms)
+✔ saved review time: v2 rejects changed commitment (5.265122ms)
+✔ saved review time: v2 rejects changed purpose (5.003931ms)
+✔ saved review time: v2 rejects changed projection (4.295882ms)
+✔ saved review time: v2 rejects changed cutoff (0.905782ms)
+✔ adding and clearing review intent preserves original graph and record commitments (11.715173ms)
+✔ saved scientific v5 is inert, exact and closed while v2-v4 remain readable (60.259875ms)
+✔ save requires a delivered selected receipt; null explicitly saves no scientific selection (43.608037ms)
+✔ fresh session restores exact original receipt and narrative; no replacement after changed or missing receipt (64.287959ms)
+✔ scientific source loss independently refuses saved views and hides narrative notes (41.817532ms)
+✔ a late restore cannot overwrite a newer view generation (25.119366ms)
+✔ a changed selection during save leaves the previous saved file intact (28.510203ms)
+✔ current permission is checked again after detail/history preflight (22.457035ms)
+✔ saved restore shares its deadline through the final authorization and never commits on expiry (29.41638ms)
+✔ a session expiring during preflight cannot restore or expose saved metadata (28.34966ms)
+✔ scientific revocation at the file commit guard preserves the previous saved bytes (36.685166ms)
+✔ an older state poll refuses as stale when a newly authorized history replaces its guard (27.27678ms)
+✔ saved scientific shared contract: retained-outcome-0 (5.786009ms)
+✔ saved scientific shared contract: retained-outcome-1 (3.190334ms)
+✔ saved scientific shared contract: retained-outcome-2 (2.917707ms)
+✔ saved scientific shared contract: retained-outcome-3 (2.144926ms)
+✔ saved scientific shared contract: retained-outcome-4 (2.618587ms)
+✔ saved scientific shared contract: retained-outcome-5 (2.794423ms)
+✔ saved scientific shared contract: retained-outcome-6 (2.6802ms)
+✔ saved scientific shared contract: retained-outcome-7 (2.797079ms)
+✔ saved scientific shared contract: wrong-schema (1.344209ms)
+✔ saved scientific shared contract: no-permission-object (1.635476ms)
+✔ saved scientific shared contract: no-native-output-cache (1.16986ms)
+✔ saved scientific shared contract: empty-purpose (1.233685ms)
+✔ saved scientific shared contract: changed-purpose (2.029496ms)
+✔ saved scientific shared contract: changed-projection (2.478083ms)
+✔ saved scientific shared contract: wrong-product (0.947014ms)
+✔ saved scientific shared contract: wrong-view-cutoff (1.228617ms)
+✔ saved scientific shared contract: changed-input-cutoff (2.028883ms)
+✔ saved scientific shared contract: future-input-cutoff (1.354404ms)
+✔ saved scientific shared contract: extra-scope-capability (1.211417ms)
+✔ saved scientific shared contract: changed-original-bytes (2.377598ms)
+✔ saved scientific shared contract: changed-result-digest (1.910778ms)
+✔ saved scientific shared contract: malformed-receipt-identity (1.448282ms)
+✔ saved scientific shared contract: future-admission (1.434817ms)
+✔ saved scientific shared contract: empty-current-history (1.812632ms)
+✔ saved scientific shared contract: changed-current-purpose (2.473ms)
+✔ saved scientific shared contract: changed-current-output-identity (1.948601ms)
+✔ scientific display shared contract: bounded-history (4.132725ms)
+✔ scientific display shared contract: native-detail-0 (2.869516ms)
+✔ scientific display shared contract: native-detail-1 (1.613703ms)
+✔ scientific display shared contract: native-detail-2 (1.563907ms)
+✔ scientific display shared contract: native-detail-3 (1.421688ms)
+✔ scientific display shared contract: native-detail-4 (1.694857ms)
+✔ scientific display shared contract: native-detail-5 (1.08206ms)
+✔ scientific display shared contract: native-detail-6 (0.63726ms)
+✔ scientific display shared contract: native-detail-7 (1.741609ms)
+✔ scientific display shared contract: empty-pins (0.452189ms)
+✔ scientific display shared contract: wrong-product (0.643773ms)
+✔ scientific display shared contract: wrong-projection (0.351512ms)
+✔ scientific display shared contract: wrong-cutoff (0.896423ms)
+✔ scientific display shared contract: purpose-not-text (0.284648ms)
+✔ scientific display shared contract: derived-link-invented (0.188574ms)
+✔ scientific display shared contract: extra-command (0.243076ms)
+✔ scientific display shared contract: larger-budget (0.9482ms)
+✔ scientific display shared contract: no-limitations (0.267403ms)
+✔ scientific display shared contract: future-availability (0.263882ms)
+✔ scientific display shared contract: invalid-calendar (0.252663ms)
+✔ scientific display shared contract: unknown-clock (0.235296ms)
+✔ scientific display shared contract: completed-without-result (0.196274ms)
+✔ scientific display shared contract: cancelled-with-acceptance (0.277978ms)
+✔ scientific display shared contract: bench-with-scientific-acceptance (0.33023ms)
+✔ scientific display shared contract: wrong-operation (0.203191ms)
+✔ scientific display shared contract: unbound-occurrence (0.641877ms)
+✔ scientific display shared contract: unknown-disposition (0.285343ms)
+✔ scientific display shared contract: wrong-selection (0.740344ms)
+✔ scientific display shared contract: different-purpose (0.91609ms)
+✔ scientific display shared contract: forged-physical-acceptance (0.712283ms)
+✔ scientific display shared contract: forged-physical-claim (1.27306ms)
+✔ scientific display shared contract: forged-stronger-source-binding (0.779882ms)
+✔ scientific display shared contract: accepted-without-correction (0.697465ms)
+✔ scientific display shared contract: held-with-reconciliation (0.916609ms)
+✔ scientific display shared contract: refused-with-result (0.755623ms)
+✔ scientific display shared contract: refused-with-worker-receipt (0.925618ms)
+✔ scientific display shared contract: bench-overclaim (1.068128ms)
+✔ scientific display shared contract: replay-independent (0.808ms)
+✔ scientific display shared contract: replay-success-invented (0.741318ms)
+✔ scientific display shared contract: missing-state-units (1.045893ms)
+✔ scientific display shared contract: wrong-detail-identity (0.860306ms)
+✔ scientific display shared contract: extra-detail-field (0.866754ms)
+✔ scientific display shared contract: native-microsecond-offset (0.844192ms)
+✔ scientific display shared contract: year-zero (0.348093ms)
+✔ scientific display shared contract: admission-microseconds-refused (1.172669ms)
+✔ scientific display keeps scientific refusal distinct from failed computation and Bench availability (2.350761ms)
+✔ scientific HTTP shares one deadline through final serialization: false (40.525216ms)
+✔ scientific HTTP shares one deadline through final serialization: true (8.581902ms)
+✔ local reader bindings version scientific pins explicitly and retain closed legacy profiles (3.802289ms)
+✔ scientific pin and request budgets fail before retained reads (5.33334ms)
+✔ scientific capacity stays bounded across awaited cancellation and releases afterward (4.052573ms)
+✔ empty scientific association still requires original projection bytes and current permission (2.218414ms)
+✔ persistent Ledger resolves expected Surface request independently and retains native verifier occurrences (11155.637991ms)
+✔ all eight existing scientific operations run from persistent document bindings; cancellation retains a sealed refusal (19091.596002ms)
+✔ results and map use one query and one as-of (2.424036ms)
+✔ evidence tags filter without upgrade and a foreign cutoff is refused (0.436942ms)
+✔ genuine rail and Seaway candidates use existing Ledger/NCP and retain gaps on restart/revocation (6584.704385ms)
+✔ genuine EPA candidates remain unlinked facility context through retained normalization (2730.53031ms)
+✔ spatial assets default to no owner pins, including explicit empty occurrence lists (5.950657ms)
+✔ the owner-pin capability is readonly and survives a lexical reader wrapper (0.946117ms)
+✔ owner pins require a trusted view callback and a closed bounded schema (1.253723ms)
+✔ owner pin and occurrence quotas are enforced before any read (3.74357ms)
+✔ recorded readers reject pins outside their exact projection, product or purpose (1.348129ms)
+✔ an omitted or unpinned occurrence never reaches view authorization or Ledger (3.991318ms)
+✔ backend owner pins snapshot configuration and bind the complete owner scope (1.091482ms)
+✔ lookalike recorded projections cannot replace original query object identity (1.022503ms)
+✔ empty frozen object shape is not an opaque delivery authorization (2.500294ms)
+✔ backend resolve rejects malformed host options before authorization or reads (34.262399ms)
+✔ expired deadlines and aborted reads stop before the trusted view callback (1.613176ms)
+✔ reader asset adapters reject malformed options before checking opaque bindings (0.671478ms)
+✔ trusted view reads consume the backend aggregate budget before underlying read 257 (3.137368ms)
+✔ choice associations use only exact primary pins and preserve private configuration order (1.71885ms)
+✔ choice listing intersects an earlier view grant after a later successful fence (1.511591ms)
+✔ a failed final view fence returns no configured association list (0.628651ms)
+✔ all retained spatial operations preserve original sources, native identities and restart reads (11188.024994ms)
+✔ maximum source-byte, Point escaping and TIFF window profiles fit actual sealed native transport (8301.582387ms)
+ℹ {"profile":"escaped","sourceBytes":32768,"nativeResultBytes":31078,"occurrenceBytes":442669,"inspectionEnvelopeBytes":442729}
+ℹ {"profile":"dense","sourceBytes":32768,"nativeResultBytes":17268,"occurrenceBytes":275803,"inspectionEnvelopeBytes":275863}
+ℹ {"profile":"max-tiff","sourceBytes":32768,"nativeResultBytes":2584,"occurrenceBytes":167641,"inspectionEnvelopeBytes":167701}
+✔ closed Point/request profiles refuse malformed or over-budget inputs before execution (29.875222ms)
+✔ single-image Gray8 TIFF preflight refuses ambiguous tags, storage, frames and windows (34.04559ms)
+✔ source, request and transitive dependencies each need historical/current record-specific grants (16.048235ms)
+✔ rights expiry/revocation after execution retains the terminal record and blocks delivery (3319.088516ms)
+✔ native pipeline cancellation is retained; a late abort preserves completed outcome (5063.117133ms)
+✔ consistently rehashed and resealed raster pixels still must match retained source samples (3850.821178ms)
+✔ view commands retain false, semantic identity and time generation (1.118952ms)
+✔ refuse view command execute{} (0.235379ms)
+✔ refuse view command set_time{"fraction":null} (0.176077ms)
+✔ refuse view command set_time{"fraction":"0.5"} (0.092539ms)
+✔ refuse view command set_time{"fraction":1.1} (0.155493ms)
+✔ refuse view command set_playing{"playing":0} (0.104064ms)
+✔ refuse view command set_layer{"layer":"unknown","visible":true} (0.101548ms)
+✔ refuse view command select_entity{"id":"ecs:1"} (0.105126ms)
+✔ refuse view command get_state{"code":"run"} (0.241108ms)
+✔ refuse view command get_statenull (0.145727ms)
+✔ arguments cannot execute getters or inherit authority (0.264905ms)
+✔ three data modes remain distinct and none grants admission (0.901746ms)
+✔ ellipsoid and NAVD88 cannot mix; NAD27 unavailable (0.157745ms)
+ℹ tests 1033
+ℹ suites 0
+ℹ pass 1033
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 346528.46092

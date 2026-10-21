@@ -1,7 +1,7 @@
 [
   {
     "path": "docs/qualification/continuation-20261021/README.md",
-    "sha256": "6d2cb27c63405514d607bc88f61c1c5f06e4c301bd1f430f433920514cfcc2d8"
+    "sha256": "d09b5c42e7723d91480cd893e29bef0c7866a1af7da8f5cbaf38184dce98af69"
   },
   {
     "path": "docs/qualification/continuation-20261021/cold-recovery-focused.log",
@@ -106,6 +106,58 @@
   {
     "path": "docs/qualification/continuation-20261021/receipt.json",
     "sha256": "b107ed093bb4e5e1e3d3493005fe1536a435bf05f9f331d4067c845aed344c00"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-full/checks.json",
+    "sha256": "cc8b98a2be73b7d54c58cf7e0b99f6622dd3dccb65be2d9588fa64e8d75d46cc"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-full/framemapper-build.log",
+    "sha256": "4e381d47ff2ba0963b5d0c09543e526d52dd6770fa57b131b31031a868a302db"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-full/map-build.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-full/native-build.log",
+    "sha256": "703e7eca104f790350e17d972e1a99183de1c7b70c586dad54684bf0b710ec76"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-full/node.log",
+    "sha256": "45cd171990ab39f4975b601c876bc5e7ae67c495efd93349713814000900e77c"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-full/python.log",
+    "sha256": "cccd3ec108d5574046b1e17446397933769a518461dcd0a2ddd8a6a3f492c442"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-full/retrieval-build.log",
+    "sha256": "dda7980e8da1041233b9bd7cd86f479320cbe44ef953019bb06c5f1c023ea622"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-full/rust.log",
+    "sha256": "f903de56f5eb3131a1cd151581d7fdc475ba7f6c6f43fb2f535f1c216cc3034d"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-full/source-manifest.json",
+    "sha256": "751ded958576bdfa21ccf49ebed5104d8ea365602fce378dfb2a88264b19daa3"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-full/spatial-build.log",
+    "sha256": "4b395c9c76c7f7fb5221d30df7320c7a2387ff3842c426dbee6a59a54b5cffab"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-full/typecheck.log",
+    "sha256": "b6af9f4097cc9d8e2d21e4fbb72839778d946b964fc6b246794dbd94d18542c3"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-regression.log",
+    "sha256": "693f7bc960e3e2f654eac167fa0b5b4427decbde1aa4fd766c3dbcc15b52996d"
+  },
+  {
+    "path": "docs/qualification/continuation-20261021/semantic-review.md",
+    "sha256": "58847d9940094ff0fd9c49ababce1a44eb460dd2721efd553752a6d3a73aaae8"
   },
   {
     "path": "docs/qualification/continuation-20261021/synthetic-data-release.json",
