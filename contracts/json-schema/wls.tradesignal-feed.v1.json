@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wls.tradesignal-feed.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "adapter", "period", "generatedAt", "distribution", "externalDelivery", "canonicalAdmission", "baseline", "riskScoreIncluded", "spatialAttachment", "spatialPointLimit", "suppliedTargets", "admittedCounts", "lanes", "inputDigest", "joinDigest", "limitations", "feedDigest"],
+  "properties": {
+    "schema": {"const": "wls.tradesignal-feed.v1"},
+    "adapter": {"const": "wls-tradesignal-adapter.v1"},
+    "period": {"type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"},
+    "generatedAt": {"type": "string"},
+    "distribution": {"const": "internal-only"},
+    "externalDelivery": {"const": false},
+    "canonicalAdmission": {"const": false},
+    "baseline": {"const": "observation-count"},
+    "riskScoreIncluded": {"const": false},
+    "spatialAttachment": {"const": "asset-id-only"},
+    "spatialPointLimit": {"const": 16},
+    "suppliedTargets": {"type": "object"},
+    "admittedCounts": {"type": "object"},
+    "lanes": {"type": "array"},
+    "inputDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "joinDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "feedDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}
