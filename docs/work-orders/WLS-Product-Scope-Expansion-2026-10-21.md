@@ -6,7 +6,7 @@
 
 **Repository baseline for this document:** main `8b457fb9dcf700043214859398bfb5ab898be3b4`. Existing implementation/status records remain in [the current status index](../status/current.md); the [20 October work order](WLS-Project-Work-Order-and-Status-2026-10-20.md) is a historical handover.
 
-**Deliverable of this request:** product charter, scope/work-order amendment and expanded task register. All new X jobs are **planned / not started**. This document does not claim to implement or qualify any new capability.
+**Deliverable of this request:** product charter, scope/work-order amendment and expanded task register. The scope amendment initially specified all X jobs. The subsequent [first engineering increment](../architecture-multidomain.md) partially implements X01/X03/X06; the other 56 remain planned. No X job is fully accepted or release-qualified.
 
 ## 1. Expanded product premise
 
@@ -39,7 +39,7 @@ These are capability requirements. AISdb, AIS-catcher, Open Waters AIS, GeoServe
 | Work register | Jobs | Current accounting |
 |---|---:|---|
 | Original T/F/M programme | 104 | 27 recorded bounded passes, 69 partial, 3 not run, 5 not enabled, per the owning ledgers at this baseline. |
-| Required expansion X01–X59 | 59 | All planned / not started; no new completion claimed. |
+| Required expansion X01–X59 | 59 | X01/X03/X06 partially engineered; 56 planned; none fully accepted. |
 | **Current numbered job scope** | **163** | Original IDs and statuses retained; new X jobs tracked separately. |
 | D1 design review units | 32 | Separate from the numbered-job denominator; all remain open at section acceptance. |
 
@@ -62,11 +62,11 @@ The original T/F/M/D1 audit/release tools do not yet incorporate X jobs. X01/X32
 
 ## 5. Required job register — X01–X59
 
-Every entry below is required, planned and not started. The existing stack/workers and authored fixtures may be reused after interface/rights review; their existence does not close an X job. Acceptance requires the named genuine/reference, integration, model and operational evidence at the declared scope.
+Every entry below is required. X01/X03/X06 have a bounded first engineering increment; all other entries are planned and not started. The existing stack/workers and authored fixtures may be reused after interface/rights review; their existence does not close an X job. Acceptance requires the named genuine/reference, integration, model and operational evidence at the declared scope.
 
 ### X01 — Shared product charter and domain contracts
 
-**Status:** planned / not started. **Scope:** required. **Track:** Common foundation.
+**Status:** partial — first engineering increment; whole-job acceptance open. **Scope:** required. **Track:** Common foundation.
 
 **Dependencies:** expanded scope directive. **Existing programme:** T03/T04/T14; M04; D1.
 
@@ -86,7 +86,7 @@ Every entry below is required, planned and not started. The existing stack/worke
 
 ### X03 — Streaming evidence and temporal quality contracts
 
-**Status:** planned / not started. **Scope:** required. **Track:** Common foundation.
+**Status:** partial — first engineering increment; whole-job acceptance open. **Scope:** required. **Track:** Common foundation.
 
 **Dependencies:** X01/X02. **Existing programme:** T04/T05/T10/T13; F03/F08/F09.
 
@@ -116,7 +116,7 @@ Every entry below is required, planned and not started. The existing stack/worke
 
 ### X06 — Historical and live port-call reconstruction
 
-**Status:** planned / not started. **Scope:** required. **Track:** AIS and port-call intelligence.
+**Status:** partial — first engineering increment; whole-job acceptance open. **Scope:** required. **Track:** AIS and port-call intelligence.
 
 **Dependencies:** X04/X05. **Existing programme:** T13/T15/T17/T36.
 
@@ -781,3 +781,7 @@ The final supplied list reiterates Numerical Weather Prediction (ESSE4140) and C
 All repeated course codes map back to their existing competency jobs. Remote Sensing of the Earth's Surface (ESSE4220), Atmospheric Remote Sensing (ESSE4230), GIS/Data Integration (ESSE4600), Image Processing/Photogrammetry (ESSE4630), Terrain Modeling (ESSE4640) and Mobile GIS (ESSE4695) are not duplicated as new jobs merely because they occur in multiple excerpts. The [course-to-capability CSV](WLS-Course-Capability-Mapping-2026-10-21.csv) preserves each excerpt's context and credit/alternative structure alongside the deduplicated product-job mapping.
 
 The supplied 2024–25 calendar links are reference metadata. This request does not establish current academic requirements, personal grades, departmental elective approval, certification, professional licensing or permission to operate sensors/transmitters. Product capabilities require their own source, standards, field/reference and operational evidence.
+
+## 12. First engineering increment
+
+The [multidomain architecture](../architecture-multidomain.md), [capability catalogue](../../contracts/platform/capabilities.v1.json) and [engineering report](../qualification/multidomain-foundation/report.md) identify current implementation. X01/X03/X06 are partial, with no increase in recorded full passes. Original T/F/M statuses, remaining domain obligations and all course-credit/reference distinctions remain intact.

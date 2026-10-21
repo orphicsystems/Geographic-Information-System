@@ -58,7 +58,7 @@ The set of failing test ids is empty on both. No test that passed on main failed
 - `adapters/framemapper/LICENSE` heading is GNU GPL version 3, dated 29 June 2007. A later note called that text AGPL. The Affero words are GPL section 13. The classification stays GPL-3.0.
 - `docs/reference-inventory/planned-manifest.json` names FrameMapper, NCP and Recompiler under `github.com/notationsystems` repositories. That is the documented origin. Ownership confirmation is an owner decision.
 - `adapters/vendor/ledger` and `adapters/vendor/data-intake/vendor/scout-retrieval-agent` have no LICENSE, COPYING, or NOTICE file.
-- `python/wls/ncp.py` `OPERATIONS` has 23 entries. The integration-gates count of 14 and the qualification report's count of 17 are earlier subsets that are still inside those 23. Eight optional scientific operations remain in `python/wls/scientific_worker.py`.
+- `python/wls/ncp.py` `OPERATIONS` now has 24 entries, including the owner-prepared maritime geofence-visit prototype. The preceding 23-operation count is a checkpoint. The integration-gates count of 14 and the qualification report's count of 17 are earlier subsets that are still inside those 23. Eight optional scientific operations remain in `python/wls/scientific_worker.py`.
 - `docs/architecture.md` no longer presents `602b3ea912b298a6e2216b7c1592d4c1ff5755ea` as current main. That commit is an ancestor. The base is `b8276d7cdd01c497cfeaa9ab01ea7dd38d631e81`.
 - The Seaway privacy-policy link in `docs/source-packs.md` is labeled privacy policy. Reuse terms stay UNVERIFIED.
 - `tasks/continuation.md` keeps the draft's statement that its text/ZIP operation left PDF disabled. `pypdf==6.21.1` is pinned in both lock files.
@@ -83,3 +83,7 @@ The set of failing test ids is empty on both. No test that passed on main failed
 | R12 | open | Release decision remains NO-GO |
 
 `clients-07`, the handover's uncommitted walkthrough failure, is not in this tree and is not recorded as a pass.
+
+## Multidomain engineering increment — 21 October 2026
+
+The [multidomain architecture](../architecture-multidomain.md) and [required scope](../work-orders/WLS-Product-Scope-Expansion-2026-10-21.md) add X01–X59. The [capability catalogue](../../contracts/platform/capabilities.v1.json) preserves every required job without declaring unimplemented functions available. X01/X03/X06 are partially engineered; all other X jobs remain planned. The new maritime operation runs through the existing NCP worker path on authored observations. It is not genuine port-call, live AIS, production or full-platform qualification. Original frozen counts above still belong to their original source.

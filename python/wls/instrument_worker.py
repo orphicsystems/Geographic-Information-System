@@ -6,6 +6,9 @@ from .codec import native_loads
 def invoke(request):
     if set(request) != {'operation','payload'}:raise ValueError('worker-envelope-fields')
     op,p=request['operation'],request['payload']
+    if op=='wls.maritime.port-call-candidates.v1':
+        from .maritime import port_call_candidates
+        return port_call_candidates(p)
     if op=='wls.attachment.inspect-pdf.v1':
         from .pdf_attachments import inspect_pdf
         return inspect_pdf(p)

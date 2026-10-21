@@ -149,10 +149,10 @@ def test_status_record_corrections_match_the_files():
     index = json.loads((ROOT / 'docs/status/current.json').read_text())
     records = index['verifiedRecords']
     assert records['frameMapperLicense']['classification'] == 'GPL-3.0'
-    assert len(_assignment('python/wls/ncp.py', 'OPERATIONS')) == records['ncpOperations']['count'] == 23
+    assert len(_assignment('python/wls/ncp.py', 'OPERATIONS')) == records['ncpOperations']['count'] == 24
     assert len(_assignment('python/wls/scientific_worker.py', 'OPERATIONS')) == records['ncpOperations']['optionalScientificCount'] == 8
     gates = (ROOT / 'docs/integration-gates.md').read_text()
-    assert 'registers 23 operations' in gates
+    assert 'registers 24 operations' in gates
     assert 'counted fourteen' in gates
     report = (ROOT / 'docs/qualification/report.md').read_text().splitlines()[0]
     assert '17 core registered operations' in report and '23' in report

@@ -7,7 +7,8 @@ _registered_schemas=set()
 
 OPERATIONS=('wls.attachment.inspect-pdf.v1','wls.attachment.inspect.v1','wls.read.aggregate.v1','wls.read.temporal-join.v1','wls.read.chronological-paths.v1','wls.imagery.absolute-difference.v1','wls.material-exposure.v1','wls.corridor-evidence.v1','wls.procurement-revisions.v1',
             'wls.temporal-features.v1','bench.evaluate.v1','bench.verify-replay.v1','cbsr.affine-exact.v1',
-            'wls.geo.inspect-source.v1','wls.geo.read-features.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1','wls.geo.read-raster-window.v1','wls.spectral-reference.v1','wls.framemapper.inspect-state.v1','wls.framemapper.inspect-industrial.v1','wls.framemapper.inspect-scenes.v1')
+            'wls.geo.inspect-source.v1','wls.geo.read-features.v1','wls.geo.distance.v1','wls.geo.route-region-intersection.v1','wls.geo.region-intersection.v1','wls.geo.read-raster-window.v1','wls.spectral-reference.v1','wls.framemapper.inspect-state.v1','wls.framemapper.inspect-industrial.v1','wls.framemapper.inspect-scenes.v1',
+            'wls.maritime.port-call-candidates.v1')
 
 def register(host, *, cancelled=None):
     from ciw.operations.registry import Operation, OperationRegistry
@@ -18,6 +19,11 @@ def register(host, *, cancelled=None):
         def execute(run, parameters, op=name):
             if set(parameters)-{'payload','channel','interval_s'}:raise AdapterRefusal('invalid_parameters','Unknown worker parameters')
             if run['metadata'].get('wlsInputDigest')!=digest(parameters['payload']):raise AdapterRefusal('input_binding','Operation payload differs from retained recording input')
+            if op=='wls.maritime.port-call-candidates.v1':
+                payload=parameters['payload']
+                if (type(payload) is not dict or 'inputRef' not in payload
+                    or run['metadata'].get('provenance',{}).get('artifactRefs')!=[payload['inputRef']]):
+                    raise AdapterRefusal('maritime_input_binding','Maritime bundle differs from original recording input')
             result=host.execute(op,{'operation':op,'payload':parameters['payload']},cancelled)
             if result['status']!='completed':
                 raise AdapterRefusal('worker_'+result['status'],'Bounded worker did not complete')

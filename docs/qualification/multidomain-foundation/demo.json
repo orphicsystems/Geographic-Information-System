@@ -1,0 +1,62 @@
+{
+  "fixture": "author-created; not genuine AIS or qualified port calls",
+  "executionId": "execution-92d6fd93f5244b2f82d3d77979805abd",
+  "resultId": "result-f0b0d1e7647c4757963a6ed1de247aa8",
+  "reopenedSameResult": true,
+  "output": {
+    "schema": "wls.maritime.port-call-candidates.v1",
+    "operation": "wls.maritime.port-call-candidates.v1",
+    "inputRef": "fixture:ais-bundle",
+    "cutoff": "2026-10-21T01:00:00Z",
+    "profileDigest": "sha256:68d5c9bf7225b8e273a2ec7af7aa5921e0c6f9e0181bd77bf7517d1fbe0f3b28",
+    "eligibleRefs": [
+      "fixture:obs:0",
+      "fixture:obs:1",
+      "fixture:obs:2",
+      "fixture:obs:3"
+    ],
+    "coverage": "observed-selected-scope",
+    "candidates": [
+      {
+        "id": "wls:maritime-visit:673d90eb85830d9907b4c23687b3138b31267f7a0e1f92e491b4394c0568c139",
+        "classification": "geofence-visit-candidate",
+        "vesselRef": "fixture:vessel:a",
+        "portRef": "fixture:port",
+        "geometryRef": "fixture:port-boundary:v1",
+        "policyRef": "fixture:visit-policy:v1",
+        "profileDigest": "sha256:68d5c9bf7225b8e273a2ec7af7aa5921e0c6f9e0181bd77bf7517d1fbe0f3b28",
+        "firstInside": {
+          "id": "fixture:obs:1",
+          "observedAt": "2026-10-21T00:01:00Z"
+        },
+        "lastInside": {
+          "id": "fixture:obs:2",
+          "observedAt": "2026-10-21T00:03:00Z"
+        },
+        "insideRefs": [
+          "fixture:obs:1",
+          "fixture:obs:2"
+        ],
+        "distinctPositionTimes": 2,
+        "observedSpanMilliseconds": 120000,
+        "entryEvidenceRef": "fixture:obs:0",
+        "exitEvidenceRef": "fixture:obs:3",
+        "leftCensored": false,
+        "rightCensored": false,
+        "closureReason": "outside"
+      }
+    ],
+    "claims": {
+      "verifiedPortCall": false,
+      "berthOccupancy": false,
+      "cargoActivity": false,
+      "completeAISCoverage": false
+    },
+    "limitations": [
+      "Geofence visits are candidates, not verified arrivals or port calls.",
+      "Observed inside span is not actual dwell, waiting time or berth occupancy.",
+      "Gaps and missing positions are not interpolated; scope is supplied eligible observations.",
+      "Owner preparation and fresh rights checks are separate; this kernel grants no permission."
+    ]
+  }
+}

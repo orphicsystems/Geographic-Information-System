@@ -236,7 +236,7 @@
     "ncpOperations": {
       "registry": "python/wls/ncp.py",
       "field": "OPERATIONS",
-      "count": 23,
+      "count": 24,
       "optionalScientificRegistry": "python/wls/scientific_worker.py",
       "optionalScientificCount": 8,
       "olderCounts": {"integrationGates": 14, "qualificationReport": 17}

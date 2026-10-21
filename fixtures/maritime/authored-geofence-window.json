@@ -1,0 +1,67 @@
+{
+  "schema": "wls.maritime.port-call-request.v1",
+  "inputRef": "fixture:ais-bundle",
+  "cutoff": "2026-10-21T01:00:00Z",
+  "port": {
+    "id": "fixture:port",
+    "geometryRef": "fixture:port-boundary:v1",
+    "boundsE7": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "policy": {
+    "id": "fixture:visit-policy:v1",
+    "minObservations": 2,
+    "minDwellSeconds": 60,
+    "maxGapSeconds": 300
+  },
+  "observations": [
+    {
+      "id": "fixture:obs:0",
+      "sourceRef": "fixture:ais-receiver",
+      "vesselRef": "fixture:vessel:a",
+      "observedAt": "2026-10-21T00:00:00Z",
+      "availableAt": "2026-10-21T00:00:00Z",
+      "positionE7": [
+        -1,
+        50
+      ]
+    },
+    {
+      "id": "fixture:obs:1",
+      "sourceRef": "fixture:ais-receiver",
+      "vesselRef": "fixture:vessel:a",
+      "observedAt": "2026-10-21T00:01:00Z",
+      "availableAt": "2026-10-21T00:01:00Z",
+      "positionE7": [
+        0,
+        50
+      ]
+    },
+    {
+      "id": "fixture:obs:2",
+      "sourceRef": "fixture:ais-receiver",
+      "vesselRef": "fixture:vessel:a",
+      "observedAt": "2026-10-21T00:03:00Z",
+      "availableAt": "2026-10-21T00:03:00Z",
+      "positionE7": [
+        100,
+        50
+      ]
+    },
+    {
+      "id": "fixture:obs:3",
+      "sourceRef": "fixture:ais-receiver",
+      "vesselRef": "fixture:vessel:a",
+      "observedAt": "2026-10-21T00:04:00Z",
+      "availableAt": "2026-10-21T00:04:00Z",
+      "positionE7": [
+        101,
+        50
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ checks below are bounded evidence, not whole-milestone acceptance or release.
   byte readback. OS flock excludes competing owners; explicit dead-owner recovery
   verifies every native row and artifact. Production PostgreSQL/PostGIS, backup,
   distributed roles and durability guarantees remain unqualified.
-- `python/wls/ncp.py` registers 23 operations in `OPERATIONS`. An older sentence
+- `python/wls/ncp.py` registers 24 operations in `OPERATIONS`. An older sentence
   on this page counted fourteen: three domain products, temporal features, Bench
   evaluation/replay, Recompiler, six spatial operations and the SciPy spectral
   reference. Those fourteen identifiers are still in the tuple.
@@ -22,7 +22,10 @@ checks below are bounded evidence, not whole-milestone acceptance or release.
   `wls.attachment.inspect.v1`, `wls.read.aggregate.v1`, `wls.read.temporal-join.v1`,
   `wls.read.chronological-paths.v1` and `wls.imagery.absolute-difference.v1`.
   Eight optional scientific operations stay in `python/wls/scientific_worker.py`
-  and are not part of the 23. Cooperative cancellation seals native refusals. A hard
+  and are not part of the 24. The additional `wls.maritime.port-call-candidates.v1` is a bounded owner-prepared
+  geofence-visit prototype, not genuine port-call qualification. The preceding
+  23-operation inventory remains a historical checkpoint.
+  Cooperative cancellation seals native refusals. A hard
   termination before sealing still needs native accepted-attempt handling.
 - Versioned review documents preserve rival identities and effective branches.
   Classification v2 has explicitly namespaced edition mappings, multiple targets

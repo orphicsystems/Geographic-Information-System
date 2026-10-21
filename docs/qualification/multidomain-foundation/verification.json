@@ -1,0 +1,100 @@
+{
+  "schema": "wls.multidomain-foundation-checkpoint.v1",
+  "recordedAt": "2026-10-21T17:09:09.680212+00:00",
+  "scopeCommit": "c7e79e4f2387e5967e9406ccc4b7532f54a10ea9",
+  "engineeringInputDigest": "sha256:a495b79d1b3412605d21eea68ea68b9738596d31f9bd4cd4eca82b0c3e71e92e",
+  "files": [
+    {
+      "path": "contracts/json-schema/maritime-port-call-request.v1.json",
+      "sha256": "d21dad9a65ae680f017617b85a0946f302980faa67fecfc8bd9b86e95bbb5414"
+    },
+    {
+      "path": "contracts/platform/capabilities.v1.json",
+      "sha256": "eb9378a91fd8a61f1f003961e3e2afd4df53290e5108bdeba0bcd34f063e8196"
+    },
+    {
+      "path": "fixtures/maritime/authored-geofence-window.json",
+      "sha256": "a185eb5329e2a52a1d555393f298e44e0226b3a095c5379b0b0ef8e78bc7c748"
+    },
+    {
+      "path": "python/wls/capabilities.py",
+      "sha256": "ce2f45712c34513a12e0a0ed8ce7fa2373e66cee2723abf0054d3620aba8c613"
+    },
+    {
+      "path": "python/wls/instrument_worker.py",
+      "sha256": "a144106daffeed8199947fa9e5c52cbd95b29e2975cc15d3426db4908b7fc3fb"
+    },
+    {
+      "path": "python/wls/maritime.py",
+      "sha256": "920acbdf324591558f91892877d7a3d63d80c7f203691b0314e96ff18058b260"
+    },
+    {
+      "path": "python/wls/ncp.py",
+      "sha256": "8f064888b83efb4ac44423fa968b1665894c66d755b263ccc69bbd470ad01c7f"
+    },
+    {
+      "path": "python/wls/pipeline_worker.py",
+      "sha256": "ade8d88f84ed30ad767eb9a8b45b2bff20fe6235bc45a5ba031ce6abb6f52016"
+    },
+    {
+      "path": "tests/test_governance_records.py",
+      "sha256": "3beca6d3adaf15669478cabda8f770b6799c419bf85326f8e08a4fcad929891b"
+    },
+    {
+      "path": "tests/test_maritime_port_calls.py",
+      "sha256": "c8922abe84244348eea8a56681b5cec1ec04550797b131c8e0632d90a6b4165b"
+    },
+    {
+      "path": "tests/test_platform_capabilities.py",
+      "sha256": "56b29aa7adf9110b04087f668e36086ac60c39a6dad07416a9c48cdefeb58ecc"
+    },
+    {
+      "path": "tools/maritime_demo.py",
+      "sha256": "3fce8be6c2e616d125319fdd5da733a0034ad8237a2a89cdf0b00ae7520e77e0"
+    }
+  ],
+  "python": "3.12.14",
+  "qualificationScope": "Targeted local engineering checks and authored observations; not a whole-source freeze, CI, genuine AIS, full work-order or production qualification.",
+  "targetedCommand": "python -m pytest -q tests/test_platform_capabilities.py tests/test_maritime_port_calls.py tests/test_governance_records.py tests/test_workers.py tests/test_chronological.py tests/test_imagery_pipeline.py",
+  "targetedTests": 88,
+  "targetedExitCode": 0,
+  "demoCommand": "python tools/maritime_demo.py",
+  "demoExitCode": 0,
+  "demoCandidateCount": 1,
+  "demoObservedSpanMilliseconds": 120000,
+  "sameNativeResultOnReopen": true,
+  "requiredCapabilities": 59,
+  "partialXJobs": [
+    "X01",
+    "X03",
+    "X06"
+  ],
+  "plannedXJobs": 56,
+  "registeredNCPOperations": 24,
+  "releaseDecision": "no-go",
+  "genuinePortCallQualification": false,
+  "liveAIS": false,
+  "fullSuiteRerun": false,
+  "originalLocalDraftPreserved": true,
+  "developmentFailures": [
+    {
+      "stage": "first regression collection",
+      "result": "ModuleNotFoundError: wls.maritime before the implementation existed"
+    },
+    {
+      "stage": "first standalone demonstrator",
+      "result": "ModuleNotFoundError: ciw because registry binding followed domain_recording; corrected order and added fresh-process regression"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "tests.log",
+      "sha256": "b739a33140516b089141b4407878df9f5fc4ef4ac703dbaa984c8196d89ce2a4"
+    },
+    {
+      "path": "demo.json",
+      "sha256": "2449401c11d985b34f8a7adb49a1a87bd03c26a8f77211c6a8c8ad3c6da4a5ca"
+    }
+  ],
+  "pythonExecutable": "/workspace/World-Logistics-System/.venv/bin/python"
+}

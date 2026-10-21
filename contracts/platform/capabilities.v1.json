@@ -1,0 +1,862 @@
+{
+  "schema": "wls.capability-catalogue.v1",
+  "authorityOwners": {
+    "evidence": "Ledger",
+    "acquisition": "Data Intake",
+    "execution": "NCP"
+  },
+  "capabilities": [
+    {
+      "id": "wls:capability:x01",
+      "workOrderRef": "X01",
+      "title": "Shared product charter and domain contracts",
+      "required": true,
+      "engineeringState": "partial",
+      "operationRefs": [],
+      "dependencyRefs": []
+    },
+    {
+      "id": "wls:capability:x02",
+      "workOrderRef": "X02",
+      "title": "Sources, standards, rights and coverage",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X01"
+      ]
+    },
+    {
+      "id": "wls:capability:x03",
+      "workOrderRef": "X03",
+      "title": "Streaming evidence and temporal quality contracts",
+      "required": true,
+      "engineeringState": "partial",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X01",
+        "X02"
+      ]
+    },
+    {
+      "id": "wls:capability:x04",
+      "workOrderRef": "X04",
+      "title": "Bounded streaming ingestion, storage and replay",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X02",
+        "X03"
+      ]
+    },
+    {
+      "id": "wls:capability:x05",
+      "workOrderRef": "X05",
+      "title": "Vessel, port, facility and inland identity graph",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X01",
+        "X03"
+      ]
+    },
+    {
+      "id": "wls:capability:x06",
+      "workOrderRef": "X06",
+      "title": "Historical and live port-call reconstruction",
+      "required": true,
+      "engineeringState": "partial",
+      "operationRefs": [
+        "wls.maritime.port-call-candidates.v1"
+      ],
+      "dependencyRefs": [
+        "X04",
+        "X05"
+      ]
+    },
+    {
+      "id": "wls:capability:x07",
+      "workOrderRef": "X07",
+      "title": "Density, congestion and waiting-time analytics",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X06"
+      ]
+    },
+    {
+      "id": "wls:capability:x08",
+      "workOrderRef": "X08",
+      "title": "ETA and just-in-time arrival scoring",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X06",
+        "X07",
+        "X10"
+      ]
+    },
+    {
+      "id": "wls:capability:x09",
+      "workOrderRef": "X09",
+      "title": "Anomaly and route-deviation intelligence",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X04",
+        "X05",
+        "X06"
+      ]
+    },
+    {
+      "id": "wls:capability:x10",
+      "workOrderRef": "X10",
+      "title": "Weather, water-depth and terminal fusion",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X02",
+        "X03",
+        "X05"
+      ]
+    },
+    {
+      "id": "wls:capability:x11",
+      "workOrderRef": "X11",
+      "title": "Waiting-time emissions and voyage impact",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X06",
+        "X07",
+        "X10"
+      ]
+    },
+    {
+      "id": "wls:capability:x12",
+      "workOrderRef": "X12",
+      "title": "Port and terminal spatial twin",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X05",
+        "X10"
+      ]
+    },
+    {
+      "id": "wls:capability:x13",
+      "workOrderRef": "X13",
+      "title": "Cargo-flow, berth and equipment planning",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X06",
+        "X12"
+      ]
+    },
+    {
+      "id": "wls:capability:x14",
+      "workOrderRef": "X14",
+      "title": "Maritime route graph and chart constraints",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X02",
+        "X05",
+        "X10"
+      ]
+    },
+    {
+      "id": "wls:capability:x15",
+      "workOrderRef": "X15",
+      "title": "Weather-aware voyage routing and optimization",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X10",
+        "X11",
+        "X14"
+      ]
+    },
+    {
+      "id": "wls:capability:x16",
+      "workOrderRef": "X16",
+      "title": "Resilience and disruption scenario planning",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X07",
+        "X13",
+        "X15",
+        "X17"
+      ]
+    },
+    {
+      "id": "wls:capability:x17",
+      "workOrderRef": "X17",
+      "title": "Trade and chokepoint visibility",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X05",
+        "X06",
+        "X07"
+      ]
+    },
+    {
+      "id": "wls:capability:x18",
+      "workOrderRef": "X18",
+      "title": "Predictive supply-chain and risk data products",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X09",
+        "X16",
+        "X17"
+      ]
+    },
+    {
+      "id": "wls:capability:x19",
+      "workOrderRef": "X19",
+      "title": "Port and channel bathymetry and dredging change",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X02",
+        "X03",
+        "X10"
+      ]
+    },
+    {
+      "id": "wls:capability:x20",
+      "workOrderRef": "X20",
+      "title": "Seamless land\u2013sea and coastal models",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X12",
+        "X19",
+        "X26"
+      ]
+    },
+    {
+      "id": "wls:capability:x21",
+      "workOrderRef": "X21",
+      "title": "Agricultural digital twin and closed-loop optimization",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X02",
+        "X03",
+        "X24",
+        "X27"
+      ]
+    },
+    {
+      "id": "wls:capability:x22",
+      "workOrderRef": "X22",
+      "title": "Soil carbon, regenerative MRV and yield risk",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X21",
+        "X25"
+      ]
+    },
+    {
+      "id": "wls:capability:x23",
+      "workOrderRef": "X23",
+      "title": "Agrivoltaics, prescriptions and guidance integration",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X21",
+        "X22",
+        "X27",
+        "X28"
+      ]
+    },
+    {
+      "id": "wls:capability:x24",
+      "workOrderRef": "X24",
+      "title": "Vertical asset twins for infrastructure and utilities",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X01",
+        "X02"
+      ]
+    },
+    {
+      "id": "wls:capability:x25",
+      "workOrderRef": "X25",
+      "title": "LiDAR, photogrammetry and AI feature-extraction service",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X02",
+        "X03",
+        "X24"
+      ]
+    },
+    {
+      "id": "wls:capability:x26",
+      "workOrderRef": "X26",
+      "title": "Coastal and inland water, flood and resilience analytics",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X02",
+        "X10",
+        "X19"
+      ]
+    },
+    {
+      "id": "wls:capability:x27",
+      "workOrderRef": "X27",
+      "title": "GNSS correction and PPP-RTK service integration",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X02",
+        "X03"
+      ]
+    },
+    {
+      "id": "wls:capability:x28",
+      "workOrderRef": "X28",
+      "title": "Regional high-precision positioning and low-cost stacks",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X27"
+      ]
+    },
+    {
+      "id": "wls:capability:x29",
+      "workOrderRef": "X29",
+      "title": "Spatial automated valuation and cadastral enrichment",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X02",
+        "X24"
+      ]
+    },
+    {
+      "id": "wls:capability:x30",
+      "workOrderRef": "X30",
+      "title": "3D valuation attributes and investment intelligence",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X25",
+        "X29"
+      ]
+    },
+    {
+      "id": "wls:capability:x31",
+      "workOrderRef": "X31",
+      "title": "Shared APIs, workbench and operational system interfaces",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X03",
+        "X05",
+        "X12",
+        "X21",
+        "X24",
+        "X27",
+        "X29",
+        "X35",
+        "X37",
+        "X40",
+        "X41",
+        "X42",
+        "X45",
+        "X47",
+        "X48",
+        "X52",
+        "X57",
+        "X58"
+      ]
+    },
+    {
+      "id": "wls:capability:x32",
+      "workOrderRef": "X32",
+      "title": "Expanded acceptance, evaluation and release reconciliation",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08",
+        "X09",
+        "X10",
+        "X11",
+        "X12",
+        "X13",
+        "X14",
+        "X15",
+        "X16",
+        "X17",
+        "X18",
+        "X19",
+        "X20",
+        "X21",
+        "X22",
+        "X23",
+        "X24",
+        "X25",
+        "X26",
+        "X27",
+        "X28",
+        "X29",
+        "X30",
+        "X31",
+        "X33",
+        "X34",
+        "X35",
+        "X36",
+        "X37",
+        "X38",
+        "X39",
+        "X40",
+        "X41",
+        "X42",
+        "X43",
+        "X44",
+        "X45",
+        "X46",
+        "X47",
+        "X48",
+        "X49",
+        "X50",
+        "X51",
+        "X52",
+        "X53",
+        "X54",
+        "X55",
+        "X56",
+        "X57",
+        "X58",
+        "X59"
+      ]
+    },
+    {
+      "id": "wls:capability:x33",
+      "workOrderRef": "X33",
+      "title": "Software tools and reproducible scientific/geospatial pipelines",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X01",
+        "X03",
+        "X04"
+      ]
+    },
+    {
+      "id": "wls:capability:x34",
+      "workOrderRef": "X34",
+      "title": "Geomatics reference systems and engineering foundations",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X01",
+        "X02",
+        "X10"
+      ]
+    },
+    {
+      "id": "wls:capability:x35",
+      "workOrderRef": "X35",
+      "title": "GIS and spatial-analysis product workflows",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X24",
+        "X26",
+        "X34"
+      ]
+    },
+    {
+      "id": "wls:capability:x36",
+      "workOrderRef": "X36",
+      "title": "Remote sensing of the Earth's surface",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X02",
+        "X25",
+        "X34"
+      ]
+    },
+    {
+      "id": "wls:capability:x37",
+      "workOrderRef": "X37",
+      "title": "GIS and multi-source data integration",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X04",
+        "X34",
+        "X35"
+      ]
+    },
+    {
+      "id": "wls:capability:x38",
+      "workOrderRef": "X38",
+      "title": "Image processing and photogrammetry",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X25",
+        "X34",
+        "X36"
+      ]
+    },
+    {
+      "id": "wls:capability:x39",
+      "workOrderRef": "X39",
+      "title": "Probability, statistics and uncertainty evaluation",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X01",
+        "X02"
+      ]
+    },
+    {
+      "id": "wls:capability:x40",
+      "workOrderRef": "X40",
+      "title": "Atmospheric remote-sensing products",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X10",
+        "X36",
+        "X38",
+        "X39"
+      ]
+    },
+    {
+      "id": "wls:capability:x41",
+      "workOrderRef": "X41",
+      "title": "Digital terrain modeling and terrain-derived products",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X19",
+        "X20",
+        "X25",
+        "X34",
+        "X38"
+      ]
+    },
+    {
+      "id": "wls:capability:x42",
+      "workOrderRef": "X42",
+      "title": "Mobile GIS and location-based services",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X27",
+        "X28",
+        "X35",
+        "X37"
+      ]
+    },
+    {
+      "id": "wls:capability:x43",
+      "workOrderRef": "X43",
+      "title": "Atmospheric radiation and thermodynamics",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X34",
+        "X36",
+        "X39"
+      ]
+    },
+    {
+      "id": "wls:capability:x44",
+      "workOrderRef": "X44",
+      "title": "Atmospheric dynamics and gas/fluid mechanics",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X39",
+        "X43"
+      ]
+    },
+    {
+      "id": "wls:capability:x45",
+      "workOrderRef": "X45",
+      "title": "Synoptic meteorology and storm-system intelligence",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X10",
+        "X39",
+        "X43",
+        "X44"
+      ]
+    },
+    {
+      "id": "wls:capability:x46",
+      "workOrderRef": "X46",
+      "title": "Cloud physics and radar meteorology",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X38",
+        "X39",
+        "X40",
+        "X43"
+      ]
+    },
+    {
+      "id": "wls:capability:x47",
+      "workOrderRef": "X47",
+      "title": "Numerical weather prediction workflows",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X03",
+        "X04",
+        "X39",
+        "X44",
+        "X45",
+        "X46",
+        "X51"
+      ]
+    },
+    {
+      "id": "wls:capability:x48",
+      "workOrderRef": "X48",
+      "title": "Climate variability, climate change and high-latitude climate",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X39",
+        "X40",
+        "X43",
+        "X44",
+        "X51"
+      ]
+    },
+    {
+      "id": "wls:capability:x49",
+      "workOrderRef": "X49",
+      "title": "Atmospheric chemistry and air-quality intelligence",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X39",
+        "X40",
+        "X43",
+        "X44"
+      ]
+    },
+    {
+      "id": "wls:capability:x50",
+      "workOrderRef": "X50",
+      "title": "Space environment and radio-science techniques",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X27",
+        "X28",
+        "X34",
+        "X39",
+        "X40"
+      ]
+    },
+    {
+      "id": "wls:capability:x51",
+      "workOrderRef": "X51",
+      "title": "Time-series, spectral analysis and advanced numerical methods",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X33",
+        "X39"
+      ]
+    },
+    {
+      "id": "wls:capability:x52",
+      "workOrderRef": "X52",
+      "title": "Hydrometeorology, snow and ice dynamics",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X19",
+        "X26",
+        "X39",
+        "X43",
+        "X44",
+        "X45",
+        "X48"
+      ]
+    },
+    {
+      "id": "wls:capability:x53",
+      "workOrderRef": "X53",
+      "title": "Field and advanced survey workflows",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X27",
+        "X28",
+        "X34",
+        "X42"
+      ]
+    },
+    {
+      "id": "wls:capability:x54",
+      "workOrderRef": "X54",
+      "title": "Overdetermined-system analysis and survey adjustment",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X34",
+        "X39",
+        "X51",
+        "X53"
+      ]
+    },
+    {
+      "id": "wls:capability:x55",
+      "workOrderRef": "X55",
+      "title": "Geodetic surveys and physical/space geodesy",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X27",
+        "X28",
+        "X34",
+        "X53",
+        "X54"
+      ]
+    },
+    {
+      "id": "wls:capability:x56",
+      "workOrderRef": "X56",
+      "title": "Advanced remote sensing and geomatics multi-sensor integration",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X03",
+        "X34",
+        "X36",
+        "X38",
+        "X39",
+        "X40",
+        "X55"
+      ]
+    },
+    {
+      "id": "wls:capability:x57",
+      "workOrderRef": "X57",
+      "title": "Cadastral studies and survey-law workflows",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X29",
+        "X34",
+        "X53",
+        "X54",
+        "X55"
+      ]
+    },
+    {
+      "id": "wls:capability:x58",
+      "workOrderRef": "X58",
+      "title": "Advanced 3D geospatial techniques",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X24",
+        "X25",
+        "X34",
+        "X38",
+        "X41",
+        "X56"
+      ]
+    },
+    {
+      "id": "wls:capability:x59",
+      "workOrderRef": "X59",
+      "title": "Reproducible domain research and validation programme",
+      "required": true,
+      "engineeringState": "planned",
+      "operationRefs": [],
+      "dependencyRefs": [
+        "X01",
+        "X02",
+        "X33",
+        "X39",
+        "X51"
+      ]
+    }
+  ]
+}
