@@ -148,6 +148,11 @@ pub fn draw_value(ui:&mut egui::Ui,g:&Value,detail:Option<&Value>,selected:Optio
 pub fn draw_value_with_review(ui:&mut egui::Ui,g:&Value,detail:Option<&Value>,selected:Option<&str>,review:Option<&crate::saved_graph::GraphReviewSelection>)->Option<String>{
  let mut selection=None;for k in ["product","projectionRef","inputCutoff","cutoff"]{ui.small(format!("{k}: {}",text(g,k)));}
  ui.label("Original graph: active adjudication is not evaluated. Inference basis: not recorded.");
+ if let Ok(recorded)=crate::recorded_effective_time::inspect(g,&crate::retained_science::Scope{product:text(g,"product").into(),projection_ref:text(g,"projectionRef").into(),cutoff:text(g,"cutoff").into(),input_cutoff:text(g,"inputCutoff").into()},None){
+  let relations=recorded["relations"].as_array().unwrap();
+  let missing=relations.iter().filter(|row|row["status"]=="effective-interval-not-recorded").count();
+  ui.label(format!("Recorded effective intervals are not a physical effective time. {missing} of {} relationships have no recorded interval. Availability cutoff {} is not used as effective time.",relations.len(),recorded["availabilityCutoff"].as_str().unwrap_or("")));
+ }
  if let Some(review)=review{selection=crate::review_time::draw(ui,g,review,selected);}
  else{ui.label("No review time is selected. The availability cutoff stays separate.");}
  let nodes=g["nodes"].as_array().unwrap();

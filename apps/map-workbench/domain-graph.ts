@@ -1,4 +1,5 @@
 import {domainGraph,graphRecord,verifyGraphContent} from '../../contracts/map-workbench/domain-graph.ts';
+import {recordedEffectiveInspection} from '../../contracts/map-workbench/recorded-effective-time.ts';
 import {pinGraph,verifySavedGraph,savedGraph,type SavedGraph} from '../../contracts/map-workbench/saved-graph.ts';
 import {browserDigest} from '../../contracts/browser-digest.ts';
 import {GraphReviewControls} from './graph-review-controls.ts';
@@ -67,6 +68,8 @@ export class DomainGraphPanel{
    this.status.textContent=`Retained ${g.product} graph · ${g.nodes.length} nodes · ${g.relations.length} relationships`;
    this.note(this.body,'Projection: '+g.projectionRef+' · Input cutoff: '+g.inputCutoff+' · Availability cutoff: '+g.cutoff);
    this.note(this.body,'Original graph: active adjudication is not evaluated. Relationship inference basis is not recorded. Review-time inspection keeps these original records intact.');
+   const recorded=recordedEffectiveInspection(g,scope,null);
+   this.note(this.body,`Recorded effective intervals are not a physical effective time. ${recorded.relations.filter((row:any)=>row.status==='effective-interval-not-recorded').length} of ${recorded.relations.length} relationships have no recorded interval. Availability cutoff ${recorded.availabilityCutoff} is not used as effective time.`);
    const heading=document.createElement('h3');heading.textContent='Nodes and relationships';this.body.append(heading);
    // Every drawn element also has an ordinary keyboard-operable control below.
    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
