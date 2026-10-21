@@ -35,6 +35,22 @@ test('navigation coalesces, cancels, preserves the anchored window and bounds pl
  navigation.commit('2026-10-18T17:00:00.000Z');slider.goTo(new Date('2026-10-18T16:00:00Z'));navigation.flush();assert.equal(requests.at(-1),'2026-10-18T16:00:00.000Z');
  navigation.dispose();assert.equal(slider.listeners.size,0);slider.goTo(new Date());navigation.flush();assert.equal(requests.length,2);
 });
+test('current-retained mode keeps the committed cutoff and does not emit a cutoff event',()=>{
+ const slider=new Slider(),requests=[],navigation=new TimeNavigation(slider,t=>requests.push(t));
+ navigation.commit(cutoff);
+ navigation.setMode('current-retained');
+ slider.goTo(new Date('2026-10-18T12:00:00.000Z'));
+ navigation.flush();
+ assert.equal(navigation.mode,'current-retained');
+ assert.equal(navigation.hasPending,false);
+ assert.deepEqual(requests,[]);
+ assert.equal(slider.state.isPlaying,false);
+ assert.throws(()=>navigation.setMode('valid-at-system-as-of'));
+ navigation.setMode('system-available-as-of');
+ slider.goTo(new Date('2026-10-18T16:42:19.123Z'));
+ navigation.flush();
+ assert.deepEqual(requests,['2026-10-18T16:42:19.123Z']);
+});
 async function serve(t,reader,root){
  const app=createMapServer(reader,{storageRoot:root});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
  const origin='http://127.0.0.1:'+app.server.address().port;let headers={origin,'content-type':'application/json','x-wls-bootstrap':app.bootstrap};
